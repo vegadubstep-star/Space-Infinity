@@ -40940,7 +40940,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -8.076158,
+        "presetReferenceGain": -8.077094,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -41020,7 +41020,7 @@
           "depth": -0.008179517737606746
         }
       ],
-      "design_hash": "cf172f83b9c5a46ef3b7ecfd44f0ab00811f6698000dc0acc47ba369da841161",
+      "design_hash": "3518fa6f9322b99fa39269c20a76ca6afa785a107a0a034ff8739f9b8bf24624",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -41459,7 +41459,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -11.545018,
+        "presetReferenceGain": -12.696355,
         "osc1WarpEnvelope": 2,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
@@ -41540,7 +41540,7 @@
           "depth": -0.04989419019683675
         }
       ],
-      "design_hash": "327c537b94fed33d2f33b3c0f3cf25696f6dcfc45c9b27bfcf8e1c1d3a47a91f",
+      "design_hash": "231773d05c5c8d2c66f6bc11752f80cc966e1d9bf2ed828b10a6adac23c41dd4",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -41722,7 +41722,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -12.350914,
+        "presetReferenceGain": -12.388039,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -41802,7 +41802,7 @@
           "depth": -0.026544009772212506
         }
       ],
-      "design_hash": "e55e7778d0fd4246b4b051c9785c7fb12cc71ec7b61a7798c8e62e9f8876a634",
+      "design_hash": "2f9b48c541530035658b04f12102b9248a25774f0bda8deefc9ca7a33186a511",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -41984,7 +41984,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -10.010621,
+        "presetReferenceGain": -10.014928,
         "osc1WarpEnvelope": 2,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
@@ -42065,7 +42065,7 @@
           "depth": -0.014075465381837904
         }
       ],
-      "design_hash": "188419c0f1e9854b27bf65ef8d335ecc8b9f7d04c291e39979be84c3e65fc932",
+      "design_hash": "ae0871a89fe92588f849c541e5092d0747584db9476ede2226465490de05d791",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -42247,7 +42247,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -6.18815,
+        "presetReferenceGain": -6.189019,
         "osc1WarpEnvelope": 2,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
@@ -42328,7 +42328,7 @@
           "depth": -0.003924699258357807
         }
       ],
-      "design_hash": "d6263b8fd60b36d6a77478fd10e5f83ddad74d29ade4e3a85394675bf7b46c7a",
+      "design_hash": "dc4cd2b5db36de0da460a5f6cf3069d0bc85d0e2343c02e40f6a1713d3860be6",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -42772,7 +42772,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -7.391483,
+        "presetReferenceGain": -7.392862,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -42852,7 +42852,7 @@
           "depth": -0.01176368675815754
         }
       ],
-      "design_hash": "58ffc68ee8b924be744925d89bcfc532a3323ea5cb8462e892d5c6f912f7facc",
+      "design_hash": "0872d80ca88fa9f5d08c7a63a029ac61b018e8cb799ce945eb5d50b08dc6dd6b",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -43291,7 +43291,7 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": -11.203591,
+        "presetReferenceGain": -11.908686,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -43371,7 +43371,7 @@
           "depth": -0.029830970610800766
         }
       ],
-      "design_hash": "910866c3b2706ad5f7c6bcd83983ee3982e4215d2f3bc35e99af24c3b1e836d2",
+      "design_hash": "5df66e7d0141a69f4e26a34bf04e44c9a0bd938fe642d532c04741c8aee1d7d1",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,

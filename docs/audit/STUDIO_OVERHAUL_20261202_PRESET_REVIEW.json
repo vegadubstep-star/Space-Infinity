@@ -2431,11 +2431,25 @@
         "analogueLabEnabled": 1,
         "analogueLabRange": 1,
         "reverbWetLowGain": -4,
-        "delayWetLowGain": -4
+        "delayWetLowGain": -4,
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 1,
+        "osc2Wave": 1,
+        "osc2Unison": 3,
+        "osc2Detune": 0.12,
+        "osc2Gain": -7,
+        "attack": 0.015,
+        "ampDecay": 0.65,
+        "ampSustain": 0.4,
+        "release": 0.4,
+        "cutoff": 4500,
+        "filterEnvAmount": 1.2,
+        "filterDecay": 0.36
       },
       "reasons": [
         "Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
         "Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
+        "Similarity repair: a slower choir/saw hybrid articulation separates this voice from the plain choir stab.",
         "Static loudness/headroom gain will be recalibrated after this sound edit using single notes, repeated notes, chords and macro extremes."
       ]
     },
@@ -2581,11 +2595,22 @@
         "labVariation": 0.1,
         "analogueLabRange": 1,
         "reverbWetLowGain": -4,
-        "delayWetLowGain": -4
+        "delayWetLowGain": -4,
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 1,
+        "osc2Wave": 2,
+        "osc2Gain": -9,
+        "cutoff": 2400,
+        "res": 0.3,
+        "filterEnvAmount": 2.3,
+        "filterDecay": 0.21,
+        "ampDecay": 0.28,
+        "ampSustain": 0.05
       },
       "reasons": [
         "Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
         "Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
+        "Similarity repair: a darker pulse-and-pizzicato hybrid with a longer pluck contour replaces the nearly identical lute variation.",
         "Static loudness/headroom gain will be recalibrated after this sound edit using single notes, repeated notes, chords and macro extremes."
       ]
     },
@@ -5409,11 +5434,22 @@
         "labMovement": 0.045,
         "labVariation": 0.1,
         "analogueLabEnabled": 1,
-        "delayWetLowGain": -4
+        "delayWetLowGain": -4,
+        "wave": 3,
+        "osc2Octave": 1,
+        "osc2Gain": -6,
+        "mix": 0.16,
+        "osc1WarpAmount": 0.07,
+        "cutoff": 3400,
+        "res": 0.16,
+        "filterEnvAmount": 1.4,
+        "filterDecay": 0.22,
+        "ampDecay": 0.34
       },
       "reasons": [
         "Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
         "Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
+        "Similarity repair: a triangle/FM pluck replaces the sine duplicate, preserving the clean sine on the other preset.",
         "Static loudness/headroom gain will be recalibrated after this sound edit using single notes, repeated notes, chords and macro extremes."
       ]
     },
@@ -5941,8 +5977,7 @@
         "labVariation": 0.06,
         "analogueLabEnabled": 1,
         "subEnabled": 1,
-        "subLevel": 0.17,
-        "subWave": 2,
+        "subLevel": 0.4,
         "subOctave": 0,
         "eqMode0": 1,
         "eq0Frequency": 125,
@@ -8069,9 +8104,13 @@
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "analogueLabEnabled": 1,
-        "subLevel": 0.17,
-        "subWave": 2,
+        "subLevel": 0.28,
         "subOctave": 0,
+        "sampleOscEnabled": 1,
+        "osc2Wave": 3,
+        "osc2Gain": 3,
+        "routeB": 0,
+        "subEnabled": 0,
         "eqEnabled": 1,
         "eqMode0": 1,
         "eq0Frequency": 125,

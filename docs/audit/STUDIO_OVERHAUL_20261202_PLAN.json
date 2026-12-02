@@ -1525,7 +1525,7 @@
     "reverbWetLowGain": -3.5
   },
   "F1151": {
-    "presetReferenceGain": -8.076158,
+    "presetReferenceGain": -8.077094,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,
@@ -1552,7 +1552,7 @@
     "distFollowCutoff": 1
   },
   "F1153": {
-    "presetReferenceGain": -11.545018,
+    "presetReferenceGain": -12.696355,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,
@@ -1581,7 +1581,7 @@
     "distFollowCutoff": 1
   },
   "F1154": {
-    "presetReferenceGain": -12.350914,
+    "presetReferenceGain": -12.388039,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,
@@ -1610,7 +1610,7 @@
     "distFollowCutoff": 1
   },
   "F1155": {
-    "presetReferenceGain": -10.010621,
+    "presetReferenceGain": -10.014928,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,
@@ -1638,7 +1638,7 @@
     "distFollowCutoff": 1
   },
   "F1156": {
-    "presetReferenceGain": -6.18815,
+    "presetReferenceGain": -6.189019,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,
@@ -1695,7 +1695,7 @@
     "distFollowCutoff": 1
   },
   "F1158": {
-    "presetReferenceGain": -7.391483,
+    "presetReferenceGain": -7.392862,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,
@@ -1723,7 +1723,7 @@
     "distFollowCutoff": 1
   },
   "F1160": {
-    "presetReferenceGain": -11.203591,
+    "presetReferenceGain": -11.908686,
     "reverbWetLowFreq": 320,
     "reverbWetMidFreq": 650,
     "reverbWetMidGain": -0.8,

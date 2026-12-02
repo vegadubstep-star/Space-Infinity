@@ -317,7 +317,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     sourceAttachment=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(processor.state,"source",source);
     sampleOsc.setName("Sample oscillator layer");sampleOsc.setTooltip("Layer the full oscillator B with the sample. Waveform, pitch, detune, unison, phase, warp, pan, gain, WT position and filter routing remain available.");addAndMakeVisible(sampleOsc);
     sampleOscBinding=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(processor.state,"sampleOscEnabled",sampleOsc);
-    sampleOsc.onClick=[this]{if(sampleOsc.getToggleState()){auto* a=processor.state.getParameter("osc2Enabled");a->setValueNotifyingHost(1);}closePopup();updateSourceControls();resized();};
+    sampleOsc.onClick=[this]{auto* layerParameter=processor.state.getParameter("sampleOscEnabled");layerParameter->setValueNotifyingHost(sampleOsc.getToggleState()?1.0f:0.0f);if(sampleOsc.getToggleState()){auto* a=processor.state.getParameter("osc2Enabled");a->setValueNotifyingHost(1);}closePopup();updateSourceControls();resized();};
     sampleGrains.setTooltip("Granular blend controls are available while oscillator B occupies the right panel.");sampleGrains.onClick=[this]{openPopup(std::make_unique<samplerui::Controls>(processor,true,true),sampleGrains.getBounds());};addAndMakeVisible(sampleGrains);
     sampleGainKnob.initialiseModulation(processor,"sampleGain");sampleGainKnob.setName("Sample gain");sampleGainKnob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);sampleGainKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,62,16);sampleGainKnob.setDoubleClickReturnValue(true,0);addAndMakeVisible(sampleGainKnob);sampleGainBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"sampleGain",sampleGainKnob);sampleGainKnob.textFromValueFunction=[](double value){return juce::String(value,1)+" dB";};sampleGainKnob.updateText();sampleGainLabel.setText("SAMPLE GAIN",juce::dontSendNotification);sampleGainLabel.setFont(juce::Font(juce::FontOptions(9)));sampleGainLabel.setJustificationType(juce::Justification::centred);addAndMakeVisible(sampleGainLabel);
     sampleRoot.initialiseModulation(processor,"sampleRoot");sampleRoot.setSliderStyle(juce::Slider::IncDecButtons);
@@ -702,7 +702,7 @@ void SpaceInfinityEditor::refreshPresetMenu(){
 void SpaceInfinityEditor::updateSourceControls(){
     const bool sampled=processor.state.getRawParameterValue("source")->load()>.5f,layer=sampled&&processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f;
     filterRoutes[0].setButtonText(sampled?"SAMPLE":"A");filterRoutes[0].setTooltip(sampled?"Route the sample through the filter. Off preserves full-range sample playback.":"Route oscillator A through the filter.");
-    sampleOsc.setVisible(!fxPage&&sampled);sampleGrains.setVisible(!fxPage&&sampled&&layer);sampleGainKnob.setVisible(!fxPage&&sampled);sampleGainLabel.setVisible(!fxPage&&sampled);
+    sampleOsc.setVisible(!fxPage&&sampled);sampleGrains.setVisible(!fxPage&&sampled&&layer);sampleGainKnob.setVisible(!fxPage&&sampled);sampleGainLabel.setVisible(!fxPage&&sampled);if(!fxPage&&sampled){sampleGainKnob.toFront(false);sampleGainLabel.toFront(false);}
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled&&!layer);
     for(int i=0;i<2;++i){const bool oscillator=!fxPage&&(!sampled||(i==1&&layer));
         for(auto* c:std::array<juce::Component*,13>{i==0?static_cast<juce::Component*>(&osc1):&osc2,i==0?static_cast<juce::Component*>(&warpA):&warpB,i==0?static_cast<juce::Component*>(&waveform):&waveform2,&unisonButtons[size_t(i)],&previousWave[size_t(i)],&nextWave[size_t(i)],&oscillatorSliders[size_t(i*2)],&oscillatorSliders[size_t(i*2+1)],&unisonTone[size_t(i*2)],&unisonTone[size_t(i*2+1)],&unisonSliders[size_t(i)],&wtPositions[size_t(i)],&oscillatorGains[size_t(i)]})c->setVisible(oscillator);
@@ -734,9 +734,6 @@ void SpaceInfinityEditor::timerCallback(){
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled);
     if(subPanel){const bool visible=!fxPage&&!sampled,appearing=visible&&!subPanel->isVisible();subPanel->setVisible(visible);if(appearing)subPanel->toFront(false);}if(keyboard)keyboard->setVisible(!fxPage);melt.setEnabled(!sampled);
     for(auto* c:std::array<juce::Component*,9>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&sampleLoop,&sampleReverse,&importButton,&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]}){const bool visible=!fxPage&&sampled,appearing=visible&&!c->isVisible();c->setVisible(visible);if(appearing)c->toFront(false);}
-    for(auto& panel:samplerControls)panel->setVisible(!fxPage&&sampled);
-    for(auto* c:std::array<juce::Component*,8>{&osc1,&osc2,&warpA,&warpB,&waveform,&waveform2,&unisonButtons[0],&unisonButtons[1]})c->setVisible(!fxPage&&!sampled);
-    for(size_t i=0;i<2;++i){previousWave[i].setVisible(!fxPage&&!sampled);nextWave[i].setVisible(!fxPage&&!sampled);}
     for(auto* c:std::array<juce::Component*,6>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]})c->setVisible(false);
     for(auto* c:std::array<juce::Component*,7>{&voiceMode,&portamento,&portamentoLabel,&melt,&meltLabel,&lifeButton,&transitionButton}){c->setVisible(!fxPage);if(!fxPage)c->toFront(false);}lifeButton.setVisible(!fxPage);transitionButton.setVisible(!fxPage);transitionButton.setEnabled(!sampled);updateSamplerOctaves();
     updateSourceControls();
@@ -787,9 +784,6 @@ void SpaceInfinityEditor::updatePage(){
     if(filterEnvelope)filterEnvelope->setVisible(!fxPage);if(workbench){workbench->setVisible(!fxPage);workbench->toFront(false);}if(subPanel){subPanel->setVisible(!fxPage&&!sampled);if(!fxPage&&!sampled)subPanel->toFront(false);}if(keyboard)keyboard->setVisible(!fxPage);melt.setEnabled(!sampled);
     for(auto* c:std::array<juce::Component*,9>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&sampleLoop,&sampleReverse,&importButton,&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]}){c->setVisible(!fxPage&&sampled);if(!fxPage&&sampled)c->toFront(false);}
     for(auto& c:oscillatorGains)c.setVisible(!fxPage);for(auto& c:wtPositions)c.setVisible(!fxPage);for(auto& c:oscillatorPans)c.setVisible(!fxPage);for(auto& c:unisonButtons)c.setVisible(!fxPage);for(auto& c:gainLabels)c.setVisible(!fxPage);for(auto& c:filterRoutes)c.setVisible(!fxPage);
-    for(auto& panel:samplerControls)panel->setVisible(!fxPage&&sampled);
-    for(auto* c:std::array<juce::Component*,8>{&osc1,&osc2,&warpA,&warpB,&waveform,&waveform2,&unisonButtons[0],&unisonButtons[1]})c->setVisible(!fxPage&&!sampled);
-    for(size_t i=0;i<2;++i){previousWave[i].setVisible(!fxPage&&!sampled);nextWave[i].setVisible(!fxPage&&!sampled);}
     for(auto* c:std::array<juce::Component*,6>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]})c->setVisible(false);
     for(auto* c:std::array<juce::Component*,7>{&voiceMode,&portamento,&portamentoLabel,&melt,&meltLabel,&lifeButton,&transitionButton}){c->setVisible(!fxPage);if(!fxPage)c->toFront(false);}lifeButton.setVisible(!fxPage);transitionButton.setVisible(!fxPage);transitionButton.setEnabled(!sampled);updateSamplerOctaves();
     mainTab.setToggleState(!fxPage,juce::dontSendNotification);

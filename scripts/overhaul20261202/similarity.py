@@ -12,6 +12,9 @@ if repair.exists():
 acid=w/'acid-repair/Measurements.json'
 if acid.exists():
  overrides={r['key']:r for r in json.loads(acid.read_text())['presets']};rows=[overrides.get(r['key'],r) for r in rows]
+final=[]
+for p in w.glob('final-*/Measurements.json'):final+=json.loads(p.read_text())['presets']
+if len(final)==300:rows=final
 assert len(rows)==300
 v=[]
 for r in rows:

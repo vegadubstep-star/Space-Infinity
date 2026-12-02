@@ -52,64 +52,64 @@
     {
       "key": "F1151",
       "name": "Liquid Chronicle",
-      "reference_gain": -8.076157511972909,
-      "predicted_lufs": -18.0,
+      "reference_gain": -8.077094,
+      "predicted_lufs": -18.00000039886597,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1153",
       "name": "Pulse Corrosion",
-      "reference_gain": -11.545017708515214,
-      "predicted_lufs": -18.0,
+      "reference_gain": -12.696355,
+      "predicted_lufs": -17.999999896155227,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1154",
       "name": "Resonant Wire",
-      "reference_gain": -12.350913966198764,
-      "predicted_lufs": -18.0,
+      "reference_gain": -12.388039,
+      "predicted_lufs": -17.999999773115213,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1155",
       "name": "Squelch Reactor",
-      "reference_gain": -10.010621408007104,
-      "predicted_lufs": -18.0,
+      "reference_gain": -10.014928,
+      "predicted_lufs": -17.99999996554282,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1156",
       "name": "Biting Cathode",
-      "reference_gain": -6.188150133720967,
-      "predicted_lufs": -18.0,
+      "reference_gain": -6.189019,
+      "predicted_lufs": -17.999999590735555,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1157",
       "name": "Deep Silver Acid",
-      "reference_gain": -5.264196805934597,
-      "predicted_lufs": -18.0,
+      "reference_gain": -5.264197,
+      "predicted_lufs": -18.000000383837868,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1158",
       "name": "Glass Acid",
-      "reference_gain": -7.3914834676608745,
-      "predicted_lufs": -18.0,
+      "reference_gain": -7.392862,
+      "predicted_lufs": -18.00000027695889,
       "headroom_limited": false,
       "stress_uses_safety": false
     },
     {
       "key": "F1160",
       "name": "Velvet Slide",
-      "reference_gain": -11.203591133696204,
-      "predicted_lufs": -18.0,
+      "reference_gain": -11.908686,
+      "predicted_lufs": -18.00000026924404,
       "headroom_limited": false,
       "stress_uses_safety": false
     },

@@ -133,9 +133,9 @@ public:
         for(int i=0;i<=12;++i){const float a=start+(end-start)*float(i)/12;const auto a1=radial(a,r*1.06f),a2=radial(a,r*(i%3?1.12f:1.17f));g.setColour(juce::Colour(i%3?0xff606a76:0xffa9b6c1));g.drawLine({a1,a2},i%3?.45f:.7f);}
         for(int i=4;i>0;--i){g.setColour(juce::Colours::black.withAlpha(.045f));g.fillEllipse(juce::Rectangle<float>(r*2.04f+i*.7f,r*2.04f+i*.7f).withCentre(c.translated(.4f,1.5f+i*.28f)));}
         const auto socket=juce::Rectangle<float>(r*2.04f,r*2.04f).withCentre(c);g.setGradientFill(juce::ColourGradient(juce::Colour(0xff0a0c11),socket.getX(),socket.getY(),juce::Colour(0xff59616d),socket.getRight(),socket.getBottom(),false));g.fillEllipse(socket);g.setColour(juce::Colour(0xff111018));g.fillEllipse(socket.reduced(.8f));
-        g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);g.setOpacity(alpha);g.drawImage(knob(false),juce::Rectangle<float>(r*2.6f,r*2.6f).withCentre(c));
+        drawKnob(g,c,r,alpha);
         juce::Path track;track.addCentredArc(c.x,c.y,r*.99f,r*.99f,0,start,end,true);g.setColour(juce::Colour(0xff151823));g.strokePath(track,juce::PathStrokeType(1.4f));
-        if(pos>.001f){juce::Path arc;arc.addCentredArc(c.x,c.y,r*.99f,r*.99f,0,start,angle,true);g.setColour(activeLight().withAlpha(.19f));g.strokePath(arc,juce::PathStrokeType(3.4f));signalGradient(g,socket,.95f);g.strokePath(arc,juce::PathStrokeType(1.1f));}
+        if(pos>.001f){juce::Path arc;arc.addCentredArc(c.x,c.y,r*.99f,r*.99f,0,start,angle,true);g.setColour(activeLight().withAlpha(.12f));g.strokePath(arc,juce::PathStrokeType(2.4f));signalGradient(g,socket,.95f);g.strokePath(arc,juce::PathStrokeType(1.1f));}
         const auto& props=slider.getProperties();if(props.contains("modDepth")){const float last=start+juce::jlimit(0.0f,1.0f,props.contains("modEnd")?float(double(props["modEnd"])):pos+float(double(props["modDepth"]))*.5f)*(end-start);juce::Path arc;arc.addCentredArc(c.x,c.y,r*1.13f,r*1.13f,0,std::min(start+(props.contains("modStart")?float(double(props["modStart"])):pos)*(end-start),last),std::max(start+(props.contains("modStart")?float(double(props["modStart"])):pos)*(end-start),last),true);g.setColour(juce::Colour(juce::uint32(juce::int64(props["modColour"]))));g.strokePath(arc,juce::PathStrokeType(2));const auto handle=radial(-juce::MathConstants<float>::pi*.25f,r*1.13f);g.setColour(juce::Colour(0xff100a19));g.fillEllipse(handle.x-3.5f,handle.y-3.5f,7,7);g.setColour(juce::Colour(juce::uint32(juce::int64(props["modColour"]))));g.drawEllipse(handle.x-2.8f,handle.y-2.8f,5.6f,5.6f,1.1f);}
         const auto p1=radial(angle,r*.28f),p2=radial(angle,r*.66f);g.setColour(juce::Colour(0xaa14081e));g.drawLine({p1.translated(.5f,.7f),p2.translated(.5f,.7f)},2.2f);g.setColour(activeLight().withAlpha(.3f));g.drawLine({p1,p2},2.3f);g.setColour(juce::Colour(0xffd4fdff));g.drawLine({p1,p2},.95f);
 
@@ -246,6 +246,6 @@ public:
     }
 
 private:
-    static const juce::Image& knob(bool violet);
+    static void drawKnob(juce::Graphics&,juce::Point<float>,float,float);
     static const juce::Image& grain();
 };

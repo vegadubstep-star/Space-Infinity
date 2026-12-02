@@ -1,0 +1,66 @@
+[
+  {
+    "key": "F1151",
+    "name": "Liquid Chronicle",
+    "measured_lufs_before": -17.999063015076906,
+    "old_reference_gain": -8.076156616210938,
+    "new_reference_gain": -8.077094,
+    "correction_db": -0.000937383789063162
+  },
+  {
+    "key": "F1153",
+    "name": "Pulse Corrosion",
+    "measured_lufs_before": -16.848662138586867,
+    "old_reference_gain": -11.54501724243164,
+    "new_reference_gain": -12.696355,
+    "correction_db": -1.1513377575683599
+  },
+  {
+    "key": "F1154",
+    "name": "Resonant Wire",
+    "measured_lufs_before": -17.962874774580058,
+    "old_reference_gain": -12.350914001464844,
+    "new_reference_gain": -12.388039,
+    "correction_db": -0.037124998535155385
+  },
+  {
+    "key": "F1155",
+    "name": "Squelch Reactor",
+    "measured_lufs_before": -17.995692082730322,
+    "old_reference_gain": -10.0106201171875,
+    "new_reference_gain": -10.014928,
+    "correction_db": -0.004307882812499386
+  },
+  {
+    "key": "F1156",
+    "name": "Biting Cathode",
+    "measured_lufs_before": -17.999129089270713,
+    "old_reference_gain": -6.188148498535156,
+    "new_reference_gain": -6.189019,
+    "correction_db": -0.0008705014648437981
+  },
+  {
+    "key": "F1157",
+    "name": "Deep Silver Acid",
+    "measured_lufs_before": -18.000001687060525,
+    "old_reference_gain": -5.264198303222656,
+    "new_reference_gain": -5.264197,
+    "correction_db": 1.3032226560127924e-06
+  },
+  {
+    "key": "F1158",
+    "name": "Glass Acid",
+    "measured_lufs_before": -17.998621583843654,
+    "old_reference_gain": -7.391483306884766,
+    "new_reference_gain": -7.392862,
+    "correction_db": -0.0013786931152344195
+  },
+  {
+    "key": "F1160",
+    "name": "Velvet Slide",
+    "measured_lufs_before": -17.294904662310447,
+    "old_reference_gain": -11.203590393066406,
+    "new_reference_gain": -11.908686,
+    "correction_db": -0.7050956069335932
+  }
+]

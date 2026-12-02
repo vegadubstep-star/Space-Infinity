@@ -1,0 +1,187 @@
+{
+  "native_regressions_passed": 29,
+  "native_regressions_total": 29,
+  "stable_test_binary_sha256": "b9ac80a92b165339bc171675e92d59bca28f4f66311f86763c5704b8fce82a63",
+  "why_immutable_binary": "Keeps a concurrent GUI rebuild from temporarily replacing the test executable. The stable binary includes the completed gate/splitter and DSP changes before the cyan-only colour change.",
+  "additional_final_cyan_checks": "Test project /workspace/work/native-design/native-vst3/build-linux\n    Start 13: SpaceInfinityHardwareUI\n1/3 Test #13: SpaceInfinityHardwareUI ..........   Passed    9.20 sec\n    Start 18: SpaceInfinityPitchTravel\n2/3 Test #18: SpaceInfinityPitchTravel .........   Passed    4.07 sec\n    Start 23: SpaceInfinityRhythmWorkflow\n3/3 Test #23: SpaceInfinityRhythmWorkflow ......   Passed    2.53 sec\n\n100% tests passed out of 3\n\nTotal Test time (real) =  15.80 sec\n",
+  "additional_final_factory_checks": "Test project /workspace/work/native-design/native-vst3/build-linux\n    Start 2: SpaceInfinityInstalledBank\n1/2 Test #2: SpaceInfinityInstalledBank .......   Passed   18.72 sec\n    Start 9: SpaceInfinityAcidDrive\n2/2 Test #9: SpaceInfinityAcidDrive ...........   Passed   18.56 sec\n\n100% tests passed out of 2\n\nTotal Test time (real) =  37.29 sec\n",
+  "results": [
+    {
+      "name": "SpaceInfinityCharacterFilterCore",
+      "exit": 0,
+      "seconds": 0.9,
+      "output": "Eight character filters: measured response, vowel contrast, attenuation, maximum resonance and moving cutoff passed\n"
+    },
+    {
+      "name": "SpaceInfinityInstalledBank",
+      "exit": 0,
+      "seconds": 33.36,
+      "output": "Fresh automatic bank: 300 curated presets + Init; embedded sample presets, bank hashes, repeat startup and user replacements verified\n"
+    },
+    {
+      "name": "SpaceInfinitySamplerHybrid",
+      "exit": 0,
+      "seconds": 37.38,
+      "output": "Clean sample channel 0: 50Hz=0.15 800Hz=0.0499657\nClean sample channel 1: 50Hz=0.15 800Hz=0.0499657\n30ms up glide mode 1: 514.887 -> 880 Hz\n30ms up glide mode 2: 504.658 -> 880 Hz\n30ms down glide mode 1: 770.653 -> 440 Hz\n30ms down glide mode 2: 767.169 -> 440 Hz\nBundled Astral Chorus Stab peak 0.80834\nBundled Astral Chorus Cathedral peak 0.243868\nBundled Astral Chorus Hybrid peak 0.507815\nBundled Stellar Sanctum Stab peak 0.51342\nBundled Stellar Sanctum Cathedral peak 0.175131\nBundled Stellar Sanctum Hybrid peak 0.376248\nBundled Celestial Oath Stab peak 0.693992\nBundled Celestial Oath Cathedral peak 0.196218\nBundled Celestial Oath Hybrid peak 0.294542\nBundled Nebula Voices Stab peak 0.58107\nBundled Nebula Voices Cathedral peak 0.205325\nBundled Nebula Voices Hybrid peak 0.277578\nBundled Ion Lance peak 0.391738\nBundled Photon Crest peak 0.635387\nBundled Reactor Edge peak 0.522157\nBundled Quantum Blade peak 0.502499\nBundled Solar Needle peak 0.735051\nBundled Zenith Current peak 0.289684\nBundled Prism Engine peak 0.41987\nBundled Velocity Arc peak 0.398904\nBundled Gravity Pulse peak 0.129963\nBundled Event Horizon peak 0.595562\nBundled Aurora Beam peak 0.754098\nBundled Starlight Alloy peak 0.504081\nBundled Violet Core peak 0.278317\nBundled Infinity Signal peak 0.492201\nBundled Spectral Flare peak 0.309754\nBundled Orbital Vector peak 0.730257\nBundled Chromatic Orbit peak 0.428426\nBundled Eclipse Crown peak 0.691511\nBundled Deep Space Relay peak 0.486252\nBundled Pulse Meridian peak 0.477891\nBundled Radiant Flight peak 0.420203\nBundled Dark Matter peak 0.861015\nBundled Sub Reactor peak 0.375187\nBundled Gravity Well peak 0.247958\nBundled Ion Impact peak 0.664652\nBundled Void Anchor peak 0.592278\nBundled Plasma Roller peak 0.722367\nBundled Quantum Engine peak 0.578389\nBundled Magnetic Knock peak 0.595554\nBundled Low Orbit peak 0.480379\nBundled Reactor Coil peak 0.75113\nBundled Proton Punch peak 0.740398\nBundled Metallic Undertow peak 0.356387\nBundled Violet Pressure peak 0.551395\nBundled Blackstar Sub peak 0.664522\nBundled Deep Field peak 0.259561\nStereo bass fidelity, independent hybrid oscillator, one-shot lifetime, controls, fine portamento and bundled banks passed\n"
+    },
+    {
+      "name": "SpaceInfinityHeritageBank",
+      "exit": 0,
+      "seconds": 23.33,
+      "output": "200-preset bank import, native recall, existing bank preservation, edited reimport and invalid archive rejection passed\n"
+    },
+    {
+      "name": "SpaceInfinityExtendedCore",
+      "exit": 0,
+      "seconds": 0.01,
+      "output": "Envelope timing, table morphing, granular audio passed\n"
+    },
+    {
+      "name": "SpaceInfinityLushBank",
+      "exit": 0,
+      "seconds": 3.39,
+      "output": "20-lead ZIP native import, metadata, character recall and repeat-import passed\n"
+    },
+    {
+      "name": "SpaceInfinitySoundCharacter",
+      "exit": 0,
+      "seconds": 12.23,
+      "output": "Sound character: filter renders\nSound character: sample fixture/import\nSampler octave -1: 220.312 Hz\nSampler octave 0: 440.625 Hz\nSampler octave 1: 878.906 Hz\nSampler octave 2: 1757.81 Hz\nSample portamento mode 1 gap 0 reverse 0 panic 0 channel 1: 421.669 -> 871.875 Hz\nSample portamento mode 1 gap 1 reverse 0 panic 0 channel 1: 421.669 -> 871.875 Hz\nSample portamento mode 2 gap 0 reverse 0 panic 0 channel 1: 491.947 -> 881.25 Hz\nSample portamento mode 2 gap 1 reverse 0 panic 0 channel 1: 913.616 -> 881.25 Hz\nSample portamento mode 1 gap 0 reverse 1 panic 0 channel 1: 491.947 -> 881.25 Hz\nSample portamento mode 1 gap 1 reverse 1 panic 0 channel 1: 491.947 -> 881.25 Hz\nSample portamento mode 2 gap 0 reverse 1 panic 0 channel 1: 421.669 -> 881.25 Hz\nSample portamento mode 2 gap 1 reverse 1 panic 0 channel 1: 843.338 -> 881.25 Hz\nSample portamento mode 1 gap 1 reverse 0 panic 1 channel 1: 913.616 -> 881.25 Hz\nSample portamento mode 1 gap 1 reverse 0 panic 0 channel 2: 913.616 -> 881.25 Hz\nSound character: granular blend and state recall\nSound character: sampler editor creation\nSound character: editor teardown\nSound character: close/reopen passed\nSound character: voice-life renders\nSound character: oscillator journeys\nFull synth filters, sampler octave audio/UI/recall, granular blending and stable voice-life level passed\n"
+    },
+    {
+      "name": "SpaceInfinityBassVoicing",
+      "exit": 0,
+      "seconds": 97.8,
+      "output": "Tunnel Knock: body/attack 0.159983, tail 0, repeat ratio 0.999991\nReptile Rubber: body/attack 0.223006, tail 0, repeat ratio 0.999935\nGate Impact: body/attack 0.108852, tail 0, repeat ratio 1.00002\nYellow Reactor: body/attack 0.201981, tail 0, repeat ratio 0.999949\nOcean Hammer: body/attack 0.473543, tail 0, repeat ratio 0.999953\nDistrict Vowel: body/attack 0.184127, tail 0, repeat ratio 0.999859\nRazor Offbeat: body/attack 0.123422, tail 0, repeat ratio 0.999987\nSteel Bounce: body/attack 0.242057, tail 0, repeat ratio 0.999971\nVelvet Punch: body/attack 0.520555, tail 0, repeat ratio 1.00002\nOctane Kickback: body/attack 0.217616, tail 0, repeat ratio 1.00003\nPower Fifth: body/attack 0.281353, tail 0, repeat ratio 0.999978\nFoundry Bite: body/attack 0.0800001, tail 0, repeat ratio 1.00001\nCathedral Thud: body/attack 0.315547, tail 0, repeat ratio 1.00003\nAcid Anchor: body/attack 0.331528, tail 0, repeat ratio 1\nWarm Concrete: body/attack 0.4038, tail 0, repeat ratio 0.999979\nSine Foundation: body/attack 0.725736, tail 0, repeat ratio 1.00014\nTriangle Pressure: body/attack 0.660517, tail 0, repeat ratio 0.999909\nFiltered Pulse Sub: body/attack 0.499732, tail 0, repeat ratio 0.999737\nVelvet FM Sub: body/attack 0.403307, tail 0, repeat ratio 0.999929\nOctave Undertow: body/attack 0.685247, tail 0, repeat ratio 0.999936\nSixteenth Engine: body/attack 0.312282, tail 0, repeat ratio 1.00003\nBinary Runner: body/attack 0.229183, tail 0, repeat ratio 1.00009\nFM Rail: body/attack 0.298886, tail 0, repeat ratio 1.00004\nReed Motor: body/attack 0.206991, tail 0, repeat ratio 0.999969\nRounded Momentum: body/attack 0.390095, tail 0, repeat ratio 1.00001\nVocal Runner: body/attack 0.222387, tail 0, repeat ratio 1\nNeedle Motion: body/attack 0.22474, tail 0, repeat ratio 1\nSync Conveyor: body/attack 0.251856, tail 0, repeat ratio 0.999976\nTriangle Circuit: body/attack 0.41663, tail 0, repeat ratio 1.00005\nOctave Rotor: body/attack 0.273909, tail 0, repeat ratio 0.999952\nFifth Locomotion: body/attack 0.307561, tail 0, repeat ratio 1\nMetal Pursuit: body/attack 0.254216, tail 0, repeat ratio 0.999984\nDrawbar Roller: body/attack 0.268749, tail 0, repeat ratio 0.999975\nAcid Tread: body/attack 0.0847218, tail 0, repeat ratio 0.999988\nDark Flywheel: body/attack 0.278718, tail 0, repeat ratio 0.999944\nBass: mono weight, body, clean release and repeated-note stability passed\n"
+    },
+    {
+      "name": "SpaceInfinityAcidDrive",
+      "exit": 0,
+      "seconds": 18.28,
+      "output": "Acid peak 44100 Hz: cutoff 180, peak 178.995, resonance gain 18.3597\nAcid peak 44100 Hz: cutoff 800, peak 806.149, resonance gain 16.5821\nAcid peak 44100 Hz: cutoff 3200, peak 3219.21, resonance gain 16.7751\nAcid peak 48000 Hz: cutoff 180, peak 180.176, resonance gain 18.2464\nAcid peak 48000 Hz: cutoff 800, peak 807.129, resonance gain 16.5293\nAcid peak 48000 Hz: cutoff 3200, peak 3221.19, resonance gain 16.7298\nAcid peak 96000 Hz: cutoff 180, peak 178.711, resonance gain 28.6376\nAcid peak 96000 Hz: cutoff 800, peak 805.664, resonance gain 16.5344\nAcid peak 96000 Hz: cutoff 3200, peak 3228.52, resonance gain 16.6321\nLiquid Chronicle sweep centroid 231.819 -> 202.255, high-band 5.28403e-05 -> 0.00976627\nSquare Serum sweep centroid 150.421 -> 243.562, high-band 6.04229e-05 -> 0.014867\nPulse Corrosion sweep centroid 130.213 -> 244.568, high-band 1.85147e-06 -> 0.0150853\nResonant Wire sweep centroid 266.731 -> 181.472, high-band 0.000190672 -> 0.00394354\nSquelch Reactor sweep centroid 263.065 -> 202.556, high-band 0.000217352 -> 0.00874712\nBiting Cathode sweep centroid 151.942 -> 212.639, high-band 4.17922e-05 -> 0.00962714\nDeep Silver Acid sweep centroid 140.496 -> 201.694, high-band 3.29244e-07 -> 0.00864374\nGlass Acid sweep centroid 249.614 -> 292.548, high-band 3.64811e-05 -> 0.018406\nHardline 303 sweep centroid 224.012 -> 189.886, high-band 0.000302825 -> 0.0045003\nVelvet Slide sweep centroid 154.166 -> 257.643, high-band 3.49762e-06 -> 0.015044\nStandard-range compatibility against 0.6.3: maximum sample difference 0\nQuiet-note THD power at same Drive/Input: standard 0.000626406, HOT 0.0252677\nLow-level sine THD power: legacy 2.86105e-06, driven 0.0434416\nMatched-power alias fraction: plain 0.0959088, HQ 0.00484487\nHOT alias fraction: plain 0.0991019, HQ 0.00485334\nAcid: low-level saturation, HQ alias reduction and all driven modes passed\n"
+    },
+    {
+      "name": "SpaceInfinityCreativeWorkflow",
+      "exit": 0,
+      "seconds": 3.31,
+      "output": "Creative workflow: 20 distortion modes/filter positions, dry mix, DC, output mute, factory backups/ZIP, hybrid and metadata passed\n"
+    },
+    {
+      "name": "SpaceInfinityUsability",
+      "exit": 0,
+      "seconds": 4.49,
+      "output": "Mode deltas 0 / 10652.9\nLevel Match fresh-note energy ratio 1.00201\nFilter-open energy ratios: natural 2.44558, matched 1.00498\nSpring wheel, bass drag/drop, duplicate removal, modes, level match and gate timings passed\n"
+    },
+    {
+      "name": "SpaceInfinitySmoke",
+      "exit": 0,
+      "seconds": 30.59,
+      "output": "Init peak 0.261212\nTunnel Knock peak 0.727477\nReptile Rubber peak 0.623296\nGate Impact peak 0.733364\nYellow Reactor peak 0.928932\nOcean Hammer peak 0.719439\nDistrict Vowel peak 0.889901\nRazor Offbeat peak 0.689128\nSteel Bounce peak 0.928089\nVelvet Punch peak 0.354553\nOctane Kickback peak 0.564561\nPower Fifth peak 0.869046\nFoundry Bite peak 0.927868\nCathedral Thud peak 0.382783\nAcid Anchor peak 0.759864\nWarm Concrete peak 0.251608\nSine Foundation peak 0.409353\nTriangle Pressure peak 0.329322\nFiltered Pulse Sub peak 0.601557\nVelvet FM Sub peak 0.580286\nOctave Undertow peak 0.476713\nSixteenth Engine peak 0.608933\nBinary Runner peak 0.405279\nFM Rail peak 0.630173\nReed Motor peak 0.567967\nRounded Momentum peak 0.3966\nVocal Runner peak 0.529147\nNeedle Motion peak 0.928745\nSync Conveyor peak 0.685828\nTriangle Circuit peak 0.231256\nOctave Rotor peak 0.345478\nFifth Locomotion peak 0.90671\nMetal Pursuit peak 0.927632\nDrawbar Roller peak 0.738647\nAcid Tread peak 0.913079\nDark Flywheel peak 0.29758\nAzure Ascension peak 0.194293\nGilded Flight peak 0.37373\nNorthern Horizon peak 0.180387\nUniversal Flame peak 0.241311\nBlanche Skyline peak 0.222113\nSolar Promise peak 0.376157\nFrost Anthem peak 0.299841\nAngel Alloy peak 0.181317\nSilver Alone peak 0.204397\nDesert Blade peak 0.348019\nReptile Signal peak 0.419936\nIguana Chrome peak 0.242058\nKomodo Breath peak 0.146196\nProxima Horn peak 0.198957\nBaguette Voltage peak 0.168484\nOrbital Steel peak 0.236771\nIon Wire peak 0.315208\nOcean Descent peak 0.186979\nRainbow Pressure peak 0.220679\nEarthbound Razor peak 0.203471\nVirtual Voltage peak 0.290295\nPower District peak 0.225397\nRage Vector peak 0.169133\nSaucer Alloy peak 0.26575\nEscape Velocity peak 0.132623\nYellow Cathode peak 0.238983\nEnergetic Fifth peak 0.279959\nMetronomic Edge peak 0.254684\nBlue Wonder peak 0.108447\nNever Over peak 0.236184\nGlass Meridian peak 0.524382\nPearl Harbour peak 0.381993\nEmerald Chime peak 0.24755\nSilk Pizzicato peak 0.243227\nMallet Moon peak 0.259124\nBalearic Nylon peak 0.529951\nNeon Compass peak 0.75286\nPearl Clavicle peak 0.409893\nVowel Snow peak 0.602842\nNeedle Arc peak 0.519523\nTwilight Meow peak 0.736572\nNineties Drawbar peak 0.530296\nQuartz Horizon peak 0.786714\nRibbon Pulse peak 0.713675\nIce Drops peak 0.469195\nCopper Strings peak 0.391304\nPrism Fold peak 0.523889\nDeep Thistle peak 0.672581\nCathedral Tear peak 0.138657\nCrystal Relay peak 0.643665\nSkywave Vista peak 0.127605\nPolar Choir peak 0.097295\nGranular Stardust peak 0.0659322\nAether Wide peak 0.149363\nOoh Dawn peak 0.140893\nSpiral Strings peak 0.0305043\nCrystalline Heaven peak 0.130827\nFifth Heaven peak 0.0701695\nAurora Silk peak 0.166784\nDream Vapor peak 0.038312\nObsidian Choir peak 0.153688\nMidnight Formant peak 0.0784474\nGhost Chamber peak 0.410586\nReverse Nebula peak 0.0627489\nShadow Bow peak 0.0592171\nIron Cathedral peak 0.13216\nSubmerged Halo peak 0.0940592\nDusk Circuit peak 0.117834\nEclipse Air peak 0.0975278\nNocturne Machine peak 0.129132\nAdagio Chamber peak 0.069977\nFestival Arco peak 0.0686736\nVelvet Celli peak 0.263981\nCathedral Arco peak 0.087816\nStaccato Voltage peak 0.245939\nPizzicato Signal peak 0.222704\nTrembling Skyline peak 0.227705\nJP String Anthem peak 0.183113\nSolina Silver peak 0.242914\nNoir Ensemble peak 0.210454\nIvory Dreamline peak 0.26261\nRave Hammer Piano peak 0.451779\nSunlit Grand peak 0.432326\nCrystal Dream Keys peak 0.247331\nDetroit Silver Keys peak 0.370502\nAzure Ladder peak 0.32836\nPolar Cascade peak 0.359666\nSilk Pendulum peak 0.506589\nGlass Triplets peak 0.511473\nIvory Orbit peak 0.763267\nNeon Steps peak 0.280527\nMarimba Constellation peak 0.276472\nChoir Spiral peak 0.636254\nPrism Random peak 0.687198\nPizzicato Conductor peak 0.412535\nTunnel Transmission peak 0.29378\nReptile Circuit peak 0.69431\nYellow Sequence peak 0.690889\nLunar Pizzicato peak 0.834022\nLiquid Voltage peak 0.730597\nFoundry Pulse peak 0.708499\nEmerald Relay peak 0.687199\nNight Train peak 0.749192\nVelvet Clockwork peak 0.641439\nStarfall Dialogue peak 0.181194\nCathedral Strike peak 0.711358\nIron Tenor peak 0.494463\nBasement Ah peak 0.261188\nSoprano Blade peak 0.815979\nOoh Colossus peak 0.433087\nMonastery Impact peak 0.483591\nSilver Vowel peak 0.298873\nGranitic Oh peak 0.571802\nRave Congregation peak 0.524255\nVocal Circuit peak 0.703653\nLiquid Chronicle peak 0.335623\nSquare Serum peak 0.198393\nPulse Corrosion peak 0.483859\nResonant Wire peak 0.310887\nSquelch Reactor peak 0.327002\nBiting Cathode peak 0.396024\nDeep Silver Acid peak 0.370973\nGlass Acid peak 0.347038\nHardline 303 peak 0.246685\nVelvet Slide peak 0.438028\nFactory peaks 0.0305043 to 0.928932\nExtended engine audio, assets/state, arp MIDI and oscillator navigation passed\nPreset save/load/replace/rename/delete/order/restore, cross-instance conflict and analogue recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityHardwareUI",
+      "exit": 0,
+      "seconds": 9.24,
+      "output": "Native hardware editor: Main/FX/Gate screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels\n"
+    },
+    {
+      "name": "SpaceInfinityPresetManagement",
+      "exit": 0,
+      "seconds": 2.5,
+      "output": "Preset save/load/replace/rename/delete/order/restore, cross-instance conflict and analogue recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityExtendedSmoke",
+      "exit": 0,
+      "seconds": 2.26,
+      "output": "Extended engine audio, assets/state, arp MIDI and oscillator navigation passed\n"
+    },
+    {
+      "name": "SpaceInfinityAnalogueExpansion",
+      "exit": 0,
+      "seconds": 13.11,
+      "output": "Analogue Lab calibrated/Studio matched-level waveform correlation 0.965352\nHigh saw alias fraction 0.0100653 -> 0.000125383\nAnalogue expansion: hold/curves, zero-colour bypass, VCA audio, stability/silence, all six stereo filters/four source pans, interactive envelopes, modulation targets and old/new recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityOscillatorWorkflow",
+      "exit": 0,
+      "seconds": 1.38,
+      "output": "Acid 31 energy 171.222 morph delta 8.02553 DC sum 2.50864e-05\nAcid 32 energy 484.667 morph delta 9.2086 DC sum -3.76114e-05\nAcid 33 energy 35.7258 morph delta 71.9315 DC sum -2.80832e-07\nAcid 34 energy 177.955 morph delta 6.88234 DC sum 7.95776e-06\nAcid 35 energy 410.567 morph delta 22.1052 DC sum 3.84535e-05\nAcid 36 energy 426.025 morph delta 29.0079 DC sum -5.29825e-05\nOscillators/macros: five unison modes, blend centres, stacks, six acid families, frame morphing, sixteen destinations per source, UI, recall and maximum stack stability passed\n"
+    },
+    {
+      "name": "SpaceInfinityPitchTravel",
+      "exit": 0,
+      "seconds": 3.39,
+      "output": "Keyboard native window 499 -143 1000 760 key 267.905, 56 screen 960, 600\nPitch travel: bottom-left placement, independent stops, centred spring return, recall, host/MIDI bounds, held-wheel rescaling and playable keyboard passed\n"
+    },
+    {
+      "name": "SpaceInfinityChorusMelt",
+      "exit": 0,
+      "seconds": 3.25,
+      "output": "Peak safety 44100 Hz: 4x peak 0.937419, recovered level 0.999947\nPeak safety 48000 Hz: 4x peak 0.937316, recovered level 0.999943\nPeak safety 96000 Hz: 4x peak 0.937154, recovered level 0.999886\nDimension 0 side/mid 0.360842, bass level 1.04377\nDimension 1 side/mid 0.283825, bass level 1.00536\nDimension 2 side/mid 0.37483, bass level 0.960719\nDimension 3 side/mid 0.371609, bass level 0.921807\nDimension/Melt: stereo/mono/bass, tone, sample-rate stability, dry bypass, shared harmonics, one/two-oscillator audio, UI and recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityModulationWorkflow",
+      "exit": 0,
+      "seconds": 2.2,
+      "output": "Modulation workflow: amp/LFO drag assignment, selected ring/fine/numeric amounts, base isolation, live hold/decay, LFO edits, 16-slot recall and actual amp audio passed\n"
+    },
+    {
+      "name": "SpaceInfinityNoiseModes",
+      "exit": 0,
+      "seconds": 8.24,
+      "output": "Noise: repeatable White/Dark/Bright bursts, advancing Free stream, legacy recall and compact UI passed\n"
+    },
+    {
+      "name": "SpaceInfinityDualLFO",
+      "exit": 0,
+      "seconds": 2.33,
+      "output": "Dual LFO: visible independent graphs at four sizes, free points/bends, audio routing, phase/direction/delay/rise/smoothing and recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityRhythmWorkflow",
+      "exit": 0,
+      "seconds": 4.02,
+      "output": "De-click 0 max delta 0.0697223 -> 0.00106644\nDe-click 1 max delta 0.0662589 -> 0.00116069\nDe-click 2 max delta 0.0928388 -> 0.000580542\nRhythm workflow: curve editing/timing, fifteen presets, MIDI, bass-only gating, sequencer removed, modulation amounts, recall and measured click reduction passed\n"
+    },
+    {
+      "name": "SpaceInfinityWorkflow",
+      "exit": 0,
+      "seconds": 4.1,
+      "output": "Workflow: wet EQ response/dry isolation, flanger stability, oscillator gains, routing, sub, FX gain/meter/clipping, fine time entry and state compatibility passed\n"
+    },
+    {
+      "name": "SpaceInfinityStudioSmoke",
+      "exit": 0,
+      "seconds": 2.91,
+      "output": "Studio screenshots complete; checking editor/popup teardown\nEditor and popup released; closing processor instances\nStudio dynamics, delay modes/timing, frequency-selective gate, 15 patterns, external detector, EQ slopes, minimum phase, sampler/IR waveforms and embedded state passed\n"
+    },
+    {
+      "name": "SpaceInfinityGrooveBank",
+      "exit": 0,
+      "seconds": 37.8,
+      "output": "1 Tunnel Knock: peak 0.919964, RMS 0.0945752, generated 0\n2 Reptile Rubber: peak 0.701728, RMS 0.117231, generated 0\n3 Gate Impact: peak 0.847987, RMS 0.125114, generated 0\n4 Yellow Reactor: peak 0.911216, RMS 0.0902216, generated 0\n5 Ocean Hammer: peak 0.842325, RMS 0.115501, generated 0\n6 District Vowel: peak 0.920324, RMS 0.107232, generated 0\n7 Razor Offbeat: peak 0.698307, RMS 0.111246, generated 0\n8 Steel Bounce: peak 0.924427, RMS 0.0840248, generated 0\n9 Velvet Punch: peak 0.359607, RMS 0.112286, generated 0\n10 Octane Kickback: peak 0.595431, RMS 0.115947, generated 0\n11 Power Fifth: peak 0.916475, RMS 0.0595801, generated 0\n12 Foundry Bite: peak 0.924988, RMS 0.0957467, generated 0\n13 Cathedral Thud: peak 0.391409, RMS 0.0631605, generated 0\n14 Acid Anchor: peak 0.736822, RMS 0.0966244, generated 0\n15 Warm Concrete: peak 0.273207, RMS 0.0699775, generated 0\n16 Sine Foundation: peak 0.385462, RMS 0.156622, generated 0\n17 Triangle Pressure: peak 0.274683, RMS 0.0936149, generated 0\n18 Filtered Pulse Sub: peak 0.65384, RMS 0.146451, generated 0\n19 Velvet FM Sub: peak 0.573516, RMS 0.0987798, generated 0\n20 Octave Undertow: peak 0.462131, RMS 0.153749, generated 0\n21 Sixteenth Engine: peak 0.776026, RMS 0.0620099, generated 0\n22 Binary Runner: peak 0.467359, RMS 0.0680362, generated 0\n23 FM Rail: peak 0.760983, RMS 0.105731, generated 0\n24 Reed Motor: peak 0.637697, RMS 0.103844, generated 0\n25 Rounded Momentum: peak 0.484619, RMS 0.109942, generated 0\n26 Vocal Runner: peak 0.549421, RMS 0.0662411, generated 0\n27 Needle Motion: peak 0.913333, RMS 0.10819, generated 0\n28 Sync Conveyor: peak 0.786127, RMS 0.109939, generated 0\n29 Triangle Circuit: peak 0.235188, RMS 0.0651662, generated 0\n30 Octave Rotor: peak 0.394572, RMS 0.0659639, generated 0\n31 Fifth Locomotion: peak 0.923858, RMS 0.0736664, generated 0\n32 Metal Pursuit: peak 0.924154, RMS 0.0637944, generated 0\n33 Drawbar Roller: peak 0.804596, RMS 0.109164, generated 0\n34 Acid Tread: peak 0.897032, RMS 0.0810274, generated 0\n35 Dark Flywheel: peak 0.318548, RMS 0.0669328, generated 0\n121 Azure Ladder: peak 0.741238, RMS 0.0452254, generated 0\n126 Neon Steps: peak 0.737764, RMS 0.0428165, generated 0\n131 Tunnel Transmission: peak 0.325251, RMS 0.0295126, generated 0\n140 Starfall Dialogue: peak 0.320588, RMS 0.0282109, generated 0\n151 Liquid Chronicle: peak 0.431638, RMS 0.0909579, generated 0\n152 Square Serum: peak 0.236136, RMS 0.0538727, generated 0\n153 Pulse Corrosion: peak 0.461128, RMS 0.112829, generated 0\n154 Resonant Wire: peak 0.367526, RMS 0.0863412, generated 0\n155 Squelch Reactor: peak 0.44548, RMS 0.093959, generated 0\n156 Biting Cathode: peak 0.486056, RMS 0.0995078, generated 0\n157 Deep Silver Acid: peak 0.478532, RMS 0.0922486, generated 0\n158 Glass Acid: peak 0.455745, RMS 0.0897728, generated 0\n159 Hardline 303: peak 0.322534, RMS 0.0530564, generated 0\n160 Velvet Slide: peak 0.515269, RMS 0.103948, generated 0\nTrance bank: requested counts, playable output, MIDI behaviour and grain recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityLeads",
+      "exit": 0,
+      "seconds": 8.38,
+      "output": "MIDI wheel / coarse tuning / bipolar pitch: 493.75 / 2637.5 / 505.435 -> 383.152\nGlide output pitch: 468.75 -> 881.25 Hz\nReplacement leads: repeated output, headroom, previews and recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityAirwavePad",
+      "exit": 0,
+      "seconds": 257.69,
+      "output": "36 Azure Ascension: peak 0.406403, RMS 0.0824299, generated 0\n37 Gilded Flight: peak 0.779221, RMS 0.145408, generated 0\n38 Northern Horizon: peak 0.711081, RMS 0.16199, generated 0\n39 Universal Flame: peak 0.71812, RMS 0.154466, generated 0\n40 Blanche Skyline: peak 0.416959, RMS 0.0925819, generated 0\n41 Solar Promise: peak 0.701529, RMS 0.135536, generated 0\n42 Frost Anthem: peak 0.781235, RMS 0.14734, generated 0\n43 Angel Alloy: peak 0.544005, RMS 0.0973394, generated 0\n44 Silver Alone: peak 0.195379, RMS 0.0468604, generated 0\n45 Desert Blade: peak 0.317374, RMS 0.0894264, generated 0\n46 Reptile Signal: peak 0.401274, RMS 0.0861483, generated 0\n47 Iguana Chrome: peak 0.286203, RMS 0.0883877, generated 0\n48 Komodo Breath: peak 0.174348, RMS 0.0493517, generated 0\n49 Proxima Horn: peak 0.255999, RMS 0.074274, generated 0\n50 Baguette Voltage: peak 0.171959, RMS 0.0496732, generated 0\n51 Orbital Steel: peak 0.324184, RMS 0.0848386, generated 0\n52 Ion Wire: peak 0.739978, RMS 0.140404, generated 0\n53 Ocean Descent: peak 0.27856, RMS 0.07273, generated 0\n54 Rainbow Pressure: peak 0.256291, RMS 0.0753309, generated 0\n55 Earthbound Razor: peak 0.221116, RMS 0.0484432, generated 0\n56 Virtual Voltage: peak 0.320557, RMS 0.0724631, generated 0\n57 Power District: peak 0.221765, RMS 0.0714015, generated 0\n58 Rage Vector: peak 0.221113, RMS 0.0479944, generated 0\n59 Saucer Alloy: peak 0.277227, RMS 0.0777114, generated 0\n60 Escape Velocity: peak 0.200336, RMS 0.0600407, generated 0\n61 Yellow Cathode: peak 0.234602, RMS 0.0629202, generated 0\n62 Energetic Fifth: peak 0.311299, RMS 0.0721913, generated 0\n63 Metronomic Edge: peak 0.319132, RMS 0.0827327, generated 0\n64 Blue Wonder: peak 0.143598, RMS 0.0427282, generated 0\n65 Never Over: peak 0.24423, RMS 0.0674593, generated 0\n66 Glass Meridian: peak 0.929543, RMS 0.192543, generated 0\n67 Pearl Harbour: peak 0.929295, RMS 0.163209, generated 0\n68 Emerald Chime: peak 0.929577, RMS 0.132942, generated 0\n69 Silk Pizzicato: peak 0.54133, RMS 0.038696, generated 0\n70 Mallet Moon: peak 0.928534, RMS 0.108312, generated 0\n71 Balearic Nylon: peak 0.927281, RMS 0.0918573, generated 0\n72 Neon Compass: peak 0.930664, RMS 0.121987, generated 0\n73 Pearl Clavicle: peak 0.929567, RMS 0.0865339, generated 0\n74 Vowel Snow: peak 0.928817, RMS 0.186626, generated 0\n75 Needle Arc: peak 0.928566, RMS 0.136442, generated 0\n76 Twilight Meow: peak 0.869264, RMS 0.112405, generated 0\n77 Nineties Drawbar: peak 0.929076, RMS 0.142459, generated 0\n78 Quartz Horizon: peak 0.929915, RMS 0.172389, generated 0\n79 Ribbon Pulse: peak 0.930049, RMS 0.173176, generated 0\n80 Ice Drops: peak 0.92948, RMS 0.223393, generated 0\n81 Copper Strings: peak 0.637733, RMS 0.0829225, generated 0\n82 Prism Fold: peak 0.92952, RMS 0.180062, generated 0\n83 Deep Thistle: peak 0.882263, RMS 0.0973138, generated 0\n84 Cathedral Tear: peak 0.929111, RMS 0.15185, generated 0\n85 Crystal Relay: peak 0.930015, RMS 0.153226, generated 0\n86 Skywave Vista: peak 0.509591, RMS 0.101851, generated 0\n87 Polar Choir: peak 0.793498, RMS 0.151351, generated 0\n88 Granular Stardust: peak 0.855664, RMS 0.182481, generated 0\n89 Aether Wide: peak 0.409936, RMS 0.104515, generated 0\n90 Ooh Dawn: peak 0.900178, RMS 0.197108, generated 0\n91 Spiral Strings: peak 0.392862, RMS 0.0837832, generated 0\n92 Crystalline Heaven: peak 0.671271, RMS 0.193307, generated 0\n93 Fifth Heaven: peak 0.650765, RMS 0.185665, generated 0\n94 Aurora Silk: peak 0.722066, RMS 0.17968, generated 0\n95 Dream Vapor: peak 0.455537, RMS 0.117119, generated 0\n96 Obsidian Choir: peak 0.740926, RMS 0.173726, generated 0\n97 Midnight Formant: peak 0.929486, RMS 0.206181, generated 0\n98 Ghost Chamber: peak 0.929074, RMS 0.253308, generated 0\n99 Reverse Nebula: peak 0.750139, RMS 0.107301, generated 0\n100 Shadow Bow: peak 0.566325, RMS 0.13829, generated 0\n101 Iron Cathedral: peak 0.925108, RMS 0.295661, generated 0\n102 Submerged Halo: peak 0.779031, RMS 0.174141, generated 0\n103 Dusk Circuit: peak 0.744062, RMS 0.181707, generated 0\n104 Eclipse Air: peak 0.928661, RMS 0.168408, generated 0\n105 Nocturne Machine: peak 0.816942, RMS 0.185735, generated 0\n106 Adagio Chamber: peak 0.289942, RMS 0.0551297, generated 0\n107 Festival Arco: peak 0.310918, RMS 0.0522591, generated 0\n108 Velvet Celli: peak 0.357974, RMS 0.0822909, generated 0\n109 Cathedral Arco: peak 0.465945, RMS 0.0914099, generated 0\n110 Staccato Voltage: peak 0.786031, RMS 0.0912268, generated 0\n111 Pizzicato Signal: peak 0.434405, RMS 0.0421001, generated 0\n112 Trembling Skyline: peak 0.618407, RMS 0.116038, generated 0\n113 JP String Anthem: peak 0.376189, RMS 0.0901797, generated 0\n114 Solina Silver: peak 0.515022, RMS 0.135762, generated 0\n115 Noir Ensemble: peak 0.550682, RMS 0.161197, generated 0\n116 Ivory Dreamline: peak 0.536321, RMS 0.0716979, generated 0\n117 Rave Hammer Piano: peak 0.650866, RMS 0.112324, generated 0\n118 Sunlit Grand: peak 0.926338, RMS 0.0914043, generated 0\n119 Crystal Dream Keys: peak 0.434091, RMS 0.101423, generated 0\n120 Detroit Silver Keys: peak 0.603336, RMS 0.0464841, generated 0\n122 Polar Cascade: peak 0.929356, RMS 0.136677, generated 0\n123 Silk Pendulum: peak 0.931616, RMS 0.0938623, generated 0\n124 Glass Triplets: peak 0.92977, RMS 0.111922, generated 0\n125 Ivory Orbit: peak 0.930306, RMS 0.0855648, generated 0\n127 Marimba Constellation: peak 0.929503, RMS 0.155985, generated 0\n128 Choir Spiral: peak 0.929669, RMS 0.175147, generated 0\n129 Prism Random: peak 0.929832, RMS 0.138228, generated 0\n130 Pizzicato Conductor: peak 0.888145, RMS 0.0791167, generated 0\n132 Reptile Circuit: peak 0.821249, RMS 0.0928945, generated 0\n133 Yellow Sequence: peak 0.926085, RMS 0.080665, generated 0\n134 Lunar Pizzicato: peak 0.930504, RMS 0.0918174, generated 0\n135 Liquid Voltage: peak 0.880255, RMS 0.07502, generated 0\n136 Foundry Pulse: peak 0.929502, RMS 0.081592, generated 0\n137 Emerald Relay: peak 0.861758, RMS 0.0857701, generated 0\n138 Night Train: peak 0.800787, RMS 0.0823468, generated 0\n139 Velvet Clockwork: peak 0.922944, RMS 0.0800624, generated 0\n141 Cathedral Strike: peak 0.881557, RMS 0.0541727, generated 0\n142 Iron Tenor: peak 0.66559, RMS 0.0918512, generated 0\n143 Basement Ah: peak 0.455891, RMS 0.0585194, generated 0\n144 Soprano Blade: peak 0.930634, RMS 0.110415, generated 0\n145 Ooh Colossus: peak 0.526784, RMS 0.05904, generated 0\n146 Monastery Impact: peak 0.899448, RMS 0.0903725, generated 0\n147 Silver Vowel: peak 0.928734, RMS 0.1097, generated 0\n148 Granitic Oh: peak 0.91646, RMS 0.0794738, generated 0\n149 Rave Congregation: peak 0.696427, RMS 0.054032, generated 0\n150 Vocal Circuit: peak 0.915907, RMS 0.0427775, generated 0\nAzure Ascension 24-note energy ratio 1.0581\nSaucer Alloy 24-note energy ratio 1\nSilver Alone 24-note energy ratio 0.999643\nIvory Dreamline 24-note energy ratio 1\nCathedral Strike 24-note energy ratio 1\nSkywave Vista 24-note energy ratio 0.93861\nTrance bank: requested counts, playable output, MIDI behaviour and grain recall passed\n"
+    },
+    {
+      "name": "SpaceInfinityAnalogueProbe",
+      "exit": 0,
+      "seconds": 0.09,
+      "output": "Analogue filter sweep passed; maximum sample 1.15014\n"
+    }
+  ],
+  "limits": "Native Linux checks and actual component captures. No Windows installer was produced or tested.",
+  "additional_sharp_knob_checks": "Test project /workspace/work/native-design/native-vst3/build-linux\n    Start 13: SpaceInfinityHardwareUI\n1/3 Test #13: SpaceInfinityHardwareUI ..........   Passed    5.79 sec\n    Start 18: SpaceInfinityPitchTravel\n2/3 Test #18: SpaceInfinityPitchTravel .........   Passed    1.84 sec\n    Start 23: SpaceInfinityRhythmWorkflow\n3/3 Test #23: SpaceInfinityRhythmWorkflow ......   Passed    2.11 sec\n\n100% tests passed out of 3\n\nTotal Test time (real) =   9.74 sec\n",
+  "additional_final_sampler_and_ui_checks": "Test project /workspace/work/native-design/native-vst3/build-linux\n    Start  3: SpaceInfinitySamplerHybrid\n1/2 Test  #3: SpaceInfinitySamplerHybrid .......   Passed    9.15 sec\n    Start 13: SpaceInfinityHardwareUI\n2/2 Test #13: SpaceInfinityHardwareUI ..........   Passed    5.04 sec\n\n100% tests passed out of 2\n\nTotal Test time (real) =  14.19 sec\n"
+}

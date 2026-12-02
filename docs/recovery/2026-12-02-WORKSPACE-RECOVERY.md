@@ -132,3 +132,32 @@ executable. /tmp/infinity-stable-checks.log and
 /tmp/infinity-stable-results.json track these 29 checks. The earlier concurrent
 ctest BAD_COMMANDs were a relink timing problem, not test passes. Rerun failures
 and latest native UI checks as needed. Installer/release remains ON HOLD.
+
+
+## Final native audit and latest UI fixes
+
+All 300 final native source states and 600 phrase/stress scenes have now been
+rendered and verify.py passes. Eight factory acid trims were refined against
+final measured output, rebuilt and rendered again without runtime overrides.
+Lunar Pizzicato is a documented headroom/predictor exception, not an output
+failure: final -22.19 LUFS, pre-safety .955, 4x true peak .928. The unity-gain
+reference used limiting, so its -25.65 LUFS prediction was nonlinear. The audit
+allows such a prediction warning only when actual transient headroom is
+exhausted; actual clipping, finite-value, audibility and source checks remain.
+See docs/audit/STUDIO_OVERHAUL_20261202_COMPLETED.md and VERIFICATION.json.
+
+The full immutable-binary regression run passed 29/29. Factory InstalledBank
+and AcidDrive passed again after the eight trim refinements. UI/wheel/gate
+checks passed after the cyan change, then after the new sharp vector knobs.
+The current final sampler tests add immediate OFF/ON panel changes and a real
+hit test on the sample gain control to prevent covered-but-visible controls.
+Current sampler + B screenshots force the Main-page refresh and assert the
+Granular panel is hidden. Source controls now have one visibility authority.
+Final images are in /workspace/Infinity-final-sections and the repository's
+cyan previews directory. Installer/release remains on hold.
+
+Do not rerun levels.py against old unity captures without fresh native renders:
+the final cutoff-link repair changes the acid response. Preserve the current
+PLAN and FINAL_ACID_LEVELS audit files and the Original backups. All final
+measurement JSONs and authoring binaries remain in the workspace. UI-only
+changes made after the final audio renders do not change their DSP results.

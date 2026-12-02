@@ -35,7 +35,7 @@ inline int render(const juce::File& folder){
     for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="WARP"){b->onClick();settle();if(auto* warp=named(*editor,"Oscillator 1 warp settings"))if(!capture(*warp,folder,"47_Warp_Settings",2))return 212;break;}
     if(auto* host=dynamic_cast<PopupHost*>(editor.get()))host->dismissPopupsFor(nullptr);
     set("source",27);set("sampleLoop",1);set("sampleCloudMix",.25f);sound();if(!capture(*editor,folder,"05_Sampler_and_Granular"))return 207;
-    set("sampleOscEnabled",1);set("osc2Enabled",1);sound();if(!capture(*editor,folder,"06_Sampler_with_Oscillator"))return 208;
+    set("sampleOscEnabled",1);set("osc2Enabled",1);sound();page("MAIN","");if(auto* c=named(*editor,"Granular blend controls"))if(c->isVisible())return 213;if(!capture(*editor,folder,"06_Sampler_with_Oscillator"))return 208;
     folder.getChildFile("README.txt").replaceWithText("SPACE INFINITY — section pictures\nActual native component captures, 2 December 2026.\nRestored local UI: silver controls, charcoal panels, cyan signals and reconstructed no-loop vector wordmark.\nThese are pictures of an unreleased working version, not a Windows installer.\n01–06: pages (no sequencer); 10–13: engine panels; 20–27: individual effects; 40–44: main-page details.\nPreset/dynamics values in these images are demonstration settings.\n");
     std::cout<<"Captured section pictures into "<<folder.getFullPathName()<<std::endl;return 0;
 }
