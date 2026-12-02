@@ -1,0 +1,25 @@
+# SPACE INFINITY 0.9.5 — Windows x64
+
+1. Extract the whole ZIP.
+2. Close FL Studio and other plugin hosts.
+3. Run SPACE_INFINITY_0.9.5_Windows_x64_Setup.exe.
+4. Reopen your DAW and rescan plugins if needed.
+
+The installer places SPACE INFINITY.vst3 in the standard Windows VST3 folder.
+All 300 factory sounds and their samples load automatically; no bank import is
+needed. Extra bank ZIPs in this folder are optional backups.
+
+Noise and Sub are on MAIN, below FILTER ENV in the right-hand column. LAB opens
+the three-control Analogue Lab. For a sample plus synth, enable + OSC B above
+the sample waveform; GRAINS opens its granular controls. The sub requires that
+oscillator layer when using a sample. Pitch wheel limits are independently
+adjustable up to +24/-24 semitones, and the wheel springs back to zero.
+
+Preset arrows follow the saved/manual order. Your own saved or edited presets
+are retained. Save important personal presets before any plugin update.
+The sequencer has been removed; play your own MIDI patterns. The audio gate is
+separate and includes trance-gate and sidechain curves with band selection.
+
+This is a test release. Windows build, native tests, install/uninstall and
+archive integrity are checked before publication. Please test it in FL Studio;
+those checks do not establish compatibility with every host or project.

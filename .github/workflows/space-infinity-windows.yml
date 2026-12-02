@@ -37,7 +37,11 @@ jobs:
       - name: Build and package
         run: .\scripts\package-windows.ps1
       - name: Verify factory bank, state and editor
-        run: ctest --test-dir native-vst3/build -C Release --output-on-failure --stop-on-failure
+        run: |
+          $output = & ctest --test-dir native-vst3/build -C Release --output-on-failure --stop-on-failure 2>&1
+          $code = $LASTEXITCODE
+          $output | Tee-Object -FilePath release/audit/WINDOWS_095_NATIVE_TESTS.txt
+          if ($code -ne 0) { throw "Native Windows tests failed: $code" }
       - name: Verify preset-edit ZIP importer
         run: python scripts/tests/test_factory_edits.py
       - name: Verify installer and VST3 archive
@@ -60,7 +64,7 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_release }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: .\scripts\publish-windows-release.ps1
+        run: .\scripts\publish-current-windows.ps1
       - name: Optional installer artifact
         uses: actions/upload-artifact@v4
         continue-on-error: true

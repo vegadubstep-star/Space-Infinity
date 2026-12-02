@@ -26,18 +26,26 @@ try {
     }
 } finally { $reader.Dispose() }
 
+$project = Get-Content (Join-Path $ProjectRoot 'native-vst3/CMakeLists.txt') -Raw
+if ($project -notmatch 'project\(SpaceInfinity VERSION ([0-9]+\.[0-9]+\.[0-9]+)') { throw 'Missing project version.' }
+$version = $Matches[1]
 $release = Join-Path $ProjectRoot "release"
 New-Item -ItemType Directory -Path $release -Force | Out-Null
 $definition = Join-Path $ProjectRoot "installer\SpaceInfinity.iss"
 & $InnoCompiler "/DVst3Bundle=$bundle" "/DReleaseDir=$release" $definition
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
-$setup = Join-Path $release "SPACE_INFINITY_0.9.4_Windows_x64_Setup.exe"
+$setup = Join-Path $release "SPACE_INFINITY_${version}_Windows_x64_Setup.exe"
 if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "Installer output is missing." }
 
-$archive = Join-Path $release "SPACE_INFINITY_0.9.4_Windows_x64_VST3.zip"
+$archive = Join-Path $release "SPACE_INFINITY_${version}_Windows_x64_VST3.zip"
 Compress-Archive -LiteralPath $bundle -DestinationPath $archive -Force
 Get-FileHash -Algorithm SHA256 -LiteralPath $setup,$archive
 
+
+if ([version]$version -ge [version]'0.9.5') {
+    & (Join-Path $PSScriptRoot 'package-current-windows.ps1') -ReleaseDir $release -Version $version
+    return
+}
 
 foreach ($notice in @("THIRD_PARTY_SAMPLES.md", "SAMPLE_PROVENANCE.json", "CC0-1.0.txt")) {
     Copy-Item -LiteralPath (Join-Path $ProjectRoot "native-vst3/Samples/$notice") -Destination $release -Force

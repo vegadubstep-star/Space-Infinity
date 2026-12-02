@@ -1,0 +1,30 @@
+"""Verify the 0.9.5 delivery using current binaries, banks and evidence."""
+import hashlib,io,json,re,struct,zipfile
+from pathlib import Path
+
+def verify_current(archive):
+    prefix=archive.name.removesuffix('_Installer.zip');version=prefix.removeprefix('SPACE_INFINITY_').removesuffix('_Windows_x64');folder=prefix+'/'
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None
+        def read(name):return z.read(folder+name)
+        def doc(name):return json.loads(read(name).decode('utf-8-sig'))
+        m=doc('DELIVERY_MANIFEST.json');assert m['version']==version and m['active_presets']==300 and re.fullmatch('[0-9a-f]{40}',m['source_commit'])
+        assert len(m['files'])==len(set(m['files'])) and {folder+f for f in m['files']}<=set(z.namelist())
+        assert all(not f.startswith('/') and '..' not in Path(f).parts for f in m['files'])
+        instructions=read('READ_ME_FIRST.md').decode('utf-8-sig');assert version in instructions and 'no bank import' in instructions and 'below FILTER ENV' in instructions
+        setup=read(prefix+'_Setup.exe');assert setup[:2]==b'MZ';assert hashlib.sha256(setup).hexdigest()==read('INSTALLER_SHA256.txt').decode('utf-8-sig').split()[0]
+        pe=struct.unpack_from('<I',setup,0x3c)[0];assert setup[pe:pe+4]==b'PE\0\0'
+        inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');assert inventory['native_version']==version and inventory['parameter_count']==len(inventory['parameters'])==1248
+        ids={p['id'] for p in inventory['parameters']};assert len(ids)==1248
+        assert {'labWarmth','labMovement','labVariation','distFollowCutoff','gateVolSource','gateCutSource','gateResSource','gatePanSource','gateHz','sampleOscEnabled','sampleGain','subWave','noiseMode','pitchUpLimit','pitchDownLimit'}<=ids
+        native=read('audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and '0 tests failed out of 29' in native
+        audit=doc('audit/STUDIO_OVERHAUL_20261202_VERIFICATION.json');assert audit['status']=='passed' and audit['presets_freshly_rendered']==300 and audit['phrase_and_stress_scenes']==600 and not audit['errors']
+        assert audit['maximum_default_true_peak_4x']<1 and audit['maximum_stress_true_peak_4x']<1
+        catalog=doc('audit/INSTALLED_CATALOGUE.json');assert catalog['active_presets']==len(catalog['settings'])==300
+        for name,bank in catalog['banks'].items():
+            data=read(name);digest=hashlib.sha256(data).hexdigest();assert digest==bank['sha256']==audit['bundled_bank_sha256s'][name]==read(name+'.sha256').decode('utf-8-sig').split()[0]
+            with zipfile.ZipFile(io.BytesIO(data)) as inner:
+                assert inner.testzip() is None
+                for p in json.loads(inner.read('Bank.json'))['presets']:assert hashlib.sha256(inner.read(p['file'])).hexdigest()==p['sha256']
+        assert 'SIL OPEN FONT LICENSE' in read('Barlow-OFL.txt').decode()
+    print('Current installer wrapper: Windows tests, 1248 parameters, 300 presets, bank hashes, notices and installer checksum passed')

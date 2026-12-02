@@ -10,6 +10,11 @@ archive = Path(sys.argv[1])
 prefix = archive.name.removesuffix('_Installer.zip')
 version = prefix.removeprefix('SPACE_INFINITY_').removesuffix('_Windows_x64')
 folder = prefix + '/'
+if tuple(map(int, version.split('.'))) >= (0, 9, 5):
+    from test_current_installer_contents import verify_current
+    verify_current(archive)
+    raise SystemExit(0)
+
 required = {'READ_ME_FIRST.md', 'CHARACTER_FILTER_SAMPLER_090_UPDATE.md',
             'SPACE_INFINITY_Lush_Trance_20.zip',
             'SPACE_INFINITY_Lush_Trance_20.zip.sha256',

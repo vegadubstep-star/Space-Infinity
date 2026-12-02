@@ -1,0 +1,28 @@
+param([string]$ReleaseDir, [string]$Version)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$files = @("SPACE_INFINITY_${Version}_Windows_x64_Setup.exe", 'READ_ME_FIRST.md', 'UPDATE_095.md',
+    'THIRD_PARTY_SAMPLES.md', 'SAMPLE_PROVENANCE.json', 'CC0-1.0.txt', 'Barlow-OFL.txt')
+Copy-Item "$root/docs/INSTALL_095.md" "$ReleaseDir/READ_ME_FIRST.md"
+Copy-Item "$root/docs/UPDATE_095.md" "$ReleaseDir/UPDATE_095.md"
+foreach ($name in @('THIRD_PARTY_SAMPLES.md','SAMPLE_PROVENANCE.json','CC0-1.0.txt')) { Copy-Item "$root/native-vst3/Samples/$name" "$ReleaseDir/$name" }
+Copy-Item "$root/native-vst3/Assets/Fonts/OFL.txt" "$ReleaseDir/Barlow-OFL.txt"
+New-Item -ItemType Directory "$ReleaseDir/audit" -Force | Out-Null
+foreach ($name in @('STUDIO_OVERHAUL_20261202_VERIFICATION.json','STUDIO_OVERHAUL_20261202_TESTS.json','STUDIO_OVERHAUL_20261202_COMPLETED.md','NOISE_SUB_FILTER_LAYOUT_20261202.md')) {
+    Copy-Item "$root/docs/audit/$name" "$ReleaseDir/audit/$name"
+    $files += "audit/$name"
+}
+Copy-Item "$root/native-vst3/Presets/Installed094.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
+$files += 'audit/INSTALLED_CATALOGUE.json'
+$smoke = "$root/native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe"
+& $smoke --parameter-inventory "$ReleaseDir/audit/NATIVE_PARAMETER_INVENTORY.json"
+if ($LASTEXITCODE -ne 0) { throw 'Native parameter inventory export failed.' }
+$files += 'audit/NATIVE_PARAMETER_INVENTORY.json'
+foreach ($bank in @(@('Heritage200','SPACE_INFINITY_Heritage_200.zip'),@('Lush20','SPACE_INFINITY_Lush_Trance_20.zip'),@('UserVoices093','SPACE_INFINITY_Orbit_Voices.zip'))) {
+    foreach ($suffix in @('', '.sha256')) { $name=$bank[1]+$suffix; Copy-Item "$root/native-vst3/Presets/$($bank[0])/$name" "$ReleaseDir/$name"; $files += $name }
+}
+$files += 'audit/WINDOWS_095_NATIVE_TESTS.txt'
+$sourceCommit=$env:GITHUB_SHA
+if (-not $sourceCommit) { $sourceCommit=(& git -C $root rev-parse HEAD).Trim(); if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source revision.' } }
+@{ version=$Version; source_commit=$sourceCommit; active_presets=300; files=$files } | ConvertTo-Json -Depth 4 | Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8
+Write-Host "Prepared current $Version delivery; Windows test evidence is added by the workflow."
