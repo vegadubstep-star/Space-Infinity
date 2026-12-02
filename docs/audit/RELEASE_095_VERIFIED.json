@@ -1,0 +1,10 @@
+{
+  "version": "0.9.5",
+  "source_commit": "31de89e22158e74335c86074855c885e3e50fec5",
+  "windows_run": 46995649817,
+  "windows_tests_passed": 29,
+  "published_zip_downloaded_and_verified": true,
+  "installer_contents_check": "passed",
+  "zip_sha256": "658f9f636eaef73eb64d32f8c74f2eaf60042c74f60f8177e7ba5f09a590ccd0",
+  "url": "https://github.com/vegadubstep-star/Space-Infinity/releases/download/v0.9.5/SPACE_INFINITY_0.9.5_Windows_x64_Installer.zip"
+}

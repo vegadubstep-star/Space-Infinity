@@ -200,3 +200,8 @@ Windows 46993504015 passed hardware logo/rendering checks and 23 tests.
 WorkflowSmoke still required the old inline sub layout at 1180x820; updated to
 accept the compact SUB button, whose real popup is covered in PitchTravel.
 CI now completes all tests to report all failures in one run.
+
+DELIVERED: v0.9.5 published from 31de89e; Windows run46995649817 succeeded,
+29/29 native tests and installation verification passed. Published installer ZIP
+downloaded, SHA256 and complete current installer contents check passed locally.
+See docs/audit/RELEASE_095_VERIFIED.json. Final filter graph matches amp size.
