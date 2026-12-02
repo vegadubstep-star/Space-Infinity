@@ -89,7 +89,9 @@ int renderHardwarePreview()
             editor->setSize(size.x,size.y);
             if(juce::String(page)=="MAIN"){
                 auto* filterEnvelope=sectionpreviews::named(*editor,"Filter envelope editor");auto* lfo=sectionpreviews::named(*editor,"LFO 1 editor");
-                if(!filterEnvelope||!lfo||filterEnvelope->getWidth()!=lfo->getWidth()||filterEnvelope->getHeight()!=lfo->getHeight())return 112;
+                if(!filterEnvelope||!lfo||filterEnvelope->getWidth()<lfo->getWidth()||filterEnvelope->getHeight()!=lfo->getHeight())return 112;
+                auto* amount=sectionpreviews::named(*editor,"Filter AMOUNT");if(!amount||amount->getWidth()<48)return 113;
+                auto* ampGraph=sectionpreviews::named(*editor,"Amp envelope graph");auto* filterGraph=sectionpreviews::named(*editor,"Filter envelope graph");if(!ampGraph||!filterGraph||ampGraph->getWidth()!=filterGraph->getWidth()||ampGraph->getHeight()!=filterGraph->getHeight())return 114;
             }
             for(auto* child:editor->getChildren())
                 if(child->isVisible()&&!editor->getLocalBounds().contains(child->getBounds()))return 103;

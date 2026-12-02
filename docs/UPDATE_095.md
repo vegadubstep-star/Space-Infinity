@@ -1,7 +1,7 @@
 # SPACE INFINITY 0.9.5
 
 Cyan metal casing and pitch wheel, sharp silver knobs and charcoal panels.
-Noise and Sub now sit beside the filter envelope in the right-hand filter section on MAIN. The filter envelope matches the LFO panel dimensions. Amp and filter
+Noise and Sub now sit at the bottom of the upper filter section on MAIN. The filter envelope matches the LFO height and uses the full filter-column width, with room for the Amount control. Its visualiser matches the amp display size. Amp and filter
 envelopes show their shapes and values; two LFO editors remain visible.
 
 Analogue Lab is simplified to Warmth, Movement and Variation. Pitch settings

@@ -174,3 +174,13 @@ layer re-enables sub controls. The PitchTravel test's old expectation that sub
 was hidden in sampler mode was updated to this explicit new behaviour.
 No DSP or preset values changed. Final captures /workspace/Infinity-noise-sub-filter.
 Validation log /tmp/infinity-noise-sub-final-tests.log. Release remains on hold.
+
+## Final 0.9.5 filter layout and delivery
+
+User requested delivery, superseding the earlier release hold. Noise and sub
+now sit at the bottom of the upper filter section, with compact popup buttons
+at small sizes. Filter envelope panel retains LFO height and six spaced knobs;
+its visualiser matches the amp visualiser in both dimensions. Five targeted
+native checks passed (HardwareUI, NoiseModes, PitchTravel, ModulationWorkflow,
+SamplerHybrid). Actual captures: /workspace/Infinity-delivery-preview.
+Windows release must be built from this final layout before delivery.

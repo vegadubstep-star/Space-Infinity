@@ -42,3 +42,7 @@ Latest requested sizing update: the filter envelope now copies the LFO panel
 width and height at every tested window size. Noise and sub are in a narrow
 column beside it within the filter section. This supersedes the earlier
 under-envelope row placement described above.
+
+Final 0.9.5 layout supersedes the sidebar variant: noise and sub are at the
+bottom of the upper filter section. The envelope below has LFO height, a
+full-width knob row, and a visualiser matching the amp display. See FILTER_LAYOUT_095.md.

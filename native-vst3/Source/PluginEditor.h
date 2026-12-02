@@ -98,6 +98,8 @@ private:
     juce::ComboBox noiseType,noiseMode;
     juce::Label noiseHeader,noiseLevelLabel;
     juce::Rectangle<int> noiseBounds;
+    bool inlineFilterSources=true;
+    juce::TextButton noiseOpen{"NOISE"},subOpen{"SUB"};
     std::array<ModSlider,4> oscillatorSliders,unisonTone;
     std::array<ModSlider,3> octaveControls;
     // Attachments must be destroyed before the sliders they listen to.

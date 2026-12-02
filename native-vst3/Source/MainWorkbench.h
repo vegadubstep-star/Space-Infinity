@@ -193,13 +193,15 @@ public:
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff171a1d));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}
 };
 class EnvelopePane:public juce::Component,private juce::Timer {
-    SpaceInfinityProcessor& p;bool amp;std::function<void(std::unique_ptr<juce::Component>,juce::Rectangle<int>)> open;EnvelopeView graph;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"};
+    SpaceInfinityProcessor& p;bool amp;std::function<void(std::unique_ptr<juce::Component>,juce::Rectangle<int>)> open;EnvelopeView graph;juce::Point<int> referenceGraphSize;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"};
     std::array<ModSlider,6> knobs;std::array<juce::Label,6> labels;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> longBind,declickBind,levelBind;
     void timerCallback()override{graph.repaint();}
     void showContours(){auto panel=std::make_unique<EnvelopeContourPanel>(p);for(auto* parent=getParentComponent();parent;parent=parent->getParentComponent())if(auto* host=dynamic_cast<PopupHost*>(parent)){host->dismissPopupsFor(this);if(auto* editor=dynamic_cast<juce::AudioProcessorEditor*>(parent)){if(open){open(std::move(panel),editor->getLocalArea(this,contours.getBounds()));return;}juce::CallOutBox::launchAsynchronously(std::move(panel),editor->getLocalArea(this,contours.getBounds()),editor);return;}}}
 public:
+    juce::Point<int> graphSize()const{return {graph.getWidth(),graph.getHeight()};}
+    void matchGraphSize(juce::Point<int> size){if(referenceGraphSize==size)return;referenceGraphSize=size;resized();}
     EnvelopePane(SpaceInfinityProcessor& processor,bool amplitude,std::function<void(std::unique_ptr<juce::Component>,juce::Rectangle<int>)> opener={}):p(processor),amp(amplitude),open(std::move(opener)),graph(p,amp){
         setName(amp?"Amp envelope editor":"Filter envelope editor");graph.setPanelStyle(true);addAndMakeVisible(graph);
         if(amp){source.setButtonText("AMP ENV +");source.setName("Amp envelope modulation source");source.description="INFINITY:ENV:0";source.setTooltip("Drag AMP ENV onto a synth or FX knob; adjust its destination ring to set amount.");addAndMakeVisible(source);}else{title.setText("FILTER ENV",juce::dontSendNotification);title.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));title.setColour(juce::Label::textColourId,HardwareTheme::activeLight());addAndMakeVisible(title);}
@@ -223,8 +225,9 @@ public:
         contours.setBounds(header.removeFromRight(compact?50:62));
         if(compact){levelMatch.setButtonText("MATCH");levelMatch.setBounds(header.removeFromRight(65));title.setBounds(header);}
         else{if(amp)source.setBounds(header.reduced(0,1));else title.setBounds(header);auto options=r.removeFromTop(24);if(amp){longEnv.setBounds(options.removeFromLeft(78));declick.setBounds(options);}else{levelMatch.setButtonText("LEVEL MATCH");levelMatch.setBounds(options.removeFromRight(108));}}
-        const int count=amp?5:6;const bool twoRows=getWidth()<(amp?215:210);const int rows=twoRows?2:1,columns=twoRows?3:count;
-        auto controls=r.removeFromBottom(rows*65);graph.setBounds(r.reduced(0,2));
+        const int count=amp?5:6;const bool twoRows=getWidth()<(amp?215:310);const int rows=twoRows?2:1,columns=twoRows?3:count;
+        auto controls=r.removeFromBottom(rows*65);auto graphArea=r.reduced(0,2);
+        if(!amp&&referenceGraphSize.x>0&&referenceGraphSize.y>0)graphArea=graphArea.withSizeKeepingCentre(juce::jmin(graphArea.getWidth(),referenceGraphSize.x),juce::jmin(graphArea.getHeight(),referenceGraphSize.y));graph.setBounds(graphArea);
         for(int i=0;i<count;++i){const int row=i/columns,col=i%columns,cells=twoRows&&row==1?count-columns:columns,width=controls.getWidth()/columns,offset=(controls.getWidth()-width*cells)/2;auto cell=juce::Rectangle<int>(controls.getX()+offset+col*width,controls.getY()+row*65,width,65);labels[size_t(i)].setFont(juce::Font(juce::FontOptions(width<45?8.f:9.f)));labels[size_t(i)].setBounds(cell.removeFromTop(13));knobs[size_t(i)].setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(30,width-2),15);knobs[size_t(i)].setBounds(cell.reduced(1,0));knobs[size_t(i)].updateText();}
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
@@ -235,6 +238,7 @@ class MainWorkbench:public juce::Component,private juce::Timer {
     void timerCallback()override{for(int i=0;i<3;++i)macroLabels[size_t(i+3)].setButtonText(p.state.state.getProperty("macroLabel"+juce::String(i),"MACRO "+juce::String(i+4)).toString()+" +");}
 public:
     int panelHeight()const{const int column=(getWidth()-performanceWidth()-24)/3;return column>=215?juce::jmin(getHeight(),214):getHeight();}
+    juce::Point<int> ampGraphSize()const{return amp.graphSize();}
     juce::Point<int> lfoPanelSize()const{return {lfos[0]->getWidth(),lfos[0]->getHeight()};}
     int performanceWidth()const{return juce::jlimit(118,150,getWidth()/6);}
     void selectSource(int i){lfos[size_t(i==1?1:0)]->select(juce::jlimit(0,2,i));}
@@ -256,6 +260,22 @@ public:
     }
     void paint(juce::Graphics& g)override {g.setColour(juce::Colour(0xffd0bde3));g.setFont(11);g.drawText("75% Blend = equal voice levels. Detune needs >1 voice; Blend needs >2.",12,199,596,20,juce::Justification::centred);}
 };
+class NoiseControlsPanel:public juce::Component {
+    juce::ComboBox type,mode;ModSlider level;juce::Label title,typeLabel,modeLabel,levelLabel;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> typeBinding,modeBinding;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> levelBinding;
+public:
+    explicit NoiseControlsPanel(SpaceInfinityProcessor& p){
+        setName("Noise controls panel");setSize(320,110);type.addItemList({"White","Dark","Bright"},1);mode.addItemList({"Random","Free","Retrigger"},1);
+        typeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseType",type);modeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseMode",mode);
+        level.initialiseModulation(p,"noiseLevel");level.setName("Noise level");level.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,15);levelBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noiseLevel",level);level.textFromValueFunction=[](double v){return juce::String(v*100,1)+"%";};level.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};level.updateText();level.setDoubleClickReturnValue(true,0);
+        title.setText("NOISE",juce::dontSendNotification);typeLabel.setText("TYPE",juce::dontSendNotification);modeLabel.setText("PLAYBACK",juce::dontSendNotification);levelLabel.setText("LEVEL",juce::dontSendNotification);
+        for(auto* c:std::array<juce::Component*,7>{&title,&typeLabel,&modeLabel,&levelLabel,&type,&mode,&level})addAndMakeVisible(c);
+        title.setBounds(10,6,200,20);typeLabel.setBounds(10,30,100,15);modeLabel.setBounds(120,30,125,15);levelLabel.setBounds(250,6,60,15);type.setBounds(10,48,100,25);mode.setBounds(120,48,125,25);level.setBounds(250,23,60,72);
+        mode.setTooltip("Free runs continuously; Retrigger repeats the same noise on each note.");
+    }
+    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
+};
 class SubPanel:public juce::Component,public juce::DragAndDropTarget {
     SpaceInfinityProcessor& p;juce::ToggleButton on{"SUB"};juce::ComboBox wave;ModSlider level,octave,pan;juce::Label label;juce::AudioProcessorValueTreeState::ButtonAttachment onBind;juce::AudioProcessorValueTreeState::ComboBoxAttachment waveBind;juce::AudioProcessorValueTreeState::SliderAttachment levelBind,octaveBind,panBind;
 public:
@@ -264,6 +284,9 @@ public:
     void itemDropped(const SourceDetails& details)override{if(level.isInterestedInDragSource(details)){p.state.getParameter("subEnabled")->setValueNotifyingHost(1);level.itemDropped(details);}}
     void resized()override{
         const int side=getWidth()-124;
+        if(getHeight()>70&&getHeight()<110&&getWidth()>=160){
+            const int cell=(getWidth()-8)/3;on.setBounds(4,0,44,22);wave.setBounds(50,0,getWidth()-54,22);label.setText("OCTAVE",juce::dontSendNotification);label.setBounds(4,24,cell-2,11);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,24,22);octave.setBounds(4,43,cell-4,23);pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);pan.setBounds(4+cell,34,cell-2,48);level.setBounds(4+cell*2,34,cell-2,48);return;
+        }
         if(getHeight()<=70){
             if(side<210){const bool tight=side<130;const int octaveWidth=tight?54:68;on.setBounds(4,0,tight?34:54,22);label.setBounds(side-octaveWidth-4,0,octaveWidth,11);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,tight?20:34,22);octave.setBounds(side-octaveWidth-4,11,octaveWidth,22);wave.setBounds(4,34,side-8,20);}
             else{octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,34,22);on.setBounds(4,17,50,22);wave.setBounds(57,21,juce::jmin(126,side-137),23);label.setBounds(side-73,2,68,12);octave.setBounds(side-73,19,68,23);}
@@ -271,7 +294,7 @@ public:
         }
         on.setBounds(4,0,70,20);wave.setBounds(4,23,getWidth()-8,21);const bool narrow=getWidth()<120;label.setText(narrow?"OCT":"OCTAVE",juce::dontSendNotification);label.setBounds(4,47,narrow?24:48,18);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,narrow?24:34,22);octave.setBounds(narrow?32:getWidth()-72,45,narrow?getWidth()-36:68,23);pan.setBounds(3,81,getWidth()/2-4,48);level.setBounds(getWidth()/2,81,getWidth()/2-3,48);
     }
-    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(juce::Font(juce::FontOptions(9)));g.setColour(juce::Colour(0xffdce4eb));if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
+    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(juce::Font(juce::FontOptions(9)));g.setColour(juce::Colour(0xffdce4eb));if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
 
 };
 class MasterReadout:public juce::Component {
