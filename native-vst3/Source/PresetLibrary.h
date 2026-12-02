@@ -28,7 +28,9 @@ public:
        #endif
     }
     static juce::Result prepareProcessLock(const juce::File& folder,const juce::String& kind){
-        auto r=folder.createDirectory();if(r.failed())return r;
+        // Another Windows instance may create the folder after JUCE checks it.
+        // Accept that race only when the requested directory actually exists.
+        auto r=folder.createDirectory();if(r.failed()&&!folder.isDirectory())return r;
        #if !JUCE_WINDOWS
         return juce::File(processLockName(folder,kind)).create();
        #else

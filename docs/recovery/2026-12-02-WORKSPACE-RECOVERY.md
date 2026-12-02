@@ -184,3 +184,8 @@ its visualiser matches the amp visualiser in both dimensions. Five targeted
 native checks passed (HardwareUI, NoiseModes, PitchTravel, ModulationWorkflow,
 SamplerHybrid). Actual captures: /workspace/Infinity-delivery-preview.
 Windows release must be built from this final layout before delivery.
+
+Windows 46989334439 compiled but concurrent factory installation exposed a
+Windows directory-creation race (ERROR_ALREADY_EXISTS). prepareProcessLock now
+accepts that result only if the requested directory exists. Existing two-child
+SamplerHybrid regression must pass on Windows before publishing.
