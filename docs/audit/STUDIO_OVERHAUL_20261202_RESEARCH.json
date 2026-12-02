@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02",
+  "scope": "300 installed presets; reference-influenced programming, bass/mid screening, wet effects, sample starts",
+  "sources": [
+    {"url":"https://cdn.roland.com/assets/media/pdf/JP-8000.pdf","use":"Separate detune and detuned-voice mix; preserve a centre voice and articulation instead of adding unison to every sound."},
+    {"url":"https://www.syntorial.com/preset-recipe/darude-sandstorm-lead/","use":"Saw plus pulse at +31 semitones, monophonic articulation and a short release; adapted to native ranges."},
+    {"url":"https://www.syntorial.com/preset-recipe/atb-9pm-till-i-come-lead/","use":"Resonant guitar-like pluck with expressive pitch bends, rather than a generic supersaw."},
+    {"url":"https://www.syntorial.com/preset-recipe/alice-deejay-better-off-alone-lead/","use":"Single bright saw, very fast articulation and restrained space. Recipe used as a programming reference; the page's modern-hardware attribution is not treated as historical evidence."},
+    {"url":"https://articles.roland.com/sound-design-creating-juno-basses/","use":"Filter-envelope snap, a retained low fundamental and restrained velocity articulation."},
+    {"url":"https://www.musicradar.com/news/producers-guide-to-the-roland-tb-303-and-clones","use":"Acid depends on resonant cutoff/envelope interaction, decay, accent and slide. Distortion complements this instead of substituting for it."},
+    {"url":"https://www.perfectcircuit.com/signal/super-saw-history","use":"Supersaw layering for anthem leads and pads, while retaining distinct mono, FM, pulse and sync families."}
+  ],
+  "limitations": "Programming tutorials and instrument references establish design directions. They do not prove an exact match to a commercial recording. Original samples and custom wavetables are retained; no downloaded commercial preset pack is represented as newly authored. Native phrase/stress renders establish tested levels and spectral balance, not universal subjective quality."
+}

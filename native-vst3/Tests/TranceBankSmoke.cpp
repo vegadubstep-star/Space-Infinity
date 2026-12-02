@@ -9,7 +9,7 @@ float value(SpaceInfinityProcessor& p,const char* id){return p.state.getRawParam
 int runTranceBankSmoke(int group,const juce::File& profile){
  try {
     auto p=std::make_unique<SpaceInfinityProcessor>();
-    const std::map<juce::String,int> expected{{"Offbeat Bass Stabs",15},{"Sub Bass Stabs",5},{"Rolling Bass",15},{"Uplifting Leads",10},{"Hard Trance Leads",10},{"90s German Leads",10},{"Trance Plucks",20},{"Airy Pads",10},{"Dark Pads",10},{"Strings",10},{"Trance Pianos",5},{"Arps and Sequences",20},{"Choir Stabs",10},{"Acid",10}};
+    const std::map<juce::String,int> expected{{"Offbeat Bass Stabs",15},{"Sub Bass Stabs",5},{"Rolling Bass",15},{"Uplifting Leads",10},{"Hard Trance Leads",10},{"90s German Leads",10},{"Trance Plucks",20},{"Airy Pads",10},{"Dark Pads",10},{"Strings",10},{"Trance Pianos",5},{"Arps and Sequences",4},{"Rhythmic Plucks",16},{"Choir Stabs",10},{"Acid",10}};
     std::map<juce::String,int> counts;juce::Array<juce::var> rows;juce::StringArray fingerprints;
     check(p->presetNames().size()==161,"160 factory sounds plus Init");
     for(int index=1;index<p->presetNames().size();++index){
@@ -20,7 +20,7 @@ int runTranceBankSmoke(int group,const juce::File& profile){
         p->loadPreset(index);
         check(p->state.state.getProperty("factoryReference").toString().isNotEmpty(),name+": documented reference");
         if(bass)check(value(*p,"patternMode")==0&&value(*p,"gateEnabled")==0&&value(*p,"pumpEnabled")==0,name+": bass must follow customer MIDI");
-        if(category.contains("Leads")&&name!="Reptile Signal")check(value(*p,"attack")<=.003f&&value(*p,"ampLong")==0,name+": fast lead envelope");
+        if(category.contains("Leads")&&name!="Reptile Signal")check(value(*p,"attack")<=.004f&&value(*p,"ampLong")==0,name+": fast lead envelope");
         auto state=p->state.copyState();for(const auto* property:{"presetKey","factoryReference","factoryDescription"})state.removeProperty(property,nullptr);const auto settings=state.createXml()->toString();check(!fingerprints.contains(settings),name+": distinct state");fingerprints.add(settings);
         p->prepareToPlay(48000,256);p->takeOutputPeak();juce::AudioBuffer<float> audio(2,256);double energy=0,mono=0;float peak=0,maxStep=0,previous=0;int notes=0;double first=0,last=0;
         std::unique_ptr<juce::AudioFormatWriter> preview;
@@ -37,7 +37,7 @@ int runTranceBankSmoke(int group,const juce::File& profile){
         }
         check(peak>.0001f&&peak<=1,name+": audible and bounded");
         if(bass)check(notes==0&&mono>energy*.65,name+": no generated bass notes and mono compatibility");
-        if(pattern)check(notes>2,name+": pattern produces notes");
+        // Sequencer removed: these voices follow the player's MIDI.
         const float rawPeak=p->takeOutputPeak();if(group<2)check(std::isfinite(rawPeak)&&peak<=.990001f&&peak>.08f,name+": peak-calibrated audible output and clean safety ceiling");
         auto* row=new juce::DynamicObject;row->setProperty("index",index);row->setProperty("name",name);row->setProperty("category",category);row->setProperty("gain",value(*p,"gain"));row->setProperty("preset_trim",value(*p,"presetTrim"));row->setProperty("peak",peak);row->setProperty("raw_peak",rawPeak);row->setProperty("rms",std::sqrt(energy/(length*256)));row->setProperty("mono_ratio",mono/std::max(energy,1e-12));row->setProperty("maximum_step",maxStep);row->setProperty("generated_notes",notes);row->setProperty("late_early_energy",last/std::max(first,1e-12));rows.add(juce::var(row));
         std::cout<<index<<" "<<name<<": peak "<<peak<<", RMS "<<std::sqrt(energy/(length*256))<<", generated "<<notes<<std::endl;

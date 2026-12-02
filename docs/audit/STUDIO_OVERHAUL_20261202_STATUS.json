@@ -1,0 +1,15 @@
+{
+  "status": "in_progress_not_a_release",
+  "baseline_presets_rendered": 300,
+  "preset_states_revised": 300,
+  "sample_presets_reviewed": 38,
+  "meaningful_sample_start_changes": 1,
+  "engine_checks_passed": true,
+  "remaining": [
+    "Complete revised-bank phrase/stress measurement",
+    "Bake static level trims",
+    "Verify final installed bank and measurements",
+    "Save updated section pictures"
+  ],
+  "installer_on_hold": true
+}

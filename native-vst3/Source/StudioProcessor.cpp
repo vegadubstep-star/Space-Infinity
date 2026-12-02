@@ -139,7 +139,7 @@ void SpaceInfinityProcessor::initialiseWorkflow(){
     for(auto& r:flexibleRoute)r.store(-1);for(auto& p:fxPeak)p.store(0);for(auto& p:fxClip)p.store(false);
     for(auto* parameter:getParameters())if(auto* ranged=dynamic_cast<juce::RangedAudioParameter*>(parameter)){
         const auto id=ranged->paramID;if(juce::StringArray{"irSize","irTone","irAttack","irDecay","irDamp","irGain","irPredelay"}.contains(id))continue;if((id.startsWith("designerLfo")&&(id.contains("Curve")||id.contains("Bend")||id.contains("X")||id.contains("Y")))||id.startsWith("ampFlex")||id.startsWith("performanceFlex")||id.startsWith("lfoFlex")||id.startsWith("freeMacro")||id.contains("Point")||id.startsWith("gateCurve")||id.startsWith("macro")||id.startsWith("modRoute")||id.startsWith("modDepth"))continue;
-        if(dynamic_cast<juce::AudioParameterFloat*>(ranged)||dynamic_cast<juce::AudioParameterInt*>(ranged))flexibleTargetList.push_back({id,ranged->getName(80),ranged,state.getRawParameterValue(id)});
+        if(!id.startsWith("stepPitch")&&!id.startsWith("stepVelocity")&&id!="arpOctaves"&&id!="sequenceLength"&&id!="patternGate"&&(dynamic_cast<juce::AudioParameterFloat*>(ranged)||dynamic_cast<juce::AudioParameterInt*>(ranged)))flexibleTargetList.push_back({id,ranged->getName(80),ranged,state.getRawParameterValue(id)});
     }
 }
 juce::StringArray SpaceInfinityProcessor::flexibleTargets()const{juce::StringArray result;for(const auto& t:flexibleTargetList)result.add(t.name);return result;}
@@ -157,7 +157,7 @@ bool SpaceInfinityProcessor::dropModulation(const juce::String& description,cons
     const bool amp=description=="INFINITY:ENV:0",performance=description.startsWith("INFINITY:PERFORMANCE:"),lfo=description.startsWith("INFINITY:LFO:"),macro=description.startsWith("INFINITY:MACRO:");if(!amp&&!performance&&!lfo&&!macro)return false;
     const int n=description.fromLastOccurrenceOf(":",false,false).getIntValue();if(n<0||n>2)return false;
     const int target=flexibleTargetIndex(parameter);if(target<0)return false;
-    const auto activate=[&]{if(parameter=="subLevel")state.getParameter("subEnabled")->setValueNotifyingHost(1);if(lfo)state.getParameter(lfoParameterId(n,"Enabled"))->setValueNotifyingHost(1);};
+    const auto activate=[&]{if(parameter=="labWarmth"||parameter=="labMovement"||parameter=="labVariation"){state.getParameter("engineMode")->setValueNotifyingHost(0);state.getParameter("analogueLabEnabled")->setValueNotifyingHost(1);auto* range=state.getParameter("analogueLabRange");if(param("analogueLabRange")<1)range->setValueNotifyingHost(range->convertTo0to1(1));}if(parameter=="subLevel")state.getParameter("subEnabled")->setValueNotifyingHost(1);if(lfo)state.getParameter(lfoParameterId(n,"Enabled"))->setValueNotifyingHost(1);};
     if(modulationDepthFor(description,parameter).isNotEmpty()){activate();return true;}
     // Existing voice-local envelope routes retain polyphonic cutoff/pitch etc.
     const int old=performanceTarget(parameter);

@@ -76,7 +76,7 @@ int renderHardwarePreview()
     auto editor=std::unique_ptr<juce::AudioProcessorEditor>(synth->createEditor());
     const auto folder=juce::File::getCurrentWorkingDirectory().getChildFile("audition");
     if(folder.createDirectory().failed())return 101;
-    for(const auto* page:{"MAIN","FX","GATE","SEQ"}){
+    for(const auto* page:{"MAIN","FX","GATE"}){
         juce::TextButton* tab=nullptr;
         for(auto* child:editor->getChildren())
             if(auto* button=dynamic_cast<juce::TextButton*>(child))
@@ -85,7 +85,6 @@ int renderHardwarePreview()
         tab->onClick();
         const auto parameter=[&](const juce::String& id,float value){auto* a=synth->state.getParameter(id);a->setValueNotifyingHost(a->convertTo0to1(value));};
         if(juce::String(page)=="GATE"){parameter("gateEnabled",1);parameter("gateMode",1);parameter("gateCurveRate",4);parameter("gateCurveCount",3);for(int i=0;i<3;++i){parameter("gateCurveX"+juce::String(i),float(i)/2);parameter("gateCurveY"+juce::String(i),i==0?.08f:i==1?.8f:1);parameter("gateCurveBend"+juce::String(i),i==0?.6f:-.45f);}}
-        if(juce::String(page)=="SEQ"){parameter("patternMode",2);for(int i=0;i<16;++i){parameter("stepPitch"+juce::String(i),i%4==0?0:i%4==1?7:i%4==2?12:3);parameter("stepVelocity"+juce::String(i),i%4==0?1:.6f);}}
         for(const auto size:{juce::Point<int>(800,760),juce::Point<int>(1000,790),juce::Point<int>(1180,820),juce::Point<int>(1280,760),juce::Point<int>(1500,950)}){
             editor->setSize(size.x,size.y);
             for(auto* child:editor->getChildren())

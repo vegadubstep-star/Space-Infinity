@@ -21,7 +21,7 @@ inline int render(const juce::File& folder){
     set("gain",.04f);set("compMode",2);set("echoMode",2);set("distEnabled",1);set("distFilterPosition",1);set("distDrive",.35f);set("chorusEnabled",1);set("delayEnabled",1);set("reverbEnabled",1);sound();
     if(!page("FX","02_FX_Overview"))return 203;
     for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="OPEN 7-BAND EQ"){b->onClick();settle();if(auto* eq=named(*editor,"Seven-band EQ"))if(!capture(*eq,folder,"28_Seven_Band_EQ"))return 209;}
-    if(!page("GATE","03_Gate")||!page("SEQ","04_Sequencer"))return 203;
+    if(!page("GATE","03_Gate"))return 203;
     StudioRack rack(*p);rack.setLookAndFeel(&editor->getLookAndFeel());rack.setSize(1000,2200);rack.setVisible(true);settle();
     const char* fx[]{"20_Compressor","21_Delay_and_Wet_EQ","22_Convolver","","23_Chorus","24_Flanger","25_Phaser","26_Reverb_and_Wet_EQ","27_Distortion"};
     for(int i=0;i<9;++i)if(i!=3)if(auto* c=rack.module(i))if(!capture(*c,folder,fx[i]))return 204;
@@ -36,7 +36,7 @@ inline int render(const juce::File& folder){
     if(auto* host=dynamic_cast<PopupHost*>(editor.get()))host->dismissPopupsFor(nullptr);
     set("source",27);set("sampleLoop",1);set("sampleCloudMix",.25f);sound();if(!capture(*editor,folder,"05_Sampler_and_Granular"))return 207;
     set("sampleOscEnabled",1);set("osc2Enabled",1);sound();if(!capture(*editor,folder,"06_Sampler_with_Oscillator"))return 208;
-    folder.getChildFile("README.txt").replaceWithText("SPACE INFINITY — section pictures\nActual native component captures, 2 December 2026.\nRestored local UI: silver controls, charcoal panels, cyan signals and reconstructed no-loop vector wordmark.\nThese are pictures of an unreleased working version, not a Windows installer.\n01–06: pages; 10–13: engine panels; 20–27: individual effects; 40–44: main-page details.\nPreset/dynamics values in these images are demonstration settings.\n");
+    folder.getChildFile("README.txt").replaceWithText("SPACE INFINITY — section pictures\nActual native component captures, 2 December 2026.\nRestored local UI: silver controls, charcoal panels, cyan signals and reconstructed no-loop vector wordmark.\nThese are pictures of an unreleased working version, not a Windows installer.\n01–06: pages (no sequencer); 10–13: engine panels; 20–27: individual effects; 40–44: main-page details.\nPreset/dynamics values in these images are demonstration settings.\n");
     std::cout<<"Captured section pictures into "<<folder.getFullPathName()<<std::endl;return 0;
 }
 }

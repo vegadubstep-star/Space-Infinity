@@ -43,3 +43,28 @@ DualLFO) passed after the main restoration. Subsequent screenshot review found
 sampler header buttons overlapping octave controls; their positions were fixed.
 Cyan signal colours were completed for gate steps and FX response curves.
 No Windows installer has been built or sent from this recovery checkout.
+
+Later scope: simplify Analogue Lab and Pitch; remove the sequencer altogether;
+overhaul and measure every installed preset, including bass/mids, reference
+influences and sample starts. This is still an unreleased working branch.
+Lab now has Warmth/Movement/Variation mapped to existing voice circuits, with
+smoothed compensated gain. Pitch has Sweep/Time/MIDI Range, quick settings and
+hidden Details. Sequencer UI and generator were deleted; deprecated parameter
+slots remain inert for host index compatibility. The audio gate remains.
+Native simple-engine checks pass: all three Lab controls change actual audio;
+Warmth reference-chord level changes 0.36 dB; zero, Digital and master bypasses
+are exact. Simplified panel visibility, pitch directions, recall, modulation
+and removal of note generation also pass. PitchTravel passed with the headless
+X server's standard atoms initialized and a connection held open during the test.
+300 baseline phrase/stress renders and 38 actual source onset inspections are
+complete. Only Solar Needle justified a later start; other original frames
+remain. The 300 sound plans have been baked, but gain calibration and final
+installed-bank verification are still pending. One provisional export used an
+unknown echoFeedback parameter; the corrected plan uses delayFeedback and the
+revised measurements apply that plan directly. The final bake must remove the
+provisional field and use fully measured static reference gains. Do not treat
+these uncalibrated working bank states as release-ready.
+Full working measurements/runtime and Original source backups are under
+/workspace/work/overhaul20261202; compressed baseline and all plan/review data
+are also saved in docs/audit/STUDIO_OVERHAUL_20261202_*. The scripts under
+scripts/overhaul20261202 reproduce the pass using the native engine.

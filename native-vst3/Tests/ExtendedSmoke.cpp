@@ -40,7 +40,7 @@ int runExtendedSmoke(){
     if(wetConvolution<.01||std::abs(wetConvolution-dryConvolution)<.01)return 60;
     synth.prepareToPlay(48000,block);set("patternMode",1);set("patternRate",3);int on=0,off=0;
     for(int b=0;b<160;++b){juce::MidiBuffer midi;if(b==0){midi.addEvent(juce::MidiMessage::noteOn(1,60,.7f),0);midi.addEvent(juce::MidiMessage::noteOn(1,64,.7f),0);}if(b==130)midi.addEvent(juce::MidiMessage::allSoundOff(1),0);synth.processBlock(audio,midi);for(const auto m:synth.generatedNotes()){on+=m.getMessage().isNoteOn()?1:0;off+=m.getMessage().isNoteOff()?1:0;}}
-    if(on<5||on!=off)return 61;
+    if(on!=2||off!=0)return 61; // Removed generator: only the two original note-ons pass through.
     std::unique_ptr<juce::AudioProcessorEditor> editor(synth.createEditor());
     for(int oscillator=1;oscillator<=2;++oscillator){
         juce::TextButton* next=nullptr;juce::TextButton* previous=nullptr;

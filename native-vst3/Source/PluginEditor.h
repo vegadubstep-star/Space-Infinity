@@ -56,10 +56,9 @@ private:
     void updateSamplerOctaves();
     void updateSourceControls();
     std::unique_ptr<rhythmui::GatePage> gatePage;
-    std::unique_ptr<rhythmui::SequencerPage> sequencerPage;
     std::array<ModSourceButton,3> pageLfoSources;
     std::array<juce::TextButton,2> unisonButtons;
-    juce::TextButton gateTab{"GATE"},sequenceTab{"SEQ"};
+    juce::TextButton gateTab{"GATE"};
     int auxiliaryPage=0;
     void showPage(int page);
     std::unique_ptr<MainWorkbench> workbench;

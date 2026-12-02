@@ -284,7 +284,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -407,12 +407,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -427,7 +427,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -2.026701
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -507,7 +514,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT003",
@@ -538,7 +546,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -661,12 +669,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -681,7 +689,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -2.471132
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -761,7 +776,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT004",
@@ -792,7 +808,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -901,7 +917,7 @@
         "echoSyncL": 4,
         "echoSyncR": 5,
         "echoLink": 0,
-        "echoMix": 0.07,
+        "echoMix": 0.08,
         "delayFeedback": 0.28,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
@@ -915,12 +931,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -938,7 +954,14 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": -3.469513
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -1018,7 +1041,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT005",
@@ -1049,7 +1073,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -1172,12 +1196,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -1192,7 +1216,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -3.868282
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -1272,7 +1303,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT006",
@@ -1557,7 +1589,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -1660,13 +1692,13 @@
         "attack": 0.001,
         "ampDecay": 0.30500000000000005,
         "ampSustain": 0.9,
-        "release": 0.34,
+        "release": 0.32,
         "ampLong": 0,
         "echoMode": 2,
         "echoSyncL": 4,
         "echoSyncR": 5,
         "echoLink": 0,
-        "echoMix": 0.07,
+        "echoMix": 0.08,
         "delayFeedback": 0.28,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
@@ -1680,12 +1712,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -1703,7 +1735,14 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -1.798347
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -1783,7 +1822,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT008",
@@ -1814,7 +1854,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -1937,12 +1977,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -1957,7 +1997,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -5.276155
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -2037,7 +2084,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT009",
@@ -2068,7 +2116,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -2191,12 +2239,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -2211,7 +2259,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -3.488459
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -2291,7 +2346,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT010",
@@ -2322,7 +2378,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -2425,13 +2481,13 @@
         "attack": 0.001,
         "ampDecay": 0.38,
         "ampSustain": 0.88,
-        "release": 0.33,
+        "release": 0.32,
         "ampLong": 0,
         "echoMode": 2,
         "echoSyncL": 4,
         "echoSyncR": 5,
         "echoLink": 0,
-        "echoMix": 0.07,
+        "echoMix": 0.08,
         "delayFeedback": 0.28,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
@@ -2445,12 +2501,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -2468,7 +2524,14 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": -2.867826
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -2548,7 +2611,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT011",
@@ -2579,7 +2643,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -2702,12 +2766,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -2722,7 +2786,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -1.798186
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -2802,7 +2873,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT012",
@@ -2833,7 +2905,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -2956,12 +3028,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -2976,7 +3048,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 1,
-        "presetReferenceGain": -1.480535
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -3056,7 +3135,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT013",
@@ -3087,7 +3167,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -3196,7 +3276,7 @@
         "echoSyncL": 4,
         "echoSyncR": 5,
         "echoLink": 0,
-        "echoMix": 0.07,
+        "echoMix": 0.08,
         "delayFeedback": 0.28,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
@@ -3210,12 +3290,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -3230,7 +3310,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -1.51328
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -3310,7 +3397,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT014",
@@ -3341,7 +3429,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -3444,7 +3532,7 @@
         "attack": 0.0005,
         "ampDecay": 0.35500000000000004,
         "ampSustain": 0.88,
-        "release": 0.35,
+        "release": 0.32,
         "ampLong": 0,
         "echoMode": 2,
         "echoSyncL": 4,
@@ -3464,12 +3552,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -3487,7 +3575,14 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": -2.054909
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -3567,7 +3662,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT015",
@@ -3598,7 +3694,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -3721,12 +3817,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -3741,7 +3837,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 5,
-        "presetReferenceGain": -1.34404
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -3821,7 +3924,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT016",
@@ -3852,7 +3956,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -3961,7 +4065,7 @@
         "echoSyncL": 4,
         "echoSyncR": 5,
         "echoLink": 0,
-        "echoMix": 0.07,
+        "echoMix": 0.08,
         "delayFeedback": 0.28,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
@@ -3975,12 +4079,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -3995,7 +4099,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -1.940393
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -4075,7 +4186,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT017",
@@ -4106,7 +4218,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -4229,12 +4341,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -4252,7 +4364,14 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -1.80966
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -4332,7 +4451,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT018",
@@ -4617,7 +4737,7 @@
         "cleanVCO": 1,
         "analogueLabEnabled": 1,
         "stereoFilterUpgrade": 1,
-        "analogueLabRange": 0,
+        "analogueLabRange": 1,
         "source": 0,
         "osc1Enabled": 1,
         "osc2Enabled": 1,
@@ -4726,7 +4846,7 @@
         "echoSyncL": 4,
         "echoSyncR": 5,
         "echoLink": 0,
-        "echoMix": 0.07,
+        "echoMix": 0.08,
         "delayFeedback": 0.28,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
@@ -4740,12 +4860,12 @@
         "chorusDepth": 0.28,
         "chorusDelay": 11,
         "chorusFeedback": 0.04,
-        "delayWetLowFreq": 220,
-        "delayWetLowGain": -9,
+        "delayWetLowFreq": 230,
+        "delayWetLowGain": -4,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -3,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -12,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -4,
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 0,
@@ -4760,7 +4880,14 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -3.614764
+        "presetReferenceGain": 0,
+        "reverbWetMidFreq": 700,
+        "reverbWetMidGain": -1.2,
+        "reverbWetMidQ": 0.7,
+        "labWarmth": 0.16,
+        "labMovement": 0.09,
+        "labVariation": 0.12,
+        "echoFeedback": 0.28
       },
       "macro_labels": [
         "OPEN",
@@ -4840,7 +4967,8 @@
         }
       ],
       "review_revision": "lead-level-090",
-      "review_peak_ceiling_dbfs": -0.3
+      "review_peak_ceiling_dbfs": -0.3,
+      "reference": "Lush Trance architecture influence; original Infinity programming"
     },
     {
       "id": "LT020",

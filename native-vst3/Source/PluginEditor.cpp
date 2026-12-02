@@ -634,11 +634,11 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         previousWave[osc].onClick=[step]{step(-1);};nextWave[osc].onClick=[step]{step(1);};
         previousWave[osc].setTooltip("Previous oscillator waveform");nextWave[osc].setTooltip("Next oscillator waveform");
     }
-    addAndMakeVisible(extendedButton);extendedButton.setTooltip("Filter ADSR, granular, arpeggiator/sequencer, wavetable editor and convolver");
+    addAndMakeVisible(extendedButton);extendedButton.setTooltip("Expression, wavetable editing, analogue colour and pitch");
     const juce::Component::SafePointer<SpaceInfinityEditor> safeEditor(this);
-    extendedButton.onClick=[this,safeEditor]{openPopup(std::make_unique<ExtendedPanel>(processor,[safe=safeEditor]{juce::MessageManager::callAsync([safe]{if(safe){safe->popup.reset();safe->popupContent.reset();safe->showPage(3);}});}),extendedButton.getBounds());};
+    extendedButton.onClick=[this]{openPopup(std::make_unique<ExtendedPanel>(processor),extendedButton.getBounds());};
     studioRack=std::make_unique<StudioRack>(processor);addAndMakeVisible(*studioRack);studioRack->onOpenGate=[this]{showPage(2);};
-    gatePage=std::make_unique<rhythmui::GatePage>(processor);sequencerPage=std::make_unique<rhythmui::SequencerPage>(processor);addAndMakeVisible(*gatePage);addAndMakeVisible(*sequencerPage);addAndMakeVisible(gateTab);addAndMakeVisible(sequenceTab);gateTab.onClick=[this]{showPage(2);};sequenceTab.onClick=[this]{showPage(3);};
+    gatePage=std::make_unique<rhythmui::GatePage>(processor);addAndMakeVisible(*gatePage);addAndMakeVisible(gateTab);gateTab.onClick=[this]{showPage(2);};
     for(int i=0;i<3;++i){auto& b=pageLfoSources[size_t(i)];b.setButtonText("LFO "+juce::String(i+1)+" +");b.description="INFINITY:LFO:"+juce::String(i);b.setTooltip("Drag to a control here, or click to edit this LFO on MAIN.");b.onClick=[this,i]{showPage(0);workbench->selectSource(i);};addAndMakeVisible(b);}
     sampleDisplay=std::make_unique<SamplerDisplay>(processor,false);addAndMakeVisible(*sampleDisplay);
     liveDisplay=std::make_unique<SamplerDisplay>(processor,true);addAndMakeVisible(*liveDisplay);
@@ -768,7 +768,7 @@ void SpaceInfinityEditor::updatePage(){
     for(auto& power:rackEnabled)power.setVisible(false);
     delaySync.setVisible(false);delayMode.setVisible(false);reverbSpace.setVisible(false);
     if(studioRack)studioRack->setVisible(fxPage&&auxiliaryPage==0);
-    if(gatePage)gatePage->setVisible(auxiliaryPage==1);if(sequencerPage)sequencerPage->setVisible(auxiliaryPage==2);for(auto& b:pageLfoSources)b.setVisible(fxPage);eqButton.setVisible(fxPage&&auxiliaryPage==0);
+    if(gatePage)gatePage->setVisible(auxiliaryPage==1);for(auto& b:pageLfoSources)b.setVisible(fxPage);eqButton.setVisible(fxPage&&auxiliaryPage==0);
     const bool sampled=processor.state.getRawParameterValue("source")->load()>.5f;
     if(sampleDisplay)sampleDisplay->setVisible(!fxPage&&sampled);
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled);
@@ -793,7 +793,7 @@ void SpaceInfinityEditor::updatePage(){
     for(auto* c:std::array<juce::Component*,6>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]})c->setVisible(false);
     lifeButton.setVisible(!fxPage);transitionButton.setVisible(!fxPage);transitionButton.setEnabled(!sampled);updateSamplerOctaves();
     mainTab.setToggleState(!fxPage,juce::dontSendNotification);
-    fxTab.setToggleState(fxPage&&auxiliaryPage==0,juce::dontSendNotification);gateTab.setToggleState(auxiliaryPage==1,juce::dontSendNotification);sequenceTab.setToggleState(auxiliaryPage==2,juce::dontSendNotification);
+    fxTab.setToggleState(fxPage&&auxiliaryPage==0,juce::dontSendNotification);gateTab.setToggleState(auxiliaryPage==1,juce::dontSendNotification);
     resized();
     refreshModulationIndicators();
     repaint();
@@ -1214,9 +1214,9 @@ void SpaceInfinityEditor::resized(){
     const int noiseX=juce::jmin(559,w-386);noiseHeader.setBounds(294,52,40,24);noiseHeader.setVisible(w>=1000);
     if(w>=1000){noiseType.setBounds(334,52,92,24);noiseMode.setBounds(432,52,110,24);}else{const int width=(noiseX-298)/2;noiseType.setBounds(290,52,width,24);noiseMode.setBounds(294+width,52,width,24);}
     noiseLevel.setBounds(noiseX,20,44,54);noiseLevelLabel.setBounds(noiseX-6,7,56,13);
-    mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);sequenceTab.setBounds(217,86,60,25);extendedButton.setBounds(282,86,78,25);
+    mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);extendedButton.setBounds(217,86,78,25);
     octaveControls[0].setBounds(w-320,89,52,22);pitchWheel.setBounds(34,h-61,56,52);pitchSettings.setBounds(36,h-72,144,13);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
-    if(gatePage)gatePage->setBounds(28,150,w-56,h-212);if(sequencerPage)sequencerPage->setBounds(28,150,w-56,h-212);
+    if(gatePage)gatePage->setBounds(28,150,w-56,h-212);
     for(int i=0;i<3;++i)pageLfoSources[size_t(i)].setBounds(210+i*60,h-53,57,28);
     if(studioRack)studioRack->setBounds(28,150,w-56,h-212);
     const auto layout=mainLayout(w,h);
@@ -1356,5 +1356,5 @@ void SpaceInfinityEditor::resized(){
 }
 juce::AudioProcessorEditor* SpaceInfinityProcessor::createEditor(){return new SpaceInfinityEditor(*this);}
 
-void SpaceInfinityEditor::showPage(int page){closePopup();auxiliaryPage=page>=2?page-1:0;fxPage=page!=0;updatePage();}
-void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(d.localPosition))showPage(1);else if(mainTab.getBounds().contains(d.localPosition))showPage(0);else if(gateTab.getBounds().contains(d.localPosition))showPage(2);else if(sequenceTab.getBounds().contains(d.localPosition))showPage(3);else if(eqButton.isVisible()&&eqButton.getBounds().contains(d.localPosition)&&(!popupContent||popupContent->getName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}
+void SpaceInfinityEditor::showPage(int page){closePopup();page=juce::jlimit(0,2,page);auxiliaryPage=page==2?1:0;fxPage=page!=0;updatePage();}
+void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(d.localPosition))showPage(1);else if(mainTab.getBounds().contains(d.localPosition))showPage(0);else if(gateTab.getBounds().contains(d.localPosition))showPage(2);else if(eqButton.isVisible()&&eqButton.getBounds().contains(d.localPosition)&&(!popupContent||popupContent->getName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}

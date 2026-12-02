@@ -39,7 +39,7 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
     EnvelopeCanvas envelope;EnvelopeView ampEnvelope;
     juce::Slider frame;
     juce::ComboBox frameSize;
-    juce::Label status;juce::Label* labState=nullptr;
+    juce::Label status;juce::Label* labState=nullptr;std::vector<juce::Component*> pitchExtras;bool showPitchDetails=false;
     std::unique_ptr<juce::FileChooser> chooser;
     template<class T> T& own(int page){auto item=std::make_unique<T>();auto& ref=*item;pages[size_t(page)].addAndMakeVisible(ref);controls.push_back(std::move(item));return ref;}
     void label(int page,const juce::String& text,juce::Rectangle<int> area){auto& l=own<juce::Label>(page);l.setText(text,juce::dontSendNotification);l.setBounds(area);l.setColour(juce::Label::textColourId,juce::Colour(0xffd2d4d8));}
@@ -50,14 +50,14 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
         s.setNumDecimalPlacesToDisplay(3);
         const auto* p=processor.state.getParameter(id);s.setDoubleClickReturnValue(true,p->convertFrom0to1(p->getDefaultValue()));if(juce::String(id).containsIgnoreCase("attack")||juce::String(id).containsIgnoreCase("release"))configureTimeKnob(s);
     }
-    void knob(int page,const char* id,const char* name,int x,int y,int width,const char* unit=""){
+    ModSlider& knob(int page,const char* id,const char* name,int x,int y,int width,const char* unit=""){
         auto& caption=own<juce::Label>(page);caption.setText(name,juce::dontSendNotification);caption.setFont(juce::Font(juce::FontOptions(11)));caption.setBounds(x,y,width,20);caption.setJustificationType(juce::Justification::centred);caption.setColour(juce::Label::textColourId,juce::Colour(0xffd2d4d8));
-        auto& s=own<ModSlider>(page);s.initialiseModulation(processor,id);s.setBounds(x+(width-80)/2,y+21,80,page==7?68:78);
+        auto& s=own<ModSlider>(page);s.setName(name);s.initialiseModulation(processor,id);s.setBounds(x+(width-80)/2,y+21,80,page==7?68:78);
         s.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);s.setTextBoxStyle(juce::Slider::TextBoxBelow,false,76,18);
         sliders.push_back(std::make_unique<SliderBinding>(processor.state,id,s));const auto suffix=juce::String(unit);
         s.textFromValueFunction=[suffix](double value){return suffix=="%"?juce::String(value*100,0)+"%":juce::String(value,suffix=="s"?3:2)+(suffix.isEmpty()?juce::String{}:" "+suffix);};
         s.valueFromTextFunction=[suffix](const juce::String& text){return text.getDoubleValue()/(suffix=="%"?100:1);};s.updateText();
-        const auto* p=processor.state.getParameter(id);s.setDoubleClickReturnValue(true,p->convertFrom0to1(p->getDefaultValue()));if(juce::String(id).containsIgnoreCase("attack")||juce::String(id).containsIgnoreCase("release"))configureTimeKnob(s);
+        const auto* p=processor.state.getParameter(id);s.setDoubleClickReturnValue(true,p->convertFrom0to1(p->getDefaultValue()));if(juce::String(id).containsIgnoreCase("attack")||juce::String(id).containsIgnoreCase("release")||juce::String(id).containsIgnoreCase("decay"))configureTimeKnob(s);return s;
     }
     void choice(int page,const char* id,juce::StringArray names,int x,int y,int width){auto& c=own<juce::ComboBox>(page);c.addItemList(names,1);c.setBounds(x,y,width,26);choices.push_back(std::make_unique<ChoiceBinding>(processor.state,id,c));}
     juce::TextButton& action(int page,const char* text,juce::Rectangle<int> area,std::function<void()> callback){auto& b=own<juce::TextButton>(page);b.setButtonText(text);b.setBounds(area);b.onClick=std::move(callback);return b;}
@@ -81,17 +81,15 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
                     safe->showResult(safe->processor.importImpulse(c.getResult()),"Impulse loaded: "+c.getResult().getFileName());
             });
     }
-    void timerCallback() override {envelope.repaint();ampEnvelope.repaint();if(labState){const bool digital=processor.state.getRawParameterValue("engineMode")->load()>.5f,on=processor.state.getRawParameterValue("analogueLabEnabled")->load()>.5f;labState->setText(digital?"BYPASSED: Digital mode - press ACTIVATE LAB to hear these controls.":!on?"LAB OFF - press ACTIVATE LAB to hear component variation and colour.":"LAB ACTIVE - Studio / Vintage expand the range; WARM and VINTAGE are audible starting points.",juce::dontSendNotification);}}
+    void timerCallback() override {envelope.repaint();ampEnvelope.repaint();if(labState){const bool digital=processor.state.getRawParameterValue("engineMode")->load()>.5f,on=processor.state.getRawParameterValue("analogueLabEnabled")->load()>.5f;labState->setText(digital?"Digital mode bypasses the Lab. Switch LAB ON to hear it.":!on?"Lab bypassed. Switch LAB ON or choose a starting setting.":"Lab on - choose a starting point, then turn a knob.",juce::dontSendNotification);}}
 public:
-    explicit ExtendedPanel(SpaceInfinityProcessor& p,std::function<void()> showSequence={}):processor(p),table(p),envelope(p),ampEnvelope(p,true){
+    explicit ExtendedPanel(SpaceInfinityProcessor& p):processor(p),table(p),envelope(p),ampEnvelope(p,true){
         setSize(730,465);addAndMakeVisible(tabs);
         const int visiblePages[]{0,3,7,8};const char* names[]{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH"};
         for(int i=0;i<4;++i)tabs.addTab(names[i],juce::Colour(0xff252b31),&pages[size_t(visiblePages[i])],false);
         knob(0,"ampVelocity","VELOCITY TO VOLUME",30,55,300,"%");knob(0,"filterVelocity","VELOCITY TO FILTER",370,55,300,"oct");
         label(0,"Amp/filter envelopes and contours are on MAIN. Portamento is beside the main-page voicing selector.\nConvolver controls and impulse import are in the FX rack.",{25,210,680,90});
         label(0,"OUTPUT SAFETY",{25,320,145,26});choice(0,"outputSafety",{"Soft saturation","Clean headroom"},175,320,255);
-        label(2,"The note sequencer has its own SEQ page, separate from the audio gate.",{20,45,680,60});
-        action(2,"OPEN SEQUENCER PAGE",{20,125,280,40},[showSequence]{if(showSequence)showSequence();});
         pages[3].addAndMakeVisible(table);table.setBounds(15,100,690,180);
         frame.setSliderStyle(juce::Slider::LinearHorizontal);frame.setTextBoxStyle(juce::Slider::TextBoxRight,false,60,24);frame.setBounds(80,55,230,27);
         frame.onValueChange=[this]{table.frame=juce::jlimit(0,processor.tableFrameCount()-1,int(frame.getValue())-1);table.reload();};pages[3].addAndMakeVisible(frame);
@@ -104,15 +102,35 @@ public:
         label(3,"Use WT POS on the oscillator to scan frames.",{15,305,690,26});
         action(3,"USE ON OSC A",{15,350,155,28},[this]{auto* wave=processor.state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));processor.state.getParameter("source")->setValueNotifyingHost(0);});
         label(3,"Draw, then release to apply. Up to 64 frames, 512 points each.\nChoose Custom Wavetable on either oscillator. Saves with project.",{185,345,520,50});updateFrames();
-        knob(8,"midiBendRange","MIDI WHEEL RANGE",245,35,215,"st");knob(8,"concertPitch","A4 TUNING",475,35,215,"Hz");knob(8,"pitchEnvAmount","PITCH ENVELOPE",15,155,215,"st");knob(8,"pitchEnvAttack","PITCH ATTACK",245,155,215,"s");knob(8,"pitchEnvDecay","PITCH DECAY",475,155,215,"s");knob(8,"pitchEnvVelocity","PITCH VELOCITY",15,275,215,"%");
-        label(8,"The main-page wheel exposes Pitch Wheel to FL Studio automation (±24 semitones).\nMIDI Wheel Range sets the range of an incoming MIDI pitch wheel.\nUse Mono or Legato and PORTAMENTO for gliding notes.",{245,290,445,90});
-        auto& lab=own<juce::ToggleButton>(7);lab.setButtonText("COMPONENT VARIATION / COLOUR");lab.setBounds(15,10,310,28);buttons.push_back(std::make_unique<ButtonBinding>(processor.state,"analogueLabEnabled",lab));auto& stereo=own<juce::ToggleButton>(7);stereo.setButtonText("MATCHED STEREO FILTERS");stereo.setBounds(330,10,225,28);buttons.push_back(std::make_unique<ButtonBinding>(processor.state,"stereoFilterUpgrade",stereo));auto& clean=own<juce::ToggleButton>(7);clean.setButtonText("CLEAN BASE VCO");clean.setTooltip("Independent saw/pulse edge correction; does not cover all wavetable or warp modes.");clean.setBounds(570,10,145,28);buttons.push_back(std::make_unique<ButtonBinding>(processor.state,"cleanVCO",clean));
-        labState=&own<juce::Label>(7);labState->setBounds(15,36,700,24);labState->setColour(juce::Label::textColourId,juce::Colour(0xff80e4dd));
-        choice(7,"analogueLabRange",{"Calibrated / subtle","Studio / audible","Vintage / wide"},15,65,205);
-        const auto labPreset=[this](int preset){const auto set=[this](const char* id,float value){auto* p=processor.state.getParameter(id);p->setValueNotifyingHost(p->convertTo0to1(value));};set("engineMode",0);set("analogueLabEnabled",1);if(preset<0)return;set("analogueLabRange",preset==2?2:1);const char* ids[]{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"};const float warm[]{.18f,.14f,.12f,.10f,.16f,.13f,.32f,.16f,.18f,.12f},vintage[]{.40f,.30f,.32f,.24f,.30f,.35f,.55f,.35f,.38f,.22f};for(int i=0;i<10;++i)set(ids[i],preset==0?0:preset==1?warm[i]:vintage[i]);};
-        action(7,"ACTIVATE LAB",{230,65,133,26},[labPreset]{labPreset(-1);});action(7,"NEUTRAL",{373,65,93,26},[labPreset]{labPreset(0);});action(7,"WARM",{476,65,100,26},[labPreset]{labPreset(1);});action(7,"VINTAGE",{586,65,125,26},[labPreset]{labPreset(2);});
-        const char* labIds[]{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling","noisePan"};const char* labNames[]{"VCO WANDER","THERMAL DRIFT","FILTER TOLERANCE","ENVELOPE TOLERANCE","VOICE TOLERANCE","PULSE DRIFT","VCA DRIVE","ASYMMETRY","CIRCUIT MEMORY","AC COUPLING","NOISE PAN"};for(int i=0;i<11;++i)knob(7,labIds[i],labNames[i],15+(i%4)*174,100+(i/4)*94,168,"%");
-        label(7,"VCO / pulse controls affect Synth.\nVCA, memory and coupling also colour samples.",{540,304,170,69});
+        const auto set=[this](const char* id,float value){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};
+        const auto sweep=[set](float amount,float time){set("pitchEnvAmount",amount);set("pitchEnvAttack",0);set("pitchEnvDecay",time);set("pitchEnvVelocity",0);};
+        action(8,"OFF",{20,15,100,28},[sweep]{sweep(0,.09f);});
+        action(8,"PUNCH",{135,15,120,28},[sweep]{sweep(3,.065f);});
+        action(8,"DROP",{270,15,120,28},[sweep]{sweep(12,.3f);});
+        action(8,"RISE",{405,15,120,28},[sweep]{sweep(-12,.45f);});
+        knob(8,"pitchEnvAmount","SWEEP",15,70,215,"st").setTooltip("Start above (+) or below (-) the played note, then return to it. Zero turns the sweep off.");
+        knob(8,"pitchEnvDecay","TIME",245,70,215,"s").setTooltip("How quickly the pitch sweep reaches the played note. Shift-drag for fine adjustment.");
+        knob(8,"midiBendRange","MIDI WHEEL RANGE",475,70,215,"st").setTooltip("Range of an incoming MIDI wheel, bounded by the up/down stops on MAIN.");
+        label(8,"Above (+) or below (-)\nthe played note",{20,179,225,40});
+        label(8,"Short: punch\nLong: a smooth slide",{250,179,225,40});
+        label(8,"The main wheel returns\nto centre when released",{480,179,225,40});
+        auto& details=action(8,"DETAILS",{580,225,110,26},[this]{showPitchDetails=!showPitchDetails;for(auto* c:pitchExtras)c->setVisible(showPitchDetails);});details.setClickingTogglesState(true);details.setName("Pitch details");
+        const auto firstDetail=controls.size();
+        knob(8,"pitchEnvAttack","SWEEP ATTACK",15,255,215,"s");knob(8,"pitchEnvVelocity","VELOCITY RESPONSE",245,255,215,"%");knob(8,"concertPitch","A4 TUNING",475,255,215,"Hz");
+        for(size_t i=firstDetail;i<controls.size();++i){pitchExtras.push_back(controls[i].get());controls[i]->setVisible(false);}
+        label(8,"For note-to-note glide, use Mono / Legato and PORTAMENTO on MAIN.",{20,365,690,26});
+        const auto activate=[this,set]{set("engineMode",0);set("analogueLabEnabled",1);if(processor.state.getRawParameterValue("analogueLabRange")->load()<1)set("analogueLabRange",1);};
+        auto& lab=own<juce::ToggleButton>(7);lab.setButtonText("LAB ON");lab.setBounds(15,10,120,28);lab.setName("Analogue Lab on");buttons.push_back(std::make_unique<ButtonBinding>(processor.state,"analogueLabEnabled",lab));lab.onClick=[this,activate]{if(processor.state.getRawParameterValue("analogueLabEnabled")->load()>.5f)activate();};
+        labState=&own<juce::Label>(7);labState->setBounds(145,10,565,40);labState->setColour(juce::Label::textColourId,juce::Colour(0xff16edff));
+        const auto labPreset=[set,activate](int preset){activate();for(auto id:{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"})set(id,0);set("analogueLabRange",1);set("labWarmth",preset==0?0:preset==1?.65f:.8f);set("labMovement",preset==0?0:preset==1?.12f:.5f);set("labVariation",preset==0?0:preset==1?.25f:.7f);};
+        action(7,"NEUTRAL",{15,65,160,30},[labPreset]{labPreset(0);});action(7,"WARM",{190,65,160,30},[labPreset]{labPreset(1);});action(7,"VINTAGE",{365,65,160,30},[labPreset]{labPreset(2);});
+        knob(7,"labWarmth","WARMTH",15,130,220,"%").onDragStart=activate;
+        knob(7,"labMovement","MOVEMENT",255,130,220,"%").onDragStart=activate;
+        knob(7,"labVariation","VARIATION",495,130,220,"%").onDragStart=activate;
+        label(7,"Rich harmonics and rounded edges.\nKeeps loudness balanced.",{25,235,210,75});
+        label(7,"Subtle drift.\nAdds life to oscillator layers.",{265,235,210,75});
+        label(7,"Voice and filter character.\nEach note feels less uniform.",{505,235,210,75});
+        label(7,"Warmth works on samples too. Movement needs an oscillator layer.\nDrag a macro or LFO onto a knob to animate it.",{20,330,690,65});
         addAndMakeVisible(status);status.setBounds(15,433,700,27);status.setColour(juce::Label::textColourId,juce::Colour(0xffd8c8a7));startTimerHz(15);timerCallback();
     }
     void selectTab(int index){const int pages[]{0,3,7,8};for(int i=0;i<4;++i)if(pages[i]==index){tabs.setCurrentTabIndex(i);return;}tabs.setCurrentTabIndex(0);}

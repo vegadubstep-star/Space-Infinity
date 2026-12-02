@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "AnalogueLabMacros.h"
 #include "PluginEditor.h"
 #include "EffectControls.h"
 #include "StudioParameters.h"
@@ -147,6 +148,7 @@ APVTS::ParameterLayout makeLayout(){
     f("grainDensity","Grains Per Second",1,100,20);f("grainSpray","Grain Position Spray",0,1,.1f);
     f("grainSpread","Grain Stereo Spread",0,1,.6f);
     f("wavetableScan","Wavetable Frame Scan",0,1,0);
+    // Deprecated note-pattern slots remain solely for host/project compatibility; no generator reads them.
     choice("patternMode","Note Pattern",{"Off","Arpeggiator","Sequencer","Arp + Sequencer"},0);
     choice("arpOrder","Arp Order",{"Up","Down","Up-Down","Random"},0);
     choice("patternRate","Pattern Rate",{"1/4","1/8","1/16","1/32","1/8 triplet","1/16 triplet"},2);
@@ -265,6 +267,7 @@ APVTS::ParameterLayout makeLayout(){
     flag("sampleFidelity","Full-range sample playback",false);
     f("sampleGain","Sample gain",-60,12,0);
     f("presetReferenceGain","Preset reference gain",-48,24,0);
+    f("labWarmth","Lab Warmth",0,1,0);f("labMovement","Lab Movement",0,1,0);f("labVariation","Lab Variation",0,1,0);
     return p;
 }
 float osc(double x,int wave){ x-=std::floor(x); switch(wave){case 1:return x<0.48?1.0f:-1.0f;case 2:return std::sin(float(juce::MathConstants<double>::twoPi*x));case 3:return float(4*std::abs(x-0.5)-1);default:return float(2*x-1);} }
@@ -390,12 +393,6 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
             eqParameters[band][field]=state.getRawParameterValue(eqId(int(band),fields[field]));
-    }
-    for(int step=0;step<16;++step){
-        const auto suffix=juce::String(step);
-        stepParameters[0][size_t(step)]=state.getRawParameterValue("stepPitch"+suffix);
-        stepParameters[1][size_t(step)]=state.getRawParameterValue("stepVelocity"+suffix);
-        stepParameters[2][size_t(step)]=state.getRawParameterValue("stepOn"+suffix);
     }
     state.getParameter("analogueUpgrade")->setValueNotifyingHost(1.0f);
     state.getParameter("ampTimed")->setValueNotifyingHost(1.0f);
@@ -580,8 +577,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     outputSafetyLimiter.prepare(sampleRate,maximumHostBlock);
     setLatencySamples(int(std::ceil(oversampling.getLatencyInSamples()))+outputSafetyLimiter.latencySamples());
     sr=sampleRate*2;maxSamples=maximumHostBlock*2;
-    pattern=infinity::Pattern{};patternMidi.ensureSize(262144);
-    transportKnown=false;transportPlaying=false;previousPpq=0;
+    inputMidi.ensureSize(262144);
     convolver.prepare({sr,(juce::uint32)std::max(1,maxSamples),2});
     convolutionDry.setSize(2,std::max(1,maxSamples));
     convolutionWet.reset(sr,.03);convolutionWet.setCurrentAndTargetValue(0);
@@ -594,6 +590,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     analogueCutoff.reset(sr,.02);
     analogueCutoff.setCurrentAndTargetValue(param("cutoff"));
     analogueLabRange.reset(sr,.025);analogueLabRange.setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f?param("analogueLabRange"):0);
+    labMakeup.reset(sr,.025);labMakeup.setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f?juce::Decibels::decibelsToGain(-7.2f*param("labWarmth")):1.0f);
     analogueResonance.reset(sr,.02);
     analogueResonance.setCurrentAndTargetValue(param("res"));
     juce::dsp::ProcessSpec spec{sr,(juce::uint32)std::max(maxSamples,1),2};chorus.prepare(spec);chorus.setRate(0.25f);chorus.setDepth(0.38f);chorus.setCentreDelay(9);chorus.setFeedback(0.1f);chorus.setMix(param("chorus"));reverb.setSampleRate(sr);auto wetOnlyParams=reverb.getParameters();reverbDryGain.reset(sr,.01);reverbDryGain.setCurrentAndTargetValue(wetOnlyParams.dryLevel*2);wetOnlyParams.dryLevel=0;reverb.setParameters(wetOnlyParams);reverb.setSampleRate(sr);
@@ -738,8 +735,8 @@ void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::Midi
 void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){
     juce::ScopedNoDenormals noDenormals;
     b.clear(); if(b.getNumChannels()<2)return;
-    if(resetVoicesRequested.exchange(false)){monoGlideValid=false;levelMatchActive=false;for(auto& v:voices)if(v.active)retireVoice(v);heldNotes={};noteOrder=0;pattern.held={};pattern.activeNote=-1;pattern.index=0;pattern.remaining=0;}
-    transformPattern(midi,b.getNumSamples());
+    if(resetVoicesRequested.exchange(false)){monoGlideValid=false;levelMatchActive=false;for(auto& v:voices)if(v.active)retireVoice(v);heldNotes={};noteOrder=0;}
+    inputMidi.clear();inputMidi.addEvents(midi,0,b.getNumSamples(),0); // Notes always come from the player / DAW.
     for(const auto event:midi)if(event.samplePosition==0&&event.getMessage().isNoteOn())for(int i=0;i<3;++i)if(designerControls[size_t(i)][3]->load()>.5f){designerPhase[size_t(i)]=0;designerAge[size_t(i)]=0;}
     updateFlexibleRoutes();
     auto* left=b.getWritePointer(0);auto* right=b.getWritePointer(1);
@@ -878,7 +875,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const bool stereoFilters=param("stereoFilterUpgrade")>.5f,analogueLab=!digital&&param("analogueLabEnabled")>.5f;
     const char* detailIds[]{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"};
     analogueLabRange.setTargetValue(analogueLab?param("analogueLabRange"):0);
-    for(int i=0;i<10;++i)analogueDetails[size_t(i)].setTargetValue(analogueLab?param(detailIds[i]):0);
+    std::array<float,10> labDetail{};for(int i=0;i<10;++i)labDetail[size_t(i)]=param(detailIds[i]);
+    labDetail=analogueLab::expand(labDetail,param("labWarmth"),param("labMovement"),param("labVariation"));
+    for(int i=0;i<10;++i)analogueDetails[size_t(i)].setTargetValue(analogueLab?labDetail[size_t(i)]:0);
+    labMakeup.setTargetValue(analogueLab?juce::Decibels::decibelsToGain(-7.2f*param("labWarmth")):1.0f);
     const char* panIds[]{"osc1Pan","osc2Pan","subPan","noisePan"};for(int i=0;i<4;++i)sourcePans[size_t(i)].setTargetValue(param(panIds[i]));
     const float ampHold=param("ampHold"),filterHold=param("filterHold"),concertPitch=param("concertPitch");
     const std::array<float,3> ampCurves{param("ampAttackCurve"),param("ampDecayCurve"),param("ampReleaseCurve")},filterCurves{param("filterAttackCurve"),param("filterDecayCurve"),param("filterReleaseCurve")};
@@ -913,7 +913,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     }
     oscillatorMeltAmount.setTargetValue(param("oscMelt"));
     const double masterOctave=param("masterOctave");
-    auto msg=patternMidi.begin();
+    auto msg=inputMidi.begin();
     for(int s=0;s<b.getNumSamples();++s){
         if(voiceMode==1){if(voices.front().active&&!voices.front().released)monoGlideIdle=0;else{monoGlideIdle+=1/sr;if(monoGlideIdle>juce::jmax(.25,glideSeconds*2))monoGlideValid=false;}}
         const float melt=oscillatorMeltAmount.getNextValue();
@@ -922,7 +922,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         freeNoiseState^=freeNoiseState<<13;freeNoiseState^=freeNoiseState>>17;freeNoiseState^=freeNoiseState<<5;
         const float freeWhite=float(freeNoiseState>>8)*(2.0f/16777215.0f)-1.0f;freeNoiseMemory+=.10f*(freeWhite-freeNoiseMemory);
         const float freeNoise=noiseType==1?freeNoiseMemory*2.5f:noiseType==2?freeWhite-freeNoiseMemory:freeWhite;
-        while(msg!=patternMidi.end()&&(*msg).samplePosition<=s){
+        while(msg!=inputMidi.end()&&(*msg).samplePosition<=s){
             const auto m=(*msg).getMessage();
             ++msg;
             const int channel=m.getChannel();
@@ -969,7 +969,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float movement=lfoValues[0];
         float out=0, side=0;const float lfo=std::sin(float(juce::MathConstants<double>::twoPi*lfoPhase));
         std::array<float,10> live{};for(int i=0;i<10;++i){const float next=liveGains[size_t(i)].getNextValue();live[size_t(i)]=declick?next:gainTargets[i];}
-        const float character=analogueAmount.getNextValue();
+        const float character=analogueAmount.getNextValue(),labLevel=labMakeup.getNextValue();
         std::array<float,10> detail{};for(int i=0;i<10;++i)detail[size_t(i)]=analogueDetails[size_t(i)].getNextValue();
         std::array<float,4> pan{};for(int i=0;i<4;++i)pan[size_t(i)]=sourcePans[size_t(i)].getNextValue();
         const auto panSignal=[](float& mid,float& side,float position){if(position==0)return;const float angle=(position+1)*juce::MathConstants<float>::pi*.25f;const float l=(mid+side)*(position>=1?0:std::cos(angle)*1.41421356237f),r=(mid-side)*(position<=-1?0:std::sin(angle)*1.41421356237f);mid=(l+r)*.5f;side=(l-r)*.5f;};
@@ -1231,7 +1231,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 filtered=std::tanh(filtered*ratio);
                 filteredSide=std::tanh(filteredSide*ratio);
             }
-            const float level=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
+            const float level=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
             const float voltageL=filtered+rawSub+bypass+filteredSide+bypassSide,voltageR=filtered+rawSub+bypass-filteredSide-bypassSide;
             float voiceL=voltageL*level,voiceR=voltageR*level;
             if(voltageBlend<.999999f){voiceL=v.colour.process(voiceL,colour,0);voiceR=v.colour.process(voiceR,colour,1);}

@@ -90,7 +90,7 @@ public:
     static juce::String presetCreator(int index);
     static juce::String presetTags(int index);
     juce::Result hybridisePresets(int parentA,int parentB,float blend);
-    const juce::MidiBuffer& generatedNotes() const noexcept {return patternMidi;}
+    const juce::MidiBuffer& generatedNotes() const noexcept {return inputMidi;}
     juce::Result importWavetable(const juce::File&,int frameSize);
     juce::Result exportWavetable(const juce::File&);
     std::array<float,infinity::Wavetable::points> tableFrame(int index);
@@ -128,7 +128,6 @@ public:
     int flexibleMacroTarget(int macro,int slot) const {return flexibleRoute[size_t(flexibleRouteIndex(macro,slot))].load();}
     float effectiveParameter(const char* id) const {return param(id);}
     float gatePhaseView()const{return gateViewPhase.load();}
-    int sequenceStep() const{return displayedPatternStep.load();}
     static int legacyTargetIndex(const juce::String&);
     int gateStep() const {return displayedGateStep.load();}
 private:
@@ -162,12 +161,7 @@ private:
     infinity::Wavetable wavetable;
     bool levelMatchActive=false;double levelMatchEnergy=0,levelMatchReference=0,levelMatchGain=1;int levelMatchSamples=0;
     studio::Distortion distortion;
-    infinity::Pattern pattern;
-    std::atomic<int> displayedPatternStep{-1};
-    juce::MidiBuffer patternMidi;
-    std::array<std::array<std::atomic<float>*,16>,3> stepParameters{};
-    bool transportKnown=false,transportPlaying=false;
-    double previousPpq=0;
+    juce::MidiBuffer inputMidi;
     juce::dsp::Convolution convolver;
     juce::AudioBuffer<float> convolutionDry;
     juce::SmoothedValue<float> convolutionWet;
@@ -176,7 +170,6 @@ private:
     double pendingImpulseRate=44100;
     bool impulsePending=false;
     juce::Result queueImpulse(const juce::MemoryBlock&);
-    void transformPattern(juce::MidiBuffer&,int);
     struct EqState { float z1=0.0f,z2=0.0f; };
     std::array<std::array<std::array<EqState,4>,7>,2> eqState{};
     std::array<std::array<std::atomic<float>*,3>,7> eqParameters{};
@@ -262,7 +255,7 @@ private:
     float delayToneL=0,delayToneR=0;
     double delayBpm=120;
     float midiBendPosition=0,previousOutputGain=.65f;
-    juce::SmoothedValue<float> pitchBend, analogueAmount, analogueCutoff, analogueResonance,analogueLabRange;
+    juce::SmoothedValue<float> pitchBend, analogueAmount, analogueCutoff, analogueResonance,analogueLabRange,labMakeup;
     juce::dsp::DelayLine<float,juce::dsp::DelayLineInterpolationTypes::Linear> delayL{192000},delayR{192000};
     struct HeldNote { uint64_t order=0; float velocity=0.0f; };
     std::array<HeldNote,16*128> heldNotes{};

@@ -1,0 +1,4 @@
+Lab control 0 correlation 0.990926 level change 0.360782 dB
+Lab control 1 correlation 0.839998 level change -0.176842 dB
+Lab control 2 correlation 0.879398 level change -0.452351 dB
+Simple Lab / Pitch and sequencer removal passed
