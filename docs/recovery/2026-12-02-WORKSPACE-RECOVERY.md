@@ -195,3 +195,8 @@ logo pixel comparison flagged native antialias differences (1811/2202). Actual
 Windows capture inspected: complete logo, no cropped strokes. Diagnostic
 comparison gives 94.4% agreement at RGB tolerance 55 versus 82.1% at 35. Native
 logo test now uses tolerance 55, retaining its 90% coverage and size assertions.
+
+Windows 46993504015 passed hardware logo/rendering checks and 23 tests.
+WorkflowSmoke still required the old inline sub layout at 1180x820; updated to
+accept the compact SUB button, whose real popup is covered in PitchTravel.
+CI now completes all tests to report all failures in one run.
