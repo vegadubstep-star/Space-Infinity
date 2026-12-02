@@ -18,7 +18,7 @@ int runModulationWorkflowSmoke(){try{
  auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(0);auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1000,790);
  const auto page=[&](const juce::String& title){for(auto* c:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(c))if(button->getButtonText()==title){button->onClick();return;}throw std::runtime_error("page button missing");};
  auto* filterBadge=named(*editor,"Modulation depth "+p->macroTargets()[1]);need(filterBadge&&filterBadge->isVisible(),"main filter assignment badge present");
- for(const auto* title:{"FX","GATE","SEQ"}){page(title);need(!filterBadge->isVisible(),"filter badge hides on other pages");}
+ for(const auto* title:{"FX","GATE"}){page(title);need(!filterBadge->isVisible(),"filter badge hides on other pages");}
  page("MAIN");need(filterBadge->isVisible(),"filter badge returns on MAIN");page("ENGINES");need(!filterBadge->isVisible(),"filter badge hides immediately behind engine menu");
  auto* engineMenu=juce::Component::getCurrentlyModalComponent();need(engineMenu!=nullptr,"engine menu opened");engineMenu->exitModalState(0);engineMenu->setVisible(false);page("MAIN");need(filterBadge->isVisible(),"filter badge restores after closing the menu");
  auto* source=dynamic_cast<ModSourceButton*>(named(*editor,"Amp envelope modulation source"));auto* cutoff=slider(*editor,"cutoff");need(source&&cutoff,"draggable amp source and destination");const float base=get(*p,"cutoff");

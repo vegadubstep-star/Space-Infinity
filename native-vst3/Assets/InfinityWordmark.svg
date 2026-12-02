@@ -6,7 +6,7 @@
 <path d="M570 0H618V190H570Z M658 190V0H697L833 139V0H881V190H842L706 51V190Z M921 0H969V190H921Z"/>
 <path d="M989 0H1158L1198 40H1117V190H1069V40H989Z M1180 0H1236L1288 68L1340 0H1396L1312 109V190H1264V109Z" transform="translate(-46 0)"/>
 </g>
-<path fill="#8629ed" d="M350 0H414L350 64Z"/>
+<path fill="#16ddec" d="M350 0H414L350 64Z"/>
 <g fill="#f0f1ed" transform="translate(16 226) scale(1.15 .9)">
 <!-- Geometric small-cap ORBITAL AUDIO, drawn as paths rather than a host font. -->
 <path fill-rule="evenodd" d="M0 0H38L48 10V38L38 48H0L-10 38V10Z M4 9L0 13V35L4 39H34L38 35V13L34 9Z"/>

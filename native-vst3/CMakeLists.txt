@@ -35,8 +35,8 @@ juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPA
     Presets/Curation093.json)
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityExtraBanks)
 juce_generate_juce_header(SpaceInfinity)
-juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwork SOURCES Assets/InfinityWordmark.svg Assets/InfinityLogo.png Assets/Hardware/KnobSilver.png Assets/Hardware/KnobViolet.png Assets/Hardware/BrushedGrain.png)
-target_sources(SpaceInfinity PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp)
+juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwork SOURCES Assets/Fonts/BarlowRegular.ttf Assets/Fonts/BarlowSemiBold.ttf Assets/InfinityWordmark.svg Assets/InfinityLogo.png Assets/Hardware/KnobSilver.png Assets/Hardware/KnobViolet.png Assets/Hardware/BrushedGrain.png)
+target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp)
 target_compile_definitions(SpaceInfinity PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityFactoryBank SpaceInfinityArtwork SpaceInfinitySamples juce::juce_audio_utils juce::juce_dsp juce::juce_cryptography juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
 

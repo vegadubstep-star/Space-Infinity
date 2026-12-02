@@ -1,0 +1,7 @@
+{
+  "presets_screened": 300,
+  "threshold": 0.9985,
+  "features": "64 log spectral bands, first 200 ms transient spectrum, 48 amplitude-contour windows; real native phrase renders",
+  "candidates": [],
+  "limitations": "Single-register objective screening flags possible overlap. It cannot establish perceptual uniqueness for every melody, register and macro setting."
+}

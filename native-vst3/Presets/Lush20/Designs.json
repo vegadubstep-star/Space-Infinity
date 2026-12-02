@@ -427,14 +427,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.320802,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -689,14 +688,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.51575,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -954,14 +952,13 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 0.862664,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -1216,14 +1213,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 0.953415,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -1735,14 +1731,13 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.28546,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -1997,14 +1992,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -0.917783,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -2259,14 +2253,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 0.574323,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -2524,14 +2517,13 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.247628,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -2786,14 +2778,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.690565,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -3048,14 +3039,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.389317,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -3310,14 +3300,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.767453,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -3575,14 +3564,13 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.461111,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -3837,14 +3825,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 5,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.209514,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -4099,14 +4086,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.161858,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -4364,14 +4350,13 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.987012,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",
@@ -4880,14 +4865,13 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 0.686091,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "macro_labels": [
         "OPEN",

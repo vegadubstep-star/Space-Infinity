@@ -68,3 +68,67 @@ Full working measurements/runtime and Original source backups are under
 /workspace/work/overhaul20261202; compressed baseline and all plan/review data
 are also saved in docs/audit/STUDIO_OVERHAUL_20261202_*. The scripts under
 scripts/overhaul20261202 reproduce the pass using the native engine.
+
+Calibration update: don't normalize every default patch against the maximum
+macro/chord raw peak: that made some choir stabs extremely quiet. The revised
+level plan targets normal-playing -18 LUFS subject to the default phrase's
+transient ceiling, and deliberately retains the existing clean true-peak
+protector for dense chords and macro extremes. MasterReadout now says LIMIT
+when that clean stage is catching peaks. This must be reported honestly; do
+not claim pre-safety stress headroom on every extreme. Native verification
+checks actual output peaks/4x true peaks and logs raw stress levels.
+The two weak basses were re-authored: Sync Excavator gains a clean sine sub;
+Metallic Undertow gains a sampler + sine oscillator layer. Three objective
+close-pair repairs: F1134 pulse/pizzicato, F1128 choir/saw, H135 triangle/FM.
+Their final planning feature screen has zero pairs above .9985, a screening
+result rather than a guarantee of perceptual uniqueness.
+
+The full 29-test sweep caught follow-up issues: InstalledBank comparison needs
+relative float tolerance at 6500 Hz (fixed); ModulationWorkflow still tried to
+open removed SEQ (fixed); default Smoke still used old hidden root macro hit
+areas (rewritten to visible source/drop/ring, source selection now explicit).
+CharacterFilterCore and AnalogueProbe binaries hadn't been built (now requested).
+AcidDrive exposed a real regression: strong post-filter distortion obscured the
+main cutoff sweep. A new default-off distFollowCutoff flag was appended, with
+FOLLOW CUTOFF in the FX module. It smoothly sets a post-distortion LP to four
+times the actual main filter frequency; manual frequency/morph are disabled in
+this mode. All eight revised acids enable it. Old projects retain default-off
+sound. This is being built in /tmp/infinity-acid-link-build.log. Once compiled,
+rerun AcidDrive and the fixed checks, relink ReviewBank, remeasure the 8 acids
+at presetReferenceGain=0, merge into the tone data, recalibrate/bake again,
+then build/relink the final renderer and render all 300 final source states.
+Final checksum/level verification is in scripts/overhaul20261202/verify.py.
+No new installer or release is authorized; it remains on hold.
+
+
+## Cyan finish and gate/splitter follow-up
+
+The user changed the finish from purple to cyan. HardwareTheme now uses cyan
+anodised-metal shading, cool logo trim, cyan button highlights and a cyan pitch
+wheel drum; inner panels remain charcoal and control caps remain silver.
+Actual native previews are in /workspace/Infinity-cyan-sections (27 PNGs).
+The compact lower workbench dock now brings Portamento, Osc Melt and voice
+controls in front of the workbench instead of hiding them behind it.
+
+Gate work is implemented: 12 saved curve slots, independent Cut/Res/Vol/Pan
+routing, BPM/Hz timing, swing/phase/PWM/smooth, SVF, and 20 trance + 8 ducking
+presets. Shared FrequencySplitter is on the rack and Gate page: Full/Bass/Mid/
+High, highlighted affected band, draggable crossover edges, editable Hz/kHz.
+The five-size native UI check and new gate routing/recall/bass-only external
+sidechain checks passed before the cyan-only recolour. The source and test
+fixture use editable frequency labels, avoiding preset-load feedback from
+cross-bound slider callbacks. See docs/audit/GATE_SPLITTER_20261202.md.
+
+All ten stock acid patches pass the cutoff spectral sweep after adding the
+F1154 saturation repair. Eight selected acids were re-rendered at unity
+reference gain and merged into the 300-level plan; source banks were rebaked.
+The planning feature screen still has zero pairs above .9985. All 300 fresh
+final bank renders are running in /workspace/work/overhaul20261202/final-0..2;
+verify.py must still pass before marking that audio audit complete.
+
+Regression checks now use an immutable copy of the native test binary while
+cyan UI work builds, preventing relinks from temporarily removing the test
+executable. /tmp/infinity-stable-checks.log and
+/tmp/infinity-stable-results.json track these 29 checks. The earlier concurrent
+ctest BAD_COMMANDs were a relink timing problem, not test passes. Rerun failures
+and latest native UI checks as needed. Installer/release remains ON HOLD.

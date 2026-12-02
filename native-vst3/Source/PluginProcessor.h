@@ -127,6 +127,8 @@ public:
     juce::String modulationDepthFor(const juce::String&,const juce::String&)const;
     int flexibleMacroTarget(int macro,int slot) const {return flexibleRoute[size_t(flexibleRouteIndex(macro,slot))].load();}
     float effectiveParameter(const char* id) const {return param(id);}
+    void selectGateShape(int);int gateEditorShape()const{return gateEditingSlot.load();}
+    studio::EditableCurve activeGateCurve()const;juce::String gateShapeState()const;void restoreGateShapes();void resetGateShapes();std::array<studio::EditableCurve,12> gateShapesForAudio();
     float gatePhaseView()const{return gateViewPhase.load();}
     static int legacyTargetIndex(const juce::String&);
     int gateStep() const {return displayedGateStep.load();}
@@ -145,6 +147,7 @@ private:
     studio::Compressor studioCompressor;
     studio::Delay studioDelay;
     studio::Rhythm rhythm;
+    mutable juce::SpinLock gateShapeLock;std::array<studio::EditableCurve,12> storedGateShapes{},audioGateShapes{};std::atomic<int> gateEditingSlot{0};std::atomic<bool> gateShapeTransfer{false};
     std::atomic<int> displayedGateStep{0};
     juce::AudioBuffer<float> sidechainHigh;
     std::array<std::atomic<float>,3> compLevels{},compReduction{};

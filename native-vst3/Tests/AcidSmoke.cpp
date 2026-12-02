@@ -113,3 +113,5 @@ int exportAcidCutoffSweeps(const juce::File& folder,const juce::File& previousBa
  need(folder.getChildFile("sweep-profile.json").replaceWithText(juce::JSON::toString(rows)),"sweep profile export");
  std::cout<<"Rendered ten automated cutoff comparisons\n";return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 177;}}
+
+int runAcidSweepProbe(const juce::File& file){try{const auto changes=juce::JSON::parse(file);auto p=std::make_unique<SpaceInfinityProcessor>();int failed=0;for(int i=1;i<p->presetNames().size();++i)if(p->presetCategory(i)=="Acid"){p->loadPreset(i);const auto key="F"+juce::String(1000+i);if(auto* values=changes[juce::Identifier(key)].getDynamicObject())for(const auto& v:values->getProperties())set(*p,v.name.toString(),float(v.value));const auto low=patchSpectrum(*p,160),high=patchSpectrum(*p,8000);const bool ok=high[1]>.001&&high[1]>low[1]*5;std::cout<<key<<" "<<p->presetNames()[i]<<" high-band "<<low[1]<<" -> "<<high[1]<<" "<<(ok?"PASS":"REVISE")<<std::endl;failed+=!ok;}return failed;}catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 99;}}

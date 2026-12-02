@@ -1,0 +1,2405 @@
+{
+  "target_lufs": -18,
+  "presets": [
+    {
+      "key": "F1142",
+      "name": "Iron Tenor",
+      "reference_gain": 8.93507940481403,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1144",
+      "name": "Soprano Blade",
+      "reference_gain": 15.56018081583646,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1146",
+      "name": "Monastery Impact",
+      "reference_gain": 10.47397548516704,
+      "predicted_lufs": -19.907589985786522,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1147",
+      "name": "Silver Vowel",
+      "reference_gain": 14.839188765481225,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1148",
+      "name": "Granitic Oh",
+      "reference_gain": 9.15955026455136,
+      "predicted_lufs": -19.124183594971846,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1150",
+      "name": "Vocal Circuit",
+      "reference_gain": 9.789729467433952,
+      "predicted_lufs": -18.12187601805985,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1151",
+      "name": "Liquid Chronicle",
+      "reference_gain": -8.076157511972909,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1153",
+      "name": "Pulse Corrosion",
+      "reference_gain": -11.545017708515214,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1154",
+      "name": "Resonant Wire",
+      "reference_gain": -12.350913966198764,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1155",
+      "name": "Squelch Reactor",
+      "reference_gain": -10.010621408007104,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1156",
+      "name": "Biting Cathode",
+      "reference_gain": -6.188150133720967,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1157",
+      "name": "Deep Silver Acid",
+      "reference_gain": -5.264196805934597,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1158",
+      "name": "Glass Acid",
+      "reference_gain": -7.3914834676608745,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1160",
+      "name": "Velvet Slide",
+      "reference_gain": -11.203591133696204,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H007",
+      "name": "Amber Upright",
+      "reference_gain": 9.528322052695284,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H008",
+      "name": "Dream Corridor",
+      "reference_gain": 2.1221165093605574,
+      "predicted_lufs": -18.786316408984476,
+      "headroom_limited": true,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H011",
+      "name": "Tine Nocturne",
+      "reference_gain": 5.262925636717856,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H013",
+      "name": "Silver Dyno",
+      "reference_gain": 2.907882842123083,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H014",
+      "name": "Glass Suitcase",
+      "reference_gain": 6.5725757414904,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H017",
+      "name": "Electric Velvet",
+      "reference_gain": 5.340473938835174,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H023",
+      "name": "Chapel Bass",
+      "reference_gain": -3.353488915200499,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H026",
+      "name": "Velvet Chapel",
+      "reference_gain": 0.02482208330717839,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H027",
+      "name": "Digital Nave",
+      "reference_gain": 2.2236780213000067,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H028",
+      "name": "Rave Congregation Keys",
+      "reference_gain": -2.8122001587253287,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H030",
+      "name": "Pan Lantern",
+      "reference_gain": 7.635588569300747,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H032",
+      "name": "Silverwood",
+      "reference_gain": 2.8880316631620424,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H033",
+      "name": "Copper Kalimba",
+      "reference_gain": 7.018338885997057,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H034",
+      "name": "Wind Chimes",
+      "reference_gain": 5.759851129101996,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H037",
+      "name": "Wire Garden",
+      "reference_gain": 4.507648764343223,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H039",
+      "name": "Organ Avenue",
+      "reference_gain": -1.8311812490008847,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H040",
+      "name": "Digital Pick",
+      "reference_gain": -2.792929244281133,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H042",
+      "name": "Fretless Lantern",
+      "reference_gain": -6.80904252314205,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H043",
+      "name": "House Foundation",
+      "reference_gain": 0.34290855121963304,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H047",
+      "name": "Cosmic Lobby",
+      "reference_gain": -0.33311523106975827,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H048",
+      "name": "Lore Horizon",
+      "reference_gain": 1.9641167378453765,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H050",
+      "name": "Magic Terrace",
+      "reference_gain": 3.5230884392187,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H051",
+      "name": "Amber Atmosphere",
+      "reference_gain": 6.703915625481201,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H052",
+      "name": "Polar Atrium",
+      "reference_gain": 6.078358966662748,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H054",
+      "name": "Glass Canopy",
+      "reference_gain": 1.321992763448531,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H055",
+      "name": "Night Exhibition",
+      "reference_gain": 6.240835319120375,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H057",
+      "name": "Symphonic Avenue",
+      "reference_gain": 1.2263475793636118,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H058",
+      "name": "Cello Gallery",
+      "reference_gain": 6.697974862365232,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H059",
+      "name": "Pizzicato Steps",
+      "reference_gain": 3.976743345168611,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H060",
+      "name": "Chamber Cinema",
+      "reference_gain": 10.715322700424291,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H062",
+      "name": "Velvet Orchestra",
+      "reference_gain": 5.265721658793762,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H063",
+      "name": "Digital Quartet",
+      "reference_gain": 5.161899563411321,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H064",
+      "name": "Staccato Hall",
+      "reference_gain": 8.151747420784009,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H065",
+      "name": "Ooh Observatory",
+      "reference_gain": 4.925037609951296,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H066",
+      "name": "Ah Glasshouse",
+      "reference_gain": 10.553411447715511,
+      "predicted_lufs": -20.52344325082479,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H067",
+      "name": "Vocal Crystal",
+      "reference_gain": 1.1098948468967471,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H068",
+      "name": "Choir Lantern",
+      "reference_gain": 5.970263527503331,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H069",
+      "name": "Air Chapel",
+      "reference_gain": 4.642009903625031,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H070",
+      "name": "Digital Syllable",
+      "reference_gain": 7.009366968875575,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H071",
+      "name": "Soft Congregation",
+      "reference_gain": 4.848649923623345,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H074",
+      "name": "Pole Reflection",
+      "reference_gain": -1.8976144389033855,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H076",
+      "name": "Bottled Light",
+      "reference_gain": 2.923921466590077,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H077",
+      "name": "Metal Rainfall",
+      "reference_gain": 4.3384803165231,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H078",
+      "name": "Spectrum Pavilion",
+      "reference_gain": 0.5810434579422719,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H079",
+      "name": "Bowed Planet",
+      "reference_gain": 4.538212009355185,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H081",
+      "name": "Skyline Seven",
+      "reference_gain": 4.0714360471628055,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H082",
+      "name": "Anthem Beacon",
+      "reference_gain": 7.637618352329465,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H083",
+      "name": "Pulse Runway",
+      "reference_gain": 2.724276915363834,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H084",
+      "name": "Feedback Crown",
+      "reference_gain": -5.591842716075703,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H085",
+      "name": "Triangle Voltage",
+      "reference_gain": -8.692818872755614,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H086",
+      "name": "Fifth Horizon",
+      "reference_gain": 5.553918663125192,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H088",
+      "name": "Silver Ribbon",
+      "reference_gain": 11.549298059084272,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H090",
+      "name": "Copper Feedback",
+      "reference_gain": -9.815910315870047,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H091",
+      "name": "Narrow Laser",
+      "reference_gain": 1.4760701866628665,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H093",
+      "name": "Warm Airfoil",
+      "reference_gain": -8.400213332645565,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H094",
+      "name": "Resonant Launch",
+      "reference_gain": -7.5870388793501,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H096",
+      "name": "Dawn Driver",
+      "reference_gain": -8.126266535499402,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H098",
+      "name": "Amber Supersky",
+      "reference_gain": 4.473585062933882,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H099",
+      "name": "Triangle Aurora",
+      "reference_gain": 1.3629302341641818,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H100",
+      "name": "Feedback Nebula",
+      "reference_gain": 0.41509420852094436,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H101",
+      "name": "Pulse Constellation",
+      "reference_gain": 1.4969254042289357,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H102",
+      "name": "Silver Canopy",
+      "reference_gain": 3.0125825656993186,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H103",
+      "name": "Quiet Horizon",
+      "reference_gain": 2.9761283126613627,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H104",
+      "name": "Fifth Atmosphere",
+      "reference_gain": 2.0051062815357987,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H106",
+      "name": "Northern Assembly",
+      "reference_gain": 5.122668725815121,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H107",
+      "name": "Dusk Feedback",
+      "reference_gain": -0.9532736929355643,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H108",
+      "name": "Airwave Terrace",
+      "reference_gain": 3.677606653162684,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H110",
+      "name": "Pulse Raindrop",
+      "reference_gain": 7.99630372503778,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H111",
+      "name": "Anthem Fragment",
+      "reference_gain": 6.71987500943607,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H112",
+      "name": "Glass Shortwave",
+      "reference_gain": 3.6783844764074978,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H113",
+      "name": "Seven Sparks",
+      "reference_gain": 7.982140004988715,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H114",
+      "name": "Copper String",
+      "reference_gain": 4.928571192072905,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H116",
+      "name": "Digital Plectrum",
+      "reference_gain": 7.648855232431568,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H117",
+      "name": "Neon Harp",
+      "reference_gain": 6.965649293148072,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H118",
+      "name": "Velvet Sequence Key",
+      "reference_gain": 5.699149668434437,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H119",
+      "name": "Fifth Flicker",
+      "reference_gain": 8.322693674876216,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H120",
+      "name": "Silver Icicle",
+      "reference_gain": 4.1758781131659575,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H121",
+      "name": "Seven Engine",
+      "reference_gain": 1.024669008797897,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H124",
+      "name": "Rubber Airfoil",
+      "reference_gain": 1.7765327806727207,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H126",
+      "name": "Octave Motor",
+      "reference_gain": 1.7948216973125,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H127",
+      "name": "Sub Terminal",
+      "reference_gain": 1.2246547396116334,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H128",
+      "name": "Resonant Landing",
+      "reference_gain": -0.7323527561501315,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H130",
+      "name": "Metal Wing",
+      "reference_gain": -1.253534356075317,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H135",
+      "name": "Triangle Compass",
+      "reference_gain": 3.377384848134639,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H137",
+      "name": "Velvet Motion",
+      "reference_gain": -2.313904599070275,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H138",
+      "name": "Crystal Runway",
+      "reference_gain": 0.10728545442440307,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1001",
+      "name": "Tunnel Knock",
+      "reference_gain": 2.243701159268479,
+      "predicted_lufs": -19.705451636652253,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1002",
+      "name": "Reptile Rubber",
+      "reference_gain": -0.6765534538680349,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1003",
+      "name": "Gate Impact",
+      "reference_gain": 2.4116494815544094,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1004",
+      "name": "Yellow Reactor",
+      "reference_gain": 4.821846268852959,
+      "predicted_lufs": -19.19591590702036,
+      "headroom_limited": true,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1005",
+      "name": "Ocean Hammer",
+      "reference_gain": 2.188312453261684,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1006",
+      "name": "District Vowel",
+      "reference_gain": 3.4247618371051463,
+      "predicted_lufs": -19.13089143629346,
+      "headroom_limited": true,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1007",
+      "name": "Razor Offbeat",
+      "reference_gain": -1.4640517033616334,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1008",
+      "name": "Steel Bounce",
+      "reference_gain": 4.344593224368467,
+      "predicted_lufs": -19.55810196677641,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1009",
+      "name": "Velvet Punch",
+      "reference_gain": -6.04619403309899,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1010",
+      "name": "Octane Kickback",
+      "reference_gain": -1.1135066110051923,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1012",
+      "name": "Foundry Bite",
+      "reference_gain": 3.454062715727056,
+      "predicted_lufs": -20.04640444079187,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1014",
+      "name": "Acid Anchor",
+      "reference_gain": 1.5115053130014857,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1016",
+      "name": "Sine Foundation",
+      "reference_gain": -1.8277960820543697,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1018",
+      "name": "Filtered Pulse Sub",
+      "reference_gain": -1.0354358377198984,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1020",
+      "name": "Octave Undertow",
+      "reference_gain": -0.6589047030882362,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1023",
+      "name": "FM Rail",
+      "reference_gain": 1.3548098019123138,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1024",
+      "name": "Reed Motor",
+      "reference_gain": -1.621964656253212,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1025",
+      "name": "Rounded Momentum",
+      "reference_gain": -3.09654007853109,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1027",
+      "name": "Needle Motion",
+      "reference_gain": 4.003574121297067,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1028",
+      "name": "Sync Conveyor",
+      "reference_gain": 1.9387903497025185,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1031",
+      "name": "Fifth Locomotion",
+      "reference_gain": 4.149870608178425,
+      "predicted_lufs": -20.503080262121923,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1032",
+      "name": "Metal Pursuit",
+      "reference_gain": 3.1032211867957855,
+      "predicted_lufs": -22.846659793770264,
+      "headroom_limited": true,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1033",
+      "name": "Drawbar Roller",
+      "reference_gain": 1.2272065516969057,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1034",
+      "name": "Acid Tread",
+      "reference_gain": 2.7050528533550304,
+      "predicted_lufs": -20.694840642003218,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1037",
+      "name": "Gilded Flight",
+      "reference_gain": 2.549139761575546,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1038",
+      "name": "Northern Horizon",
+      "reference_gain": 2.2104297309671743,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1039",
+      "name": "Universal Flame",
+      "reference_gain": 1.288979470471098,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1041",
+      "name": "Solar Promise",
+      "reference_gain": -3.279280214771644,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1042",
+      "name": "Frost Anthem",
+      "reference_gain": 2.3509383923274143,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1045",
+      "name": "Desert Blade",
+      "reference_gain": -5.288298288941025,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1046",
+      "name": "Reptile Signal",
+      "reference_gain": -1.1773091684371373,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1047",
+      "name": "Iguana Chrome",
+      "reference_gain": -3.482105030236074,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1049",
+      "name": "Proxima Horn",
+      "reference_gain": -2.947489083124033,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1051",
+      "name": "Orbital Steel",
+      "reference_gain": -3.775384193125907,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1052",
+      "name": "Ion Wire",
+      "reference_gain": 4.695731479513224,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1053",
+      "name": "Ocean Descent",
+      "reference_gain": -3.4889653779000636,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1054",
+      "name": "Rainbow Pressure",
+      "reference_gain": -3.042794445854346,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1056",
+      "name": "Virtual Voltage",
+      "reference_gain": -4.006455651188777,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1057",
+      "name": "Power District",
+      "reference_gain": -3.2094397105521306,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1059",
+      "name": "Saucer Alloy",
+      "reference_gain": -2.3816254425471026,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1061",
+      "name": "Yellow Cathode",
+      "reference_gain": -5.200463756178571,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1062",
+      "name": "Energetic Fifth",
+      "reference_gain": -6.166715555636067,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1063",
+      "name": "Metronomic Edge",
+      "reference_gain": -3.5766241103196315,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1065",
+      "name": "Never Over",
+      "reference_gain": -4.3808804229185725,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1066",
+      "name": "Glass Meridian",
+      "reference_gain": 8.878466018577406,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1067",
+      "name": "Pearl Harbour",
+      "reference_gain": 8.43012244362356,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1068",
+      "name": "Emerald Chime",
+      "reference_gain": 11.85921983374573,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1070",
+      "name": "Mallet Moon",
+      "reference_gain": 11.030889558412962,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1071",
+      "name": "Balearic Nylon",
+      "reference_gain": 8.05645647758709,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1072",
+      "name": "Neon Compass",
+      "reference_gain": 6.929701818317301,
+      "predicted_lufs": -19.59554622491989,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1073",
+      "name": "Pearl Clavicle",
+      "reference_gain": 9.37425900414684,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1074",
+      "name": "Vowel Snow",
+      "reference_gain": 6.654287412291616,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1075",
+      "name": "Needle Arc",
+      "reference_gain": 9.883673901015786,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1076",
+      "name": "Twilight Meow",
+      "reference_gain": 3.261363566151742,
+      "predicted_lufs": -18.54803959560527,
+      "headroom_limited": true,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "F1077",
+      "name": "Nineties Drawbar",
+      "reference_gain": 6.629681103935891,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1078",
+      "name": "Quartz Horizon",
+      "reference_gain": 7.908748211165655,
+      "predicted_lufs": -18.786773425241314,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1079",
+      "name": "Ribbon Pulse",
+      "reference_gain": 8.230194140157154,
+      "predicted_lufs": -18.523862775158342,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1080",
+      "name": "Ice Drops",
+      "reference_gain": 7.0778429964236835,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1081",
+      "name": "Copper Strings",
+      "reference_gain": 2.1744560495924077,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1082",
+      "name": "Prism Fold",
+      "reference_gain": 8.392683711214698,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1084",
+      "name": "Cathedral Tear",
+      "reference_gain": 10.546108390671865,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1085",
+      "name": "Crystal Relay",
+      "reference_gain": 7.904789276282714,
+      "predicted_lufs": -19.009106074719302,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1087",
+      "name": "Polar Choir",
+      "reference_gain": 7.865670446470126,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1088",
+      "name": "Granular Stardust",
+      "reference_gain": 9.646237716778455,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1090",
+      "name": "Ooh Dawn",
+      "reference_gain": 10.410792675772313,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1092",
+      "name": "Crystalline Heaven",
+      "reference_gain": 6.070062060763096,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1093",
+      "name": "Fifth Heaven",
+      "reference_gain": 6.660436983767809,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1094",
+      "name": "Aurora Silk",
+      "reference_gain": 6.461615375556121,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1096",
+      "name": "Obsidian Choir",
+      "reference_gain": 6.509934175722293,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1097",
+      "name": "Midnight Formant",
+      "reference_gain": 3.1421118425028283,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1098",
+      "name": "Ghost Chamber",
+      "reference_gain": 9.492110498053329,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1100",
+      "name": "Shadow Bow",
+      "reference_gain": 5.0189775295777,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1101",
+      "name": "Iron Cathedral",
+      "reference_gain": 8.926679634353075,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1102",
+      "name": "Submerged Halo",
+      "reference_gain": 5.679982669184227,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1103",
+      "name": "Dusk Circuit",
+      "reference_gain": 5.301996953681151,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1104",
+      "name": "Eclipse Air",
+      "reference_gain": 11.218583416923796,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1105",
+      "name": "Nocturne Machine",
+      "reference_gain": 5.504406504883864,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1109",
+      "name": "Cathedral Arco",
+      "reference_gain": 6.288232771323354,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1110",
+      "name": "Staccato Voltage",
+      "reference_gain": 6.188650615447866,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1112",
+      "name": "Trembling Skyline",
+      "reference_gain": 8.053695140802454,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1114",
+      "name": "Solina Silver",
+      "reference_gain": 4.061259377217386,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1115",
+      "name": "Noir Ensemble",
+      "reference_gain": 5.531577679232743,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1117",
+      "name": "Rave Hammer Piano",
+      "reference_gain": 6.204924019278007,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1118",
+      "name": "Sunlit Grand",
+      "reference_gain": 8.00952160449437,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1122",
+      "name": "Polar Cascade",
+      "reference_gain": 6.423305091959674,
+      "predicted_lufs": -19.57307932861232,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1123",
+      "name": "Silk Pendulum",
+      "reference_gain": 3.3003443767884484,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1124",
+      "name": "Glass Triplets",
+      "reference_gain": 4.460258402001076,
+      "predicted_lufs": -21.753490160751433,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1125",
+      "name": "Ivory Orbit",
+      "reference_gain": 5.750564843311206,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1127",
+      "name": "Marimba Constellation",
+      "reference_gain": 4.992071900682191,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1128",
+      "name": "Choir Spiral",
+      "reference_gain": 0.4426993397096517,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1129",
+      "name": "Prism Random",
+      "reference_gain": 6.643411885318169,
+      "predicted_lufs": -19.336262037562953,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1130",
+      "name": "Pizzicato Conductor",
+      "reference_gain": -0.24160980222577777,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1132",
+      "name": "Reptile Circuit",
+      "reference_gain": 1.8583865958675305,
+      "predicted_lufs": -18.759877491587037,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1133",
+      "name": "Yellow Sequence",
+      "reference_gain": 3.78632096836609,
+      "predicted_lufs": -19.721573223483794,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1134",
+      "name": "Lunar Pizzicato",
+      "reference_gain": -8.275223274638115,
+      "predicted_lufs": -25.64971670992675,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1135",
+      "name": "Liquid Voltage",
+      "reference_gain": 3.9189134422589964,
+      "predicted_lufs": -20.053389530792337,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1136",
+      "name": "Foundry Pulse",
+      "reference_gain": 3.874692580602301,
+      "predicted_lufs": -18.717505670400204,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1137",
+      "name": "Emerald Relay",
+      "reference_gain": 3.492874884516221,
+      "predicted_lufs": -19.98389572596475,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1138",
+      "name": "Night Train",
+      "reference_gain": 3.0880085773489707,
+      "predicted_lufs": -19.41567733066173,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "F1139",
+      "name": "Velvet Clockwork",
+      "reference_gain": 4.729896378924983,
+      "predicted_lufs": -19.914836342436427,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H139",
+      "name": "Neon Traverse",
+      "reference_gain": 3.9442628918552773,
+      "predicted_lufs": -18.76690217354828,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H141",
+      "name": "Scarlet Saw",
+      "reference_gain": -7.974188903816973,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H142",
+      "name": "Pulse Ice",
+      "reference_gain": 2.058299604486894,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H143",
+      "name": "Metal Fjord",
+      "reference_gain": -0.2886061955008259,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H144",
+      "name": "Sync Needle",
+      "reference_gain": -9.425195696217846,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H145",
+      "name": "Ring Halo",
+      "reference_gain": 4.756206377455353,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H146",
+      "name": "Velvet Brass",
+      "reference_gain": 1.4822496334820308,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H147",
+      "name": "Nordic Fifth",
+      "reference_gain": 12.146702902242676,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H148",
+      "name": "Hollow Signal",
+      "reference_gain": -1.6074987731074906,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H149",
+      "name": "Bright Compass",
+      "reference_gain": 12.737173650374293,
+      "predicted_lufs": -18.213312364799492,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H150",
+      "name": "Vocal Relay",
+      "reference_gain": -7.109754028565508,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H151",
+      "name": "Steel Ribbon",
+      "reference_gain": -0.39709951463543547,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H152",
+      "name": "Resonant Ember",
+      "reference_gain": -4.0455031594312825,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H153",
+      "name": "Red Attack",
+      "reference_gain": 3.1174928552076393,
+      "predicted_lufs": -20.185720784246886,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H154",
+      "name": "Rubber Glacier",
+      "reference_gain": 1.461824921097854,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H155",
+      "name": "FM Sledge",
+      "reference_gain": -1.1194587449473978,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H157",
+      "name": "Sync Excavator",
+      "reference_gain": -2.6791325876979553,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H158",
+      "name": "Ring Undertow",
+      "reference_gain": -3.9087565778213644,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H159",
+      "name": "Sub Fjord",
+      "reference_gain": -5.889199765016768,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H160",
+      "name": "Acid Ember",
+      "reference_gain": -7.526427941928457,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H162",
+      "name": "Wooden Circuit",
+      "reference_gain": 2.5069685515148628,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H164",
+      "name": "Deep Aurora",
+      "reference_gain": 0.41075167171405624,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H166",
+      "name": "Ring Clav",
+      "reference_gain": 4.996476084522236,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H167",
+      "name": "Pulse Brass Key",
+      "reference_gain": 8.17241910791741,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H168",
+      "name": "Steel Petal",
+      "reference_gain": 2.00440866638424,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H169",
+      "name": "Hollow Mallet",
+      "reference_gain": 3.7586561727949785,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H170",
+      "name": "Sync Harp",
+      "reference_gain": -8.781753653893194,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H171",
+      "name": "Violet Organ",
+      "reference_gain": 1.2805596310908705,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H172",
+      "name": "Digital Nord Bell",
+      "reference_gain": 2.211554618238825,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H174",
+      "name": "Glass Hammer",
+      "reference_gain": 2.2375363944967788,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H177",
+      "name": "FM Twilight",
+      "reference_gain": -1.3018801996614862,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H178",
+      "name": "Sync Aurora",
+      "reference_gain": -2.774023142122809,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H179",
+      "name": "Ring Mist",
+      "reference_gain": -1.3594043613222482,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H180",
+      "name": "Fifth Glacier",
+      "reference_gain": -0.8171867842214162,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H181",
+      "name": "Scarlet Strings",
+      "reference_gain": 1.5935428446538573,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H182",
+      "name": "Hollow Horizon",
+      "reference_gain": 0.22495048510657512,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H183",
+      "name": "Velvet Ice",
+      "reference_gain": -0.05921871044990823,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H184",
+      "name": "Metal Atmosphere",
+      "reference_gain": -1.7950152077008,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H185",
+      "name": "Scarlet Staircase",
+      "reference_gain": 1.824284278261036,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H186",
+      "name": "FM Clockwork",
+      "reference_gain": -2.3501063021870543,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H187",
+      "name": "Sync Transit",
+      "reference_gain": -3.2938715119197575,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H188",
+      "name": "Pulse Steps",
+      "reference_gain": 1.9072394015797514,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H189",
+      "name": "Ring Current",
+      "reference_gain": -1.5004608811345292,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_heritage200_H194",
+      "name": "Copper Tom",
+      "reference_gain": -0.9033152447200052,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H198",
+      "name": "Noise Hat",
+      "reference_gain": -0.03396228373243681,
+      "predicted_lufs": -20.758571470433438,
+      "headroom_limited": true,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_heritage200_H200",
+      "name": "Glass Clonk",
+      "reference_gain": -5.519661788555711,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT002",
+      "name": "Opal Current",
+      "reference_gain": 1.3208024926406061,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_lushtrance20_LT003",
+      "name": "Silken Orbit",
+      "reference_gain": 1.5157498047683902,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_lushtrance20_LT004",
+      "name": "Crystal Canopy",
+      "reference_gain": 0.8626644754498329,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT005",
+      "name": "Hollow Aurora",
+      "reference_gain": 0.9534148918935905,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT007",
+      "name": "Astral Silk",
+      "reference_gain": 1.2854601829499437,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT008",
+      "name": "Emerald Halo",
+      "reference_gain": -0.9177826383951668,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT009",
+      "name": "Celestial Ribbon",
+      "reference_gain": 0.5743227705228655,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT010",
+      "name": "Iridescent Promise",
+      "reference_gain": 1.2476277157866456,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_lushtrance20_LT011",
+      "name": "Luminous Reed",
+      "reference_gain": 2.69056480561596,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT012",
+      "name": "Prismatic Breath",
+      "reference_gain": 1.3893170040733196,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_lushtrance20_LT013",
+      "name": "Sapphire Aperture",
+      "reference_gain": 2.7674534445645556,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT014",
+      "name": "Ivory Radiance",
+      "reference_gain": 2.4611112477161257,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_lushtrance20_LT015",
+      "name": "Violet Choirline",
+      "reference_gain": 2.2095138293865233,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT016",
+      "name": "Golden Airfoil",
+      "reference_gain": 2.16185788455261,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT017",
+      "name": "Serene Hypersky",
+      "reference_gain": 1.9870119482639979,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_lushtrance20_LT019",
+      "name": "Diamond Horizon",
+      "reference_gain": 0.6860908619549946,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O003",
+      "name": "Astral Chorus Hybrid",
+      "reference_gain": 8.488498648486221,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O006",
+      "name": "Stellar Sanctum Hybrid",
+      "reference_gain": 4.451614830588046,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O007",
+      "name": "Celestial Oath Stab",
+      "reference_gain": 7.89930860008738,
+      "predicted_lufs": -23.002684469702068,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O013",
+      "name": "Ion Lance",
+      "reference_gain": 6.124897949873631,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O014",
+      "name": "Photon Crest",
+      "reference_gain": 6.9911964757191,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O015",
+      "name": "Reactor Edge",
+      "reference_gain": 5.997587268133227,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O016",
+      "name": "Quantum Blade",
+      "reference_gain": 6.057767352836066,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O017",
+      "name": "Solar Needle",
+      "reference_gain": 8.20388622474827,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O019",
+      "name": "Prism Engine",
+      "reference_gain": 6.988312796609378,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O020",
+      "name": "Velocity Arc",
+      "reference_gain": 6.305206896644364,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O021",
+      "name": "Gravity Pulse",
+      "reference_gain": 5.219895802518501,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O022",
+      "name": "Event Horizon",
+      "reference_gain": 7.1335106969145095,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O023",
+      "name": "Aurora Beam",
+      "reference_gain": 4.6983781921290735,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O024",
+      "name": "Starlight Alloy",
+      "reference_gain": 7.075497552730411,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O025",
+      "name": "Violet Core",
+      "reference_gain": 6.417003224369907,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O026",
+      "name": "Infinity Signal",
+      "reference_gain": 6.421887656066559,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O027",
+      "name": "Spectral Flare",
+      "reference_gain": 6.916959676468341,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O028",
+      "name": "Orbital Vector",
+      "reference_gain": 5.6803447268264975,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O029",
+      "name": "Chromatic Orbit",
+      "reference_gain": 5.097272078732143,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O030",
+      "name": "Eclipse Crown",
+      "reference_gain": 6.338682876150127,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O031",
+      "name": "Deep Space Relay",
+      "reference_gain": 4.154258971111393,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O032",
+      "name": "Pulse Meridian",
+      "reference_gain": 6.875968388666838,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O033",
+      "name": "Radiant Flight",
+      "reference_gain": 4.290558050121238,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O034",
+      "name": "Dark Matter",
+      "reference_gain": 1.5754859130443744,
+      "predicted_lufs": -18.84628648504769,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O035",
+      "name": "Sub Reactor",
+      "reference_gain": 1.9372381485287435,
+      "predicted_lufs": -21.987550357619234,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O036",
+      "name": "Gravity Well",
+      "reference_gain": -8.638913033907764,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O037",
+      "name": "Ion Impact",
+      "reference_gain": 3.6348356640915815,
+      "predicted_lufs": -19.724816850795253,
+      "headroom_limited": true,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O038",
+      "name": "Void Anchor",
+      "reference_gain": 2.066932852934208,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O039",
+      "name": "Plasma Roller",
+      "reference_gain": 1.179043593501678,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O040",
+      "name": "Quantum Engine",
+      "reference_gain": -0.2912954747192238,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O041",
+      "name": "Magnetic Knock",
+      "reference_gain": 1.5552004223482996,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O042",
+      "name": "Low Orbit",
+      "reference_gain": 0.15977064634555305,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O043",
+      "name": "Reactor Coil",
+      "reference_gain": 2.3656783980233556,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O044",
+      "name": "Proton Punch",
+      "reference_gain": 2.2856412973341698,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O045",
+      "name": "Metallic Undertow",
+      "reference_gain": -3.318570631504068,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O046",
+      "name": "Violet Pressure",
+      "reference_gain": -1.1312366457688299,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O047",
+      "name": "Blackstar Sub",
+      "reference_gain": 0.5901663022698642,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": true
+    },
+    {
+      "key": "Uuser_orbitvoices093_O048",
+      "name": "Deep Field",
+      "reference_gain": -8.157945824820276,
+      "predicted_lufs": -18.0,
+      "headroom_limited": false,
+      "stress_uses_safety": false
+    }
+  ]
+}

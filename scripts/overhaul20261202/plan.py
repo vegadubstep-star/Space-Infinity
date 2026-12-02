@@ -38,7 +38,9 @@ for r in rows:
   if s.get('reverbEnabled',0)>.5:put(reverb=min(.055,s.get('reverb',0)))
   if s.get('delayEnabled',0)>.5:put(echoMix=min(.075,s.get('echoMix',0)),delay=min(.075,s.get('delay',0)))
   if low<.28:
-   put(subEnabled=1,subLevel=max(.17,s.get('subLevel',0)),subWave=2,subOctave=min(0,s.get('osc1Octave',0)),routeSub=0)
+   put(subEnabled=1,subLevel=max(.4 if low<.1 else .28,s.get('subLevel',0)),subWave=0,subOctave=min(0,s.get('osc1Octave',0)),routeSub=0)
+   if source!=0:
+    put(sampleOscEnabled=1,osc2Enabled=1,osc2Wave=3,osc2Unison=1,osc2Gain=3,osc2Octave=0,osc2Semitone=0,osc2Tune=0,osc2Width=0,routeB=0,subEnabled=0,subLevel=0)
    reasons.append('Measured low-band deficiency: add a centred clean sine fundamental below the harmonic body.')
   if low<.45:
    put(eqEnabled=1,eqMode0=1,eq0Frequency=125,eq0Gain=max(1.5,s.get('eq0Gain',0)),eq0Q=.7071)
@@ -80,7 +82,7 @@ for r in rows:
   reasons.append('Airy stereo body, deliberate slow movement and a carved wet midrange; preserve the pad attack and dry body.')
  elif role=='Acid':
   n=sorted(x['key'] for x in rows if x['category']=='Acid').index(k)%8
-  put(wave=[31,32,33,34,35,36,0,1][n],osc1Unison=1,voiceMode=2,glideTime=.055,filterMode=6,characterFilterMode=0,cutoff=[180,240,320,410,520,170,280,360][n],res=[.71,.78,.74,.83,.76,.81,.69,.86][n],filterAttack=.001,filterDecay=[.16,.22,.12,.28,.19,.24,.3,.14][n],filterSustain=0,filterEnvAmount=[4.2,3.8,4.8,3.6,4.4,4.6,3.9,4.9][n],ampSustain=.75,attack=.001,release=.045,filterVelocity=1.4,ampVelocity=.25,distEnabled=1,distHQ=1,distHot=1,distType=[0,3,14,17,1,15,9,16][n],distDrive=[.5,.43,.4,.6,.57,.37,.45,.32][n],distInput=[9,12,8,13,10,7,11,6][n],distMix=.7,distFilterPosition=2,distFrequency=11500,distFilterMorph=0,reverbEnabled=0,chorusEnabled=0,labWarmth=0,labMovement=0,labVariation=.08,analogueLabEnabled=1,analogueLabRange=1)
+  put(wave=[31,32,33,34,35,36,0,1][n],osc1Unison=1,voiceMode=2,glideTime=.055,filterMode=6,characterFilterMode=0,cutoff=[180,240,320,410,520,170,280,360][n],res=[.71,.78,.74,.83,.76,.81,.69,.86][n],filterAttack=.001,filterDecay=[.16,.22,.12,.28,.19,.24,.3,.14][n],filterSustain=0,filterEnvAmount=[4.2,3.8,4.8,3.6,4.4,4.6,3.9,4.9][n],ampSustain=.75,attack=.001,release=.045,filterVelocity=1.4,ampVelocity=.25,distEnabled=1,distHQ=1,distHot=1,distType=[0,3,14,17,1,15,9,16][n],distDrive=[.5,.43,.4,.6,.57,.37,.45,.32][n],distInput=[9,12,8,13,10,7,11,6][n],distMix=.7,distFilterPosition=2,distFollowCutoff=1,distFrequency=11500,distFilterMorph=0,reverbEnabled=0,chorusEnabled=0,labWarmth=0,labMovement=0,labVariation=.08,analogueLabEnabled=1,analogueLabRange=1)
   ref=ref or 'Hardfloor - Acperience 1 / TB-303 accent and slide vocabulary'
   reasons.append('Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.')
  elif role=='Choir & Voices':
@@ -123,10 +125,23 @@ for r in rows:
   ratio=min(.9,start/max(1,len(x)-1));ratio=before if abs(ratio-before)<.00005 else ratio;put(sampleStart=ratio)
   if s.get('sampleLoop',0)>.5:put(sampleLoopFade=max(10,min(65,s.get('sampleLoopFade',0))))
   sample_reviews.append({'key':k,'name':r['name'],'file':file.name,'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'root_midi':m.get('root_midi'),'onset_ms':onset/48,'before_ratio':before,'after_ratio':ratio,'reason':why})
+ # Re-author the three very close pairs revealed by native feature screening.
+ if k=='F1154':
+  put(distMix=1,distInput=14,distDrive=.55)
+  reasons.append('Increase transistor saturation so the narrow-pulse acid retains upper harmonics when the cutoff opens.')
+ if k=='F1134':
+  put(sampleOscEnabled=1,osc2Enabled=1,osc2Wave=2,osc2Unison=1,osc2Gain=-9,osc2Octave=0,routeB=1,cutoff=2400,res=.3,filterEnvAmount=2.3,filterDecay=.21,ampDecay=.28,ampSustain=.05)
+  reasons.append('Similarity repair: a darker pulse-and-pizzicato hybrid with a longer pluck contour replaces the nearly identical lute variation.')
+ if k=='F1128':
+  put(sampleOscEnabled=1,osc2Enabled=1,osc2Wave=1,osc2Unison=3,osc2Detune=.12,osc2Gain=-7,osc2Octave=0,attack=.015,ampDecay=.65,ampSustain=.4,release=.4,cutoff=4500,filterEnvAmount=1.2,filterDecay=.36)
+  reasons.append('Similarity repair: a slower choir/saw hybrid articulation separates this voice from the plain choir stab.')
+ if k=='Uuser_heritage200_H135':
+  put(wave=3,osc2Enabled=1,osc2Wave=3,osc2Octave=1,osc2Gain=-6,mix=.16,osc1Warp=1,osc1WarpAmount=.07,cutoff=3400,res=.16,filterEnvAmount=1.4,filterDecay=.22,ampDecay=.34,ampSustain=0,attack=.001)
+  reasons.append('Similarity repair: a triangle/FM pluck replaces the sine duplicate, preserving the clean sine on the other preset.')
  reasons.append('Static loudness/headroom gain will be recalibrated after this sound edit using single notes, repeated notes, chords and macro extremes.')
  changes[k]=edit
  reviews.append({'key':k,'name':r['name'],'role':role,'reference_direction':ref,'reference_status':'Influence / programming direction; no claim of an exact recording match','baseline_low_fraction':low,'baseline_mid_fraction':mids,'changes':edit,'reasons':reasons})
-assert all(set(s)<=set(rows[0]['settings']) for s in changes.values()), 'Plan contains an unknown native parameter'
+assert all(set(s)<=(set(rows[0]['settings'])|{'distFollowCutoff'}) for s in changes.values()), 'Plan contains an unknown native parameter'
 (WORK/'Plan.json').write_text(json.dumps(changes,indent=2))
 (WORK/'Review.json').write_text(json.dumps({'reviewed':300,'presets':reviews,'limitations':'Objective balance/headroom checks and researched programming directions do not establish subjective quality or recording-identical sound.'},indent=2))
 (WORK/'SampleStarts.json').write_text(json.dumps({'reviewed':len(sample_reviews),'source_audio_unchanged':True,'presets':sample_reviews},indent=2))

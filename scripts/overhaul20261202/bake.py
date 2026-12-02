@@ -48,5 +48,5 @@ for folder,name in [('Heritage200','SPACE_INFINITY_Heritage_200.zip'),('Lush20',
   if key in plan:r['settings'].update(plan[key]);r['reference']=review[key]['reference_direction']
  design.write_text(json.dumps(d,indent=2)+'\n')
 for r in review.values():roles['Pluck' if r['role']=='Arps & Sequences' else r['role']]+=1
-catalog.update(revision=TAG,active_presets=300,target_lufs=-20,banks=banks,settings={k:{**catalog['settings'][k],**plan[k]} for k in sorted(plan)},role_counts=dict(roles),polished_presets=300)
+catalog.update(revision=TAG,active_presets=300,target_lufs=-18,banks=banks,settings={k:{**catalog['settings'][k],**plan[k]} for k in sorted(plan)},role_counts=dict(roles),polished_presets=300)
 catalog_file.write_text(json.dumps(catalog,indent=2)+'\n');print('Baked all 300 active presets; kept all IDs, sources and prior hashes.')

@@ -108,18 +108,20 @@ int renderHardwarePreview()
    #if JUCE_WINDOWS
     if(const int result=verifyNativeLogo(*editor,folder))return result;
    #endif
-    std::cout<<"Native hardware editor: Main/FX/Gate/Seq screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels\n";
+    std::cout<<"Native hardware editor: Main/FX/Gate screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels\n";
     return 0;
 }
 
 int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
 int runInstalledBankSmoke(const juce::File&);
+int runAcidSweepProbe(const juce::File&);
 int main(int argc,char* argv[])
 {
     if(argc>2&&juce::String(argv[1])=="--bank-zip-tests"){juce::ScopedJuceInitialiser_GUI init;return runBankZipSmoke(juce::File(argv[2]));}
 
     juce::ScopedJuceInitialiser_GUI gui;
+    if(argc>=3&&juce::String(argv[1])=="--acid-sweep-probe")return runAcidSweepProbe(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--section-previews")return sectionpreviews::render(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--bass-range-profile")return exportBassRangeProfile(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--lush-bank-tests")return runLushBankSmoke(juce::File(argv[2]));
@@ -406,35 +408,29 @@ int main(int argc,char* argv[])
     for(auto* child:editor->getChildren())
         if(auto* button=dynamic_cast<juce::TextButton*>(child))
             if(button->getButtonText()=="MAIN")button->onClick();
-    const auto findChild=[&editor](const juce::String& name)->juce::Component*{
-        for(auto* child:editor->getChildren())if(child->getName()==name)return child;
-        return nullptr;
-    };
-    auto* energy=findChild("Energy");
-    auto* cutoffControl=findChild("CUTOFF");
-    if(!energy||!cutoffControl)return 36;
-    const auto event=[](juce::Component* component,juce::Point<float> position,juce::Point<float> start,int flags,bool dragged){
-        return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),position,juce::ModifierKeys(flags),
-            1.0f,0.0f,0.0f,0.0f,0.0f,component,component,juce::Time::getCurrentTime(),
-            start,juce::Time::getCurrentTime(),1,dragged);
-    };
-    const auto start=energy->getBounds().translated(0,-17).withHeight(17).getCentre().toFloat();
-    const auto destination=cutoffControl->getBounds().getCentre().toFloat();
-    editor->mouseDown(event(editor.get(),start,start,juce::ModifierKeys::leftButtonModifier,false));
-    editor->mouseDrag(event(editor.get(),destination,start,juce::ModifierKeys::leftButtonModifier,true));
-    editor->mouseUp(event(editor.get(),destination,start,0,true));
-    auto* macroDepth=synth.state.getParameter(synth.modulationRouteId(0,0,true));
-    if(std::abs(macroDepth->convertFrom0to1(macroDepth->getValue())-.5f)>.001f)return 37;
-    auto* depthBadge=findChild("Modulation depth Cutoff");
-    if(!depthBadge||!depthBadge->isVisible())return 38;
+    // Exercise the visible workbench source and destination ring. Legacy root
+    // macro hit areas are intentionally hidden when the workbench is present.
+    ModSourceButton* energy=nullptr;ModSlider* cutoffControl=nullptr;
+    std::function<void(juce::Component&)> visit=[&](juce::Component& c){
+        if(&c==editor.get()||c.isVisible()){
+            if(auto* source=dynamic_cast<ModSourceButton*>(&c))if(source->description=="INFINITY:PERFORMANCE:0")energy=source;
+            if(auto* slider=dynamic_cast<ModSlider*>(&c))if(c.getProperties()["modParam"].toString()=="cutoff")cutoffControl=slider;
+            for(auto* child:c.getChildren())visit(*child);
+        }
+    };visit(*editor);if(!energy||!cutoffControl)return 36;
+    editor->getProperties().set("selectedModSource",energy->description);
+    juce::DragAndDropTarget::SourceDetails assignment(energy->description,energy,cutoffControl->getLocalBounds().getCentre());
+    if(!cutoffControl->isInterestedInDragSource(assignment))return 37;cutoffControl->itemDropped(assignment);
+    const auto depthId=synth.modulationDepthFor(energy->description,"cutoff");if(depthId.isEmpty())return 38;
+    auto* macroDepth=synth.state.getParameter(depthId);macroDepth->setValueNotifyingHost(macroDepth->convertTo0to1(.25f));const float initialDepth=macroDepth->convertFrom0to1(macroDepth->getValue());
     const float unchangedCutoff=cutoff->getValue();
-    const juce::Point<float> grab{8,8},increase{8,-90},decrease{8,190};
-    depthBadge->mouseDown(event(depthBadge,grab,grab,juce::ModifierKeys::leftButtonModifier,false));
-    depthBadge->mouseDrag(event(depthBadge,increase,grab,juce::ModifierKeys::leftButtonModifier,true));
-    if(macroDepth->convertFrom0to1(macroDepth->getValue())<.8f)return 39;
-    depthBadge->mouseDrag(event(depthBadge,decrease,grab,juce::ModifierKeys::leftButtonModifier,true));
-    depthBadge->mouseUp(event(depthBadge,decrease,grab,0,true));
-    if(macroDepth->convertFrom0to1(macroDepth->getValue())>=0.0f || cutoff->getValue()!=unchangedCutoff)return 40;
+    const auto event=[](juce::Component* component,juce::Point<float> position,juce::Point<float> start,bool dragged){return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),position,juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier|juce::ModifierKeys::altModifier),1,0,0,0,0,component,component,juce::Time::getCurrentTime(),start,juce::Time::getCurrentTime(),1,dragged);};
+    const juce::Point<float> grab{8,8},increase{8,-120},decrease{8,280};
+    cutoffControl->mouseDown(event(cutoffControl,grab,grab,false));
+    cutoffControl->mouseDrag(event(cutoffControl,increase,grab,true));
+    if(macroDepth->convertFrom0to1(macroDepth->getValue())<=initialDepth)return 39;
+    cutoffControl->mouseDrag(event(cutoffControl,decrease,grab,true));cutoffControl->mouseUp(event(cutoffControl,decrease,grab,true));
+    if(macroDepth->convertFrom0to1(macroDepth->getValue())>=0||cutoff->getValue()!=unchangedCutoff)return 40;
     auto legacyState=synth.state.copyState();
     for(int child=legacyState.getNumChildren()-1;child>=0;--child){
         const auto id=legacyState.getChild(child).getProperty("id").toString();

@@ -218,7 +218,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.243701,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -282,7 +282,7 @@
           "depth": -0.031542395081923184
         }
       ],
-      "design_hash": "5add895e88e8e7fcd315be4a59c9f50bc699a8466dca88b99a682bd6360dd3be",
+      "design_hash": "bc306d73e5fb9890b42ec705df8594936f5b4f612600c5c20b9789183e9462e5",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -488,7 +488,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -0.676553,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -547,7 +547,7 @@
           "depth": 0.16
         }
       ],
-      "design_hash": "02eba405e4d11c8b5143f8d2b7929f0370e13f59de77184e20550834db146a1d",
+      "design_hash": "e4a5b35b25a10063e77d21d6aa295995734f0b1621561e512460f14089679111",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -753,7 +753,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.411649,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -812,7 +812,7 @@
           "depth": 0.16
         }
       ],
-      "design_hash": "d4deb27acfdfe1de2845b087e2eaddd4e04b6facbfa9a5dbe3a3158518301f5d",
+      "design_hash": "f484b3e4895fa98bd4f6a72fba9fb4168e5ad8c6edc1d33d18e5a6f1d71b3124",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -1019,7 +1019,7 @@
         "distType": 14,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.821846,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -1093,7 +1093,7 @@
           "depth": -0.15261543334310324
         }
       ],
-      "design_hash": "c53aa5dba8a4cbf834d2797b0ffaebeba5fb3645e25072f5048000036095dc36",
+      "design_hash": "49f65275b0dbccfe2ad0d91b221c791e4bbb5f94e0a17f0260b0ca22a24e0f56",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -1299,7 +1299,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.188312,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -1358,7 +1358,7 @@
           "depth": 0.16
         }
       ],
-      "design_hash": "8c0ca37bebb7e59089a1cbd9e26da0dad0de0e70355633c3ff6e940a6edecb43",
+      "design_hash": "4bc95aab86d2df1c00b6b2154afc7db277419ec544d7c53016e3bbe4714f6497",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -1564,7 +1564,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.424762,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -1623,7 +1623,7 @@
           "depth": 0.16
         }
       ],
-      "design_hash": "27b8ec244c169ecd7409dcc8729e89e53cac3bc39727bca832416a8515c3fb09",
+      "design_hash": "d8cff0c87126f2a4caf219e50fe3ecddab3a3670c0583e199b778247edc8819e",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -1830,7 +1830,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -1.464052,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -1904,7 +1904,7 @@
           "depth": -0.05873497427950091
         }
       ],
-      "design_hash": "7711f60f02a3d55a4b5981914ae85fef2f4f7e26152e28ad607c38637a281c3d",
+      "design_hash": "378cd78c3b8cdfb03bd4aa5fa99f13655b1d987dcbdcfc6ee712b7305135c7dc",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -2111,7 +2111,7 @@
         "distType": 3,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.344593,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -2185,7 +2185,7 @@
           "depth": -0.04007442418256287
         }
       ],
-      "design_hash": "ebe652e04d5b0af7f11907d3e31f9146618be09c9f8d5115f98e58ebb94e06a9",
+      "design_hash": "11e66bc4bee40fdebbfcf6e63897db388376dbf59ec56b2ad9922724fa54ad38",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -2391,7 +2391,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -6.046194,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -2455,7 +2455,7 @@
           "depth": -0.01774815536777637
         }
       ],
-      "design_hash": "f2cc2c2e99937dbc4a2a00a46153aa30f2c71c46765b12578378e4f1913f6c85",
+      "design_hash": "180de21fb2508354e2606b9d58ccef6abb22b1b94da4a5ea1e7be40df47eac1b",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -2661,7 +2661,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -1.113507,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -2725,7 +2725,7 @@
           "depth": -0.04647578835674609
         }
       ],
-      "design_hash": "0beab1a2f813a2eda12794f3e446c66a5ebc1ce7ba9602f8926eb2580c0d1606",
+      "design_hash": "7fae4442e6e45f07b5519e5a866406a06ecb2bbfba488bc2380a0029ebd38c4d",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -3211,7 +3211,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.454063,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -3285,7 +3285,7 @@
           "depth": -0.0615635875600735
         }
       ],
-      "design_hash": "6a7f59bec7329d4146b7da5ef6010bd90f97c8494600a980d151c19edaf0cceb",
+      "design_hash": "b5400249fc3d080beeebe43a2a4b71498a344a560cb5249784aaa0b0689d0933",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -3760,7 +3760,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.511505,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -3834,7 +3834,7 @@
           "depth": -0.026619101789121875
         }
       ],
-      "design_hash": "13ac9f484cbc924890d095f4722b567b89e6dda8d0eca9dde0c42eb4e7cab023",
+      "design_hash": "1a61598e24a138277cdef26040f2334568163aeecf9af7aec9e70de30f993b09",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -4307,7 +4307,7 @@
         "eq4Gain": 0,
         "eq5Gain": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -1.827796,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -4359,7 +4359,7 @@
           "depth": 0.12
         }
       ],
-      "design_hash": "998a810cfe469b083dd0c1852888014a2e9c5c01b5f76b0f44666f2d36726d01",
+      "design_hash": "8bade967e619a82a03fe228b6af70b244847debf78928343a4c8a095b8a79568",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -4807,7 +4807,7 @@
         "eq4Gain": 0,
         "eq5Gain": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -1.035436,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -4859,7 +4859,7 @@
           "depth": 0.12
         }
       ],
-      "design_hash": "09da66e7d247da2285f0070afc27ed0be610f8664c48d5b6e0944b0b4be4752a",
+      "design_hash": "8254003d38eb2e52c24fa8fbab544d699757ce72d824a57d0853566fd11f64f4",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -5307,7 +5307,7 @@
         "eq4Gain": 0,
         "eq5Gain": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -0.658905,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -5359,7 +5359,7 @@
           "depth": 0.12
         }
       ],
-      "design_hash": "d77ad5392c2b3e342a644d9faa26a4cb8af41a843f0a03ae133afc8b2249a354",
+      "design_hash": "2eda6cb64253fc6aef1f8768c5939ec5079b13d51ef1893a73bda674d9f63d07",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -6090,7 +6090,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.35481,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -6149,7 +6149,7 @@
           "depth": 0.16
         }
       ],
-      "design_hash": "ac9b15ab5b918eb50fa29193acdb1db3bfb70c0d3d04ab1fcdb2b1c64bba5eb3",
+      "design_hash": "1948ff3219717dbe5b0db453902e6eed58ac1143ad2c978637c97e966498642b",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -6355,7 +6355,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -1.621965,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -6419,7 +6419,7 @@
           "depth": -0.018875024943375698
         }
       ],
-      "design_hash": "4e4d78737ff150047153f47451d4e0aca81ff358d7f4c590efd0e5416477b828",
+      "design_hash": "e606966957e8936d8fcc8f627974acbe7dfbfd6acef13febf6278f90232322a9",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -6625,7 +6625,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.09654,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -6689,7 +6689,7 @@
           "depth": -0.016507704687302657
         }
       ],
-      "design_hash": "c55ab351a0d90449ed5860b8031f50a6846d9cb10d6ba7ec1b3c2c59689fb711",
+      "design_hash": "018d2febabe60b0219f29f3e51a88bc95d285e5bc45998f1783f4665faf49844",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -7159,7 +7159,7 @@
         "distType": 16,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.003574,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -7233,7 +7233,7 @@
           "depth": -0.08892888543852773
         }
       ],
-      "design_hash": "3a8470b0a68fcf0ec01dd95fe4fb14fa4b84fd9481d3bb1492e65ff72c08d6c9",
+      "design_hash": "3640a4f7f92c930caf0900d42aaea4e2112580621bf3e145fb6473a80b160c6e",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -7439,7 +7439,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.93879,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -7503,7 +7503,7 @@
           "depth": -0.005911354142411923
         }
       ],
-      "design_hash": "4234130ac5060fbbee4170588fd3b8994f5805889978c654c93a00d06e9747da",
+      "design_hash": "f952293a74446d1ef2a50fa623839ef806b23cf021b686637526112f4fb27f43",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -8241,7 +8241,7 @@
         "distType": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.149871,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "eq0Gain": 1.5
@@ -8316,7 +8316,7 @@
           "depth": -0.022642140111799103
         }
       ],
-      "design_hash": "40614bf9b23d5fe1d1beb62eddb9d98e256b063b08e8c44e174820da30bfd37d",
+      "design_hash": "24acbbf874986aa25f3a00b7a283301c8ada45bd42ffc77cf0c71e4cba18b4d2",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -8523,7 +8523,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.103221,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -8597,7 +8597,7 @@
           "depth": -0.042411608830767646
         }
       ],
-      "design_hash": "4c1420b7edf791cbdeba54c2bc4414d122b92bbf2111f5d41d43e9580e6f6e20",
+      "design_hash": "c0e59685b0674a26e96e621b9b69c030df4bc7adb335948a424a7cb4d6c7c07a",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -8803,7 +8803,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.227207,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -8867,7 +8867,7 @@
           "depth": -0.010415071533813111
         }
       ],
-      "design_hash": "21df86d76c6c7f14ea8b69747783fd7982ef2bc5ce27fd4812da9e874caae852",
+      "design_hash": "6082b97e523b559305b74fdbdf100be93fef7122fa76e029d1544878e406ee5b",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -9074,7 +9074,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.705053,
         "labWarmth": 0.22,
         "labVariation": 0.06
       },
@@ -9148,7 +9148,7 @@
           "depth": -0.012756721750893762
         }
       ],
-      "design_hash": "8284103ceaf26355fd0682006815789cc967751da2a12cf53d2dcf17c7e11cd2",
+      "design_hash": "b3fc26dc8c72b781dd523d7c3ff14dee5bed39b1010fa6d1382418a024eaa792",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -9851,14 +9851,13 @@
         "presetTrim": 9.36792,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.54914,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Gouryella - Gouryella. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -9956,7 +9955,7 @@
           "depth": -0.06
         }
       ],
-      "design_hash": "f313463bba96cff74f35e96d2148c6b5d9f8d063a0fbe625f81b2d27566ae24a",
+      "design_hash": "3d34a857d0a45ad712a9dea9a4655e5c6fe530104511a6708d9f2c1fde97f6f9",
       "review_revision": "lead-level-090",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -10124,14 +10123,13 @@
         "presetTrim": 9.44838,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.21043,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Rank 1 - Airwave. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -10229,7 +10227,7 @@
           "depth": -0.06
         }
       ],
-      "design_hash": "b2928024c761339c217c53e56a436f49c05f16d671f80c32a7726f234debc832",
+      "design_hash": "089d6c05bb2f7a33f3ff29246635220e73f9e063b076ee6b84a3639fee35bb05",
       "review_revision": "lead-level-090",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -10397,14 +10395,13 @@
         "presetTrim": 6.41646,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.288979,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Push - Universal Nation. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -10502,7 +10499,7 @@
           "depth": -0.06
         }
       ],
-      "design_hash": "0c3e72541ae6cece879cbcf733fffefb11585b6352ce0581e0633977eadf5395",
+      "design_hash": "8cd4f0403a01605ffb65c07d2da4539f69c05842c110019372cf828e7d9b0187",
       "review_revision": "lead-level-090",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -10936,14 +10933,13 @@
         "presetTrim": 11.83895,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.27928,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Above & Beyond - Sun & Moon. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -11041,7 +11037,7 @@
           "depth": -0.06
         }
       ],
-      "design_hash": "bc2c8448b4f59def8aabc1082596813bf6e3e7653e75b83b2cf73808225c2080",
+      "design_hash": "a91bdbb80f38df2d4084185539bb9be707aa07bdd4a98d61d465b1c688cbe9c5",
       "wavetable": null,
       "review_revision": "lead-level-090",
       "review_level_mode": "peak",
@@ -11210,14 +11206,13 @@
         "presetTrim": 10.04486,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.350938,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Armin van Buuren - Shivers. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -11315,7 +11310,7 @@
           "depth": -0.06
         }
       ],
-      "design_hash": "b5fe7f93341a6bcb91bc5ccb4f99c9040893b9ce6d79cacc8aa4aaab11b9550b",
+      "design_hash": "807389816b64043de3cb66a0d2230f3d2a7631fd5477166e5468619612a6ce1d",
       "review_revision": "lead-level-090",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -11988,14 +11983,13 @@
         "fxOutput8": -3,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -5.288298,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Darude - Sandstorm. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -12078,7 +12072,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "302b37ce85e9261d9b669a976d48b8bebaa9c9cc61b451b32f63d23f2f63b4d7",
+      "design_hash": "840189a7d5a1e80a75ca72b28891449c03444c5dcda06523f29658fcfc8124bf",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -12255,14 +12249,13 @@
         "soundLife": 0.1,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -1.177309,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Mauro Picotto - Lizard. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -12359,7 +12352,7 @@
           "depth": -0.006593964354286733
         }
       ],
-      "design_hash": "bbf17ee70b3e67cb30ae17dec6f2b551aeb3b9e79115f76a6ec8ea2955885f35",
+      "design_hash": "18c3c7f60d31a14d2853fb86d10198926a13879752d7e6e921f1f118caab6551",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -12532,14 +12525,13 @@
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
         "osc1WarpEnvelope": 2,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.482105,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Mauro Picotto - Iguana. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -12626,7 +12618,7 @@
           "depth": -0.012711041774955412
         }
       ],
-      "design_hash": "e509d0155bd53267258c8dc15d0a9ee4232a3fa8451cc04200099fba90168eec",
+      "design_hash": "84cd6447ad1e25d52cdc3f9b5503f3991c4ea24fd0807b3944c5825cc40b9886",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -13057,14 +13049,13 @@
         "soundLife": 0.1,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -2.947489,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Mauro Picotto - Proximus. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -13151,7 +13142,7 @@
           "depth": -0.016588787381122332
         }
       ],
-      "design_hash": "b596f8a0973cd1f2d5afa9e396693ba987c7d3923a49128f50859f45118638ac",
+      "design_hash": "0aee15a0209ee94e6175ef561b2b7ca62b74c8aa51c54fc07a2916623e04057e",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -13586,14 +13577,13 @@
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
         "osc1WarpEnvelope": 2,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.775384,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cosmic Gate - Exploration of Space. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -13680,7 +13670,7 @@
           "depth": -0.007952840572779993
         }
       ],
-      "design_hash": "a15e23e4ab9a1ac73bd432d9145c00dd6622d53d4640062704444e93ff2467e2",
+      "design_hash": "96de1792c8343eb4694fda84d820e3bd8e693885fdb265bd0c8b35b8386c32de",
       "wavetable": null,
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
@@ -13857,14 +13847,13 @@
         "soundLife": 0.1,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.695731,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cosmic Gate - Fire Wire. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -13951,7 +13940,7 @@
           "depth": -0.001313552508821374
         }
       ],
-      "design_hash": "92c622a27d44dd1d91057d3648f9a7ff78e0e6999745bf40ffc2dd34ac2909c8",
+      "design_hash": "6dab50d7b4f200de234ed5d188ab59cb3ad267e699a1c02c27622c45171a2cec",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -14123,14 +14112,13 @@
         "soundLife": 0.1,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.488965,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cosmic Gate - Melt to the Ocean. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -14217,7 +14205,7 @@
           "depth": -0.011063510645590783
         }
       ],
-      "design_hash": "720efd51a12302ec152db9d655bd1f66c76dd18129cd9def4dd146608e725622",
+      "design_hash": "e0f92af0685901256f08c9ce821b92fa28affcfb2e2c71b2c6404afbe05e2c8b",
       "wavetable": null,
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
@@ -14390,14 +14378,13 @@
         "soundLife": 0.1,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.042794,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cosmic Gate - Somewhere Over the Rainbow. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -14489,7 +14476,7 @@
           "depth": -0.019592030188903552
         }
       ],
-      "design_hash": "de45c75adc280d0c04fc03ff143e9c86bf9de228ea4acbb59d19e28c5915a432",
+      "design_hash": "c9b3587d49268dd95da0c7996d66bfe47a1ba4d6708c47eaba8a72c10ff63c05",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -14920,14 +14907,13 @@
         "soundLife": 0.14,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -4.006456,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cocooma - Virtual Experience. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -15023,7 +15009,7 @@
           "depth": -0.015597459111740921
         }
       ],
-      "design_hash": "16cf8176535633f5e41e22b7361614ec57641ee457bf9712a37d4b4ef2bdb6a5",
+      "design_hash": "307a9e9db719c218fb4dee8d040929d45da91b793d1808370100d26fe5b7eaf8",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -15198,14 +15184,13 @@
         "soundLife": 0.14,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.20944,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "echoFeedback": 0.28,
         "sampleFidelity": 1
       },
       "play": "Influenced sound: Cocooma - District of Power. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
@@ -15297,7 +15282,7 @@
           "depth": -0.017860990554043176
         }
       ],
-      "design_hash": "4b266d82ae25e10fae2ffdd437dd7f550b15c4ce6b4f303db18c4c636d33caf3",
+      "design_hash": "333d93441e7fca2c0a35d21171b5338b02ef8e64e68276f873cd5e283faa2c61",
       "wavetable": null,
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
@@ -15732,14 +15717,13 @@
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
         "osc1WarpEnvelope": 2,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -2.381625,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "echoFeedback": 0.28,
         "sampleFidelity": 1
       },
       "play": "Influenced sound: Cocooma - Flying Saucer. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
@@ -15826,7 +15810,7 @@
           "depth": -0.007094484094568578
         }
       ],
-      "design_hash": "25a0a417aab0a5e27527842135c634d0a04ba893ff225a78c4fa763856f0c1e0",
+      "design_hash": "6f565a23aaf00b53034b84b622ec46bd13b0ed452082458f2174e0fc3173409f",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -16258,14 +16242,13 @@
         "soundLife": 0.14,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -5.200464,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "echoFeedback": 0.28,
         "sampleFidelity": 1
       },
       "play": "Influenced sound: Cocooma - The Yellow Base. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
@@ -16357,7 +16340,7 @@
           "depth": -0.016837075621113806
         }
       ],
-      "design_hash": "7189c6e0bcbdab85cf781ad4c337de3580998f4f0a47ec5756a192a1d2df8839",
+      "design_hash": "128f962ad67579e3f08fa2345777c23edcb7191019e0f77ff2655bd0bcdae2c2",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -16529,14 +16512,13 @@
         "soundLife": 0.14,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -6.166716,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cocooma - Energetic. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -16627,7 +16609,7 @@
           "depth": -0.022596097817633665
         }
       ],
-      "design_hash": "a76f6b862f98013cc7ec86c3af1ad09e1581055eb1fe0a9cd190e039e203d4dc",
+      "design_hash": "6925311e8005dd4309bed3ad3d32f898cf3b5631751c134d175f1371a34e5c53",
       "wavetable": null,
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
@@ -16804,14 +16786,13 @@
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
         "osc1WarpEnvelope": 2,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -3.576624,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12,
-        "echoFeedback": 0.28
+        "labVariation": 0.12
       },
       "play": "Influenced sound: Cocooma - Metronoom. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
       "sources": [
@@ -16897,7 +16878,7 @@
           "depth": -0.012291937316820137
         }
       ],
-      "design_hash": "67aa27aac99f4f0133c9c3ca9e29d07763741e2f59b77aa15ffbef9c5de0e1af",
+      "design_hash": "09bbe65d1e5beadcbbe4554a59420d42267cc3a7b6cc9bda56fe9680e4f9d079",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -17328,14 +17309,13 @@
         "soundLife": 0.14,
         "osc1WTSpread": 0.025,
         "osc2WTSpread": 0.015,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -4.38088,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "echoFeedback": 0.28,
         "sampleFidelity": 1
       },
       "play": "Influenced sound: Cocooma - Nothing Is Over. Reference-specific articulation/core, smaller wet returns, controlled analogue colour; retain distinct sample and custom-table identities.",
@@ -17427,7 +17407,7 @@
           "depth": -0.01063846740272278
         }
       ],
-      "design_hash": "1df535eb3235f603cff262df144adc7fca842193b720ad7c6977225b96869c4b",
+      "design_hash": "1bdfcaf8db82aa9687e740e0e93c3e5924a61acf07edf5d459e67faa262bd95e",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -17596,14 +17576,13 @@
         "presetTrim": 7.440583,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.878466,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Chicane - Saltwater. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -17720,7 +17699,7 @@
           "depth": -0.03813605810700064
         }
       ],
-      "design_hash": "bfa22f60b2b0741bf2c8c2b461f9ef68f417af48cd77954f35cbca7f97f05c1c",
+      "design_hash": "a29e09f3f952ff7a1756564fd91d930367eee8b067f660c06007f98ffeb2c258",
       "wavetable": null,
       "macro_labels": [
         "OPEN / LEAD",
@@ -17870,7 +17849,7 @@
         "echoSyncR": 4,
         "echoLink": 0,
         "echoMix": 0.14,
-        "delayFeedback": 0.23,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.14,
@@ -17896,14 +17875,13 @@
         "presetTrim": 11.246236,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.430122,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Energy 52 - Cafe del Mar. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -18025,7 +18003,7 @@
           "depth": -0.038969996475976286
         }
       ],
-      "design_hash": "63e65ccf5b05cb56e29b8a81a8191830a0bed5c3eccb66b6b278caf1db6c9b51",
+      "design_hash": "5cbd93db55bf0d8b1846badc1479a17e73b0bbda9d33f0a4b1122b14e8e60b57",
       "wavetable": null,
       "macro_labels": [
         "OPEN / LEAD",
@@ -18200,14 +18178,13 @@
         "distMix": 0,
         "presetTrim": 13.210903,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 11.85922,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: PPK - Resurrection. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -18309,7 +18286,7 @@
           "depth": -0.05164688988248672
         }
       ],
-      "design_hash": "e960d81a5dbdf06b3b93c791ec6cfe9d200fcca42fb97baa5b4d26dec74f0fb5",
+      "design_hash": "b94b0e5b35738785897854740b8df661e4a19a43dd6871b537de151bf6ac07c2",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -18759,14 +18736,13 @@
         "distMix": 0,
         "presetTrim": 14.195851,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 11.03089,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: ATB - 9PM atmosphere. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -18868,7 +18844,7 @@
           "depth": -0.05547556033854869
         }
       ],
-      "design_hash": "3f61413da72682d308d9a0adc11e0e7292760fc7abd91f56455403c59cbbc893",
+      "design_hash": "647d977af4d7025ee812f1bffe472037272eee7efa91cce6ef533962f02ceed2",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -19042,14 +19018,13 @@
         "distMix": 0,
         "presetTrim": 14.235898,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.056456,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: ATB - 9PM guitar-like articulation. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -19156,7 +19131,7 @@
           "depth": -0.05467643260579327
         }
       ],
-      "design_hash": "2cac4af538d0537fe3d60392bb19790a57ccd01e0c0274da4259934e1edcab1d",
+      "design_hash": "365426f1ae959c7ac589a7542e6639eff475cd75072560cb9d12ceb5044f2796",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -19305,7 +19280,7 @@
         "echoSyncR": 4,
         "echoLink": 0,
         "echoMix": 0.19,
-        "delayFeedback": 0.23,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.13,
@@ -19331,14 +19306,13 @@
         "presetTrim": 12.049567,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.929702,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Sasha - Xpander. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -19460,7 +19434,7 @@
           "depth": -0.04480193971837836
         }
       ],
-      "design_hash": "2efeaf7e916f9f6ec40350a63efd649e0edc96524fe3be82dda2f6f5d383d932",
+      "design_hash": "d48d07c2511ff5eb08e18a8013767f14d2691bdc325e5ddd8067943267f295fb",
       "wavetable": null,
       "macro_labels": [
         "OPEN / LEAD",
@@ -19635,14 +19609,13 @@
         "distMix": 0,
         "presetTrim": 15.215986,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 9.374259,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: BBE - Seven Days and One Week. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -19744,7 +19717,7 @@
           "depth": -0.04705209639571691
         }
       ],
-      "design_hash": "bab16dba0563f935c53dcdcbc8e64efdf3a2e784e0cdbf4eb22c23e7a807eae7",
+      "design_hash": "983cec5f598ffd05688eb8fb7ea1ca0ec7f25710dc708cf63c4fbbc3ea80e381",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -19893,7 +19866,7 @@
         "echoSyncR": 5,
         "echoLink": 0,
         "echoMix": 0.16,
-        "delayFeedback": 0.19,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.19,
@@ -19919,14 +19892,13 @@
         "presetTrim": 11.975194,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.654287,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Jam & Spoon - Stella. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -20048,7 +20020,7 @@
           "depth": -0.04153797339499316
         }
       ],
-      "design_hash": "3757efada64be32c8a65af8123f7178baab075522a232a7afef03dd7ff493e52",
+      "design_hash": "1c1ce6adec599994cf124e2a22e58840172e16543182b543259b7db8d8299a4b",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -20223,14 +20195,13 @@
         "presetTrim": 11.309309,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 9.883674,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Kai Tracid - Liquid Skies. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -20352,7 +20323,7 @@
           "depth": -0.04289725516709306
         }
       ],
-      "design_hash": "f1b31328d89d98ba80ed8eb7d5569514ff9314d6822f86dcc2033e029da3c295",
+      "design_hash": "09254507212a3c328330946eebb4ee0165af0c555260d6b07a9211bce1fec351",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -20530,14 +20501,13 @@
         "presetTrim": 15.049,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.261364,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: ATB - 9PM. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -20659,7 +20629,7 @@
           "depth": -0.048204191976605006
         }
       ],
-      "design_hash": "7f198e768a59ce93208466328199b50ad852bf39d12e59217a13f6219ef4cd27",
+      "design_hash": "668e2570997e630a797dd7d61f30ee954e8dd3d64a23fafb0615021aeafd6bd1",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -20808,7 +20778,7 @@
         "echoSyncR": 4,
         "echoLink": 0,
         "echoMix": 0.13,
-        "delayFeedback": 0.23,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.13,
@@ -20834,14 +20804,13 @@
         "presetTrim": 9.69863,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.629681,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Robert Miles - Fable atmosphere. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -20958,7 +20927,7 @@
           "depth": -0.03938924197645823
         }
       ],
-      "design_hash": "d3e72ec9e5298be3cb7361271d1572bbaafae47b85def47a582c0dd7e2b05aeb",
+      "design_hash": "94082a74b4c99305fb13f7e31e090a07c756e7dc64d4a2c6cf9d249904b92e68",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -21133,14 +21102,13 @@
         "presetTrim": 8.318865,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 7.908748,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Push - Strange World. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -21257,7 +21225,7 @@
           "depth": -0.03750478436551105
         }
       ],
-      "design_hash": "3e175044b4ac4155636c7d9708120dcb051a6c937a238e4f5d0ff708a86b1687",
+      "design_hash": "423a01715b148bc530c6275d9105151d8881188e9a3b84211635a3414d2c6853",
       "wavetable": null,
       "macro_labels": [
         "OPEN / LEAD",
@@ -21407,7 +21375,7 @@
         "echoSyncR": 5,
         "echoLink": 0,
         "echoMix": 0.13,
-        "delayFeedback": 0.19,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.16,
@@ -21433,14 +21401,13 @@
         "presetTrim": 9.565185,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.230194,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: York - On the Beach synth colour. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -21562,7 +21529,7 @@
           "depth": -0.04734311677956832
         }
       ],
-      "design_hash": "d984baeac85dfc21756a313962c86e55f048074928c6874f069acb33e56b3cd5",
+      "design_hash": "4d0c71b7cf162daa8a2d22a2a2faa1fb8d683d59cd848c7a33c16b7d44c8337c",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -21737,14 +21704,13 @@
         "presetTrim": 11.1214,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 7.077843,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Paul van Dyk - Tell Me Why. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -21866,7 +21832,7 @@
           "depth": -0.0520351884944285
         }
       ],
-      "design_hash": "2fef10a14c05b7bc4aca65573601d740e0af3537c554cb6efeb24a78069b1556",
+      "design_hash": "fc29e678f44d37c78168aabe333638ecf1e5836e8f9528db91f23fca230941d2",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -22040,14 +22006,13 @@
         "distMix": 0,
         "presetTrim": 23.614781,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 2.174456,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Cocooma - The Escape articulation. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -22149,7 +22114,7 @@
           "depth": -0.05797173896739122
         }
       ],
-      "design_hash": "c4984f7afcdd4c9e192a66d4a6a9ace897f9a681bb5a949e696050703f778206",
+      "design_hash": "4103611c23f9df18622cce0fc1bbbf5a24c14596cb0a504daa05d9dde5c367e4",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -22298,7 +22263,7 @@
         "echoSyncR": 4,
         "echoLink": 0,
         "echoMix": 0.15,
-        "delayFeedback": 0.23,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.18,
@@ -22324,14 +22289,13 @@
         "presetTrim": 9.230272,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.392684,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Sasha - Xpander morphic colour. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -22448,7 +22412,7 @@
           "depth": -0.03235857024968805
         }
       ],
-      "design_hash": "6ef2cefebf6285b75ac084bdd07d971a296c07915866307edc3ff5b5941d8d12",
+      "design_hash": "5455104afbfdb61f63a1ab606339a3094c90173ec831402a22de85ad3b3dc7b9",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -22895,7 +22859,7 @@
         "echoSyncR": 5,
         "echoLink": 0,
         "echoMix": 0.13,
-        "delayFeedback": 0.19,
+        "delayFeedback": 0.24,
         "echoFrequency": 4200,
         "echoBandwidth": 0.64,
         "reverb": 0.19,
@@ -22923,14 +22887,13 @@
         "distMix": 0,
         "presetTrim": 9.368527,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 10.546108,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Delerium - Silence atmosphere. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -23032,7 +22995,7 @@
           "depth": -0.0496155971353471
         }
       ],
-      "design_hash": "07bdc10275cb1372076e60fd4da1d0b6d1d5dfe7c477183c4b58a61b5957b2fb",
+      "design_hash": "223d13d66cb6429424eb65fe69e0bce5d967956aa838abc4a4026c0690f028ea",
       "macro_labels": [
         "OPEN / LEAD",
         "CONTOUR",
@@ -23207,14 +23170,13 @@
         "presetTrim": 11.161935,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 7.904789,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: BT - Flaming June texture. Fast attack, independent filter contour and sync echo, with wet-only low-end control.",
       "sources": [
@@ -23336,7 +23298,7 @@
           "depth": -0.04479672707619936
         }
       ],
-      "design_hash": "4d2cb90ef952da8eea957c5313395384b1bc2866a9951a2320c484f47a213d59",
+      "design_hash": "8e680deb6cb2539575005a8f9e1f200f02f14a9b36d444b61e4dd98b2759bc18",
       "wavetable": null,
       "macro_labels": [
         "OPEN / LEAD",
@@ -23797,7 +23759,7 @@
         "sampleCloudMix": 0.065,
         "sampleSmear": 0.08,
         "sampleDarken": 0.035,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 7.86567,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -23902,7 +23864,7 @@
           "depth": -0.052911342171836566
         }
       ],
-      "design_hash": "b4b08c135d31099f3018b780a7da5516047e15532bb4ddaacf45e62baeb8092b",
+      "design_hash": "c2fa0d63454c9f1801f1bc6a8532a49150fe7b6045c095d23cd6a6556b1f0b93",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -24090,7 +24052,7 @@
         "sampleSmear": 0.08,
         "sampleDarken": 0.035,
         "grainFreeze": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 9.646238,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -24196,7 +24158,7 @@
           "depth": -0.06543624666812749
         }
       ],
-      "design_hash": "26645f2e36846b438af55a36b63648e7a3f7a8c698cec1f57e5c8872b9bf93a9",
+      "design_hash": "0b9d9dd6f99cc6e7a9de54a3b01edf703d52dbb65230ecd9b46d0edea0b4e470",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -24655,7 +24617,7 @@
         "sampleCloudMix": 0.065,
         "sampleSmear": 0.08,
         "sampleDarken": 0.035,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 10.410793,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -24760,7 +24722,7 @@
           "depth": -0.05592506255054053
         }
       ],
-      "design_hash": "818ac8ac7f1955683fd4049b856aba887417c6b64d2c87427ebe6a1db543cf17",
+      "design_hash": "e779472701c5fc34229017f1581631c88273c3bfbe7f6215fed901458126a4dc",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -25219,7 +25181,7 @@
         "soundLife": 0.14,
         "osc1WTSpread": 0.065,
         "osc2WTSpread": 0.045,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.070062,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -25325,7 +25287,7 @@
           "depth": -0.050616480934711494
         }
       ],
-      "design_hash": "4bc255c0d15c1af4f44575aa9f68e4418718bc5af3e02d72abd331f0927b2ef1",
+      "design_hash": "10c97be2ef980760f87942cd46ba29a1409cca5650d947a35abb37f47cd76577",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -25505,7 +25467,7 @@
         "soundLife": 0.22,
         "osc1WTSpread": 0.065,
         "osc2WTSpread": 0.045,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.660437,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -25611,7 +25573,7 @@
           "depth": -0.0582817335077691
         }
       ],
-      "design_hash": "7928a3cb11ecb25e0c4b4a1e48fbc1b29a6c15c1fa8449c41946c6abc559c4d2",
+      "design_hash": "91fd0a4eba39cdbaadf1ba8db18a36816783d7089a2101142beb6521a485ac04",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -25791,7 +25753,7 @@
         "soundLife": 0.24,
         "osc1WTSpread": 0.065,
         "osc2WTSpread": 0.045,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.461615,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -25897,7 +25859,7 @@
           "depth": -0.0404046210599656
         }
       ],
-      "design_hash": "fbf9faaab567b6124a3332d1a8e4eb85cb98073294dc9f67e2db6e71292afa84",
+      "design_hash": "b942a58fb6ecbfe31a72c29757b2cb52067364dc8f3ec7650df73acdd67fbcc2",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -26353,7 +26315,7 @@
         "presetTrim": 11.16371,
         "masterOctave": -1,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.509934,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -26449,7 +26411,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "ff57eb978b048be413cdfebb71765d240e71007c9831cd78d6ab2b9417d5d1cf",
+      "design_hash": "9efd9cabd0e53356c94b09e9115fe8785258f0f8826976c383643a3771e41f48",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -26620,7 +26582,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.142112,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -26717,7 +26679,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "ff668b97c2d2ad10b39d73975bccfbc2449c4e86a5dd63ea7575d8698cdb32df",
+      "design_hash": "f6d1f41bb326dce5226e681b804f412e8cfb61a977e1f6f4f72dbe9635ca9f8d",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -26887,7 +26849,7 @@
         "distMix": 0,
         "presetTrim": 7.76999,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 9.49211,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -26983,7 +26945,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "2a384ed0f0c741c74949a4c53fc7a1b9249f84970df13ce9c8d590e1a6184a5a",
+      "design_hash": "ef0d77b457abf4d89e0c9df6667bdbc3bd031a5607a67aedd4a8057eb5707e3a",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -27410,7 +27372,7 @@
         "distMix": 0,
         "presetTrim": 12.04978,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 5.018978,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -27506,7 +27468,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "c88cb27736e5c1efe3d7c07559fc79a3e3b151113b4db99bd5fbdcad4a3faecc",
+      "design_hash": "ae41bb7737136b07af49ff4842bf48765fcf1218bd0c2437aec2e8c7669ef737",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -27680,7 +27642,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.92668,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -27777,7 +27739,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "d074b8e58723c48e2603de115bb4c4bd4c8e0dd18efa920edf5c5b80b8fe75df",
+      "design_hash": "6b1cf19ba7c746fc2f9f56a90f560241dd5bd1381d8a5d63917361532fe4f071",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -27948,7 +27910,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 5.679983,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -28045,7 +28007,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "5458b19a46db668a4ed6cd24d2d795054566cd29f61d8dcf3b952199d894d540",
+      "design_hash": "4597cc0afc1d886156e2a6b963943a7c29ac8942db9723acb5dfd8284bcb190c",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -28216,7 +28178,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 5.301997,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -28313,7 +28275,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "1b0b8802dc60e820b22e63dcfe05aafddc2b7da56a056d58a407c2ba543b4e77",
+      "design_hash": "954efb18572a0d23e5677751a23c244aa76cbf61c5387b27549e965e7fcc1af1",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -28485,7 +28447,7 @@
         "distMix": 0,
         "presetTrim": 15.03802,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 11.218583,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -28581,7 +28543,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "bd9ba47f3fd2568fd11e88451c8a7c9ef229c0a2a6aa6128e450d38166a3cb38",
+      "design_hash": "a08855d96191d2b9f46499bd9d56018dea1f851db038873c0cd8d91591013c84",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -28752,7 +28714,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 5.504407,
         "reverbWetMidFreq": 600,
         "reverbWetMidGain": -1.5,
         "reverbWetMidQ": 0.65,
@@ -28849,7 +28811,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "a61c02998e2e75a9917cdc238dd9c5a4eafa32147a1d3a74e80b25a23ca48d25",
+      "design_hash": "c28f586d37372a628d95f0bf1ee5780633ae3cdbc630e86217bcb20e653c9481",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -29765,7 +29727,7 @@
         "distMix": 0,
         "presetTrim": 3.3864,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.288233,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -29851,7 +29813,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "444457dba1733f566ca08220cbb97bd10bde481e4d0eb72134bb93954e7eed4c",
+      "design_hash": "1c914a3b7e63e709ee6dfcf68780d8b1332621e77c834d4770614c19be819132",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -30018,7 +29980,7 @@
         "distMix": 0,
         "presetTrim": 15.75147,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.188651,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -30104,7 +30066,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "4a69ee392d8fc067ec73f64ea95840bf632e201b21cbdd0c92f497ed01e4014a",
+      "design_hash": "5a2378ddaa6b929fa82cc37107aa871fd1ac69d840768cdaebe41deb64ce1b2d",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -30519,7 +30481,7 @@
         "distMix": 0,
         "presetTrim": 10.86543,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.053695,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -30610,7 +30572,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "d2350fc64fe7933d8b0e422ec5d4b38cb8f74e8c2e9423378ac804df3e14dc22",
+      "design_hash": "03e0a3cf22a571aeea0b0318b67f47a3288d50587c4cf742a7b438ae7610ca04",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -31025,7 +30987,7 @@
         "distMix": 0,
         "presetTrim": 8.25394,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.061259,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -31116,7 +31078,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "7ad4929fb5a8b2fa3c05386c4725e342af74c657cd9fe30b883e6a0c496a355a",
+      "design_hash": "4a783054f9e2272e71073563b7626ec03fdf02f33473100f0fc0e055f1e67033",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -31283,7 +31245,7 @@
         "distMix": 0,
         "presetTrim": 10.08563,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 5.531578,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -31369,7 +31331,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "c330732274042b0b453a07691b2fefa2e522e0422af8b1248bc2d755badabbd1",
+      "design_hash": "3312d45758a5fbe2530b1962d522de2eba72ea8eee3e075de30039f80fff3b6e",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -31792,7 +31754,7 @@
         "distMix": 0,
         "presetTrim": 8.167,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.204924,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -31878,7 +31840,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "982f49235c050dbbb77d1c19907929897c698fda907a65c1f946c9dbdacaf101",
+      "design_hash": "148c248d1de20bf2562da67e23f4af9cba469ba23529decb1526c2e7e25a5c86",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -32051,7 +32013,7 @@
         "outputSafety": 1,
         "eq2Frequency": 5500,
         "eq2Gain": 3,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.009522,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -32137,7 +32099,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "fc46013cc6eebba4a292654dd030670e37f0fdc02d4d26973e7f629c31c339a8",
+      "design_hash": "f96794250af5782e18515aa096d918c8e2a8feb49535fc3d6e74659337cd5b44",
       "review_revision": "track-ready-080",
       "wavetable": null,
       "review_level_mode": "peak",
@@ -33066,14 +33028,13 @@
         "distMix": 0,
         "presetTrim": 17.84625,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.423305,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Rank 1 - Airwave shimmer. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -33154,7 +33115,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "d7169a4be3215cb7af4b5195a6c4a3108d1ef11b3f97133fe387e401adaedf9f",
+      "design_hash": "49464cf8a38ae8faab4e650920f566e57785552e28d2b9464c6bfc864589387f",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -33325,14 +33286,13 @@
         "distMix": 0,
         "presetTrim": 23.29239,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.300344,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Chicane - Saltwater shimmer. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -33413,7 +33373,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "19692dddc7cada28227a73ff7419e03e361f6827069634867eb5b097cdf7b721",
+      "design_hash": "4becc1f870fbc83a42c1df9c7d9663d94319039c09458ad22dea401a05b34254",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -33584,14 +33544,13 @@
         "distMix": 0,
         "presetTrim": 16.71714,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.460258,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: ATB - 9PM crystalline colour. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -33672,7 +33631,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "aa61e708083b238cae82e2cf2fd4f572647a1717384a991989737d01bc43aed1",
+      "design_hash": "b6f05787ba694956d703ba3601fc2ebdc50d7f1634a82e62fdc995cd74e34693",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -33843,14 +33802,13 @@
         "distMix": 0,
         "presetTrim": 19.98989,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 5.750565,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Robert Miles - Children piano atmosphere. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -33931,7 +33889,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "cbbb612d7573ca0c12a5d69534778b13662852aa9f13c633006c08e3aafc76f5",
+      "design_hash": "28761d05c79c82176ba61644d8f7da0438d1d7a52c30def19695797a44a5454d",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -34354,14 +34312,13 @@
         "distMix": 0,
         "presetTrim": 23.10409,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.992072,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Balearic trance mallet arps. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -34442,7 +34399,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "ee2022d19435121b539fdb6422a1e7b5947eb62b55f72ea07126c65cdb5b4959",
+      "design_hash": "c74233bd2a6509b6d075a1d0f92cd802f3754bd8ee4f0b9bbef7402b1d23b39d",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -34477,18 +34434,18 @@
         "analogueLabRange": 1,
         "source": 31,
         "osc1Enabled": 1,
-        "osc2Enabled": 0,
+        "osc2Enabled": 1,
         "osc1Gain": 0,
-        "osc2Gain": 0,
+        "osc2Gain": -7,
         "osc1Octave": 0,
         "osc2Octave": 0,
         "osc2Semitone": 0,
         "osc2Tune": 0,
         "mix": 0,
         "osc1Unison": 3,
-        "osc2Unison": 1,
+        "osc2Unison": 3,
         "osc1Detune": 0.08,
-        "osc2Detune": 0.06,
+        "osc2Detune": 0.12,
         "osc1Width": 0.65,
         "osc2Width": 0.7,
         "osc1UnisonMode": 1,
@@ -34500,7 +34457,7 @@
         "wavetableScan": 0.18,
         "osc2WTPos": 0.27,
         "wave": 2,
-        "osc2Wave": 3,
+        "osc2Wave": 1,
         "osc1Warp": 0,
         "osc2Warp": 0,
         "osc1WarpAmount": 0,
@@ -34535,15 +34492,15 @@
         "eq6Frequency": 14500,
         "eq6Q": 0.7071,
         "filterMode": 4,
-        "cutoff": 11000,
+        "cutoff": 4500,
         "res": 0.07,
         "filterInputDrive": 0.03,
         "drive": 0.025,
         "filterAttack": 0.001,
-        "filterDecay": 0.13,
+        "filterDecay": 0.36,
         "filterSustain": 0,
         "filterRelease": 0.1,
-        "filterEnvAmount": 0,
+        "filterEnvAmount": 1.2,
         "filterVelocity": 0.35,
         "ampVelocity": 0.5,
         "ampAttackCurve": -0.35,
@@ -34574,10 +34531,10 @@
         "macro2": 0,
         "freeMacro2": 0,
         "designerLfo3Enabled": 0,
-        "attack": 0.002,
-        "ampDecay": 0.25,
-        "ampSustain": 0.2,
-        "release": 0.13,
+        "attack": 0.015,
+        "ampDecay": 0.65,
+        "ampSustain": 0.4,
+        "release": 0.4,
         "ampLong": 0,
         "arpOrder": 1,
         "patternRate": 2,
@@ -34613,14 +34570,14 @@
         "distMix": 0,
         "presetTrim": 18.86216,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 0.442699,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
         "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "sampleOscEnabled": 1
       },
       "play": "Influenced sound: Delerium - Silence vocal atmosphere. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -34701,7 +34658,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "e361556959aed7efa1cd119fead5159fbffe97e07cf675fcf4c58b9b587bacbd",
+      "design_hash": "183fc03aae9eb0fe8dab6faf752fe7495e807f56ad5b1d279bfdbc1f3b5fa014",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -34872,14 +34829,13 @@
         "distMix": 0,
         "presetTrim": 16.88537,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 6.643412,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: BT - Flaming June evolving motion. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -34960,7 +34916,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "68ffb6d78f32b15b92b6f19e9ebcae72c8dee0ad23f07bc312456a1c12ce46e5",
+      "design_hash": "bc5947be35aba6e636e9c8fad2c918f0abfec58161dcffa17939cabaecf18446",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -35131,14 +35087,13 @@
         "distMix": 0,
         "presetTrim": 24,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -0.24161,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Classic pizzicato trance arpeggios. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -35219,7 +35174,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "bf833b44f7fca1dbc63586b9b543ab0a8f255601f95c68bda170226a8c60e08d",
+      "design_hash": "2313d4e903c9264744a1e080a79fc8f2f51abe312f44448a539416ca58ce1c3c",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -35736,14 +35691,13 @@
         "distMix": 0,
         "presetTrim": 20.50413,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 1.858387,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Mauro Picotto energy. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -35824,7 +35778,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "457320068ac7823cecc2a0627aa3e938185014f16a92a4271374fa6aa8455cac",
+      "design_hash": "5fe07e63481f94394a4ab669a0b75e5819a9a533dd4472840d698a541ae74034",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -36042,14 +35996,13 @@
         "distMix": 0,
         "presetTrim": 17.71964,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.786321,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Cocooma - The Yellow Base energy. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -36130,7 +36083,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "6271e7f73f09b2e79b6971edbd58a5bbc7701af8eebe41bdf38a92808f31be6a",
+      "design_hash": "0ead2222f6d261faccc7d579a6b9a7a72b615d4a9b7aa06837cf99d0a795871c",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -36165,9 +36118,9 @@
         "analogueLabRange": 1,
         "source": 26,
         "osc1Enabled": 1,
-        "osc2Enabled": 0,
+        "osc2Enabled": 1,
         "osc1Gain": 0,
-        "osc2Gain": 0,
+        "osc2Gain": -9,
         "osc1Octave": 0,
         "osc2Octave": 0,
         "osc2Semitone": 0,
@@ -36188,7 +36141,7 @@
         "wavetableScan": 0.18,
         "osc2WTPos": 0.27,
         "wave": 2,
-        "osc2Wave": 3,
+        "osc2Wave": 2,
         "osc1Warp": 0,
         "osc2Warp": 0,
         "osc1WarpAmount": 0,
@@ -36223,15 +36176,15 @@
         "eq6Frequency": 14500,
         "eq6Q": 0.7071,
         "filterMode": 4,
-        "cutoff": 4700,
-        "res": 0.22,
+        "cutoff": 2400,
+        "res": 0.3,
         "filterInputDrive": 0.03,
         "drive": 0.025,
         "filterAttack": 0.001,
-        "filterDecay": 0.11,
+        "filterDecay": 0.21,
         "filterSustain": 0,
         "filterRelease": 0.1,
-        "filterEnvAmount": 2.1,
+        "filterEnvAmount": 2.3,
         "filterVelocity": 0.85,
         "ampVelocity": 0.5,
         "ampAttackCurve": -0.35,
@@ -36263,8 +36216,8 @@
         "freeMacro2": 0,
         "designerLfo3Enabled": 0,
         "attack": 0.0005,
-        "ampDecay": 0.14,
-        "ampSustain": 0.18,
+        "ampDecay": 0.28,
+        "ampSustain": 0.05,
         "release": 0.08,
         "ampLong": 0,
         "patternRate": 2,
@@ -36348,14 +36301,14 @@
         "distMix": 0,
         "presetTrim": 24,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -8.275223,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
         "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "sampleOscEnabled": 1
       },
       "play": "Influenced sound: Faithless articulation family. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -36436,7 +36389,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "7e2f5dabc0db953ff42a5330f9b65461d14aca995da1a81c74c61b06aeb6d40a",
+      "design_hash": "8d36d1dec79187faa117ac40ab05f3d09c8fb7a2daa11bb7d99513b71edac58a",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -36654,14 +36607,13 @@
         "distMix": 0,
         "presetTrim": 20.28112,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.918913,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Kai Tracid acid tradition. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -36742,7 +36694,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "a684b3a00d5d781508a7256976a1c78d32c04865da6c296a201d4c254e42866d",
+      "design_hash": "c5b8b5eabbbf71c6eca990482a54f15133ee9657fc27ddd39f27ccf0a6c1f020",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -36960,14 +36912,13 @@
         "distMix": 0,
         "presetTrim": 17.28629,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.874693,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Cosmic Gate - Fire Wire energy. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -37048,7 +36999,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "5a5f6db42b981d6d345cfe529135355d862cea87626917cdce604a7189211389",
+      "design_hash": "f10c4fcbdb6297ac0fa9ef68384ce858b916e4ea43b2124cb75b203515ff3844",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -37266,14 +37217,13 @@
         "distMix": 0,
         "presetTrim": 18.11947,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.492875,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Hard-trance bell sequences. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -37354,7 +37304,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "b43c1596ef5b83ef04dda7d4d0e558bbf86337f185dcd2935cbade4cb4a9def9",
+      "design_hash": "8a4a81c44ba15036f9a29c899e9e1a051958af8b8ffa3c4273a4ae262aa351bb",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -37572,14 +37522,13 @@
         "distMix": 0,
         "presetTrim": 18.86201,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 3.088009,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Scot Project hard-trance tradition. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -37660,7 +37609,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "95005e5e1b3416ad86245c18624996bbca726f6047971d59303e279c11e45a14",
+      "design_hash": "636017dea02aacc80dea6d92ae56efc868edbe2408a0e5afe236b740e6f4bef5",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -37878,14 +37827,13 @@
         "distMix": 0,
         "presetTrim": 18.13025,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 4.729896,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
         "labWarmth": 0.12,
         "labMovement": 0.045,
-        "labVariation": 0.1,
-        "echoFeedback": 0.3
+        "labVariation": 0.1
       },
       "play": "Influenced sound: Humate - Love Stimulation atmosphere. Remove note generation: a playable rhythmic/pluck voice for the customer's own MIDI patterns.",
       "sources": [
@@ -37966,7 +37914,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "efc0c5130ffe922ceac8d440e4d1b00a2d7509e5792c97e30b8db67103044e36",
+      "design_hash": "b9388823416773ab85f3fb54fe0aad8a3982164fa504b002cb5e3a70c5597f13",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -38693,7 +38641,7 @@
         "sampleRoot": 60,
         "pitchEnvAmount": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 8.935079,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -38775,7 +38723,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "a084c65aa6c6e3947efb13135a618dd480d20abad7ece37db505f4120a7899d6",
+      "design_hash": "cbd7d1b469b4e0147d10b499f751f2bd4507326257560d242014a7a53496144e",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -39200,7 +39148,7 @@
         "pitchEnvAmount": 0,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 15.560181,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -39282,7 +39230,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "d93f88b471acdfb7248625466ce243adda586392709067fbecacabdac4fc50a3",
+      "design_hash": "8deb8ebd90407016b666cf80450af345fe49313fee92a7c44430ebbae4ed0208",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -39711,7 +39659,7 @@
         "pitchEnvAmount": 0,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 10.473975,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -39793,7 +39741,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "8a94755a8cd5df6a3c6414b1d82fd2f566cc82b6d393c4dc302c54be0f4d77b7",
+      "design_hash": "84630a8dd4fddbddef7634498722258c02155555063a0e68cebdc5c9bf47a440",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -39967,7 +39915,7 @@
         "sampleRoot": 60,
         "pitchEnvAmount": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 14.839189,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -40049,7 +39997,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "b6851b97ccdef562ce8fa7d5526ae83d02c48a393453529a2b13c0a9b1dc2e3c",
+      "design_hash": "f1ab623f9a5ef44b65fa8f6d044db71a55c093038004547e19e9affb13c853a2",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -40223,7 +40171,7 @@
         "sampleRoot": 60,
         "pitchEnvAmount": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 9.15955,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -40305,7 +40253,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "bcf299ac93fb1174ed5523ca7a97bb520c9eb91270e042fbe9b448006d1e31f6",
+      "design_hash": "b873625d7a786ef9a6f01196b46e5a3977df563bac05691413d919a60c0b58bf",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -40734,7 +40682,7 @@
         "pitchEnvAmount": 0,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": 9.789729,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -40816,7 +40764,7 @@
           "depth": 0.06
         }
       ],
-      "design_hash": "ee2fa06049783ba81dbf3553d4ef103c8a953b31ae7848dc37ad9328ceb354a7",
+      "design_hash": "24df6671412a738c062a3039b2d791043f020fa4e86c99bc9ea64c7244eed920",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -40992,11 +40940,12 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -8.076158,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -41071,7 +41020,7 @@
           "depth": -0.008179517737606746
         }
       ],
-      "design_hash": "158fb9c1bcfbc38d6a8b6507bd0a22634c6139f63086d95e44e7388f8d315fa5",
+      "design_hash": "cf172f83b9c5a46ef3b7ecfd44f0ab00811f6698000dc0acc47ba369da841161",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -41510,12 +41459,13 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -11.545018,
         "osc1WarpEnvelope": 2,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -41590,7 +41540,7 @@
           "depth": -0.04989419019683675
         }
       ],
-      "design_hash": "7ad0d4bdb76336c8b369d30dfcdd197e4cf15816c602a378e52757207b4ab18a",
+      "design_hash": "327c537b94fed33d2f33b3c0f3cf25696f6dcfc45c9b27bfcf8e1c1d3a47a91f",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -41618,7 +41568,7 @@
         "ampTimed": 1,
         "analogueUpgrade": 1,
         "lfodepth": 0,
-        "distInput": 8,
+        "distInput": 14,
         "distTone": 14000,
         "distHQ": 1,
         "flangerMode": 1.0,
@@ -41760,10 +41710,10 @@
         "reverbWetHighFreq": 7200,
         "reverbWetHighGain": -4,
         "distEnabled": 1,
-        "distMix": 0.7,
+        "distMix": 1,
         "presetTrim": 4.381472,
         "distType": 14,
-        "distDrive": 0.4,
+        "distDrive": 0.55,
         "distFilterPosition": 2,
         "distFrequency": 11500,
         "distQ": 0.707,
@@ -41772,11 +41722,12 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -12.350914,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -41851,7 +41802,7 @@
           "depth": -0.026544009772212506
         }
       ],
-      "design_hash": "7d92e86f69df7893c3ce0b078501f0a231de90ada167f36b25f6a5959c3e01f8",
+      "design_hash": "e55e7778d0fd4246b4b051c9785c7fb12cc71ec7b61a7798c8e62e9f8876a634",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -42033,12 +41984,13 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -10.010621,
         "osc1WarpEnvelope": 2,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -42113,7 +42065,7 @@
           "depth": -0.014075465381837904
         }
       ],
-      "design_hash": "2b8ab04f4ca86db7b911852be0d6c52dfe6b793e634ece664364b3fc1c901f34",
+      "design_hash": "188419c0f1e9854b27bf65ef8d335ecc8b9f7d04c291e39979be84c3e65fc932",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -42295,12 +42247,13 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -6.18815,
         "osc1WarpEnvelope": 2,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -42375,7 +42328,7 @@
           "depth": -0.003924699258357807
         }
       ],
-      "design_hash": "d0ab08fabfa9bc06154434348443947550ae3456d3c046b3be8569b9afde7a49",
+      "design_hash": "d6263b8fd60b36d6a77478fd10e5f83ddad74d29ade4e3a85394675bf7b46c7a",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -42557,11 +42510,12 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -5.264197,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -42636,7 +42590,7 @@
           "depth": -0.01041133066889574
         }
       ],
-      "design_hash": "1d4cdc1721e4a79a1d8db3c6802728f1f18fe550075961e7d85f0c05d1ff3a51",
+      "design_hash": "e3e3290f1fb7887f6b41efa83dc1bd44e0e5f8820d8f1eaddcb2f05db309ab20",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -42818,11 +42772,12 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -7.391483,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -42897,7 +42852,7 @@
           "depth": -0.01176368675815754
         }
       ],
-      "design_hash": "522d3408be4c7c6346c48d56a203cfa9bc5d20b9be9d55db0457f6e6591c8aac",
+      "design_hash": "58ffc68ee8b924be744925d89bcfc532a3323ea5cb8462e892d5c6f912f7facc",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -43336,11 +43291,12 @@
         "outputSafety": 1,
         "distHot": 1,
         "soundLife": 0.025,
-        "presetReferenceGain": 0,
+        "presetReferenceGain": -11.203591,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
-        "labVariation": 0.08
+        "labVariation": 0.08,
+        "distFollowCutoff": 1
       },
       "play": "Influenced sound: Hardfloor - Acperience 1 / Emmanuel Top - Acid Phase acid vocabulary. Eight deliberately different oscillator/distortion pairings, cutoff-driven resonant envelope and velocity accents; no sequenced notes.",
       "sources": [
@@ -43415,7 +43371,7 @@
           "depth": -0.029830970610800766
         }
       ],
-      "design_hash": "f4379a4ee28c8246b2fe893f92111659ad890bc04c183a2eab86902813609676",
+      "design_hash": "910866c3b2706ad5f7c6bcd83983ee3982e4215d2f3bc35e99af24c3b1e836d2",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,

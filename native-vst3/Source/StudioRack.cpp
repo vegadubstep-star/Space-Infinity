@@ -3,6 +3,7 @@
 #include "EffectControls.h"
 #include "WorkflowControls.h"
 #include "TimingReadout.h"
+#include "FrequencySplitter.h"
 #include <complex>
 namespace {
 using SliderBinding=juce::AudioProcessorValueTreeState::SliderAttachment;
@@ -180,11 +181,12 @@ private:
 };
 class RhythmModule final:public Module {
     juce::TextButton edit{"OPEN GATE EDITOR"};
+    FrequencySplitter splitter;
 public:
-    RhythmModule(SpaceInfinityProcessor& p,std::function<void()> open):Module(p,"TRANCE GATE / SIDECHAIN","gateEnabled"){
-        addAndMakeVisible(edit);edit.onClick=std::move(open);toggle("pumpEnabled","SIDECHAIN");knob("gateDepth","GATE DEPTH");knob("pumpDepth","DUCK DEPTH");choice("gateSplit","Affected frequency range");
+    RhythmModule(SpaceInfinityProcessor& p,std::function<void()> open):Module(p,"TRANCE GATE / SIDECHAIN","gateEnabled"),splitter(p){
+        addAndMakeVisible(edit);edit.onClick=std::move(open);toggle("pumpEnabled","SIDECHAIN");knob("gateDepth","GATE DEPTH");knob("pumpDepth","DUCK DEPTH");addAndMakeVisible(splitter);
     }
-    void resized()override{switches[0]->setBounds(getWidth()-140,3,135,24);edit.setBounds(18,48,185,32);choices[0]->setBounds(18,91,185,25);row({225,36,getWidth()-240,82},0,2);}
+    void resized()override{switches[0]->setBounds(getWidth()-140,3,135,24);edit.setBounds(18,48,185,32);splitter.setBounds(215,34,juce::jmax(230,getWidth()-420),100);row({getWidth()-200,36,190,82},0,2);}
 };
 class FlangerModule final:public Module {
 public:
@@ -225,12 +227,13 @@ public:
 private:float initial=0;
 };
 class DistortionModule final:public Module,private juce::Timer {
-    DistortionGraph graph;std::array<juce::TextButton,3> characters;
-    void character(int index){const auto set=[&](const char* id,float value){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};set("distEnabled",1);set("distHot",1);set("distHQ",1);set("distType",index==0?0:index==1?15:18);set("distInput",index==0?6:18);set("distDrive",index==0?.3f:index==1?.62f:.58f);set("distMix",index==0?.65f:index==1?.9f:.85f);set("distTone",index==0?8500:index==1?11000:6500);set("distFilterPosition",index==0?0:1);set("distFilterMorph",1);set("distFrequency",index==2?80:70);set("distQ",.7071f);set("fxOutput8",index==0?-6:-12);}
-    void timerCallback()override{if(isShowing())graph.repaint();}
+    DistortionGraph graph;juce::Label linkedFrequency;std::array<juce::TextButton,3> characters;
+    void character(int index){const auto set=[&](const char* id,float value){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};set("distEnabled",1);set("distHot",1);set("distHQ",1);set("distType",index==0?0:index==1?15:18);set("distInput",index==0?6:18);set("distDrive",index==0?.3f:index==1?.62f:.58f);set("distMix",index==0?.65f:index==1?.9f:.85f);set("distTone",index==0?8500:index==1?11000:6500);set("distFollowCutoff",index==1?1:0);set("distFilterPosition",index==1?2:index==0?0:1);set("distFilterMorph",index==1?0:1);set("distFrequency",index==2?80:70);set("distQ",.7071f);set("fxOutput8",index==0?-6:-12);}
+    void sync(){const bool linked=processor.state.getRawParameterValue("distFollowCutoff")->load()>.5f;knobs[4]->setVisible(!linked);linkedFrequency.setVisible(linked);choices[1]->setEnabled(!linked);if(linked)choices[1]->box.setText("Following MAIN (LP)",juce::dontSendNotification);else choices[1]->box.setSelectedItemIndex(int(processor.state.getRawParameterValue("distFilterPosition")->load()),juce::dontSendNotification);knobs[6]->setEnabled(!linked);if(linked)linkedFrequency.setText("MAIN CUTOFF x 4\n"+juce::String(juce::jlimit(20.0f,20000.0f,processor.filterDisplayCutoff()*4),0)+" Hz",juce::dontSendNotification);graph.repaint();}
+    void timerCallback()override{if(isShowing())sync();}
 public:
-    explicit DistortionModule(SpaceInfinityProcessor& p):Module(p,"DISTORTION","distEnabled"),graph(p){choice("distType","Distortion character. X-Shapers support custom curves; Drive morphs between A and B.");choice("distFilterPosition","Off, pre-distortion or post-distortion filter.");for(const auto& c:std::array<std::pair<const char*,const char*>,7>{{{"distInput","INPUT"},{"distDrive","DRIVE"},{"distTone","TONE"},{"distMix","MIX"},{"distFrequency","FILTER FREQ"},{"distQ","RESONANCE"},{"distFilterMorph","LP / BP / HP"}}})knob(c.first,c.second);toggle("distHQ","HQ").button.setTooltip("Smooths analogue waveshaping. Digital crushers retain their stepped texture.");toggle("distHot","HOT RANGE").button.setTooltip("Expands Drive to 60 dB for aggressive saturation on quiet filtered sounds. Trim the finished level with OUTPUT GAIN.");for(int i=0;i<3;++i){characters[size_t(i)].setButtonText(juce::StringArray{"WARM","ACID","FUZZ"}[i]);characters[size_t(i)].setTooltip("Starting character with drive, tone, wet mix and output trim. Adjust OUTPUT GAIN for your sound.");characters[size_t(i)].onClick=[this,i]{character(i);};addAndMakeVisible(characters[size_t(i)]);}knobs[0]->slider.setTooltip("Gain BEFORE distortion. Turn this up until the transfer display reports SATURATING; trim the finished volume with OUTPUT GAIN.");knobs[2]->slider.setTooltip("Post-distortion high-frequency roll-off. Lower this to remove fizz without losing drive.");addAndMakeVisible(graph);graph.setName("Distortion transfer curve - drag Drive; in X-Shaper drag points, Shift edits B");startTimerHz(25);}
-    void resized()override{const int w=juce::jlimit(90,180,(getWidth()-205)/2);choices[0]->setBounds(10,35,w,25);choices[1]->setBounds(15+w,35,w,25);switches[1]->setBounds(getWidth()-172,35,100,25);switches[0]->setBounds(getWidth()-70,35,65,25);graph.setBounds(10,66,juce::jmax(145,getWidth()/3-12),105);row({graph.getRight()+8,68,getWidth()-graph.getRight()-16,95},0,4);row({10,177,getWidth()-135,70},4,3);for(int i=0;i<3;++i)characters[size_t(i)].setBounds(getWidth()-115,177+i*24,105,22);}
+    explicit DistortionModule(SpaceInfinityProcessor& p):Module(p,"DISTORTION","distEnabled"),graph(p){choice("distType","Distortion character. X-Shapers support custom curves; Drive morphs between A and B.");choice("distFilterPosition","Off, pre-distortion or post-distortion filter.");for(const auto& c:std::array<std::pair<const char*,const char*>,7>{{{"distInput","INPUT"},{"distDrive","DRIVE"},{"distTone","TONE"},{"distMix","MIX"},{"distFrequency","FILTER FREQ"},{"distQ","RESONANCE"},{"distFilterMorph","LP / BP / HP"}}})knob(c.first,c.second);toggle("distHQ","HQ").button.setTooltip("Smooths analogue waveshaping. Digital crushers retain their stepped texture.");toggle("distHot","HOT RANGE").button.setTooltip("Expands Drive to 60 dB for aggressive saturation on quiet filtered sounds. Trim the finished level with OUTPUT GAIN.");toggle("distFollowCutoff","FOLLOW CUTOFF").button.setTooltip("A smooth post-distortion low-pass follows MAIN cutoff at four times its frequency. Keeps acid sweeps clear even with strong drive.");switches[2]->button.onClick=[this]{sync();};linkedFrequency.setFont(juce::Font(juce::FontOptions(11)));linkedFrequency.setJustificationType(juce::Justification::centred);linkedFrequency.setColour(juce::Label::textColourId,juce::Colour(0xff16edff));addAndMakeVisible(linkedFrequency);for(int i=0;i<3;++i){characters[size_t(i)].setButtonText(juce::StringArray{"WARM","ACID","FUZZ"}[i]);characters[size_t(i)].setTooltip("Starting character with drive, tone, wet mix and output trim. Adjust OUTPUT GAIN for your sound.");characters[size_t(i)].onClick=[this,i]{character(i);};addAndMakeVisible(characters[size_t(i)]);}knobs[0]->slider.setTooltip("Gain BEFORE distortion. Turn this up until the transfer display reports SATURATING; trim the finished volume with OUTPUT GAIN.");knobs[2]->slider.setTooltip("Post-distortion high-frequency roll-off. Lower this to remove fizz without losing drive.");addAndMakeVisible(graph);graph.setName("Distortion transfer curve - drag Drive; in X-Shaper drag points, Shift edits B");sync();startTimerHz(25);}
+    void resized()override{const int w=juce::jlimit(90,180,(getWidth()-205)/2);choices[0]->setBounds(10,35,w,25);choices[1]->setBounds(15+w,35,w,25);switches[1]->setBounds(getWidth()-172,35,100,25);switches[0]->setBounds(getWidth()-70,35,65,25);switches[2]->setBounds(getWidth()-365,35,185,25);graph.setBounds(10,66,juce::jmax(145,getWidth()/3-12),105);row({graph.getRight()+8,68,getWidth()-graph.getRight()-16,95},0,4);row({10,177,getWidth()-135,70},4,3);linkedFrequency.setBounds(knobs[4]->getBounds());for(int i=0;i<3;++i)characters[size_t(i)].setBounds(getWidth()-115,177+i*24,105,22);}
 };
 class ChorusModule final:public Module,private juce::Timer {
     std::array<juce::TextButton,4> modes;
@@ -258,7 +261,7 @@ public:
 }
 struct StudioRack::Impl {
     explicit Impl(SpaceInfinityProcessor& p,std::function<void()> openGate){
-        add(std::make_unique<CompressorModule>(p),215);add(std::make_unique<DelayModule>(p),238);add(std::make_unique<ConvolverModule>(p),226);add(std::make_unique<RhythmModule>(p,std::move(openGate)),129);
+        add(std::make_unique<CompressorModule>(p),215);add(std::make_unique<DelayModule>(p),238);add(std::make_unique<ConvolverModule>(p),226);add(std::make_unique<RhythmModule>(p,std::move(openGate)),145);
         add(std::make_unique<ChorusModule>(p),151);add(std::make_unique<FlangerModule>(p),122);add(std::make_unique<BasicModule>(p,3),119);add(std::make_unique<BasicModule>(p,5),119);add(std::make_unique<DistortionModule>(p),252);
         viewport.setViewedComponent(&content,false);viewport.setScrollBarsShown(true,false);viewport.setScrollBarThickness(10);
     }

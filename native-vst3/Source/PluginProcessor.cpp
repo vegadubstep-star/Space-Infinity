@@ -267,7 +267,11 @@ APVTS::ParameterLayout makeLayout(){
     flag("sampleFidelity","Full-range sample playback",false);
     f("sampleGain","Sample gain",-60,12,0);
     f("presetReferenceGain","Preset reference gain",-48,24,0);
-    f("labWarmth","Lab Warmth",0,1,0);f("labMovement","Lab Movement",0,1,0);f("labVariation","Lab Variation",0,1,0);
+    f("labWarmth","Lab Warmth",0,1,0);f("labMovement","Lab Movement",0,1,0);f("labVariation","Lab Variation",0,1,0);flag("distFollowCutoff","Distortion follows main cutoff",false);
+    for(auto id:{"gateVolSource","gateCutSource","gateResSource","gatePanSource"})p.add(std::make_unique<juce::AudioParameterInt>(juce::ParameterID{id,1},id,0,11,0));
+    f("gateCutDepth","Gate cutoff amount",-1,1,0);f("gateResDepth","Gate resonance amount",-1,1,0);f("gatePanDepth","Gate pan amount",-1,1,0);f("gateFilterCutoff","Gate filter cutoff",20,20000,20000);f("gateFilterRes","Gate filter resonance",0,.95f,.1f);choice("gateFilterType","Gate filter type",{"Low-pass","Band-pass","High-pass"},0);flag("gateFilterOn","Gate filter",false);
+    flag("gateSync","Gate tempo sync",true);f("gateHz","Gate rate Hz",.01f,40,2);flag("gateVelPWM","Gate velocity to PWM",false);flag("gatePitchRate","Gate note pitch to rate",false);flag("gateMidiShapes","Gate MIDI shape selection",false);
+
     return p;
 }
 float osc(double x,int wave){ x-=std::floor(x); switch(wave){case 1:return x<0.48?1.0f:-1.0f;case 2:return std::sin(float(juce::MathConstants<double>::twoPi*x));case 3:return float(4*std::abs(x-0.5)-1);default:return float(2*x-1);} }
@@ -394,6 +398,7 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
         for(size_t field=0;field<3;++field)
             eqParameters[band][field]=state.getRawParameterValue(eqId(int(band),fields[field]));
     }
+    resetGateShapes();
     state.getParameter("analogueUpgrade")->setValueNotifyingHost(1.0f);
     state.getParameter("ampTimed")->setValueNotifyingHost(1.0f);
     oscillatorFrameSample(0.0,31,0);
@@ -1248,7 +1253,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     if(std::abs(oldTempo-delayBpm)>.001&&param("irSync")>0)impulseRequest.fetch_add(1,std::memory_order_relaxed);
     const bool distort=param("distEnabled")>.5f;
     distortion.beginBlock();
-    if(distort){studio::Distortion::Settings settings;settings.type=int(param("distType"));settings.inputDb=param("distInput");settings.tone=param("distTone");settings.hq=param("distHQ")>.5f;settings.hot=param("distHot")>.5f;settings.drive=param("distDrive");settings.mix=param("distMix");settings.filterPosition=int(param("distFilterPosition"));settings.frequency=param("distFrequency");settings.q=param("distQ");settings.filterMorph=param("distFilterMorph");for(int i=0;i<9;++i){settings.a[size_t(i)]=param(("distShape0_"+juce::String(i)).toRawUTF8());settings.b[size_t(i)]=param(("distShape1_"+juce::String(i)).toRawUTF8());}distortion.configure(settings);for(int i=0;i<b.getNumSamples();++i){const auto value=distortion.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}
+    if(distort){studio::Distortion::Settings settings;settings.type=int(param("distType"));settings.inputDb=param("distInput");settings.tone=param("distTone");settings.hq=param("distHQ")>.5f;settings.hot=param("distHot")>.5f;settings.drive=param("distDrive");settings.mix=param("distMix");settings.filterPosition=int(param("distFilterPosition"));settings.frequency=param("distFrequency");if(param("distFollowCutoff")>.5f){settings.frequency=juce::jlimit(20.0f,20000.0f,visualCutoff*4);settings.filterPosition=2;settings.filterMorph=0;}settings.q=param("distQ");settings.filterMorph=param("distFollowCutoff")>.5f?0:param("distFilterMorph");for(int i=0;i<9;++i){settings.a[size_t(i)]=param(("distShape0_"+juce::String(i)).toRawUTF8());settings.b[size_t(i)]=param(("distShape1_"+juce::String(i)).toRawUTF8());}distortion.configure(settings);for(int i=0;i<b.getNumSamples();++i){const auto value=distortion.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}
     distortion.endBlock();finishEffect(8,b,distort);
     studio::Rhythm::Settings rhythmSettings;
     rhythmSettings.gate=param("gateEnabled")>.5f;rhythmSettings.pump=param("pumpEnabled")>.5f;
@@ -1259,8 +1264,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     for(int i=0;i<16;++i)rhythmSettings.steps[size_t(i)]=gateParameters[size_t(i)]->load();
     rhythmSettings.curveMode=param("gateMode")>.5f;rhythmSettings.phase=param("gatePhase");rhythmSettings.pwm=param("gatePWM");rhythmSettings.smooth=param("gateSmooth");rhythmSettings.retrigger=param("gateRetrigger")>.5f;rhythmSettings.noteGate=param("gateNoteGate")>.5f;rhythmSettings.curveRate=int(param("gateCurveRate"));rhythmSettings.curve.count=juce::jlimit(2,33,int(param("gateCurveCount")));
     for(int i=0;i<33;++i){rhythmSettings.curve.x[size_t(i)]=gateCurveParameters[0][size_t(i)]->load();rhythmSettings.curve.y[size_t(i)]=gateCurveParameters[1][size_t(i)]->load();rhythmSettings.curve.bend[size_t(i)]=gateCurveParameters[2][size_t(i)]->load();}
+    rhythmSettings.multi=true;rhythmSettings.curves=gateShapesForAudio();rhythmSettings.volumeSource=int(param("gateVolSource"));rhythmSettings.cutSource=int(param("gateCutSource"));rhythmSettings.resSource=int(param("gateResSource"));rhythmSettings.panSource=int(param("gatePanSource"));rhythmSettings.cutDepth=param("gateCutDepth");rhythmSettings.resDepth=param("gateResDepth");rhythmSettings.panDepth=param("gatePanDepth");rhythmSettings.filterOn=param("gateFilterOn")>.5f;rhythmSettings.filterCutoff=param("gateFilterCutoff");rhythmSettings.filterRes=param("gateFilterRes");rhythmSettings.filterType=int(param("gateFilterType"));rhythmSettings.sync=param("gateSync")>.5f;rhythmSettings.hz=param("gateHz");rhythmSettings.velocityPWM=param("gateVelPWM")>.5f;rhythmSettings.pitchRate=param("gatePitchRate")>.5f;rhythmSettings.midiShapes=param("gateMidiShapes")>.5f;
     rhythm.configure(rhythmSettings,delayBpm);
-    if(auto* head=getPlayHead())if(auto info=head->getPosition())if(info->getIsPlaying()&&!rhythmSettings.retrigger)if(auto ppq=info->getPpqPosition())rhythm.setBeat(*ppq);
+    if(auto* head=getPlayHead())if(auto info=head->getPosition())if(info->getIsPlaying()&&rhythmSettings.sync&&!rhythmSettings.retrigger&&!rhythmSettings.pitchRate)if(auto ppq=info->getPpqPosition())rhythm.setBeat(*ppq);
     auto rhythmEvent=midi.begin();
     if(rhythmSettings.gate||rhythmSettings.pump)for(int i=0;i<b.getNumSamples();++i){while(rhythmEvent!=midi.end()&&(*rhythmEvent).samplePosition<=i){rhythm.midi((*rhythmEvent).getMessage());++rhythmEvent;}const auto result=rhythm.process(left[i],right[i],sidechainHigh.getSample(0,juce::jmin(i,sidechainHigh.getNumSamples()-1)));
         if(rhythmSettings.gate||rhythmSettings.pump){left[i]=result[0];right[i]=result[1];}}
@@ -1454,7 +1460,7 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
     install.exit();bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
-void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){auto t=state.copyState();std::unique_ptr<juce::XmlElement> xml(t.createXml());{
+void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){auto t=state.copyState();t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
     const juce::SpinLock::ScopedLockType lock(sampleLock);
     if(importedBytes.getSize()!=0)xml->setAttribute("sampleWav",importedBytes.toBase64Encoding());
     xml->setAttribute("tableFrames",wavetable.count);
@@ -1496,7 +1502,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
             if(xml->getChildByAttribute("id",ranged->paramID)==nullptr)
                 ranged->setValueNotifyingHost(ranged->getDefaultValue());
     }
-    state.replaceState(juce::ValueTree::fromXml(*xml));restoreFlexibleRoutes();resetVoicesRequested.store(true);}
+    state.replaceState(juce::ValueTree::fromXml(*xml));restoreGateShapes();restoreFlexibleRoutes();resetVoicesRequested.store(true);}
 namespace {
 const juce::var& tranceFactoryBank(){
     static const auto bank=juce::JSON::parse(juce::String::fromUTF8(FactoryBankData::TranceFactoryBank_json,FactoryBankData::TranceFactoryBank_jsonSize));
@@ -1523,7 +1529,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
     const auto set=[this](const juce::String& id,float value){if(auto* p=state.getParameter(id))p->setValueNotifyingHost(p->convertTo0to1(value));};
     const auto apply=[&](const juce::var& settings){if(const auto* obj=settings.getDynamicObject())for(const auto& property:obj->getProperties())set(property.name.toString(),float(property.value));};
     apply(tranceFactoryBank()["init_settings"]);
-    if(index==0){set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
+    if(index==0){set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
     Sample imported;juce::MemoryBlock bytes;
     if(index>0){
         const auto& patch=tranceFactoryBank()["presets"][index-1];apply(patch["settings"]);for(int m=0;m<3;++m)state.state.setProperty("macroLabel"+juce::String(m),juce::StringArray{"TONE","PUNCH","CHARACTER"}[m],nullptr);
@@ -1543,7 +1549,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
         if(resource.isNotEmpty()){int size=0;const auto* data=BinaryData::getNamedResource(resource.toRawUTF8(),size);if(data&&size>0){bytes=juce::MemoryBlock(data,size_t(size));decodeSample(bytes,imported);}}
     }
     {const juce::SpinLock::ScopedLockType lock(sampleLock);std::swap(importedSample,imported);std::swap(importedBytes,bytes);++sampleRevision;}
-    set("engineMode",retainedMode);state.state.setProperty("presetKey",library->keyForFactory(index),nullptr);resetVoicesRequested.store(true);
+    set("engineMode",retainedMode);resetGateShapes();state.state.setProperty("presetKey",library->keyForFactory(index),nullptr);resetVoicesRequested.store(true);
 }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new SpaceInfinityProcessor();}
 

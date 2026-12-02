@@ -114,14 +114,19 @@ juce::String SpaceInfinityProcessor::impulseName()const{
     const int preset=int(state.getRawParameterValue("irPreset")->load());return preset==0?state.state.getProperty("impulseName","DROP OR LOAD AN IMPULSE").toString():names[juce::jlimit(0,4,preset)];
 }
 void SpaceInfinityProcessor::loadGatePreset(int index){
-    if(index<0||index>=15)return;for(int i=0;i<16;++i){auto* p=state.getParameter("gateStep"+juce::String(i));p->beginChangeGesture();p->setValueNotifyingHost(studio::gatePatterns[size_t(index)][size_t(i)]);p->endChangeGesture();}
-    const auto set=[this](const juce::String& id,float value){auto* parameter=state.getParameter(id);parameter->beginChangeGesture();parameter->setValueNotifyingHost(parameter->convertTo0to1(value));parameter->endChangeGesture();};
-    set("gateEnabled",1);set("gateDepth",1);set("gateStepWidth",1);set("gateStepCount",16);set("gateDelay",0);set("gateFade",0);set("gateRate",float(studio::gatePresetRates[size_t(index)]));set("gateSwing",0);set("gateAttack",1);set("gateRelease",3);set("gateSmooth",1);set("gatePhase",0);set("gatePWM",.5f);set("gateNoteGate",0);
-    useGateCurveFromSteps();
-    if(index==10){set("gateCurveCount",25);set("gateCurveRate",6);for(int i=0;i<25;++i){set("gateCurveX"+juce::String(i),float(i)/24);set("gateCurveY"+juce::String(i),i%2?1:0);set("gateCurveBend"+juce::String(i),0);}}
-    if(index==14){set("gateCurveCount",4);set("gateCurveRate",4);const float x[]{0,.12f,.4f,1},y[]{0,0,.55f,1};for(int i=0;i<4;++i){set("gateCurveX"+juce::String(i),x[i]);set("gateCurveY"+juce::String(i),y[i]);set("gateCurveBend"+juce::String(i),i==1?.25f:0);}}
-    if(index!=10&&index!=14)set("gateMode",0);
-    state.state.setProperty("gatePresetName",studio::gateNames[size_t(index)],nullptr);
+    if(index<0||index>=int(studio::gateNames.size()))return;
+    const auto set=[this](const juce::String& id,float value){auto* a=state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};
+    for(auto id:{"gateEnabled","gateSync"})set(id,1);for(auto id:{"pumpEnabled","gateFilterOn","gateCutDepth","gateResDepth","gatePanDepth","gateVelPWM","gatePitchRate","gateMidiShapes","gateDelay","gateFade","gateSwing","gatePhase","gateNoteGate"})set(id,0);
+    set("gateVolSource",float(gateEditorShape()));set("gateDepth",1);set("gateStepWidth",1);set("gateStepCount",16);set("gateAttack",1);set("gateRelease",3);set("gateSmooth",2);set("gatePWM",.5f);
+    if(index<20){for(int i=0;i<16;++i)set("gateStep"+juce::String(i),studio::gatePatterns[size_t(index)][size_t(i)]);set("gateRate",float(studio::gatePresetRates[size_t(index)]));useGateCurveFromSteps();
+        if(index==10){set("gateCurveCount",25);set("gateCurveRate",6);for(int i=0;i<25;++i){set("gateCurveX"+juce::String(i),float(i)/24);set("gateCurveY"+juce::String(i),i%2?1:0);set("gateCurveBend"+juce::String(i),0);}}
+        if(index==14){set("gateCurveCount",4);set("gateCurveRate",4);const float x[]{0,.12f,.4f,1},y[]{0,0,.55f,1};for(int i=0;i<4;++i){set("gateCurveX"+juce::String(i),x[i]);set("gateCurveY"+juce::String(i),y[i]);set("gateCurveBend"+juce::String(i),i==1?.25f:0);}}
+    }else{
+        const int n=index-20;const float delay[]{.08f,.03f,.24f,.015f,.12f,.15f,.07f,.15f},finish[]{.62f,.30f,.78f,.22f,.66f,.72f,.72f,.58f},floor[]{0,0,0,0,.05f,0,.35f,0};
+        set("gateCurveCount",4);set("gateCurveRate",n==5?5:n==4?5:4);const float x[]{0,delay[n],finish[n],1},y[]{floor[n],floor[n],n==0?.85f:1.0f,1};for(int i=0;i<4;++i){set("gateCurveX"+juce::String(i),x[i]);set("gateCurveY"+juce::String(i),y[i]);set("gateCurveBend"+juce::String(i),i==1?(n==2?.3f:n==1?-.25f:.05f):i==2?-.25f:0);}
+        if(n==7){set("gateSplit",1);set("gateLow",160);}set("gateSmooth",n==6?5:2);
+    }
+    set("gateMode",1);state.state.setProperty("gatePresetName",studio::gateNames[size_t(index)],nullptr);
 }
 
 void SpaceInfinityProcessor::useGateCurveFromSteps(){
