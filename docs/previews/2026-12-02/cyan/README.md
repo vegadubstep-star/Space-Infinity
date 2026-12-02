@@ -8,3 +8,5 @@ a new Windows installer. Packaging and release remain on hold.
 
 Knobs use a clean vector rim, not the earlier fine grip bitmap.
 06 shows a sample on the left with oscillator B active on the right.
+
+Noise and sub now sit below the filter envelope on the right.

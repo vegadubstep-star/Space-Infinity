@@ -161,3 +161,16 @@ the final cutoff-link repair changes the acid response. Preserve the current
 PLAN and FINAL_ACID_LEVELS audit files and the Original backups. All final
 measurement JSONs and authoring binaries remain in the workspace. UI-only
 changes made after the final audio renders do not change their DSP results.
+
+
+## Noise and sub relocation
+
+Latest user request: move both noise and sub controls to the filter section.
+Implemented two full source rows beneath the filter envelope in the right-hand
+Main column. Header noise widgets and old performance-column sub placement are
+gone. Compact filter envelope header and readouts preserve room for its graph.
+Sub remains visible but disabled for a sample without + OSC B; enabling that
+layer re-enables sub controls. The PitchTravel test's old expectation that sub
+was hidden in sampler mode was updated to this explicit new behaviour.
+No DSP or preset values changed. Final captures /workspace/Infinity-noise-sub-filter.
+Validation log /tmp/infinity-noise-sub-final-tests.log. Release remains on hold.

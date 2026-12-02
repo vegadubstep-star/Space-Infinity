@@ -97,6 +97,7 @@ private:
     juce::TextButton analogueLabButton{"LAB"},pitchSettings{"PITCH"};
     juce::ComboBox noiseType,noiseMode;
     juce::Label noiseHeader,noiseLevelLabel;
+    juce::Rectangle<int> noiseBounds;
     std::array<ModSlider,4> oscillatorSliders,unisonTone;
     std::array<ModSlider,3> octaveControls;
     // Attachments must be destroyed before the sliders they listen to.
