@@ -87,6 +87,10 @@ int renderHardwarePreview()
         if(juce::String(page)=="GATE"){parameter("gateEnabled",1);parameter("gateMode",1);parameter("gateCurveRate",4);parameter("gateCurveCount",3);for(int i=0;i<3;++i){parameter("gateCurveX"+juce::String(i),float(i)/2);parameter("gateCurveY"+juce::String(i),i==0?.08f:i==1?.8f:1);parameter("gateCurveBend"+juce::String(i),i==0?.6f:-.45f);}}
         for(const auto size:{juce::Point<int>(800,760),juce::Point<int>(1000,790),juce::Point<int>(1180,820),juce::Point<int>(1280,760),juce::Point<int>(1500,950)}){
             editor->setSize(size.x,size.y);
+            if(juce::String(page)=="MAIN"){
+                auto* filterEnvelope=sectionpreviews::named(*editor,"Filter envelope editor");auto* lfo=sectionpreviews::named(*editor,"LFO 1 editor");
+                if(!filterEnvelope||!lfo||filterEnvelope->getWidth()!=lfo->getWidth()||filterEnvelope->getHeight()!=lfo->getHeight())return 112;
+            }
             for(auto* child:editor->getChildren())
                 if(child->isVisible()&&!editor->getLocalBounds().contains(child->getBounds()))return 103;
             const auto image=editor->createComponentSnapshot(editor->getLocalBounds(),true,1.0f);

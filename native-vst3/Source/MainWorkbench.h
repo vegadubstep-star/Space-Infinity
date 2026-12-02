@@ -235,6 +235,7 @@ class MainWorkbench:public juce::Component,private juce::Timer {
     void timerCallback()override{for(int i=0;i<3;++i)macroLabels[size_t(i+3)].setButtonText(p.state.state.getProperty("macroLabel"+juce::String(i),"MACRO "+juce::String(i+4)).toString()+" +");}
 public:
     int panelHeight()const{const int column=(getWidth()-performanceWidth()-24)/3;return column>=215?juce::jmin(getHeight(),214):getHeight();}
+    juce::Point<int> lfoPanelSize()const{return {lfos[0]->getWidth(),lfos[0]->getHeight()};}
     int performanceWidth()const{return juce::jlimit(118,150,getWidth()/6);}
     void selectSource(int i){lfos[size_t(i==1?1:0)]->select(juce::jlimit(0,2,i));}
     MainWorkbench(SpaceInfinityProcessor& processor,decltype(open) opener):p(processor),open(std::move(opener)),amp(p,true,open){setName("Main envelopes, performance macros and LFO editor");addAndMakeVisible(amp);
@@ -268,7 +269,7 @@ public:
             else{octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,34,22);on.setBounds(4,17,50,22);wave.setBounds(57,21,juce::jmin(126,side-137),23);label.setBounds(side-73,2,68,12);octave.setBounds(side-73,19,68,23);}
             label.setText(side<130?"OCT":"OCTAVE",juce::dontSendNotification);pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);pan.setBounds(side,8,60,48);level.setBounds(side+62,8,60,48);return;
         }
-        on.setBounds(4,0,70,20);wave.setBounds(4,23,getWidth()-8,21);label.setBounds(4,47,48,18);octave.setBounds(getWidth()-72,45,68,23);pan.setBounds(3,81,getWidth()/2-4,48);level.setBounds(getWidth()/2,81,getWidth()/2-3,48);
+        on.setBounds(4,0,70,20);wave.setBounds(4,23,getWidth()-8,21);const bool narrow=getWidth()<120;label.setText(narrow?"OCT":"OCTAVE",juce::dontSendNotification);label.setBounds(4,47,narrow?24:48,18);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,narrow?24:34,22);octave.setBounds(narrow?32:getWidth()-72,45,narrow?getWidth()-36:68,23);pan.setBounds(3,81,getWidth()/2-4,48);level.setBounds(getWidth()/2,81,getWidth()/2-3,48);
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(juce::Font(juce::FontOptions(9)));g.setColour(juce::Colour(0xffdce4eb));if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
 

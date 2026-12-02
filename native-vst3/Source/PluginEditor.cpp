@@ -1343,13 +1343,23 @@ void SpaceInfinityEditor::resized(){
         knobs[12].setBounds(w-205,h-56,155,35);
         meterBounds={w-43,h-56,8,35};
     }
-    if(workbench)workbench->setBounds(30,layout.macros.getY(),layout.filter.getX()-38,layout.macros.getHeight());if(filterEnvelope)filterEnvelope->setBounds(layout.filter.getX(),layout.macros.getY(),layout.filter.getWidth(),layout.macros.getHeight()-120);
-    noiseBounds={layout.filter.getX(),layout.macros.getBottom()-116,layout.filter.getWidth(),56};
-    noiseHeader.setBounds(noiseBounds.getX()+7,noiseBounds.getY()+1,100,15);noiseHeader.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));noiseHeader.setColour(juce::Label::textColourId,HardwareTheme::activeLight());
-    const int noiseChoicesWidth=noiseBounds.getWidth()-78,noiseChoiceCell=(noiseChoicesWidth-6)/2;
-    noiseType.setBounds(noiseBounds.getX()+6,noiseBounds.getY()+26,noiseChoiceCell,23);noiseMode.setBounds(noiseType.getRight()+4,noiseType.getY(),noiseChoicesWidth-noiseChoiceCell-4,23);
-    noiseLevel.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);noiseLevel.setBounds(noiseBounds.getRight()-63,noiseBounds.getY()+1,58,54);noiseLevelLabel.setBounds(noiseBounds.getRight()-112,noiseBounds.getY()+1,44,13);
-    if(subPanel)subPanel->setBounds(layout.filter.getX(),layout.macros.getBottom()-56,layout.filter.getWidth(),56);if(keyboard){keyboard->setBounds(194,h-73,w-224,64);keyboard->setKeyWidth(juce::jlimit(14.0f,24.0f,float(w-224)/42));keyboard->setLowestVisibleKey(36);}
+    if(workbench)workbench->setBounds(30,layout.macros.getY(),layout.filter.getX()-38,layout.macros.getHeight());
+    const auto lfoSize=workbench?workbench->lfoPanelSize():juce::Point<int>(220,214);
+    if(filterEnvelope)filterEnvelope->setBounds(layout.filter.getX(),layout.macros.getY(),lfoSize.x,lfoSize.y);
+    const int sourceX=layout.filter.getX()+lfoSize.x+8,sourceWidth=layout.filter.getRight()-sourceX;
+    noiseBounds={sourceX,layout.macros.getY(),sourceWidth,lfoSize.y-136};
+    noiseHeader.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+1,noiseBounds.getWidth()-8,15);noiseHeader.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));noiseHeader.setColour(juce::Label::textColourId,HardwareTheme::activeLight());
+    noiseMode.changeItemText(3,"Retrig");
+    if(noiseBounds.getHeight()>=120){
+        noiseType.setBounds(noiseBounds.getX()+6,noiseBounds.getY()+22,sourceWidth-12,23);noiseMode.setBounds(noiseBounds.getX()+6,noiseBounds.getY()+49,sourceWidth-12,23);
+        noiseLevel.setBounds(noiseBounds.getCentreX()-29,noiseBounds.getBottom()-55,58,54);noiseLevelLabel.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+74,sourceWidth-8,11);
+    }else{
+        noiseType.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+22,sourceWidth-69,23);noiseMode.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+49,sourceWidth-69,23);
+        noiseLevel.setBounds(noiseBounds.getRight()-61,noiseBounds.getY()+20,58,54);noiseLevelLabel.setBounds(noiseBounds.getRight()-61,noiseBounds.getY()+7,58,11);
+    }
+    noiseLevel.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);
+    if(subPanel)subPanel->setBounds(sourceX,noiseBounds.getBottom()+6,sourceWidth,130);
+    if(keyboard){keyboard->setBounds(194,h-73,w-224,64);keyboard->setKeyWidth(juce::jlimit(14.0f,24.0f,float(w-224)/42));keyboard->setLowestVisibleKey(36);}
     for(int i=0;i<2;++i){auto r=layout.oscillators[i];gainLabels[size_t(i)].setBounds(oscillatorGains[size_t(i)].getBounds().translated(0,-15).withHeight(13));}
     const int routeWidth=(layout.filter.getWidth()-70)/4;for(int i=0;i<4;++i){const char* names[]{"A","B","SUB","NOISE"};filterRoutes[size_t(i)].setButtonText(routeWidth<52?(i==2?"S":i==3?"N":names[i]):names[i]);filterRoutes[size_t(i)].setBounds(layout.filter.getX()+5+i*routeWidth,layout.filter.getBottom()-100,routeWidth,22);}
     if(!fxPage&&workbench&&workbench->panelHeight()<layout.macros.getHeight()-45){

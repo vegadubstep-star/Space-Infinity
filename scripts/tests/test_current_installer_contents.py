@@ -11,7 +11,7 @@ def verify_current(archive):
         m=doc('DELIVERY_MANIFEST.json');assert m['version']==version and m['active_presets']==300 and re.fullmatch('[0-9a-f]{40}',m['source_commit'])
         assert len(m['files'])==len(set(m['files'])) and {folder+f for f in m['files']}<=set(z.namelist())
         assert all(not f.startswith('/') and '..' not in Path(f).parts for f in m['files'])
-        instructions=read('READ_ME_FIRST.md').decode('utf-8-sig');assert version in instructions and 'no bank import' in instructions and 'below FILTER ENV' in instructions
+        instructions=read('READ_ME_FIRST.md').decode('utf-8-sig');assert version in instructions and 'no bank import' in instructions and 'filter section' in instructions
         setup=read(prefix+'_Setup.exe');assert setup[:2]==b'MZ';assert hashlib.sha256(setup).hexdigest()==read('INSTALLER_SHA256.txt').decode('utf-8-sig').split()[0]
         pe=struct.unpack_from('<I',setup,0x3c)[0];assert setup[pe:pe+4]==b'PE\0\0'
         inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');assert inventory['native_version']==version and inventory['parameter_count']==len(inventory['parameters'])==1248

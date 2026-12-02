@@ -37,3 +37,8 @@ Test project /workspace/work/native-design/native-vst3/build-linux
 
 Total Test time (real) =  20.50 sec
 ```
+
+Latest requested sizing update: the filter envelope now copies the LFO panel
+width and height at every tested window size. Noise and sub are in a narrow
+column beside it within the filter section. This supersedes the earlier
+under-envelope row placement described above.

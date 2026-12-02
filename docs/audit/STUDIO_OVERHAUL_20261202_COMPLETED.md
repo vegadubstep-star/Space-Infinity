@@ -52,5 +52,7 @@ of commercial recordings. No source sample audio was destructively edited.
 
 All 29 native regression checks passed. Additional current UI, wheel, gate,
 sampler-layer and installed-bank checks are recorded in the tests JSON.
-Windows packaging and release remain on hold: no new Windows installer has
-been produced or tested. Native results do not establish DAW/Windows parity.
+At the time of this native audit, Windows packaging was held. The user has
+subsequently authorized the 0.9.5 installer. Its separate Windows test log is
+included in the delivery as audit/WINDOWS_095_NATIVE_TESTS.txt. These native
+results alone do not establish DAW/Windows parity.
