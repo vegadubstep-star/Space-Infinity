@@ -3,13 +3,13 @@
 #include "HardwareTheme.h"
 #include "GraphReadout.h"
 class EnvelopeView:public juce::Component,public juce::SettableTooltipClient {
-    SpaceInfinityProcessor& p;bool amp;int drag=-1,bend=-1;float startCurve=0;double fixedTotal=0;juce::StringArray gestures;
+    SpaceInfinityProcessor& p;bool amp,panelStyle=false;int drag=-1,bend=-1;float startCurve=0;double fixedTotal=0;juce::StringArray gestures;
     juce::String id(int n)const{const char* a[]{"attack","ampHold","ampDecay","ampSustain","release"};const char* f[]{"filterAttack","filterHold","filterDecay","filterSustain","filterRelease"};return amp?a[n]:f[n];}
     juce::String curveId(int n)const{return juce::String(amp?"amp":"filter")+(n==0?"AttackCurve":n==1?"DecayCurve":"ReleaseCurve");}
     float get(const juce::String& key)const{return p.state.getRawParameterValue(key)->load();}
     float scale()const{return amp&&get("ampLong")>.5f?3:1;}
     std::array<float,5> values()const{return {get(id(0))*scale(),get(id(1)),get(id(2)),get(id(3)),get(id(4))*scale()};}
-    juce::Rectangle<float> graph()const{auto r=graphui::plot(getLocalBounds());if(getHeight()>=80)r=r.withTrimmedTop(12);return r;}
+    juce::Rectangle<float> graph()const{auto r=graphui::plot(getLocalBounds());if(!panelStyle&&getHeight()>=80)r=r.withTrimmedTop(12);return r;}
     double total()const{const auto v=values();return fixedTotal>0?fixedTotal:juce::jmax(.01,double(v[0]+v[1]+v[2]+v[4]+.4f));}
     juce::Point<float> point(int n)const{const auto v=values();const float times[]{0,v[0],v[0]+v[1],v[0]+v[1]+v[2],v[0]+v[1]+v[2]+.4f,v[0]+v[1]+v[2]+.4f+v[4]},levels[]{0,1,1,v[3],v[3],0};const auto r=graph();return {r.getX()+float(times[n]/total())*r.getWidth(),r.getBottom()-levels[n]*r.getHeight()};}
     int segment(float x)const {if(x<point(1).x)return 0;if(x<point(3).x&&x>=point(2).x)return 1;if(x>=point(4).x)return 2;return -1;}
@@ -17,25 +17,26 @@ class EnvelopeView:public juce::Component,public juce::SettableTooltipClient {
     void set(const juce::String& key,float v){auto* a=p.state.getParameter(key);a->setValueNotifyingHost(a->convertTo0to1(v));}
     void finish(){for(const auto& key:gestures)p.state.getParameter(key)->endChangeGesture();gestures.clear();drag=bend=-1;fixedTotal=0;}
 public:
+    void setPanelStyle(bool value){panelStyle=value;repaint();}
     juce::Rectangle<float> plotBounds()const{return graph();}
     juce::String stageReadout(int stage)const{const auto v=values();const char* names[]{"A ","H ","D ","S ","R "};return juce::String(names[stage])+(stage==3?graphui::number(v[3]*100)+"%":graphui::time(v[size_t(stage)]));}
     void mouseMove(const juce::MouseEvent&)override{setTooltip("Attack "+stageReadout(0).substring(2)+", Hold "+stageReadout(1).substring(2)+", Decay "+stageReadout(2).substring(2)+", Sustain "+stageReadout(3).substring(2)+" (held until note-off), Release "+stageReadout(4).substring(2));}
     EnvelopeView(SpaceInfinityProcessor& processor,bool isAmp):p(processor),amp(isAmp){setName(amp?"Amp envelope graph":"Filter envelope graph");}
     ~EnvelopeView()override{finish();}
     void paint(juce::Graphics& g)override {
-        const auto r=graph();g.setColour(juce::Colour(0xff10111c));g.fillRoundedRectangle(getLocalBounds().toFloat(),4);g.setColour(juce::Colour(0xff30233e));for(int i=1;i<8;++i)g.drawVerticalLine(int(r.getX()+r.getWidth()*i/8),r.getY(),r.getBottom());
+        const auto r=graph();g.fillAll(juce::Colour(0xff181b1e));HardwareTheme::display(g,r);g.setColour(juce::Colour(0xff343a40));for(int i=1;i<8;++i)g.drawVerticalLine(int(r.getX()+r.getWidth()*i/8),r.getY(),r.getBottom());
         const auto hold=juce::Rectangle<float>(point(1).x,r.getY(),juce::jmax(0.0f,point(2).x-point(1).x),r.getHeight());
         const auto decay=juce::Rectangle<float>(point(2).x,r.getY(),juce::jmax(0.0f,point(3).x-point(2).x),r.getHeight());
-        g.setColour(juce::Colour(0x223ce8d5));g.fillRect(hold);g.setColour(juce::Colour(0x22e575ca));g.fillRect(decay);
-        g.setColour(juce::Colour(0xff52b8ac));g.drawVerticalLine(juce::roundToInt(point(2).x),r.getY(),r.getBottom());g.setColour(juce::Colour(0xffa069a5));g.drawVerticalLine(juce::roundToInt(point(3).x),r.getY(),r.getBottom());
+        g.setColour(juce::Colour(0x223ce8d5));g.fillRect(hold);g.setColour(juce::Colour(0x2216edff));g.fillRect(decay);
+        g.setColour(juce::Colour(0xff16edff));g.drawVerticalLine(juce::roundToInt(point(2).x),r.getY(),r.getBottom());g.setColour(juce::Colour(0xff16edff));g.drawVerticalLine(juce::roundToInt(point(3).x),r.getY(),r.getBottom());
         const auto v=values();const float base=get("analogueUpgrade")>.5f?0:-.5f;juce::Path path;path.startNewSubPath(point(0));
         for(int n=0;n<5;++n){const auto a=point(n),b=point(n+1);for(int i=1;i<=40;++i){const float x=float(i)/40;const int c=n==0?0:n==2?1:n==4?2:-1;const float t=c>=0?AnalogueEnvelope::charge(x,get(curveId(c))+base):x;path.lineTo(a.x+(b.x-a.x)*x,a.y+(b.y-a.y)*t);}}
-        HardwareTheme::signalGradient(g,r);g.strokePath(path,juce::PathStrokeType(1.8f));for(int n:{1,2,3,5}){const auto pt=point(n);g.fillEllipse(pt.x-3,pt.y-3,6,6);}graphui::levels(g,r);
+        auto fill=path;fill.lineTo(r.getBottomRight());fill.lineTo(r.getBottomLeft());fill.closeSubPath();g.setGradientFill(juce::ColourGradient(juce::Colour(0x5516edff),0,r.getY(),juce::Colour(0x1016edff),0,r.getBottom(),false));g.fillPath(fill);HardwareTheme::signalGradient(g,r);g.strokePath(path,juce::PathStrokeType(1.8f));for(int n:{1,2,3,5}){const auto pt=point(n);g.fillEllipse(pt.x-3,pt.y-3,6,6);}graphui::levels(g,r);
         // Sustain is a held stage, not a fixed 400 ms note duration. Report
         // the actual per-stage values instead of labelling that visual spacer.
         g.setFont(juce::Font(juce::FontOptions(9)));g.setColour(juce::Colour(0xffb5c9d4));const float cell=r.getWidth()/5;
         for(int stage=0;stage<5;++stage)g.drawText(stageReadout(stage),juce::Rectangle<float>(r.getX()+stage*cell,r.getBottom()+3,cell,10),juce::Justification::centred);
-        if(getHeight()>=80){g.setFont(juce::Font(juce::FontOptions(10)));g.drawText(amp?"AMP / SUSTAIN HELD UNTIL NOTE-OFF":"FILTER / SUSTAIN HELD UNTIL NOTE-OFF",getLocalBounds().reduced(7).withHeight(12),juce::Justification::centredLeft);}
+        if(!panelStyle&&getHeight()>=80){g.setFont(juce::Font(juce::FontOptions(10)));g.drawText(amp?"AMP / SUSTAIN HELD UNTIL NOTE-OFF":"FILTER / SUSTAIN HELD UNTIL NOTE-OFF",getLocalBounds().reduced(7).withHeight(12),juce::Justification::centredLeft);}
         juce::ignoreUnused(v);
     }
     void mouseDown(const juce::MouseEvent& e)override {finish();if(!graph().expanded(4).contains(e.position))return;fixedTotal=total();if(amp)set("ampTimed",1);float distance=11;for(int n:{1,2,3,5})if(e.position.getDistanceFrom(point(n))<distance){distance=e.position.getDistanceFrom(point(n));drag=n;}if(drag>=0){begin(id(drag==1?0:drag==2?1:drag==3?2:4));if(drag==3)begin(id(3));}else {bend=segment(e.position.x);if(bend>=0){startCurve=get(curveId(bend));begin(curveId(bend));}}mouseDrag(e);}

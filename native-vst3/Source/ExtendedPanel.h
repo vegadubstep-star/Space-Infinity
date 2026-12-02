@@ -85,16 +85,11 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
 public:
     explicit ExtendedPanel(SpaceInfinityProcessor& p,std::function<void()> showSequence={}):processor(p),table(p),envelope(p),ampEnvelope(p,true){
         setSize(730,465);addAndMakeVisible(tabs);
-        const int visiblePages[]{0,1,3,7,8};const char* names[]{"EXPRESSION","GRANULAR","WAVETABLE","ANALOG LAB","PITCH"};
-        for(int i=0;i<5;++i)tabs.addTab(names[i],juce::Colour(0xff252b31),&pages[size_t(visiblePages[i])],false);
+        const int visiblePages[]{0,3,7,8};const char* names[]{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH"};
+        for(int i=0;i<4;++i)tabs.addTab(names[i],juce::Colour(0xff252b31),&pages[size_t(visiblePages[i])],false);
         knob(0,"ampVelocity","VELOCITY TO VOLUME",30,55,300,"%");knob(0,"filterVelocity","VELOCITY TO FILTER",370,55,300,"oct");
         label(0,"Amp/filter envelopes and contours are on MAIN. Portamento is beside the main-page voicing selector.\nConvolver controls and impulse import are in the FX rack.",{25,210,680,90});
         label(0,"OUTPUT SAFETY",{25,320,145,26});choice(0,"outputSafety",{"Soft saturation","Clean headroom"},175,320,255);
-        slider(1,"grainPosition","Position",15,40);slider(1,"grainSize","Grain size (ms)",365,40);
-        slider(1,"grainDensity","Grains / second",15,100);slider(1,"grainSpray","Position spray",365,100);
-        slider(1,"grainSpread","Stereo spread",15,160);
-        action(1,"USE GRANULAR WAV",{15,230,200,30},[this]{auto* source=processor.state.getParameter("source");source->setValueNotifyingHost(source->convertTo0to1(4));});
-        label(1,"Import a WAV on the Main page, then select Granular WAV. Uses sample trim, root note and reverse.\nUp to 32 overlapping, windowed grains per note; release follows the amp envelope.",{15,280,690,65});
         label(2,"The note sequencer has its own SEQ page, separate from the audio gate.",{20,45,680,60});
         action(2,"OPEN SEQUENCER PAGE",{20,125,280,40},[showSequence]{if(showSequence)showSequence();});
         pages[3].addAndMakeVisible(table);table.setBounds(15,100,690,180);
@@ -120,6 +115,6 @@ public:
         label(7,"VCO / pulse controls affect Synth.\nVCA, memory and coupling also colour samples.",{540,304,170,69});
         addAndMakeVisible(status);status.setBounds(15,433,700,27);status.setColour(juce::Label::textColourId,juce::Colour(0xffd8c8a7));startTimerHz(15);timerCallback();
     }
-    void selectTab(int index){const int pages[]{0,1,3,7,8};for(int i=0;i<5;++i)if(pages[i]==index){tabs.setCurrentTabIndex(i);return;}tabs.setCurrentTabIndex(0);}
+    void selectTab(int index){const int pages[]{0,3,7,8};for(int i=0;i<4;++i)if(pages[i]==index){tabs.setCurrentTabIndex(i);return;}tabs.setCurrentTabIndex(0);}
     void resized() override {tabs.setBounds(0,0,730,425);}
 };

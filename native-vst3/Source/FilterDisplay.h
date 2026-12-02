@@ -18,7 +18,7 @@ public:
         const auto draw=[&](bool live){
             auto s=settings;if(live){s.cutoff=processor.filterDisplayCutoff();s.resonance=processor.filterDisplayResonance();s.vowel=processor.filterDisplayVowel();s.morph=processor.filterDisplayMorph();}
             juce::Path curve;for(int i=0;i<=256;++i){const double hz=20*std::pow(1000.0,i/256.0),m=std::abs(infinity::CharacterFilter::response(hz,s));const float db=float(20*std::log10(std::max(1.e-6,m)));const float x=plot.getX()+plot.getWidth()*i/256.f,y=plot.getY()+(12-std::clamp(db,-48.f,12.f))/60*plot.getHeight();if(!i)curve.startNewSubPath(x,y);else curve.lineTo(x,y);}
-            if(live){g.setGradientFill(juce::ColourGradient(juce::Colour(0xffff75d9),plot.getX(),0,juce::Colour(0xff51eff1),plot.getRight(),0,false));g.strokePath(curve,juce::PathStrokeType(1.7f));}
+            if(live){g.setGradientFill(juce::ColourGradient(juce::Colour(0xff16edff),plot.getX(),0,juce::Colour(0xffa5faff),plot.getRight(),0,false));g.strokePath(curve,juce::PathStrokeType(1.7f));}
             else{g.setColour(juce::Colour(0x667ab4d4));g.strokePath(curve,juce::PathStrokeType(1));}
         };draw(false);draw(true);
         if(large){g.setColour(juce::Colour(0xffb5d5da));g.setFont(11);g.drawText(juce::String(processor.filterDisplayCutoff(),0)+" Hz   "+(settings.mode==5||settings.mode==6?"Circuit response (approx.)":"Filter response"),plot.toNearestInt().removeFromTop(17),juce::Justification::centredLeft);}
@@ -38,7 +38,7 @@ class Details final : public juce::Component {
 public:
     explicit Details(SpaceInfinityProcessor& p):plot(p){setLookAndFeel(&theme);addAndMakeVisible(plot);const char* ids[]{"filterVowel","filterMorph"};const char* names[]{"VOWEL  A · E · I · O · U","MORPH  LP · BP · HP"};for(int i=0;i<2;++i){auto& k=knobs[size_t(i)];k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);k.setTextBoxStyle(juce::Slider::TextBoxBelow,false,80,18);k.initialiseModulation(p,ids[i]);addAndMakeVisible(k);labels[size_t(i)].setText(names[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(labels[size_t(i)]);attachments[size_t(i)]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,ids[i],k);k.setEnabled(p.filterSelection()==(i==0?11:14));}help.setText("Cutoff shifts the formants / comb tuning. Resonance controls vowel focus / comb feedback. Drag an LFO or macro onto either active shape knob.",juce::dontSendNotification);help.setFont(juce::Font(juce::FontOptions(12)));addAndMakeVisible(help);setSize(460,340);}
     ~Details() override {setLookAndFeel(nullptr);}
-    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff231a32));}
+    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff292c30));}
     void resized() override {plot.setBounds(10,10,getWidth()-20,175);for(int i=0;i<2;++i){labels[size_t(i)].setBounds(10+i*220,191,220,20);knobs[size_t(i)].setBounds(50+i*220,211,140,80);}help.setBounds(14,294,getWidth()-28,42);}
 private:
     HardwareTheme theme;ResponsePlot plot;std::array<ModSlider,2> knobs;std::array<juce::Label,2> labels;juce::Label help;std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,2> attachments;

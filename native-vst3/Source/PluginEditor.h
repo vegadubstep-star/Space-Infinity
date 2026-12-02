@@ -63,6 +63,7 @@ private:
     int auxiliaryPage=0;
     void showPage(int page);
     std::unique_ptr<MainWorkbench> workbench;
+    std::unique_ptr<EnvelopePane> filterEnvelope;
     std::unique_ptr<SubPanel> subPanel;
     std::unique_ptr<juce::MidiKeyboardComponent> keyboard;std::array<juce::Label,3> samplerLabels;
     MasterReadout masterReadout;
@@ -96,6 +97,7 @@ private:
     juce::ComboBox analogueOn;
     juce::TextButton analogueLabButton{"LAB"},pitchSettings{"PITCH"};
     juce::ComboBox noiseType,noiseMode;
+    juce::Label noiseHeader,noiseLevelLabel;
     std::array<ModSlider,4> oscillatorSliders,unisonTone;
     std::array<ModSlider,3> octaveControls;
     // Attachments must be destroyed before the sliders they listen to.
