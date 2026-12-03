@@ -135,15 +135,18 @@ public:
         for(int i=0;i<7;++i){modes[size_t(i)].setBounds(12+i*width,getHeight()-91,width-4,23);slopes[size_t(i)].setBounds(12+i*width,getHeight()-63,width-4,23);}}
 
     void paint(juce::Graphics& g) override{
-        g.fillAll(juce::Colour(0xff181817));
+        g.fillAll(juce::Colour(0xff202328));
         const auto area=graph();
-        g.setColour(juce::Colour(0xff080909));
+        g.setColour(juce::Colour(0xff101215));
         g.fillRect(area);
-        g.setColour(juce::Colour(0xff34302c));
+        g.setColour(juce::Colour(0xff283038));
         for(float f:{20,50,100,200,500,1000,2000,5000,10000,20000})
             g.drawVerticalLine(int(xAt(f)),area.getY(),area.getBottom());
         for(float db:{-18,-12,-6,0,6,12,18})
             g.drawHorizontalLine(int(yAt(db)),area.getX(),area.getRight());
+        g.setFont(instrument::digital(8));g.setColour(instrument::colour(instrument::secondary));
+        for(float db:{-18.f,-12.f,-6.f,0.f,6.f,12.f,18.f})g.drawText((db>0?"+":"")+juce::String(int(db)),juce::Rectangle<float>(area.getX()+3,yAt(db)-5,29,10),juce::Justification::centredLeft);
+        for(float hz:{20.f,100.f,1000.f,10000.f,20000.f})g.drawText(hz<1000?juce::String(int(hz)):juce::String(int(hz/1000))+"k",juce::Rectangle<float>(juce::jlimit(area.getX()+3,area.getRight()-33,xAt(hz)-12),area.getBottom()-13,30,10),juce::Justification::centred);
         juce::Path curve;
         for(int x=0;x<=int(area.getWidth());++x){
             const double frequency=20.0*std::pow(1000.0,double(x)/area.getWidth());
@@ -160,17 +163,17 @@ public:
             const auto y=yAt(float(juce::jlimit(-18.0,18.0,20.0*std::log10(magnitude))));
             if(x==0)curve.startNewSubPath(area.getX(),y);else curve.lineTo(area.getX()+float(x),y);
         }
-        g.setColour(juce::Colour(0xffdca55c));
+        g.setColour(juce::Colour(0xff18a9e6));
         g.strokePath(curve,juce::PathStrokeType(1.6f));
         for(int band=0;band<7;++band){
-            g.setColour(juce::Colour(0xffcdb2ed));g.setFont(10);g.drawText("BAND "+juce::String(band+1),12+band*(getWidth()-24)/7,getHeight()-111,(getWidth()-24)/7-4,18,juce::Justification::centred);
+            g.setColour(juce::Colour(0xff879099));g.setFont(instrument::body(10));g.drawText("BAND "+juce::String(band+1),12+band*(getWidth()-24)/7,getHeight()-111,(getWidth()-24)/7-4,18,juce::Justification::centred);
             const auto x=xAt(value(band,"Frequency")),y=yAt(value(band,"Gain"));
-            g.setColour(juce::Colour(band==selected?0xfff6c180:0xffa66d42));
-            g.fillEllipse(x-9,y-9,18,18);
-            g.setColour(juce::Colours::black);
+            g.setColour(juce::Colour(band==selected?0xff173e53:0xff142a37));g.fillEllipse(x-9,y-9,18,18);
+            g.setColour(HardwareTheme::activeLight().withAlpha(band==selected?1.f:.7f));g.drawEllipse(x-9,y-9,18,18,1.2f);
+            g.setColour(instrument::colour(instrument::text));
             g.drawText(juce::String(band+1),int(x)-9,int(y)-9,18,18,juce::Justification::centred);
         }
-        g.setColour(juce::Colour(0xffbdb3a6));
+        g.setColour(juce::Colour(0xff879099));
 
     }
     void mouseDown(const juce::MouseEvent& e) override{
@@ -262,11 +265,11 @@ void drawInset(juce::Graphics& g,juce::Rectangle<float> bounds){
 SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcessorEditor(&p),processor(p){
     setLookAndFeel(&hardwareLook);
     const LogoArtwork badge(LogoArtwork::fromSvg(juce::String::fromUTF8(Artwork::InfinityWordmark_svg,Artwork::InfinityWordmark_svgSize)));
-    infinityLogo=badge.metal;logoShadow=badge.shadow;logoLight=badge.light;
+    infinityLogo=badge.metal;logoShadow=badge.shadow;logoLight=badge.light;orbitalBrand=juce::ImageCache::getFromMemory(Artwork::OrbitalTranceBrand_png,Artwork::OrbitalTranceBrand_pngSize);
 
     setResizable(true,true);setResizeLimits(1000,760,1500,950);setSize(1280,760);
     title.setText("SPACE INFINITY",juce::dontSendNotification);title.setFont(juce::Font(juce::FontOptions(29.0f,juce::Font::bold).withKerningFactor(.075f)));title.setColour(juce::Label::textColourId,juce::Colour(0xffefe4cb));addAndMakeVisible(title);
-    subtitle.setText("POLYPHONIC ANALOGUE SYNTHESIZER",juce::dontSendNotification);subtitle.setFont(juce::Font(juce::FontOptions(8.5f).withKerningFactor(.09f)));subtitle.setColour(juce::Label::textColourId,juce::Colour(0xffcbb99b));addAndMakeVisible(subtitle);
+    subtitle.setText("POLYPHONIC ANALOGUE SYNTHESIZER",juce::dontSendNotification);subtitle.setFont(juce::Font(juce::FontOptions(8.5f).withKerningFactor(.09f)));subtitle.setColour(juce::Label::textColourId,juce::Colour(0xff879099));addAndMakeVisible(subtitle);
     refreshPresetMenu();
     presets.setTextWhenNothingSelected("Select a sound");
     presets.setName("Preset selector");
@@ -319,7 +322,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     sampleOscBinding=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(processor.state,"sampleOscEnabled",sampleOsc);
     sampleOsc.onClick=[this]{auto* layerParameter=processor.state.getParameter("sampleOscEnabled");layerParameter->setValueNotifyingHost(sampleOsc.getToggleState()?1.0f:0.0f);if(sampleOsc.getToggleState()){auto* a=processor.state.getParameter("osc2Enabled");a->setValueNotifyingHost(1);}closePopup();updateSourceControls();resized();};
     sampleGrains.setTooltip("Granular blend controls are available while oscillator B occupies the right panel.");sampleGrains.onClick=[this]{openPopup(std::make_unique<samplerui::Controls>(processor,true,true),sampleGrains.getBounds());};addAndMakeVisible(sampleGrains);
-    sampleGainKnob.initialiseModulation(processor,"sampleGain");sampleGainKnob.setName("Sample gain");sampleGainKnob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);sampleGainKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,62,16);sampleGainKnob.setDoubleClickReturnValue(true,0);addAndMakeVisible(sampleGainKnob);sampleGainBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"sampleGain",sampleGainKnob);sampleGainKnob.textFromValueFunction=[](double value){return juce::String(value,1)+" dB";};sampleGainKnob.updateText();sampleGainLabel.setText("SAMPLE GAIN",juce::dontSendNotification);sampleGainLabel.setFont(juce::Font(juce::FontOptions(9)));sampleGainLabel.setJustificationType(juce::Justification::centred);addAndMakeVisible(sampleGainLabel);
+    sampleGainKnob.initialiseModulation(processor,"sampleGain");sampleGainKnob.setName("Sample gain");sampleGainKnob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);sampleGainKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,62,16);sampleGainKnob.setDoubleClickReturnValue(true,0);addAndMakeVisible(sampleGainKnob);sampleGainBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"sampleGain",sampleGainKnob);sampleGainKnob.textFromValueFunction=[](double value){return juce::String(value,1)+" dB";};sampleGainKnob.updateText();sampleGainLabel.setText("SAMPLE GAIN",juce::dontSendNotification);sampleGainLabel.setFont(instrument::body(9));sampleGainLabel.setJustificationType(juce::Justification::centred);addAndMakeVisible(sampleGainLabel);
     sampleRoot.initialiseModulation(processor,"sampleRoot");sampleRoot.setSliderStyle(juce::Slider::IncDecButtons);
     sampleRoot.setTextBoxStyle(juce::Slider::TextBoxLeft,false,68,24);
     sampleRoot.setTooltip("Root MIDI note for imported WAV");
@@ -405,15 +408,15 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     noiseLevel.initialiseModulation(processor,"noiseLevel");noiseLevel.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);noiseLevel.setName("Noise level");
     noiseLevel.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,15);
     noiseLevel.setTooltip("Noise level. Zero turns noise off; Shift-drag for fine adjustment.");noiseLevel.textFromValueFunction=[](double v){return juce::String(v*100,1)+" %";};noiseLevel.setPopupDisplayEnabled(true,true,this);
-    addAndMakeVisible(noiseLevel);noiseHeader.setText("NOISE",juce::dontSendNotification);noiseLevelLabel.setText("LEVEL",juce::dontSendNotification);noiseLevelLabel.setJustificationType(juce::Justification::centred);noiseLevelLabel.setFont(juce::Font(juce::FontOptions(9)));addAndMakeVisible(noiseHeader);addAndMakeVisible(noiseLevelLabel);
+    addAndMakeVisible(noiseLevel);noiseHeader.setText("NOISE",juce::dontSendNotification);noiseLevelLabel.setText("LEVEL",juce::dontSendNotification);noiseLevelLabel.setJustificationType(juce::Justification::centred);noiseLevelLabel.setFont(instrument::body(9));addAndMakeVisible(noiseHeader);addAndMakeVisible(noiseLevelLabel);
     attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"noiseLevel",noiseLevel));
     noiseLevel.textFromValueFunction=[](double v){return juce::String(v*100,1)+" %";};noiseLevel.updateText();
     noiseOpen.setName("Noise controls");subOpen.setName("Sub controls");addAndMakeVisible(noiseOpen);addAndMakeVisible(subOpen);
     noiseOpen.onClick=[this]{openPopup(std::make_unique<NoiseControlsPanel>(processor),noiseOpen.getBounds());};
     subOpen.onClick=[this]{auto panel=std::make_unique<SubPanel>(processor);panel->setSize(310,130);openPopup(std::move(panel),subOpen.getBounds());};
 
-    melt.initialiseModulation(processor,"oscMelt");melt.setName("Oscillator melt");melt.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);melt.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,16);melt.setPopupDisplayEnabled(true,true,this);melt.setMouseDragSensitivity(350);melt.setDoubleClickReturnValue(true,0);melt.setTooltip("MELT brings both synth oscillators through shared harmonic saturation and gently unifies their stereo image. Keeps tuning; zero restores the original sound. Use both oscillators.");attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"oscMelt",melt));melt.textFromValueFunction=[](double value){return juce::String(value*100,1)+"%";};melt.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};melt.updateText();addAndMakeVisible(melt);meltLabel.setText("OSC MELT",juce::dontSendNotification);meltLabel.setJustificationType(juce::Justification::centred);meltLabel.setFont(juce::Font(juce::FontOptions(9)));addAndMakeVisible(meltLabel);
-    for(int i=0;i<3;++i){samplerLabels[size_t(i)].setText(i==0?"START":i==1?"END":"ROOT",juce::dontSendNotification);samplerLabels[size_t(i)].setFont(juce::Font(juce::FontOptions(8.5f)));addAndMakeVisible(samplerLabels[size_t(i)]);}
+    melt.initialiseModulation(processor,"oscMelt");melt.setName("Oscillator melt");melt.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);melt.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,16);melt.setPopupDisplayEnabled(true,true,this);melt.setMouseDragSensitivity(350);melt.setDoubleClickReturnValue(true,0);melt.setTooltip("MELT brings both synth oscillators through shared harmonic saturation and gently unifies their stereo image. Keeps tuning; zero restores the original sound. Use both oscillators.");attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"oscMelt",melt));melt.textFromValueFunction=[](double value){return juce::String(value*100,1)+"%";};melt.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};melt.updateText();addAndMakeVisible(melt);meltLabel.setText("OSC MELT",juce::dontSendNotification);meltLabel.setJustificationType(juce::Justification::centred);meltLabel.setFont(instrument::body(9));addAndMakeVisible(meltLabel);
+    for(int i=0;i<3;++i){samplerLabels[size_t(i)].setText(i==0?"START":i==1?"END":"ROOT",juce::dontSendNotification);samplerLabels[size_t(i)].setFont(instrument::body(8.5f));addAndMakeVisible(samplerLabels[size_t(i)]);}
     const char* oscIds[]={"osc1Tune","osc1Width","osc2Tune","osc2Width"};
     for(size_t i=0;i<oscillatorSliders.size();++i){
         auto& slider=oscillatorSliders[i];
@@ -480,7 +483,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         processor.state,"analogueCharacter",analogueCharacter));
     showPercent(analogueCharacter);
     preDrive.initialiseModulation(processor,"filterInputDrive");preDrive.setName("Pre-filter drive");preDrive.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);preDrive.setTextBoxStyle(juce::Slider::TextBoxBelow,false,70,16);preDrive.setMouseDragSensitivity(350);preDrive.setDoubleClickReturnValue(true,0);preDrive.setTooltip("Drive into the filter before resonance; distinct from the output saturation DRIVE.");attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"filterInputDrive",preDrive));showPercent(preDrive);addAndMakeVisible(preDrive);preDriveLabel.setText("PRE DRIVE",juce::dontSendNotification);preDriveLabel.setJustificationType(juce::Justification::centred);addAndMakeVisible(preDriveLabel);
-    portamento.initialiseModulation(processor,"glideTime");portamento.setName("Portamento time");portamento.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);portamento.setTextBoxStyle(juce::Slider::TextBoxBelow,false,65,16);configureTimeKnob(portamento);portamento.setDoubleClickReturnValue(true,0);portamento.textFromValueFunction=[](double v){return juce::String(v*1000,1)+" ms";};portamento.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/(t.containsIgnoreCase("s")&&!t.containsIgnoreCase("ms")?1:1000);};portamento.setTooltip("Portamento / glide for oscillators and samples. Mono slides between notes; Legato slides on overlap. Adjusting in Poly selects Mono for samples or Legato for oscillators. Displayed time is the full glide duration, with a gentle curve and no overshoot. Zero gives instant pitch. Shift-drag for fine control.");portamento.onDragStart=[this]{auto* mode=processor.state.getParameter("voiceMode");if(mode->convertFrom0to1(mode->getValue())<.5f)mode->setValueNotifyingHost(mode->convertTo0to1(processor.state.getRawParameterValue("source")->load()>.5f?1:2));};attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"glideTime",portamento));configureTimeKnob(portamento);{auto range=portamento.getNormalisableRange();range.setSkewForCentre(.015);portamento.setNormalisableRange(range);}portamento.setMouseDragSensitivity(750);portamento.textFromValueFunction=[](double v){return juce::String(v*1000,1)+" ms";};portamento.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/(t.containsIgnoreCase("s")&&!t.containsIgnoreCase("ms")?1:1000);};portamento.updateText();addAndMakeVisible(portamento);portamentoLabel.setText("PORTAMENTO",juce::dontSendNotification);portamentoLabel.setJustificationType(juce::Justification::centred);portamentoLabel.setFont(juce::Font(juce::FontOptions(9)));addAndMakeVisible(portamentoLabel);
+    portamento.initialiseModulation(processor,"glideTime");portamento.setName("Portamento time");portamento.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);portamento.setTextBoxStyle(juce::Slider::TextBoxBelow,false,65,16);configureTimeKnob(portamento);portamento.setDoubleClickReturnValue(true,0);portamento.textFromValueFunction=[](double v){return juce::String(v*1000,1)+" ms";};portamento.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/(t.containsIgnoreCase("s")&&!t.containsIgnoreCase("ms")?1:1000);};portamento.setTooltip("Portamento / glide for oscillators and samples. Mono slides between notes; Legato slides on overlap. Adjusting in Poly selects Mono for samples or Legato for oscillators. Displayed time is the full glide duration, with a gentle curve and no overshoot. Zero gives instant pitch. Shift-drag for fine control.");portamento.onDragStart=[this]{auto* mode=processor.state.getParameter("voiceMode");if(mode->convertFrom0to1(mode->getValue())<.5f)mode->setValueNotifyingHost(mode->convertTo0to1(processor.state.getRawParameterValue("source")->load()>.5f?1:2));};attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"glideTime",portamento));configureTimeKnob(portamento);{auto range=portamento.getNormalisableRange();range.setSkewForCentre(.015);portamento.setNormalisableRange(range);}portamento.setMouseDragSensitivity(750);portamento.textFromValueFunction=[](double v){return juce::String(v*1000,1)+" ms";};portamento.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/(t.containsIgnoreCase("s")&&!t.containsIgnoreCase("ms")?1:1000);};portamento.updateText();addAndMakeVisible(portamento);portamentoLabel.setText("PORTAMENTO",juce::dontSendNotification);portamentoLabel.setJustificationType(juce::Justification::centred);portamentoLabel.setFont(instrument::body(9));addAndMakeVisible(portamentoLabel);
     analogueOn.addItemList({"ANALOGUE","DIGITAL"},1);analogueOn.setName("Overall engine mode");analogueOn.setTooltip("Analogue: use character and component variation. Digital: bypass drift, tolerance and analogue colour while retaining filter and envelope settings.");fxChoices.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(processor.state,"engineMode",analogueOn));addAndMakeVisible(analogueOn);addAndMakeVisible(analogueLabButton);analogueLabButton.onClick=[this]{auto panel=std::make_unique<ExtendedPanel>(processor);panel->selectTab(7);openPopup(std::move(panel),analogueLabButton.getBounds());};addAndMakeVisible(pitchSettings);pitchSettings.setTooltip("Pitch envelope, tuning and MIDI wheel range");pitchSettings.onClick=[this]{auto panel=std::make_unique<ExtendedPanel>(processor);panel->selectTab(8);openPopup(std::move(panel),pitchSettings.getBounds());};
 
     analogueLabel.setText("ANALOGUE CHARACTER",juce::dontSendNotification);
@@ -522,7 +525,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     pitchWheel.textFromValueFunction=[](double value){return juce::String(value,1)+" st";};
     pitchWheel.updateText();
     for(int i=0;i<2;++i){auto& limit=pitchLimits[size_t(i)];const char* id=i==0?"pitchUpLimit":"pitchDownLimit";limit.initialiseModulation(processor,id);limit.setName(i==0?"Pitch up limit":"Pitch down limit");limit.setSliderStyle(juce::Slider::IncDecButtons);limit.setIncDecButtonsMode(juce::Slider::incDecButtonsDraggable_Vertical);limit.setTextBoxStyle(juce::Slider::TextBoxLeft,false,46,20);limit.setMouseDragSensitivity(250);limit.setTooltip(i==0?"Upper pitch-wheel stop, 0 to +24 semitones. Type a value or drag the +/- area vertically.":"Lower pitch-wheel stop, 0 to -24 semitones. Type a value or drag the +/- area vertically.");attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,limit));limit.textFromValueFunction=[i](double value){return (value==0?juce::String{}:juce::String(i==0?"+":"-"))+juce::String(int(value))+" st";};limit.valueFromTextFunction=[](const juce::String& text){return std::abs(text.getDoubleValue());};limit.updateText();addAndMakeVisible(limit);}
-    for(auto& limit:pitchLimits)limit.onValueChange=[this]{updatePitchLimits();};updatePitchLimits();sourceHeader.setText("SOURCE",juce::dontSendNotification);sourceHeader.setFont(juce::Font(juce::FontOptions(9)));addAndMakeVisible(sourceHeader);
+    for(auto& limit:pitchLimits)limit.onValueChange=[this]{updatePitchLimits();};updatePitchLimits();sourceHeader.setText("SOURCE",juce::dontSendNotification);sourceHeader.setFont(instrument::body(9));addAndMakeVisible(sourceHeader);
 
     longEnvelope.onStateChange=[this]{knobs[2].updateText();knobs[3].updateText();repaint();};
     const char* ids[]={"cutoff","res","attack","release","detune","mix","drive","chorus","delay","reverb","lforate","lfodepth","gain","ampDecay","ampSustain","flanger","phaser"};
@@ -622,7 +625,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         badge->getRoute=[this,target](bool select){return routeForTarget(int(target),select);};
         badge->sourceColour=[this,target]{
             const int source=routeSourceForTarget(int(target));
-            return juce::Colour(source!=selectedSource?0xff7b8583:source<4?0xff16edff:source==7?0xff16edff:0xff16edff);
+            return juce::Colour(source!=selectedSource?0xff7b8583:source<4?0xff18a9e6:source==7?0xff18a9e6:0xff18a9e6);
         };
         badge->changed=[this]{refreshModulationIndicators();repaint();};
         addChildComponent(*badge);
@@ -646,14 +649,14 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     for(int i=0;i<3;++i){auto& b=pageLfoSources[size_t(i)];b.setButtonText("LFO "+juce::String(i+1)+" +");b.description="INFINITY:LFO:"+juce::String(i);b.setTooltip("Drag to a control here, or click to edit this LFO on MAIN.");b.onClick=[this,i]{showPage(0);workbench->selectSource(i);};addAndMakeVisible(b);}
     sampleDisplay=std::make_unique<SamplerDisplay>(processor,false);addAndMakeVisible(*sampleDisplay);
     liveDisplay=std::make_unique<SamplerDisplay>(processor,true);addAndMakeVisible(*liveDisplay);
-    title.setVisible(false);
+    title.setVisible(false);subtitle.setVisible(false);
     workbench=std::make_unique<MainWorkbench>(processor,[this](std::unique_ptr<juce::Component> c,juce::Rectangle<int> r){openPopup(std::move(c),r);});addAndMakeVisible(*workbench);filterEnvelope=std::make_unique<EnvelopePane>(processor,false,[this](std::unique_ptr<juce::Component> c,juce::Rectangle<int> r){openPopup(std::move(c),r);});addAndMakeVisible(*filterEnvelope);
     subPanel=std::make_unique<SubPanel>(processor);addAndMakeVisible(*subPanel);addAndMakeVisible(masterReadout);
-    keyboard=std::make_unique<juce::MidiKeyboardComponent>(processor.keyboardState,juce::MidiKeyboardComponent::horizontalKeyboard);keyboard->setName("Playable piano keyboard");keyboard->setAvailableRange(0,127);keyboard->setLowestVisibleKey(36);keyboard->setKeyWidth(14);keyboard->setWantsKeyboardFocus(false);keyboard->setColour(juce::MidiKeyboardComponent::whiteNoteColourId,juce::Colour(0xffdee6e9));keyboard->setColour(juce::MidiKeyboardComponent::blackNoteColourId,juce::Colour(0xff10181d));keyboard->setColour(juce::MidiKeyboardComponent::keySeparatorLineColourId,juce::Colour(0xff52666f));keyboard->setColour(juce::MidiKeyboardComponent::textLabelColourId,juce::Colour(0xff405760));keyboard->setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId,juce::Colour(0xff16edff));keyboard->setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId,juce::Colour(0x5516edff));addAndMakeVisible(*keyboard);
+    keyboard=std::make_unique<juce::MidiKeyboardComponent>(processor.keyboardState,juce::MidiKeyboardComponent::horizontalKeyboard);keyboard->setName("Playable piano keyboard");keyboard->setAvailableRange(0,127);keyboard->setLowestVisibleKey(36);keyboard->setKeyWidth(14);keyboard->setWantsKeyboardFocus(false);keyboard->setColour(juce::MidiKeyboardComponent::whiteNoteColourId,juce::Colour(0xffdee6e9));keyboard->setColour(juce::MidiKeyboardComponent::blackNoteColourId,juce::Colour(0xff10181d));keyboard->setColour(juce::MidiKeyboardComponent::keySeparatorLineColourId,juce::Colour(0xff52666f));keyboard->setColour(juce::MidiKeyboardComponent::textLabelColourId,juce::Colour(0xff405760));keyboard->setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId,juce::Colour(0xff18a9e6));keyboard->setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId,juce::Colour(0x3518a9e6));addAndMakeVisible(*keyboard);
     for(int i=0;i<2;++i){auto& button=unisonButtons[size_t(i)];button.setButtonText("UNI");button.setName("Oscillator "+juce::String(i+1)+" unison options");button.setTooltip("Unison mode, stacking, range, phase, random phase and frame/warp spread");button.onClick=[this,i]{openPopup(std::make_unique<UnisonPanel>(processor,i),unisonButtons[size_t(i)].getBounds());};addAndMakeVisible(button);}
     for(int i=0;i<2;++i){auto& knob=oscillatorPans[size_t(i)];const auto id="osc"+juce::String(i+1)+"Pan";knob.initialiseModulation(processor,id);knob.setName("Oscillator "+juce::String(i+1)+" pan");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,55,18);attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,knob));knob.setDoubleClickReturnValue(true,0);knob.textFromValueFunction=[](double v){return std::abs(v)<.005?juce::String("C"):juce::String(std::abs(v)*100,0)+(v<0?" L":" R");};knob.valueFromTextFunction=[](const juce::String& t){return t.containsIgnoreCase("C")?0:t.getDoubleValue()*(t.containsIgnoreCase("L")?-1:1)/100;};knob.updateText();addAndMakeVisible(knob);}
     for(int i=0;i<2;++i){auto& knob=wtPositions[size_t(i)];const juce::String id=i==0?"wavetableScan":"osc2WTPos";knob.initialiseModulation(processor,id);knob.setName("Oscillator "+juce::String(i+1)+" wavetable position");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,55,18);attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,knob));knob.textFromValueFunction=[this,i](double v){int wave=int(processor.state.getRawParameterValue(i==0?"wave":"osc2Wave")->load());if(i==1)wave=wave==0?int(processor.state.getRawParameterValue("wave")->load()):wave-1;return juce::String(1+v*(wave==30?juce::jmax(0,processor.tableFrameCount()-1):16),1);};knob.valueFromTextFunction=[this,i](const juce::String& text){int wave=int(processor.state.getRawParameterValue(i==0?"wave":"osc2Wave")->load());if(i==1)wave=wave==0?int(processor.state.getRawParameterValue("wave")->load()):wave-1;return (text.getDoubleValue()-1)/juce::jmax(1,wave==30?processor.tableFrameCount()-1:16);};knob.onDragStart=[this]{processor.state.getParameter("independentWTPos")->setValueNotifyingHost(1);};knob.onValueChange=[this,&knob]{if(knob.hasKeyboardFocus(true))processor.state.getParameter("independentWTPos")->setValueNotifyingHost(1);};knob.setMouseDragSensitivity(300);knob.setDoubleClickReturnValue(true,0);knob.setTooltip("Wavetable frame position, starting at frame 1. Drag an LFO or macro here to sweep frames.");knob.updateText();addAndMakeVisible(knob);}
-    for(int i=0;i<2;++i){auto& gain=oscillatorGains[size_t(i)];const auto id="osc"+juce::String(i+1)+"Gain";gain.initialiseModulation(processor,id);gain.setName("Oscillator "+juce::String(i+1)+" gain");gain.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);gain.setTextBoxStyle(juce::Slider::TextBoxBelow,false,55,18);gain.setMouseDragSensitivity(300);gain.setDoubleClickReturnValue(true,0);attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,gain));gain.textFromValueFunction=[](double v){return juce::String(v,1)+" dB";};gain.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};gain.updateText();addAndMakeVisible(gain);gainLabels[size_t(i)].setText("GAIN",juce::dontSendNotification);gainLabels[size_t(i)].setFont(juce::Font(juce::FontOptions(9)));gainLabels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(gainLabels[size_t(i)]);}
+    for(int i=0;i<2;++i){auto& gain=oscillatorGains[size_t(i)];const auto id="osc"+juce::String(i+1)+"Gain";gain.initialiseModulation(processor,id);gain.setName("Oscillator "+juce::String(i+1)+" gain");gain.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);gain.setTextBoxStyle(juce::Slider::TextBoxBelow,false,55,18);gain.setMouseDragSensitivity(300);gain.setDoubleClickReturnValue(true,0);attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,gain));gain.textFromValueFunction=[](double v){return juce::String(v,1)+" dB";};gain.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};gain.updateText();addAndMakeVisible(gain);gainLabels[size_t(i)].setText("GAIN",juce::dontSendNotification);gainLabels[size_t(i)].setFont(instrument::body(9));gainLabels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(gainLabels[size_t(i)]);}
     const char* routeIds[]{"routeA","routeB","routeSub","routeNoise"};const char* routeNames[]{"A","B","SUB","NOISE"};for(int i=0;i<4;++i){auto& b=filterRoutes[size_t(i)];b.setButtonText(routeNames[i]);b.setTooltip("Route "+juce::String(routeNames[i])+" through the filter; off bypasses the filter.");addAndMakeVisible(b);routeBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(processor.state,routeIds[i],b));}
     updatePage();
     // Text boxes are constructed before their sliders acquire this parent.
@@ -731,7 +734,7 @@ void SpaceInfinityEditor::timerCallback(){
     if(filterDisplay)filterDisplay->setVisible(!fxPage);
     if(displayedPresetKey!=processor.selectedPresetKey())refreshPresetMenu();
     const float peak=processor.takeOutputPeak();
-    meterPeak=juce::jmax(peak,meterPeak*0.88f);
+    meterPeak=juce::jmax(peak,meterPeak*0.88f);if(peak>=meterHeldPeak){meterHeldPeak=peak;meterPeakHold=16;}else if(meterPeakHold>0)--meterPeakHold;else meterHeldPeak*=.94f;
     const float targetLogoLevel=peak>.00003f?juce::jlimit(0.0f,1.0f,(juce::Decibels::gainToDecibels(peak)+54.0f)/54.0f):0.0f;
     logoLevel+=(targetLogoLevel-logoLevel)*(targetLogoLevel>logoLevel?.75f:.22f);if(logoLevel<.002f)logoLevel=0;
 
@@ -871,7 +874,7 @@ void SpaceInfinityEditor::refreshModulationIndicators(){
                 source==7?juce::String("AMP ENV"):"LFO "+juce::String(source-3);
             const float depth=route.first->convertFrom0to1(route.first->getValue());
             if(source==selectedSource){
-                auto colour=juce::Colour(source<4?0xff16edff:source==7?0xff16edff:0xff16edff);
+                auto colour=juce::Colour(source<4?0xff18a9e6:source==7?0xff18a9e6:0xff18a9e6);
                 if(depth<0)colour=colour.brighter(.5f);
                 for(auto* child:getChildren())if(auto* slider=dynamic_cast<juce::Slider*>(child))
                     if(slider->isVisible()&&slider->getBounds()==area){
@@ -1056,21 +1059,22 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     if(infinityLogo.isValid()){
         g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
         const int logoWidth=juce::jlimit(0,194,getWidth()-540);const int placement=juce::RectanglePlacement::xLeft|juce::RectanglePlacement::yMid;
-        HardwareTheme::logoRecess(g,{30,8,float(logoWidth+16),52});
-        g.setOpacity(1);g.drawImageWithin(logoShadow,39,15,logoWidth,44,placement,false);
-        g.drawImageWithin(infinityLogo,38,13,logoWidth,44,placement,false);
+        HardwareTheme::logoRecess(g,{30,8,float(logoWidth+16),68});
+        g.setOpacity(1);g.drawImageWithin(logoShadow,39,11,logoWidth,44,placement,false);
+        g.drawImageWithin(infinityLogo,38,9,logoWidth,44,placement,false);
+        if(orbitalBrand.isValid())g.drawImageWithin(orbitalBrand,38+(logoWidth-114)/2,49,114,25,juce::RectanglePlacement::centred,false);
         if(logoLevel>0){
             juce::Graphics::ScopedSaveState illuminated(g);
-            g.reduceClipRegion(juce::Rectangle<int>(38,13,juce::roundToInt(logoWidth*logoLevel),44));
-            g.setOpacity(.2f+.75f*logoLevel);g.drawImageWithin(logoLight,38,13,logoWidth,44,placement,false);
+            g.reduceClipRegion(juce::Rectangle<int>(38,9,juce::roundToInt(logoWidth*logoLevel),44));
+            g.setOpacity(.2f+.75f*logoLevel);g.drawImageWithin(logoLight,38,9,logoWidth,44,placement,false);
         }
     }
 
     {const juce::Rectangle<float> glass{54,80,float(juce::jmin(230,getWidth()-560)),3};g.setColour(juce::Colour(0xff140d20));g.fillRoundedRectangle(glass.expanded(1),2);if(logoLevel>0){HardwareTheme::signalGradient(g,glass,.25f);g.fillRoundedRectangle(glass.withWidth(glass.getWidth()*logoLevel).expanded(1),2);HardwareTheme::signalGradient(g,glass);g.fillRoundedRectangle(glass.withWidth(glass.getWidth()*logoLevel),1);}}
-    g.setFont(10.0f);
+    g.setFont(instrument::body(10.0f));
     g.setColour(juce::Colour(0xff8fa5b3));
     g.drawText("PROGRAM MEMORY",getWidth()-330,5,200,15,juce::Justification::centredLeft);
-    g.setFont(10);
+    g.setFont(instrument::body(10));
     g.drawText("MASTER OCT",getWidth()-397,89,72,22,juce::Justification::right);
 
     if(fxPage){
@@ -1096,12 +1100,12 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
                 juce::Path path;for(int point=0;point<=192;++point){double phase=double(point)/192;const int mode=modes[oscillator];const float amount=amounts[oscillator];const float mod=mode==4?std::sin(float(phase*.5/tune[oscillator])*juce::MathConstants<float>::twoPi):SpaceInfinityProcessor::oscillatorFrameSample(phase*tune[1-oscillator]/tune[oscillator],waves[1-oscillator]==30?2:waves[1-oscillator],scans[1-oscillator]);
                     if(mode==1||mode==4)phase+=mod*amount*1.5;else if(mode==2){const double x=phase-std::floor(phase);phase=x+((1-std::abs(x*2-1))-x)*amount;}else if(mode==3){const double x=phase-std::floor(phase),split=.5+.45*amount;phase=x<split?.5*x/split:.5+.5*(x-split)/(1-split);}
                     const float x=screen.getX()+5+depth+float(point)/192*(screen.getWidth()-34);const float y=screen.getCentreY()+15-depth-preview(phase)*18;if(point==0)path.startNewSubPath(x,y);else path.lineTo(x,y);}
-                if(selected){g.setColour(juce::Colour(0x5516edff));g.strokePath(path,juce::PathStrokeType(2.8f));}g.setColour(juce::Colour(selected?0xff16edff:0xff13c4da).withAlpha(active?(selected?1.0f:.26f):.15f));g.strokePath(path,juce::PathStrokeType(selected?1.8f:.8f));
+                if(selected){g.setColour(juce::Colour(0x3518a9e6));g.strokePath(path,juce::PathStrokeType(2.8f));}g.setColour(juce::Colour(selected?0xff18a9e6:0xff1682af).withAlpha(active?(selected?1.0f:.26f):.15f));g.strokePath(path,juce::PathStrokeType(selected?1.8f:.8f));
             };
             for(int layer=8;layer>=0;--layer)drawFrame(float(layer)/8,false);drawFrame(scans[oscillator],true);
-            g.setColour(juce::Colour(0xff8ba7b8));g.setFont(9);const int frames=waves[oscillator]==30?processor.tableFrameCount():17;g.drawText("FRAME "+juce::String(1+scans[oscillator]*juce::jmax(0,frames-1),1)+" / "+juce::String(frames),screen.reduced(4).removeFromBottom(12),juce::Justification::centredLeft);
+            g.setColour(juce::Colour(0xff8ba7b8));g.setFont(instrument::body(9));const int frames=waves[oscillator]==30?processor.tableFrameCount():17;g.drawText("FRAME "+juce::String(1+scans[oscillator]*juce::jmax(0,frames-1),1)+" / "+juce::String(frames),screen.reduced(4).removeFromBottom(12),juce::Justification::centredLeft);
             const auto label=[&g](const juce::Component& control,const char* text){
-                g.setColour(juce::Colour(0xffaab8c3));g.setFont(juce::Font(juce::FontOptions(9)));
+                g.setColour(juce::Colour(0xffaab8c3));g.setFont(instrument::body(9));
                 g.drawText(text,control.getBounds().translated(0,-15).withHeight(13),juce::Justification::centred);
             };
             label(oscillatorSliders[size_t(oscillator*2)],"FINE");
@@ -1111,12 +1115,12 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
             const auto octave=octaveControls[size_t(oscillator+1)].getBounds();
         g.drawText("OCT",octave.getX()-28,octave.getY(),25,octave.getHeight(),juce::Justification::right);
         }
-        g.setColour(juce::Colour(0xffb9b1a2));
+        g.setColour(juce::Colour(0xff879099));
         g.drawText("FILTER",layout.filter.reduced(9,4).withWidth(65).withHeight(17),juce::Justification::centredLeft);
         if(noiseLevel.isVisible())HardwareTheme::module(g,noiseBounds.toFloat());
         if(workbench&&workbench->panelHeight()<layout.macros.getHeight()-45){
             const int x=30+workbench->performanceWidth()+8,y=layout.macros.getBottom()-54;const juce::Rectangle<float> dock(float(x),float(y),float(getWidth()-30-x),52);HardwareTheme::panelMetal(g,dock);
-            const juce::Rectangle<float> scope(float(x+450),float(y+15),float(juce::jmax(40,layout.filter.getX()-x-460)),28);g.setFont(9);g.setColour(juce::Colour(0xff8fa1b0));g.drawText("LIVE OUTPUT",scope.translated(0,-12).withHeight(11),juce::Justification::centredLeft);g.setColour(juce::Colour(0xff101820));g.fillRoundedRectangle(scope,2);const auto samples=processor.outputScope();juce::Path line;for(int i=0;i<256;++i){const float px=scope.getX()+scope.getWidth()*i/255,py=scope.getCentreY()-juce::jlimit(-1.0f,1.0f,samples[size_t(i*4)])*scope.getHeight()*.43f;if(i==0)line.startNewSubPath(px,py);else line.lineTo(px,py);}g.setColour(HardwareTheme::activeLight().withAlpha(.8f));g.strokePath(line,juce::PathStrokeType(1));
+            const juce::Rectangle<float> scope(float(x+450),float(y+15),float(juce::jmax(40,layout.filter.getX()-x-460)),28);g.setFont(instrument::body(9));g.setColour(juce::Colour(0xff8fa1b0));g.drawText("LIVE OUTPUT",scope.translated(0,-12).withHeight(11),juce::Justification::centredLeft);g.setColour(juce::Colour(0xff101215));g.fillRoundedRectangle(scope,2);const auto samples=processor.outputScope();juce::Path line;for(int i=0;i<256;++i){const float px=scope.getX()+scope.getWidth()*i/255,py=scope.getCentreY()-juce::jlimit(-1.0f,1.0f,samples[size_t(i*4)])*scope.getHeight()*.43f;if(i==0)line.startNewSubPath(px,py);else line.lineTo(px,py);}g.setColour(HardwareTheme::activeLight().withAlpha(.8f));g.strokePath(line,juce::PathStrokeType(1));
         }
         if(!workbench){
         g.drawText("PERFORMANCE",layout.macros.reduced(8,3).withHeight(17),juce::Justification::centredLeft);
@@ -1177,11 +1181,11 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
             const auto point=juce::Point<float>(float(motionGraph.getX())+float(motionGraph.getWidth())*float(i)/16.0f,
                 float(motionGraph.getBottom())-float(motionPoints[i].getValue())*float(motionGraph.getHeight()));
             if(i==0)motion.startNewSubPath(point);else motion.lineTo(point);
-            g.setColour(juce::Colour(0xff16edff));g.fillEllipse(point.x-2,point.y-2,4,4);
+            g.setColour(juce::Colour(0xff18a9e6));g.fillEllipse(point.x-2,point.y-2,4,4);
         }
-        g.setColour(juce::Colour(0xff16edff));g.strokePath(motion,juce::PathStrokeType(1.5f));
+        g.setColour(juce::Colour(0xff18a9e6));g.strokePath(motion,juce::PathStrokeType(1.5f));
         const int playhead=motionGraph.getX()+int(float(motionGraph.getWidth())*processor.lfoDisplayPhase(selectedLfo));
-        g.setColour(juce::Colour(0xff16edff));
+        g.setColour(juce::Colour(0xff18a9e6));
         g.drawVerticalLine(playhead,float(motionGraph.getY()),float(motionGraph.getBottom()));
         }
         for(int target=1;target<int(modulationBadges.size());++target){
@@ -1189,7 +1193,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
             const auto route=routeForTarget(target,false);
             if(area.isEmpty()||!route.first||routeSourceForTarget(target)!=selectedSource)continue;
             const float amount=route.first->convertFrom0to1(route.first->getValue());
-            g.setColour(juce::Colour(selectedSource<4?0xff16edff:selectedSource==7?0xff16edff:0xff16edff));
+            g.setColour(juce::Colour(selectedSource<4?0xff18a9e6:selectedSource==7?0xff18a9e6:0xff18a9e6));
             bool rotary=false;
             for(auto* child:getChildren())if(auto* slider=dynamic_cast<juce::Slider*>(child))
                 if(slider->isVisible()&&slider->getBounds()==area
@@ -1204,10 +1208,11 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     for(int segment=0;segment<12;++segment){
         const int y=meterBounds.getBottom()-(segment+1)*meterBounds.getHeight()/12;
         const bool lit=segment==11?clipHold>0:db>=-54.0f+4.8f*float(segment);
-        const auto colour=juce::Colour(segment==11?0xffee5d4c:segment>=8?0xff16edff:0xff16edff);
+        const auto colour=juce::Colour(segment==11?0xffe67b64:segment>=10?0xffc6a044:0xff18a9e6);
         g.setColour(lit?colour:colour.darker(3));
         g.fillRect(meterBounds.getX(),y,meterBounds.getWidth(),juce::jmax(1,meterBounds.getHeight()/12-1));
     }
+    if(meterHeldPeak>.00001f&&!meterBounds.isEmpty()){const float held=juce::jlimit(0.f,1.f,(juce::Decibels::gainToDecibels(meterHeldPeak,-60.f)+60)/60);const int y=meterBounds.getBottom()-juce::jlimit(1,meterBounds.getHeight(),int(held*meterBounds.getHeight()));g.setColour(instrument::colour(instrument::text));g.drawHorizontalLine(y,float(meterBounds.getX()),float(meterBounds.getRight()));}
 }
 void SpaceInfinityEditor::resized(){
     const int w=getWidth(),h=getHeight();
@@ -1248,16 +1253,16 @@ void SpaceInfinityEditor::resized(){
     labels[4].setBounds(oscBottom.getRight()-96,oscBottom.getBottom()-80,90,15);
     labels[4].setText("GLOBAL DETUNE",juce::dontSendNotification);
     knobs[4].setBounds(oscBottom.getRight()-92,oscBottom.getBottom()-64,79,62);
-    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-76,41+extra);
-    auto filterControls=layout.filter.reduced(7).withTrimmedTop(68+extra);
+    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-76,33+extra);
+    auto filterControls=layout.filter.reduced(7).withTrimmedTop(60+extra);
     filterControls.removeFromRight(52);
     constexpr int gridHeight=55;
     const int indices[]{0,1,6,5};
     for(int i=0;i<6;++i){
         const int width=filterControls.getWidth()/3;
-        auto cell=juce::Rectangle<int>(filterControls.getX()+(i%3)*width,filterControls.getY()+(i/3)*gridHeight,width,gridHeight).reduced(1,0);
+        auto cell=juce::Rectangle<int>(filterControls.getX()+(i%3)*width,filterControls.getY()+(i/3)*65,width,i<3?65:gridHeight).reduced(1,0);
         juce::Label* label=i<4?&labels[size_t(indices[i])]:i==4?&analogueLabel:&preDriveLabel;
-        label->setFont(juce::Font(juce::FontOptions(9)));label->setBounds(cell.removeFromTop(10));
+        label->setFont(instrument::body(9));label->setBounds(cell.removeFromTop(10));
         juce::Slider* slider=i<4?&knobs[size_t(indices[i])]:i==4?&analogueCharacter:&preDrive;
         slider->setTextBoxStyle(juce::Slider::TextBoxBelow,false,64,13);slider->setBounds(cell);
     }
@@ -1294,7 +1299,7 @@ void SpaceInfinityEditor::resized(){
         auto cell=envelopeKnobs.removeFromLeft(envelopeKnobs.getWidth()/(4-i)).reduced(1,0);
         const auto index=size_t(envIndices[i]);
         labels[index].setText(index==14?"SUSTAIN":index==2?"ATTACK":index==3?"RELEASE":"DECAY",juce::dontSendNotification);
-        labels[index].setFont(juce::Font(juce::FontOptions(11.0f)));
+        labels[index].setFont(instrument::body(11.0f));
         labels[index].setBounds(cell.removeFromTop(15));
         knobs[index].setBounds(cell);
     }
@@ -1355,7 +1360,7 @@ void SpaceInfinityEditor::resized(){
     inlineFilterSources=workbench&&workbench->panelHeight()<layout.macros.getHeight()-45;
     const int sourceTop=layout.oscillators[0].getBottom()-76,sourceWidth=(layout.filter.getWidth()-10)/2;
     noiseBounds={layout.filter.getX()+2,sourceTop,sourceWidth,82};
-    noiseHeader.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+1,100,15);noiseHeader.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));noiseHeader.setColour(juce::Label::textColourId,HardwareTheme::activeLight());noiseMode.changeItemText(3,"Retrig");
+    noiseHeader.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+1,100,15);noiseHeader.setFont(instrument::heading(10));noiseHeader.setColour(juce::Label::textColourId,HardwareTheme::activeLight());noiseMode.changeItemText(3,"Retrig");
     noiseType.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+22,sourceWidth-69,23);noiseMode.setBounds(noiseBounds.getX()+4,noiseBounds.getY()+49,sourceWidth-69,23);
     noiseLevel.setBounds(noiseBounds.getRight()-61,noiseBounds.getY()+20,58,54);noiseLevelLabel.setBounds(noiseBounds.getRight()-61,noiseBounds.getY()+7,58,11);noiseLevel.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);
     if(subPanel)subPanel->setBounds(noiseBounds.getRight()+6,sourceTop,sourceWidth,82);

@@ -1,22 +1,24 @@
-# SPACE INFINITY 0.9.5
+# SPACE INFINITY 0.9.5 — industrial UI preview
 
-Cyan metal casing and pitch wheel, sharp silver knobs and charcoal panels.
-Noise and Sub now sit at the bottom of the upper filter section on MAIN. The filter envelope matches the LFO height and uses the full filter-column width, with room for the Amount control. Its visualiser matches the amp display size. Amp and filter
-envelopes show their shapes and values; two LFO editors remain visible.
+Unreleased design preview, derived from the compatible 0.9.5 engine. The
+published v0.9.5 release remains unchanged.
 
-Analogue Lab is simplified to Warmth, Movement and Variation. Pitch settings
-are simpler. Samples can play alongside oscillator B with independent controls
-and an accessible sample gain. The note sequencer is removed.
+Graphite rack rails and charcoal processing modules share fixed directional
+lighting, recessed control sockets and extremely fine cached surface grain.
+Secondary controls use black cylindrical crowns; cutoff and distortion drive
+use larger machined-metal controls. Slim electric-blue arcs show values and
+modulation. Numerical readouts and selectors use recessed instrument displays.
 
-The gate has 12 curve slots, 20 trance-gate patterns and 8 sidechain curves.
-Full/Bass/Mid/High buttons and draggable crossovers select affected frequencies.
-The distortion's cutoff-following option improves acid sweeps.
+Embedded Barlow Condensed labels/headings and IBM Plex Mono readouts keep
+markings and digits consistent across platforms. Included SIL OFL notices
+cover all embedded typefaces. The original Orbital Trance PNG from the official
+website appears beneath the Infinity wordmark without recolouring or stretching.
 
-The 300 automatically installed factory presets have revised voicing, FX and
-level trims. Native reference and chord/macro stress renders remained below
-clipping. Most reference phrases target -18 LUFS; transient-heavy sounds retain
-extra headroom, and dense chords/macro extremes can engage output protection.
-These are influenced sound designs, not a claim of exact recording replicas.
+The compact FX rack retains its individual output rails. Segmented peak meters
+include peak-hold marks, amber warning segments and distinct clipping indicators.
+Hidden FX modules do not request unnecessary visual repaints. Switch hover
+transitions run on the message thread, with no continuous animation while idle.
 
-Extract the installer ZIP, close FL Studio, run Setup.exe, then reopen/rescan.
-No factory bank import is needed. This is a Windows x64 VST3 test release.
+No DSP, signal routing, parameter IDs, automation ranges, factory presets or
+state formats are changed by the appearance work. All 300 sounds still install
+automatically. This preview is intended for visual and host testing.

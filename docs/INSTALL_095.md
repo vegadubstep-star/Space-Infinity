@@ -1,4 +1,8 @@
-# SPACE INFINITY 0.9.5 — Windows x64
+# SPACE INFINITY 0.9.5 — industrial UI preview, Windows x64
+
+This is an unreleased appearance preview derived from 0.9.5. It is separate
+from the published v0.9.5 release. It uses the authentic Orbital Trance logo,
+graphite rack panels, black knobs, silver primary controls and blue displays.
 
 1. Extract the whole ZIP.
 2. Close FL Studio and other plugin hosts.

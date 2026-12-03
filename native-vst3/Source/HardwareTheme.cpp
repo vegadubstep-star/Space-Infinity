@@ -1,25 +1,31 @@
 #include "HardwareTheme.h"
 #include <Artwork.h>
-void HardwareTheme::drawKnob(juce::Graphics& g,juce::Point<float> centre,float radius,float alpha){
-    // Draw the crown at device resolution. A 512-pixel grip bitmap reduced to
-    // a 28-pixel face turns its fine ridges into a noisy, soft-looking fringe.
-    juce::Graphics::ScopedSaveState save(g);g.beginTransparencyLayer(alpha);
-    const auto body=juce::Rectangle<float>(radius*1.82f,radius*1.82f).withCentre(centre);
-    juce::ColourGradient bevel(juce::Colour(0xffb6c7d0),body.getX(),body.getY(),juce::Colour(0xff25323c),body.getRight(),body.getBottom(),false);
-    bevel.addColour(.28,juce::Colour(0xff708693));bevel.addColour(.51,juce::Colour(0xff273b48));bevel.addColour(.76,juce::Colour(0xff839ca9));g.setGradientFill(bevel);g.fillEllipse(body);
-    g.setColour(juce::Colour(0xff121b23));g.drawEllipse(body,.9f);
-    const auto face=body.reduced(1.25f);
-    juce::ColourGradient satin(juce::Colour(0xff899fac),face.getX(),face.getY(),juce::Colour(0xff23333e),face.getRight(),face.getBottom(),false);
-    satin.addColour(.32,juce::Colour(0xff6e8797));satin.addColour(.58,juce::Colour(0xff425c6c));g.setGradientFill(satin);g.fillEllipse(face);
-    // Broad machining marks remain legible at 100%, without stippling the rim.
-    {juce::Graphics::ScopedSaveState clip(g);juce::Path disc;disc.addEllipse(face.reduced(.8f));g.reduceClipRegion(disc);for(int i=-2;i<=2;++i){const float y=centre.y+i*4.f;g.setColour(juce::Colour(0x06ffffff));g.drawHorizontalLine(juce::roundToInt(y),face.getX(),face.getRight());}}
-    juce::Path highlight;highlight.addCentredArc(centre.x,centre.y,face.getWidth()*.5f,face.getHeight()*.5f,0,-1.5f,.35f,true);g.setColour(juce::Colour(0x9acde5ee));g.strokePath(highlight,juce::PathStrokeType(.85f));
-    juce::Path shade;shade.addCentredArc(centre.x,centre.y,face.getWidth()*.5f,face.getHeight()*.5f,0,1.55f,3.1f,true);g.setColour(juce::Colour(0x99121f28));g.strokePath(shade,juce::PathStrokeType(.8f));g.endTransparencyLayer();
-}
-const juce::Image& HardwareTheme::grain(){static const auto image=juce::ImageCache::getFromMemory(Artwork::BrushedGrain_png,Artwork::BrushedGrain_pngSize);return image;}
 
+void HardwareTheme::drawKnob(juce::Graphics& g,juce::Point<float> c,float radius,bool silver){
+    const auto body=juce::Rectangle<float>(radius*1.83f,radius*1.83f).withCentre(c);
+    // The cylindrical skirt extends below the softly domed crown.
+    g.setColour(juce::Colour(0xff090c10));g.fillEllipse(body.translated(0,1.4f));
+    juce::ColourGradient rim(juce::Colour(silver?0xffc1c7cb:0xff4b525a),body.getX(),body.getY(),juce::Colour(silver?0xff414a54:0xff080c11),body.getRight(),body.getBottom(),false);rim.addColour(.48,juce::Colour(silver?0xff707b84:0xff202830));g.setGradientFill(rim);g.fillEllipse(body);
+    const auto face=body.reduced(silver?2.8f:1.6f).translated(0,-.4f);
+    if(silver){
+        // A cached smooth reflection map avoids seams between antialiased wedges.
+        static const auto reflection=[] {juce::Image image(juce::Image::RGB,256,256,false,juce::SoftwareImageType{});juce::Image::BitmapData pixels(image,juce::Image::BitmapData::writeOnly);for(int y=0;y<256;++y)for(int x=0;x<256;++x){const double dx=(x-127.5)/128,dy=(y-127.5)/128,a=std::atan2(dy,dx),r=std::sqrt(dx*dx+dy*dy);const int v=juce::jlimit(95,230,int(174+33*std::cos(2*a+.8)+10*std::cos(4*a-.4)-15*r-8*dy));pixels.setPixelColour(x,y,juce::Colour::fromRGB(juce::uint8(v),juce::uint8(v+3),juce::uint8(v+6)));}return image;}();
+        {juce::Graphics::ScopedSaveState clip(g);juce::Path disc;disc.addEllipse(face);g.reduceClipRegion(disc);g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);g.drawImage(reflection,face);}
+        g.setColour(juce::Colour(0xff626c75));g.drawEllipse(face,.65f);g.setColour(juce::Colour(0x65ffffff));g.drawEllipse(face.reduced(1),.5f);
+    }else{
+        juce::ColourGradient dome(juce::Colour(0xff4a515a),c.x-radius*.35f,c.y-radius*.6f,juce::Colour(0xff151c24),c.x+radius*.4f,c.y+radius*.75f,false);dome.addColour(.4f,juce::Colour(0xff303a45));g.setGradientFill(dome);g.fillEllipse(face);
+        g.setColour(juce::Colour(0xff11171e));g.drawEllipse(face,.6f);
+    }
+    juce::Path light;light.addCentredArc(c.x,c.y,body.getWidth()*.5f-.3f,body.getHeight()*.5f-.3f,0,-1.35f,.5f,true);g.setColour(juce::Colour(silver?0x90f2f5f7:0x657d8893));g.strokePath(light,juce::PathStrokeType(.65f));
+}
+const juce::Image& HardwareTheme::grain(){
+    static const auto image=[] {juce::Image result(juce::Image::RGB,192,192,false,juce::SoftwareImageType{});juce::Random random(614273);juce::Image::BitmapData pixels(result,juce::Image::BitmapData::writeOnly);for(int y=0;y<192;++y)for(int x=0;x<192;++x){const auto v=juce::uint8(115+random.nextInt(26));pixels.setPixelColour(x,y,juce::Colour(v,v,v));}return result;}();return image;
+}
+namespace instrument {
+juce::Typeface::Ptr bodyTypeface(){static auto type=juce::Typeface::createSystemTypefaceFor(Artwork::BarlowCondensedRegular_ttf,Artwork::BarlowCondensedRegular_ttfSize);return type;}
+juce::Typeface::Ptr headingTypeface(){static auto type=juce::Typeface::createSystemTypefaceFor(Artwork::BarlowCondensedSemiBold_ttf,Artwork::BarlowCondensedSemiBold_ttfSize);return type;}
+juce::Typeface::Ptr digitalTypeface(){static auto type=juce::Typeface::createSystemTypefaceFor(Artwork::IBMPlexMonoRegular_ttf,Artwork::IBMPlexMonoRegular_ttfSize);return type;}
+}
 juce::Typeface::Ptr HardwareTheme::getTypefaceForFont(const juce::Font& font){
-    static auto regular=juce::Typeface::createSystemTypefaceFor(Artwork::BarlowRegular_ttf,Artwork::BarlowRegular_ttfSize);
-    static auto semibold=juce::Typeface::createSystemTypefaceFor(Artwork::BarlowSemiBold_ttf,Artwork::BarlowSemiBold_ttfSize);
-    return font.isBold()?semibold:regular;
+    if(font.getTypefaceName()=="Instrument Digital"||font.getTypefaceName()=="IBM Plex Mono")return instrument::digitalTypeface();return font.isBold()||font.getTypefaceName()=="Instrument Heading"?instrument::headingTypeface():instrument::bodyTypeface();
 }

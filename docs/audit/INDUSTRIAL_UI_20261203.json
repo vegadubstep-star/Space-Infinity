@@ -1,0 +1,41 @@
+{
+  "status": "native regression passed; final visuals and Windows preview verification pending",
+  "reference": {
+    "product": "SPC ArcSyn",
+    "url": "https://www.spcplugins.com/arcsyn",
+    "image": "https://www.spcplugins.com/img/arcsyn-m.png",
+    "note": "The brief had no attached reference screenshot; the official developer image was inspected instead."
+  },
+  "branding": {
+    "synth": "Infinity",
+    "brand": "Orbital Trance",
+    "source": "https://orbitaltrance.com/cdn/shop/files/OT-Wide-Logo-Colour.png?v=1774290862",
+    "proportions_and_original_colours_preserved": true
+  },
+  "rendering": [
+    "Central VisualStyle palette and typefaces",
+    "Graphite rack chassis and narrow module borders",
+    "Black cylindrical secondary controls and larger silver primary controls",
+    "Monospaced recessed blue numerical readouts and selectors",
+    "Cached grain, cached silver reflection, cached typefaces and cached main chrome",
+    "Message-thread-only meter hold and bounded hover transitions",
+    "Offscreen FX repaint reduction"
+  ],
+  "strict_compatibility": {
+    "parameter_inventory_matches_released_version": true,
+    "parameter_count": 1248,
+    "dsp_or_preset_files_modified": false,
+    "signal_routing_changed": false
+  },
+  "native_tests_passed": 29,
+  "visual_audit_findings": [
+    "Sharper reflections softened with cached smooth radial lighting",
+    "System font fallbacks replaced with explicit embedded typefaces",
+    "Small printed label size raised for readability",
+    "Legacy amber EQ graphics changed to instrument blue with calibrated markings",
+    "Empty convolver view no longer shows an opaque block",
+    "Formant labels use clean hardware separators and concise readouts",
+    "Preview preset browser uses a complete isolated installed bank"
+  ],
+  "windows_preview": "Not published as a release; workflow will run with publish_release=false."
+}

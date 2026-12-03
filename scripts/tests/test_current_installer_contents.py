@@ -27,4 +27,6 @@ def verify_current(archive):
                 assert inner.testzip() is None
                 for p in json.loads(inner.read('Bank.json'))['presets']:assert hashlib.sha256(inner.read(p['file'])).hexdigest()==p['sha256']
         assert 'SIL OPEN FONT LICENSE' in read('Barlow-OFL.txt').decode()
+        for notice in ('BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt'):
+            if notice in m['files']:assert 'SIL OPEN FONT LICENSE' in read(notice).decode()
     print('Current installer wrapper: Windows tests, 1248 parameters, 300 presets, bank hashes, notices and installer checksum passed')

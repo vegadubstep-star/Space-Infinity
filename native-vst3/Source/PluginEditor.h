@@ -41,8 +41,8 @@ private:
     float lastMotionValue=0.0f;
     std::array<bool,17> motionGestures{};
     juce::Rectangle<int> meterBounds;
-    float meterPeak=0.0f,logoLevel=0.0f;
-    int clipHold=0;
+    float meterPeak=0.0f,logoLevel=0.0f,meterHeldPeak=0.0f;
+    int clipHold=0,meterPeakHold=0;
     HardwareTheme hardwareLook;
     juce::Image hardwareFace;
     float hardwareFaceScale=0;
@@ -72,7 +72,7 @@ private:
     std::array<juce::ToggleButton,4> filterRoutes;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> routeBindings;
     std::unique_ptr<SamplerDisplay> sampleDisplay,liveDisplay;
-    juce::Image infinityLogo,logoShadow,logoLight;
+    juce::Image infinityLogo,logoShadow,logoLight,orbitalBrand;
     // Popups borrow the processor and look-and-feel, so their lifetime must
     // end before the editor and processor that they refer to are destroyed.
     std::unique_ptr<juce::Component> popupContent;
