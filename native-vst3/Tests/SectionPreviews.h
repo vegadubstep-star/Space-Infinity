@@ -13,7 +13,9 @@ inline int render(const juce::File& folder){
     const auto set=[&](const char* id,float value){auto* a=p->state.getParameter(id);a->setValueNotifyingHost(a->convertTo0to1(value));};
     set("attack",.05f);set("ampHold",.08f);set("ampDecay",.45f);set("ampSustain",.65f);set("release",.28f);set("filterAttack",.02f);set("filterHold",.04f);set("filterDecay",.35f);set("filterSustain",.3f);set("filterRelease",.35f);set("filterEnvAmount",2.4f);set("cutoff",2500);set("osc1Unison",7);set("osc2Unison",3);
     p->dropModulation("INFINITY:LFO:0","cutoff");p->prepareToPlay(48000,256);
-    auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1280,760);
+    // Select demonstrated effect engines before constructing their control layouts.
+    set("compMode",2);set("echoMode",2);
+    auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1280,760);editor->setVisible(true);
     const auto sound=[&]{juce::AudioBuffer<float> block(2,256);for(int n=0;n<120;++n){juce::MidiBuffer notes;if(n==0){notes.addEvent(juce::MidiMessage::allSoundOff(1),0);for(int key:{48,55,60})notes.addEvent(juce::MidiMessage::noteOn(1,key,.8f),1);}p->processBlock(block,notes);}settle();};
     sound();if(!capture(*editor,folder,"01_Main"))return 201;
     for(const auto& detail:std::array<std::pair<const char*,const char*>,5>{{{"Amp envelope editor","40_Amp_Envelope"},{"Filter envelope editor","41_Filter_Envelope"},{"LFO 1 editor","42_LFO_1"},{"LFO 2 editor","43_LFO_2"},{"Sub oscillator","44_Sub_Oscillator"}}})if(auto* c=named(*editor,detail.first))if(!capture(*c,folder,detail.second,2))return 202;

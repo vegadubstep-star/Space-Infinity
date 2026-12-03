@@ -205,3 +205,14 @@ DELIVERED: v0.9.5 published from 31de89e; Windows run46995649817 succeeded,
 29/29 native tests and installation verification passed. Published installer ZIP
 downloaded, SHA256 and complete current installer contents check passed locally.
 See docs/audit/RELEASE_095_VERIFIED.json. Final filter graph matches amp size.
+
+## 3 December aesthetic update
+
+User approved the proposed premium aesthetic pass. Implemented on
+codex/premium-ui-20261203, based on released 0.9.5 source. Compact FX slots
+use output rails and bounded width; satin charcoal/silver controls, recessed
+smaller logo, smoked displays, quieter cyan, dark tooltips and neutral faders.
+Six targeted tests passed initially; final HardwareUI and Workflow both passed.
+All 27 actual section captures regenerated in /workspace/Infinity-premium-final.
+Published Windows 0.9.5 is unchanged and still has the prior appearance.
+See docs/audit/PREMIUM_UI_20261203.json for scope and checks.

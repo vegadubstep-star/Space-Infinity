@@ -1055,20 +1055,20 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     g.drawImage(hardwareFace,getLocalBounds().toFloat());
     if(infinityLogo.isValid()){
         g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
-        const int logoWidth=juce::jlimit(0,224,getWidth()-540);const int placement=juce::RectanglePlacement::xLeft|juce::RectanglePlacement::yMid;
-        HardwareTheme::logoRecess(g,{30,8,float(logoWidth+16),56});
-        g.setOpacity(1);g.drawImageWithin(logoShadow,39,14,logoWidth,52,placement,false);
-        g.drawImageWithin(infinityLogo,38,12,logoWidth,52,placement,false);
+        const int logoWidth=juce::jlimit(0,194,getWidth()-540);const int placement=juce::RectanglePlacement::xLeft|juce::RectanglePlacement::yMid;
+        HardwareTheme::logoRecess(g,{30,8,float(logoWidth+16),52});
+        g.setOpacity(1);g.drawImageWithin(logoShadow,39,15,logoWidth,44,placement,false);
+        g.drawImageWithin(infinityLogo,38,13,logoWidth,44,placement,false);
         if(logoLevel>0){
             juce::Graphics::ScopedSaveState illuminated(g);
-            g.reduceClipRegion(juce::Rectangle<int>(38,12,juce::roundToInt(logoWidth*logoLevel),52));
-            g.setOpacity(.2f+.75f*logoLevel);g.drawImageWithin(logoLight,38,12,logoWidth,52,placement,false);
+            g.reduceClipRegion(juce::Rectangle<int>(38,13,juce::roundToInt(logoWidth*logoLevel),44));
+            g.setOpacity(.2f+.75f*logoLevel);g.drawImageWithin(logoLight,38,13,logoWidth,44,placement,false);
         }
     }
 
     {const juce::Rectangle<float> glass{54,80,float(juce::jmin(230,getWidth()-560)),3};g.setColour(juce::Colour(0xff140d20));g.fillRoundedRectangle(glass.expanded(1),2);if(logoLevel>0){HardwareTheme::signalGradient(g,glass,.25f);g.fillRoundedRectangle(glass.withWidth(glass.getWidth()*logoLevel).expanded(1),2);HardwareTheme::signalGradient(g,glass);g.fillRoundedRectangle(glass.withWidth(glass.getWidth()*logoLevel),1);}}
     g.setFont(10.0f);
-    g.setColour(juce::Colour(0xffb7ab9b));
+    g.setColour(juce::Colour(0xff8fa5b3));
     g.drawText("PROGRAM MEMORY",getWidth()-330,5,200,15,juce::Justification::centredLeft);
     g.setFont(10);
     g.drawText("MASTER OCT",getWidth()-397,89,72,22,juce::Justification::right);
@@ -1096,10 +1096,10 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
                 juce::Path path;for(int point=0;point<=192;++point){double phase=double(point)/192;const int mode=modes[oscillator];const float amount=amounts[oscillator];const float mod=mode==4?std::sin(float(phase*.5/tune[oscillator])*juce::MathConstants<float>::twoPi):SpaceInfinityProcessor::oscillatorFrameSample(phase*tune[1-oscillator]/tune[oscillator],waves[1-oscillator]==30?2:waves[1-oscillator],scans[1-oscillator]);
                     if(mode==1||mode==4)phase+=mod*amount*1.5;else if(mode==2){const double x=phase-std::floor(phase);phase=x+((1-std::abs(x*2-1))-x)*amount;}else if(mode==3){const double x=phase-std::floor(phase),split=.5+.45*amount;phase=x<split?.5*x/split:.5+.5*(x-split)/(1-split);}
                     const float x=screen.getX()+5+depth+float(point)/192*(screen.getWidth()-34);const float y=screen.getCentreY()+15-depth-preview(phase)*18;if(point==0)path.startNewSubPath(x,y);else path.lineTo(x,y);}
-                if(selected){g.setColour(juce::Colour(0x5516edff));g.strokePath(path,juce::PathStrokeType(5));}g.setColour(juce::Colour(selected?0xff16edff:0xff13c4da).withAlpha(active?(selected?1.0f:.26f):.15f));g.strokePath(path,juce::PathStrokeType(selected?1.8f:.8f));
+                if(selected){g.setColour(juce::Colour(0x5516edff));g.strokePath(path,juce::PathStrokeType(2.8f));}g.setColour(juce::Colour(selected?0xff16edff:0xff13c4da).withAlpha(active?(selected?1.0f:.26f):.15f));g.strokePath(path,juce::PathStrokeType(selected?1.8f:.8f));
             };
             for(int layer=8;layer>=0;--layer)drawFrame(float(layer)/8,false);drawFrame(scans[oscillator],true);
-            g.setColour(juce::Colour(0xffcdb6e3));g.setFont(9);const int frames=waves[oscillator]==30?processor.tableFrameCount():17;g.drawText("FRAME "+juce::String(1+scans[oscillator]*juce::jmax(0,frames-1),1)+" / "+juce::String(frames),screen.reduced(4).removeFromBottom(12),juce::Justification::centredLeft);
+            g.setColour(juce::Colour(0xff8ba7b8));g.setFont(9);const int frames=waves[oscillator]==30?processor.tableFrameCount():17;g.drawText("FRAME "+juce::String(1+scans[oscillator]*juce::jmax(0,frames-1),1)+" / "+juce::String(frames),screen.reduced(4).removeFromBottom(12),juce::Justification::centredLeft);
             const auto label=[&g](const juce::Component& control,const char* text){
                 g.setColour(juce::Colour(0xffaab8c3));g.setFont(juce::Font(juce::FontOptions(9)));
                 g.drawText(text,control.getBounds().translated(0,-15).withHeight(13),juce::Justification::centred);
@@ -1212,7 +1212,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
 void SpaceInfinityEditor::resized(){
     const int w=getWidth(),h=getHeight();
     title.setBounds(38,23,juce::jmin(450,w-390),40);
-    subtitle.setBounds(33,64,juce::jmin(450,w-390),15);
+    subtitle.setBounds(34,60,juce::jmin(450,w-390),13);
     presets.setBounds(w-330,22,226,25);
     previousPreset.setBounds(w-100,22,29,25);
     nextPreset.setBounds(w-67,22,29,25);

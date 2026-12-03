@@ -83,7 +83,7 @@ public:
     void setPaintMode(bool enabled){paintMode=enabled;}
     void paint(juce::Graphics& g)override{
         const auto r=graph();g.fillAll(juce::Colour(0xff181b1e));HardwareTheme::display(g,r);
-        g.setColour(juce::Colour(0xff343a40));for(int i=1;i<snap;++i)g.drawVerticalLine(juce::roundToInt(r.getX()+r.getWidth()*i/snap),r.getY(),r.getBottom());
+        g.setColour(juce::Colour(0xff25313b));for(int i=1;i<snap;++i)g.drawVerticalLine(juce::roundToInt(r.getX()+r.getWidth()*i/snap),r.getY(),r.getBottom());
         for(int i=1;i<4;++i)g.drawHorizontalLine(juce::roundToInt(r.getY()+r.getHeight()*i/4),r.getX(),r.getRight());
         const bool legacy=gate&&get("gateMode")<.5f;
         juce::Path path;const auto c=curve();
@@ -299,5 +299,5 @@ public:
 };
 class MasterReadout:public juce::Component {
 public:float peak=0;bool clip=false,cleanSafety=false;
-    void paint(juce::Graphics& g)override{HardwareTheme::display(g,getLocalBounds().toFloat().reduced(2));g.setColour(juce::Colour(clip?0xffff6b6b:0xffd4c6ec));g.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));g.drawText(clip?(cleanSafety?"LIMIT":"CLIP"):(peak>.00001f?juce::String(juce::Decibels::gainToDecibels(peak),1):"-inf")+" dB",getLocalBounds().reduced(3),juce::Justification::centred);}
+    void paint(juce::Graphics& g)override{HardwareTheme::display(g,getLocalBounds().toFloat().reduced(2));g.setColour(juce::Colour(clip?0xffff6b6b:0xffc5d5df));g.setFont(juce::Font(juce::FontOptions(10,juce::Font::bold)));g.drawText(clip?(cleanSafety?"LIMIT":"CLIP"):(peak>.00001f?juce::String(juce::Decibels::gainToDecibels(peak),1):"-inf")+" dB",getLocalBounds().reduced(3),juce::Justification::centred);}
 };

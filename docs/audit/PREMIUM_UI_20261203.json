@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "branch": "codex/premium-ui-20261203",
+  "status": "native UI compiled and checked; not packaged for Windows",
+  "changes": [
+    "Graphite panels and darker satin metal knobs with device-resolution bevels",
+    "Smaller recessed wordmark, fewer decorative fasteners and quieter cyan header",
+    "Neutral value rings; cyan hover, active switches and modulation emphasis",
+    "Smoked displays, lower-contrast graph grids and consistent readout colours",
+    "Maximum 1040 logical-pixel rack width with adjacent output rail for each effect",
+    "Compact segmented stage meters and output trim replace wide footer meters",
+    "Matched fader finish, subdued scrollbars and dark readable tooltips",
+    "Inactive FX controls visually dim while remaining editable"
+  ],
+  "dsp_or_preset_changes": false,
+  "native_checks_initial": [
+    "HardwareUI",
+    "PitchTravel",
+    "ChorusMelt",
+    "ModulationWorkflow",
+    "NoiseModes",
+    "Workflow"
+  ],
+  "final_product_checks": [
+    "HardwareUI",
+    "Workflow"
+  ],
+  "final_product_checks_passed": true,
+  "screenshots": "Actual JUCE component captures in docs/previews/2026-12-03/premium; all 27 sections at /workspace/Infinity-premium-final",
+  "windows_installer": "Published v0.9.5 retains previous appearance; this design has not been packaged."
+}
