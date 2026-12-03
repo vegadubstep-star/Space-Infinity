@@ -63,7 +63,8 @@ int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder
         // Native Windows and component snapshots use different antialias blending.
         // Measured complete strokes differ by up to 54 RGB units at their edges;
         // retain the 90% coverage check so missing/cropped logo strokes still fail.
-        for(int y=32;y<63;++y)for(int x=38;x<262;++x){const auto expected=expectedPixels.getPixelColour(x,y),background=expectedPixels.getPixelColour(266,y);if(int(expected.getGreen())-int(background.getGreen())>35){++count;const auto pixel=actualPixels.getPixelColour(x,y);if(std::abs(int(pixel.getRed())-int(expected.getRed()))<55&&std::abs(int(pixel.getGreen())-int(expected.getGreen()))<55&&std::abs(int(pixel.getBlue())-int(expected.getBlue()))<55)++matching;}}
+        // Infinity lower strokes now end at y=44; the brand sits below.
+        for(int y=32;y<44;++y)for(int x=38;x<262;++x){const auto expected=expectedPixels.getPixelColour(x,y),background=expectedPixels.getPixelColour(266,y);if(int(expected.getGreen())-int(background.getGreen())>35){++count;const auto pixel=actualPixels.getPixelColour(x,y);if(std::abs(int(pixel.getRed())-int(expected.getRed()))<55&&std::abs(int(pixel.getGreen())-int(expected.getGreen()))<55&&std::abs(int(pixel.getBlue())-int(expected.getBlue()))<55)++matching;}}
         std::cout<<"Native logo "<<engines[engine]<<" scale "<<scale<<" logical "<<editor.getWidth()<<"x"<<editor.getHeight()<<" native "<<actual.getWidth()<<"x"<<actual.getHeight()<<": "<<matching<<"/"<<count<<" lower-stroke pixels match\n";
         auto file=folder.getChildFile("Logo-Native-"+juce::String(engine)+"-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(actual,*stream))return 106;
         if(editor.getWidth()!=1000||editor.getHeight()!=760||count<150||matching<count*.9)return 107;++captures;
@@ -121,6 +122,7 @@ int renderHardwarePreview()
     return 0;
 }
 
+int runSoundUsabilitySmoke();
 int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
 int runInstalledBankSmoke(const juce::File&);
@@ -135,6 +137,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--bass-range-profile")return exportBassRangeProfile(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--lush-bank-tests")return runLushBankSmoke(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--bundled093-probe")return runBundled093Probe(juce::File(argv[2]));
+    if(argc>1&&juce::String(argv[1])=="--sound-usability-tests")return runSoundUsabilitySmoke();
     if(argc>1&&juce::String(argv[1])=="--sampler-hybrid-tests")return runSamplerHybridSmoke();
     if(argc>1&&juce::String(argv[1])=="--sound-character-tests")return runSoundCharacterSmoke();
     if(argc>1&&juce::String(argv[1])=="--bass-tests")return runBassSmoke();

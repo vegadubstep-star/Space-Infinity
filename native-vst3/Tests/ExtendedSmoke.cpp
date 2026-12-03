@@ -18,7 +18,7 @@ int runExtendedSmoke(){
     synth.loadPreset(0);synth.prepareToPlay(48000,block);
     set("chorus",0);set("delay",0);set("reverb",0);set("cutoff",200);set("filterEnvAmount",0);
     const double baseline=render(40);synth.prepareToPlay(48000,block);set("filterEnvAmount",5);set("filterSustain",1);const double envelopeEnergy=render(40);
-    if(baseline<=0||std::abs(envelopeEnergy-baseline)<.01)return 50;
+    if(baseline<=0||std::abs(envelopeEnergy-baseline)<.01){std::cerr<<"Filter envelope energies "<<baseline<<" / "<<envelopeEnergy<<std::endl;return 50;}
     juce::AudioBuffer<float> sample(1,48000);for(int i=0;i<48000;++i)sample.setSample(0,i,float(.7*std::sin(2*infinity::pi*i/96)));
     const auto wav=directory.getChildFile("source.wav");if(!makeWav(wav,sample,48000)||synth.importSample(wav).failed())return 51;
     set("source",4);set("filterEnvAmount",0);set("cutoff",8000);synth.prepareToPlay(48000,block);if(render(80)<.01)return 52;
@@ -37,10 +37,10 @@ int runExtendedSmoke(){
     for(int i=0;i<8;++i){juce::MidiBuffer empty;synth.processBlock(audio,empty);juce::Thread::sleep(10);}
     set("convolverMix",0);synth.prepareToPlay(48000,block);const double dryConvolution=render(80);
     set("convolverMix",1);synth.prepareToPlay(48000,block);const double wetConvolution=render(80);
-    if(wetConvolution<.01||std::abs(wetConvolution-dryConvolution)<.01)return 60;
+    if(wetConvolution<.01||std::abs(wetConvolution-dryConvolution)<.01){std::cerr<<"Convolution energies "<<dryConvolution<<" / "<<wetConvolution<<std::endl;return 60;}
     synth.prepareToPlay(48000,block);set("patternMode",1);set("patternRate",3);int on=0,off=0;
     for(int b=0;b<160;++b){juce::MidiBuffer midi;if(b==0){midi.addEvent(juce::MidiMessage::noteOn(1,60,.7f),0);midi.addEvent(juce::MidiMessage::noteOn(1,64,.7f),0);}if(b==130)midi.addEvent(juce::MidiMessage::allSoundOff(1),0);synth.processBlock(audio,midi);for(const auto m:synth.generatedNotes()){on+=m.getMessage().isNoteOn()?1:0;off+=m.getMessage().isNoteOff()?1:0;}}
-    if(on!=2||off!=0)return 61; // Removed generator: only the two original note-ons pass through.
+    if(on!=2||off!=0){std::cerr<<"MIDI pass-through note-ons "<<on<<" note-offs "<<off<<std::endl;return 61;} // Removed generator: only the two original note-ons pass through.
     std::unique_ptr<juce::AudioProcessorEditor> editor(synth.createEditor());
     for(int oscillator=1;oscillator<=2;++oscillator){
         juce::TextButton* next=nullptr;juce::TextButton* previous=nullptr;

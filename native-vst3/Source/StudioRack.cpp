@@ -26,7 +26,7 @@ public:
         if(id=="flangerStereo")unit="deg";if(id=="distFrequency"||id=="distTone"){auto range=slider.getNormalisableRange();range.setSkewForCentre(id=="distTone"?5000:1200);slider.setNormalisableRange(range);}if(id=="distDrive"||id=="distMix"||id=="distFilterMorph")unit="%";if(id=="distFrequency"||id=="distTone")unit="Hz";if(id=="distInput")unit="dB";
         if(id=="flangerRate"||id.contains("Wet")&&id.endsWith("Freq")){auto range=slider.getNormalisableRange();range.setSkewForCentre(id=="flangerRate"?.35:1000);slider.setNormalisableRange(range);}
         slider.setMouseDragSensitivity(350);
-        slider.textFromValueFunction=[unit,id](double value){if(id.startsWith("fxOutput")&&value<=-24)return juce::String("MUTE");return juce::String(unit=="%"?value*100:value,unit=="Hz"?(value<1?3:value<10?2:value<100?1:0):unit=="%"?0:unit=="s"?3:1)+(unit.isEmpty()?"":" "+unit);};
+        slider.textFromValueFunction=[unit,id,processor=&p](double value){if(id=="echoTimeL"||id=="echoTimeR"){const bool right=id=="echoTimeR"&&processor->state.getRawParameterValue("echoLink")->load()<.5f;const int sync=int(processor->state.getRawParameterValue(right?"echoSyncR":"echoSyncL")->load());if(sync>0){constexpr double beats[]{0,.0625,.125,.25,.5,1,2,4};return juce::String(60000/processor->hostBpm()*beats[juce::jlimit(1,7,sync)],1)+" ms";}}if(id.startsWith("fxOutput")&&value<=-24)return juce::String("MUTE");return juce::String(unit=="%"?value*100:value,unit=="Hz"?(value<1?3:value<10?2:value<100?1:0):unit=="%"?0:unit=="s"?3:1)+(unit.isEmpty()?"":" "+unit);};
         slider.valueFromTextFunction=[unit,id](const juce::String& s){if(id.startsWith("fxOutput")&&(s.containsIgnoreCase("mute")||s.containsIgnoreCase("inf")))return -24.0;if(id=="chorusRate"||id=="flangerRate"||id=="phaserRate")return timingui::frequencyFromText(s);
             if(unit=="Hz")return s.getDoubleValue()*(s.containsIgnoreCase("khz")?1000:1);
             if(unit=="s")return timingui::secondsFromText(s);
@@ -205,19 +205,41 @@ public:
     void paint(juce::Graphics& g)override{g.setColour(juce::Colour(0xff202328));g.fillRect(getLocalBounds());g.setColour(juce::Colour(0xff879099));g.setFont(instrument::heading(10));const int w=getWidth()/3;for(int b=0;b<3;++b){g.drawText(b==0?"WET EQ / LOW SHELF":b==1?"WET EQ / MID BELL":"WET EQ / HIGH SHELF",b*w+8,3,w-16,20,juce::Justification::centred);if(b)g.drawVerticalLine(b*w,7,float(getHeight()-6));}}
 };
 class EffectSlot final:public juce::Component {
-    SpaceInfinityProcessor& p;int index,bodyHeight;std::unique_ptr<WetEQPanel> eq;Knob output;float peak=0,heldPeak=0;int clip=0,peakHold=0;
+    SpaceInfinityProcessor& p;int index,bodyHeight;juce::TextButton detail{"DETAIL"};juce::ToggleButton compare{"MATCH"};std::unique_ptr<WetEQPanel> eq;Knob output;float peak=0,heldPeak=0;int clip=0,peakHold=0;
 public:
     std::unique_ptr<Module> module;
     EffectSlot(SpaceInfinityProcessor& processor,int stage,std::unique_ptr<Module> body,int height):p(processor),index(stage),bodyHeight(height),output(p,"fxOutput"+juce::String(stage),"OUTPUT GAIN"),module(std::move(body)){
-        module->getProperties().set("materialVariant",stage%3);addAndMakeVisible(*module);addAndMakeVisible(output);if(stage==1||stage==7){eq=std::make_unique<WetEQPanel>(p,stage==1?"delayWet":"reverbWet");addAndMakeVisible(*eq);}setName(module->getName());}
-    int height()const{return juce::jmax(160,bodyHeight+(eq?110:0));}
+        detail.setClickingTogglesState(true);detail.setName("FX detail view");detail.setTooltip("Show all controls and the wet EQ for this effect.");detail.onClick=[this]{resized();repaint();};compare.setName("FX comparison level match");compare.setToggleState(p.comparingEffectLevel(index),juce::dontSendNotification);compare.setTooltip("Temporary loudness comparison. Learns half a second of active input, then holds its trim. Not stored in presets; switch off before final level setting.");compare.onClick=[this]{p.compareEffectLevel(index,compare.getToggleState());};addAndMakeVisible(detail);addAndMakeVisible(compare);module->getProperties().set("materialVariant",stage%3);addAndMakeVisible(*module);addAndMakeVisible(output);if(stage==1||stage==7){eq=std::make_unique<WetEQPanel>(p,stage==1?"delayWet":"reverbWet");addAndMakeVisible(*eq);}setName(module->getName());}
+    int height()const{return juce::jmax(214,bodyHeight+(eq?110:0));}
     void resized()override{
         const int bodyWidth=getWidth()-100;
-        module->setBounds(0,0,bodyWidth,eq?bodyHeight:getHeight());
-        if(eq)eq->setBounds(5,bodyHeight,bodyWidth-10,110);
+        for(auto* child:module->getChildren())child->setVisible(true);
+        module->setBounds(0,0,bodyWidth,eq?bodyHeight:getHeight());module->resized();
+        if(eq){eq->setVisible(detail.getToggleState());eq->setBounds(5,bodyHeight,bodyWidth-10,110);}
+        detail.setBounds(bodyWidth+10,170,80,23);compare.setBounds(bodyWidth+9,192,85,20);
+        applyView();
         output.setBounds(bodyWidth+5,34,90,78);
     }
-    void tick(bool visible=true){const float live=p.effectPeak(index);const bool clipped=p.effectClipping(index);peak=std::max(live,peak*.84f);if(live>=heldPeak){heldPeak=live;peakHold=16;}else if(peakHold>0)--peakHold;else heldPeak*=.94f;clip=clipped?40:std::max(0,clip-1);if(output.slider.getValue()<=-24&&live<.00001f){peak=0;heldPeak=0;peakHold=0;clip=0;}if(!visible)return;const float opacity=module->power.button.getToggleState()?1.f:.52f;for(auto* child:module->getChildren())if(child!=&module->power)child->setAlpha(opacity);module->resized();module->repaint();repaint();}
+    void applyView(){
+        module->getProperties().set("quickView",!detail.getToggleState());
+        if(detail.getToggleState()||index==2||index==3)return;
+        for(auto* child:module->getChildren())child->setVisible(child==&module->power);
+        std::vector<int> selected;
+        switch(index){
+            case 0:selected=p.state.getRawParameterValue("compMode")->load()<.5f?std::vector<int>{0,1,2,13}:std::vector<int>{0,1,2,5};break;
+            case 1:selected=p.state.getRawParameterValue("echoMode")->load()<.5f?std::vector<int>{9,4,10,11}:std::vector<int>{0,4,5,7};break;
+            case 4:selected=p.state.getRawParameterValue("chorusEngine")->load()>.5f?std::vector<int>{0,1,2}:std::vector<int>{3,4,2};break;
+            case 5:selected={0,1,3,5};break;
+            case 6:selected={0,1,2,4};break;
+            case 7:selected={0,1,2,3};break;
+            case 8:selected={0,1,2,3};break;
+        }
+        const int width=(getWidth()-100-16)/juce::jmax(1,int(selected.size()));
+        for(size_t i=0;i<selected.size();++i){const auto at=size_t(selected[i]);if(at>=module->knobs.size())continue;auto& knob=*module->knobs[at];knob.setVisible(true);knob.setBounds(8+int(i)*width,58,width,86);}
+        if(!module->choices.empty()){module->choices[0]->setVisible(true);module->choices[0]->setBounds(module->getWidth()-185,4,175,22);}
+        if(index==1&&p.state.getRawParameterValue("echoMode")->load()>.5f){module->choices[1]->setVisible(true);module->choices[1]->setBounds(14,148,130,23);}
+    }
+    void tick(bool visible=true){compare.setToggleState(p.comparingEffectLevel(index),juce::dontSendNotification);const float live=p.effectPeak(index);const bool clipped=p.effectClipping(index);peak=std::max(live,peak*.84f);if(live>=heldPeak){heldPeak=live;peakHold=16;}else if(peakHold>0)--peakHold;else heldPeak*=.94f;clip=clipped?40:std::max(0,clip-1);if(output.slider.getValue()<=-24&&live<.00001f){peak=0;heldPeak=0;peakHold=0;clip=0;}if(!visible)return;const float opacity=module->power.button.getToggleState()?1.f:.52f;for(auto* child:module->getChildren())if(child!=&module->power)child->setAlpha(opacity);module->resized();applyView();if(index==1)for(int i:{0,1})if(!module->knobs[size_t(i)]->isEnabled())module->knobs[size_t(i)]->slider.updateText();module->repaint();repaint();}
     void paint(juce::Graphics& g)override{
         HardwareTheme::module(g,getLocalBounds().toFloat());const int x=getWidth()-100;
         g.setColour(juce::Colour(0xff181b20));g.fillRoundedRectangle(float(x+2),2,96.f,float(getHeight()-4),3);
@@ -245,7 +267,7 @@ private:float initial=0;
 class DistortionModule final:public Module,private juce::Timer {
     DistortionGraph graph;juce::Label linkedFrequency;std::array<juce::TextButton,3> characters;
     void character(int index){const auto set=[&](const char* id,float value){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};set("distEnabled",1);set("distHot",1);set("distHQ",1);set("distType",index==0?0:index==1?15:18);set("distInput",index==0?6:18);set("distDrive",index==0?.3f:index==1?.62f:.58f);set("distMix",index==0?.65f:index==1?.9f:.85f);set("distTone",index==0?8500:index==1?11000:6500);set("distFollowCutoff",index==1?1:0);set("distFilterPosition",index==1?2:index==0?0:1);set("distFilterMorph",index==1?0:1);set("distFrequency",index==2?80:70);set("distQ",.7071f);set("fxOutput8",index==0?-6:-12);}
-    void sync(){const bool linked=processor.state.getRawParameterValue("distFollowCutoff")->load()>.5f;knobs[4]->setVisible(!linked);linkedFrequency.setVisible(linked);choices[1]->setEnabled(!linked);if(linked)choices[1]->box.setText("Following MAIN (LP)",juce::dontSendNotification);else choices[1]->box.setSelectedItemIndex(int(processor.state.getRawParameterValue("distFilterPosition")->load()),juce::dontSendNotification);knobs[6]->setEnabled(!linked);if(linked)linkedFrequency.setText("MAIN CUTOFF x 4\n"+juce::String(juce::jlimit(20.0f,20000.0f,processor.filterDisplayCutoff()*4),0)+" Hz",juce::dontSendNotification);graph.repaint();}
+    void sync(){if(bool(getProperties()["quickView"]))return;const bool linked=processor.state.getRawParameterValue("distFollowCutoff")->load()>.5f;knobs[4]->setVisible(!linked);linkedFrequency.setVisible(linked);choices[1]->setEnabled(!linked);if(linked)choices[1]->box.setText("Following MAIN (LP)",juce::dontSendNotification);else choices[1]->box.setSelectedItemIndex(int(processor.state.getRawParameterValue("distFilterPosition")->load()),juce::dontSendNotification);knobs[6]->setEnabled(!linked);if(linked)linkedFrequency.setText("MAIN CUTOFF x 4\n"+juce::String(juce::jlimit(20.0f,20000.0f,processor.filterDisplayCutoff()*4),0)+" Hz",juce::dontSendNotification);graph.repaint();}
     void timerCallback()override{if(isShowing())sync();}
 public:
     explicit DistortionModule(SpaceInfinityProcessor& p):Module(p,"DISTORTION","distEnabled"),graph(p){choice("distType","Distortion character. X-Shapers support custom curves; Drive morphs between A and B.");choice("distFilterPosition","Off, pre-distortion or post-distortion filter.");for(const auto& c:std::array<std::pair<const char*,const char*>,7>{{{"distInput","INPUT"},{"distDrive","DRIVE"},{"distTone","TONE"},{"distMix","MIX"},{"distFrequency","FILTER FREQ"},{"distQ","RESONANCE"},{"distFilterMorph","LP / BP / HP"}}})knob(c.first,c.second);toggle("distHQ","HQ").button.setTooltip("Smooths analogue waveshaping. Digital crushers retain their stepped texture.");toggle("distHot","HOT RANGE").button.setTooltip("Expands Drive to 60 dB for aggressive saturation on quiet filtered sounds. Trim the finished level with OUTPUT GAIN.");toggle("distFollowCutoff","FOLLOW CUTOFF").button.setTooltip("A smooth post-distortion low-pass follows MAIN cutoff at four times its frequency. Keeps acid sweeps clear even with strong drive.");switches[2]->button.onClick=[this]{sync();};linkedFrequency.setFont(instrument::body(11));linkedFrequency.setJustificationType(juce::Justification::centred);linkedFrequency.setColour(juce::Label::textColourId,juce::Colour(0xff18a9e6));addAndMakeVisible(linkedFrequency);for(int i=0;i<3;++i){characters[size_t(i)].setButtonText(juce::StringArray{"WARM","ACID","FUZZ"}[i]);characters[size_t(i)].setTooltip("Starting character with drive, tone, wet mix and output trim. Adjust OUTPUT GAIN for your sound.");characters[size_t(i)].onClick=[this,i]{character(i);};addAndMakeVisible(characters[size_t(i)]);}knobs[0]->slider.setTooltip("Gain BEFORE distortion. Turn this up until the transfer display reports SATURATING; trim the finished volume with OUTPUT GAIN.");knobs[2]->slider.setTooltip("Post-distortion high-frequency roll-off. Lower this to remove fizz without losing drive.");addAndMakeVisible(graph);graph.setName("Distortion transfer curve - drag Drive; in X-Shaper drag points, Shift edits B");sync();startTimerHz(25);}
@@ -254,7 +276,7 @@ public:
 class ChorusModule final:public Module,private juce::Timer {
     std::array<juce::TextButton,4> modes;
     void timerCallback()override{if(isShowing())sync();}
-    void sync(){const bool modern=processor.state.getRawParameterValue("chorusEngine")->load()>.5f;for(int i=0;i<4;++i)modes[size_t(i)].setToggleState(modern&&int(processor.state.getRawParameterValue("dimensionMode")->load())==i,juce::dontSendNotification);for(int i=0;i<int(knobs.size());++i)knobs[size_t(i)]->setVisible(i==2||(modern?i<2:i>=3));}
+    void sync(){if(bool(getProperties()["quickView"]))return;const bool modern=processor.state.getRawParameterValue("chorusEngine")->load()>.5f;for(int i=0;i<4;++i)modes[size_t(i)].setToggleState(modern&&int(processor.state.getRawParameterValue("dimensionMode")->load())==i,juce::dontSendNotification);for(int i=0;i<int(knobs.size());++i)knobs[size_t(i)]->setVisible(i==2||(modern?i<2:i>=3));}
 public:
     explicit ChorusModule(SpaceInfinityProcessor& p):Module(p,"CHORUS","chorusEnabled"){
         choice("chorusEngine","Classic recalls the original chorus settings. Dimension offers four simple stereo voicings.").box.onChange=[this]{sync();resized();};

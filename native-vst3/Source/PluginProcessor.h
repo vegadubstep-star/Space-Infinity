@@ -1,5 +1,6 @@
 #pragma once
 #include "TruePeakSafety.h"
+#include "FilterLevelMatch.h"
 #include "DimensionChorus.h"
 #include "CharacterFilters.h"
 #include "SampleBlend.h"
@@ -90,7 +91,7 @@ public:
     static juce::String presetCreator(int index);
     static juce::String presetTags(int index);
     juce::Result hybridisePresets(int parentA,int parentB,float blend);
-    const juce::MidiBuffer& generatedNotes() const noexcept {return inputMidi;}
+    const juce::MidiBuffer& generatedNotes() const noexcept {return receivedMidi;}
     juce::Result importWavetable(const juce::File&,int frameSize);
     juce::Result exportWavetable(const juce::File&);
     std::array<float,infinity::Wavetable::points> tableFrame(int index);
@@ -112,6 +113,8 @@ public:
     void useGateCurveFromSteps();
     void loadGatePreset(int);
     float distortionInputPeak()const{return distortion.drivenInputPeak();}
+    void compareEffectLevel(int stage,bool on){if(stage>=0&&stage<9)fxCompare[size_t(stage)].store(on);}
+    bool comparingEffectLevel(int stage)const{return fxCompare[size_t(stage)].load();}
     float effectPeak(int stage) {return fxPeak[size_t(stage)].exchange(0); }
     bool effectClipping(int stage) {return fxClip[size_t(stage)].exchange(false);}
     juce::StringArray flexibleTargets() const;
@@ -162,9 +165,16 @@ private:
     int maximumHostBlock=512;
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);
     infinity::Wavetable wavetable;
+    std::atomic<bool> studioSignalFlow{true};
+    infinity::FilterLevelMatch filterLevelMatch;
+    juce::SmoothedValue<float> coreDrive;
+    std::array<std::atomic<bool>,9> fxCompare{};
+    std::array<infinity::EffectLevelMatch,9> fxComparisons;
+    std::array<double,9> fxInputEnergy{};
+    void beginEffect(int,const juce::AudioBuffer<float>&);
     bool levelMatchActive=false;double levelMatchEnergy=0,levelMatchReference=0,levelMatchGain=1;int levelMatchSamples=0;
     studio::Distortion distortion;
-    juce::MidiBuffer inputMidi;
+    juce::MidiBuffer inputMidi,receivedMidi;
     juce::dsp::Convolution convolver;
     juce::AudioBuffer<float> convolutionDry;
     juce::SmoothedValue<float> convolutionWet;
