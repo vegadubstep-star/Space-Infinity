@@ -1,0 +1,394 @@
+{
+  "01_Main.png": {
+    "sha256": "a6489143954cc60399abd316d5b4ee53e8837fc376cadce9f5e8caf1e6883455",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "02_FX_Overview.png": {
+    "sha256": "2167455aa893eae25a15af37e5879ea3bc28642c68c35e9499e2bb41d85e8e6f",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "03_Gate.png": {
+    "sha256": "2f51d6b89c40019bc89269ed9198611c3513a86fb31f20785c84e8477ba0269f",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "04_Audio_Sidechain.png": {
+    "sha256": "3844542ace14b4a21ba76a9eabd4a4da87a912a824432f6106c2a0e91d1c1e07",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "05_Sampler_and_Granular.png": {
+    "sha256": "d69331fdf0fd216a894f2de726451bc645968a84722625731fdfe7c653aafc11",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "06_Sampler_with_Oscillator.png": {
+    "sha256": "4fb3eae83306c0689423a32941bd0ded5cedcb769caccaf3a2c358994bcd3602",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "10_Engine_Expression.png": {
+    "sha256": "87bae134256ac128b2a231344006b97c98dd8559fdb4c6b91968661b8f3c915b",
+    "size": [
+      1095,
+      698
+    ]
+  },
+  "11_Engine_Wavetable.png": {
+    "sha256": "895fbcf58fd98094c6faa20120e173489d2ee3453a8ba3a05bd2809c47fec9fc",
+    "size": [
+      1095,
+      698
+    ]
+  },
+  "12_Engine_Analogue_Lab.png": {
+    "sha256": "11a9f655f7cdbb51b7e1c621108f2a9a73b03804c8c6c22793cf54b55c33e9a4",
+    "size": [
+      1095,
+      698
+    ]
+  },
+  "13_Engine_Pitch.png": {
+    "sha256": "255ff2e4e915c9627af60fb4e90ffe03f5701e6b7c0a3e198c9fba216d359867",
+    "size": [
+      1095,
+      698
+    ]
+  },
+  "20_Compressor.png": {
+    "sha256": "b95564bc2b8c5e4a62b804bfe28bb0a2ed70354b1430e01b990785c93b7ca09c",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "20_Compressor_Detail.png": {
+    "sha256": "e56a56e285659d637c5838f08f1f373f3f97b7afafebd5aba3429c15da96fd72",
+    "size": [
+      1480,
+      322
+    ]
+  },
+  "20a_Compressor_Single_Band.png": {
+    "sha256": "055c5baa549777e42949166bc16d59099e1994bda0cc4e0c901e670aea778ebf",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "20b_Compressor_Legacy.png": {
+    "sha256": "8dad0ee7c4985c7027154e285aa420244330578da34c0f301e62521060f07286",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "21_Delay_and_Wet_EQ.png": {
+    "sha256": "b449f558291121928dbb5e7eb4325e44c7d5ad31c305fa10d341d652263be703",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "21_Delay_and_Wet_EQ_Detail.png": {
+    "sha256": "e34c0862adcdadb089110287a7f080c2346078b1320c92c16ec45dafec98212d",
+    "size": [
+      1480,
+      522
+    ]
+  },
+  "21a_Delay_Legacy.png": {
+    "sha256": "ecd5fd364e01ef29989014ffc7885e91328acb8eed388fadd93f5af45027826c",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "22_Convolver.png": {
+    "sha256": "ce1370ec3e967b9f146d5e68576dd0a49e6885738dbbfc12c474499ed9ae1d8c",
+    "size": [
+      1480,
+      339
+    ]
+  },
+  "22a_Convolver_Advanced.png": {
+    "sha256": "9244c8f4ee62f5654dd414716570301ce7683cf356a6a0a0262cd3bb0e1031f8",
+    "size": [
+      1480,
+      339
+    ]
+  },
+  "23_Chorus.png": {
+    "sha256": "2a4362bddf97bbe5d53c1c9cd24c0c2f12e165fba049c39143dec548628be238",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "23_Chorus_Detail.png": {
+    "sha256": "5ec90bb06ba539244ceb403a81d1f44147e1316174f38037583f5cf3fe0e2a8a",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "23a_Chorus_Classic.png": {
+    "sha256": "eaf69dfe258c4cfbda284f4e0099ca8c3cc3b230dfedef88606b97032543faef",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "24_Flanger.png": {
+    "sha256": "f80bd5400f546fb1f49e87d2ed95c966b99d11fc5662f26d4e9beae5121893f8",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "24_Flanger_Detail.png": {
+    "sha256": "7c84c905349a894f3442dd99773042d123780f4b9a9ff6259a8de462e14b9539",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "24a_Flanger_Legacy.png": {
+    "sha256": "908e4584cdce7e77dc9554e3861ff3f9e69c0aed5b77ec93eec5c17c8577205f",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "25_Phaser.png": {
+    "sha256": "e76f7ba1a5d91997e2167fb37086f38a6ec029abc7003adc2fb439ee415e988e",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "25_Phaser_Detail.png": {
+    "sha256": "90b2514e1478ccd3920f67ffd82408b9b166809cea16034acad47008835bac47",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "26_Reverb_and_Wet_EQ.png": {
+    "sha256": "35aa8637a70c3a0c549c1f20a98299ef3cb8f24fa246525fc7ab11e6912472b9",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "26_Reverb_and_Wet_EQ_Detail.png": {
+    "sha256": "bc8e11e0ff02bfbe101ebb261aad7f637eb064d4b6bc31bb4254c1963b60b308",
+    "size": [
+      1480,
+      344
+    ]
+  },
+  "27_Distortion.png": {
+    "sha256": "305c5282f22e5c2896c037705197700a4cbf897fbf988112372aaddf9a3e6de1",
+    "size": [
+      1480,
+      264
+    ]
+  },
+  "27_Distortion_Detail.png": {
+    "sha256": "d7341bc34c79640b3302e943efadd30680f628275176d7d1b7b85f3125563eca",
+    "size": [
+      1480,
+      378
+    ]
+  },
+  "28_Seven_Band_EQ.png": {
+    "sha256": "33c99e1da0a31e493a216ca9ed463f2c6b93f361f82445eab155400d42b33422",
+    "size": [
+      1140,
+      660
+    ]
+  },
+  "40_Amp_Envelope.png": {
+    "sha256": "9f09b457ac3c275a95f6c0ee6eea77fd1e4c6cb6829aab43a96908f91e205ce7",
+    "size": [
+      524,
+      412
+    ]
+  },
+  "41_Filter_Envelope.png": {
+    "sha256": "38d5dce4235e861c8db57d28d8b83395f03ab40e9a200c3a5887825a2a93d20e",
+    "size": [
+      816,
+      412
+    ]
+  },
+  "42_LFO_1.png": {
+    "sha256": "7223b5804306cb49c5e32478249d78dd7616860b47d6dc3c0524efa31ba14c61",
+    "size": [
+      524,
+      412
+    ]
+  },
+  "43_LFO_2.png": {
+    "sha256": "76d3b26d986facb3c4e3c61b09fe2f703e3a3ce29623196b72f7b0dace5183e4",
+    "size": [
+      524,
+      412
+    ]
+  },
+  "44_Sub_Oscillator.png": {
+    "sha256": "9af9e9e26611306f505773a7c47a08dccad7703322fa78c479255c9398b2d520",
+    "size": [
+      398,
+      164
+    ]
+  },
+  "45_Unison_Settings.png": {
+    "sha256": "80e47c646cb3dfce6025660932a11bfd5f8040968cee23b57562dc5a06fd4fe7",
+    "size": [
+      1240,
+      470
+    ]
+  },
+  "46_Envelope_Curves.png": {
+    "sha256": "ed869157380cfb389837067f1a1ab0ea7d236568eb149d2faceaac6f05b5e255",
+    "size": [
+      1095,
+      495
+    ]
+  },
+  "47_Warp_Settings.png": {
+    "sha256": "d576168dfe2fab1163857d66b11c733b1845e464af0f06aa08413f8512b73948",
+    "size": [
+      480,
+      368
+    ]
+  },
+  "50_Preset_Browser.png": {
+    "sha256": "923c78577f0f82bbba1fdfe8c9dd9245c0fc75c42c4b1e500a7a6abdc6f96caa",
+    "size": [
+      1110,
+      900
+    ]
+  },
+  "51_Preset_Editing.png": {
+    "sha256": "d23bd8a0bd208151ade2818a8b0f2a547c140ced408af2a80ef53b58597890ef",
+    "size": [
+      1110,
+      900
+    ]
+  },
+  "52_Formant_Filter.png": {
+    "sha256": "efbc1783982097735c7de9c0438a8cf49a72fed98b78b5c7cc452f3144524627",
+    "size": [
+      690,
+      510
+    ]
+  },
+  "Infinity-SpaceStack.png": {
+    "sha256": "1fe00e1e8fc24b71d87c97d476210c1f3d6b44f4f76785d6d1fe7239cb119bbf",
+    "size": [
+      1440,
+      940
+    ]
+  },
+  "Scale_Main_100.png": {
+    "sha256": "5cc0e876f3ed137eaed17a7a355aba61aeebb3b4c0b015523e24dc50e4ba4845",
+    "size": [
+      1280,
+      840
+    ]
+  },
+  "Scale_Main_125.png": {
+    "sha256": "f6969a541b7af461166292a88ef6158e2c126f28ed38e49634419311b2321805",
+    "size": [
+      1600,
+      1050
+    ]
+  },
+  "Scale_Main_150.png": {
+    "sha256": "a6489143954cc60399abd316d5b4ee53e8837fc376cadce9f5e8caf1e6883455",
+    "size": [
+      1920,
+      1260
+    ]
+  },
+  "Scale_Main_175.png": {
+    "sha256": "7add5e64c7ee24b20ea13f2cc2c1cc1b2dd074fd7651adfa8cf3a93e42b860c6",
+    "size": [
+      2240,
+      1470
+    ]
+  },
+  "Scale_Main_200.png": {
+    "sha256": "e4717dab2566c3149b050775bbed90569a13b8a8bb1ada050c58b7e916cc4d41",
+    "size": [
+      2560,
+      1680
+    ]
+  },
+  "Size_Gate_1280.png": {
+    "sha256": "8e516fae20b50534136c1876b2c592fc1f899c75bcc707d55857b4d196d09348",
+    "size": [
+      1280,
+      840
+    ]
+  },
+  "Size_Gate_960.png": {
+    "sha256": "4c9dcf4b7ea1f01c4700b165c68c15b4fa7e232f07f2898c1ad6b3cbad86d67c",
+    "size": [
+      960,
+      630
+    ]
+  },
+  "Size_Main_1280.png": {
+    "sha256": "aa0451054a7683fe24489783bf267b4bb84aec43980cb713667a62c79414564b",
+    "size": [
+      1280,
+      840
+    ]
+  },
+  "Size_Main_800.png": {
+    "sha256": "d890d3328259b415fd85be38169423c874da7ee9ef2dff20db1644fdd24fc7ff",
+    "size": [
+      800,
+      525
+    ]
+  },
+  "Size_Main_960.png": {
+    "sha256": "f57785e943d114d2378739fd0a842fa09ed66d2874234057142c5a91bd6ec7b8",
+    "size": [
+      960,
+      630
+    ]
+  },
+  "SpaceStack-Factory.png": {
+    "sha256": "0bdd06bc60862aee2f04ad12cfb30537e19ea5eb2ea9c18b6086c4e39a8274d9",
+    "size": [
+      1224,
+      598
+    ]
+  },
+  "SpaceStack-Modules.png": {
+    "sha256": "4273f72c13a34d358678f485034094a614f92abab0ade2202218e8f0b4e29540",
+    "size": [
+      1224,
+      598
+    ]
+  }
+}

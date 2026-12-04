@@ -33,7 +33,8 @@
     "Shared original panel, glass, texture, carbon, font and control renderers reused across Infinity",
     "All 60 module views pixel-identical to the independent source renderer at four scales",
     "Realtime-only audio value bindings and embedded modulation drag/amount UI; original DSP algorithms retained",
-    "Embedded UI only: per-parameter precision response, vertical dragging, 10x fine adjustment, screen-relative modulation amount, unit parsing and default reset; original standalone DSP retained"
+    "Embedded UI only: per-parameter precision response, vertical dragging, 10x fine adjustment, screen-relative modulation amount, unit parsing and default reset; original standalone DSP retained",
+    "Embedded precision UI: validated unit entry, cached response profiles, keyboard refinement, disabled-gesture and pointer cleanup; original DSP unchanged"
   ],
   "host_parameters_appended": 9284,
   "legacy_host_parameters_preserved": 1248,
@@ -97,7 +98,7 @@
       "ModulePanel.h": "977ba39464721195d08c75f32f502bc95e1c00a23d3f6ee2365b29666d30b84f",
       "FilterPanel.h": "c99270f02df76e711d27f56c3fc402c9595ca73d92dd4716fee9561a9323b370",
       "Convolve.h": "5afe5db1c4815d5dc17c0dc103c5f0c046d36265df30b6af8ac2b81bd011405a",
-      "Reset.h": "ce75d7be42ec24d8ae1e6331674e032cc0b4c5ed964701762862c8456a7aac0a"
+      "Reset.h": "d54e43d7b9696deb0ca2fc4122b8657da5641fafee786f4d15cfbc49e7091431"
     },
     "original_plugin_blocks_sha256_scope": "Historical source fingerprints retained above. The Slot parameter-reading wrapper and facade have since gained realtime binding support; these blocks are not asserted byte-identical."
   },

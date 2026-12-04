@@ -1,6 +1,7 @@
 #pragma once
 #include <JuceHeader.h>
 #include <cmath>
+#include "ControlText.h"
 
 // UI travel only. Host ranges, preset values and modulation normalisation are unchanged.
 namespace controlresponse {
@@ -44,6 +45,7 @@ inline Profile profile(juce::String id,const juce::String& label,double lo,doubl
     return p;
 }
 inline double fromPosition(const Profile& p,double position,double lo,double hi) {
+    if(!std::isfinite(position)||hi<=lo)return lo;
     const double t=juce::jlimit(0.0,1.0,position);
     if((p.curve==Curve::frequency||p.curve==Curve::ratio)&&lo>0)return lo*std::pow(hi/lo,t);
     if(p.curve==Curve::frequency&&lo==0){const double c=hi<100?.01:20;return c*(std::pow(1+hi/c,t)-1);}
@@ -56,7 +58,7 @@ inline double fromPosition(const Profile& p,double position,double lo,double hi)
     return lo+(hi-lo)*x;
 }
 inline double toPosition(const Profile& p,double value,double lo,double hi) {
-    if(hi<=lo)return 0;
+    if(hi<=lo||!std::isfinite(value))return 0;
     const double v=juce::jlimit(lo,hi,value);
     if((p.curve==Curve::frequency||p.curve==Curve::ratio)&&lo>0)return std::log(v/lo)/std::log(hi/lo);
     if(p.curve==Curve::frequency&&lo==0){const double c=hi<100?.01:20;return std::log1p(v/c)/std::log1p(hi/c);}
@@ -68,15 +70,15 @@ inline double toPosition(const Profile& p,double value,double lo,double hi) {
     return x;
 }
 inline juce::String timeText(double seconds) {
+    if(!std::isfinite(seconds)||seconds<0)seconds=0;
+    if(seconds>0&&seconds<.0001)return juce::String(seconds*1.e6,1)+controltext::utf8(" \xc2\xb5s");
+    if(seconds>=.9995&&seconds<1)return "1.000 s";
     if(seconds<1){const double ms=seconds*1000;return juce::String(ms,ms<10?2:ms<100?1:0)+" ms";}
     return juce::String(seconds,3)+" s";
 }
 inline double secondsFromText(const juce::String& text,double displayedSeconds) {
-    const auto s=text.trim().toLowerCase();
-    if(s.contains("ms"))return s.getDoubleValue()/1000;
-    if(s.contains("sec")||s.endsWithChar('s'))return s.getDoubleValue();
-    return s.getDoubleValue()/(displayedSeconds<1?1000:1);
+    return controltext::seconds(text,displayedSeconds).value_or(displayedSeconds);
 }
-inline juce::String amplitudeText(double gain) {return gain<=0?juce::String("−inf dB"):juce::String(20*std::log10(gain),2)+" dB";}
+inline juce::String amplitudeText(double gain) {return gain<=0?controltext::utf8("\xe2\x88\x92inf dB"):juce::String(std::abs(20*std::log10(gain))<.005?0:20*std::log10(gain),2)+" dB";}
 inline double amplitudeFromText(const juce::String& text) {if(text.containsIgnoreCase("inf")||text.containsIgnoreCase("mute"))return 0;if(text.containsChar('%'))return text.getDoubleValue()/100;return std::pow(10.0,text.getDoubleValue()/20);}
 }

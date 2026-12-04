@@ -1,0 +1,19 @@
+Preserved 1248 legacy mappings; added 9284 original suite parameters
+Filter: max delta 0.0000000000; energy 357.0467
+Chorus: max delta 0.0000000000; energy 352.1485
+Convolve: max delta 0.0000000000; energy 306.2366
+Distortion: max delta 0.0000000000; energy 732.5460
+Flux / Space: max delta 0.0000000000; energy 237.4122
+Utility: max delta 0.0000000000; energy 400.5190
+Parametric EQ: max delta 0.0000000000; energy 400.5190
+Multiband Advanced: max delta 0.0000000000; energy 343.6861
+Multiband: max delta 0.0000000000; energy 380.4110
+Delay: max delta 0.0000000000; energy 269.6969
+Reverb: max delta 0.0000000000; energy 275.4449
+Phaser: max delta 0.0000000000; energy 444.7009
+Flanger: max delta 0.0000000000; energy 584.2054
+Enhancer: max delta 0.0000000000; energy 455.6918
+Trance Gate: max delta 0.0000000000; energy 199.8110
+All 15 original effect paths verified; largest sample delta 0.0000000000
+Original undo/redo, module snapshots, A/B, inactive-chain recall, embedded IR and workspace verified
+PASS: direct source audio, host parameters, duplicate/reorder/remove, 16 slots, factory chain, session recall, legacy reset, latency and embedded editor

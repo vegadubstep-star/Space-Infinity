@@ -1,0 +1,83 @@
+{
+  "status": "local_passed",
+  "date": "2026-12-04",
+  "base_commit": "ecf370d",
+  "documented_refinements": 50,
+  "tests": {
+    "SpaceInfinityCharacterFilterCore": "Passed",
+    "SpaceInfinitySpaceStack": "Passed",
+    "SpaceInfinitySecondPass": "Passed",
+    "SpaceInfinityStudioWorkflow": "Passed",
+    "SpaceInfinitySoundUsability": "Passed",
+    "SpaceInfinityInstalledBank": "Passed",
+    "SpaceInfinitySamplerHybrid": "Passed",
+    "SpaceInfinityHeritageBank": "Passed",
+    "SpaceInfinityExtendedCore": "Passed",
+    "SpaceInfinityLushBank": "Passed",
+    "SpaceInfinitySoundCharacter": "Passed",
+    "SpaceInfinityBassVoicing": "Passed",
+    "SpaceInfinityAcidDrive": "Passed",
+    "SpaceInfinityCreativeWorkflow": "Passed",
+    "SpaceInfinityUsability": "Passed",
+    "SpaceInfinitySmoke": "Passed",
+    "SpaceInfinityHardwareUI": "Passed",
+    "SpaceInfinityPresetManagement": "Passed",
+    "SpaceInfinityExtendedSmoke": "Passed",
+    "SpaceInfinityAnalogueExpansion": "Passed",
+    "SpaceInfinityOscillatorWorkflow": "Passed",
+    "SpaceInfinityPitchTravel": "Passed",
+    "SpaceInfinityChorusMelt": "Passed",
+    "SpaceInfinityModulationWorkflow": "Passed",
+    "SpaceInfinityNoiseModes": "Passed",
+    "SpaceInfinityDualLFO": "Passed",
+    "SpaceInfinityRhythmWorkflow": "Passed",
+    "SpaceInfinityWorkflow": "Passed",
+    "SpaceInfinityStudioSmoke": "Passed",
+    "SpaceInfinityGrooveBank": "Passed",
+    "SpaceInfinityLeads": "Passed",
+    "SpaceInfinityAirwavePad": "Passed",
+    "SpaceInfinityAnalogueProbe": "Passed"
+  },
+  "distinct_regressions_passed": 33,
+  "validation_scope": "Full native suite plus final UI/entry compatibility rechecks after preserving MIDI-note annotations and native FX text conventions.",
+  "host_parameter_count": 10532,
+  "original_suite_dsp_helpers_preserved": 16,
+  "native_raster_and_transform_scales": [
+    100,
+    125,
+    150,
+    175,
+    200
+  ],
+  "pictures": 56,
+  "artifacts": [
+    {
+      "file": "VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so",
+      "sha256": "d223334a3126b4d65d55379cc20b3d9d69f8edd8c3b79f2199089c8c2dd3cd59",
+      "bytes": 106111192,
+      "platform": "Linux x86_64"
+    },
+    {
+      "file": "Standalone/SPACE INFINITY",
+      "sha256": "fb1ea1e996d4aa5cd9f9a8639f2ee787c838c52aa769f3de3cf297c3e7529ab4",
+      "bytes": 105971280,
+      "platform": "Linux x86_64"
+    }
+  ],
+  "source_sha256": {
+    "native-vst3/Source/ControlResponse.h": "50aab89e621edc4aec999c672fd25bc374523e137a0f4512f0e525c9502f22f9",
+    "native-vst3/Source/ControlText.h": "b60212e38786072ab96c0a151ac6f5c6b0ed3bff69c31edcd56d578c4aaab63e",
+    "native-vst3/Source/PrecisionSlider.h": "3a73faa6c9fd69083253f8004d474c9d040797f4312ec6756427fb500f35eb98",
+    "native-vst3/Source/PresetPanel.h": "26cc31af399bde8cdbb53c5875256091d8a369f9efa0ffc63363c48ad73beb4e",
+    "native-vst3/Source/PresetSearch.h": "2dab63bb2daa9c8b97626ae1a35df7f3107c4e9471c85d441e9125d9512d5b0c",
+    "native-vst3/Source/SpaceStack/Reset.h": "d54e43d7b9696deb0ca2fc4122b8657da5641fafee786f4d15cfbc49e7091431",
+    "native-vst3/Source/WorkflowControls.h": "d23871bb4387744e07055e4550f03bb33a3f4ccfa2916d22296ec9b45584d6d0"
+  },
+  "evidence_sha256": {
+    "infinity-fifty-ctest.log": "aa6cf3c0d8705ba4c9e48a87f9b09f49f4af81aaa459140bbd7418d315c69cd2",
+    "infinity-fifty-final-rechecks.log": "e17d374398548949c3013cddf791031ce774fdd5f894d92ff57edb19ed4eb14e",
+    "infinity-fifty-final-artifacts.log": "baf7880ff3fe566083fce0d7acda7390ac96c81afc14e93c498574b896ac4cf8"
+  },
+  "windows_fl_studio_validation": "Pending physical host, DPI and pointer-capture checks; Linux evidence does not certify Windows.",
+  "distribution": "Held; no installer or public release sent."
+}

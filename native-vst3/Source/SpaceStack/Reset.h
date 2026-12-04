@@ -31,6 +31,7 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
  void paintOverChildren(Graphics& g)override{if constexpr(std::is_base_of_v<Slider,Base>){if(parameter)if(auto* host=modulationHost())if(auto* depth=host->activeModulationAmount(*parameter)){auto b=this->getLookAndFeel().getSliderLayout(*this).sliderBounds.toFloat();const float radius=juce::jmin(b.getWidth(),b.getHeight())*.43f;g.setColour(Colour(0xff76ceff).withAlpha(depth->getValue()==.5f?.35f:.9f));g.drawEllipse(b.getCentreX()-radius,b.getCentreY()-radius,radius*2,radius*2,1.2f);}}}
 
  void mouseDown(const MouseEvent& e)override{
+  if(!this->isEnabled())return;
   if(parameter)if(auto* host=modulationHost())if(host->acceptsModulation(*parameter)){
    host->selectModulationTarget(*parameter);
    if(e.mods.isAltDown()&&!e.mods.isPopupMenu())if(auto* depth=host->activeModulationAmount(*parameter)){modulationDrag=depth;modulationStart=depth->convertFrom0to1(depth->getValue());modulationScreen=e.eventComponent->localPointToGlobal(e.position);depth->beginChangeGesture();e.source.enableUnboundedMouseMovement(true,false);return;}
@@ -44,9 +45,11 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
   }else if(popup)resetMenu(*this,{parameter},"Reset to default",resetValue);else Base::mouseDown(e);
  }
  void modifierKeysChanged(const ModifierKeys& modifiers)override{if(!modulationDrag)Base::modifierKeysChanged(modifiers);}
- void mouseDrag(const MouseEvent& e)override{if(modulationDrag){const auto screen=e.eventComponent->localPointToGlobal(e.position);const float v=juce::jlimit(-1.f,1.f,modulationStart+float(modulationScreen.y-screen.y)/(e.mods.isShiftDown()?1750:175));modulationStart=v;modulationScreen=screen;modulationDrag->setValueNotifyingHost(modulationDrag->convertTo0to1(v));this->repaint();}else if(!popup)Base::mouseDrag(e);}
+ void mouseDrag(const MouseEvent& e)override{if(!this->isEnabled())return;if(modulationDrag){const auto screen=e.eventComponent->localPointToGlobal(e.position);const float v=juce::jlimit(-1.f,1.f,modulationStart+float(modulationScreen.y-screen.y)/(e.mods.isShiftDown()?1750:175));modulationStart=v;modulationScreen=screen;modulationDrag->setValueNotifyingHost(modulationDrag->convertTo0to1(v));this->repaint();}else if(!popup)Base::mouseDrag(e);}
  void mouseUp(const MouseEvent& e)override{if(modulationDrag){e.source.enableUnboundedMouseMovement(false);modulationDrag->endChangeGesture();modulationDrag=nullptr;}else if(!popup)Base::mouseUp(e);popup=false;}
- ~ResetControl()override{if(modulationDrag)modulationDrag->endChangeGesture();}
+ void mouseWheelMove(const MouseEvent& e,const MouseWheelDetails& wheel)override{if(!modulationDrag&&!popup&&this->isEnabled())Base::mouseWheelMove(e,wheel);}
+ void enablementChanged()override{if(!this->isEnabled()&&modulationDrag){modulationDrag->endChangeGesture();modulationDrag=nullptr;Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}Base::enablementChanged();}
+ ~ResetControl()override{if(modulationDrag){modulationDrag->endChangeGesture();Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}}
  void mouseDoubleClick(const MouseEvent& e)override{if(!e.mods.isPopupMenu()){
 #if INFINITY_EMBEDDED_SUITE
  if constexpr(std::is_base_of_v<Slider,Base>){if(parameter){if(customReset)customReset();else restoreParameter(*parameter,resetValue);return;}}
