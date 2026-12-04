@@ -6,14 +6,14 @@ class OscillatorTransition final : public juce::Component {
 public:
     explicit OscillatorTransition(SpaceInfinityProcessor& p){setLookAndFeel(&theme);const char* ids[]{"oscTransition","oscTransitionTime","oscTransitionCurve"};const char* names[]{"AMOUNT","TIME seconds","CURVE"};for(int i=0;i<3;++i){auto& k=knobs[size_t(i)];k.initialiseModulation(p,ids[i]);k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);k.setTextBoxStyle(juce::Slider::TextBoxBelow,false,90,20);k.setBounds(10+i*125,55,120,110);labels[size_t(i)].setText(names[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);labels[size_t(i)].setBounds(10+i*125,35,120,20);addAndMakeVisible(k);addAndMakeVisible(labels[size_t(i)]);bindings[size_t(i)]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,ids[i],k);}direction.addItemList({"A to B","B to A"},1);direction.setBounds(10,5,160,25);addAndMakeVisible(direction);directionBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"oscTransitionDirection",direction);help.setText("Each note starts its own transition. Amount 100% gives the complete A/B journey; zero preserves Layer. Enable both oscillators. The amp envelope still controls the note.",juce::dontSendNotification);help.setBounds(10,170,375,60);addAndMakeVisible(help);setSize(395,235);}
     ~OscillatorTransition() override {setLookAndFeel(nullptr);}
-    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff232229));}
+    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff232629));}
 private: HardwareTheme theme;std::array<ModSlider,3> knobs;std::array<juce::Label,3> labels;std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,3> bindings;juce::ComboBox direction;juce::Label help;std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> directionBinding;
 };
 class LifeControl final : public juce::Component {
 public:
     explicit LifeControl(SpaceInfinityProcessor& p){setLookAndFeel(&theme);knob.initialiseModulation(p,"soundLife");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,70,20);knob.setBounds(65,29,140,110);addAndMakeVisible(knob);label.setText("VOICE LIFE",juce::dontSendNotification);label.setJustificationType(juce::Justification::centred);label.setBounds(10,5,250,23);addAndMakeVisible(label);help.setText("Independent pitch wander and filter colour.\nNo amplitude modulation. Zero preserves the original sound.",juce::dontSendNotification);help.setBounds(10,140,250,62);addAndMakeVisible(help);binding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"soundLife",knob);setSize(270,210);}
     ~LifeControl() override {setLookAndFeel(nullptr);}
-    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff232229));}
+    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff232629));}
 private: HardwareTheme theme;ModSlider knob;juce::Label label,help;std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> binding;
 };
 class Controls final : public juce::Component {

@@ -1,0 +1,22 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start  2: SpaceInfinitySpaceStack
+1/5 Test  #2: SpaceInfinitySpaceStack ...........   Passed    7.71 sec
+    Start  3: SpaceInfinitySoundUsability
+2/5 Test  #3: SpaceInfinitySoundUsability .......   Passed    5.31 sec
+    Start 15: SpaceInfinityHardwareUI
+3/5 Test #15: SpaceInfinityHardwareUI ...........   Passed    4.66 sec
+    Start 22: SpaceInfinityModulationWorkflow
+4/5 Test #22: SpaceInfinityModulationWorkflow ...   Passed    3.92 sec
+    Start 27: SpaceInfinityStudioSmoke
+5/5 Test #27: SpaceInfinityStudioSmoke ..........   Passed    3.80 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  25.41 sec
+
+Final six-control compressor/advanced/parameter-binding checks:
+Unity reverb null 44100: 0
+Unity reverb null 48000: 0
+Unity reverb null 96000: 0
+Legacy / studio dry ratio 1.99026
+Studio signal flow, legacy recall, filter dynamics, FX comparison, four primary macros, detail controls and musical travel passed

@@ -18,6 +18,13 @@ namespace infinity_space_stack {
 #include "SpaceStack/Plugin.cpp"
 }
 #undef INFINITY_EMBEDDED_SUITE
+#include "../Tests/SpaceStackVisualCapture.h"
+std::unique_ptr<juce::LookAndFeel_V4> SpaceStackFx::createHardwareSkin(){return std::make_unique<infinity_space_stack::Hardware>();}
+juce::Font SpaceStackFx::hardwareFont(float h,float tracking,bool bold){return infinity_space_stack::Hardware::type(h,tracking,bold);}
+void SpaceStackFx::paintHardwarePanel(juce::Graphics& g,juce::Rectangle<float> r){infinity_space_stack::Hardware::panel(g,juce::roundToInt(r.getX()),juce::roundToInt(r.getY()),juce::roundToInt(r.getWidth()),juce::roundToInt(r.getHeight()),0xff292c30,0xff181a1d);}
+void SpaceStackFx::paintHardwareDisplay(juce::Graphics& g,juce::Rectangle<float> r){infinity_space_stack::Hardware::glass(g,r.getX(),r.getY(),r.getWidth(),r.getHeight());}
+void SpaceStackFx::paintHardwareTexture(juce::Graphics& g,juce::Rectangle<float> r,float amount){juce::SharedResourcePointer<infinity_space_stack::Hardware::Textures> textures;juce::Graphics::ScopedSaveState save(g);g.reduceClipRegion(r.toNearestInt());g.setTiledImageFill(textures->grain,0,0,juce::jlimit(0.f,1.f,amount*40));g.fillRect(r);}
+void SpaceStackFx::paintHardwareCarbon(juce::Graphics& g,juce::Rectangle<float> r){juce::Graphics::ScopedSaveState save(g);g.addTransform(juce::AffineTransform::translation(r.getX(),r.getY()));infinity_space_stack::Hardware::carbon(g,0,juce::roundToInt(r.getWidth()),juce::roundToInt(r.getHeight()));}
 namespace {
 class ParameterMirror final:private juce::AudioProcessorParameter::Listener {
     juce::RangedAudioParameter& outer;juce::RangedAudioParameter& inner;std::atomic_flag busy=ATOMIC_FLAG_INIT;
@@ -50,11 +57,13 @@ public:
 class EmbeddedSuiteView final:public juce::Component,private juce::Timer {
     infinity_space_stack::Editor editor;juce::Component canvas;juce::Viewport viewport;float fit=1;int lastW=0,lastH=0;
     void updateCanvas(){const int w=juce::roundToInt(editor.getWidth()*fit),h=juce::roundToInt(editor.getHeight()*fit);if(w!=lastW||h!=lastH){lastW=w;lastH=h;canvas.setSize(w,h);}}
-    void timerCallback()override{updateCanvas();}
+    juce::Point<int> fittedSize()const{const float zoom=editor.r.uiZoom*.01f;return {juce::roundToInt(1188*zoom),juce::roundToInt(juce::jlimit(382.f,1100.f,getHeight()/fit/zoom)*zoom)};}
+    void timerCallback()override{if(juce::Point<int>{editor.getWidth(),editor.getHeight()}!=fittedSize())resized();else updateCanvas();}
 public:
     explicit EmbeddedSuiteView(infinity_space_stack::Rack& r):editor(r){setName("SpaceStack native effects suite");addAndMakeVisible(viewport);viewport.setViewedComponent(&canvas,false);canvas.addAndMakeVisible(editor);editor.setResizable(false,false);viewport.setScrollBarsShown(true,true);startTimerHz(15);}
+    infinity_space_stack::Editor& sourceEditor(){return editor;}
     ~EmbeddedSuiteView()override{stopTimer();viewport.setViewedComponent(nullptr,false);}
-    void resized()override{viewport.setBounds(getLocalBounds());fit=float(juce::jmax(1,getWidth()-12))/1188;const int percent=editor.r.uiZoom;editor.sizing=true;editor.setSize(juce::roundToInt(1188*percent*.01),juce::roundToInt(juce::jlimit(382.f,1100.f,getHeight()/fit/(percent*.01f))*percent*.01f));editor.sizing=false;editor.resized();editor.setTransform(juce::AffineTransform::scale(fit));updateCanvas();}
+    void resized()override{viewport.setBounds(getLocalBounds());fit=float(juce::jmax(1,getWidth()-12))/1188;editor.syncLayout();editor.sizing=true;const auto size=fittedSize();editor.setSize(size.x,size.y);editor.sizing=false;editor.resized();editor.setTransform(juce::AffineTransform::scale(fit));updateCanvas();}
     void visibilityChanged()override{if(!isShowing())juce::PopupMenu::dismissAllActiveMenus();}
 };
 }
@@ -98,6 +107,7 @@ void SpaceStackFx::removeEffect(int slot){impl->rack.remove(slot);}
 std::vector<std::pair<int,int>> SpaceStackFx::order()const{std::vector<std::pair<int,int>> out;impl->rack.snapshot().each([&](int id,int kind){out.emplace_back(id,kind);});return out;}
 bool SpaceStackFx::loadFactory(int i){return impl->rack.loadFactory(i);}
 juce::StringArray SpaceStackFx::effectNames()const{return infinity_space_stack::effects;}
+juce::Result SpaceStackFx::exportVisualFrames(const juce::File& out,const juce::File& referenceStates){reset();prepare(48000,128);auto view=std::make_unique<EmbeddedSuiteView>(impl->rack);view->setSize(1200,720);auto result=captureSpaceStackVisuals(impl->rack,view->sourceEditor(),out,referenceStates);view.reset();reset();return result;}
 
 juce::Result SpaceStackFx::verifyDirectSource(juce::String& details){
     using namespace infinity_space_stack;

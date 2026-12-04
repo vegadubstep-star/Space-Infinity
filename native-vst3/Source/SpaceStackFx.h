@@ -4,6 +4,12 @@
 class SpaceStackFx {
 public:
     static void appendParameters(juce::AudioProcessorValueTreeState::ParameterLayout&);
+    static std::unique_ptr<juce::LookAndFeel_V4> createHardwareSkin();
+    static juce::Font hardwareFont(float height,float tracking=.085f,bool bold=false);
+    static void paintHardwarePanel(juce::Graphics&,juce::Rectangle<float>);
+    static void paintHardwareDisplay(juce::Graphics&,juce::Rectangle<float>);
+    static void paintHardwareTexture(juce::Graphics&,juce::Rectangle<float>,float);
+    static void paintHardwareCarbon(juce::Graphics&,juce::Rectangle<float>);
     explicit SpaceStackFx(juce::AudioProcessorValueTreeState&);
     ~SpaceStackFx();
     void prepare(double,int);
@@ -25,6 +31,7 @@ public:
     bool loadFactory(int);
     juce::StringArray effectNames() const;
     juce::Result verifyDirectSource(juce::String& details);
+    juce::Result exportVisualFrames(const juce::File&,const juce::File& referenceStates={});
 private:
     struct Impl;std::unique_ptr<Impl> impl;
 };

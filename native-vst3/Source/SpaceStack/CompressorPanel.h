@@ -29,8 +29,8 @@ struct CompressorPanel:Component,Timer{
  for(int b=0;b<3;b++){
   auto& tab=tabs[b];addAndMakeVisible(tab);tab.setBounds(460+68*b,7,65,28);
   tab.setButtonText(StringArray{"Low","Mid","High"}[b]);tab.onClick=[this,b]{selectBand(b);};
-  tab.setColour(TextButton::buttonOnColourId,Colour(b==0?0xffffabd3:b==1?0xffff81bc:0xffefabcb));
-  tab.setColour(TextButton::textColourOnId,Colour(0xff150a0f));
+  tab.setColour(TextButton::buttonOnColourId,Colour(b==0?0xff999dff:b==1?0xff65c8ff:0xff9ce7ef));
+  tab.setColour(TextButton::textColourOnId,Colour(0xff080d15));
   for(int j=0;j<5;j++){
    auto& s=knobs[b][j];s.setBounds(454+88*j,66,84,143);s.setSliderStyle(Slider::RotaryHorizontalVerticalDrag);
    s.setTextBoxStyle(Slider::TextBoxBelow,false,81,23);s.setTooltip(tips[j]);
@@ -73,11 +73,11 @@ struct CompressorPanel:Component,Timer{
  Hardware::glass(g,21,12,417,146,7);g.setColour(Colour(0xff444245));g.drawRoundedRectangle(21,12,417,146,7,1);
  g.setColour(Colour(0xffb7b4ac));g.setFont(Hardware::type(12,.09f,true));g.drawText("BAND",36,18,60,18,Justification::centredLeft);g.drawText(history.getToggleState()?"RECENT GAIN":"OUTPUT",99,18,100,18,Justification::centredLeft);
  g.drawText("REDUCTION",271,18,78,18,Justification::centredRight);g.drawText("TRIM",360,18,63,18,Justification::centred);
- g.setColour(Colour(0x21ffffff));for(int y:{77,114})g.drawHorizontalLine(y,35,422);for(int j=0;j<3;j++){int y=58+j*37,b=2-j;Colour colour(j==0?0xffefabcb:j==1?0xffff81bc:0xffffabd3);
+ g.setColour(Colour(0x21ffffff));for(int y:{77,114})g.drawHorizontalLine(y,35,422);for(int j=0;j<3;j++){int y=58+j*37,b=2-j;Colour colour(j==0?0xff9ce7ef:j==1?0xff65c8ff:0xff999dff);
  if(active==b){g.setColour(colour.withAlpha(.09f));g.fillRoundedRectangle(28.f,float(y-16),401.f,33.f,4.f);g.setColour(colour);g.fillRoundedRectangle(28.f,float(y-12),2.f,24.f,1.f);}
  float peak=ready?shown[b]:m.meter[b].load(),gr=ready?shown[3+b]:m.meter[3+b].load();g.setColour(colour);g.setFont(Hardware::type(14,.05f,true));g.drawText(StringArray{"HIGH","MID","LOW"}[j],36,y-11,57,22,Justification::centredLeft);
  if(history.getToggleState()){
- g.setColour(Colour(0xff533b46));g.drawHorizontalLine(y-11,99,255);Path p;
+ g.setColour(Colour(0xff364253));g.drawHorizontalLine(y-11,99,255);Path p;
  for(int t=0;t<filled;t++){float x=255-(filled-1-t)*156.f/239.f;float yy=y-11+24*fx5::clip(-trail[b][(cursor+240-filled+t)%240]/24);
  if(t)p.lineTo(x,yy);else p.startNewSubPath(x,yy);}
  g.setColour(colour);g.strokePath(p,PathStrokeType(1.6f));}else{

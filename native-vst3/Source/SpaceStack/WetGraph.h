@@ -40,24 +40,24 @@ struct WetGraph:Component,private Timer{
  }
  String title(int i)const{return StringArray{"Bass","Mid","Treble","Bass edge","Treble edge","Low cut","High cut"}[i];}
  void paint(Graphics& g)override{
-  g.fillAll(Colour(0xff1b1216));g.setFont(13.f);g.setColour(Colour(0xffe4edf6));
+  g.fillAll(Colour(0xff10151b));g.setFont(13.f);g.setColour(Colour(0xffe4edf6));
   bool off=(selected==5&&v[5]<=20.01)||(selected==6&&v[6]>=19999.9);
   g.drawText("WET EQ     "+title(selected)+"   "+(selected<3?String(frequency(selected),0)+" Hz   ":String())+(off?String("Off"):String(v[selected],selected<3?1:0)+(selected<3?" dB":" Hz")),14,6,270,22,Justification::centredLeft);
   g.drawText("Drag for Hz and dB     Shift: fine",251,6,getWidth()-660,22,Justification::centredLeft);
   if(overlay.getSelectedId()>1)drawSpectrum(g,rate);
-  for(int d:{-12,0,12}){g.setColour(Colour(0xff92a4b6));g.drawText(String(d),1,int(y(d))-8,32,16,Justification::centredRight);g.setColour(Colour(d?0x24975a76:0x70ca9db2));g.drawHorizontalLine(int(y(d)),42,x(20000));}
+  for(int d:{-12,0,12}){g.setColour(Colour(0xff92a4b6));g.drawText(String(d),1,int(y(d))-8,32,16,Justification::centredRight);g.setColour(Colour(d?0x244c7997:0x7093b7ca));g.drawHorizontalLine(int(y(d)),42,x(20000));}
   for(int f:{50,100,200,500,1000,2000,5000,10000}){
-   g.setColour(Colour(0x3589586f));g.drawVerticalLine(int(x(f)),34,getHeight()-28);
+   g.setColour(Colour(0x354d7589));g.drawVerticalLine(int(x(f)),34,getHeight()-28);
    g.setColour(Colour(0xff99acbd));g.drawText(f>=1000?String(f/1000)+"k":String(f),int(x(f))-20,getHeight()-25,40,20,Justification::centred);}
   Path curve;
   for(int i=0;i<=getWidth()-68;i++){
    double f=20*std::pow(1000.,double(i)/(getWidth()-68));
    float h=y(std::clamp(20*std::log10(ReturnEQ::response(f,rate,v,v+7)+1e-12),-18.,18.));
    if(i)curve.lineTo(42.f+i,h);else curve.startNewSubPath(42,h);}
-  g.setColour(Colour(0xffffafd4));g.strokePath(curve,PathStrokeType(2));
-  for(int i=6;i>=0;i--){auto a=pt(i);g.setColour(Colour(i==0?0xffffa56b:i==1?0xffe192b7:i==2?0xffffaed4:0xffffafd4));
+  g.setColour(Colour(0xff9de5ff));g.strokePath(curve,PathStrokeType(2));
+  for(int i=6;i>=0;i--){auto a=pt(i);g.setColour(Colour(i==0?0xffffa56b:i==1?0xff81e1c0:i==2?0xffbb9cff:0xff9de5ff));
    if(i<3)g.fillEllipse(a.x-10,a.y-10,20,20);else g.fillRoundedRectangle(a.x-15,a.y-9,30,18,4);
-   g.setColour(Colour(0xff1b1216));g.drawText(StringArray{"L","M","H","<>","<>","HP","LP"}[i],int(a.x)-15,int(a.y)-10,30,20,Justification::centred);}
+   g.setColour(Colour(0xff10151b));g.drawText(StringArray{"L","M","H","<>","<>","HP","LP"}[i],int(a.x)-15,int(a.y)-10,30,20,Justification::centred);}
  }
  void mouseDown(const MouseEvent& e)override{
   finish();refresh();float best=20;int hit=-1;

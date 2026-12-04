@@ -4,7 +4,7 @@
 void HardwareTheme::drawKnob(juce::Graphics& g,juce::Point<float> c,float radius,bool silver){
     const auto body=juce::Rectangle<float>(radius*1.83f,radius*1.83f).withCentre(c);
     // The cylindrical skirt extends below the softly domed crown.
-    g.setColour(juce::Colour(0xff07070a));g.fillEllipse(body.expanded(.4f).translated(0,1.7f));
+    g.setColour(juce::Colour(0xff08090a));g.fillEllipse(body.expanded(.4f).translated(0,1.7f));
     juce::ColourGradient rim(juce::Colour(silver?0xffc1c7cb:0xff4b525a),body.getX(),body.getY(),juce::Colour(silver?0xff414a54:0xff080c11),body.getRight(),body.getBottom(),false);rim.addColour(.48,juce::Colour(silver?0xff707b84:0xff202830));g.setGradientFill(rim);g.fillEllipse(body);
     const auto face=body.reduced(silver?2.8f:1.6f).translated(0,-.4f);
     if(silver){
@@ -13,10 +13,10 @@ void HardwareTheme::drawKnob(juce::Graphics& g,juce::Point<float> c,float radius
         {juce::Graphics::ScopedSaveState clip(g);juce::Path disc;disc.addEllipse(face);g.reduceClipRegion(disc);g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);g.drawImage(reflection,face);}
         g.setColour(juce::Colour(0xff626c75));g.drawEllipse(face,.65f);g.setColour(juce::Colour(0x65ffffff));g.drawEllipse(face.reduced(1),.5f);
     }else{
-        juce::ColourGradient dome(juce::Colour(0xff5b5962),c.x-radius*.35f,c.y-radius*.6f,juce::Colour(0xff14141a),c.x+radius*.4f,c.y+radius*.75f,false);dome.addColour(.38f,juce::Colour(0xff37363f));dome.addColour(.7f,juce::Colour(0xff24232b));g.setGradientFill(dome);g.fillEllipse(face);
-        g.setColour(juce::Colour(0xff0d0d12));g.drawEllipse(face,.7f);g.setColour(juce::Colour(0x185f5667));g.drawEllipse(face.reduced(.8f),.45f);
+        juce::ColourGradient dome(juce::Colour(0xff595d62),c.x-radius*.35f,c.y-radius*.6f,juce::Colour(0xff16181a),c.x+radius*.4f,c.y+radius*.75f,false);dome.addColour(.38f,juce::Colour(0xff363a3f));dome.addColour(.7f,juce::Colour(0xff25282b));g.setGradientFill(dome);g.fillEllipse(face);
+        g.setColour(juce::Colour(0xff0f1112));g.drawEllipse(face,.7f);g.setColour(juce::Colour(0x18585f67));g.drawEllipse(face.reduced(.8f),.45f);
     }
-    juce::Path light;light.addCentredArc(c.x,c.y,body.getWidth()*.5f-.3f,body.getHeight()*.5f-.3f,0,-1.35f,.5f,true);g.setColour(juce::Colour(silver?0xb0fff4fa:0x808e8496));g.strokePath(light,juce::PathStrokeType(.65f));
+    juce::Path light;light.addCentredArc(c.x,c.y,body.getWidth()*.5f-.3f,body.getHeight()*.5f-.3f,0,-1.35f,.5f,true);g.setColour(juce::Colour(silver?0xb0fff4fa:0x80848c96));g.strokePath(light,juce::PathStrokeType(.65f));
     if(silver){juce::Path reflection;reflection.addCentredArc(c.x,c.y,face.getWidth()*.43f,face.getHeight()*.43f,0,-.9f,.2f,true);g.setColour(juce::Colour(0x75ffffff));g.strokePath(reflection,juce::PathStrokeType(.55f));}
 }
 const juce::Image& HardwareTheme::grain(){
@@ -28,5 +28,5 @@ juce::Typeface::Ptr headingTypeface(){static auto type=juce::Typeface::createSys
 juce::Typeface::Ptr digitalTypeface(){static auto type=juce::Typeface::createSystemTypefaceFor(Artwork::IBMPlexMonoRegular_ttf,Artwork::IBMPlexMonoRegular_ttfSize);return type;}
 }
 juce::Typeface::Ptr HardwareTheme::getTypefaceForFont(const juce::Font& font){
-    if(font.getTypefaceName()=="Instrument Digital"||font.getTypefaceName()=="IBM Plex Mono")return instrument::digitalTypeface();return font.isBold()||font.getTypefaceName()=="Instrument Heading"?instrument::headingTypeface():instrument::bodyTypeface();
+    return spaceStackSkin->getTypefaceForFont(font);
 }

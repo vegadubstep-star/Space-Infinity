@@ -27,10 +27,12 @@
     "Private namespace and shared JUCE 8.0.7",
     "Append SS_ host parameter definitions",
     "Convolution resource namespace",
-    "Pink UI accents; DSP algorithms unchanged",
     "Bidirectional host parameter mirrors, transport/MIDI/sidechain bridge and latency reporting",
     "Compressed embedded suite session state; native preset limit raised to source chain 512 MiB ceiling",
-    "Embedded responsive viewport; original control layout and gestures retained"
+    "Embedded responsive viewport; original control layout and gestures retained",
+    "Original standalone UI renderers and original palette restored at owner request",
+    "Shared original panel, glass, texture, carbon, font and control renderers reused across Infinity",
+    "All 60 module views pixel-identical to the independent source renderer at four scales"
   ],
   "host_parameters_appended": 9284,
   "legacy_host_parameters_preserved": 1248,

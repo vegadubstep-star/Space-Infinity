@@ -42,7 +42,7 @@ struct Face:Component,Timer,SettableTooltipClient{
   if(k!=3||index<0||index>=13)return;
   one(2,index);edit=-1;values();repaint();
  }
- ResetChoice analyser;TextButton tabs[3],ab[2],prev{"<"},next{">"};Colour accent{0xffff9ac9};
+ ResetChoice analyser;TextButton tabs[3],ab[2],prev{"<"},next{">"};Colour accent{0xff84ceff};
  Rectangle<int> graph,shaper;
  RangedAudioParameter* param(int i){return m.st.tree.getParameter(m.st.pre+key(k,i));}
  void values(){for(int i=0;i<int(sp.size());i++)v[i]=param(i)->convertFrom0to1(param(i)->getValue());}
@@ -71,7 +71,7 @@ struct Face:Component,Timer,SettableTooltipClient{
  #include "Focus.inc"
  int height()const{if(k>=9)return k==14?286:(k==9||k==10?258:174);return k==6?410:k==7?374:175;}
  explicit Face(Module& unit,int type):m(unit),k(type),sp(specs(k)){
- if(k==3)accent=Colour(0xffff893f);if(k==4)accent=Colour(0xffda86ae);
+ if(k==3)accent=Colour(0xffff893f);if(k==4)accent=Colour(0xff74d4da);
  for(int i=0;i<int(sp.size());i++){
  auto& c=*controls.emplace_back(std::make_unique<Control>());auto id=m.st.pre+key(k,i);
  addChildComponent(c.label);c.label.setJustificationType(Justification::centred);
@@ -97,7 +97,7 @@ struct Face:Component,Timer,SettableTooltipClient{
   for(int n=0;n<5;n++){
    auto& b=rhythmButtons[n];addAndMakeVisible(b);b.setBounds(26+190*n,119,185,30);
    b.setButtonText(gates[n].name);b.setTooltip("Load an editable one-bar rhythm. Replaces the custom drawing. Mix and bass protection stay unchanged.");
-   b.setColour(TextButton::buttonOnColourId,Colour(0xffff91c5));b.setColour(TextButton::textColourOnId,Colour(0xff23131b));
+   b.setColour(TextButton::buttonOnColourId,Colour(0xff79caff));b.setColour(TextButton::textColourOnId,Colour(0xff101923));
    b.onClick=[this,n]{chooseRhythm(n);};
   }
   markRhythm();
@@ -120,7 +120,7 @@ struct Face:Component,Timer,SettableTooltipClient{
  if(c.sa){c.knob.setVisible(true);c.knob.setBounds(x,y+top,w,h-top);}
  else{c.menu.setVisible(true);c.menu.setBounds(x,y+top,w,std::min(28,h-top));}}
  #include "EqView.inc"
- Colour colour(int j){static const unsigned colours[]={0xfffa6395,0xffff9955,0xffffd45e,0xffe286b1,0xffdb6a9f,0xffff84be,0xffffa7d0};return Colour(colours[j]);}
+ Colour colour(int j){static const unsigned colours[]={0xfffa6395,0xffff9955,0xffffd45e,0xff8be272,0xff51dbca,0xff69c2ff,0xffac94ff};return Colour(colours[j]);}
  void timerCallback()override{
  values();if(k==14)markRhythm();if(k==11||k==12)controls[2]->knob.setEnabled(v[9]==0);if(k==7)refreshSwitches();if(k==9){controls[2]->knob.setEnabled(!v[4]);controls[3]->knob.setEnabled(!v[5]);}if(k==11||k==12)controls[2]->knob.setEnabled(!v[9]);if(k==3){for(int j=0;j<2;j++){ab[j].setVisible(v[2]>=11);ab[j].setButtonText(edit==j?"Done":j?"Edit B":"Edit A");}if(v[2]<11)edit=-1;}
  if(k==6)syncEq();if((k==7||k==6)&&overlay.getSelectedId()!=1)analyse();if(k==13)analyse();
@@ -145,13 +145,13 @@ struct Face:Component,Timer,SettableTooltipClient{
  float x=graph.getX()+i,y=float(graph.getBottom()-6-gain*(graph.getHeight()-12));
  if(i)line.lineTo(x,y);else line.startNewSubPath(x,y);
  }
- Path area(line);area.lineTo(graph.getRight(),graph.getBottom());area.lineTo(graph.getX(),graph.getBottom());area.closeSubPath();g.setGradientFill(ColourGradient(Colour(0x99ff90c4),0,graph.getY(),Colour(0x19ea66a4),0,graph.getBottom(),false));g.fillPath(area);g.setColour(Colour(0x55e9b5cd));for(int i=1;i<16;i++)g.drawVerticalLine(graph.getX()+i*graph.getWidth()/16,graph.getY(),graph.getBottom());
- g.setColour(Colour(0xffffa5cf));g.strokePath(line,PathStrokeType(2));
+ Path area(line);area.lineTo(graph.getRight(),graph.getBottom());area.lineTo(graph.getX(),graph.getBottom());area.closeSubPath();g.setGradientFill(ColourGradient(Colour(0x9978d6ff),0,graph.getY(),Colour(0x19496bea),0,graph.getBottom(),false));g.fillPath(area);g.setColour(Colour(0x55a9c7e9));for(int i=1;i<16;i++)g.drawVerticalLine(graph.getX()+i*graph.getWidth()/16,graph.getY(),graph.getBottom());
+ g.setColour(Colour(0xff91eaff));g.strokePath(line,PathStrokeType(2));
  g.setColour(Colours::white);g.drawVerticalLine(graph.getX()+int(m.position.load()*graph.getWidth()),graph.getY(),graph.getBottom());
  g.drawText("Drag to draw   /   Envelope before smoothing and bass protection",26,263,900,21,Justification::centredLeft);return;}
- if(k==13){Graphics::ScopedSaveState save(g);g.reduceClipRegion(graph);g.setColour(Colour(0xff140e11));g.fillRect(graph);drawSpectrum(g,m.sr.load());g.setColour(Colours::white);g.setFont(Hardware::type(12,.08f,true));g.drawText("OUTPUT SPECTRUM",314,23,240,20,Justification::centredLeft);return;}
+ if(k==13){Graphics::ScopedSaveState save(g);g.reduceClipRegion(graph);g.setColour(Colour(0xff0d1014));g.fillRect(graph);drawSpectrum(g,m.sr.load());g.setColour(Colours::white);g.setFont(Hardware::type(12,.08f,true));g.drawText("OUTPUT SPECTRUM",314,23,240,20,Justification::centredLeft);return;}
  if(k==6)eqFrame(g);if(graph.isEmpty())return;
- Graphics::ScopedSaveState save(g);g.reduceClipRegion(graph);g.setColour(Colour(0xff161214));g.fillRect(graph);double sr=m.sr.load();
+ Graphics::ScopedSaveState save(g);g.reduceClipRegion(graph);g.setColour(Colour(0xff111316));g.fillRect(graph);double sr=m.sr.load();
  if((k==7||k==6)&&overlay.getSelectedId()!=1)drawSpectrum(g,sr);
  if(k==6){g.setColour(Colour(0x30ffffff));for(int d:{-12,-6,6,12})g.drawHorizontalLine(int(gy(d)),graph.getX(),graph.getRight());}
  for(int f:{50,100,200,500,1000,2000,5000,10000}){if(k==3&&f!=100&&f!=1000&&f!=10000)continue;int x=roundToInt(fx(f));g.setColour(Colour(0x32ffffff));g.drawVerticalLine(x,graph.getY(),graph.getBottom());g.setColour(Colour(0xffdae2ef));g.drawText(f>=1000?String(f/1000)+"k":String(f),x-18,graph.getBottom()-19,36,18,Justification::centred);}
@@ -173,7 +173,7 @@ struct Face:Component,Timer,SettableTooltipClient{
  float y=gy(20*std::log10(mag+1e-10));if(x==graph.getX())path.startNewSubPath(float(x),y);else path.lineTo(float(x),y);}
  g.setColour(k==6?Colours::white:accent);g.strokePath(path,PathStrokeType(1.9f));
  if(k==3)g.fillEllipse(fx(v[4])-4,gy(10*std::log10(v[5]))-4,8,8);
- if(k==7){if(selected>=1&&selected<=4){float lo=selected==1?graph.getX():fx(v[selected]),hi=selected==4?graph.getRight():fx(v[selected+1]);if(hi>lo){g.setColour(Colour(0x14ff97c8));g.fillRect(lo,float(graph.getY()),hi-lo,float(graph.getHeight()));}}g.setColour(accent);for(int i=2;i<5;i++)g.drawVerticalLine(roundToInt(fx(v[i])),graph.getY(),graph.getBottom());for(int i:{14,74})g.fillEllipse(fx(v[i+9])-6,gy(v[i])-6,12,12);}
+ if(k==7){if(selected>=1&&selected<=4){float lo=selected==1?graph.getX():fx(v[selected]),hi=selected==4?graph.getRight():fx(v[selected+1]);if(hi>lo){g.setColour(Colour(0x1480cfff));g.fillRect(lo,float(graph.getY()),hi-lo,float(graph.getHeight()));}}g.setColour(accent);for(int i=2;i<5;i++)g.drawVerticalLine(roundToInt(fx(v[i])),graph.getY(),graph.getBottom());for(int i:{14,74})g.fillEllipse(fx(v[i+9])-6,gy(v[i])-6,12,12);}
  if(k==6)for(int j=0;j<7;j++){int i=2+bank*49+j*7;int x=roundToInt(fx(v[i])),y=roundToInt(nodeY(i));if(active==j){g.setColour(Colours::white);g.drawEllipse(x-13,y-13,26,26,1.5f);}g.setColour(v[i+5]?Colours::grey:colour(j));g.fillEllipse(float(x-10),float(y-10),20,20);g.setColour(Colours::black);g.drawText(String(j+1),x-10,y-10,20,20,Justification::centred);}
  }
  int nearest(int x,int y){int best=2+bank*49;double dist=1e10;for(int i=best,end=best+49;i<end;i+=7){double d=std::hypot(fx(v[i])-x,nodeY(i)-y);if(d<dist){dist=d;best=i;}}return best;}

@@ -167,7 +167,7 @@ struct Panel:Component,Timer{
   int counts[]={2,3,2,8,16};int n=counts[std::clamp(int(r.val("mode")),0,4)];
  g.setColour(cyan.withAlpha(.2f));g.drawHorizontalLine(131,457,627);
  for(int i=0;i<n;i++){float x=542+(2.f*i/(n-1)-1)*48*r.val("width")/100,y=131-r.motion[i].load()*10;
- auto tint=Colour(0xffff98c8).interpolatedWith(Colour(0xffffabd2),float(i)/(n-1));g.setColour(tint.withAlpha(.48f));g.drawLine(x,131,x,y,2);g.setColour(tint.withAlpha(.16f));g.fillEllipse(x-8,y-8,16,16);g.setColour(tint);g.fillEllipse(x-4,y-4,8,8);}
+ auto tint=Colour(0xff82dcff).interpolatedWith(Colour(0xffcb98ff),float(i)/(n-1));g.setColour(tint.withAlpha(.48f));g.drawLine(x,131,x,y,2);g.setColour(tint.withAlpha(.16f));g.fillEllipse(x-8,y-8,16,16);g.setColour(tint);g.fillEllipse(x-4,y-4,8,8);}
  }
 };
 static const StringArray effects{"Filter","Chorus","Convolve","Distortion","Flux / Space","Utility","Parametric EQ","Multiband Advanced","Multiband","Delay","Reverb","Phaser","Flanger","Enhancer","Trance Gate"};
@@ -431,7 +431,7 @@ struct Editor:AudioProcessorEditor,Timer{
   foldAll.setButtonText(!rows.empty()&&std::all_of(rows.begin(),rows.end(),[](auto& row){return row->folded;})?"Expand all":"Fold all");
  }
  ComboBox zoom;float scale=1;
- struct Marker:Component{void paint(Graphics& g)override{g.fillAll(Colour(0xffff81bc));}} marker;
+ struct Marker:Component{void paint(Graphics& g)override{g.fillAll(Colour(0xff65c8ff));}} marker;
  int logicalHeight()const{return roundToInt(getHeight()/scale);}
  void setZoom(int percent,int restoredHeight=0){
   int h=restoredHeight?restoredHeight:logicalHeight();sizing=true;scale=percent*.01f;
@@ -594,7 +594,7 @@ struct Editor:AudioProcessorEditor,Timer{
  g.addTransform(AffineTransform::translation(36,0));
  int y=logicalHeight()-59;Hardware::panel(g,0,y,1116,59,0xff222529,0xff121416);
  Hardware::glass(g,739,y+4,357,51);
- g.setColour(Colour(0x44855f71));g.drawRoundedRectangle(739,y+4,357,51,5,.8f);
+ g.setColour(Colour(0x44577285));g.drawRoundedRectangle(739,y+4,357,51,5,.8f);
  g.setFont(Hardware::type(10,.01f));g.setColour(Colour(0xffabbac5));
  for(int d:{60,48,36,24,12,6,0})g.drawText(d?"-"+String(d):String("0"),roundToInt(1020-228*d/60.f)-12,y+21,24,13,Justification::centred);
  g.drawText("dBFS",1037,y+21,48,13,Justification::centredRight);

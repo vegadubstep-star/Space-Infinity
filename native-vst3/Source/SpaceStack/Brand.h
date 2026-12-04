@@ -11,8 +11,8 @@ inline void draw(Graphics& g,float x,float y,float size,bool stacked=false){
  Drawable::parseSVGPath("M1 41 C-4 20 17 0 48 0 H91 L81 13 H40 C17 13 0 27 1 41 Z")};
  for(int i=0;i<6;i++){
  auto& p=ribbons[i];auto b=p.getBounds();bool red=i==1||i==3;
- ColourGradient m(Colour(red?0xff27121e:0xff504e50),b.getX(),0,Colour(red?0xff311427:0xff666468),b.getRight(),6,false);
- m.addColour(.22,Colour(red?0xff9e315f:i==4?0xffbd4d87:0xffb6b3b1));m.addColour(.38,Colour(red?0xff813653:0xff585559));m.addColour(i==0?.48:.75,Colour(red?0xffffc0dc:0xfffaf9f5));
+ ColourGradient m(Colour(red?0xff091c31:0xff504e50),b.getX(),0,Colour(red?0xff0a2039:0xff666468),b.getRight(),6,false);
+ m.addColour(.22,Colour(red?0xff24628b:i==4?0xff3189b9:0xffb6b3b1));m.addColour(.38,Colour(red?0xff175279:0xff585559));m.addColour(i==0?.48:.75,Colour(red?0xff77d6ff:0xfffaf9f5));
  g.setColour(Colour(0x88000000));g.fillPath(p,AffineTransform::translation(.6f,1.2f));
  g.setGradientFill(m);g.fillPath(p);
  {Graphics::ScopedSaveState local(g);g.reduceClipRegion(p);Random rng(200+i);
@@ -24,6 +24,6 @@ inline void draw(Graphics& g,float x,float y,float size,bool stacked=false){
  for(int i:{0,1,2,3,4,0,5,2,3,6}){p.addPath(Drawable::parseSVGPath(shapes[i]),AffineTransform::translation(pos,0));pos+=26;}return p;}();
  g.setGradientFill(ColourGradient(Colour(0xffffffff),0,0,Colour(0xffbab7b4),0,16,false));g.strokePath(letters,PathStrokeType(2.35f,PathStrokeType::curved));
  g.setColour(Colour(0xff989394));g.drawLine(18,25,113,25,.55f);g.drawLine(140,25,235,25,.55f);
- g.setColour(Colour(0xffff4f9d));for(float a:{120.f,127.f})g.drawLine(a,29,a+6,21,3);
+ g.setColour(Colour(0xff56b8ec));for(float a:{120.f,127.f})g.drawLine(a,29,a+6,21,3);
 }
 }

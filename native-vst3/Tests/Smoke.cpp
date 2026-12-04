@@ -133,6 +133,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--bank-zip-tests"){juce::ScopedJuceInitialiser_GUI init;return runBankZipSmoke(juce::File(argv[2]));}
 
     juce::ScopedJuceInitialiser_GUI gui;
+    if(argc>2&&juce::String(argv[1])=="--space-stack-visuals"){auto p=std::make_unique<SpaceInfinityProcessor>();auto result=p->suiteFx().exportVisualFrames(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});std::cout<<(result.wasOk()?"Captured all 15 actual SpaceStack modules at 100/125/150/200%":result.getErrorMessage())<<'\n';return result.wasOk()?0:132;}
     if(argc>2&&juce::String(argv[1])=="--space-stack-tests")return runSpaceStackSmoke(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});
     if(argc>=3&&juce::String(argv[1])=="--acid-sweep-probe")return runAcidSweepProbe(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--section-previews")return sectionpreviews::render(juce::File(argv[2]));

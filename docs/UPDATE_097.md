@@ -3,7 +3,8 @@
 Infinity's FX page now contains the actual native SpaceStack 0.6.0 suite supplied
 by the owner. The original effect algorithms and parameter ranges are reused;
 the embedded editor retains the standalone controls and graph interactions,
-with pink illumination to match Infinity.
+with its original cyan and multicolour palette, selected by the owner.
+Infinity's main controls reuse the actual SpaceStack hardware renderers too.
 
 The rack supports 16 ordered slots, duplicate modules, module bypass, output
 controls, gain matching, chain and module presets, A/B, undo/redo, quality modes,
@@ -26,5 +27,8 @@ with the Infinity preset/project.
 
 The source archive and unchanged DSP hashes are recorded in
 [SPACESTACK_SOURCE.json](appearance/SPACESTACK_SOURCE.json). Native comparison,
-state, automation, routing, latency and UI checks are being completed before
-installer delivery. This preview does not replace the public 0.9.5 release.
+state, automation, routing, latency and UI checks are recorded with the source
+audit. All 60 module captures at four scales are pixel-identical to an independent
+render of the uploaded source; complete rack frames differ only at the embedded
+resize handle. See [visual reconstruction](appearance/SPACESTACK_GUI_RECONSTRUCTION.md).
+This preview does not replace the public 0.9.5 release.

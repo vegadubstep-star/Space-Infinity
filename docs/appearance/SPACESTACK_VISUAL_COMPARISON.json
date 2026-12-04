@@ -1,0 +1,1340 @@
+{
+  "reference": "/workspace/SpaceStack-Original-Reference",
+  "actual": "/workspace/Infinity-SpaceStack-Original-Style/Modules",
+  "captures": 120,
+  "modules": 15,
+  "scales": [
+    100,
+    125,
+    150,
+    200
+  ],
+  "all_geometry_equal": true,
+  "maximum_mean_rgb_error": 0.016738858492330713,
+  "minimum_ssim": 0.9997194426238452,
+  "results": [
+    {
+      "file": "Effect-00-100.png",
+      "size": [
+        1096,
+        186
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-00-125.png",
+      "size": [
+        1370,
+        232
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-00-150.png",
+      "size": [
+        1644,
+        279
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-00-200.png",
+      "size": [
+        2192,
+        372
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-01-100.png",
+      "size": [
+        1096,
+        212
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-01-125.png",
+      "size": [
+        1370,
+        265
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-01-150.png",
+      "size": [
+        1644,
+        318
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-01-200.png",
+      "size": [
+        2192,
+        424
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-02-100.png",
+      "size": [
+        1096,
+        248
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-02-125.png",
+      "size": [
+        1370,
+        310
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-02-150.png",
+      "size": [
+        1644,
+        372
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-02-200.png",
+      "size": [
+        2192,
+        496
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-03-100.png",
+      "size": [
+        1096,
+        209
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-03-125.png",
+      "size": [
+        1370,
+        261
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-03-150.png",
+      "size": [
+        1644,
+        314
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-03-200.png",
+      "size": [
+        2192,
+        418
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-04-100.png",
+      "size": [
+        1096,
+        209
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-04-125.png",
+      "size": [
+        1370,
+        261
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-04-150.png",
+      "size": [
+        1644,
+        314
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-04-200.png",
+      "size": [
+        2192,
+        418
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-05-100.png",
+      "size": [
+        1096,
+        209
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-05-125.png",
+      "size": [
+        1370,
+        261
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-05-150.png",
+      "size": [
+        1644,
+        314
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-05-200.png",
+      "size": [
+        2192,
+        418
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-06-100.png",
+      "size": [
+        1096,
+        444
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-06-125.png",
+      "size": [
+        1370,
+        555
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-06-150.png",
+      "size": [
+        1644,
+        666
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-06-200.png",
+      "size": [
+        2192,
+        888
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-07-100.png",
+      "size": [
+        1096,
+        408
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-07-125.png",
+      "size": [
+        1370,
+        510
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-07-150.png",
+      "size": [
+        1644,
+        612
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-07-200.png",
+      "size": [
+        2192,
+        816
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-08-100.png",
+      "size": [
+        1096,
+        258
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-08-125.png",
+      "size": [
+        1370,
+        322
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-08-150.png",
+      "size": [
+        1644,
+        387
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-08-200.png",
+      "size": [
+        2192,
+        516
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-09-100.png",
+      "size": [
+        1096,
+        292
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-09-125.png",
+      "size": [
+        1370,
+        365
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-09-150.png",
+      "size": [
+        1644,
+        438
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-09-200.png",
+      "size": [
+        2192,
+        584
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-10-100.png",
+      "size": [
+        1096,
+        292
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-10-125.png",
+      "size": [
+        1370,
+        365
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-10-150.png",
+      "size": [
+        1644,
+        438
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-10-200.png",
+      "size": [
+        2192,
+        584
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-11-100.png",
+      "size": [
+        1096,
+        208
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-11-125.png",
+      "size": [
+        1370,
+        260
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-11-150.png",
+      "size": [
+        1644,
+        312
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-11-200.png",
+      "size": [
+        2192,
+        416
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-12-100.png",
+      "size": [
+        1096,
+        208
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-12-125.png",
+      "size": [
+        1370,
+        260
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-12-150.png",
+      "size": [
+        1644,
+        312
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-12-200.png",
+      "size": [
+        2192,
+        416
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-13-100.png",
+      "size": [
+        1096,
+        208
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-13-125.png",
+      "size": [
+        1370,
+        260
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-13-150.png",
+      "size": [
+        1644,
+        312
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-13-200.png",
+      "size": [
+        2192,
+        416
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-14-100.png",
+      "size": [
+        1096,
+        320
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-14-125.png",
+      "size": [
+        1370,
+        400
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-14-150.png",
+      "size": [
+        1644,
+        480
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Effect-14-200.png",
+      "size": [
+        2192,
+        640
+      ],
+      "mean_rgb_error": 0.0,
+      "max_channel_error": 0,
+      "different_pixel_fraction": 0.0,
+      "ssim_8px": 1.0
+    },
+    {
+      "file": "Rack-Effect-00-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-00-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-00-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-00-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-01-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-01-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-01-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-01-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-02-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-02-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-02-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-02-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-03-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-03-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-03-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-03-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-04-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-04-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-04-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-04-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-05-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-05-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-05-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-05-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-06-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-06-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-06-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-06-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-07-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-07-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-07-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-07-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-08-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-08-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-08-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-08-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-09-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-09-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-09-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-09-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-10-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-10-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-10-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-10-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-11-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-11-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-11-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-11-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-12-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-12-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-12-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-12-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-13-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-13-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-13-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-13-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    },
+    {
+      "file": "Rack-Effect-14-100.png",
+      "size": [
+        1188,
+        720
+      ],
+      "mean_rgb_error": 0.016338150018705574,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.00018705574261129816,
+      "ssim_8px": 0.9997746963159705
+    },
+    {
+      "file": "Rack-Effect-14-125.png",
+      "size": [
+        1485,
+        900
+      ],
+      "mean_rgb_error": 0.016587355031799478,
+      "max_channel_error": 208,
+      "different_pixel_fraction": 0.00018106995884773663,
+      "ssim_8px": 0.9998552594207022
+    },
+    {
+      "file": "Rack-Effect-14-150.png",
+      "size": [
+        1782,
+        1080
+      ],
+      "mean_rgb_error": 0.01672555458563689,
+      "max_channel_error": 209,
+      "different_pixel_fraction": 0.0001574385833645093,
+      "ssim_8px": 0.9997999026698635
+    },
+    {
+      "file": "Rack-Effect-14-200.png",
+      "size": [
+        2376,
+        1440
+      ],
+      "mean_rgb_error": 0.016738858492330713,
+      "max_channel_error": 210,
+      "different_pixel_fraction": 0.0001516905162738496,
+      "ssim_8px": 0.9997194426238452
+    }
+  ],
+  "status": "passed",
+  "module_views_pixel_identical": 60,
+  "full_rack_intentional_difference": "18x18 bottom-right resize handle: the parent Infinity editor owns window resizing"
+}

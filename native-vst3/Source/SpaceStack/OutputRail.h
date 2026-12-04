@@ -42,11 +42,11 @@ struct OutputRail:Component,Timer{
   for(int c=0;c<2;c++)Hardware::outputMeter(g,5,10+c*9,88,5,Decibels::gainToDecibels(slot.peaks[c].load(),-60.f),false,slot.clipped[c].load());
   return;
  }
- Hardware::panel(g,0,0,96,getHeight(),0xff202328,0xff100d0e);
+ Hardware::panel(g,0,0,96,getHeight(),0xff202328,0xff0c0e10);
  g.setFont(Hardware::type(11,.06f,true));g.setColour(Colour(0xffe8dfd2));g.drawText("GAIN dB",40,34,55,18,Justification::centred);
  int h=getHeight()-79;
- g.setColour(Colour(0xff140b0f));g.fillRoundedRectangle(5,39,38,getHeight()-43,4);
- g.setColour(Colour(0x367b5667));g.drawRoundedRectangle(5,39,38,getHeight()-43,4,.8f);
+ g.setColour(Colour(0xff090e14));g.fillRoundedRectangle(5,39,38,getHeight()-43,4);
+ g.setColour(Colour(0x364e647b));g.drawRoundedRectangle(5,39,38,getHeight()-43,4,.8f);
  g.setFont(Hardware::type(10,.01f));
  for(int d:{0,6,12,24,36,48,60}){
  float y=52+h*d/60.f;g.setColour(Colour(0xff70808b));g.drawLine(26,y,29,y,.75f);

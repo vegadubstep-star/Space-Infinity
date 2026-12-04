@@ -58,11 +58,11 @@ struct Strip:Component,FileDragAndDropTarget,Timer{
  void timerCallback()override{knobs[5].setEnabled(unit.v("division")==0);{ScopedLock lock(unit.files);status=unit.status;graph=unit.graph;}repaint();}
  void paint(Graphics& g)override{
  Hardware::panel(g,0,0,1000,214,0xff292c30,0xff181a1d);
- g.setColour(Colour(0xff190f14));g.fillRoundedRectangle(24,12,307,101,5);
+ g.setColour(Colour(0xff0d1019));g.fillRoundedRectangle(24,12,307,101,5);
  g.setColour(Colour(0x27c4d4ef));for(int x=38;x<324;x+=35)g.drawVerticalLine(x,20,106);
  float peak=.000001f;for(float a:graph)peak=std::max(peak,std::abs(a));
  Path envelope;for(int j=0;j<280;j++){int i=j<140?j:279-j;float x=30+2.12f*i,y=62+(j<140?-44:44)*std::sqrt(std::abs(graph[i])/peak);if(j)envelope.lineTo(x,y);else envelope.startNewSubPath(x,y);}
- envelope.closeSubPath();g.setGradientFill(ColourGradient(Colour(0xffff9cca),30,62,Colour(0xfffa8dc0),325,62,false));g.fillPath(envelope);g.strokePath(envelope,PathStrokeType(.8f));
+ envelope.closeSubPath();g.setGradientFill(ColourGradient(Colour(0xff86e6ff),30,62,Colour(0xff9075fa),325,62,false));g.fillPath(envelope);g.strokePath(envelope,PathStrokeType(.8f));
  g.setColour(Colour(0xffe9edf4));g.setFont(13.f);g.drawFittedText(status,24,149,307,21,Justification::centred,1);
  }
 };

@@ -41,6 +41,9 @@ int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  auto* fx=button(*editor,"FX");require(fx&&bool(fx->onClick),"FX navigation");fx->onClick();
  auto* suite=find(*editor,"SpaceStack native effects suite");require(suite,"actual source editor absent");
  for(int w:{1000,1280,1440}){editor->setSize(w,940);editor->resized();require(suite->getWidth()>100&&suite->getHeight()>100,"embedded rack has unusable bounds");}
- if(pictures!=juce::File{}){editor->setSize(1440,940);fx->onClick();juce::Timer::callPendingTimersSynchronously();capture(*suite,pictures.getChildFile("SpaceStack-Factory.png"));capture(*editor,pictures.getChildFile("Infinity-SpaceStack.png"));p->suiteFx().reset();for(int type:{3,9,10,14,6})p->suiteFx().addEffect(type);juce::Timer::callPendingTimersSynchronously();capture(*suite,pictures.getChildFile("SpaceStack-Modules.png"));}
+ editor->setSize(1440,940);p->suiteFx().reset();for(int type:{3,9,10,14,6})p->suiteFx().addEffect(type);
+ for(int tick=0;tick<3;++tick){juce::Thread::sleep(90);juce::Timer::callPendingTimersSynchronously();}
+ auto* port=dynamic_cast<juce::Viewport*>(suite->getChildComponent(0));require(port&&port->getViewedComponent(),"embedded canvas absent");auto* embedded=port->getViewedComponent()->getChildComponent(0);require(embedded&&embedded->getBoundsInParent().getHeight()>=suite->getHeight()-3,"preset reset shrinks embedded rack");
+ if(pictures!=juce::File{}){capture(*suite,pictures.getChildFile("SpaceStack-Modules.png"));require(p->suiteFx().loadFactory(0),"preview factory recall");for(int tick=0;tick<3;++tick){juce::Thread::sleep(90);juce::Timer::callPendingTimersSynchronously();}capture(*suite,pictures.getChildFile("SpaceStack-Factory.png"));capture(*editor,pictures.getChildFile("Infinity-SpaceStack.png"));}
  std::cout<<"PASS: direct source audio, host parameters, duplicate/reorder/remove, 16 slots, factory chain, session recall, legacy reset, latency and embedded editor\n";editor.reset();q.reset();p.reset();folder.deleteRecursively();return 0;
  }catch(const std::exception& e){std::cerr<<"FAIL SpaceStack: "<<e.what()<<'\n';return 131;}}

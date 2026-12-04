@@ -48,7 +48,7 @@ void studioLayout(){
 }
 void scopeFrame(Graphics& g,int x,int y,int w,int h){
  Hardware::glass(g,x,y,w,h);
- g.setColour(Colour(0x20eebcd3));for(int i=1;i<8;i++)g.drawVerticalLine(x+w*i/8,y+6,y+h-6);
+ g.setColour(Colour(0x20b1caee));for(int i=1;i<8;i++)g.drawVerticalLine(x+w*i/8,y+6,y+h-6);
  for(int i=1;i<4;i++)g.drawHorizontalLine(y+h*i/4,x+6,x+w-6);
 }
 void stereoScope(Graphics& g){
@@ -58,7 +58,7 @@ void stereoScope(Graphics& g){
  for(int i=0;i<1024;i++){int j=(end-1024+i)%8192;double l=m.ring[2][j].load(),r=m.ring[3][j].load();
  ll+=l*l;rr+=r*r;lr+=l*r;points[i]={float(r-l),float(l+r)};peak=std::max({peak,std::abs(l-r),std::abs(l+r)});}
  Path trace;for(int i=0;i<1024;i++){float x=162+52*points[i].x/peak,y=83-52*points[i].y/peak;if(i)trace.lineTo(x,y);else trace.startNewSubPath(x,y);}
- g.setColour(Colour(0x33ff9bca));g.strokePath(trace,PathStrokeType(3));g.setColour(Colour(0xffff9bca));g.strokePath(trace,PathStrokeType(.95f));
+ g.setColour(Colour(0x3385afff));g.strokePath(trace,PathStrokeType(3));g.setColour(Colour(0xff85ddff));g.strokePath(trace,PathStrokeType(.95f));
  g.setFont(Hardware::type(12,.07f,true));g.setColour(Colour(0xffe2edf9));g.drawText("STEREO",32,20,85,18,Justification::centredLeft);
  g.drawText("L",35,70,20,20,Justification::centred);g.drawText("R",269,70,20,20,Justification::centred);
  g.drawText("CORRELATION    "+(ll*rr>1e-16?String(lr/std::sqrt(ll*rr),2):String("--")),31,137,265,19,Justification::centred);
@@ -69,7 +69,7 @@ void modulation(Graphics& g){
  for(int c=0;c<2;c++){
  auto y=[&](double t){t=cycle(t+c*v[7]/360);double wave=v[8]?1-4*std::abs(t-.5):std::sin(2*pi*t);return float(59-34*wave*v[3]*.01);};
  Path p;for(int i=0;i<=268;i++){float a=y(i/268.);if(i)p.lineTo(32+i,a);else p.startNewSubPath(32,a);}
- Colour col(c?0xffd598ff:0xffff94c6);g.setColour(col.withAlpha(.16f));g.strokePath(p,PathStrokeType(5));g.setColour(col);g.strokePath(p,PathStrokeType(1.6f));
+ Colour col(c?0xffd598ff:0xff7cdcff);g.setColour(col.withAlpha(.16f));g.strokePath(p,PathStrokeType(5));g.setColour(col);g.strokePath(p,PathStrokeType(1.6f));
  double t=cycle(m.position.load());g.fillEllipse(32+268*t-4,y(t)-4,8,8);
  g.setFont(Hardware::type(12,.06f,true));g.drawText(c?"R":"L",32+c*252,16,16,16,Justification::centred);
  }
