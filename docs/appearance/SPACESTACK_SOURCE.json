@@ -18,7 +18,10 @@
     "GatePresets.inc": "416a6d71e5be900085df4a2093d67a54ef2a826676024a18aa14c101a6d0625a",
     "Order.h": "558df91418fa73275da274b9643225a2d8e08e97ae327e5da847a07e757183fe",
     "Routing.h": "f46120e512cd83c9adde1c8ee15d159abefd33a21618160695db3359fc2c94ca",
-    "Insert.h": "f223e48ac968a7fa2aeb35618f4a84ed3aec5e40a5af8209a2d323b6f1bfb230"
+    "Insert.h": "f223e48ac968a7fa2aeb35618f4a84ed3aec5e40a5af8209a2d323b6f1bfb230",
+    "Factory.inc": "83cbc2c1bf91477eaec5433e74f3e8af8a4fd829659995a541da9312873a64de",
+    "RackTools.inc": "60739871fee1a08e355312ebe8c320794d7ef7ca1021a02fa4c49d4f96ab2861",
+    "Reset.h": "713569c239c300b43abf3f63ea62e7be0cd676aed0fd58b372e86f16c0e5ad44"
   },
   "adaptations": [
     "Private namespace and shared JUCE 8.0.7",
@@ -50,5 +53,16 @@
     "TranceCloud.wav": "39d484e9351eb8a554ab19c15fb93482c7a3c297ada1e6634b0485521866d034",
     "WoodA.wav": "0b0a2fd4f33b1690af460929c8b51d964b3a30df0978770360b32cbad735a26a",
     "WoodB.wav": "9d6168aaf918b78488795dd93b3f2b0b647aedd7681dd443192c6c544aa21d28"
-  }
+  },
+  "original_plugin_blocks_sha256": {
+    "struct Slot{": "7379c560759111dbc0e4095c1e37685fcea073e3a5f993e18271e297cf9c332e",
+    "void add(int type": "ca52fa08563ce91206ad359d391fe12cdacad689ae2c4972c525127c6b4b3336",
+    "void remove(int id)": "a28ad98036f530dd4559c3541d44dfe86711b0569e7de61bbe82a4139840f097",
+    "void move(int id": "88c5cc98e3bd9cd9688085b8fb3428ea954ae68988359a2759099251ef831fce",
+    "void prepareToPlay(double hz": "30580f8b30200a66f7008f70d04c496df327cdbf955bbd24487a1e1645ad21e1",
+    "void processBlock(AudioBuffer<float>& b,MidiBuffer& midi)": "6dca8cc87e808b02023ae4f23257f793dcfe7f3f3d09dc4623af7ec2bf5c3773",
+    "void captureState(MemoryBlock& b,bool session)": "598d06a8b8c44b7c28cd5ff52872f7eef16afaa81afcb89e82153e056f4e5df3",
+    "void restore(const void* d,int n,bool fromFile": "058557f3a8b05a1ad12f29fe5c87c9d9e6a8df936668e67749267f2ffd1a2fb4"
+  },
+  "resource_adapted_convolver_sha256": "32666285daf4b2d1c1bd717e49ce2b3e19ce250a5c74ceec564111a37cd296fc"
 }

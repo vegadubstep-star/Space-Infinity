@@ -1,0 +1,67 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start 30: SpaceInfinityAirwavePad
+      Start 14: SpaceInfinitySmoke
+ 1/31 Test #14: SpaceInfinitySmoke .................   Passed   68.12 sec
+      Start 10: SpaceInfinityBassVoicing
+ 2/31 Test #10: SpaceInfinityBassVoicing ...........   Passed   28.17 sec
+      Start 28: SpaceInfinityGrooveBank
+ 3/31 Test #28: SpaceInfinityGrooveBank ............   Passed   28.69 sec
+      Start 11: SpaceInfinityAcidDrive
+ 4/31 Test #11: SpaceInfinityAcidDrive .............   Passed   11.14 sec
+      Start  4: SpaceInfinityInstalledBank
+ 5/31 Test #30: SpaceInfinityAirwavePad ............   Passed  182.76 sec
+      Start 29: SpaceInfinityLeads
+ 6/31 Test #29: SpaceInfinityLeads .................   Passed   11.75 sec
+      Start  6: SpaceInfinityHeritageBank
+ 7/31 Test  #4: SpaceInfinityInstalledBank .........   Passed   73.38 sec
+      Start 18: SpaceInfinityAnalogueExpansion
+ 8/31 Test #18: SpaceInfinityAnalogueExpansion .....   Passed   21.76 sec
+      Start  9: SpaceInfinitySoundCharacter
+ 9/31 Test  #6: SpaceInfinityHeritageBank ..........   Passed   42.75 sec
+      Start  5: SpaceInfinitySamplerHybrid
+10/31 Test  #9: SpaceInfinitySoundCharacter ........   Passed    6.67 sec
+      Start  3: SpaceInfinitySoundUsability
+11/31 Test  #3: SpaceInfinitySoundUsability ........   Passed    6.16 sec
+      Start 23: SpaceInfinityNoiseModes
+12/31 Test #23: SpaceInfinityNoiseModes ............   Passed   11.78 sec
+      Start 13: SpaceInfinityUsability
+13/31 Test #13: SpaceInfinityUsability .............   Passed    6.43 sec
+      Start 15: SpaceInfinityHardwareUI
+14/31 Test #15: SpaceInfinityHardwareUI ............   Passed    4.81 sec
+      Start 26: SpaceInfinityWorkflow
+15/31 Test  #5: SpaceInfinitySamplerHybrid .........   Passed   31.74 sec
+      Start 12: SpaceInfinityCreativeWorkflow
+16/31 Test #26: SpaceInfinityWorkflow ..............   Passed    8.59 sec
+      Start 16: SpaceInfinityPresetManagement
+17/31 Test #12: SpaceInfinityCreativeWorkflow ......   Passed   15.87 sec
+      Start 21: SpaceInfinityChorusMelt
+18/31 Test #21: SpaceInfinityChorusMelt ............   Passed   12.27 sec
+      Start 27: SpaceInfinityStudioSmoke
+19/31 Test #27: SpaceInfinityStudioSmoke ...........   Passed    4.35 sec
+      Start 17: SpaceInfinityExtendedSmoke
+20/31 Test #16: SpaceInfinityPresetManagement ......   Passed   26.70 sec
+      Start 24: SpaceInfinityDualLFO
+21/31 Test #17: SpaceInfinityExtendedSmoke .........   Passed    3.27 sec
+      Start 19: SpaceInfinityOscillatorWorkflow
+22/31 Test #24: SpaceInfinityDualLFO ...............   Passed    3.97 sec
+      Start 25: SpaceInfinityRhythmWorkflow
+23/31 Test #19: SpaceInfinityOscillatorWorkflow ....   Passed    2.66 sec
+      Start 20: SpaceInfinityPitchTravel
+24/31 Test #20: SpaceInfinityPitchTravel ...........   Passed    5.62 sec
+      Start  8: SpaceInfinityLushBank
+25/31 Test #25: SpaceInfinityRhythmWorkflow ........   Passed    6.70 sec
+      Start 22: SpaceInfinityModulationWorkflow
+26/31 Test #22: SpaceInfinityModulationWorkflow ....   Passed    3.39 sec
+      Start  1: SpaceInfinityCharacterFilterCore
+27/31 Test  #1: SpaceInfinityCharacterFilterCore ...   Passed    0.29 sec
+      Start 31: SpaceInfinityAnalogueProbe
+28/31 Test #31: SpaceInfinityAnalogueProbe .........   Passed    0.05 sec
+      Start  7: SpaceInfinityExtendedCore
+29/31 Test  #7: SpaceInfinityExtendedCore ..........   Passed    0.00 sec
+      Start  2: SpaceInfinitySpaceStack
+30/31 Test  #8: SpaceInfinityLushBank ..............   Passed    4.07 sec
+31/31 Test  #2: SpaceInfinitySpaceStack ............   Passed    7.20 sec
+
+100% tests passed out of 31
+
+Total Test time (real) = 324.05 sec

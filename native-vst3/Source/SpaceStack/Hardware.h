@@ -1,7 +1,6 @@
 #pragma once
 struct Hardware:juce::LookAndFeel_V4{
  using G=juce::Graphics;using C=juce::Colour;
- Hardware(){setColour(juce::ScrollBar::thumbColourId,C(0xffca6798));}
  // Graphics must be released with the final editor, before Windows unloads
  // the VST3. Never retain a native image or graphics device in a DLL static.
  struct Textures{
@@ -88,6 +87,7 @@ struct Hardware:juce::LookAndFeel_V4{
  if(clipped){g.setColour(C(0x99ffbba9));g.fillRect(lamp.reduced(.7f,.9f));}
  }
  Hardware(){
+ setColour(juce::ScrollBar::thumbColourId,C(0xffca6798));
  for(int id:std::array<int,6>{int(juce::ComboBox::backgroundColourId),int(juce::TextButton::buttonColourId),int(juce::Slider::textBoxBackgroundColourId),int(juce::PopupMenu::backgroundColourId),int(juce::ComboBox::outlineColourId),int(juce::Slider::backgroundColourId)})setColour(id,C(0xff262529));
  setColour(juce::TextButton::buttonOnColourId,C(0xff983f32));setColour(juce::Slider::thumbColourId,C(0xffe6eef5));
  }
