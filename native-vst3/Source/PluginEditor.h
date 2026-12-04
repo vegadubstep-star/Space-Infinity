@@ -28,8 +28,11 @@ public:
     void itemDropped(const juce::DragAndDropTarget::SourceDetails&) override {}
 private:
     float interfaceScale=1;
-    int layoutWidth()const{return juce::roundToInt(juce::Component::getWidth()/interfaceScale);}
-    int layoutHeight()const{return juce::roundToInt(juce::Component::getHeight()/interfaceScale);}
+    juce::Point<float> interfaceOffset;
+    juce::AffineTransform interfaceTransform()const{return juce::AffineTransform::scale(interfaceScale).translated(interfaceOffset.x,interfaceOffset.y);}
+    juce::Point<float> toLogical(juce::Point<float> point)const{return (point-interfaceOffset)/interfaceScale;}
+    int layoutWidth()const{return 1280;}
+    int layoutHeight()const{return 800;}
     juce::Rectangle<int> layoutBounds()const{return {0,0,layoutWidth(),layoutHeight()};}
     juce::TextButton fitButton{"FIT"},inspectButton{"MOD"},compareButton{"COMPARE"},keepCompareButton{"KEEP"},sampleAssistButton{"ASSIST"};
     void timerCallback() override;

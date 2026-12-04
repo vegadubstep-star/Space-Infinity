@@ -1,0 +1,27 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start  4: SpaceInfinityStudioWorkflow
+ 1/11 Test  #4: SpaceInfinityStudioWorkflow .......   Passed    4.39 sec
+      Start  5: SpaceInfinitySoundUsability
+ 2/11 Test  #5: SpaceInfinitySoundUsability .......   Passed    5.03 sec
+      Start  7: SpaceInfinitySamplerHybrid
+ 3/11 Test  #7: SpaceInfinitySamplerHybrid ........   Passed   16.73 sec
+      Start 11: SpaceInfinitySoundCharacter
+ 4/11 Test #11: SpaceInfinitySoundCharacter .......   Passed    6.84 sec
+      Start 17: SpaceInfinityHardwareUI
+ 5/11 Test #17: SpaceInfinityHardwareUI ...........   Passed    5.48 sec
+      Start 21: SpaceInfinityOscillatorWorkflow
+ 6/11 Test #21: SpaceInfinityOscillatorWorkflow ...   Passed    2.05 sec
+      Start 22: SpaceInfinityPitchTravel
+ 7/11 Test #22: SpaceInfinityPitchTravel ..........   Passed    4.51 sec
+      Start 23: SpaceInfinityChorusMelt
+ 8/11 Test #23: SpaceInfinityChorusMelt ...........   Passed   17.22 sec
+      Start 24: SpaceInfinityModulationWorkflow
+ 9/11 Test #24: SpaceInfinityModulationWorkflow ...   Passed    2.87 sec
+      Start 25: SpaceInfinityNoiseModes
+10/11 Test #25: SpaceInfinityNoiseModes ...........   Passed    9.78 sec
+      Start 26: SpaceInfinityDualLFO
+11/11 Test #26: SpaceInfinityDualLFO ..............   Passed    3.15 sec
+
+100% tests passed out of 11
+
+Total Test time (real) =  78.07 sec

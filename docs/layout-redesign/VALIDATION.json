@@ -1,0 +1,33 @@
+{
+  "status": "native_layout_passed",
+  "design_size": [
+    1280,
+    800
+  ],
+  "aspect_ratio": 1.6,
+  "fresh_focused_tests": 11,
+  "test_desktop": [
+    1024,
+    768
+  ],
+  "normal_and_compact_screenshots_visually_reviewed": true,
+  "fx_and_gate_host_views_visually_reviewed": true,
+  "new_audio_or_preset_changes": false,
+  "audio_baseline": "47f69b9",
+  "audio_source_sha256": {
+    "native-vst3/Source/PluginProcessor.cpp": "ff7fab710891c8492cc9afb63a3e8bb2de7f4f3432453bf9c79de8658d5a8ca3",
+    "native-vst3/Source/PluginProcessor.h": "b45027b254fdc19aa1ce58ff0f5d4b870acf3b3cf865f39a04de782a8120773c"
+  },
+  "ui_source_sha256": {
+    "native-vst3/Source/MainWorkbench.h": "346f7f6282c66f52522f35005b780b26547075bfe250a2f92e936a8000c32821",
+    "native-vst3/Source/PluginEditor.cpp": "f6f0f121a4be9f1ffc110e620db6103e4f75eabaf032b0113ab27fa353aef419",
+    "native-vst3/Source/PluginEditor.h": "26d61ca6e8702a38cd3442caadbba5b54568efba50d5d9adde9d8997f3ab85b8"
+  },
+  "evidence_sha256": {
+    "Main.png": "2a1805c06bc652ea85e3b24345420e641c92994b4613e4fb400a77fb9ac8bf63",
+    "NATIVE_TESTS.txt": "a5b2b2371fddb84f038134e3709a541b89ac123fd7a1d2cacb59962d2a9fcc37",
+    "Compact.png": "d4b1bbf40e4b41eab4e0a05b40b9bcce11266b8c93bb6ccfb232140394f9ca2f",
+    "Sampler.png": "432888acea059320cf60196b5013dafea9c344e2719e377d0feb7da23100919a"
+  },
+  "windows_installer": "not rebuilt for this iteration"
+}
