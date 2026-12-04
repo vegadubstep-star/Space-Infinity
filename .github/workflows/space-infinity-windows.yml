@@ -40,7 +40,7 @@ jobs:
         run: |
           $output = & ctest --test-dir native-vst3/build -C Release --output-on-failure 2>&1
           $code = $LASTEXITCODE
-          $output | Tee-Object -FilePath release/audit/WINDOWS_095_NATIVE_TESTS.txt
+          $output | Tee-Object -FilePath release/audit/WINDOWS_NATIVE_TESTS.txt
           if ($code -ne 0) { throw "Native Windows tests failed: $code" }
       - name: Capture native industrial sections
         run: |

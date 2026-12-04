@@ -586,7 +586,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     inputMidi.ensureSize(262144);receivedMidi.ensureSize(262144);receivedMidi.clear();
     convolver.prepare({sr,(juce::uint32)std::max(1,maxSamples),2});
     convolutionDry.setSize(2,std::max(1,maxSamples));
-    convolutionWet.reset(sr,.03);convolutionWet.setCurrentAndTargetValue(0);
+    convolutionWet.reset(sr,.03);convolutionWet.setCurrentAndTargetValue(studioSignalFlow.load()&&param("convolverEnabled")>.5f?param("convolverMix"):0);
 
     prepareWorkflow(sr);
     eqState={};
@@ -599,7 +599,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     labMakeup.reset(sr,.025);labMakeup.setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f?juce::Decibels::decibelsToGain(-7.2f*param("labWarmth")):1.0f);
     analogueResonance.reset(sr,.02);
     analogueResonance.setCurrentAndTargetValue(param("res"));
-    juce::dsp::ProcessSpec spec{sr,(juce::uint32)std::max(maxSamples,1),2};chorus.prepare(spec);chorus.setRate(0.25f);chorus.setDepth(0.38f);chorus.setCentreDelay(9);chorus.setFeedback(0.1f);chorus.setMix(param("chorus"));reverb.setSampleRate(sr);auto wetOnlyParams=reverb.getParameters();reverbDryGain.reset(sr,.01);reverbDryGain.setCurrentAndTargetValue(studioSignalFlow.load()?1.f:wetOnlyParams.dryLevel*2);wetOnlyParams.dryLevel=0;reverb.setParameters(wetOnlyParams);reverb.setSampleRate(sr);
+    juce::dsp::ProcessSpec spec{sr,(juce::uint32)std::max(maxSamples,1),2};chorus.prepare(spec);chorus.setRate(0.25f);chorus.setDepth(0.38f);chorus.setCentreDelay(9);chorus.setFeedback(0.1f);chorus.setMix(param("chorus"));reverb.setSampleRate(sr);auto wetOnlyParams=reverb.getParameters();reverbDryGain.reset(sr,.01);reverbDryGain.setCurrentAndTargetValue(studioSignalFlow.load()?1-(param("reverbEnabled")>.5f?juce::jlimit(0.f,.8f,param("reverb"))*.65f:0):wetOnlyParams.dryLevel*2);wetOnlyParams.dryLevel=0;reverb.setParameters(wetOnlyParams);reverb.setSampleRate(sr);
     flanger.prepare(spec);
     flanger.setRate(0.23f);
     flanger.setDepth(0.28f);
@@ -620,11 +620,11 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     for(auto& band:bandCompressors){band.prepare(spec);band.setAttack(9);band.setRelease(110);}
     delaySamples.reset(sr,0.07);
     delaySamples.setCurrentAndTargetValue(float(sr*.375));
-    delayWet.reset(sr,0.025);delayWet.setCurrentAndTargetValue(param("delay"));
+    delayWet.reset(sr,0.025);delayWet.setCurrentAndTargetValue(!studioSignalFlow.load()||param("delayEnabled")>.5f?param("delay"):0);
     distortion.prepare(sr);studioCompressor.prepare(sr);studioDelay.prepare(sr);rhythm.prepare(sr);
-    echoWet.reset(sr,.025);echoWet.setCurrentAndTargetValue(0);irLevel.reset(sr,.025);irLevel.setCurrentAndTargetValue(1);
+    echoWet.reset(sr,.025);echoWet.setCurrentAndTargetValue(studioSignalFlow.load()&&param("delayEnabled")>.5f?param("echoMix"):0);irLevel.reset(sr,.025);irLevel.setCurrentAndTargetValue(studioSignalFlow.load()?juce::Decibels::decibelsToGain(param("irOutput")):1);
     studioCompWet.reset(sr,.025);studioCompWet.setCurrentAndTargetValue(param("compMix"));
-    bandMix.reset(sr,0.025);bandMix.setCurrentAndTargetValue(param("compAmount")>0.001f?1.0f:0.0f);
+    bandMix.reset(sr,0.025);bandMix.setCurrentAndTargetValue(studioSignalFlow.load()?(param("compEnabled")>.5f&&(param("compMode")>.5f?param("compMix")>.0001f:param("compAmount")>.001f)?1.f:0.f):(param("compAmount")>.001f?1.f:0.f));
     delayToneL=delayToneR=0;
     keyboardState.reset();
     dimensionChorus.prepare(sr);oscillatorMeltAmount.reset(sr,.03);oscillatorMeltAmount.setCurrentAndTargetValue(param("oscMelt"));
@@ -1316,7 +1316,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         studio::Compressor::Settings c;c.mode=compressorMode;c.threshold=param("compThreshold");c.ratio=param("compRatio");c.attack=param("compAttack");c.release=param("compRelease");
         c.low=param("compXLow");c.high=param("compXHigh");c.below=param("compBelow");c.gain=param("compGain");c.output=param("compOutput");c.limit=param("compLimit")>.5f;
         c.bandGain={param("compLowGain"),param("compMidGain"),param("compHighGain")};c.offset={param("compLowOffset"),param("compMidOffset"),param("compHighOffset")};
-        studioCompressor.configure(c,b.getNumSamples());bandMix.setTargetValue(param("compEnabled")>.5f&&param("compMix")>.0001f?1.0f:0.0f);studioCompWet.setTargetValue(param("compMix"));
+        studioCompressor.configure(c,b.getNumSamples(),studioFlow);bandMix.setTargetValue(param("compEnabled")>.5f&&param("compMix")>.0001f?1.0f:0.0f);studioCompWet.setTargetValue(param("compMix"));
         for(int i=0;i<b.getNumSamples();++i){const auto wet=studioCompressor.process(left[i],right[i]);const float enabled=bandMix.getNextValue(),mix=studioCompWet.getNextValue();
             left[i]+=enabled*(studioCompressor.dry[0]+mix*(wet[0]-studioCompressor.dry[0])-left[i]);
             right[i]+=enabled*(studioCompressor.dry[1]+mix*(wet[1]-studioCompressor.dry[1])-right[i]);}
@@ -1387,7 +1387,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         studio::Delay::Settings e;e.mode=int(param("echoMode"));e.hq=param("echoHQ")>.5f;e.feedback=param("delayFeedback");e.frequency=param("echoFrequency");e.bandwidth=param("echoBandwidth");e.output=param("echoOutput");
         e.left=float((syncL?60.0/delayBpm*beats[syncL]:param("echoTimeL"))*param("echoOffsetL"));
         e.right=linked?e.left:float((syncR?60.0/delayBpm*beats[syncR]:param("echoTimeR"))*param("echoOffsetR"));
-        studioDelay.configure(e);echoWet.setTargetValue(param("delayEnabled")>.5f?juce::jlimit(0.0f,1.0f,param("echoMix")+.4f*fxModulation[6]):0);
+        studioDelay.configure(e,studioFlow);echoWet.setTargetValue(param("delayEnabled")>.5f?juce::jlimit(0.0f,1.0f,param("echoMix")+.4f*fxModulation[6]):0);
         for(int i=0;i<b.getNumSamples();++i){const auto unshaped=studioDelay.process(left[i],right[i]);const auto wet=delayWetEQ.process(unshaped[0],unshaped[1]);const float mix=echoWet.getNextValue();left[i]=(1-mix)*left[i]+mix*wet[0];right[i]=(1-mix)*right[i]+mix*wet[1];}
     }
     finishEffect(1,b,param("delayEnabled")>.5f);
@@ -1554,7 +1554,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
     const auto set=[this](const juce::String& id,float value){if(auto* p=state.getParameter(id))p->setValueNotifyingHost(p->convertTo0to1(value));};
     const auto apply=[&](const juce::var& settings){if(const auto* obj=settings.getDynamicObject())for(const auto& property:obj->getProperties())set(property.name.toString(),float(property.value));};
     apply(tranceFactoryBank()["init_settings"]);
-    if(index==0){set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
+    if(index==0){set("compMode",1);set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
     if(index==0){
         state.state.setProperty("macroLabel0","TONE",nullptr);state.state.setProperty("macroLabel2","BODY",nullptr);
         const auto assign=[&](int source,int slot,const char* target,float amount){assignFlexibleSource(source,slot,flexibleTargetIndex(target));set(flexibleDepthId(source,slot),amount);};

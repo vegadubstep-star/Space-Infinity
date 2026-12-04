@@ -22,7 +22,7 @@ int runTranceBankSmoke(int group,const juce::File& profile){
         if(bass)check(value(*p,"patternMode")==0&&value(*p,"gateEnabled")==0&&value(*p,"pumpEnabled")==0,name+": bass must follow customer MIDI");
         if(category.contains("Leads")&&name!="Reptile Signal")check(value(*p,"attack")<=.004f&&value(*p,"ampLong")==0,name+": fast lead envelope");
         auto state=p->state.copyState();for(const auto* property:{"presetKey","factoryReference","factoryDescription"})state.removeProperty(property,nullptr);const auto settings=state.createXml()->toString();check(!fingerprints.contains(settings),name+": distinct state");fingerprints.add(settings);
-        p->prepareToPlay(48000,256);p->takeOutputPeak();juce::AudioBuffer<float> audio(2,256);double energy=0,mono=0;float peak=0,maxStep=0,previous=0;int notes=0;double first=0,last=0;
+        p->prepareToPlay(48000,256);p->takeOutputPeak();juce::AudioBuffer<float> audio(2,256);double energy=0,mono=0;float peak=0,maxStep=0,previous=0;int notes=0,playedNotes=0;double first=0,last=0;
         std::unique_ptr<juce::AudioFormatWriter> preview;
         if(profile!=juce::File{}){const auto folder=profile.getParentDirectory().getChildFile("Previews");folder.createDirectory();const auto file=folder.getChildFile(name+".wav");file.deleteFile();auto stream=file.createOutputStream();juce::WavAudioFormat format;preview.reset(format.createWriterFor(stream.get(),48000,2,24,{},0));check(preview!=nullptr,"preview writer");stream.release();}
         const int length=group>=2?1125:pad?1125:375;
@@ -32,11 +32,12 @@ int runTranceBankSmoke(int group,const juce::File& profile){
             const int cycle=pad?length:188,position=block%cycle;
             if(position==0){midi.addEvent(juce::MidiMessage::noteOn(1,note,.82f),0);if(chord)for(int offset:{7,12})midi.addEvent(juce::MidiMessage::noteOn(1,note+offset,.75f),0);}
             if(position==(pad?length-96:120)){midi.addEvent(juce::MidiMessage::allNotesOff(1),0);}
+            for(const auto event:midi)if(event.getMessage().isNoteOn())++playedNotes;
             p->processBlock(audio,midi);if(preview)check(preview->writeFromAudioSampleBuffer(audio,0,256),"preview write");for(const auto event:p->generatedNotes())if(event.getMessage().isNoteOn()){++notes;if(pattern&&position>120)check(false,name+": pattern stops after MIDI release");}
             for(int i=0;i<256;++i){const float l=audio.getSample(0,i),r=audio.getSample(1,i);check(std::isfinite(l)&&std::isfinite(r),name+": finite output");peak=std::max(peak,std::max(std::abs(l),std::abs(r)));maxStep=std::max(maxStep,std::abs(l-previous));previous=l;const double e=.5*(l*l+r*r);energy+=e;mono+=.25*(l+r)*(l+r);if(block>=24&&block<100)first+=e;if(block>=length-164&&block<length-88)last+=e;}
         }
         check(peak>.0001f&&peak<=1,name+": audible and bounded");
-        if(bass)check(notes==0&&mono>energy*.65,name+": no generated bass notes and mono compatibility");
+        if(bass)check(notes==playedNotes&&mono>energy*.65,name+": only original bass notes and mono compatibility");
         // Sequencer removed: these voices follow the player's MIDI.
         const float rawPeak=p->takeOutputPeak();if(group<2)check(std::isfinite(rawPeak)&&peak<=.990001f&&peak>.08f,name+": peak-calibrated audible output and clean safety ceiling");
         auto* row=new juce::DynamicObject;row->setProperty("index",index);row->setProperty("name",name);row->setProperty("category",category);row->setProperty("gain",value(*p,"gain"));row->setProperty("preset_trim",value(*p,"presetTrim"));row->setProperty("peak",peak);row->setProperty("raw_peak",rawPeak);row->setProperty("rms",std::sqrt(energy/(length*256)));row->setProperty("mono_ratio",mono/std::max(energy,1e-12));row->setProperty("maximum_step",maxStep);row->setProperty("generated_notes",notes);row->setProperty("late_early_energy",last/std::max(first,1e-12));rows.add(juce::var(row));

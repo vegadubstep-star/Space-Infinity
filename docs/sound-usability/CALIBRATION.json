@@ -1,0 +1,184 @@
+{
+  "target_active_level_db": -18,
+  "metric": "K-weighted 50 ms active-window level; conventional 400 ms LUFS also measured",
+  "default_peak_ceiling": 0.9,
+  "headroom_limited_count": 16,
+  "headroom_limited_presets": [
+    {
+      "key": "F1001",
+      "name": "Tunnel Knock",
+      "measured_lufs": -20.30735571480453,
+      "measured_active_level_db": -19.412202752130284,
+      "change_db": -3.1369628903377134e-06,
+      "reference_gain": 8.060456,
+      "predicted_lufs": -20.307358851767418,
+      "predicted_active_level_db": -19.412205889093173,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1006",
+      "name": "District Vowel",
+      "measured_lufs": -20.22757589616362,
+      "measured_active_level_db": -19.245451835741203,
+      "change_db": 0.009178895019530842,
+      "reference_gain": 8.069474,
+      "predicted_lufs": -20.21839700114409,
+      "predicted_active_level_db": -19.236272940721673,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1012",
+      "name": "Foundry Bite",
+      "measured_lufs": -22.676788836754305,
+      "measured_active_level_db": -21.69361967082842,
+      "change_db": 2.184129478271485,
+      "reference_gain": 9.141958,
+      "predicted_lufs": -20.49265935848282,
+      "predicted_active_level_db": -19.50949019255693,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1031",
+      "name": "Fifth Locomotion",
+      "measured_lufs": -20.723015454906427,
+      "measured_active_level_db": -19.89520402196681,
+      "change_db": 1.6364347529296879,
+      "reference_gain": 11.188513,
+      "predicted_lufs": -19.08658070197674,
+      "predicted_active_level_db": -18.25876926903712,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1032",
+      "name": "Metal Pursuit",
+      "measured_lufs": -28.6454315290318,
+      "measured_active_level_db": -28.057368868110693,
+      "change_db": 8.056900451660157,
+      "reference_gain": 14.988625,
+      "predicted_lufs": -20.58853107737164,
+      "predicted_active_level_db": -20.000468416450538,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1034",
+      "name": "Acid Tread",
+      "measured_lufs": -22.289394223234684,
+      "measured_active_level_db": -21.318086988966467,
+      "change_db": 2.3724212324218747,
+      "reference_gain": 9.485733,
+      "predicted_lufs": -19.91697299081281,
+      "predicted_active_level_db": -18.945665756544592,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1072",
+      "name": "Neon Compass",
+      "measured_lufs": -25.922230534966648,
+      "measured_active_level_db": -25.384657346080132,
+      "change_db": 6.568332692382812,
+      "reference_gain": 15.541523,
+      "predicted_lufs": -19.353897842583834,
+      "predicted_active_level_db": -18.816324653697322,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1085",
+      "name": "Crystal Relay",
+      "measured_lufs": -23.448516853117162,
+      "measured_active_level_db": -22.68055220074094,
+      "change_db": 4.289397520019531,
+      "reference_gain": 14.886802,
+      "predicted_lufs": -19.15911933309763,
+      "predicted_active_level_db": -18.39115468072141,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1122",
+      "name": "Polar Cascade",
+      "measured_lufs": -22.10436567941657,
+      "measured_active_level_db": -21.523299343696525,
+      "change_db": 2.156664649414063,
+      "reference_gain": 13.246249,
+      "predicted_lufs": -19.947701030002506,
+      "predicted_active_level_db": -19.36663469428246,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1132",
+      "name": "Reptile Circuit",
+      "measured_lufs": -23.735301259821156,
+      "measured_active_level_db": -22.985669105077736,
+      "change_db": 4.38855222290039,
+      "reference_gain": 8.20468,
+      "predicted_lufs": -19.346749036920766,
+      "predicted_active_level_db": -18.597116882177346,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1139",
+      "name": "Velvet Clockwork",
+      "measured_lufs": -26.87361997199744,
+      "measured_active_level_db": -26.290499516235716,
+      "change_db": 8.16110580493164,
+      "reference_gain": 14.255737,
+      "predicted_lufs": -18.712514167065798,
+      "predicted_active_level_db": -18.129393711304076,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1146",
+      "name": "Monastery Impact",
+      "measured_lufs": -21.813505660377057,
+      "measured_active_level_db": -20.977139187420207,
+      "change_db": 1.7393079704589844,
+      "reference_gain": 16.774407,
+      "predicted_lufs": -20.074197689918073,
+      "predicted_active_level_db": -19.237831216961222,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1148",
+      "name": "Granitic Oh",
+      "measured_lufs": -20.475007674915116,
+      "measured_active_level_db": -19.13484753286235,
+      "change_db": 0.9714727658691409,
+      "reference_gain": 15.179019,
+      "predicted_lufs": -19.503534909045975,
+      "predicted_active_level_db": -18.163374766993208,
+      "headroom_limited": true
+    },
+    {
+      "key": "Uuser_heritage200_H008",
+      "name": "Dream Corridor",
+      "measured_lufs": -19.150188623719067,
+      "measured_active_level_db": -18.845036155582708,
+      "change_db": -0.0005677363281257897,
+      "reference_gain": 8.663037,
+      "predicted_lufs": -19.150756360047193,
+      "predicted_active_level_db": -18.845603891910834,
+      "headroom_limited": true
+    },
+    {
+      "key": "Uuser_heritage200_H066",
+      "name": "Ah Glasshouse",
+      "measured_lufs": -21.314040181581714,
+      "measured_active_level_db": -20.44845707920961,
+      "change_db": 0.340594414062501,
+      "reference_gain": 16.59682,
+      "predicted_lufs": -20.973445767519213,
+      "predicted_active_level_db": -20.10786266514711,
+      "headroom_limited": true
+    },
+    {
+      "key": "Uuser_heritage200_H153",
+      "name": "Red Attack",
+      "measured_lufs": -20.410339116679225,
+      "measured_active_level_db": -19.634026916497838,
+      "change_db": 3.2324218679491423e-07,
+      "reference_gain": 8.841019,
+      "predicted_lufs": -20.410338793437038,
+      "predicted_active_level_db": -19.63402659325565,
+      "headroom_limited": true
+    }
+  ]
+}

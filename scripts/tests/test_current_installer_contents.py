@@ -1,4 +1,4 @@
-"""Verify the 0.9.5 delivery using current binaries, banks and evidence."""
+"""Verify current deliveries using their binaries, banks and matching evidence."""
 import hashlib,io,json,re,struct,zipfile
 from pathlib import Path
 
@@ -17,9 +17,13 @@ def verify_current(archive):
         inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');assert inventory['native_version']==version and inventory['parameter_count']==len(inventory['parameters'])==1248
         ids={p['id'] for p in inventory['parameters']};assert len(ids)==1248
         assert {'labWarmth','labMovement','labVariation','distFollowCutoff','gateVolSource','gateCutSource','gateResSource','gatePanSource','gateHz','sampleOscEnabled','sampleGain','subWave','noiseMode','pitchUpLimit','pitchDownLimit'}<=ids
-        native=read('audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and '0 tests failed out of 29' in native
-        audit=doc('audit/STUDIO_OVERHAUL_20261202_VERIFICATION.json');assert audit['status']=='passed' and audit['presets_freshly_rendered']==300 and audit['phrase_and_stress_scenes']==600 and not audit['errors']
-        assert audit['maximum_default_true_peak_4x']<1 and audit['maximum_stress_true_peak_4x']<1
+        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'0 tests failed out of (?:29|30)\b',native)
+        if 'audit/SOUND_USABILITY_BANK_REPORT.json' in m['files']:
+            audit=doc('audit/SOUND_USABILITY_BANK_REPORT.json');assert audit['status']=='passed' and audit['presets']==300 and audit['scenes']==600 and not audit['errors']
+            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and '0 tests failed out of 30' in native
+        else:
+            audit=doc('audit/STUDIO_OVERHAUL_20261202_VERIFICATION.json');assert audit['status']=='passed' and audit['presets_freshly_rendered']==300 and audit['phrase_and_stress_scenes']==600 and not audit['errors']
+            assert audit['maximum_default_true_peak_4x']<1 and audit['maximum_stress_true_peak_4x']<1
         catalog=doc('audit/INSTALLED_CATALOGUE.json');assert catalog['active_presets']==len(catalog['settings'])==300
         for name,bank in catalog['banks'].items():
             data=read(name);digest=hashlib.sha256(data).hexdigest();assert digest==bank['sha256']==audit['bundled_bank_sha256s'][name]==read(name+'.sha256').decode('utf-8-sig').split()[0]

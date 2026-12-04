@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "31de89e22158e74335c86074855c885e3e50fec5",
+  "banks": [
+    {
+      "bank": "SPACE_INFINITY_Heritage_200.zip",
+      "stable_preset_ids": 200,
+      "unchanged_embedded_samples": 0
+    },
+    {
+      "bank": "SPACE_INFINITY_Lush_Trance_20.zip",
+      "stable_preset_ids": 20,
+      "unchanged_embedded_samples": 0
+    },
+    {
+      "bank": "SPACE_INFINITY_Orbit_Voices.zip",
+      "stable_preset_ids": 48,
+      "unchanged_embedded_samples": 48
+    }
+  ],
+  "sample_bytes_changed": 0
+}

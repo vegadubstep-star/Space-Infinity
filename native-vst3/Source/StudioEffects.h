@@ -14,14 +14,15 @@ public:
         std::array<float,3> bandGain{},offset{};
     };
     void prepare(double rate){
-        sr=rate;juce::dsp::ProcessSpec spec{rate,512,2};
+        sr=rate;configured=false;juce::dsp::ProcessSpec spec{rate,512,2};
         lo.prepare(spec);hi.prepare(spec);align.prepare(spec);
         align.setType(juce::dsp::LinkwitzRileyFilterType::allpass);envelope={};gainDb={};
         low.reset(rate,.04);high.reset(rate,.04);makeup.reset(rate,.025);
         low.setCurrentAndTargetValue(180);high.setCurrentAndTargetValue(2600);makeup.setCurrentAndTargetValue(1);
     }
-    void configure(const Settings& value,int block){
+    void configure(const Settings& value,int block,bool initialise=false){
         s=value;s.ratio=juce::jmax(1.0f,s.ratio);s.below=juce::jlimit(.25f,4.0f,s.below);
+        if(initialise&&!configured){low.setCurrentAndTargetValue(juce::jlimit(20.0f,float(sr*.2),s.low));high.setCurrentAndTargetValue(juce::jlimit(s.low*1.25f,float(sr*.44),s.high));makeup.setCurrentAndTargetValue(juce::Decibels::decibelsToGain(s.gain+s.output));}configured=true;
         low.setTargetValue(juce::jlimit(20.0f,float(sr*.2),s.low));
         high.setTargetValue(juce::jlimit(s.low*1.25f,float(sr*.44),s.high));
         const float l=low.skip(block),h=juce::jmax(l*1.25f,high.skip(block));
@@ -67,7 +68,7 @@ private:
         input[i]=juce::jmax(input[i],peak);reduction[i]=juce::jmax(reduction[i],-gainDb[i]);
         return juce::Decibels::decibelsToGain(gainDb[i]);
     }
-    Settings s;double sr=48000;float attack=0,release=0;
+    Settings s;double sr=48000;float attack=0,release=0;bool configured=false;
     std::array<float,3> envelope{},gainDb{};
     juce::dsp::LinkwitzRileyFilter<float> lo,hi,align;
     juce::SmoothedValue<float> low,high,makeup;
@@ -77,7 +78,7 @@ class Delay {
 public:
     struct Settings {int mode=1;bool hq=true;float left=.375f,right=.375f,feedback=.35f,frequency=5700,bandwidth=.8f,output=0;};
     void prepare(double rate){
-        sr=rate;const int n=int(rate*4)+8;
+        sr=rate;configured=false;const int n=int(rate*4)+8;
         for(auto& b:buffer)b.assign(size_t(n),0);position=0;hp={};lp={};
         left.reset(rate,.05);right.reset(rate,.05);feedback.reset(rate,.03);output.reset(rate,.025);
         frequency.reset(rate,.03);bandwidth.reset(rate,.03);
@@ -85,8 +86,9 @@ public:
         feedback.setCurrentAndTargetValue(.35f);output.setCurrentAndTargetValue(1);
         frequency.setCurrentAndTargetValue(5700);bandwidth.setCurrentAndTargetValue(.8f);
     }
-    void configure(const Settings& value){
-        s=value;left.setTargetValue(juce::jlimit(1.0f,float(buffer[0].size()-5),float(sr)*s.left));
+    void configure(const Settings& value,bool initialise=false){
+        s=value;if(initialise&&!configured){left.setCurrentAndTargetValue(juce::jlimit(1.0f,float(buffer[0].size()-5),float(sr)*s.left));right.setCurrentAndTargetValue(juce::jlimit(1.0f,float(buffer[0].size()-5),float(sr)*s.right));feedback.setCurrentAndTargetValue(juce::jlimit(0.f,.95f,s.feedback));output.setCurrentAndTargetValue(juce::Decibels::decibelsToGain(s.output));frequency.setCurrentAndTargetValue(juce::jlimit(20.f,float(sr*.4),s.frequency));bandwidth.setCurrentAndTargetValue(juce::jlimit(0.f,1.f,s.bandwidth));}configured=true;
+        left.setTargetValue(juce::jlimit(1.0f,float(buffer[0].size()-5),float(sr)*s.left));
         right.setTargetValue(juce::jlimit(1.0f,float(buffer[0].size()-5),float(sr)*s.right));
         feedback.setTargetValue(juce::jlimit(0.0f,.95f,s.feedback));output.setTargetValue(juce::Decibels::decibelsToGain(s.output));
         frequency.setTargetValue(juce::jlimit(20.0f,float(sr*.4),s.frequency));bandwidth.setTargetValue(juce::jlimit(0.0f,1.0f,s.bandwidth));
@@ -113,7 +115,7 @@ private:
         const float p0=get(a-1),p1=get(a),p2=get(a+1),p3=get(a+2);
         return p1+.5f*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)));
     }
-    Settings s;double sr=48000;size_t position=0;
+    Settings s;double sr=48000;size_t position=0;bool configured=false;
     std::array<std::vector<float>,2> buffer;
     std::array<float,2> hp{},lp{};
     juce::SmoothedValue<float> left,right,feedback,output,frequency,bandwidth;

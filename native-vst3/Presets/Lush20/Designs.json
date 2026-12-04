@@ -427,18 +427,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 1.320802,
+        "presetReferenceGain": 7.938103,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -514,7 +520,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.427136
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT003",
@@ -688,18 +731,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 1.51575,
+        "presetReferenceGain": 8.224021,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -775,7 +824,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.452261
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT004",
@@ -952,18 +1038,24 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0.862664,
+        "presetReferenceGain": 7.591547,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -1039,7 +1131,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.414573
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT005",
@@ -1213,18 +1342,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0.953415,
+        "presetReferenceGain": 7.039709,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -1300,7 +1435,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.552764
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT006",
@@ -1731,18 +1903,24 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 1.28546,
+        "presetReferenceGain": 7.972208,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -1818,7 +1996,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.521357
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT008",
@@ -1992,18 +2207,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": -0.917783,
+        "presetReferenceGain": 5.688472,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -2079,7 +2300,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.471106
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT009",
@@ -2253,18 +2511,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0.574323,
+        "presetReferenceGain": 7.317148,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -2340,7 +2604,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.40201
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT010",
@@ -2517,18 +2818,24 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": 1.247628,
+        "presetReferenceGain": 8.03058,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -2604,7 +2911,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.48995
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT011",
@@ -2778,18 +3122,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 2.690565,
+        "presetReferenceGain": 9.316289,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -2865,7 +3215,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.44598
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT012",
@@ -3039,18 +3426,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 1,
-        "presetReferenceGain": 1.389317,
+        "presetReferenceGain": 8.249894,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -3126,7 +3519,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.734925
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT013",
@@ -3300,18 +3730,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 2.767453,
+        "presetReferenceGain": 9.406575,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -3387,7 +3823,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.351759
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT014",
@@ -3564,18 +4037,24 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 1,
         "characterFilterMode": 0,
-        "presetReferenceGain": 2.461111,
+        "presetReferenceGain": 9.207434,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -3651,7 +4130,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.420854
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT015",
@@ -3825,18 +4341,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 5,
-        "presetReferenceGain": 2.209514,
+        "presetReferenceGain": 8.302312,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -3912,7 +4434,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.75
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT016",
@@ -4086,18 +4645,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 2.161858,
+        "presetReferenceGain": 8.836963,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -4173,7 +4738,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.383166
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT017",
@@ -4350,18 +4952,24 @@
         "oscTransitionCurve": -0.2,
         "oscTransitionDirection": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 1.987012,
+        "presetReferenceGain": 8.825579,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -4437,7 +5045,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.477387
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT018",
@@ -4865,18 +5510,24 @@
         "filterMorph": 0.12,
         "oscTransition": 0,
         "characterFilterMode": 0,
-        "presetReferenceGain": 0.686091,
+        "presetReferenceGain": 7.456885,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "macro_labels": [
-        "OPEN",
-        "BODY",
-        "HORIZON"
+        "TONE",
+        "CONTOUR",
+        "BODY"
       ],
       "macros": [
         {
@@ -4952,7 +5603,44 @@
       ],
       "review_revision": "lead-level-090",
       "review_peak_ceiling_dbfs": -0.3,
-      "reference": "Lush Trance architecture influence; original Infinity programming"
+      "reference": "Lush Trance architecture influence; original Infinity programming",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.370603
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ]
     },
     {
       "id": "LT020",

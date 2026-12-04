@@ -710,6 +710,9 @@ void SpaceInfinityEditor::updateSourceControls(){
     for(auto* c:std::array<juce::Component*,5>{&noiseHeader,&noiseLevelLabel,&noiseType,&noiseMode,&noiseLevel}){c->setVisible(!fxPage&&inlineFilterSources);if(!fxPage&&inlineFilterSources)c->toFront(false);}
     noiseOpen.setVisible(!fxPage&&!inlineFilterSources);subOpen.setVisible(!fxPage&&!inlineFilterSources);
     const bool sampled=processor.state.getRawParameterValue("source")->load()>.5f,layer=sampled&&processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f;
+    knobs[5].setEnabled(!sampled);labels[5].setEnabled(!sampled);
+    knobs[5].setTooltip(sampled?"Sample and Oscillator B use their independent gain controls.":"Balance oscillator A against oscillator B.");
+    for(auto* control:std::array<juce::Component*,3>{&noiseLevel,&noiseType,&noiseMode})control->setEnabled(!sampled||layer);noiseOpen.setEnabled(!sampled||layer);
     filterRoutes[0].setButtonText(sampled?"SAMPLE":"A");filterRoutes[0].setTooltip(sampled?"Route the sample through the filter. Off preserves full-range sample playback.":"Route oscillator A through the filter.");
     sampleOsc.setVisible(!fxPage&&sampled);sampleGrains.setVisible(!fxPage&&sampled&&layer);sampleGainKnob.setVisible(!fxPage&&sampled);sampleGainLabel.setVisible(!fxPage&&sampled);if(!fxPage&&sampled){sampleGainKnob.toFront(false);sampleGainLabel.toFront(false);}
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled&&!layer);

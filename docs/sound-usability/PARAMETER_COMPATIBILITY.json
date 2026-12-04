@@ -1,0 +1,84 @@
+{
+  "baseline_version": "0.9.5",
+  "current_version": "0.9.6",
+  "parameter_count": 1248,
+  "host_mapping_changes": [],
+  "init_changes": [
+    {
+      "id": "echoMix",
+      "before": 0.25,
+      "after": 0.0
+    },
+    {
+      "id": "compMode",
+      "before": 0.0,
+      "after": 1.0
+    },
+    {
+      "id": "echoMode",
+      "before": 0.0,
+      "after": 2.0
+    },
+    {
+      "id": "delayEnabled",
+      "before": 0.0,
+      "after": 1.0
+    },
+    {
+      "id": "reverbEnabled",
+      "before": 0.0,
+      "after": 1.0
+    },
+    {
+      "id": "reverb",
+      "before": 0.25,
+      "after": 0.0
+    },
+    {
+      "id": "macroRoute1",
+      "before": 2.0,
+      "after": 0.0
+    },
+    {
+      "id": "macroRoute2",
+      "before": 3.0,
+      "after": 0.0
+    },
+    {
+      "id": "freeMacroDepth0_0",
+      "before": 1.0,
+      "after": 0.299999952316284
+    },
+    {
+      "id": "freeMacroDepth2_0",
+      "before": 1.0,
+      "after": 0.180000066757202
+    },
+    {
+      "id": "freeMacroDepth2_1",
+      "before": 1.0,
+      "after": -0.024999976158142
+    },
+    {
+      "id": "performanceFlexDepth1_0",
+      "before": 1.0,
+      "after": 0.25
+    },
+    {
+      "id": "performanceFlexDepth1_1",
+      "before": 1.0,
+      "after": 0.299999952316284
+    },
+    {
+      "id": "performanceFlexDepth2_0",
+      "before": 1.0,
+      "after": 0.180000066757202
+    },
+    {
+      "id": "performanceFlexDepth2_1",
+      "before": 1.0,
+      "after": 0.120000004768372
+    }
+  ],
+  "baseline_source": "Verified public 0.9.5 Windows installer ZIP / audit/NATIVE_PARAMETER_INVENTORY.json"
+}

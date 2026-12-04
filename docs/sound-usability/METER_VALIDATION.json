@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "reference": "FFmpeg ebur128 independent 400 ms BS.1770 gated loudness check; short active-note metric reported separately",
+  "fixtures": [
+    {
+      "fixture": 0,
+      "native_lufs": -19.9933,
+      "ffmpeg_lufs": -20.0,
+      "difference_lu": 0.0067
+    },
+    {
+      "fixture": 1,
+      "native_lufs": -25.6675,
+      "ffmpeg_lufs": -25.7,
+      "difference_lu": 0.0325
+    }
+  ]
+}

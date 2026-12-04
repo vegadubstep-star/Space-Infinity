@@ -10,7 +10,7 @@ $paths=@($names | ForEach-Object { Join-Path $release $_ })
 foreach ($path in $paths) { if (-not (Test-Path $path -PathType Leaf)) { throw "Missing verified asset: $path" } }
 & gh release view $tag --repo $repo --json tagName 2>$null | Out-Null
 if ($LASTEXITCODE -eq 0) { throw "Release $tag already exists; refusing to overwrite it." }
-& gh release create $tag --repo $repo --target $env:GITHUB_SHA --draft --prerelease --title "SPACE INFINITY $version - Windows x64" --notes-file "$release/UPDATE_095.md"
+& gh release create $tag --repo $repo --target $env:GITHUB_SHA --draft --prerelease --title "SPACE INFINITY $version - Windows x64" --notes-file "$release/UPDATE_$($version.Replace('.', '')).md"
 if ($LASTEXITCODE -ne 0) { throw 'Draft release creation failed.' }
 & gh release upload $tag @paths --repo $repo
 if ($LASTEXITCODE -ne 0) { throw 'Asset upload failed; release remains a draft.' }
@@ -19,5 +19,5 @@ foreach ($name in $names) {
     $found=@($assets | Where-Object { $_.name -eq $name })
     if ($found.Count -ne 1 -or $found[0].size -ne (Get-Item (Join-Path $release $name)).Length) { throw "Uploaded asset mismatch: $name" }
 }
-& gh release edit $tag --repo $repo --draft=false --prerelease --notes-file "$release/UPDATE_095.md"
+& gh release edit $tag --repo $repo --draft=false --prerelease --notes-file "$release/UPDATE_$($version.Replace('.', '')).md"
 if ($LASTEXITCODE -ne 0) { throw 'Could not publish verified draft.' }

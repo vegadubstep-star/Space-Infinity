@@ -135,7 +135,7 @@
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
         "sampleOscEnabled": 1,
-        "presetReferenceGain": 8.488499,
+        "presetReferenceGain": 8.679721,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -147,11 +147,65 @@
         "delayWetHighGain": -1,
         "grainSpray": 0.025,
         "labWarmth": 0.07,
-        "labVariation": 0.035
+        "labVariation": 0.035,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Astral_Chorus.wav",
       "root_midi": 60,
-      "reference": "Cocooma / German hard-trance sustained choir and choir-stab vocabulary"
+      "reference": "Cocooma / German hard-trance sustained choir and choir-stab vocabulary",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.219849
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.07
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.0125
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O004",
@@ -291,7 +345,7 @@
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
         "sampleOscEnabled": 1,
-        "presetReferenceGain": 4.451615,
+        "presetReferenceGain": 4.561476,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -303,11 +357,65 @@
         "delayWetHighGain": -1,
         "grainSpray": 0.025,
         "labWarmth": 0.07,
-        "labVariation": 0.035
+        "labVariation": 0.035,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Stellar_Sanctum.wav",
       "root_midi": 72,
-      "reference": "Cocooma / German hard-trance sustained choir and choir-stab vocabulary"
+      "reference": "Cocooma / German hard-trance sustained choir and choir-stab vocabulary",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.219849
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.07
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.0125
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O007",
@@ -316,10 +424,10 @@
       "settings": {
         "cutoff": 6000,
         "res": 0.13,
-        "attack": 0.0015,
+        "attack": 0.003,
         "release": 0.09,
-        "ampDecay": 0.2,
-        "ampSustain": 0.12,
+        "ampDecay": 0.28,
+        "ampSustain": 0.3,
         "ampVelocity": 0.25,
         "delayFeedback": 0.22,
         "echoTimeL": 0.28,
@@ -337,8 +445,8 @@
         "engineMode": 1,
         "source": 3,
         "sampleRoot": 48,
-        "sampleStart": 0.13,
-        "sampleEnd": 0.86,
+        "sampleStart": 0.25,
+        "sampleEnd": 0.8,
         "filterDecay": 0.26,
         "filterSustain": 0.4,
         "filterEnvAmount": 0.7,
@@ -349,7 +457,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.899309,
+        "presetReferenceGain": 10.241267,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -361,11 +469,75 @@
         "delayWetHighGain": -1,
         "grainSpray": 0.025,
         "labWarmth": 0.07,
-        "labVariation": 0.035
+        "labVariation": 0.035,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "compEnabled": 1,
+        "compMode": 1,
+        "compThreshold": -17.0036,
+        "compRatio": 3.5,
+        "compAttack": 0.3,
+        "compRelease": 70,
+        "compMix": 0.85,
+        "compGain": 0,
+        "compOutput": 0,
+        "fxOutput0": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Celestial_Oath.wav",
       "root_midi": 48,
-      "reference": "Cocooma / German hard-trance sustained choir and choir-stab vocabulary"
+      "reference": "Cocooma / German hard-trance sustained choir and choir-stab vocabulary",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.219849
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.07
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.0125
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O008",
@@ -644,7 +816,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.124898,
+        "presetReferenceGain": 6.170512,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -656,11 +828,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Ion_Lance.wav",
       "root_midi": 48,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.376884
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O014",
@@ -701,7 +927,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.991196,
+        "presetReferenceGain": 7.330117,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -4,
         "delayWetLowFreq": 230,
@@ -713,11 +939,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Photon_Crest.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.125628
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O015",
@@ -759,7 +1039,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.997587,
+        "presetReferenceGain": 5.91025,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -771,11 +1051,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Reactor_Edge.wav",
       "root_midi": 48,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.540201
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O016",
@@ -816,7 +1150,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.057767,
+        "presetReferenceGain": 6.368567,
         "delayWetLowFreq": 230,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 240,
@@ -829,11 +1163,84 @@
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "routeA": 0
+        "routeA": 0,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "eqEnabled": 1,
+        "eqMode0": 1,
+        "eq0Gain": 0,
+        "eqMode1": 0,
+        "eq1Gain": 0,
+        "eqMode2": 0,
+        "eq2Gain": 0,
+        "eqMode3": 0,
+        "eq3Gain": 0,
+        "eqMode4": 0,
+        "eq4Gain": 0,
+        "eqMode5": 0,
+        "eq5Gain": 0,
+        "eqMode6": 2,
+        "eq6Gain": 0,
+        "eq6Frequency": 4500,
+        "eq6Q": 0.7071,
+        "eq0Frequency": 180,
+        "eq0Q": 0.7071
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Quantum_Blade.wav",
       "root_midi": 48,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "eq6Gain",
+          "depth": 0.111111
+        },
+        {
+          "source": 2,
+          "target": "eq0Gain",
+          "depth": 0.083333
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O017",
@@ -874,7 +1281,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 8.203886,
+        "presetReferenceGain": 8.346473,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -886,11 +1293,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Solar_Needle.wav",
       "root_midi": 72,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.376884
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O018",
@@ -975,7 +1436,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.988313,
+        "presetReferenceGain": 6.448908,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -987,11 +1448,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Prism_Engine.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.540201
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O020",
@@ -1032,7 +1547,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.305207,
+        "presetReferenceGain": 6.58721,
         "delayWetLowFreq": 230,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 240,
@@ -1045,11 +1560,84 @@
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "routeA": 0
+        "routeA": 0,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "eqEnabled": 1,
+        "eqMode0": 1,
+        "eq0Gain": 0,
+        "eqMode1": 0,
+        "eq1Gain": 0,
+        "eqMode2": 0,
+        "eq2Gain": 0,
+        "eqMode3": 0,
+        "eq3Gain": 0,
+        "eqMode4": 0,
+        "eq4Gain": 0,
+        "eqMode5": 0,
+        "eq5Gain": 0,
+        "eqMode6": 2,
+        "eq6Gain": 0,
+        "eq6Frequency": 4500,
+        "eq6Q": 0.7071,
+        "eq0Frequency": 180,
+        "eq0Q": 0.7071
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Velocity_Arc.wav",
       "root_midi": 48,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "eq6Gain",
+          "depth": 0.111111
+        },
+        {
+          "source": 2,
+          "target": "eq0Gain",
+          "depth": 0.083333
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O021",
@@ -1090,7 +1678,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.219896,
+        "presetReferenceGain": 5.142761,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1102,11 +1690,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Gravity_Pulse.wav",
       "root_midi": 36,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.376884
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O022",
@@ -1148,7 +1790,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.133511,
+        "presetReferenceGain": 7.443479,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -4,
         "delayWetLowFreq": 230,
@@ -1160,11 +1802,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Event_Horizon.wav",
       "root_midi": 48,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.125628
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O023",
@@ -1205,7 +1901,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 4.698378,
+        "presetReferenceGain": 2.925105,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1217,11 +1913,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Aurora_Beam.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.540201
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O024",
@@ -1261,7 +2011,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.075498,
+        "presetReferenceGain": 7.290621,
         "delayWetLowFreq": 230,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 240,
@@ -1274,11 +2024,84 @@
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "routeA": 0
+        "routeA": 0,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "eqEnabled": 1,
+        "eqMode0": 1,
+        "eq0Gain": 0,
+        "eqMode1": 0,
+        "eq1Gain": 0,
+        "eqMode2": 0,
+        "eq2Gain": 0,
+        "eqMode3": 0,
+        "eq3Gain": 0,
+        "eqMode4": 0,
+        "eq4Gain": 0,
+        "eqMode5": 0,
+        "eq5Gain": 0,
+        "eqMode6": 2,
+        "eq6Gain": 0,
+        "eq6Frequency": 4500,
+        "eq6Q": 0.7071,
+        "eq0Frequency": 180,
+        "eq0Q": 0.7071
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Starlight_Alloy.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "eq6Gain",
+          "depth": 0.111111
+        },
+        {
+          "source": 2,
+          "target": "eq0Gain",
+          "depth": 0.083333
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O025",
@@ -1318,7 +2141,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.417003,
+        "presetReferenceGain": 6.432332,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1330,11 +2153,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Violet_Core.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.376884
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O026",
@@ -1375,7 +2252,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.421888,
+        "presetReferenceGain": 6.730314,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -4,
         "delayWetLowFreq": 230,
@@ -1387,11 +2264,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Infinity_Signal.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.125628
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O027",
@@ -1433,7 +2364,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.91696,
+        "presetReferenceGain": 6.805539,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1445,11 +2376,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Spectral_Flare.wav",
       "root_midi": 76,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.540201
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O028",
@@ -1490,7 +2475,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.680345,
+        "presetReferenceGain": 5.097192,
         "delayWetLowFreq": 230,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 240,
@@ -1503,11 +2488,84 @@
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "routeA": 0
+        "routeA": 0,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "eqEnabled": 1,
+        "eqMode0": 1,
+        "eq0Gain": 0,
+        "eqMode1": 0,
+        "eq1Gain": 0,
+        "eqMode2": 0,
+        "eq2Gain": 0,
+        "eqMode3": 0,
+        "eq3Gain": 0,
+        "eqMode4": 0,
+        "eq4Gain": 0,
+        "eqMode5": 0,
+        "eq5Gain": 0,
+        "eqMode6": 2,
+        "eq6Gain": 0,
+        "eq6Frequency": 4500,
+        "eq6Q": 0.7071,
+        "eq0Frequency": 180,
+        "eq0Q": 0.7071
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Orbital_Vector.wav",
       "root_midi": 45,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "eq6Gain",
+          "depth": 0.111111
+        },
+        {
+          "source": 2,
+          "target": "eq0Gain",
+          "depth": 0.083333
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O029",
@@ -1547,7 +2605,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.097272,
+        "presetReferenceGain": 4.442914,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1559,11 +2617,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Chromatic_Orbit.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.376884
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O030",
@@ -1604,7 +2716,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.338683,
+        "presetReferenceGain": 5.649101,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -4,
         "delayWetLowFreq": 230,
@@ -1616,11 +2728,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Eclipse_Crown.wav",
       "root_midi": 60,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.125628
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O031",
@@ -1662,7 +2828,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 4.154259,
+        "presetReferenceGain": 2.369746,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1674,11 +2840,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Deep_Space_Relay.wav",
       "root_midi": 40,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.540201
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O032",
@@ -1719,7 +2939,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.875968,
+        "presetReferenceGain": 7.22428,
         "delayWetLowFreq": 230,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 240,
@@ -1732,11 +2952,84 @@
         "labWarmth": 0.16,
         "labMovement": 0.09,
         "labVariation": 0.12,
-        "routeA": 0
+        "routeA": 0,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "eqEnabled": 1,
+        "eqMode0": 1,
+        "eq0Gain": 0,
+        "eqMode1": 0,
+        "eq1Gain": 0,
+        "eqMode2": 0,
+        "eq2Gain": 0,
+        "eqMode3": 0,
+        "eq3Gain": 0,
+        "eqMode4": 0,
+        "eq4Gain": 0,
+        "eqMode5": 0,
+        "eq5Gain": 0,
+        "eqMode6": 2,
+        "eq6Gain": 0,
+        "eq6Frequency": 4500,
+        "eq6Q": 0.7071,
+        "eq0Frequency": 180,
+        "eq0Q": 0.7071
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Pulse_Meridian.wav",
       "root_midi": 29,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "eq6Gain",
+          "depth": 0.111111
+        },
+        {
+          "source": 2,
+          "target": "eq0Gain",
+          "depth": 0.083333
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O033",
@@ -1777,7 +3070,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 4.290558,
+        "presetReferenceGain": 4.386374,
         "reverbWetLowFreq": 240,
         "reverbWetLowGain": -4,
         "reverbWetMidFreq": 700,
@@ -1789,11 +3082,65 @@
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
         "labMovement": 0.09,
-        "labVariation": 0.12
+        "labVariation": 0.12,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Radiant_Flight.wav",
       "root_midi": 24,
-      "reference": "Gouryella - Gouryella"
+      "reference": "Gouryella - Gouryella",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.376884
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.25
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.3
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.18
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.12
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O034",
@@ -1831,13 +3178,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 1.575486,
+        "presetReferenceGain": -1.417566,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Dark_Matter.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.106784
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O035",
@@ -1875,13 +3285,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 1.937238,
+        "presetReferenceGain": 0.512539,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Sub_Reactor.wav",
       "root_midi": 33,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.035
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O036",
@@ -1920,13 +3393,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -8.638913,
+        "presetReferenceGain": -9.289329,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Gravity_Well.wav",
       "root_midi": 33,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.163317
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O037",
@@ -1964,13 +3500,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 3.634836,
+        "presetReferenceGain": 1.369809,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Ion_Impact.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.106784
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O038",
@@ -2008,13 +3607,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 2.066933,
+        "presetReferenceGain": -1.275439,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Void_Anchor.wav",
       "root_midi": 24,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.035
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O039",
@@ -2053,13 +3715,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 1.179044,
+        "presetReferenceGain": -0.764038,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Plasma_Roller.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.163317
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O040",
@@ -2097,13 +3822,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -0.291295,
+        "presetReferenceGain": -3.660025,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Quantum_Engine.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.106784
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O041",
@@ -2141,18 +3929,81 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 1.5552,
+        "presetReferenceGain": -3.799739,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "eqEnabled": 1,
         "eqMode0": 1,
         "eq0Frequency": 125,
         "eq0Gain": 1.5,
-        "eq0Q": 0.7071
+        "eq0Q": 0.7071,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Magnetic_Knock.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.035
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O042",
@@ -2191,13 +4042,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 0.159771,
+        "presetReferenceGain": -0.4998,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Low_Orbit.wav",
       "root_midi": 29,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.163317
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O043",
@@ -2235,13 +4149,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 2.365678,
+        "presetReferenceGain": -1.082373,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Reactor_Coil.wav",
       "root_midi": 38,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.106784
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O044",
@@ -2279,13 +4256,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 2.285641,
+        "presetReferenceGain": -2.7309,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Proton_Punch.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.035
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O045",
@@ -2324,7 +4364,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -3.318571,
+        "presetReferenceGain": -3.975542,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "subLevel": 0.28,
@@ -2341,11 +4381,69 @@
         "eq0Q": 0.7071,
         "eq2Frequency": 460,
         "eq2Gain": -1.2,
-        "eq2Q": 0.8
+        "eq2Q": 0.8,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Metallic_Undertow.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.163317
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O046",
@@ -2383,13 +4481,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -1.131237,
+        "presetReferenceGain": -4.570645,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Violet_Pressure.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.106784
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O047",
@@ -2427,13 +4588,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 0.590166,
+        "presetReferenceGain": -2.643184,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Blackstar_Sub.wav",
       "root_midi": 24,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.035
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     },
     {
       "id": "O048",
@@ -2472,13 +4696,76 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -8.157946,
+        "presetReferenceGain": -8.841694,
         "labWarmth": 0.22,
-        "labVariation": 0.06
+        "labVariation": 0.06,
+        "outputSafety": 1,
+        "macroRoute1": 0,
+        "macroRoute1_1": 0,
+        "macroRoute1_2": 0,
+        "macroRoute2": 0,
+        "macroRoute2_1": 0,
+        "macroRoute2_2": 0,
+        "reverbEnabled": 1,
+        "delayEnabled": 1,
+        "fxOutput7": 0,
+        "fxOutput1": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Deep_Field.wav",
       "root_midi": 36,
-      "reference": "JUNO pluck bass / early German hard-trance offbeat bass"
+      "reference": "JUNO pluck bass / early German hard-trance offbeat bass",
+      "performance_routes": [
+        {
+          "source": 0,
+          "target": "cutoff",
+          "depth": 0.163317
+        },
+        {
+          "source": 2,
+          "target": "filterInputDrive",
+          "depth": 0.18
+        },
+        {
+          "source": 2,
+          "target": "presetTrim",
+          "depth": -0.025
+        },
+        {
+          "source": 2,
+          "target": "subLevel",
+          "depth": 0.07
+        },
+        {
+          "source": 7,
+          "target": "osc1Width",
+          "depth": 0.12
+        },
+        {
+          "source": 7,
+          "target": "osc2Width",
+          "depth": 0.18
+        },
+        {
+          "source": 7,
+          "target": "grainSpread",
+          "depth": 0.12
+        },
+        {
+          "source": 8,
+          "target": "reverb",
+          "depth": 0.08
+        },
+        {
+          "source": 8,
+          "target": "echoMix",
+          "depth": 0.06
+        }
+      ],
+      "macro_labels": [
+        "TONE",
+        "CONTOUR",
+        "BODY"
+      ]
     }
   ]
 }
