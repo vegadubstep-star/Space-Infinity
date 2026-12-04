@@ -3,10 +3,12 @@
 
 // Presentation only. No audio parameters or engine state belong in this file.
 namespace instrument {
-inline constexpr juce::uint32 chassis=0xff15171a, panel=0xff202328, well=0xff101215;
-inline constexpr juce::uint32 edge=0xff34383d, blue=0xff18a9e6, dimBlue=0xff0876a5;
-inline constexpr juce::uint32 text=0xffc5c9ce, secondary=0xff879099, amber=0xffc6a044;
-inline constexpr juce::uint32 grid=0xff283038, clip=0xffe67b64;
+inline constexpr juce::uint32 chassis=0xff141318, panel=0xff232229, well=0xff0c0b10;
+inline constexpr juce::uint32 edge=0xff423a47, pink=0xffff4f9d, dimPink=0xff9e315f, blush=0xffffc0dc;
+// Existing presentation names stay source compatible across the native panels.
+inline constexpr juce::uint32 blue=pink, dimBlue=dimPink;
+inline constexpr juce::uint32 text=0xffdbd6df, secondary=0xffa39aa8, amber=0xffc6a044;
+inline constexpr juce::uint32 grid=0xff342c38, clip=0xffe67b64;
 inline juce::Colour colour(juce::uint32 value){return juce::Colour(value);}
 juce::Typeface::Ptr bodyTypeface();
 juce::Typeface::Ptr headingTypeface();

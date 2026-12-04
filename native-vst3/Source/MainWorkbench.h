@@ -82,20 +82,20 @@ public:
     void setSnapEnabled(bool enabled){snapEnabled=enabled;}
     void setPaintMode(bool enabled){paintMode=enabled;}
     void paint(juce::Graphics& g)override{
-        const auto r=graph();g.fillAll(juce::Colour(0xff101215));HardwareTheme::display(g,r);
-        g.setColour(juce::Colour(0xff283038));for(int i=1;i<snap;++i)g.drawVerticalLine(juce::roundToInt(r.getX()+r.getWidth()*i/snap),r.getY(),r.getBottom());
+        const auto r=graph();g.fillAll(juce::Colour(0xff0c0b10));HardwareTheme::display(g,r);
+        g.setColour(juce::Colour(0xff342c38));for(int i=1;i<snap;++i)g.drawVerticalLine(juce::roundToInt(r.getX()+r.getWidth()*i/snap),r.getY(),r.getBottom());
         for(int i=1;i<4;++i)g.drawHorizontalLine(juce::roundToInt(r.getY()+r.getHeight()*i/4),r.getX(),r.getRight());
         const bool legacy=gate&&get("gateMode")<.5f;
         juce::Path path;const auto c=curve();
         for(int i=0;i<=512;++i){const float x=float(i)/512;const float y=legacy?get("gateStep"+juce::String(juce::jmin(15,int(x*16)))):c.value(x);const float px=r.getX()+x*r.getWidth(),py=r.getBottom()-y*r.getHeight();if(i==0)path.startNewSubPath(px,py);else path.lineTo(px,py);}
         auto fill=path;fill.lineTo(r.getBottomRight());fill.lineTo(r.getBottomLeft());fill.closeSubPath();
-        HardwareTheme::signalGradient(g,r,.25f);g.fillPath(fill);
-        HardwareTheme::signalGradient(g,r);g.strokePath(path,juce::PathStrokeType(1.8f));
-        if(!legacy)for(int i=0;i<count();++i){const auto pt=point(i);g.setColour(juce::Colour(i==drag?0xffffffff:0xff68bce4));g.fillEllipse(pt.x-3,pt.y-3,6,6);}
-        if(!legacy)for(int i=0;i<c.count-1;++i){const float x=(c.x[size_t(i)]+c.x[size_t(i+1)])*.5f;const auto pt=juce::Point<float>(r.getX()+x*r.getWidth(),r.getBottom()-c.value(x)*r.getHeight());g.setColour(juce::Colour(0xff18a9e6));g.drawEllipse(pt.x-3,pt.y-3,6,6,1);}
-        const float phase=gate?p.gatePhaseView():p.lfoDisplayPhase(lfo);g.setColour(juce::Colour(0x7718a9e6));g.drawVerticalLine(juce::roundToInt(r.getX()+phase*r.getWidth()),r.getY(),r.getBottom());
+        g.setGradientFill(juce::ColourGradient(HardwareTheme::activeLight().withAlpha(.24f),0,r.getY(),HardwareTheme::activeLight().withAlpha(.015f),0,r.getBottom(),false));g.fillPath(fill);
+        HardwareTheme::signalTrace(g,path,r);
+        if(!legacy)for(int i=0;i<count();++i){const auto pt=point(i);g.setColour(juce::Colour(0xff110b12));g.fillEllipse(pt.x-4,pt.y-4,8,8);g.setColour(juce::Colour(i==drag?0xffffffff:0xffffc0dc));g.fillEllipse(pt.x-2.6f,pt.y-2.6f,5.2f,5.2f);}
+        if(!legacy)for(int i=0;i<c.count-1;++i){const float x=(c.x[size_t(i)]+c.x[size_t(i+1)])*.5f;const auto pt=juce::Point<float>(r.getX()+x*r.getWidth(),r.getBottom()-c.value(x)*r.getHeight());g.setColour(juce::Colour(0xffff4f9d));g.drawEllipse(pt.x-3,pt.y-3,6,6,1);}
+        const float phase=gate?p.gatePhaseView():p.lfoDisplayPhase(lfo);g.setColour(juce::Colour(0x77ff4f9d));g.drawVerticalLine(juce::roundToInt(r.getX()+phase*r.getWidth()),r.getY(),r.getBottom());
         graphui::levels(g,r);graphui::times(g,r,spanSeconds());if(showPosition)graphui::badge(g,r,positionText());
-        if(legacy){g.setFont(instrument::body(10));g.setColour(juce::Colour(0xffc5c9ce));g.drawText("STEP PATTERN / edit to convert to a curve",r.toNearestInt().reduced(8).withHeight(18),juce::Justification::centredLeft);}
+        if(legacy){g.setFont(instrument::body(10));g.setColour(juce::Colour(0xffdbd6df));g.drawText("STEP PATTERN / edit to convert to a curve",r.toNearestInt().reduced(8).withHeight(18),juce::Justification::centredLeft);}
     }
     void mouseDown(const juce::MouseEvent& e)override{
         if(!gate&&e.mods.isCtrlDown()){finish();return;}
@@ -166,7 +166,7 @@ public:
         grid.addItemList({"4","8","16","32"},1);grid.setSelectedId(3);grid.onChange=[this]{graph.setSnap(grid.getText().getIntValue());};snap.onClick=[this]{graph.setSnapEnabled(snap.getToggleState());};draw.onClick=[this]{graph.setPaintMode(draw.getToggleState());};
         speed.setSliderStyle(juce::Slider::LinearHorizontal);speed.setTextBoxStyle(juce::Slider::TextBoxRight,false,67,20);speed.setMouseDragSensitivity(350);speed.setPopupDisplayEnabled(true,true,this);
         speed.textFromValueFunction=[](double v){return juce::String(v,3)+" Hz";};speed.valueFromTextFunction=timingui::frequencyFromText;speed.setTooltip("Free-running rate. Type Hz or a cycle duration such as 500 ms or 2 s. Shift-drag for fine adjustment.");
-        timing.setFont(instrument::body(10));timing.setColour(juce::Label::textColourId,juce::Colour(0xff50add3));timing.setJustificationType(juce::Justification::centred);addAndMakeVisible(timing);
+        timing.setFont(instrument::body(10));timing.setColour(juce::Label::textColourId,juce::Colour(0xffd3689b));timing.setJustificationType(juce::Justification::centred);addAndMakeVisible(timing);
         for(juce::Component* c:std::array<juce::Component*,15>{&source,&selector,&shape,&sync,&rate,&mode,&grid,&enabled,&snap,&draw,&speed,&routes,&expand,&graph,&hint})addAndMakeVisible(c);
         hint.setText("Drag points to move / drag between points to bend",juce::dontSendNotification);hint.setFont(instrument::body(9));hint.setJustificationType(juce::Justification::centredLeft);
         graph.edited=[this]{updateShape();};routes.onClick=[this]{open(std::make_unique<RoutePanel>(p,selected+3,true),getBounds());};
@@ -190,7 +190,7 @@ public:
         hint.setVisible(getWidth()>260);if(getWidth()>260)hint.setBounds(r.removeFromBottom(15));graph.setBounds(r);
 
     }
-    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff101215));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}
+    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff0c0b10));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}
 };
 class EnvelopePane:public juce::Component,private juce::Timer {
     SpaceInfinityProcessor& p;bool amp;std::function<void(std::unique_ptr<juce::Component>,juce::Rectangle<int>)> open;EnvelopeView graph;juce::Point<int> referenceGraphSize;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"};
@@ -247,8 +247,8 @@ public:
         for(int i=0;i<6;++i){const auto id=i<3?"macro"+juce::String(i):"freeMacro"+juce::String(i-3);auto& k=macro[size_t(i)];k.initialiseModulation(p,id);k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);k.setTextBoxStyle(juce::Slider::TextBoxBelow,false,50,12);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,k));auto* a=p.state.getParameter(id);k.setDoubleClickReturnValue(true,a->convertFrom0to1(a->getDefaultValue()));macroLabels[size_t(i)].setButtonText(i<3?p.macroNames()[i]+" +":"MACRO "+juce::String(i+1)+" +");macroLabels[size_t(i)].description=i<3?"INFINITY:PERFORMANCE:"+juce::String(i):"INFINITY:MACRO:"+juce::String(i-3);macroLabels[size_t(i)].onClick=[this,i]{open(std::make_unique<RoutePanel>(p,i<3?i+6:i-3,true),getBounds());};k.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};k.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};k.updateText();addAndMakeVisible(k);addAndMakeVisible(macroLabels[size_t(i)]);}
         for(int i=0;i<2;++i){lfos[size_t(i)]=std::make_unique<LfoPane>(p,i,open);addAndMakeVisible(*lfos[size_t(i)]);}startTimerHz(24);
     }
-    void resized()override{auto area=getLocalBounds();const int mw=performanceWidth();macroArea=area.removeFromLeft(mw);area.removeFromLeft(8);area.setHeight(panelHeight());const int width=(area.getWidth()-16)/3;amp.setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[0]->setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[1]->setBounds(area);const int order[]{3,5,1,2,0,4};const int count=allMacros?6:4,columns=allMacros?3:2;for(int i=0;i<6;++i){macro[size_t(i)].setVisible(false);macroLabels[size_t(i)].setVisible(false);}for(int n=0;n<count;++n){const int i=order[n];auto cell=juce::Rectangle<int>((n%columns)*mw/columns,24+(n/columns)*70,mw/columns,70);macroLabels[size_t(i)].setBounds(cell.removeFromTop(17).reduced(2,0));macro[size_t(i)].setBounds(cell.reduced(3,0));macro[size_t(i)].setVisible(true);macroLabels[size_t(i)].setVisible(true);}more.setBounds(8,174,mw-16,23);}
-    void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff15171a));HardwareTheme::module(g,macroArea.toFloat());g.setColour(juce::Colour(0xffc5c9ce));g.setFont(instrument::heading(10));g.drawText("PERFORMANCE",macroArea.reduced(7).withHeight(15),juce::Justification::centredLeft);}
+    void resized()override{auto area=getLocalBounds();const int mw=performanceWidth();macroArea=area.removeFromLeft(mw);area.removeFromLeft(8);area.setHeight(panelHeight());const int width=(area.getWidth()-16)/3;amp.setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[0]->setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[1]->setBounds(area);const int order[]{3,5,1,2,0,4};const int count=allMacros?6:4,columns=allMacros?3:2;for(int i=0;i<6;++i){macro[size_t(i)].setVisible(false);macroLabels[size_t(i)].setVisible(false);}for(int n=0;n<count;++n){const int i=order[n];auto cell=juce::Rectangle<int>((n%columns)*mw/columns,24+(n/columns)*70,mw/columns,70);macroLabels[size_t(i)].setBounds(cell.removeFromTop(17).reduced(2,0));macro[size_t(i)].setBounds(cell.reduced(3,0));macro[size_t(i)].setVisible(true);macroLabels[size_t(i)].setVisible(true);}more.setBounds(mw-46,3,40,16);}
+    void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff141318));HardwareTheme::module(g,macroArea.toFloat());g.setColour(juce::Colour(0xffdbd6df));g.setFont(instrument::heading(10));g.drawText("PERFORMANCE",macroArea.reduced(7).withHeight(15).withWidth(juce::jmax(1,macroArea.getWidth()-58)),juce::Justification::centredLeft);}
 };
 class UnisonPanel:public juce::Component {
     SpaceInfinityProcessor& p;juce::ComboBox mode,stack;juce::ToggleButton updated{"Updated unison"},reset{"Reset phase to zero"};std::array<ModSlider,5> knobs;std::array<juce::Label,5> labels;
@@ -259,7 +259,7 @@ public:
         modeBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,prefix+"UnisonMode",mode);stackBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,prefix+"Stack",stack);updatedBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"manualUnison",updated);resetBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,prefix+"PhaseReset",reset);
         const char* fields[]{"Range","Phase","Rand","WTSpread","WarpSpread"};const char* captions[]{"RANGE (cents)","PHASE","RAND","WT POS SPREAD","WARP SPREAD"};for(int i=0;i<5;++i){auto& knob=knobs[size_t(i)];knob.initialiseModulation(p,prefix+fields[i]);knob.setName(prefix+" "+fields[i]);knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,100,22);knob.setBounds(12+i*120,70,115,115);knob.setMouseDragSensitivity(350);labels[size_t(i)].setText(captions[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);labels[size_t(i)].setBounds(12+i*120,48,115,20);addAndMakeVisible(knob);addAndMakeVisible(labels[size_t(i)]);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,prefix+fields[i],knob));knob.textFromValueFunction=[i](double v){return i==0?juce::String(v,1)+" ct":i==1?juce::String(v*360,1)+" deg":juce::String(v*100,1)+"%";};knob.valueFromTextFunction=[i](const juce::String& t){return t.getDoubleValue()/(i==0?1:i==1?360:100);};knob.updateText();knob.onDragStart=[this,i,prefix]{p.state.getParameter("manualUnison")->setValueNotifyingHost(1);if(i==1||i==2)p.state.getParameter(prefix+"PhaseReset")->setValueNotifyingHost(0);};}
     }
-    void paint(juce::Graphics& g)override {g.setColour(juce::Colour(0xffc5c9ce));g.setFont(instrument::body(11));g.drawText("75% Blend = equal voice levels. Detune needs >1 voice; Blend needs >2.",12,199,596,20,juce::Justification::centred);}
+    void paint(juce::Graphics& g)override {g.setColour(juce::Colour(0xffdbd6df));g.setFont(instrument::body(11));g.drawText("75% Blend = equal voice levels. Detune needs >1 voice; Blend needs >2.",12,199,596,20,juce::Justification::centred);}
 };
 class NoiseControlsPanel:public juce::Component {
     juce::ComboBox type,mode;ModSlider level;juce::Label title,typeLabel,modeLabel,levelLabel;
@@ -295,7 +295,7 @@ public:
         }
         on.setBounds(4,0,70,20);wave.setBounds(4,23,getWidth()-8,21);const bool narrow=getWidth()<120;label.setText(narrow?"OCT":"OCTAVE",juce::dontSendNotification);label.setBounds(4,47,narrow?24:48,18);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,narrow?24:34,22);octave.setBounds(narrow?32:getWidth()-72,45,narrow?getWidth()-36:68,23);pan.setBounds(3,81,getWidth()/2-4,48);level.setBounds(getWidth()/2,81,getWidth()/2-3,48);
     }
-    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffc5c9ce));if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
+    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffdbd6df));if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
 
 };
 class MasterReadout:public juce::Component {

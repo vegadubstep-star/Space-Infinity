@@ -1,0 +1,24 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start  2: SpaceInfinitySoundUsability
+1/5 Test  #2: SpaceInfinitySoundUsability .......   Passed    4.17 sec
+    Start 12: SpaceInfinityUsability
+2/5 Test #12: SpaceInfinityUsability ............   Passed    6.62 sec
+    Start 14: SpaceInfinityHardwareUI
+3/5 Test #14: SpaceInfinityHardwareUI ...........   Passed    8.23 sec
+    Start 15: SpaceInfinityPresetManagement
+4/5 Test #15: SpaceInfinityPresetManagement .....   Passed    2.09 sec
+    Start 21: SpaceInfinityModulationWorkflow
+5/5 Test #21: SpaceInfinityModulationWorkflow ...   Passed    2.38 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  23.50 sec
+
+Post-polish check:
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 14: SpaceInfinityHardwareUI
+1/1 Test #14: SpaceInfinityHardwareUI ..........   Passed   10.38 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =  10.38 sec

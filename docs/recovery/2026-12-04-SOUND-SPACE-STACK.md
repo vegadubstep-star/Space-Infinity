@@ -30,3 +30,14 @@ No 0.9.6 Windows preview has been dispatched or published at this handoff stage.
 After the Space Stack work and validation, dispatch space-infinity-windows.yml
 with publish_release=false for a preview. Inspect Windows tests, native DPI
 captures, installer/archive verification and checksums before delivery.
+
+## Later visual direction
+
+The owner requested pink in place of teal, then expanded the aesthetic pass to
+100 refinements in one run. These are documented in docs/appearance/PINK_100.md.
+The native rendering uses vivid rose, blush highlights, warm graphite, platinum
+branding and black/silver knobs. No DSP or preset resources change. More is now
+in the performance header and the sampler import/gain/loop tools have clear rows.
+The original Orbital Trance image is retained; its alpha mask renders platinum.
+See the appearance audit and current native screenshots for the verified results.
+Space Stack source and the held installer are still pending as described above.

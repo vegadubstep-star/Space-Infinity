@@ -24,14 +24,14 @@ public:
     EnvelopeView(SpaceInfinityProcessor& processor,bool isAmp):p(processor),amp(isAmp){setName(amp?"Amp envelope graph":"Filter envelope graph");}
     ~EnvelopeView()override{finish();}
     void paint(juce::Graphics& g)override {
-        const auto r=graph();g.fillAll(juce::Colour(0xff181b1e));HardwareTheme::display(g,r);g.setColour(juce::Colour(0xff343a40));for(int i=1;i<8;++i)g.drawVerticalLine(int(r.getX()+r.getWidth()*i/8),r.getY(),r.getBottom());
+        const auto r=graph();g.fillAll(juce::Colour(0xff1e191b));HardwareTheme::display(g,r);g.setColour(juce::Colour(0xff40363b));for(int i=1;i<8;++i)g.drawVerticalLine(int(r.getX()+r.getWidth()*i/8),r.getY(),r.getBottom());
         const auto hold=juce::Rectangle<float>(point(1).x,r.getY(),juce::jmax(0.0f,point(2).x-point(1).x),r.getHeight());
         const auto decay=juce::Rectangle<float>(point(2).x,r.getY(),juce::jmax(0.0f,point(3).x-point(2).x),r.getHeight());
-        g.setColour(juce::Colour(0x223ce8d5));g.fillRect(hold);g.setColour(juce::Colour(0x2216edff));g.fillRect(decay);
-        g.setColour(juce::Colour(0xff16edff));g.drawVerticalLine(juce::roundToInt(point(2).x),r.getY(),r.getBottom());g.setColour(juce::Colour(0xff16edff));g.drawVerticalLine(juce::roundToInt(point(3).x),r.getY(),r.getBottom());
+        g.setColour(juce::Colour(0x22e73d8a));g.fillRect(hold);g.setColour(juce::Colour(0x22ff67ae));g.fillRect(decay);
+        g.setColour(juce::Colour(0xffff67ae));g.drawVerticalLine(juce::roundToInt(point(2).x),r.getY(),r.getBottom());g.setColour(juce::Colour(0xffff67ae));g.drawVerticalLine(juce::roundToInt(point(3).x),r.getY(),r.getBottom());
         const auto v=values();const float base=get("analogueUpgrade")>.5f?0:-.5f;juce::Path path;path.startNewSubPath(point(0));
         for(int n=0;n<5;++n){const auto a=point(n),b=point(n+1);for(int i=1;i<=40;++i){const float x=float(i)/40;const int c=n==0?0:n==2?1:n==4?2:-1;const float t=c>=0?AnalogueEnvelope::charge(x,get(curveId(c))+base):x;path.lineTo(a.x+(b.x-a.x)*x,a.y+(b.y-a.y)*t);}}
-        auto fill=path;fill.lineTo(r.getBottomRight());fill.lineTo(r.getBottomLeft());fill.closeSubPath();g.setGradientFill(juce::ColourGradient(juce::Colour(0x5516edff),0,r.getY(),juce::Colour(0x1016edff),0,r.getBottom(),false));g.fillPath(fill);HardwareTheme::signalGradient(g,r);g.strokePath(path,juce::PathStrokeType(1.8f));for(int n:{1,2,3,5}){const auto pt=point(n);g.fillEllipse(pt.x-3,pt.y-3,6,6);}graphui::levels(g,r);
+        auto fill=path;fill.lineTo(r.getBottomRight());fill.lineTo(r.getBottomLeft());fill.closeSubPath();g.setGradientFill(juce::ColourGradient(juce::Colour(0x55ff67ae),0,r.getY(),juce::Colour(0x10ff67ae),0,r.getBottom(),false));g.fillPath(fill);HardwareTheme::signalTrace(g,path,r);for(int n:{1,2,3,5}){const auto pt=point(n);g.setColour(juce::Colour(0xff110b12));g.fillEllipse(pt.x-4,pt.y-4,8,8);g.setColour(juce::Colour(0xffffc0dc));g.fillEllipse(pt.x-2.6f,pt.y-2.6f,5.2f,5.2f);}graphui::levels(g,r);
         // Sustain is a held stage, not a fixed 400 ms note duration. Report
         // the actual per-stage values instead of labelling that visual spacer.
         g.setFont(juce::Font(juce::FontOptions(9)));g.setColour(juce::Colour(0xffb5c9d4));const float cell=r.getWidth()/5;

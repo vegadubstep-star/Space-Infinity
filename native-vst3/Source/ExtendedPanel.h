@@ -13,9 +13,9 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
         explicit TableCanvas(SpaceInfinityProcessor& p):processor(p){reload();}
         void reload(){frame=juce::jlimit(0,processor.tableFrameCount()-1,frame);data=processor.tableFrame(frame);repaint();}
         void paint(juce::Graphics& g) override {
-            g.fillAll(juce::Colour(0xff10171a));g.setColour(juce::Colour(0xff344047));g.drawHorizontalLine(getHeight()/2,0,float(getWidth()));
+            g.fillAll(juce::Colour(0xff1a1216));g.setColour(juce::Colour(0xff47373f));g.drawHorizontalLine(getHeight()/2,0,float(getWidth()));
             juce::Path path;for(size_t i=0;i<data.size();++i){const float x=float(i)*getWidth()/float(data.size()-1),y=(1-data[i])*getHeight()*.5f;if(i==0)path.startNewSubPath(x,y);else path.lineTo(x,y);}
-            g.setColour(juce::Colour(0xff18a9e6));g.strokePath(path,juce::PathStrokeType(1.5f));
+            g.setColour(juce::Colour(0xffff4f9d));g.strokePath(path,juce::PathStrokeType(1.5f));
         }
         void mouseDown(const juce::MouseEvent& e) override {last=-1;draw(e);}
         void mouseDrag(const juce::MouseEvent& e) override {draw(e);}
@@ -42,7 +42,7 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
     juce::Label status;juce::Label* labState=nullptr;std::vector<juce::Component*> pitchExtras;bool showPitchDetails=false;
     std::unique_ptr<juce::FileChooser> chooser;
     template<class T> T& own(int page){auto item=std::make_unique<T>();auto& ref=*item;pages[size_t(page)].addAndMakeVisible(ref);controls.push_back(std::move(item));return ref;}
-    void label(int page,const juce::String& text,juce::Rectangle<int> area){auto& l=own<juce::Label>(page);l.setText(text,juce::dontSendNotification);l.setBounds(area);l.setColour(juce::Label::textColourId,juce::Colour(0xffc5c9ce));}
+    void label(int page,const juce::String& text,juce::Rectangle<int> area){auto& l=own<juce::Label>(page);l.setText(text,juce::dontSendNotification);l.setBounds(area);l.setColour(juce::Label::textColourId,juce::Colour(0xffdbd6df));}
     void slider(int page,const char* id,const char* name,int x,int y,int width=350){
         label(page,name,{x,y,145,26});auto& s=own<ModSlider>(page);s.initialiseModulation(processor,id);s.setBounds(x+145,y,width-145,27);
         s.setSliderStyle(juce::Slider::LinearHorizontal);s.setTextBoxStyle(juce::Slider::TextBoxRight,false,65,23);
@@ -51,7 +51,7 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
         const auto* p=processor.state.getParameter(id);s.setDoubleClickReturnValue(true,p->convertFrom0to1(p->getDefaultValue()));if(juce::String(id).containsIgnoreCase("attack")||juce::String(id).containsIgnoreCase("release"))configureTimeKnob(s);
     }
     ModSlider& knob(int page,const char* id,const char* name,int x,int y,int width,const char* unit=""){
-        auto& caption=own<juce::Label>(page);caption.setText(name,juce::dontSendNotification);caption.setFont(instrument::body(11));caption.setBounds(x,y,width,20);caption.setJustificationType(juce::Justification::centred);caption.setColour(juce::Label::textColourId,juce::Colour(0xffc5c9ce));
+        auto& caption=own<juce::Label>(page);caption.setText(name,juce::dontSendNotification);caption.setFont(instrument::body(11));caption.setBounds(x,y,width,20);caption.setJustificationType(juce::Justification::centred);caption.setColour(juce::Label::textColourId,juce::Colour(0xffdbd6df));
         auto& s=own<ModSlider>(page);s.setName(name);s.initialiseModulation(processor,id);s.setBounds(x+(width-80)/2,y+21,80,page==7?68:78);
         s.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);s.setTextBoxStyle(juce::Slider::TextBoxBelow,false,76,18);
         sliders.push_back(std::make_unique<SliderBinding>(processor.state,id,s));const auto suffix=juce::String(unit);
@@ -86,7 +86,7 @@ public:
     explicit ExtendedPanel(SpaceInfinityProcessor& p):processor(p),table(p),envelope(p),ampEnvelope(p,true){
         setSize(730,465);addAndMakeVisible(tabs);
         const int visiblePages[]{0,3,7,8};const char* names[]{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH"};
-        for(int i=0;i<4;++i)tabs.addTab(names[i],juce::Colour(0xff252b31),&pages[size_t(visiblePages[i])],false);
+        for(int i=0;i<4;++i)tabs.addTab(names[i],juce::Colour(0xff31272c),&pages[size_t(visiblePages[i])],false);
         knob(0,"ampVelocity","VELOCITY TO VOLUME",30,55,300,"%");knob(0,"filterVelocity","VELOCITY TO FILTER",370,55,300,"oct");
         label(0,"Amp/filter envelopes and contours are on MAIN. Portamento is beside the main-page voicing selector.\nConvolver controls and impulse import are in the FX rack.",{25,210,680,90});
         label(0,"OUTPUT SAFETY",{25,320,145,26});choice(0,"outputSafety",{"Soft saturation","Clean headroom"},175,320,255);
@@ -121,7 +121,7 @@ public:
         label(8,"For note-to-note glide, use Mono / Legato and PORTAMENTO on MAIN.",{20,365,690,26});
         const auto activate=[this,set]{set("engineMode",0);set("analogueLabEnabled",1);if(processor.state.getRawParameterValue("analogueLabRange")->load()<1)set("analogueLabRange",1);};
         auto& lab=own<juce::ToggleButton>(7);lab.setButtonText("LAB ON");lab.setBounds(15,10,120,28);lab.setName("Analogue Lab on");buttons.push_back(std::make_unique<ButtonBinding>(processor.state,"analogueLabEnabled",lab));lab.onClick=[this,activate]{if(processor.state.getRawParameterValue("analogueLabEnabled")->load()>.5f)activate();};
-        labState=&own<juce::Label>(7);labState->setBounds(145,10,565,40);labState->setColour(juce::Label::textColourId,juce::Colour(0xff18a9e6));
+        labState=&own<juce::Label>(7);labState->setBounds(145,10,565,40);labState->setColour(juce::Label::textColourId,juce::Colour(0xffff4f9d));
         const auto labPreset=[set,activate](int preset){activate();for(auto id:{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"})set(id,0);set("analogueLabRange",1);set("labWarmth",preset==0?0:preset==1?.65f:.8f);set("labMovement",preset==0?0:preset==1?.12f:.5f);set("labVariation",preset==0?0:preset==1?.25f:.7f);};
         action(7,"NEUTRAL",{15,65,160,30},[labPreset]{labPreset(0);});action(7,"WARM",{190,65,160,30},[labPreset]{labPreset(1);});action(7,"VINTAGE",{365,65,160,30},[labPreset]{labPreset(2);});
         knob(7,"labWarmth","WARMTH",15,130,220,"%").onDragStart=activate;

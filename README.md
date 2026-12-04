@@ -2,7 +2,7 @@
 
 Native JUCE Windows x64 synthesizer for FL Studio. The VST3 keeps its existing
 **SPACE INFINITY** host identity. The current design uses the INFINITY wordmark,
-authentic Orbital Trance branding, dark industrial panels and cyan illumination.
+authentic Orbital Trance branding, dark industrial panels and rose-pink illumination.
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
