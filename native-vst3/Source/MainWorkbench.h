@@ -219,7 +219,7 @@ public:
         auto tools=r.removeFromBottom(23);if(full){const int w=tools.getWidth()/5;grid.setBounds(tools.removeFromLeft(w));snap.setBounds(tools.removeFromLeft(w));draw.setBounds(tools.removeFromLeft(w));routes.setBounds(tools.removeFromLeft(w));expand.setBounds(tools);}else{routes.setBounds(tools.removeFromLeft(tools.getWidth()/2).reduced(1));expand.setBounds(tools.reduced(1));}
         direction.setVisible(full);for(auto& button:advancedButtons)button.setVisible(full);for(int i=0;i<4;++i){advanced[size_t(i)].setVisible(full);advancedLabels[size_t(i)].setVisible(full);}
         if(full){auto knobs=r.removeFromBottom(75);for(int i=0;i<4;++i){auto cell=knobs.removeFromLeft(knobs.getWidth()/(4-i));advancedLabels[size_t(i)].setBounds(cell.removeFromTop(17));advanced[size_t(i)].setBounds(cell);}auto switches=r.removeFromBottom(24);direction.setBounds(switches.removeFromLeft(switches.getWidth()/3));for(int i=0;i<4;++i)advancedButtons[size_t(i)].setBounds(switches.removeFromLeft(switches.getWidth()/(4-i)));}
-        hint.setVisible(getWidth()>260);if(getWidth()>260)hint.setBounds(r.removeFromBottom(15));graph.setBounds(r);
+        hint.setVisible(getWidth()>260);if(getWidth()>260)hint.setBounds(r.removeFromBottom(15));const int graphHeight=juce::jmin(r.getHeight(),juce::jmax(32,juce::roundToInt(r.getWidth()/1.5f)));graph.setBounds(r.withSizeKeepingCentre(r.getWidth(),graphHeight));
 
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff0e0f10));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}

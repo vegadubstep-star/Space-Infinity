@@ -192,5 +192,14 @@
     "presets": 5,
     "supplemental_scenes": 20,
     "retained_final_scenes": 1200
+  },
+  "additional_small_desktop_validation": {
+    "focused_checks": 5,
+    "focused_status": "passed",
+    "full_33_test_run": "in_progress",
+    "desktop_pixels": [
+      1024,
+      768
+    ]
   }
 }
