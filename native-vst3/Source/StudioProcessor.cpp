@@ -94,16 +94,34 @@ void SpaceInfinityProcessor::rebuildImpulse(){
     irBusy.store(false,std::memory_order_relaxed);
 }
 
-bool SpaceInfinityProcessor::sampleView(int source,SampleView& view){
+bool SpaceInfinityProcessor::sampleView(int source,SampleView& view,double from,double to){
     if(source==0){view={};return true;}
-    const juce::SpinLock::ScopedTryLockType lock(sampleLock);if(!lock.isLocked())return false;
-    view=sampleForSource(source).view;return true;
+    std::shared_ptr<const WaveformOverview> overview;
+    {const juce::SpinLock::ScopedTryLockType lock(sampleLock);if(!lock.isLocked())return false;const auto& sample=sampleForSource(source);view=sample.view;overview=sample.overview;}
+    from=juce::jlimit(0.,1.,from);to=juce::jlimit(from,1.,to);
+    if(from==0&&to==1)return true;
+    if(!overview)return true;
+    const int first=juce::jlimit(0,8191,int(from*8192)),last=juce::jlimit(first+1,8192,int(std::ceil(to*8192)));
+    for(int bin=0;bin<512;++bin){const int begin=first+bin*(last-first)/512,end=juce::jmin(last,juce::jmax(begin+1,first+(bin+1)*(last-first)/512));float lo=0,hi=0;for(int i=begin;i<end;++i){lo=juce::jmin(lo,overview->low[size_t(i)]);hi=juce::jmax(hi,overview->high[size_t(i)]);}view.low[size_t(bin)]=lo;view.high[size_t(bin)]=hi;}
+    return true;
 }
-std::array<float,1024> SpaceInfinityProcessor::outputScope(bool fullRate)const{
+float SpaceInfinityProcessor::nearestSampleZero(int source,float position,double searchMs){
+    const juce::SpinLock::ScopedTryLockType lock(sampleLock);if(!lock.isLocked()||source==0)return position;
+    const auto& sample=sampleForSource(source);const int count=sample.audio.getNumSamples();if(count<3)return position;
+    const int centre=juce::jlimit(1,count-2,juce::roundToInt(position*(count-1))),radius=juce::jmax(1,int(sample.sampleRate*juce::jlimit(.1,20.,searchMs)*.001));int best=centre;double cost=1.e20;
+    for(int i=juce::jmax(1,centre-radius);i<=juce::jmin(count-2,centre+radius);++i){int reference=0;for(int ch=1;ch<sample.audio.getNumChannels();++ch)if(std::abs(sample.audio.getSample(ch,centre))>std::abs(sample.audio.getSample(reference,centre)))reference=ch;const float before=sample.audio.getSample(reference,i-1),after=sample.audio.getSample(reference,i);float peak=0;for(int ch=0;ch<sample.audio.getNumChannels();++ch)peak=juce::jmax(peak,std::abs(sample.audio.getSample(ch,i)));if(before*after<=0){const double score=std::abs(i-centre)+peak*.25; if(score<cost){cost=score;best=i;}}}
+    return cost<1.e20?float(best)/float(count-1):position;
+}
+std::array<float,2> SpaceInfinityProcessor::outputScopeLevels()const{
+    const unsigned end=scopeWrite.load(std::memory_order_acquire),span=juce::jlimit(32u,32768u,unsigned((getSampleRate()>0?getSampleRate():48000)*state.getRawParameterValue("scopeWindow")->load()));float peak=0;double energy=0;
+    for(unsigned i=0;i<span;++i){const auto index=size_t((end-span+i)%32768);peak=juce::jmax(peak,scopeMagnitudes[index].load(std::memory_order_relaxed));energy+=scopeEnergies[index].load(std::memory_order_relaxed);}return {peak,float(std::sqrt(energy/span))};
+}
+std::array<float,1024> SpaceInfinityProcessor::outputScope(bool fullRate,int channel)const{
     std::array<float,1024> result{};const unsigned end=scopeWrite.load(std::memory_order_acquire);
     const float hostRate=float(getSampleRate()>0?getSampleRate():48000);
     const unsigned span=fullRate?1024u:juce::jlimit(32u,32768u,unsigned(hostRate*state.getRawParameterValue("scopeWindow")->load()));
-    for(unsigned i=0;i<1024;++i)result[i]=scopeSamples[size_t((end-span+i*span/1024)%32768)].load(std::memory_order_relaxed);
+    const auto& samples=channel==0?scopeLeft:channel==1?scopeRight:scopeSamples;
+    for(unsigned i=0;i<1024;++i)result[i]=samples[size_t((end-span+i*span/1024)%32768)].load(std::memory_order_relaxed);
     return result;
 }
 std::array<float,3> SpaceInfinityProcessor::compressorLevels()const{std::array<float,3> v{};for(size_t i=0;i<3;++i)v[i]=compLevels[i].load();return v;}

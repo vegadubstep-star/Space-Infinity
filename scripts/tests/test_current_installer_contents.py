@@ -23,11 +23,12 @@ def verify_current(archive):
             assert len(suite['impulses'])==18 and 'largest sample delta 0.0000000000' in read('audit/SPACESTACK_NATIVE_TESTS.txt').decode()
         else: assert len(ids)==1248
         assert {'labWarmth','labMovement','labVariation','distFollowCutoff','gateVolSource','gateCutSource','gateResSource','gatePanSource','gateHz','sampleOscEnabled','sampleGain','subWave','noiseMode','pitchUpLimit','pitchDownLimit'}<=ids
-        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'out of (?:29|30|31)\b',native)
-        if tuple(map(int,version.split('.'))) >= (0,9,7): assert 'SpaceInfinitySpaceStack' in native and re.search(r'out of 31\b',native)
+        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'out of (?:29|30|31|32)\b',native)
+        if re.search(r'out of 32\b',native): assert 'SpaceInfinitySecondPass' in native
+        if tuple(map(int,version.split('.'))) >= (0,9,7): assert 'SpaceInfinitySpaceStack' in native and re.search(r'out of (?:31|32)\b',native)
         if 'audit/SOUND_USABILITY_BANK_REPORT.json' in m['files']:
             audit=doc('audit/SOUND_USABILITY_BANK_REPORT.json');assert audit['status']=='passed' and audit['presets']==300 and audit['scenes']==600 and not audit['errors']
-            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and re.search(r'out of (?:30|31)\b',native)
+            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and re.search(r'out of (?:30|31|32)\b',native)
         else:
             audit=doc('audit/STUDIO_OVERHAUL_20261202_VERIFICATION.json');assert audit['status']=='passed' and audit['presets_freshly_rendered']==300 and audit['phrase_and_stress_scenes']==600 and not audit['errors']
             assert audit['maximum_default_true_peak_4x']<1 and audit['maximum_stress_true_peak_4x']<1

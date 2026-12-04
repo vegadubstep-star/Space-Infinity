@@ -24,6 +24,10 @@ if ([version]$Version -ge [version]'0.9.7') {
         $files += "audit/$name"
     }
 }
+foreach ($name in @('100_IMPROVEMENTS_2026-12-04.md','200_IMPROVEMENTS_2026-12-04.md')) {
+    Copy-Item "$root/docs/appearance/$name" "$ReleaseDir/audit/$name"
+    $files += "audit/$name"
+}
 foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY.json','SOURCE_PRESERVATION.json')) {
     Copy-Item "$root/docs/sound-usability/$name" "$ReleaseDir/audit/SOUND_USABILITY_$name"
     $files += "audit/SOUND_USABILITY_$name"

@@ -123,6 +123,7 @@ int renderHardwarePreview()
 }
 
 int runSoundUsabilitySmoke();
+int runSecondPassSmoke();
 int runSpaceStackSmoke(const juce::File&, const juce::File&);
 int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
@@ -140,6 +141,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--bass-range-profile")return exportBassRangeProfile(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--lush-bank-tests")return runLushBankSmoke(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--bundled093-probe")return runBundled093Probe(juce::File(argv[2]));
+    if(argc>1&&juce::String(argv[1])=="--second-pass-tests")return runSecondPassSmoke();
     if(argc>1&&juce::String(argv[1])=="--sound-usability-tests")return runSoundUsabilitySmoke();
     if(argc>1&&juce::String(argv[1])=="--sampler-hybrid-tests")return runSamplerHybridSmoke();
     if(argc>1&&juce::String(argv[1])=="--sound-character-tests")return runSoundCharacterSmoke();

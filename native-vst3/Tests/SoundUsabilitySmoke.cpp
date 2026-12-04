@@ -16,9 +16,9 @@ juce::Component* find(juce::Component& c,const juce::String& name){if(c.getName(
 int runSoundUsabilitySmoke(){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySoundUsability",{},false);
  auto p=std::make_unique<SpaceInfinityProcessor>(folder);clean(*p);
- require(instrument::body(12).getTypefaceName().containsIgnoreCase("Barlow"),"control font fell back to system UI font");
- require(instrument::heading(12).getTypefaceName().containsIgnoreCase("Condensed"),"heading font fell back to system UI font");
- require(instrument::digital(12).getTypefaceName().containsIgnoreCase("Plex"),"numeric font fell back to system UI font");
+ require(instrument::body(12).getTypefacePtr()==instrumentfonts::body(),"control font fell back to system UI font");
+ require(instrument::heading(12).getTypefacePtr()==instrumentfonts::heading(),"heading font fell back to system UI font");
+ require(instrument::digital(12).getTypefacePtr()==instrumentfonts::mono(),"numeric font fell back to system UI font");
  {SubPanel panel(*p);for(int width:{100,136,180}){panel.setSize(width,82);for(auto* child:panel.getChildren())if(child->isVisible())require(panel.getLocalBounds().contains(child->getBounds()),"compact sub controls escape their panel");}}
  // The compact hardware skin and new editing paths must reach the same host
  // parameters, including callbacks that enable timed envelopes and glide.
@@ -44,7 +44,7 @@ int runSoundUsabilitySmoke(){try{
  }
  clean(*p);
  {
-  PresetPanel browser(*p,[]{});auto* star=dynamic_cast<juce::Button*>(find(browser,"Toggle selected preset favourite"));require(star&&star->isEnabled(),"current preset cannot be favourited");star->onClick();auto saved=juce::parseXML(folder.getChildFile("browser-preferences.xml"));require(saved&&saved->getNumChildElements()==1,"favourite was not persisted separately from sound");
+  PresetPanel browser(*p,[]{});auto* star=dynamic_cast<juce::Button*>(find(browser,"Toggle selected preset favourite"));require(star&&star->isEnabled(),"current preset cannot be favourited");star->onClick();auto saved=juce::parseXML(folder.getChildFile("browser-preferences.xml"));int favourites=0;if(saved)for(auto* child:saved->getChildIterator())if(child->hasTagName("FAVOURITE"))++favourites;require(saved&&favourites==1,"favourite was not persisted separately from sound");
  }
  {
   PresetPanel browser(*p,[]{});auto* only=dynamic_cast<juce::Button*>(find(browser,"Show favourite presets"));require(only,"favourite filter missing");only->setToggleState(true,juce::dontSendNotification);only->onClick();auto* results=dynamic_cast<juce::ListBox*>(find(browser,"Preset bank"));require(results&&results->getModel()->getNumRows()==1,"restored favourites filter is incorrect");

@@ -104,9 +104,11 @@ public:
     void addTableFrame(int copyFrom);
     void removeTableFrame(int index);
     juce::Result importImpulse(const juce::File&);
-    struct SampleView {std::array<float,512> low{},high{};int samples=0;double rate=0;float onset=0;};
-    bool sampleView(int source,SampleView&);
-    std::array<float,1024> outputScope(bool fullRate=false) const;
+    struct SampleView {std::array<float,512> low{},high{};int samples=0,channels=0;double rate=0;float onset=0;};
+    bool sampleView(int source,SampleView&,double from=0,double to=1);
+    float nearestSampleZero(int source,float position,double searchMs=5);
+    std::array<float,1024> outputScope(bool fullRate=false,int channel=-1) const;
+    std::array<float,2> outputScopeLevels()const;
     float samplePlayhead() const {return displayedSamplePosition.load();}
     std::array<float,3> compressorLevels() const;
     std::array<float,3> compressorReduction() const;
@@ -161,6 +163,8 @@ private:
     juce::AudioBuffer<float> sidechainHigh;
     std::array<std::atomic<float>,3> compLevels{},compReduction{};
     std::array<std::atomic<float>,32768> scopeSamples{};
+    std::array<std::atomic<float>,32768> scopeMagnitudes{},scopeEnergies{};
+    std::array<std::atomic<float>,32768> scopeLeft{},scopeRight{};
     std::atomic<unsigned> scopeWrite{0};unsigned scopeCounter=0;
     std::atomic<float> displayedSamplePosition{-1};
     juce::SmoothedValue<float> echoWet,irLevel,studioCompWet,reverbDryGain;
@@ -196,10 +200,12 @@ private:
     std::array<std::atomic<float>*,16> gateParameters{};
     std::atomic<float> outputPeak{0.0f};
     uint32_t freeNoiseState=0x57a3c9e1u;float freeNoiseMemory=0;
+    struct WaveformOverview {std::array<float,8192> low{},high{};};
     struct Sample {
         juce::AudioBuffer<float> audio;
         double sampleRate = 0;
         SampleView view;
+        std::shared_ptr<const WaveformOverview> overview;
     };
     static juce::Result decodeSample(const juce::MemoryBlock&, Sample&,bool keepStereo=false);
     Sample choirAh, choirOoh, importedSample;
@@ -278,6 +284,8 @@ private:
     juce::dsp::DelayLine<float,juce::dsp::DelayLineInterpolationTypes::Linear> delayL{192000},delayR{192000};
     struct HeldNote { uint64_t order=0; float velocity=0.0f; };
     std::array<HeldNote,16*128> heldNotes{};
+    std::array<bool,16> sustainPedal{};
+    std::array<bool,16*128> pedalHeld{};
     uint64_t noteOrder=0;
     bool monoGlideValid=false;
     double monoGlidePitch=0,monoGlideIdle=0;
