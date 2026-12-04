@@ -1,0 +1,80 @@
+Windows verification — second 100-improvement pass, 4 December 2026
+Run: https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47329471336
+Source commit: d3a74b97ccd40b7a9d63542fd30542c2af512a51
+
+Internal ctest changing into directory: D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+Test project D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+      Start  4: SpaceInfinitySoundUsability
+      Start 31: SpaceInfinityAirwavePad
+ 1/32 Test  #4: SpaceInfinitySoundUsability ........   Passed    7.97 sec
+      Start  5: SpaceInfinityInstalledBank
+ 2/32 Test  #5: SpaceInfinityInstalledBank .........   Passed   68.52 sec
+      Start 19: SpaceInfinityAnalogueExpansion
+ 3/32 Test #19: SpaceInfinityAnalogueExpansion .....   Passed   58.47 sec
+      Start 11: SpaceInfinityBassVoicing
+ 4/32 Test #11: SpaceInfinityBassVoicing ...........   Passed   55.99 sec
+      Start 29: SpaceInfinityGrooveBank
+ 5/32 Test #29: SpaceInfinityGrooveBank ............   Passed   48.35 sec
+      Start  7: SpaceInfinityHeritageBank
+ 6/32 Test  #7: SpaceInfinityHeritageBank ..........   Passed   38.99 sec
+      Start 30: SpaceInfinityLeads
+ 7/32 Test #30: SpaceInfinityLeads .................   Passed   40.37 sec
+      Start  6: SpaceInfinitySamplerHybrid
+ 8/32 Test #31: SpaceInfinityAirwavePad ............   Passed  347.54 sec
+      Start 24: SpaceInfinityNoiseModes
+ 9/32 Test  #6: SpaceInfinitySamplerHybrid .........   Passed   29.70 sec
+      Start 12: SpaceInfinityAcidDrive
+10/32 Test #12: SpaceInfinityAcidDrive .............   Passed   24.57 sec
+      Start 17: SpaceInfinityPresetManagement
+11/32 Test #24: SpaceInfinityNoiseModes ............   Passed   30.62 sec
+      Start 22: SpaceInfinityChorusMelt
+12/32 Test #17: SpaceInfinityPresetManagement ......   Passed   19.09 sec
+      Start 13: SpaceInfinityCreativeWorkflow
+13/32 Test #22: SpaceInfinityChorusMelt ............   Passed   18.75 sec
+      Start 26: SpaceInfinityRhythmWorkflow
+14/32 Test #13: SpaceInfinityCreativeWorkflow ......   Passed   14.37 sec
+      Start 21: SpaceInfinityPitchTravel
+15/32 Test #26: SpaceInfinityRhythmWorkflow ........   Passed   13.82 sec
+      Start 10: SpaceInfinitySoundCharacter
+16/32 Test #21: SpaceInfinityPitchTravel ...........   Passed   12.90 sec
+      Start 27: SpaceInfinityWorkflow
+17/32 Test #10: SpaceInfinitySoundCharacter ........   Passed   12.13 sec
+      Start 14: SpaceInfinityUsability
+18/32 Test #27: SpaceInfinityWorkflow ..............   Passed   11.18 sec
+      Start 28: SpaceInfinityStudioSmoke
+19/32 Test #14: SpaceInfinityUsability .............   Passed   10.28 sec
+      Start 25: SpaceInfinityDualLFO
+20/32 Test #28: SpaceInfinityStudioSmoke ...........   Passed    8.28 sec
+      Start  2: SpaceInfinitySpaceStack
+21/32 Test #25: SpaceInfinityDualLFO ...............   Passed    8.33 sec
+      Start 23: SpaceInfinityModulationWorkflow
+22/32 Test  #2: SpaceInfinitySpaceStack ............   Passed    7.47 sec
+      Start 18: SpaceInfinityExtendedSmoke
+23/32 Test #23: SpaceInfinityModulationWorkflow ....   Passed    7.52 sec
+      Start 20: SpaceInfinityOscillatorWorkflow
+24/32 Test #18: SpaceInfinityExtendedSmoke .........   Passed    5.34 sec
+      Start  9: SpaceInfinityLushBank
+25/32 Test #20: SpaceInfinityOscillatorWorkflow ....   Passed    5.25 sec
+      Start  1: SpaceInfinityCharacterFilterCore
+26/32 Test  #1: SpaceInfinityCharacterFilterCore ...   Passed    0.34 sec
+      Start 32: SpaceInfinityAnalogueProbe
+27/32 Test #32: SpaceInfinityAnalogueProbe .........   Passed    0.09 sec
+      Start  8: SpaceInfinityExtendedCore
+28/32 Test  #8: SpaceInfinityExtendedCore ..........   Passed    0.01 sec
+      Start  3: SpaceInfinitySecondPass
+29/32 Test  #9: SpaceInfinityLushBank ..............   Passed    4.77 sec
+30/32 Test  #3: SpaceInfinitySecondPass ............   Passed    3.43 sec
+      Start 15: SpaceInfinitySmoke
+31/32 Test #15: SpaceInfinitySmoke .................   Passed   67.04 sec
+      Start 16: SpaceInfinityHardwareUI
+32/32 Test #16: SpaceInfinityHardwareUI ............   Passed   28.67 sec
+
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) = 553.87 sec
+
+Workflow and installer/VST3 archive verification passed.
+Downloaded artifact CRC, installer checksum, PE header, host parameter mappings, bank hashes, 300 presets and notices independently checked with scripts/tests/test_installer_contents.py.
+Installer ZIP SHA256: 4def06e08139ff1a0fc4163e1185039561f0e8f7f893a53ac10c2e3058d5d01c
+
+Follow-up: the approved cyan logo and removed header plate are source commit 753f3e41d24d9d0982679a4f8bea70a7fc6af4f5. Local hardware/DPI, logo illumination and sound-usability checks passed (3/3), and the native VST3 rebuilt. Windows package refresh: https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47332521152 (pending when this evidence was written).
