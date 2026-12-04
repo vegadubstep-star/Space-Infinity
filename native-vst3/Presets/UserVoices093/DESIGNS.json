@@ -154,7 +154,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Astral_Chorus.wav",
       "root_midi": 60,
@@ -193,17 +198,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001299
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -345,7 +365,7 @@
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
         "sampleOscEnabled": 1,
-        "presetReferenceGain": 4.561476,
+        "presetReferenceGain": 4.561477,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -364,7 +384,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Stellar_Sanctum.wav",
       "root_midi": 72,
@@ -403,17 +428,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -486,7 +521,12 @@
         "compMix": 0.85,
         "compGain": 0,
         "compOutput": 0,
-        "fxOutput0": 0
+        "fxOutput0": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Celestial_Oath.wav",
       "root_midi": 48,
@@ -525,17 +565,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -816,14 +866,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.170512,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.169474,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -835,7 +885,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Ion_Lance.wav",
       "root_midi": 48,
@@ -874,17 +929,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.14
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.043471
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -927,11 +1007,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.330117,
+        "presetReferenceGain": 7.327879,
         "reverbWetLowFreq": 220,
-        "reverbWetLowGain": -4,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "reverbWetLowGain": -3,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -946,7 +1026,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Photon_Crest.wav",
       "root_midi": 60,
@@ -985,17 +1070,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1039,14 +1144,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.91025,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 5.914969,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -1058,7 +1163,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Reactor_Edge.wav",
       "root_midi": 48,
@@ -1097,17 +1207,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001599
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1150,11 +1285,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.368567,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.344857,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -1189,7 +1324,12 @@
         "eq6Frequency": 4500,
         "eq6Q": 0.7071,
         "eq0Frequency": 180,
-        "eq0Q": 0.7071
+        "eq0Q": 0.7071,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Quantum_Blade.wav",
       "root_midi": 48,
@@ -1228,17 +1368,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.004756
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "BRIGHT",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1281,14 +1446,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 8.346473,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 8.332009,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -1300,7 +1465,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Solar_Needle.wav",
       "root_midi": 72,
@@ -1339,17 +1509,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.14
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1436,14 +1626,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.448908,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.457258,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -1455,7 +1645,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Prism_Engine.wav",
       "root_midi": 60,
@@ -1494,17 +1689,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1547,11 +1762,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.58721,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.587501,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -1586,7 +1801,12 @@
         "eq6Frequency": 4500,
         "eq6Q": 0.7071,
         "eq0Frequency": 180,
-        "eq0Q": 0.7071
+        "eq0Q": 0.7071,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Velocity_Arc.wav",
       "root_midi": 48,
@@ -1625,17 +1845,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.018309
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "BRIGHT",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1678,14 +1923,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.142761,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 5.14561,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -1697,7 +1942,19 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 1,
+        "osc2Wave": 4,
+        "osc2Octave": 0,
+        "osc2Gain": -20,
+        "osc2Unison": 1,
+        "osc2Width": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Gravity_Pulse.wav",
       "root_midi": 36,
@@ -1736,17 +1993,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.14
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1790,11 +2067,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.443479,
+        "presetReferenceGain": 7.447515,
         "reverbWetLowFreq": 220,
-        "reverbWetLowGain": -4,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "reverbWetLowGain": -3,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -1809,7 +2086,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Event_Horizon.wav",
       "root_midi": 48,
@@ -1848,17 +2130,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001287
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -1901,14 +2208,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 2.925105,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 2.92516,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -1920,7 +2227,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Aurora_Beam.wav",
       "root_midi": 60,
@@ -1959,17 +2271,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2011,11 +2343,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.290621,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 7.290299,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -2050,7 +2382,12 @@
         "eq6Frequency": 4500,
         "eq6Q": 0.7071,
         "eq0Frequency": 180,
-        "eq0Q": 0.7071
+        "eq0Q": 0.7071,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Starlight_Alloy.wav",
       "root_midi": 60,
@@ -2089,17 +2426,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.019208
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "BRIGHT",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2141,14 +2503,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.432332,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.44421,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -2160,7 +2522,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Violet_Core.wav",
       "root_midi": 60,
@@ -2199,17 +2566,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.14
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2252,11 +2639,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.730314,
+        "presetReferenceGain": 6.734182,
         "reverbWetLowFreq": 220,
-        "reverbWetLowGain": -4,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "reverbWetLowGain": -3,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -2271,7 +2658,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Infinity_Signal.wav",
       "root_midi": 60,
@@ -2310,17 +2702,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2364,14 +2776,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 6.805539,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.804809,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -2383,7 +2795,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Spectral_Flare.wav",
       "root_midi": 76,
@@ -2422,17 +2839,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2475,11 +2912,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.097192,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 5.094976,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -2514,7 +2951,12 @@
         "eq6Frequency": 4500,
         "eq6Q": 0.7071,
         "eq0Frequency": 180,
-        "eq0Q": 0.7071
+        "eq0Q": 0.7071,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Orbital_Vector.wav",
       "root_midi": 45,
@@ -2553,17 +2995,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.031904
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "BRIGHT",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2605,14 +3072,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 4.442914,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 4.435536,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -2624,7 +3091,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Chromatic_Orbit.wav",
       "root_midi": 60,
@@ -2663,17 +3135,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.14
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2716,11 +3208,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 5.649101,
+        "presetReferenceGain": 5.667346,
         "reverbWetLowFreq": 220,
-        "reverbWetLowGain": -4,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "reverbWetLowGain": -3,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -2735,7 +3227,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Eclipse_Crown.wav",
       "root_midi": 60,
@@ -2774,17 +3271,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2828,14 +3345,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 2.369746,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 2.383093,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -2847,7 +3364,19 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 1,
+        "osc2Wave": 3,
+        "osc2Octave": -1,
+        "osc2Gain": -23,
+        "osc2Unison": 1,
+        "osc2Width": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Deep_Space_Relay.wav",
       "root_midi": 40,
@@ -2886,17 +3415,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.006386
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -2939,11 +3493,11 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 7.22428,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 7.219113,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -2978,7 +3532,12 @@
         "eq6Frequency": 4500,
         "eq6Q": 0.7071,
         "eq0Frequency": 180,
-        "eq0Q": 0.7071
+        "eq0Q": 0.7071,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Pulse_Meridian.wav",
       "root_midi": 29,
@@ -3017,17 +3576,42 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001553
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "BRIGHT",
+        "HOLD",
         "BODY"
       ]
     },
@@ -3070,14 +3654,14 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 35,
-        "presetReferenceGain": 4.386374,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 4.383625,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -3089,7 +3673,12 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Radiant_Flight.wav",
       "root_midi": 24,
@@ -3128,17 +3717,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.14
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -3191,7 +3800,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Dark_Matter.wav",
       "root_midi": 36,
@@ -3240,12 +3858,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3285,7 +3918,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": 0.512539,
+        "presetReferenceGain": 0.51254,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -3298,7 +3931,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Sub_Reactor.wav",
       "root_midi": 33,
@@ -3347,12 +3989,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3393,7 +4050,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -9.289329,
+        "presetReferenceGain": -9.289328,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -3406,7 +4063,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Gravity_Well.wav",
       "root_midi": 33,
@@ -3455,12 +4121,32 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.005922
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3513,7 +4199,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Ion_Impact.wav",
       "root_midi": 36,
@@ -3562,12 +4257,32 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.00921
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3607,7 +4322,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -1.275439,
+        "presetReferenceGain": -1.27544,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -3620,7 +4335,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Void_Anchor.wav",
       "root_midi": 24,
@@ -3669,12 +4393,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3728,7 +4467,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Plasma_Roller.wav",
       "root_midi": 36,
@@ -3777,12 +4525,32 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.001042
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3822,7 +4590,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -3.660025,
+        "presetReferenceGain": -3.660024,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -3835,7 +4603,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Quantum_Engine.wav",
       "root_midi": 36,
@@ -3884,12 +4661,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -3929,7 +4721,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -3.799739,
+        "presetReferenceGain": -2.632981,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "eqEnabled": 1,
@@ -3947,7 +4739,23 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 0,
+        "subEnabled": 1,
+        "subWave": 0,
+        "subLevel": 0.14,
+        "subOctave": -1,
+        "routeSub": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Magnetic_Knock.wav",
       "root_midi": 36,
@@ -3996,12 +4804,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4042,7 +4865,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -0.4998,
+        "presetReferenceGain": -0.499801,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -4055,7 +4878,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Low_Orbit.wav",
       "root_midi": 29,
@@ -4104,12 +4936,32 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.002385
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4162,7 +5014,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Reactor_Coil.wav",
       "root_midi": 38,
@@ -4211,12 +5072,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4256,7 +5132,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -2.7309,
+        "presetReferenceGain": -2.730899,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -4269,7 +5145,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Proton_Punch.wav",
       "root_midi": 36,
@@ -4318,12 +5203,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4364,7 +5264,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -3.975542,
+        "presetReferenceGain": -3.975541,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "subLevel": 0.28,
@@ -4392,7 +5292,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Metallic_Undertow.wav",
       "root_midi": 36,
@@ -4436,12 +5345,32 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.01613
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4481,7 +5410,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -4.570645,
+        "presetReferenceGain": -4.570644,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -4494,7 +5423,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Violet_Pressure.wav",
       "root_midi": 36,
@@ -4543,12 +5481,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4588,7 +5541,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -2.643184,
+        "presetReferenceGain": -2.643185,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -4601,7 +5554,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Blackstar_Sub.wav",
       "root_midi": 24,
@@ -4650,12 +5612,27 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -4696,7 +5673,7 @@
         "freeMacroDepth2_0": 0.03,
         "analogueLabEnabled": 1,
         "sampleLoopFade": 10,
-        "presetReferenceGain": -8.841694,
+        "presetReferenceGain": -8.841693,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "outputSafety": 1,
@@ -4709,7 +5686,16 @@
         "reverbEnabled": 1,
         "delayEnabled": 1,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6,
+        "chorusEnabled": 1,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "sample_file": "native-vst3/Samples/User093/Infinity_Deep_Field.wav",
       "root_midi": 36,
@@ -4758,12 +5744,32 @@
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
+          "depth": 0.07
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001347
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     }

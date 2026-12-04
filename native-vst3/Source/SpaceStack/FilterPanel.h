@@ -16,7 +16,7 @@ inline void parameters(State::ParameterLayout& l,String pre){
 }
 struct Module{
  State& st;Filter dsp;std::atomic<float> live{1200},sampleRate{48000};
- float v(const char* id){return st.getRawParameterValue(id)->load();}
+ float v(const char* id){return st.effective(id);}
  void process(AudioBuffer<float>& b,double bpm,double bar){
  int sync=int(v("fSync"));double hz=sync?bpm/60./(sync<=3?bar*(1<<(3-sync)):2./(1<<(sync-4))):v("fRate");
  dsp.process(b.getWritePointer(0),b.getWritePointer(1),b.getNumSamples(),{int(v("fType")),int(v("fStyle")),int(v("fSlope")),int(v("fSource")),v("fHz"),v("fRes")*.01,v("fDrive"),v("fMove")*.01,hz,v("fMix")*.01,v("fLevel"),v("fOff")>.5});

@@ -5,6 +5,8 @@
 #include "DimensionChorus.h"
 #include "CharacterFilters.h"
 #include "SampleBlend.h"
+#include "SampleAssist.h"
+#include <unordered_map>
 #include "OscillatorMelt.h"
 #include <JuceHeader.h>
 #include "AnalogueCircuit.h"
@@ -89,6 +91,14 @@ public:
     float lfoDisplayPhase(int index) const noexcept {return displayedLfoPhase[size_t(index)].load();}
     static juce::String motionPointId(int index);
     juce::Result importSample(const juce::File&,bool cleanStart=false);
+    sampleassist::Suggestion analyseSample();
+    bool applySampleSuggestion(const sampleassist::Suggestion&,bool root,bool loop);
+    void auditionOriginalSample(bool on){sampleOriginal.store(on&&state.getRawParameterValue("source")->load()>0);}
+    bool auditioningOriginalSample()const{return sampleOriginal.load();}
+    void captureComparisonBaseline();
+    bool compareOriginalPreset(bool original);
+    bool comparingOriginalPreset()const{return comparisonOriginal;}
+    void keepComparedPreset();
     static juce::StringArray sourceNames();
     static const juce::StringArray& presetNames();
     static juce::String presetCategory(int index);
@@ -124,6 +134,7 @@ public:
     float effectPeak(int stage) {return fxPeak[size_t(stage)].exchange(0); }
     bool effectClipping(int stage) {return fxClip[size_t(stage)].exchange(false);}
     juce::StringArray flexibleTargets() const;
+    std::vector<std::pair<int,juce::String>> availableFlexibleTargets() const;
     void assignFlexibleMacro(int macro,int slot,int target);
     void assignFlexibleSource(int source,int slot,int target);
     static int flexibleRouteIndex(int source,int slot){return source==9?144+slot:source<3?(slot<3?source*3+slot:105+source*13+slot-3):source<6?9+(source-3)*16+slot:57+(source-6)*16+slot;}
@@ -145,6 +156,10 @@ private:
     std::unique_ptr<SpaceStackFx> spaceStack;bool suiteForChunk=false;float suiteMasterTarget=.65f;
     juce::AudioBuffer<float> suiteSidechain;juce::MidiBuffer suiteMidi;
     juce::File lastPresetExportFolder;
+    juce::MemoryBlock comparisonBaseline,comparisonEdited;
+    bool comparisonOriginal=false,comparisonSwitching=false;
+    std::atomic<bool> sampleOriginal{false};
+    std::unordered_map<const std::atomic<float>*,float> originalSampleOverrides;
     friend class ImpulseWorker;
     std::unique_ptr<juce::Thread> impulseWorker;
     void rebuildImpulse();
@@ -202,7 +217,7 @@ private:
     uint32_t freeNoiseState=0x57a3c9e1u;float freeNoiseMemory=0;
     struct WaveformOverview {std::array<float,8192> low{},high{};};
     struct Sample {
-        juce::AudioBuffer<float> audio;
+        std::shared_ptr<juce::AudioBuffer<float>> audio=std::make_shared<juce::AudioBuffer<float>>();
         double sampleRate = 0;
         SampleView view;
         std::shared_ptr<const WaveformOverview> overview;
@@ -293,16 +308,17 @@ private:
     int voiceMode=0;
     void selectMonoNote(int source,int root,bool retrigger);
     void noteOn(int,float,int,int,int); void noteOff(int,int);
-    struct FlexibleTarget {juce::String id,name;juce::RangedAudioParameter* parameter=nullptr;std::atomic<float>* raw=nullptr;};
-    std::vector<FlexibleTarget> flexibleTargetList;std::array<std::atomic<int>,160> flexibleRoute;std::atomic<bool> flexibleAssigned{false};
+    struct FlexibleTarget {juce::String id,name;juce::RangedAudioParameter* parameter=nullptr;std::atomic<float>* raw=nullptr;std::atomic<float>* suiteOffset=nullptr;};
+    std::vector<FlexibleTarget> flexibleTargetList;std::array<std::atomic<int>,160> flexibleRoute;std::atomic<bool> flexibleAssigned{false},flexibleActive{false};
     struct FlexibleValue {std::atomic<int> target{-1};std::atomic<float> offset{0};};std::array<FlexibleValue,160> flexibleValue{};
+    std::array<std::atomic<float>*,160> changedSuiteOffsets{};int changedSuiteCount=0;
     std::array<std::atomic<float>*,160> flexibleDepth{}, flexiblePolarity{};
     std::atomic<float> gateViewPhase{0};std::array<std::array<std::atomic<float>*,33>,3> gateCurveParameters{};
     studio::WetEQ delayWetEQ,reverbWetEQ;studio::SmoothFlanger smoothFlanger;juce::AudioBuffer<float> workflowDry;
     std::array<juce::SmoothedValue<float>,9> fxGain;std::array<std::atomic<float>,9> fxPeak;std::array<std::atomic<bool>,9> fxClip;
     void initialiseWorkflow();void prepareWorkflow(double);void updateFlexibleRoutes();void restoreFlexibleRoutes();void clearFlexibleRoutes();void configureWetEQ();void finishEffect(int,juce::AudioBuffer<float>&,bool);
     float param(const char* id) const {return readParameter(state.getRawParameterValue(id));}
-    float readParameter(const std::atomic<float>* raw) const {float value=raw->load();if(!flexibleAssigned.load(std::memory_order_relaxed))return value;for(const auto& v:flexibleValue){const int index=v.target.load(std::memory_order_relaxed);if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0)value=t.parameter->convertFrom0to1(juce::jlimit(0.0f,1.0f,t.parameter->convertTo0to1(value)+offset));}}}return value;}
+    float readParameter(const std::atomic<float>* raw) const {if(sampleOriginal.load(std::memory_order_relaxed)){const auto found=originalSampleOverrides.find(raw);return found!=originalSampleOverrides.end()?found->second:raw->load();}float value=raw->load();if(!flexibleActive.load(std::memory_order_relaxed))return value;for(const auto& v:flexibleValue){const int index=v.target.load(std::memory_order_relaxed);if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){if(t.suiteOffset)return t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+t.suiteOffset->load(std::memory_order_relaxed)));const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0)value=t.parameter->convertFrom0to1(juce::jlimit(0.0f,1.0f,t.parameter->convertTo0to1(value)+offset));}}}return value;}
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SpaceInfinityProcessor)
 };
 

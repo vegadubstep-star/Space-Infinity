@@ -20,8 +20,7 @@
     "Routing.h": "f46120e512cd83c9adde1c8ee15d159abefd33a21618160695db3359fc2c94ca",
     "Insert.h": "f223e48ac968a7fa2aeb35618f4a84ed3aec5e40a5af8209a2d323b6f1bfb230",
     "Factory.inc": "83cbc2c1bf91477eaec5433e74f3e8af8a4fd829659995a541da9312873a64de",
-    "RackTools.inc": "60739871fee1a08e355312ebe8c320794d7ef7ca1021a02fa4c49d4f96ab2861",
-    "Reset.h": "713569c239c300b43abf3f63ea62e7be0cd676aed0fd58b372e86f16c0e5ad44"
+    "RackTools.inc": "60739871fee1a08e355312ebe8c320794d7ef7ca1021a02fa4c49d4f96ab2861"
   },
   "adaptations": [
     "Private namespace and shared JUCE 8.0.7",
@@ -32,7 +31,8 @@
     "Embedded responsive viewport; original control layout and gestures retained",
     "Original standalone UI renderers and original palette restored at owner request",
     "Shared original panel, glass, texture, carbon, font and control renderers reused across Infinity",
-    "All 60 module views pixel-identical to the independent source renderer at four scales"
+    "All 60 module views pixel-identical to the independent source renderer at four scales",
+    "Realtime-only audio value bindings and embedded modulation drag/amount UI; original DSP algorithms retained"
   ],
   "host_parameters_appended": 9284,
   "legacy_host_parameters_preserved": 1248,
@@ -66,7 +66,7 @@
     "void captureState(MemoryBlock& b,bool session)": "598d06a8b8c44b7c28cd5ff52872f7eef16afaa81afcb89e82153e056f4e5df3",
     "void restore(const void* d,int n,bool fromFile": "058557f3a8b05a1ad12f29fe5c87c9d9e6a8df936668e67749267f2ffd1a2fb4"
   },
-  "resource_adapted_convolver_sha256": "32666285daf4b2d1c1bd717e49ce2b3e19ce250a5c74ceec564111a37cd296fc",
+  "resource_adapted_convolver_sha256": "5afe5db1c4815d5dc17c0dc103c5f0c046d36265df30b6af8ac2b81bd011405a",
   "presentation_overrides_2026_12_04": {
     "requested_by_user": [
       "Remove SpaceStack logos from the embedded FX section",
@@ -84,5 +84,20 @@
     },
     "dsp_changed": false,
     "previous_pixel_match": "SPACESTACK_VISUAL_COMPARISON.json records the original-colour baseline before these later presentation requests."
+  },
+  "original_control_sha256": {
+    "Reset.h": "713569c239c300b43abf3f63ea62e7be0cd676aed0fd58b372e86f16c0e5ad44"
+  },
+  "modulation_binding_adaptations_098": {
+    "purpose": "Read normalized modulation offsets on the audio callback without altering saved or automated base parameter values. Convolution kernel-building parameters are excluded.",
+    "dsp_algorithms_changed": false,
+    "files": {
+      "Plugin.cpp": "e321b1552e6d868c8714695ed25be9827f0fbcd4e41dd8f4d782e57149f91d04",
+      "ModulePanel.h": "977ba39464721195d08c75f32f502bc95e1c00a23d3f6ee2365b29666d30b84f",
+      "FilterPanel.h": "c99270f02df76e711d27f56c3fc402c9595ca73d92dd4716fee9561a9323b370",
+      "Convolve.h": "5afe5db1c4815d5dc17c0dc103c5f0c046d36265df30b6af8ac2b81bd011405a",
+      "Reset.h": "dbe7af398839775a6e2c081f2827ba50d81029ecc992279fd184dcc43d4e46af"
+    },
+    "original_plugin_blocks_sha256_scope": "Historical source fingerprints retained above. The Slot parameter-reading wrapper and facade have since gained realtime binding support; these blocks are not asserted byte-identical."
   }
 }

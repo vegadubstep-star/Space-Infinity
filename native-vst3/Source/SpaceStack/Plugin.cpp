@@ -8,11 +8,19 @@ using namespace juce;
 using Tree=AudioProcessorValueTreeState;
 #include "Reset.h"
 static String prefix(int i){return "S"+String(i+1)+"_";}
+inline thread_local bool readingAudioModulation=false;
 struct State{
+ struct AudioValue {
+  std::atomic<float>* base=nullptr;RangedAudioParameter* parameter=nullptr;std::atomic<float> offset{0};
+  float load()const {const float value=base->load(std::memory_order_relaxed);const float amount=readingAudioModulation?offset.load(std::memory_order_relaxed):0;return amount==0?value:parameter->convertFrom0to1(juce::jlimit(0.f,1.f,parameter->convertTo0to1(value)+amount));}
+ };
  Tree& tree;String pre;
+ std::map<std::string,std::unique_ptr<AudioValue>,std::less<>> audioCache;
  std::map<std::string,std::atomic<float>*,std::less<>> cache;
  State(Tree& t,String name):tree(t),pre(name){}
- void cacheID(String id){cache.emplace(id.toStdString(),tree.getRawParameterValue(pre+id));}
+ void cacheID(String id){auto* raw=tree.getRawParameterValue(pre+id);cache.emplace(id.toStdString(),raw);auto value=std::make_unique<AudioValue>();value->base=raw;value->parameter=tree.getParameter(pre+id);audioCache.emplace(id.toStdString(),std::move(value));}
+ AudioValue* audioRaw(const String& id){const auto found=audioCache.find(id.toStdString());return found==audioCache.end()?nullptr:found->second.get();}
+ float effective(const char* id){return readingAudioModulation?audioCache.find(id)->second->load():cache.find(id)->second->load();}
  using ParameterLayout=Tree::ParameterLayout;
  auto getRawParameterValue(const char* id){return cache.find(id)->second;}
  auto getParameter(const char* id){return tree.getParameter(pre+id);}
@@ -58,8 +66,8 @@ static State::ParameterLayout layout(){State::ParameterLayout l;addLayout(l);ret
 struct Slot{
  InsertRamp insertion;
  String uid=Uuid().toString();State state;fx5::Module extra{state};cv::Unit conv{state};sweep::Module filter{state};Chorus fx;std::atomic<float> motion[16]{};
- std::atomic<bool> clipped[2]{};std::atomic<float> peaks[2]{};float post=1;std::atomic<float>* off8=nullptr,*trim8=nullptr;
- GainMatch match;std::atomic<float>* enabled=nullptr,*bypassed=nullptr,*manual=nullptr;
+ std::atomic<bool> clipped[2]{};std::atomic<float> peaks[2]{};float post=1;std::atomic<float>* off8=nullptr;State::AudioValue* trim8=nullptr;
+ GainMatch match;std::atomic<float>* enabled=nullptr,*bypassed=nullptr;State::AudioValue* manual=nullptr;
  static bool defaultMatch(int type){return type==1||type==2||type==3||type==4||(type>=7&&type<=13);}
  BlendPower* wetMatcher(int type){
   switch(type){
@@ -97,11 +105,11 @@ struct Slot{
  for(int c=0;c<2;c++){if(hit[c])clipped[c].store(true);peaks[c].store(best[c]);}
  }
  Slot(Tree& tree,int i):state{tree,prefix(i)}{}
- float val(const char* id){return state.getRawParameterValue(id)->load();}
+ float val(const char* id){return state.effective(id);}
  void prepare(int type,double sr){insertion={};clipped[0]=clipped[1]=false;peaks[0]=peaks[1]=0;post=1;match.prepare(sr);enabled=state.getRawParameterValue("matchGain");
  bypassed=state.tree.getRawParameterValue(state.pre+(type==0?String("fOff"):type==1?String("bypass"):type==2?String("cvOff"):fx5::key(type,0)));
- manual=state.tree.getRawParameterValue(state.pre+(type==0?String("fLevel"):type==1?String("level"):type==2?String("trim"):type==8?String("post8"):fx5::key(type,1)));
- if(type==8){off8=state.tree.getRawParameterValue(state.pre+fx5::key(8,0));trim8=state.tree.getRawParameterValue(state.pre+"post8");}if(type==0){filter.dsp.prepare(sr);filter.sampleRate.store(float(sr));}else if(type==1)fx.prepare(sr);else if(type==2)conv.prepare(sr);else extra.prepare(type,sr);}
+ manual=state.audioRaw(type==0?String("fLevel"):type==1?String("level"):type==2?String("trim"):type==8?String("post8"):fx5::key(type,1));
+ if(type==8){off8=state.tree.getRawParameterValue(state.pre+fx5::key(8,0));trim8=state.audioRaw("post8");}if(type==0){filter.dsp.prepare(sr);filter.sampleRate.store(float(sr));}else if(type==1)fx.prepare(sr);else if(type==2)conv.prepare(sr);else extra.prepare(type,sr);}
  void run(int type,AudioBuffer<float>& b,double bpm,double bar){
  if(type==0){filter.process(b,bpm,bar);return;}if(type==2){conv.process(b,bpm);return;}
  double rate=val("rate");int sync=int(val("sync"));if(sync)rate=bpm/60./(sync<=3?bar*(1<<(3-sync)):2./(1<<(sync-4)));
@@ -177,10 +185,11 @@ struct Rack:AudioProcessor{
  Tree state{*this,nullptr,"SpaceStack",layout()};
  std::array<std::unique_ptr<Slot>,Order::capacity> slots;
  Routes routes;Master master;AudioBuffer<float> dry,reference,insertDry;
- std::atomic<float>* input=state.getRawParameterValue("Input"),*output=state.getRawParameterValue("Output"),*wet=state.getRawParameterValue("Wet"),*protect=state.getRawParameterValue("Protect");
+ State globals{state,{}};State::AudioValue* input=nullptr,*output=nullptr,*wet=nullptr;std::atomic<float>* protect=state.getRawParameterValue("Protect");
  double meterPower=0,meterAlpha=0,peakFall=1;std::atomic<float> peak{0},rms{0};std::atomic<bool> overload{false};
  std::atomic<double> tail{0};Order order;CriticalSection edit;std::atomic<int> revision{0};double sr=0;
  Rack():AudioProcessor(BusesProperties().withInput("Input",AudioChannelSet::stereo(),true).withInput("Sidechain",AudioChannelSet::stereo(),false).withOutput("Output",AudioChannelSet::stereo(),true)){
+ for(auto id:{"Input","Output","Wet"})globals.cacheID(id);input=globals.audioRaw("Input");output=globals.audioRaw("Output");wet=globals.audioRaw("Wet");
  for(int i=0;i<Order::capacity;i++)slots[i]=std::make_unique<Slot>(state,i);
  for(auto* p:getParameters())if(auto* q=dynamic_cast<AudioProcessorParameterWithID*>(p)){
  auto id=q->paramID;if(id.startsWith("S")&&id.contains("_")){int n=id.substring(1).getIntValue()-1;if(n>=0&&n<Order::capacity)slots[n]->state.cacheID(id.fromFirstOccurrenceOf("_",false,false));}}

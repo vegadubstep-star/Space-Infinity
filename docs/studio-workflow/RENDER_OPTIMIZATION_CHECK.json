@@ -1,0 +1,32 @@
+{
+  "preset": "F1001",
+  "same_parameter_snapshot": true,
+  "same_performance_routes": true,
+  "scene_metric_absolute_deltas": {
+    "phrase": {
+      "active_level_db": 0.0,
+      "peak": 0.0,
+      "true_peak_4x": 0.0,
+      "rms": 0.0
+    },
+    "stress": {
+      "active_level_db": 0.0,
+      "peak": 0.0,
+      "true_peak_4x": 0.0,
+      "rms": 0.0
+    },
+    "open_mid": {
+      "active_level_db": 0.0,
+      "peak": 0.0,
+      "true_peak_4x": 0.0,
+      "rms": 0.0
+    },
+    "open_full": {
+      "active_level_db": 0.0,
+      "peak": 0.0,
+      "true_peak_4x": 0.0,
+      "rms": 0.0
+    }
+  },
+  "checks": "Original macro pitch bypass, disabled bipolar LFO and summed FX display receive separate native tests. No factory preset has a disabled bipolar flexible LFO route. This fixture checks audio equivalence of the default and three macro scenes after state-loading/zero-offset scanning optimizations."
+}

@@ -17,9 +17,9 @@ inline void parameters(State::ParameterLayout& l,String pre){
  l.add(std::make_unique<AudioParameterFloat>(id,name,range,float(s.d)));}}}}
 struct Module{
  WetTap wetTap;State& st;Engine dsp;std::atomic<double> sr{48000};std::atomic<float> meter[6]{},ring[4][8192]{};std::atomic<float> tempo{120};std::atomic<float> position{0};std::atomic<unsigned> head{0};
- std::atomic<float>* raw[192]{};int count=0;
+ State::AudioValue* raw[192]{};int count=0;
  explicit Module(State& s):st(s){}
- void prepare(int k,double hz){sr=hz;dsp.prepare(k,hz);wetTap.rate.store(hz);if(k==9||k==10)dsp.time.eq.tap=&wetTap;count=int(dsp.spec.size());for(int i=0;i<count;i++)raw[i]=st.tree.getRawParameterValue(st.pre+key(k,i));}
+ void prepare(int k,double hz){sr=hz;dsp.prepare(k,hz);wetTap.rate.store(hz);if(k==9||k==10)dsp.time.eq.tap=&wetTap;count=int(dsp.spec.size());for(int i=0;i<count;i++)raw[i]=st.audioRaw(key(k,i));}
  void process(AudioBuffer<float>& b,const MidiBuffer& midi,const float* a,const float* d,int offset=0){
  V p{};for(int i=0;i<count;i++)p[i]=raw[i]->load();
  auto it=midi.findNextSamplePosition(offset);auto* l=b.getWritePointer(0);auto* r=b.getWritePointer(1);unsigned h=head.load();

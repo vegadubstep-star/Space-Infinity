@@ -1,0 +1,3008 @@
+{
+  "presets": 300,
+  "target_active_level_db": -18,
+  "default_peak_ceiling": 0.9,
+  "method": "Native matched-note default/Open-half/Open-full scenes; static reference trim and bounded preset-aware Open compensation, with independent post-bake validation.",
+  "changes": [
+    {
+      "key": "F1001",
+      "name": "Tunnel Knock",
+      "default_gain_change_db": 2.531072827595452e-06,
+      "open_additional_compensation_db": -0.8468654690482502,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.34292163878820325,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1002",
+      "name": "Reptile Rubber",
+      "default_gain_change_db": -2.8156051108396696e-06,
+      "open_additional_compensation_db": -1.1346913833890326,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.5024987076112737,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1003",
+      "name": "Gate Impact",
+      "default_gain_change_db": 9.566644152414483e-07,
+      "open_additional_compensation_db": 0.0012006531244743712,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00016889629532990114,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1004",
+      "name": "Yellow Reactor",
+      "default_gain_change_db": 1.5974789597805739e-06,
+      "open_additional_compensation_db": -1.1878867613958377,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.5441340397740255,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1005",
+      "name": "Ocean Hammer",
+      "default_gain_change_db": 8.059206990651546e-08,
+      "open_additional_compensation_db": -0.33043874843182763,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.10197518370985925,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1006",
+      "name": "District Vowel",
+      "default_gain_change_db": 2.3009750064595703e-07,
+      "open_additional_compensation_db": -0.08449562711499681,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.04704200970918748,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1007",
+      "name": "Razor Offbeat",
+      "default_gain_change_db": -1.5718465604663834e-06,
+      "open_additional_compensation_db": -1.3900148513954882,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.5943041243559026,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1008",
+      "name": "Steel Bounce",
+      "default_gain_change_db": -1.9303960385741448e-07,
+      "open_additional_compensation_db": 0.0012461430749333147,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0014276071414425218,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1009",
+      "name": "Velvet Punch",
+      "default_gain_change_db": 6.697668304411764e-07,
+      "open_additional_compensation_db": 0.03706370686680316,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.009916677647584748,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1010",
+      "name": "Octane Kickback",
+      "default_gain_change_db": 3.3589875769735045e-06,
+      "open_additional_compensation_db": -0.22384078724883594,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.09519191787082981,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1012",
+      "name": "Foundry Bite",
+      "default_gain_change_db": -2.6461208025753165e-06,
+      "open_additional_compensation_db": 0.001161404411583078,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0001883835046996296,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1014",
+      "name": "Acid Anchor",
+      "default_gain_change_db": -3.3487474482285506e-07,
+      "open_additional_compensation_db": 1.5,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": -1.120084894778845,
+      "predicted_mid_difference_db": -1.7736369678423607,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1016",
+      "name": "Sine Foundation",
+      "default_gain_change_db": -1.5830620725409972e-07,
+      "open_additional_compensation_db": 8.788176966945116e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -1.9271142353005644e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1018",
+      "name": "Filtered Pulse Sub",
+      "default_gain_change_db": 8.93036091298427e-07,
+      "open_additional_compensation_db": -0.8641125848420828,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.4138150806596528,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1020",
+      "name": "Octave Undertow",
+      "default_gain_change_db": -1.493894639992277e-06,
+      "open_additional_compensation_db": -0.0005937999381835368,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 7.271200497349639e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1023",
+      "name": "FM Rail",
+      "default_gain_change_db": 7.907001311480144e-07,
+      "open_additional_compensation_db": 0.0015853395883347332,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -8.178509601108885e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1024",
+      "name": "Reed Motor",
+      "default_gain_change_db": 1.3778007819098548e-06,
+      "open_additional_compensation_db": -0.48642722680661166,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.24750026442971773,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1025",
+      "name": "Rounded Momentum",
+      "default_gain_change_db": -9.515647754199108e-07,
+      "open_additional_compensation_db": 0.013459537349440609,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.004717914434188231,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1027",
+      "name": "Needle Motion",
+      "default_gain_change_db": -8.116798291268879e-07,
+      "open_additional_compensation_db": -1.181348631755597,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.5777692500449412,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1028",
+      "name": "Sync Conveyor",
+      "default_gain_change_db": -4.613896880556467e-06,
+      "open_additional_compensation_db": 0.01999763640400687,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.006356722417059757,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1031",
+      "name": "Fifth Locomotion",
+      "default_gain_change_db": -2.0708772169438855e-06,
+      "open_additional_compensation_db": -0.5115642532197384,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.16060060716880642,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1032",
+      "name": "Metal Pursuit",
+      "default_gain_change_db": -9.20389939140599e-07,
+      "open_additional_compensation_db": 0.0018001574846699953,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0002818774749524522,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1033",
+      "name": "Drawbar Roller",
+      "default_gain_change_db": -2.740019336755495e-06,
+      "open_additional_compensation_db": 0.00020727030523204348,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -3.0927610186637366e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1034",
+      "name": "Acid Tread",
+      "default_gain_change_db": -9.20389939140599e-07,
+      "open_additional_compensation_db": -2.4532636800499183,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 1.3396422804926242,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1037",
+      "name": "Gilded Flight",
+      "default_gain_change_db": 0.0020196491633086566,
+      "open_additional_compensation_db": -0.04913225212852623,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.018492858755676522,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1038",
+      "name": "Northern Horizon",
+      "default_gain_change_db": 0.0018272981758293838,
+      "open_additional_compensation_db": 0.006937975627064219,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0023262388496210207,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1039",
+      "name": "Universal Flame",
+      "default_gain_change_db": 0.009724809834541048,
+      "open_additional_compensation_db": -0.054407969592837446,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.027373735708344782,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1041",
+      "name": "Solar Promise",
+      "default_gain_change_db": 0.0019698467621687143,
+      "open_additional_compensation_db": -0.05297379541130098,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.02493472958055243,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1042",
+      "name": "Frost Anthem",
+      "default_gain_change_db": 0.005209753514488824,
+      "open_additional_compensation_db": -0.026344276075469963,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.006323411167979742,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1045",
+      "name": "Desert Blade",
+      "default_gain_change_db": 0.022371657714117532,
+      "open_additional_compensation_db": 0.029140825676101656,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0007362659517511361,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1046",
+      "name": "Reptile Signal",
+      "default_gain_change_db": -0.005497375143423966,
+      "open_additional_compensation_db": -0.5985314536459576,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.31048107910461376,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1047",
+      "name": "Iguana Chrome",
+      "default_gain_change_db": 0.005725025877865164,
+      "open_additional_compensation_db": 0.03243296583193356,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.014367029877535131,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1049",
+      "name": "Proxima Horn",
+      "default_gain_change_db": -0.0012018361719370318,
+      "open_additional_compensation_db": 0.014189270634606288,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0050697074591763425,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1051",
+      "name": "Orbital Steel",
+      "default_gain_change_db": 0.007365776068240848,
+      "open_additional_compensation_db": 0.008099666744971756,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0032133188549909875,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1052",
+      "name": "Ion Wire",
+      "default_gain_change_db": -0.003459279462475706,
+      "open_additional_compensation_db": -0.01505380548898927,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.006778600101981169,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1053",
+      "name": "Ocean Descent",
+      "default_gain_change_db": -0.00020066191165923897,
+      "open_additional_compensation_db": -0.016951817382842904,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.020630039332276695,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1054",
+      "name": "Rainbow Pressure",
+      "default_gain_change_db": -0.00721743652265161,
+      "open_additional_compensation_db": -0.001381456301043471,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0005980302415569128,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1056",
+      "name": "Virtual Voltage",
+      "default_gain_change_db": -0.0011149531491341236,
+      "open_additional_compensation_db": -0.01569871497563824,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.007038906882909757,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1057",
+      "name": "Power District",
+      "default_gain_change_db": -0.0009724505244435022,
+      "open_additional_compensation_db": 0.046473507924090995,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.007236632945595289,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1059",
+      "name": "Saucer Alloy",
+      "default_gain_change_db": -0.004233900045360173,
+      "open_additional_compensation_db": 0.00835106355864923,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.001011789451521139,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1061",
+      "name": "Yellow Cathode",
+      "default_gain_change_db": -0.0007335596204889328,
+      "open_additional_compensation_db": 0.1124667152891341,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0183236184093456,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1062",
+      "name": "Energetic Fifth",
+      "default_gain_change_db": -0.0007754069906908967,
+      "open_additional_compensation_db": -0.0469487615973847,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.014406204031075731,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1063",
+      "name": "Metronomic Edge",
+      "default_gain_change_db": 0.005342550608776975,
+      "open_additional_compensation_db": 0.005641802091641779,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.001523178709215145,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1065",
+      "name": "Never Over",
+      "default_gain_change_db": -0.0017040704431074971,
+      "open_additional_compensation_db": -0.00819884604577581,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.005816925119377814,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1066",
+      "name": "Glass Meridian",
+      "default_gain_change_db": 0.004157976348150072,
+      "open_additional_compensation_db": -0.5268959817419763,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.05287716189478253,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1067",
+      "name": "Pearl Harbour",
+      "default_gain_change_db": 1.3745417106747482e-06,
+      "open_additional_compensation_db": -0.11579421870159479,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.014979135410122524,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1068",
+      "name": "Emerald Chime",
+      "default_gain_change_db": 1.0562251198109607e-06,
+      "open_additional_compensation_db": -1.0771651566031188,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.06313608199324428,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1070",
+      "name": "Mallet Moon",
+      "default_gain_change_db": -0.07802712360551922,
+      "open_additional_compensation_db": -0.5778929135459556,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.021993248044777758,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1071",
+      "name": "Balearic Nylon",
+      "default_gain_change_db": -0.1205156409763326,
+      "open_additional_compensation_db": -1.0417983673655264,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.28990160193440495,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1072",
+      "name": "Neon Compass",
+      "default_gain_change_db": -3.2213643510860464e-06,
+      "open_additional_compensation_db": -1.7641838571546486,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.6074595588934883,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1073",
+      "name": "Pearl Clavicle",
+      "default_gain_change_db": -8.380538929486647e-09,
+      "open_additional_compensation_db": -0.8983798581632527,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.08565626176144647,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1074",
+      "name": "Vowel Snow",
+      "default_gain_change_db": -1.6639071844792852e-06,
+      "open_additional_compensation_db": -1.5647160540977332,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.6813167315088737,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1075",
+      "name": "Needle Arc",
+      "default_gain_change_db": -8.051326538804915e-07,
+      "open_additional_compensation_db": -0.3747195695772412,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.19725354235668568,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1076",
+      "name": "Twilight Meow",
+      "default_gain_change_db": -1.4621046915408442e-06,
+      "open_additional_compensation_db": -0.8974465888067655,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.45981253562177926,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1077",
+      "name": "Nineties Drawbar",
+      "default_gain_change_db": 4.96504998892533e-07,
+      "open_additional_compensation_db": -0.04428047174864247,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.03708335636800797,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1078",
+      "name": "Quartz Horizon",
+      "default_gain_change_db": 1.9125441497180873e-06,
+      "open_additional_compensation_db": -0.9390763490529359,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.21167416169986275,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1079",
+      "name": "Ribbon Pulse",
+      "default_gain_change_db": 1.3189123855283924e-06,
+      "open_additional_compensation_db": -1.3161607963328166,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.5485254860040598,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1080",
+      "name": "Ice Drops",
+      "default_gain_change_db": -2.781326042367027e-06,
+      "open_additional_compensation_db": -0.5575631669450374,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.034167892379088016,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1081",
+      "name": "Copper Strings",
+      "default_gain_change_db": 6.309463103093549e-07,
+      "open_additional_compensation_db": -0.01111654305555021,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0802456357026422,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1082",
+      "name": "Prism Fold",
+      "default_gain_change_db": 2.0194878977974895e-06,
+      "open_additional_compensation_db": -0.24084186116833806,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0020933344083449157,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1084",
+      "name": "Cathedral Tear",
+      "default_gain_change_db": -0.15983175883637202,
+      "open_additional_compensation_db": -0.7111027860952319,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.16030366965716425,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1085",
+      "name": "Crystal Relay",
+      "default_gain_change_db": -2.0708772169438855e-06,
+      "open_additional_compensation_db": -0.9929583406050639,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.4201211921073664,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1087",
+      "name": "Polar Choir",
+      "default_gain_change_db": -2.806185268156014e-06,
+      "open_additional_compensation_db": 0.0007089493830285676,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 7.197238057088384e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1088",
+      "name": "Granular Stardust",
+      "default_gain_change_db": -6.995928032438314e-07,
+      "open_additional_compensation_db": 0.0010308161859313714,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -7.541181106063277e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1090",
+      "name": "Ooh Dawn",
+      "default_gain_change_db": -1.6727239504632507e-06,
+      "open_additional_compensation_db": 0.009543536938206643,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00459625230440075,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1092",
+      "name": "Crystalline Heaven",
+      "default_gain_change_db": 4.839255748123605e-06,
+      "open_additional_compensation_db": 7.642414995245872e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -2.0658456492128607e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1093",
+      "name": "Fifth Heaven",
+      "default_gain_change_db": -2.1216391026257497e-06,
+      "open_additional_compensation_db": -0.007995123493589773,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0015245449503904496,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1094",
+      "name": "Aurora Silk",
+      "default_gain_change_db": 9.87149537223786e-07,
+      "open_additional_compensation_db": -0.0201892664895702,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0022188899434016918,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1096",
+      "name": "Obsidian Choir",
+      "default_gain_change_db": 1.7827021743244131e-06,
+      "open_additional_compensation_db": 0.08284430427971756,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0262175276837624,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1097",
+      "name": "Midnight Formant",
+      "default_gain_change_db": 4.39886456149452e-08,
+      "open_additional_compensation_db": 0,
+      "open_filter_type_adjustment": "High-pass opens toward the fundamental; band-pass uses a restrained centre-frequency movement. Final renders validate the changed response.",
+      "predicted_open_difference_db": null,
+      "predicted_mid_difference_db": null,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1098",
+      "name": "Ghost Chamber",
+      "default_gain_change_db": 7.683971976391035e-05,
+      "open_additional_compensation_db": 0.05099982199073594,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.010451071693779568,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1100",
+      "name": "Shadow Bow",
+      "default_gain_change_db": 1.400793554040547e-06,
+      "open_additional_compensation_db": 0.03589289689603703,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.03937675355122039,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1101",
+      "name": "Iron Cathedral",
+      "default_gain_change_db": -0.016146970727753285,
+      "open_additional_compensation_db": 0.09660895775807887,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.04111629809974815,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1102",
+      "name": "Submerged Halo",
+      "default_gain_change_db": 5.7359898164577316e-08,
+      "open_additional_compensation_db": 0.14486460333607099,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.053771648046192055,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1103",
+      "name": "Dusk Circuit",
+      "default_gain_change_db": -2.7261945589884817e-07,
+      "open_additional_compensation_db": -0.16006547950656724,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.09561703845511538,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1104",
+      "name": "Eclipse Air",
+      "default_gain_change_db": -0.06990875594139823,
+      "open_additional_compensation_db": 0.12178985679873477,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.05239373591242469,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1105",
+      "name": "Nocturne Machine",
+      "default_gain_change_db": 1.2779804912099735e-06,
+      "open_additional_compensation_db": 0.07279865490765047,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.02476414898669077,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1109",
+      "name": "Cathedral Arco",
+      "default_gain_change_db": -0.0002562781385471169,
+      "open_additional_compensation_db": -0.007865033424629075,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.004652594172632973,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1110",
+      "name": "Staccato Voltage",
+      "default_gain_change_db": -0.0496653718398008,
+      "open_additional_compensation_db": -0.014132078684614413,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0026196244237954858,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1112",
+      "name": "Trembling Skyline",
+      "default_gain_change_db": 1.2526836918880235e-06,
+      "open_additional_compensation_db": 0.001353959196080723,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0013448646867004754,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1114",
+      "name": "Solina Silver",
+      "default_gain_change_db": -1.0424649694584787e-06,
+      "open_additional_compensation_db": -0.14442024793336472,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.05281896093726779,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1115",
+      "name": "Noir Ensemble",
+      "default_gain_change_db": 1.296347203805226e-06,
+      "open_additional_compensation_db": 0.010028747103511648,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.003961586346672874,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1117",
+      "name": "Rave Hammer Piano",
+      "default_gain_change_db": -1.6135201974520896e-07,
+      "open_additional_compensation_db": 5.453727079540727e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -3.417844824937788e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1118",
+      "name": "Sunlit Grand",
+      "default_gain_change_db": -0.04671945189668136,
+      "open_additional_compensation_db": -0.0006883476951387024,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 3.118908817256738e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1122",
+      "name": "Polar Cascade",
+      "default_gain_change_db": -9.20389939140599e-07,
+      "open_additional_compensation_db": -0.8904642085797043,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.05998841284920964,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1123",
+      "name": "Silk Pendulum",
+      "default_gain_change_db": -9.146655095548795e-07,
+      "open_additional_compensation_db": -2.108967204170371,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0946370830255221,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1124",
+      "name": "Glass Triplets",
+      "default_gain_change_db": -8.312785872988115e-07,
+      "open_additional_compensation_db": -0.8012284473997653,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.05427322804105472,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1125",
+      "name": "Ivory Orbit",
+      "default_gain_change_db": -1.8231816198976958e-06,
+      "open_additional_compensation_db": -1.6499935879099716,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00403545602729416,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1127",
+      "name": "Marimba Constellation",
+      "default_gain_change_db": 6.230184013134021e-08,
+      "open_additional_compensation_db": -1.2830395373974746,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.11643715356797735,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1128",
+      "name": "Choir Spiral",
+      "default_gain_change_db": -9.651567509649794e-07,
+      "open_additional_compensation_db": -1.020071854472949,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0599157136778512,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1129",
+      "name": "Prism Random",
+      "default_gain_change_db": -0.008944765169051294,
+      "open_additional_compensation_db": -0.7398511248633,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.054646381510945474,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1130",
+      "name": "Pizzicato Conductor",
+      "default_gain_change_db": -0.04276683141264925,
+      "open_additional_compensation_db": -2.9384495397133144,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.12320286549969062,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1132",
+      "name": "Reptile Circuit",
+      "default_gain_change_db": 2.3009750064595703e-07,
+      "open_additional_compensation_db": -0.24573549160314911,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.032695100371633146,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1133",
+      "name": "Yellow Sequence",
+      "default_gain_change_db": -3.1274697427363662e-06,
+      "open_additional_compensation_db": -0.13242082304676828,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.031706010875131696,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1134",
+      "name": "Lunar Pizzicato",
+      "default_gain_change_db": 0.2182252887974414,
+      "open_additional_compensation_db": -2.048968599263727,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -1.3493685047700499,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1135",
+      "name": "Liquid Voltage",
+      "default_gain_change_db": -7.654459999173469e-07,
+      "open_additional_compensation_db": -0.9682576853167362,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.36185888644116915,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1136",
+      "name": "Foundry Pulse",
+      "default_gain_change_db": -1.542898473871901e-06,
+      "open_additional_compensation_db": -0.15878026507130372,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.029102062598150624,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1137",
+      "name": "Emerald Relay",
+      "default_gain_change_db": 2.200675552899156e-06,
+      "open_additional_compensation_db": -0.2666210206059212,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0050035247094566415,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1138",
+      "name": "Night Train",
+      "default_gain_change_db": -5.973857035712626e-07,
+      "open_additional_compensation_db": -0.18963031387490048,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.010889803578660207,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1139",
+      "name": "Velvet Clockwork",
+      "default_gain_change_db": 2.3009750064595703e-07,
+      "open_additional_compensation_db": -0.15287895619891145,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0016381958439595223,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1142",
+      "name": "Iron Tenor",
+      "default_gain_change_db": -1.4512551160805742e-07,
+      "open_additional_compensation_db": -0.00024133211917032327,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -5.564288816373164e-07,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1144",
+      "name": "Soprano Blade",
+      "default_gain_change_db": 3.759152125581977e-06,
+      "open_additional_compensation_db": -0.031082691696120435,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0053902118541344635,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1146",
+      "name": "Monastery Impact",
+      "default_gain_change_db": -9.20389939140599e-07,
+      "open_additional_compensation_db": -0.0005193011248323387,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 3.614809699570287e-05,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1147",
+      "name": "Silver Vowel",
+      "default_gain_change_db": -8.87139893990252e-07,
+      "open_additional_compensation_db": -9.623492088906005e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -1.667018020867772e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1148",
+      "name": "Granitic Oh",
+      "default_gain_change_db": 1.3805850821648244e-06,
+      "open_additional_compensation_db": -0.0008464201782309999,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 3.0392497572862e-05,
+      "headroom_limited": true
+    },
+    {
+      "key": "F1150",
+      "name": "Vocal Circuit",
+      "default_gain_change_db": 2.4308660684368988e-06,
+      "open_additional_compensation_db": -0.015318476238196155,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.002768883020122459,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1151",
+      "name": "Liquid Chronicle",
+      "default_gain_change_db": 6.082996002021446e-06,
+      "open_additional_compensation_db": 1.0769134500027846,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.5262440812118818,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1153",
+      "name": "Pulse Corrosion",
+      "default_gain_change_db": 0.0072154595187150505,
+      "open_additional_compensation_db": -0.5121304330981644,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.2771916496549771,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1154",
+      "name": "Resonant Wire",
+      "default_gain_change_db": -0.05377120916497091,
+      "open_additional_compensation_db": 1.5,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": -1.1852375448224137,
+      "predicted_mid_difference_db": -1.850576988399844,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1155",
+      "name": "Squelch Reactor",
+      "default_gain_change_db": 0.006480637238102105,
+      "open_additional_compensation_db": 0.4391347622306476,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.21355309201093142,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1156",
+      "name": "Biting Cathode",
+      "default_gain_change_db": 0.00636727146153504,
+      "open_additional_compensation_db": -0.1981646154199943,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0974238991145544,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1157",
+      "name": "Deep Silver Acid",
+      "default_gain_change_db": 0.0012055874815111167,
+      "open_additional_compensation_db": -0.1533699932394761,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0640564715837062,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1158",
+      "name": "Glass Acid",
+      "default_gain_change_db": 0.01614131004003383,
+      "open_additional_compensation_db": 1.097650506995972,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.47322853816125665,
+      "headroom_limited": false
+    },
+    {
+      "key": "F1160",
+      "name": "Velvet Slide",
+      "default_gain_change_db": 0.00765342560733373,
+      "open_additional_compensation_db": -0.5358189386510261,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.27139240709260903,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H007",
+      "name": "Amber Upright",
+      "default_gain_change_db": -4.427937341233701e-07,
+      "open_additional_compensation_db": -0.0018892273133062076,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0002496668841942551,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H008",
+      "name": "Dream Corridor",
+      "default_gain_change_db": 7.70826954264619e-06,
+      "open_additional_compensation_db": -0.0004130829625310639,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 1.8227380927271497e-05,
+      "headroom_limited": true
+    },
+    {
+      "key": "Uuser_heritage200_H011",
+      "name": "Tine Nocturne",
+      "default_gain_change_db": 1.7214943035526176e-06,
+      "open_additional_compensation_db": -0.04447076526051674,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.020884269801824118,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H013",
+      "name": "Silver Dyno",
+      "default_gain_change_db": -1.3339372983978137e-07,
+      "open_additional_compensation_db": -1.880993329095304e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 2.225440329794992e-07,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H014",
+      "name": "Glass Suitcase",
+      "default_gain_change_db": -1.8269426753647622e-06,
+      "open_additional_compensation_db": 0,
+      "open_filter_type_adjustment": "High-pass opens toward the fundamental; band-pass uses a restrained centre-frequency movement. Final renders validate the changed response.",
+      "predicted_open_difference_db": null,
+      "predicted_mid_difference_db": null,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H017",
+      "name": "Electric Velvet",
+      "default_gain_change_db": -1.6962789324281857e-06,
+      "open_additional_compensation_db": -0.061089883260855515,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.016006597591886162,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H023",
+      "name": "Chapel Bass",
+      "default_gain_change_db": 7.948688534042958e-07,
+      "open_additional_compensation_db": -0.018256922877050386,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.008973688095505139,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H026",
+      "name": "Velvet Chapel",
+      "default_gain_change_db": -2.2238347767711275e-06,
+      "open_additional_compensation_db": -0.00732409948797752,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0035924359459951205,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H027",
+      "name": "Digital Nave",
+      "default_gain_change_db": 2.52847263482181e-06,
+      "open_additional_compensation_db": -8.708615477104331e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 1.1498500441575743e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H028",
+      "name": "Rave Congregation Keys",
+      "default_gain_change_db": -2.605648191433829e-06,
+      "open_additional_compensation_db": -0.0007074363910675174,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0002297970390294779,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H030",
+      "name": "Pan Lantern",
+      "default_gain_change_db": -0.057590460444515656,
+      "open_additional_compensation_db": -0.0005784103239072635,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 6.35467608542939e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H032",
+      "name": "Silverwood",
+      "default_gain_change_db": 1.110202479281952e-06,
+      "open_additional_compensation_db": -0.0001291268539951318,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 3.827914335730043e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H033",
+      "name": "Copper Kalimba",
+      "default_gain_change_db": -0.11082762022500603,
+      "open_additional_compensation_db": -0.009372570683794379,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.003129534223504038,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H034",
+      "name": "Wind Chimes",
+      "default_gain_change_db": -6.933497296301994e-07,
+      "open_additional_compensation_db": -0.0007472604710336839,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 1.6759636798369115e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H037",
+      "name": "Wire Garden",
+      "default_gain_change_db": -0.03352911742062048,
+      "open_additional_compensation_db": -1.812052865801661e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 2.602528639883417e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H039",
+      "name": "Organ Avenue",
+      "default_gain_change_db": 2.014776843139998e-06,
+      "open_additional_compensation_db": 0.0005937426084869912,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -1.1123409741742307e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H040",
+      "name": "Digital Pick",
+      "default_gain_change_db": 2.3204770691620524e-06,
+      "open_additional_compensation_db": -0.12789676333148492,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.027383704267883502,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H042",
+      "name": "Fretless Lantern",
+      "default_gain_change_db": 1.3703413159760203e-07,
+      "open_additional_compensation_db": -0.007505328825164526,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0028408195046036866,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H043",
+      "name": "House Foundation",
+      "default_gain_change_db": 1.2013181986958443e-06,
+      "open_additional_compensation_db": 3.3231268570688144e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -3.9843189332700035e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H047",
+      "name": "Cosmic Lobby",
+      "default_gain_change_db": 1.1573727434210923e-06,
+      "open_additional_compensation_db": -0.0019479623950218183,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00018560235310616235,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H048",
+      "name": "Lore Horizon",
+      "default_gain_change_db": 1.1925776988164216e-07,
+      "open_additional_compensation_db": -0.002975687120592596,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0008402981523811803,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H050",
+      "name": "Magic Terrace",
+      "default_gain_change_db": -2.5759812452008646e-06,
+      "open_additional_compensation_db": -0.00447123968358909,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0001253358761843515,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H051",
+      "name": "Amber Atmosphere",
+      "default_gain_change_db": 2.1161208003661613e-06,
+      "open_additional_compensation_db": -0.14924126656441317,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.04577312108450293,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H052",
+      "name": "Polar Atrium",
+      "default_gain_change_db": -2.185689240263855e-06,
+      "open_additional_compensation_db": -0.0007993983862952803,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 2.768374887018865e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H054",
+      "name": "Glass Canopy",
+      "default_gain_change_db": -2.8620453598193762e-06,
+      "open_additional_compensation_db": -7.637247112057821e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 2.901334930527355e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H055",
+      "name": "Night Exhibition",
+      "default_gain_change_db": -4.972311309359156e-07,
+      "open_additional_compensation_db": -0.017081411631021837,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.004441948212937419,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H057",
+      "name": "Symphonic Avenue",
+      "default_gain_change_db": 7.064121341215923e-07,
+      "open_additional_compensation_db": 0,
+      "open_filter_type_adjustment": "High-pass opens toward the fundamental; band-pass uses a restrained centre-frequency movement. Final renders validate the changed response.",
+      "predicted_open_difference_db": null,
+      "predicted_mid_difference_db": null,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H058",
+      "name": "Cello Gallery",
+      "default_gain_change_db": -5.084909560082451e-07,
+      "open_additional_compensation_db": -0.3963774507467228,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.19446596779746095,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H059",
+      "name": "Pizzicato Steps",
+      "default_gain_change_db": 3.132193668875516e-07,
+      "open_additional_compensation_db": -0.00015189263178783108,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 7.609644052664066e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H060",
+      "name": "Chamber Cinema",
+      "default_gain_change_db": -0.04960087830545845,
+      "open_additional_compensation_db": -0.052626652089820425,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.019912979585456014,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H062",
+      "name": "Velvet Orchestra",
+      "default_gain_change_db": -3.084749369719475e-06,
+      "open_additional_compensation_db": -1.2301452785482496,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.5958345875882038,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H063",
+      "name": "Digital Quartet",
+      "default_gain_change_db": -2.0035240098081886e-06,
+      "open_additional_compensation_db": 0.005043948469253934,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0006955098563370399,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H064",
+      "name": "Staccato Hall",
+      "default_gain_change_db": 8.440902838913189e-07,
+      "open_additional_compensation_db": -0.6705971331871865,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.36923540881772965,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H065",
+      "name": "Ooh Observatory",
+      "default_gain_change_db": -3.524876532878807e-07,
+      "open_additional_compensation_db": -0.023979233304824987,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.010351226185703055,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H066",
+      "name": "Ah Glasshouse",
+      "default_gain_change_db": 1.3805850821648244e-06,
+      "open_additional_compensation_db": -0.02993040204676589,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.006690349919409755,
+      "headroom_limited": true
+    },
+    {
+      "key": "Uuser_heritage200_H067",
+      "name": "Vocal Crystal",
+      "default_gain_change_db": -4.767784485437687e-06,
+      "open_additional_compensation_db": -0.0007858979267538757,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 7.383774070746085e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H068",
+      "name": "Choir Lantern",
+      "default_gain_change_db": 6.605711604379394e-07,
+      "open_additional_compensation_db": -0.029673092860630135,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.009791803644509045,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H069",
+      "name": "Air Chapel",
+      "default_gain_change_db": -1.2872894004090085e-06,
+      "open_additional_compensation_db": -0.0009418986047364797,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 2.989410071663201e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H070",
+      "name": "Digital Syllable",
+      "default_gain_change_db": -3.562827203040797e-06,
+      "open_additional_compensation_db": -0.007117939466045442,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0015594400113112528,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H071",
+      "name": "Soft Congregation",
+      "default_gain_change_db": -8.784555767249458e-07,
+      "open_additional_compensation_db": -0.9134340219893176,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.3746845707119135,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H074",
+      "name": "Pole Reflection",
+      "default_gain_change_db": 5.775672349273009e-07,
+      "open_additional_compensation_db": -0.0015158292587962308,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0001568896815857812,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H076",
+      "name": "Bottled Light",
+      "default_gain_change_db": -1.9205620773732335e-06,
+      "open_additional_compensation_db": -0.0009628791182869634,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00028593845462232537,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H077",
+      "name": "Metal Rainfall",
+      "default_gain_change_db": 1.2255997070553803e-06,
+      "open_additional_compensation_db": 1.4360168254512473e-05,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 1.223619641343987e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H078",
+      "name": "Spectrum Pavilion",
+      "default_gain_change_db": -2.5540212575947407e-06,
+      "open_additional_compensation_db": -0.001772479743511468,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0005149173981866539,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H079",
+      "name": "Bowed Planet",
+      "default_gain_change_db": 6.241644438631511e-06,
+      "open_additional_compensation_db": 0,
+      "open_filter_type_adjustment": "High-pass opens toward the fundamental; band-pass uses a restrained centre-frequency movement. Final renders validate the changed response.",
+      "predicted_open_difference_db": null,
+      "predicted_mid_difference_db": null,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H081",
+      "name": "Skyline Seven",
+      "default_gain_change_db": 0.01802354237631576,
+      "open_additional_compensation_db": -0.044336276360056104,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.006349645149715144,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H082",
+      "name": "Anthem Beacon",
+      "default_gain_change_db": -0.0008285651854329501,
+      "open_additional_compensation_db": -0.009247409488768454,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0017930661956508942,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H083",
+      "name": "Pulse Runway",
+      "default_gain_change_db": 0.009393659702368495,
+      "open_additional_compensation_db": 0.0015781004928356879,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.002210680256993669,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H084",
+      "name": "Feedback Crown",
+      "default_gain_change_db": -0.010967769326828858,
+      "open_additional_compensation_db": 0.002425196000231722,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0003254017517946295,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H085",
+      "name": "Triangle Voltage",
+      "default_gain_change_db": 0.02036521223864085,
+      "open_additional_compensation_db": 0.0009754286280774238,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0002657942536874458,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H086",
+      "name": "Fifth Horizon",
+      "default_gain_change_db": 0.005174686107555004,
+      "open_additional_compensation_db": -0.02053670151750353,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.006099892291965503,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H088",
+      "name": "Silver Ribbon",
+      "default_gain_change_db": 0.004337053147342118,
+      "open_additional_compensation_db": -0.006242524269548966,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.005722459667159896,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H090",
+      "name": "Copper Feedback",
+      "default_gain_change_db": -0.02562285991514912,
+      "open_additional_compensation_db": 0.0006609734337139628,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00983891945284121,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H091",
+      "name": "Narrow Laser",
+      "default_gain_change_db": -0.00010970148710143235,
+      "open_additional_compensation_db": 0.017300785524973605,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0059565270498112,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H093",
+      "name": "Warm Airfoil",
+      "default_gain_change_db": 0.017147506643080845,
+      "open_additional_compensation_db": 0.0034972715596737203,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0001972002220789193,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H094",
+      "name": "Resonant Launch",
+      "default_gain_change_db": 0.01799987055831309,
+      "open_additional_compensation_db": 0.06254965896695097,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.002026011072320699,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H096",
+      "name": "Dawn Driver",
+      "default_gain_change_db": 0.014415240617939418,
+      "open_additional_compensation_db": -0.00033151570789868856,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00019977548167915415,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H098",
+      "name": "Amber Supersky",
+      "default_gain_change_db": 3.866306563793387e-07,
+      "open_additional_compensation_db": -0.2712968516058645,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.11076850440471198,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H099",
+      "name": "Triangle Aurora",
+      "default_gain_change_db": -9.737647381768966e-07,
+      "open_additional_compensation_db": 0.0009569351589462372,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0002577185363286105,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H100",
+      "name": "Feedback Nebula",
+      "default_gain_change_db": 6.273460648742457e-07,
+      "open_additional_compensation_db": 0.0012017399605959156,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -4.951681681752973e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H101",
+      "name": "Pulse Constellation",
+      "default_gain_change_db": -1.8435346547107656e-06,
+      "open_additional_compensation_db": 0.059659652579476585,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.014954659691603922,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H102",
+      "name": "Silver Canopy",
+      "default_gain_change_db": 2.5336620019800193e-06,
+      "open_additional_compensation_db": -0.005791833548453695,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0003789873566528712,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H103",
+      "name": "Quiet Horizon",
+      "default_gain_change_db": -2.7740940211629095e-07,
+      "open_additional_compensation_db": -0.16976437861194782,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.09872697088110804,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H104",
+      "name": "Fifth Atmosphere",
+      "default_gain_change_db": 1.8582047509596578e-06,
+      "open_additional_compensation_db": -0.04027504537932103,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.005294425405752534,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H106",
+      "name": "Northern Assembly",
+      "default_gain_change_db": 2.102408114268428e-06,
+      "open_additional_compensation_db": 0.0005193380605703624,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -5.503910047721661e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H107",
+      "name": "Dusk Feedback",
+      "default_gain_change_db": 3.0258113135062104e-06,
+      "open_additional_compensation_db": -0.064951311814891,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.027296340603710334,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H108",
+      "name": "Airwave Terrace",
+      "default_gain_change_db": 1.9929688725994765e-06,
+      "open_additional_compensation_db": -0.0012558510297395742,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 3.457051703747993e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H110",
+      "name": "Pulse Raindrop",
+      "default_gain_change_db": -0.18450721641907464,
+      "open_additional_compensation_db": -0.055738213243110124,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.022961254110065,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H111",
+      "name": "Anthem Fragment",
+      "default_gain_change_db": 1.4482642285429392e-06,
+      "open_additional_compensation_db": -0.6968426660295464,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.2934455815082053,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H112",
+      "name": "Glass Shortwave",
+      "default_gain_change_db": -1.9528014973957397e-06,
+      "open_additional_compensation_db": -0.533258983069512,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.13720085313156183,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H113",
+      "name": "Seven Sparks",
+      "default_gain_change_db": -7.418800649361401e-07,
+      "open_additional_compensation_db": -1.4592400734888926,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.6926841337166749,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H114",
+      "name": "Copper String",
+      "default_gain_change_db": -1.6684174646286465e-06,
+      "open_additional_compensation_db": -0.30125921915904996,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.04833132165829568,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H116",
+      "name": "Digital Plectrum",
+      "default_gain_change_db": 1.1055176187824145e-06,
+      "open_additional_compensation_db": -0.41181399352030823,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.10728013181800655,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H117",
+      "name": "Neon Harp",
+      "default_gain_change_db": -1.4252602333897357e-06,
+      "open_additional_compensation_db": -0.1282419791298679,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.009930649848456596,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H118",
+      "name": "Velvet Sequence Key",
+      "default_gain_change_db": -3.655746450448305e-06,
+      "open_additional_compensation_db": -0.5480259137632366,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.22230433010812511,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H119",
+      "name": "Fifth Flicker",
+      "default_gain_change_db": -0.05394253922646186,
+      "open_additional_compensation_db": -0.5086414515495683,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.14625265456734304,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H120",
+      "name": "Silver Icicle",
+      "default_gain_change_db": -0.047592604814507666,
+      "open_additional_compensation_db": -1.2220382211218457,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.39522330769124103,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H121",
+      "name": "Seven Engine",
+      "default_gain_change_db": -9.41002081589204e-07,
+      "open_additional_compensation_db": -0.011662867796669474,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.001125761132010794,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H124",
+      "name": "Rubber Airfoil",
+      "default_gain_change_db": -8.356149798771639e-07,
+      "open_additional_compensation_db": -0.2997034791282118,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.09126555423579674,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H126",
+      "name": "Octave Motor",
+      "default_gain_change_db": 2.366042533452628e-06,
+      "open_additional_compensation_db": -0.33786572943186144,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.08799558116190909,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H127",
+      "name": "Sub Terminal",
+      "default_gain_change_db": 1.8751826722507303e-06,
+      "open_additional_compensation_db": 0.00112703621808663,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0005943702171720133,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H128",
+      "name": "Resonant Landing",
+      "default_gain_change_db": 2.2895942706213646e-06,
+      "open_additional_compensation_db": 1.5,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": -0.7927731865753067,
+      "predicted_mid_difference_db": -1.3720977013554752,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H130",
+      "name": "Metal Wing",
+      "default_gain_change_db": -4.786394320888121e-07,
+      "open_additional_compensation_db": 0.002852538826257245,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00032991612759225575,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H135",
+      "name": "Triangle Compass",
+      "default_gain_change_db": -2.8746830516013233e-06,
+      "open_additional_compensation_db": -0.1381683329580703,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.008013847921363393,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H137",
+      "name": "Velvet Motion",
+      "default_gain_change_db": -1.1748903681052525e-06,
+      "open_additional_compensation_db": -0.02816336806397146,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.026603962670570525,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H138",
+      "name": "Crystal Runway",
+      "default_gain_change_db": -0.09531716442756277,
+      "open_additional_compensation_db": -0.2979043071764309,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.14072819699637762,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H139",
+      "name": "Neon Traverse",
+      "default_gain_change_db": -7.28681648354268e-07,
+      "open_additional_compensation_db": -0.010306853481282019,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.017051015843495776,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H141",
+      "name": "Scarlet Saw",
+      "default_gain_change_db": 0.0026190258515477183,
+      "open_additional_compensation_db": 0.032905366885451315,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.015085893386608262,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H142",
+      "name": "Pulse Ice",
+      "default_gain_change_db": 0.0064089228278056964,
+      "open_additional_compensation_db": 0.013797200539343635,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.003961841629198659,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H143",
+      "name": "Metal Fjord",
+      "default_gain_change_db": 0.690520983240642,
+      "open_additional_compensation_db": 0.06501781235117576,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.01673172607778106,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H144",
+      "name": "Sync Needle",
+      "default_gain_change_db": 0.9390606499272067,
+      "open_additional_compensation_db": 0.09032499947251083,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.009558148129586996,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H145",
+      "name": "Ring Halo",
+      "default_gain_change_db": 0.7628611812795896,
+      "open_additional_compensation_db": 0.0030455432786915537,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00021434757873528554,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H146",
+      "name": "Velvet Brass",
+      "default_gain_change_db": 0.01632427621110466,
+      "open_additional_compensation_db": -0.04535744545674092,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.024725051288472244,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H147",
+      "name": "Nordic Fifth",
+      "default_gain_change_db": -0.0016492244729455763,
+      "open_additional_compensation_db": -0.21507881608336632,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.080813840454665,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H148",
+      "name": "Hollow Signal",
+      "default_gain_change_db": 0.005246382193590193,
+      "open_additional_compensation_db": 0.026781061628238234,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.009837410751890374,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H149",
+      "name": "Bright Compass",
+      "default_gain_change_db": 0.003293265070865914,
+      "open_additional_compensation_db": -0.011224534418253995,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.007068075844664179,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H150",
+      "name": "Vocal Relay",
+      "default_gain_change_db": 0.006381199539344351,
+      "open_additional_compensation_db": 0.09748158906400306,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.027503250865944295,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H151",
+      "name": "Steel Ribbon",
+      "default_gain_change_db": -0.0025845299849116543,
+      "open_additional_compensation_db": 0.009558408065078794,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.005663752429542868,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H152",
+      "name": "Resonant Ember",
+      "default_gain_change_db": -0.00369934776662717,
+      "open_additional_compensation_db": -0.692491290048725,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.34677449109148917,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H153",
+      "name": "Red Attack",
+      "default_gain_change_db": 2.3009750064595703e-07,
+      "open_additional_compensation_db": -0.1875873485060815,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.04797062490618309,
+      "headroom_limited": true
+    },
+    {
+      "key": "Uuser_heritage200_H154",
+      "name": "Rubber Glacier",
+      "default_gain_change_db": 7.329235920394694e-07,
+      "open_additional_compensation_db": -0.46406891143076123,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.1629454666829684,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H155",
+      "name": "FM Sledge",
+      "default_gain_change_db": 2.26183555085413e-06,
+      "open_additional_compensation_db": 0.03415780068705487,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.004169057185066549,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H157",
+      "name": "Sync Excavator",
+      "default_gain_change_db": 2.521394925736331e-06,
+      "open_additional_compensation_db": -0.17771769566829576,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.05904842419457346,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H158",
+      "name": "Ring Undertow",
+      "default_gain_change_db": 0.1504709968927429,
+      "open_additional_compensation_db": 0.0018975040143196509,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00013658999535870464,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H159",
+      "name": "Sub Fjord",
+      "default_gain_change_db": -4.77905462759054e-07,
+      "open_additional_compensation_db": 0.005869235808141582,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0022246603614242133,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H160",
+      "name": "Acid Ember",
+      "default_gain_change_db": 4.91394004598078e-07,
+      "open_additional_compensation_db": -0.30057612271117407,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.11578051247079735,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H162",
+      "name": "Wooden Circuit",
+      "default_gain_change_db": -5.309788345897459e-06,
+      "open_additional_compensation_db": 0.007096017753532635,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0018162211306815834,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H164",
+      "name": "Deep Aurora",
+      "default_gain_change_db": 3.1204484720603887e-06,
+      "open_additional_compensation_db": -2.8122010961201944,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 1.3947529366380245,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H166",
+      "name": "Ring Clav",
+      "default_gain_change_db": -1.5537633082374214e-06,
+      "open_additional_compensation_db": 0.004859776527396775,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00033105027359070505,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H167",
+      "name": "Pulse Brass Key",
+      "default_gain_change_db": 1.8751327104382653e-06,
+      "open_additional_compensation_db": 0.0167672703071311,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00501363987381076,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H168",
+      "name": "Steel Petal",
+      "default_gain_change_db": 2.6308867546731562e-06,
+      "open_additional_compensation_db": 0.0011213561883209877,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -1.174064433229205e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H169",
+      "name": "Hollow Mallet",
+      "default_gain_change_db": 1.3170630772663117e-06,
+      "open_additional_compensation_db": 0.0008679610463104837,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00013025863419358075,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H170",
+      "name": "Sync Harp",
+      "default_gain_change_db": 3.773074652713149e-08,
+      "open_additional_compensation_db": -0.10959021485061271,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.038108999747375805,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H171",
+      "name": "Violet Organ",
+      "default_gain_change_db": 2.4076094788938462e-06,
+      "open_additional_compensation_db": -0.08531436670832448,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.025106977592905366,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H172",
+      "name": "Digital Nord Bell",
+      "default_gain_change_db": -2.7597633334153215e-07,
+      "open_additional_compensation_db": 0.00013748684202496975,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -8.464520108830698e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H174",
+      "name": "Glass Hammer",
+      "default_gain_change_db": 2.4943215848338696e-06,
+      "open_additional_compensation_db": 0.0015771500902914681,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -2.549636498372365e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H177",
+      "name": "FM Twilight",
+      "default_gain_change_db": -1.8327298576537032e-06,
+      "open_additional_compensation_db": 0.0006157710106791114,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -3.571193194673583e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H178",
+      "name": "Sync Aurora",
+      "default_gain_change_db": 9.262778384311332e-07,
+      "open_additional_compensation_db": -0.056451335725270724,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.014638847893451157,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H179",
+      "name": "Ring Mist",
+      "default_gain_change_db": 9.092304047442212e-07,
+      "open_additional_compensation_db": 0.0013582839417587422,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -2.465107154314694e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H180",
+      "name": "Fifth Glacier",
+      "default_gain_change_db": -2.7127424218065244e-07,
+      "open_additional_compensation_db": 0.03768302108149868,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -5.343376994915161e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H181",
+      "name": "Scarlet Strings",
+      "default_gain_change_db": 4.224041632028275e-07,
+      "open_additional_compensation_db": 0.02401883317548581,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0007752812389423269,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H182",
+      "name": "Hollow Horizon",
+      "default_gain_change_db": -6.285881681833416e-07,
+      "open_additional_compensation_db": 0.006668368370398525,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0016840135213271878,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H183",
+      "name": "Velvet Ice",
+      "default_gain_change_db": -6.541237418389301e-07,
+      "open_additional_compensation_db": 0.0061511720214078025,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.00205604545326743,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H184",
+      "name": "Metal Atmosphere",
+      "default_gain_change_db": -4.338428780670256e-07,
+      "open_additional_compensation_db": 0.0014215809330764273,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 2.0656150319098288e-06,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H185",
+      "name": "Scarlet Staircase",
+      "default_gain_change_db": 2.8053177025810783e-06,
+      "open_additional_compensation_db": -1.8793722847801888,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.969090888210296,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H186",
+      "name": "FM Clockwork",
+      "default_gain_change_db": -0.11817548277318579,
+      "open_additional_compensation_db": -0.26835669758482084,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.16222580892386773,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H187",
+      "name": "Sync Transit",
+      "default_gain_change_db": -0.060405274051902325,
+      "open_additional_compensation_db": -0.434994807041182,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.27349012438584275,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H188",
+      "name": "Pulse Steps",
+      "default_gain_change_db": -4.329830503024823e-07,
+      "open_additional_compensation_db": -0.04508649591851821,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.040555647756256974,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H189",
+      "name": "Ring Current",
+      "default_gain_change_db": -0.0449688672645685,
+      "open_additional_compensation_db": -0.8667740178385017,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.23770500310573794,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H194",
+      "name": "Copper Tom",
+      "default_gain_change_db": -2.3214004229998864e-07,
+      "open_additional_compensation_db": -0.0006128565721894574,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 6.033138419780926e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H198",
+      "name": "Noise Hat",
+      "default_gain_change_db": -3.330250919475475e-07,
+      "open_additional_compensation_db": 0,
+      "open_filter_type_adjustment": "High-pass opens toward the fundamental; band-pass uses a restrained centre-frequency movement. Final renders validate the changed response.",
+      "predicted_open_difference_db": null,
+      "predicted_mid_difference_db": null,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_heritage200_H200",
+      "name": "Glass Clonk",
+      "default_gain_change_db": -5.464642818253651e-07,
+      "open_additional_compensation_db": 0.0011558843400187868,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -1.3451706132983077e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT002",
+      "name": "Opal Current",
+      "default_gain_change_db": -0.001954159001865463,
+      "open_additional_compensation_db": 0.008095943123432647,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0006531482875846706,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT003",
+      "name": "Silken Orbit",
+      "default_gain_change_db": 7.344341189963188e-05,
+      "open_additional_compensation_db": 0.029565652881217375,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0013527299681435068,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT004",
+      "name": "Crystal Canopy",
+      "default_gain_change_db": -0.0013563684013391253,
+      "open_additional_compensation_db": 0.0035651250546671065,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0023532333415996476,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT005",
+      "name": "Hollow Aurora",
+      "default_gain_change_db": 0.004262273563231389,
+      "open_additional_compensation_db": -0.016086061607630597,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.008611606264629756,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT007",
+      "name": "Astral Silk",
+      "default_gain_change_db": -0.0009574173943249775,
+      "open_additional_compensation_db": -0.04538449792066501,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.018119234985157107,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT008",
+      "name": "Emerald Halo",
+      "default_gain_change_db": -0.004121732654397192,
+      "open_additional_compensation_db": 0.006485614817037799,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.001668115325632158,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT009",
+      "name": "Celestial Ribbon",
+      "default_gain_change_db": 0.0012364685511663254,
+      "open_additional_compensation_db": -0.03222375906988262,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.009603197524933549,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT010",
+      "name": "Iridescent Promise",
+      "default_gain_change_db": -0.001053930320825458,
+      "open_additional_compensation_db": 0.004113366781286487,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.00039989327025047317,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT011",
+      "name": "Luminous Reed",
+      "default_gain_change_db": 0.0025807901051599913,
+      "open_additional_compensation_db": 0.010752158937631151,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.002544910116364818,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT012",
+      "name": "Prismatic Breath",
+      "default_gain_change_db": -0.0016846598255320089,
+      "open_additional_compensation_db": -0.28779621422580703,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.11024477132176358,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT013",
+      "name": "Sapphire Aperture",
+      "default_gain_change_db": 0.001958749739070953,
+      "open_additional_compensation_db": -0.030645267181959923,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.007755845581424836,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT014",
+      "name": "Ivory Radiance",
+      "default_gain_change_db": -0.0003753823081957819,
+      "open_additional_compensation_db": 0.0031597440609019145,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0007098117692905248,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT015",
+      "name": "Violet Choirline",
+      "default_gain_change_db": -0.0035918601457076704,
+      "open_additional_compensation_db": 0.15942808927915664,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.070627501732341,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT016",
+      "name": "Golden Airfoil",
+      "default_gain_change_db": 0.006707523172039487,
+      "open_additional_compensation_db": 0.004553091957291144,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0003039051811803972,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT017",
+      "name": "Serene Hypersky",
+      "default_gain_change_db": -0.00033304320335147963,
+      "open_additional_compensation_db": -0.006499805133241665,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.009288374582164138,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_lushtrance20_LT019",
+      "name": "Diamond Horizon",
+      "default_gain_change_db": -0.0026394544169292544,
+      "open_additional_compensation_db": 0.007961326877776287,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.000682312770010185,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O003",
+      "name": "Astral Chorus Hybrid",
+      "default_gain_change_db": 3.1018041539709884e-06,
+      "open_additional_compensation_db": -0.062340270297735145,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.01732562355603129,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O006",
+      "name": "Stellar Sanctum Hybrid",
+      "default_gain_change_db": -8.765075918404364e-07,
+      "open_additional_compensation_db": 0.011377519100818745,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0016281242698106269,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O007",
+      "name": "Celestial Oath Stab",
+      "default_gain_change_db": -6.794630174056238e-07,
+      "open_additional_compensation_db": -0.004126411046360801,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.003615169341243174,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O013",
+      "name": "Ion Lance",
+      "default_gain_change_db": -0.001035296119709983,
+      "open_additional_compensation_db": -2.086590371948576,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.3338666938035528,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O014",
+      "name": "Photon Crest",
+      "default_gain_change_db": -0.002237284253968852,
+      "open_additional_compensation_db": 0.002583453375084588,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -4.202419364496279e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O015",
+      "name": "Reactor Edge",
+      "default_gain_change_db": 0.004717160588835867,
+      "open_additional_compensation_db": -0.07673657560052405,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.014010796693620264,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O016",
+      "name": "Quantum Blade",
+      "default_gain_change_db": -0.023711264907532836,
+      "open_additional_compensation_db": -0.2282733514716817,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.019373397041890783,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O017",
+      "name": "Solar Needle",
+      "default_gain_change_db": -0.014464401157351148,
+      "open_additional_compensation_db": 0.013543727392335114,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.000804071906552295,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O019",
+      "name": "Prism Engine",
+      "default_gain_change_db": 0.008351628704847514,
+      "open_additional_compensation_db": -0.02392583752729749,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.012093734934831346,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O020",
+      "name": "Velocity Arc",
+      "default_gain_change_db": 0.0002892885023904057,
+      "open_additional_compensation_db": -0.8788278715799223,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.05645608320879347,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O021",
+      "name": "Gravity Pulse",
+      "default_gain_change_db": 0.0028492141656535352,
+      "open_additional_compensation_db": -0.0028634845643153994,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.007523378914097378,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O022",
+      "name": "Event Horizon",
+      "default_gain_change_db": 0.004037073986090434,
+      "open_additional_compensation_db": -0.06177011704562929,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0028296957717000026,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O023",
+      "name": "Aurora Beam",
+      "default_gain_change_db": 5.435872025927324e-05,
+      "open_additional_compensation_db": 0.011067154001722201,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.013618600931209812,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O024",
+      "name": "Starlight Alloy",
+      "default_gain_change_db": -0.000319980912241391,
+      "open_additional_compensation_db": -0.9219890162582196,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.047763071194234286,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O025",
+      "name": "Violet Core",
+      "default_gain_change_db": 0.011882586447146792,
+      "open_additional_compensation_db": 0.0035867096945345622,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 8.700370837111393e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O026",
+      "name": "Infinity Signal",
+      "default_gain_change_db": 0.0038694800260188345,
+      "open_additional_compensation_db": -0.000549228951491898,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0004538661662465415,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O027",
+      "name": "Spectral Flare",
+      "default_gain_change_db": -0.0007294936115904704,
+      "open_additional_compensation_db": 0.005969943442337922,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.001681305834544844,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O028",
+      "name": "Orbital Vector",
+      "default_gain_change_db": -0.002214420012290219,
+      "open_additional_compensation_db": -1.5313805078925,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0792589971559714,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O029",
+      "name": "Chromatic Orbit",
+      "default_gain_change_db": -0.00737356595352523,
+      "open_additional_compensation_db": 0.0027526092372092137,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0004887283135044385,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O030",
+      "name": "Eclipse Crown",
+      "default_gain_change_db": 0.018245054692823004,
+      "open_additional_compensation_db": -0.000666008367357307,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0006693932197752162,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O031",
+      "name": "Deep Space Relay",
+      "default_gain_change_db": 0.013346093008312465,
+      "open_additional_compensation_db": -0.3065380749511597,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.15200194219870333,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O032",
+      "name": "Pulse Meridian",
+      "default_gain_change_db": -0.005167885181844412,
+      "open_additional_compensation_db": -0.07452446661084977,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.0037751095240015076,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O033",
+      "name": "Radiant Flight",
+      "default_gain_change_db": -0.002750336220241678,
+      "open_additional_compensation_db": 0.0214489385751655,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.003841346261635792,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O034",
+      "name": "Dark Matter",
+      "default_gain_change_db": -1.5032588258634405e-06,
+      "open_additional_compensation_db": 0.012968884621898269,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.002087742119243785,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O035",
+      "name": "Sub Reactor",
+      "default_gain_change_db": 1.078381696828501e-06,
+      "open_additional_compensation_db": -0.0077471718696635605,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0009814565061159186,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O036",
+      "name": "Gravity Well",
+      "default_gain_change_db": 1.6450876323403918e-06,
+      "open_additional_compensation_db": -0.28424881229943466,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.08291156603312722,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O037",
+      "name": "Ion Impact",
+      "default_gain_change_db": 9.821219215666588e-07,
+      "open_additional_compensation_db": -0.4420919053347774,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.16198294472545172,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O038",
+      "name": "Void Anchor",
+      "default_gain_change_db": -3.20023126931801e-06,
+      "open_additional_compensation_db": -0.043110569944147414,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0013715648373455736,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O039",
+      "name": "Plasma Roller",
+      "default_gain_change_db": 3.013007372487664e-07,
+      "open_additional_compensation_db": 0.050001241825196274,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -0.011287451245669544,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O040",
+      "name": "Quantum Engine",
+      "default_gain_change_db": 2.6817586835647944e-06,
+      "open_additional_compensation_db": 0.0012641042480758813,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.000427901575568157,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O041",
+      "name": "Magnetic Knock",
+      "default_gain_change_db": 1.1667589534269496,
+      "open_additional_compensation_db": 0.005305985141085046,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": -2.617231944412879e-05,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O042",
+      "name": "Low Orbit",
+      "default_gain_change_db": 4.1318083532360106e-07,
+      "open_additional_compensation_db": -0.11447473276117748,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.047399637200969735,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O043",
+      "name": "Reactor Coil",
+      "default_gain_change_db": 1.1586401100771582e-06,
+      "open_additional_compensation_db": -0.029342484056975593,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0042786181497049824,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O044",
+      "name": "Proton Punch",
+      "default_gain_change_db": 5.20343888865682e-07,
+      "open_additional_compensation_db": -0.017175254091117864,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0016680592550333273,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O045",
+      "name": "Metallic Undertow",
+      "default_gain_change_db": -1.2355180736278726e-06,
+      "open_additional_compensation_db": -0.7742306664302205,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.40254784819275713,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O046",
+      "name": "Violet Pressure",
+      "default_gain_change_db": 7.865896591852106e-07,
+      "open_additional_compensation_db": -0.012007796502690127,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.004380956149796944,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O047",
+      "name": "Blackstar Sub",
+      "default_gain_change_db": 1.1525637688691859e-07,
+      "open_additional_compensation_db": -0.033532123880220865,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.0013936747979244046,
+      "headroom_limited": false
+    },
+    {
+      "key": "Uuser_orbitvoices093_O048",
+      "name": "Deep Field",
+      "default_gain_change_db": 9.305104562429278e-07,
+      "open_additional_compensation_db": -0.06466840189497347,
+      "open_filter_type_adjustment": null,
+      "predicted_open_difference_db": 0.0,
+      "predicted_mid_difference_db": 0.009051235468900742,
+      "headroom_limited": false
+    }
+  ]
+}

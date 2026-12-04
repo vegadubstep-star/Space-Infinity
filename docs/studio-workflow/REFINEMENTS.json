@@ -1,0 +1,106 @@
+{
+  "baseline_commit": "fa4d553",
+  "presets": 300,
+  "explicit_voicing_refinements": {
+    "F1045": {
+      "name": "Desert Blade",
+      "before_low_energy": 0.010214268297598353,
+      "before_low_mid_energy": 0.120393131699606,
+      "settings": {
+        "subEnabled": 1,
+        "subWave": 1,
+        "subOctave": 0,
+        "subLevel": 0.055,
+        "routeSub": 0
+      }
+    },
+    "Uuser_heritage200_H143": {
+      "name": "Metal Fjord",
+      "before_low_energy": 0.026808367360234557,
+      "before_low_mid_energy": 0.043584345816594,
+      "settings": {
+        "mix": 0.22,
+        "osc2Gain": -1.5
+      }
+    },
+    "Uuser_heritage200_H144": {
+      "name": "Sync Needle",
+      "before_low_energy": 0.0009706725818819836,
+      "before_low_mid_energy": 0.021989222767521,
+      "settings": {
+        "osc2Enabled": 1,
+        "osc2Wave": 3,
+        "osc2Octave": 0,
+        "osc2Gain": -2,
+        "mix": 0.13,
+        "osc2Unison": 1
+      }
+    },
+    "Uuser_heritage200_H145": {
+      "name": "Ring Halo",
+      "before_low_energy": 9.530584666708964e-05,
+      "before_low_mid_energy": 0.002185563146512,
+      "settings": {
+        "osc2Enabled": 1,
+        "osc2Wave": 4,
+        "osc2Octave": -1,
+        "osc2Gain": -1,
+        "mix": 0.105,
+        "osc2Unison": 1
+      }
+    },
+    "Uuser_heritage200_H158": {
+      "name": "Ring Undertow",
+      "before_low_energy": 0.35872479314696104,
+      "before_low_mid_energy": 0.638463350965064,
+      "settings": {
+        "subOctave": -1,
+        "subLevel": 0.32,
+        "echoMix": 0.13
+      }
+    },
+    "Uuser_orbitvoices093_O021": {
+      "name": "Gravity Pulse",
+      "before_low_energy": 0.003105008050636,
+      "before_low_mid_energy": 0.043206642458413,
+      "settings": {
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 1,
+        "osc2Wave": 4,
+        "osc2Octave": 0,
+        "osc2Gain": -20,
+        "osc2Unison": 1,
+        "osc2Width": 0
+      }
+    },
+    "Uuser_orbitvoices093_O031": {
+      "name": "Deep Space Relay",
+      "before_low_energy": 3.428200367394189e-05,
+      "before_low_mid_energy": 0.001919076306884,
+      "settings": {
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 1,
+        "osc2Wave": 3,
+        "osc2Octave": -1,
+        "osc2Gain": -23,
+        "osc2Unison": 1,
+        "osc2Width": 0
+      }
+    },
+    "Uuser_orbitvoices093_O041": {
+      "name": "Magnetic Knock",
+      "before_low_energy": 0.327791675072127,
+      "before_low_mid_energy": 0.45300375423341,
+      "settings": {
+        "sampleOscEnabled": 1,
+        "osc2Enabled": 0,
+        "subEnabled": 1,
+        "subWave": 0,
+        "subLevel": 0.14,
+        "subOctave": -1,
+        "routeSub": 0
+      }
+    }
+  },
+  "changes": "Factory recipes only; sample PCM, source identities, oscillator warp tables and user edits preserved. Measurements are diagnostics; listening judgement is not claimed by this script."
+}

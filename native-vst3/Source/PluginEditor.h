@@ -22,10 +22,16 @@ public:
     void dismissPopupsFor(juce::Component*) override;
     void visibilityChanged() override {if(!isShowing())closePopup();}
     void resized() override;
+    void fitToScreen();
     bool isInterestedInDragSource(const juce::DragAndDropTarget::SourceDetails& d) override {return d.description.toString().startsWith("INFINITY:");}
     void itemDragMove(const juce::DragAndDropTarget::SourceDetails&) override;
     void itemDropped(const juce::DragAndDropTarget::SourceDetails&) override {}
 private:
+    float interfaceScale=1;
+    int layoutWidth()const{return juce::roundToInt(juce::Component::getWidth()/interfaceScale);}
+    int layoutHeight()const{return juce::roundToInt(juce::Component::getHeight()/interfaceScale);}
+    juce::Rectangle<int> layoutBounds()const{return {0,0,layoutWidth(),layoutHeight()};}
+    juce::TextButton fitButton{"FIT"},inspectButton{"MOD"},compareButton{"COMPARE"},keepCompareButton{"KEEP"},sampleAssistButton{"ASSIST"};
     void timerCallback() override;
     juce::TooltipWindow controlTips{this,650};
     void mouseDown(const juce::MouseEvent&) override;
@@ -77,7 +83,7 @@ private:
     // end before the editor and processor that they refer to are destroyed.
     std::unique_ptr<juce::Component> popupContent;
     std::unique_ptr<juce::CallOutBox> popup;
-    void openPopup(std::unique_ptr<juce::Component>,juce::Rectangle<int>);
+    void openPopup(std::unique_ptr<juce::Component>,juce::Rectangle<int>,bool physical=false);
     void closePopup();
     void refreshPresetMenu();
     void openPresetManager();

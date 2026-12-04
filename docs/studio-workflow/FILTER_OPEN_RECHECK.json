@@ -1,0 +1,54 @@
+{
+  "status": "native_recheck_passed",
+  "presets": 5,
+  "changes": [
+    {
+      "key": "F1097",
+      "name": "Midnight Formant",
+      "measured_open_difference_db": -1.3727582805938638,
+      "added_compensation_db": 1.3727582805938638,
+      "default_unchanged": true,
+      "final_open_difference_db": -2.6871486760171592e-06,
+      "final_mid_difference_db": -0.008843896387073613
+    },
+    {
+      "key": "Uuser_heritage200_H014",
+      "name": "Glass Suitcase",
+      "measured_open_difference_db": -1.1095435911058544,
+      "added_compensation_db": 1.1095435911058544,
+      "default_unchanged": true,
+      "final_open_difference_db": -1.1095435911058544,
+      "final_mid_difference_db": -0.5670464651746521
+    },
+    {
+      "key": "Uuser_heritage200_H057",
+      "name": "Symphonic Avenue",
+      "measured_open_difference_db": -0.5231332638044393,
+      "added_compensation_db": 0.5231332638044393,
+      "default_unchanged": true,
+      "final_open_difference_db": -0.5231332638044393,
+      "final_mid_difference_db": -0.2546160250097884
+    },
+    {
+      "key": "Uuser_heritage200_H079",
+      "name": "Bowed Planet",
+      "measured_open_difference_db": 3.324242180682438,
+      "added_compensation_db": -3.324242180682438,
+      "default_unchanged": true,
+      "final_open_difference_db": 5.309830111599467e-06,
+      "final_mid_difference_db": 0.0028564901206173943
+    },
+    {
+      "key": "Uuser_heritage200_H198",
+      "name": "Noise Hat",
+      "measured_open_difference_db": 1.2879994099953649,
+      "added_compensation_db": -1.2879994099953649,
+      "default_unchanged": true,
+      "final_open_difference_db": 0.0012246984735533317,
+      "final_mid_difference_db": 0.024927507926040704
+    }
+  ],
+  "method": "Filter-aware movement was changed after the preliminary pass. Its new response is measured before adding bounded endpoint compensation; only these listed keys require re-rendering. Other preset payload hashes must remain identical.",
+  "supplemental_scenes": 20,
+  "retained_final_presets": 300
+}

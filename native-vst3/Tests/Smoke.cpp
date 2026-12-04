@@ -98,7 +98,7 @@ int renderHardwarePreview()
                 auto* ampGraph=sectionpreviews::named(*editor,"Amp envelope graph");auto* filterGraph=sectionpreviews::named(*editor,"Filter envelope graph");if(!ampGraph||!filterGraph||ampGraph->getWidth()!=filterGraph->getWidth()||ampGraph->getHeight()!=filterGraph->getHeight())return 114;
             }
             for(auto* child:editor->getChildren())
-                if(child->isVisible()&&!editor->getLocalBounds().contains(child->getBounds()))return 103;
+                if(child->isVisible()&&!editor->getLocalBounds().contains(editor->getLocalArea(child,child->getLocalBounds())))return 103;
             const auto image=editor->createComponentSnapshot(editor->getLocalBounds(),true,1.0f);
             const auto file=folder.getChildFile(juce::String("Hardware-")+page+"-"+juce::String(size.x)+".png");
             file.deleteFile();auto stream=file.createOutputStream();
@@ -110,7 +110,7 @@ int renderHardwarePreview()
     for(auto* child:editor->getChildren())if(auto* tab=dynamic_cast<juce::TextButton*>(child))if(tab->getButtonText()=="MAIN")tab->onClick();
     for(const auto size:{juce::Point<int>(800,760),juce::Point<int>(1280,760)}){
         editor->setSize(size.x,size.y);
-        for(auto* child:editor->getChildren())if(child->isVisible()&&!editor->getLocalBounds().contains(child->getBounds()))return 110;
+        for(auto* child:editor->getChildren())if(child->isVisible()&&!editor->getLocalBounds().contains(editor->getLocalArea(child,child->getLocalBounds())))return 110;
         const auto file=folder.getChildFile("Hardware-SAMPLER-"+juce::String(size.x)+".png");file.deleteFile();auto stream=file.createOutputStream();
         if(!stream||!juce::PNGImageFormat{}.writeImageToStream(editor->createComponentSnapshot(editor->getLocalBounds()),*stream))return 111;
     }
@@ -124,6 +124,7 @@ int renderHardwarePreview()
 
 int runSoundUsabilitySmoke();
 int runSecondPassSmoke();
+int runStudioWorkflowSmoke(const juce::File&);
 int runSpaceStackSmoke(const juce::File&, const juce::File&);
 int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
@@ -141,6 +142,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--bass-range-profile")return exportBassRangeProfile(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--lush-bank-tests")return runLushBankSmoke(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--bundled093-probe")return runBundled093Probe(juce::File(argv[2]));
+    if(argc>1&&juce::String(argv[1])=="--studio-workflow-tests")return runStudioWorkflowSmoke(argc>2?juce::File(argv[2]):juce::File{});
     if(argc>1&&juce::String(argv[1])=="--second-pass-tests")return runSecondPassSmoke();
     if(argc>1&&juce::String(argv[1])=="--sound-usability-tests")return runSoundUsabilitySmoke();
     if(argc>1&&juce::String(argv[1])=="--sampler-hybrid-tests")return runSamplerHybridSmoke();
@@ -320,7 +322,7 @@ int main(int argc,char* argv[])
     for(const auto size : {juce::Point<int>(800,760),juce::Point<int>(1000,790),juce::Point<int>(1180,820),juce::Point<int>(1500,950)}){
         editor->setSize(size.x,size.y);
         for(auto* child : editor->getChildren())
-            if(child->isVisible() && !editor->getLocalBounds().contains(child->getBounds())) return 7;
+            if(child->isVisible() && !editor->getLocalBounds().contains(editor->getLocalArea(child,child->getLocalBounds()))) return 7;
         const auto snapshot=editor->createComponentSnapshot(editor->getLocalBounds());
         if(!snapshot.isValid() || snapshot.getWidth()!=size.x || snapshot.getHeight()!=size.y) return 8;
         const auto file=audition.getChildFile("Editor-"+juce::String(size.x)+".png");
@@ -337,7 +339,7 @@ int main(int argc,char* argv[])
     for(const auto size:{juce::Point<int>(800,760),juce::Point<int>(1000,790),juce::Point<int>(1180,820)}){
         editor->setSize(size.x,size.y);
         for(auto* child:editor->getChildren())
-            if(child->isVisible()&&!editor->getLocalBounds().contains(child->getBounds()))return 28;
+            if(child->isVisible()&&!editor->getLocalBounds().contains(editor->getLocalArea(child,child->getLocalBounds())))return 28;
         const auto snapshot=editor->createComponentSnapshot(editor->getLocalBounds());
         const auto file=audition.getChildFile("Effects-"+juce::String(size.x)+".png");
         file.deleteFile();

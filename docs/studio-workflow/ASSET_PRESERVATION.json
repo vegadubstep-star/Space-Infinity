@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "fa4d553",
+  "banks": {
+    "SPACE_INFINITY_Heritage_200.zip": {
+      "presets_checked": 200,
+      "embedded_assets_identical": true
+    },
+    "SPACE_INFINITY_Lush_Trance_20.zip": {
+      "presets_checked": 20,
+      "embedded_assets_identical": true
+    },
+    "SPACE_INFINITY_Orbit_Voices.zip": {
+      "presets_checked": 48,
+      "embedded_assets_identical": true
+    }
+  },
+  "source_assets_preserved": true,
+  "factory_names_and_keys_preserved": true,
+  "native_factory_definitions_checked": 160,
+  "shared_sample_files_changed": false
+}

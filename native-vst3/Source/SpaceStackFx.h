@@ -1,5 +1,6 @@
 #pragma once
 #include <JuceHeader.h>
+class SpaceInfinityProcessor;
 // The owner's actual SpaceStack implementation, isolated behind a native facade.
 class SpaceStackFx {
 public:
@@ -23,6 +24,9 @@ public:
     void save(juce::MemoryBlock&);
     bool restore(const juce::MemoryBlock&);
     std::unique_ptr<juce::Component> createView();
+    void setModulationHost(SpaceInfinityProcessor*);
+    std::atomic<float>* modulationOffset(const juce::String&);
+    bool modulationTargetAvailable(const juce::String&) const;
     std::function<void()> onStructureChange;
     void addEffect(int type,int duplicateSlot=-1);
     void moveEffect(int slot,int position);

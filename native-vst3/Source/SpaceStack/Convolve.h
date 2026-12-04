@@ -37,7 +37,7 @@ struct Unit:private Thread{
  void joinWorker(){requestStop();waitForThreadToExit(-1);}
  void park(){joinWorker();current.reset();next.reset();ready.reset();for(auto& x:line)impulse::V().swap(x);}
  ~Unit(){joinWorker();}
- float v(const char* id){return st.getRawParameterValue(id)->load();}
+ float v(const char* id){return st.effective(id);}
  void save(ValueTree& tree){ScopedLock lock(files);tree.setProperty("irName",filename,nullptr);tree.setProperty("irData",user.toBase64Encoding(),nullptr);}
  void restore(ValueTree& tree){ScopedLock lock(files);filename=tree["irName"].toString();user.reset();user.fromBase64Encoding(tree["irData"].toString());++revision;}
  void factory(int i){int bytes=0;auto name=bonus[i]+"_wav";auto ptr=::SpaceStackIRData::getNamedResource(name.toRawUTF8(),bytes);if(!ptr)return;

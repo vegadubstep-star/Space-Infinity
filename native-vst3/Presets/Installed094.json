@@ -1,20 +1,20 @@
 {
-  "version": "0.9.6",
+  "version": "0.9.8",
   "active_presets": 300,
   "init": 1,
   "factory_presets": 114,
   "banks": {
     "SPACE_INFINITY_Heritage_200.zip": {
       "count": 132,
-      "sha256": "8476272b18059979c1b3886ca7da05e7f1171dfe8a311c1f9efe7a902aa7f97e"
+      "sha256": "076ee8bfda9e56d1412cbf4bd60f1f8a43a02caf27b4291ecee7afc67d7ff01a"
     },
     "SPACE_INFINITY_Lush_Trance_20.zip": {
       "count": 16,
-      "sha256": "35208705300cbf79f508d8c5f443d8cd08c0441d725b086840ba3c6a2470a64d"
+      "sha256": "52dc1c35d6ca20b46f6563509e83b714eb09f87d3e12cd083cfd360aa8d68fe3"
     },
     "SPACE_INFINITY_Orbit_Voices.zip": {
       "count": 38,
-      "sha256": "46e63ff06a31eee69fb24d706e415a862b656d5d87811b2dff126bb57304ad4f"
+      "sha256": "26e6ff7373034cc255e0bb34ab2d37a9de99618dfe13c2b6de79b861cbac1a7d"
     }
   },
   "original_bank_hashes": {
@@ -25,7 +25,7 @@
   "polished_presets": 300,
   "settings": {
     "F1001": {
-      "presetReferenceGain": 8.060456,
+      "presetReferenceGain": 8.060458,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -41,10 +41,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1002": {
-      "presetReferenceGain": 4.092738,
+      "presetReferenceGain": 4.092736,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -60,10 +64,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1003": {
-      "presetReferenceGain": 7.174652,
+      "presetReferenceGain": 7.174653,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -79,10 +87,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1004": {
-      "presetReferenceGain": 11.304227,
+      "presetReferenceGain": 11.304228,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -98,7 +110,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1005": {
       "presetReferenceGain": 7.363987,
@@ -117,10 +133,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1006": {
-      "presetReferenceGain": 8.069474,
+      "presetReferenceGain": 8.069473,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -136,10 +156,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1007": {
-      "presetReferenceGain": 3.434444,
+      "presetReferenceGain": 3.434443,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -155,10 +179,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1008": {
-      "presetReferenceGain": 10.985797,
+      "presetReferenceGain": 10.985798,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -174,7 +202,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1009": {
       "presetReferenceGain": -0.949939,
@@ -193,10 +225,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1010": {
-      "presetReferenceGain": 4.232843,
+      "presetReferenceGain": 4.232845,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -212,10 +248,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1012": {
-      "presetReferenceGain": 9.141958,
+      "presetReferenceGain": 9.141957,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -231,10 +271,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1014": {
-      "presetReferenceGain": 6.758895,
+      "presetReferenceGain": 6.758896,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -250,7 +294,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1016": {
       "presetReferenceGain": 3.547748,
@@ -270,7 +318,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1018": {
       "presetReferenceGain": 4.278291,
@@ -290,7 +342,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1020": {
       "presetReferenceGain": 4.679762,
@@ -310,10 +366,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1023": {
-      "presetReferenceGain": 6.394904,
+      "presetReferenceGain": 6.394906,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -329,10 +389,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1024": {
-      "presetReferenceGain": 3.706581,
+      "presetReferenceGain": 3.706582,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -348,7 +412,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1025": {
       "presetReferenceGain": 2.173526,
@@ -367,7 +435,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1027": {
       "presetReferenceGain": 9.087855,
@@ -386,10 +458,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1028": {
-      "presetReferenceGain": 7.124842,
+      "presetReferenceGain": 7.124843,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -405,7 +481,11 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1031": {
       "presetReferenceGain": 11.188513,
@@ -428,10 +508,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1032": {
-      "presetReferenceGain": 14.988625,
+      "presetReferenceGain": 14.988624,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -457,10 +541,14 @@
       "compMix": 0.85,
       "compGain": 0,
       "compOutput": 0,
-      "fxOutput0": 0
+      "fxOutput0": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1033": {
-      "presetReferenceGain": 6.386772,
+      "presetReferenceGain": 6.386769,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -476,10 +564,14 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1034": {
-      "presetReferenceGain": 9.485733,
+      "presetReferenceGain": 9.485732,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -495,22 +587,26 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "F1037": {
-      "presetReferenceGain": 9.361553,
+      "presetReferenceGain": 9.363573,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "osc1Detune": 0.18,
       "osc2Detune": 0.1,
       "mix": 0.25,
@@ -527,12 +623,12 @@
       "macroRoute2_2": 0
     },
     "F1038": {
-      "presetReferenceGain": 8.862263,
+      "presetReferenceGain": 8.864094,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "release": 0.32,
       "labWarmth": 0.16,
@@ -540,9 +636,9 @@
       "labVariation": 0.12,
       "analogueLabRange": 1,
       "reverb": 0.075,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -552,19 +648,19 @@
       "macroRoute2_2": 0
     },
     "F1039": {
-      "presetReferenceGain": 7.473101,
+      "presetReferenceGain": 7.482827,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -574,20 +670,20 @@
       "macroRoute2_2": 0
     },
     "F1041": {
-      "presetReferenceGain": 3.247378,
+      "presetReferenceGain": 3.249349,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "wave": 0,
       "osc2Wave": 2,
       "osc1Detune": 0.19,
@@ -604,19 +700,19 @@
       "macroRoute2_2": 0
     },
     "F1042": {
-      "presetReferenceGain": 9.254051,
+      "presetReferenceGain": 9.259261,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -626,12 +722,12 @@
       "macroRoute2_2": 0
     },
     "F1045": {
-      "presetReferenceGain": 0.121516,
+      "presetReferenceGain": 0.143889,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "release": 0.09,
       "labWarmth": 0.16,
@@ -639,8 +735,8 @@
       "labVariation": 0.12,
       "analogueLabRange": 1,
       "reverb": 0.17,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "mix": 0.48,
       "cutoff": 9400,
       "filterEnvAmount": 0.6,
@@ -650,22 +746,27 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "subEnabled": 1,
+      "subWave": 1,
+      "subOctave": 0,
+      "subLevel": 0.055,
+      "routeSub": 0
     },
     "F1046": {
-      "presetReferenceGain": 4.114641,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 4.109142,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "cutoff": 720,
       "res": 0.44,
       "filterEnvAmount": 3.2,
@@ -682,19 +783,19 @@
       "macroRoute2_2": 0
     },
     "F1047": {
-      "presetReferenceGain": 2.231253,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 2.23698,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -704,19 +805,19 @@
       "macroRoute2_2": 0
     },
     "F1049": {
-      "presetReferenceGain": 3.001773,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 3.000572,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -726,19 +827,19 @@
       "macroRoute2_2": 0
     },
     "F1051": {
-      "presetReferenceGain": 1.887556,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 1.89492,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "wave": 3,
       "osc2Unison": 1,
       "osc1WarpAmount": 0.075,
@@ -756,19 +857,19 @@
       "macroRoute2_2": 0
     },
     "F1052": {
-      "presetReferenceGain": 9.439033,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 9.435574,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -778,21 +879,21 @@
       "macroRoute2_2": 0
     },
     "F1053": {
-      "presetReferenceGain": 2.220655,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 2.220449,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
       "reverb": 0.075,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -802,19 +903,19 @@
       "macroRoute2_2": 0
     },
     "F1054": {
-      "presetReferenceGain": 2.938712,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 2.931496,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -824,19 +925,19 @@
       "macroRoute2_2": 0
     },
     "F1056": {
-      "presetReferenceGain": 1.773405,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 1.772292,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "filterInputDrive": 0.13,
       "filterDecay": 0.18,
       "echoMix": 0.1,
@@ -849,20 +950,20 @@
       "macroRoute2_2": 0
     },
     "F1057": {
-      "presetReferenceGain": -4.757992,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": -4.758964,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "sampleFidelity": 1,
       "outputSafety": 1,
       "macroRoute1": 0,
@@ -870,23 +971,28 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1059": {
-      "presetReferenceGain": -4.414149,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": -4.418384,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "sampleFidelity": 1,
       "outputSafety": 1,
       "macroRoute1": 0,
@@ -894,23 +1000,28 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1061": {
-      "presetReferenceGain": -6.215622,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": -6.216356,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "sampleFidelity": 1,
       "outputSafety": 1,
       "macroRoute1": 0,
@@ -918,22 +1029,27 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1062": {
-      "presetReferenceGain": -0.330041,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": -0.330815,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "filterInputDrive": 0.13,
       "filterDecay": 0.18,
       "echoMix": 0.1,
@@ -947,21 +1063,21 @@
       "macroRoute2_2": 0
     },
     "F1063": {
-      "presetReferenceGain": 2.056325,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": 2.061667,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
       "reverb": 0.1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.1,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "filterInputDrive": 0.13,
       "filterDecay": 0.18,
       "outputSafety": 1,
@@ -973,20 +1089,20 @@
       "macroRoute2_2": 0
     },
     "F1065": {
-      "presetReferenceGain": -5.757758,
-      "reverbWetLowFreq": 240,
+      "presetReferenceGain": -5.759463,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "sampleFidelity": 1,
       "outputSafety": 1,
       "macroRoute1": 0,
@@ -994,10 +1110,15 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1066": {
-      "presetReferenceGain": 15.106805,
+      "presetReferenceGain": 15.110962,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1019,7 +1140,7 @@
       "macroRoute2_2": 0
     },
     "F1067": {
-      "presetReferenceGain": 14.760181,
+      "presetReferenceGain": 14.760183,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1042,7 +1163,7 @@
       "macroRoute2_2": 0
     },
     "F1068": {
-      "presetReferenceGain": 17.630874,
+      "presetReferenceGain": 17.630876,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1065,7 +1186,7 @@
       "macroRoute2_2": 0
     },
     "F1070": {
-      "presetReferenceGain": 14.228941,
+      "presetReferenceGain": 14.150916,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1087,7 +1208,7 @@
       "macroRoute2_2": 0
     },
     "F1071": {
-      "presetReferenceGain": 12.695387,
+      "presetReferenceGain": 12.574873,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1110,7 +1231,7 @@
       "macroRoute2_2": 0
     },
     "F1072": {
-      "presetReferenceGain": 15.541523,
+      "presetReferenceGain": 15.54152,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1143,7 +1264,7 @@
       "fxOutput0": 0
     },
     "F1073": {
-      "presetReferenceGain": 13.038951,
+      "presetReferenceGain": 13.038952,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1167,7 +1288,7 @@
       "macroRoute2_2": 0
     },
     "F1074": {
-      "presetReferenceGain": 13.40129,
+      "presetReferenceGain": 13.401289,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1215,7 +1336,7 @@
       "macroRoute2_2": 0
     },
     "F1076": {
-      "presetReferenceGain": 10.09815,
+      "presetReferenceGain": 10.098151,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1239,7 +1360,7 @@
       "macroRoute2_2": 0
     },
     "F1077": {
-      "presetReferenceGain": 12.779224,
+      "presetReferenceGain": 12.779225,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1263,7 +1384,7 @@
       "macroRoute2_2": 0
     },
     "F1078": {
-      "presetReferenceGain": 15.081986,
+      "presetReferenceGain": 15.081987,
       "reverb": 0.19,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -1286,7 +1407,7 @@
       "macroRoute2_2": 0
     },
     "F1079": {
-      "presetReferenceGain": 14.811322,
+      "presetReferenceGain": 14.811323,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1309,7 +1430,7 @@
       "macroRoute2_2": 0
     },
     "F1080": {
-      "presetReferenceGain": 13.560706,
+      "presetReferenceGain": 13.560704,
       "reverb": 0.19,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -1333,7 +1454,7 @@
       "macroRoute2_2": 0
     },
     "F1081": {
-      "presetReferenceGain": 6.907018,
+      "presetReferenceGain": 6.907017,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1356,7 +1477,7 @@
       "macroRoute2_2": 0
     },
     "F1082": {
-      "presetReferenceGain": 14.455213,
+      "presetReferenceGain": 14.455214,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1379,7 +1500,7 @@
       "macroRoute2_2": 0
     },
     "F1084": {
-      "presetReferenceGain": 16.64628,
+      "presetReferenceGain": 16.486447,
       "reverb": 0.19,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -1405,7 +1526,7 @@
       "macroRoute2_2": 0
     },
     "F1085": {
-      "presetReferenceGain": 14.886802,
+      "presetReferenceGain": 14.886801,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1427,7 +1548,7 @@
       "macroRoute2_2": 0
     },
     "F1087": {
-      "presetReferenceGain": 16.818785,
+      "presetReferenceGain": 16.818784,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
       "reverbWetMidGain": -1.5,
@@ -1473,7 +1594,7 @@
       "macroRoute2_2": 0
     },
     "F1090": {
-      "presetReferenceGain": 19.087186,
+      "presetReferenceGain": 19.087187,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
       "reverbWetMidGain": -1.5,
@@ -1522,7 +1643,7 @@
       "macroRoute2_2": 0
     },
     "F1093": {
-      "presetReferenceGain": 15.372314,
+      "presetReferenceGain": 15.372312,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
       "reverbWetMidGain": -1.5,
@@ -1548,7 +1669,7 @@
       "macroRoute2_2": 0
     },
     "F1094": {
-      "presetReferenceGain": 14.542328,
+      "presetReferenceGain": 14.542329,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
       "reverbWetMidGain": -1.5,
@@ -1598,7 +1719,7 @@
       "macroRoute2_2": 0
     },
     "F1097": {
-      "presetReferenceGain": 11.304332,
+      "presetReferenceGain": 11.304333,
       "reverb": 0.29,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
@@ -1624,7 +1745,7 @@
       "macroRoute2_2": 0
     },
     "F1098": {
-      "presetReferenceGain": 17.094535,
+      "presetReferenceGain": 17.094613,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
       "reverbWetMidGain": -1.5,
@@ -1672,7 +1793,7 @@
       "macroRoute2_2": 0
     },
     "F1101": {
-      "presetReferenceGain": 16.488203,
+      "presetReferenceGain": 16.472058,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
       "reverbWetMidGain": -1.5,
@@ -1750,7 +1871,7 @@
       "macroRoute2_2": 0
     },
     "F1104": {
-      "presetReferenceGain": 19.874824,
+      "presetReferenceGain": 19.804916,
       "reverb": 0.29,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
@@ -1774,7 +1895,7 @@
       "macroRoute2_2": 0
     },
     "F1105": {
-      "presetReferenceGain": 13.342354,
+      "presetReferenceGain": 13.342355,
       "reverb": 0.29,
       "reverbWetLowFreq": 260,
       "reverbWetMidFreq": 600,
@@ -1800,7 +1921,7 @@
       "macroRoute2_2": 0
     },
     "F1109": {
-      "presetReferenceGain": 14.088948,
+      "presetReferenceGain": 14.088691,
       "reverbWetLowFreq": 180,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1821,7 +1942,7 @@
       "macroRoute2_2": 0
     },
     "F1110": {
-      "presetReferenceGain": 11.614649,
+      "presetReferenceGain": 11.564982,
       "reverbWetLowFreq": 180,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1905,7 +2026,7 @@
       "macroRoute2_2": 0
     },
     "F1117": {
-      "presetReferenceGain": 12.072497,
+      "presetReferenceGain": 12.072498,
       "reverbWetLowFreq": 180,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1922,10 +2043,15 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1118": {
-      "presetReferenceGain": 13.363537,
+      "presetReferenceGain": 13.316814,
       "reverbWetLowFreq": 180,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -1942,7 +2068,12 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1122": {
       "presetReferenceGain": 13.246249,
@@ -1991,7 +2122,7 @@
       "macroRoute2_2": 0
     },
     "F1124": {
-      "presetReferenceGain": 17.630018,
+      "presetReferenceGain": 17.630019,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2024,7 +2155,7 @@
       "fxOutput0": 0
     },
     "F1125": {
-      "presetReferenceGain": 11.908324,
+      "presetReferenceGain": 11.908323,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2070,7 +2201,7 @@
       "macroRoute2_2": 0
     },
     "F1128": {
-      "presetReferenceGain": 7.249561,
+      "presetReferenceGain": 7.24956,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2104,10 +2235,15 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1129": {
-      "presetReferenceGain": 16.660618,
+      "presetReferenceGain": 16.651669,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2140,7 +2276,7 @@
       "fxOutput0": 0
     },
     "F1130": {
-      "presetReferenceGain": 5.571712,
+      "presetReferenceGain": 5.528946,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2163,7 +2299,7 @@
       "macroRoute2_2": 0
     },
     "F1132": {
-      "presetReferenceGain": 8.20468,
+      "presetReferenceGain": 8.204682,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2186,7 +2322,7 @@
       "macroRoute2_2": 0
     },
     "F1133": {
-      "presetReferenceGain": 13.114455,
+      "presetReferenceGain": 13.114453,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2219,7 +2355,7 @@
       "fxOutput0": 0
     },
     "F1134": {
-      "presetReferenceGain": -1.52078,
+      "presetReferenceGain": -1.30255,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2252,7 +2388,7 @@
       "macroRoute2_2": 0
     },
     "F1135": {
-      "presetReferenceGain": 13.135117,
+      "presetReferenceGain": 13.135116,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2318,7 +2454,7 @@
       "fxOutput0": 0
     },
     "F1137": {
-      "presetReferenceGain": 13.654714,
+      "presetReferenceGain": 13.654715,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2384,7 +2520,7 @@
       "fxOutput0": 0
     },
     "F1139": {
-      "presetReferenceGain": 14.255737,
+      "presetReferenceGain": 14.255738,
       "patternMode": 0,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
@@ -2438,7 +2574,12 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "echoMix": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1144": {
       "presetReferenceGain": 21.282078,
@@ -2461,10 +2602,15 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "echoMix": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1146": {
-      "presetReferenceGain": 16.774407,
+      "presetReferenceGain": 16.774406,
       "reverbWetLowFreq": 210,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -2484,7 +2630,12 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "echoMix": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1147": {
       "presetReferenceGain": 18.856437,
@@ -2507,10 +2658,15 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "echoMix": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1148": {
-      "presetReferenceGain": 15.179019,
+      "presetReferenceGain": 15.179021,
       "reverbWetLowFreq": 210,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -2531,10 +2687,15 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "echoMix": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1150": {
-      "presetReferenceGain": 11.562276,
+      "presetReferenceGain": 11.562277,
       "reverbWetLowFreq": 210,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -2554,15 +2715,20 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "echoMix": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "F1151": {
-      "presetReferenceGain": -2.663665,
-      "reverbWetLowFreq": 320,
+      "presetReferenceGain": -2.66366,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "glideTime": 0.055,
       "cutoff": 180,
@@ -2590,18 +2756,20 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1153": {
-      "presetReferenceGain": -7.272895,
+      "presetReferenceGain": -7.26568,
       "osc1Warp": 3,
       "osc1WarpAmount": 0.42,
       "osc1WarpEnvelope": 2,
-      "reverbWetLowFreq": 320,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 32,
       "glideTime": 0.055,
@@ -2631,15 +2799,17 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1154": {
-      "presetReferenceGain": -6.973514,
-      "reverbWetLowFreq": 320,
+      "presetReferenceGain": -7.027286,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 33,
       "glideTime": 0.055,
@@ -2669,18 +2839,20 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1155": {
-      "presetReferenceGain": -4.544839,
+      "presetReferenceGain": -4.538357,
       "osc1Warp": 4,
       "osc1WarpAmount": 0.035,
       "osc1WarpEnvelope": 2,
-      "reverbWetLowFreq": 320,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 34,
       "cutoff": 410,
@@ -2709,18 +2881,20 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1156": {
-      "presetReferenceGain": -0.731727,
+      "presetReferenceGain": -0.72536,
       "osc1Warp": 2,
       "osc1WarpAmount": 0.22,
       "osc1WarpEnvelope": 2,
-      "reverbWetLowFreq": 320,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 35,
       "glideTime": 0.055,
@@ -2750,15 +2924,17 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1157": {
-      "presetReferenceGain": 0.163909,
-      "reverbWetLowFreq": 320,
+      "presetReferenceGain": 0.165115,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 36,
       "glideTime": 0.055,
@@ -2787,15 +2963,17 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1158": {
-      "presetReferenceGain": -1.974158,
-      "reverbWetLowFreq": 320,
+      "presetReferenceGain": -1.958018,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 0,
       "glideTime": 0.055,
@@ -2824,15 +3002,17 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "F1160": {
-      "presetReferenceGain": -6.486687,
-      "reverbWetLowFreq": 320,
+      "presetReferenceGain": -6.479033,
+      "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
       "reverbWetMidQ": 0.65,
-      "delayWetLowFreq": 280,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "wave": 1,
       "glideTime": 0.055,
@@ -2862,10 +3042,12 @@
       "macroRoute2_1": 0,
       "macroRoute2_2": 0,
       "reverb": 0,
-      "fxOutput7": 0
+      "fxOutput7": 0,
+      "delayWetLowGain": -4,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H007": {
-      "presetReferenceGain": 13.163262,
+      "presetReferenceGain": 13.163261,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -2883,10 +3065,15 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "delay": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_heritage200_H008": {
-      "presetReferenceGain": 8.663037,
+      "presetReferenceGain": 8.66304,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -2906,10 +3093,15 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_heritage200_H011": {
-      "presetReferenceGain": 9.269933,
+      "presetReferenceGain": 9.269934,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -2927,7 +3119,12 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "delay": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_heritage200_H013": {
       "reverbEnabled": 1.0,
@@ -2956,7 +3153,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H014": {
-      "presetReferenceGain": 9.597103,
+      "presetReferenceGain": 9.597101,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -2977,7 +3174,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H017": {
-      "presetReferenceGain": 10.982684,
+      "presetReferenceGain": 10.982683,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3003,7 +3200,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 2.196006,
+      "presetReferenceGain": 2.196008,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3029,7 +3226,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 5.625029,
+      "presetReferenceGain": 5.625028,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3055,7 +3252,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 7.834679,
+      "presetReferenceGain": 7.834681,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3081,7 +3278,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 2.737074,
+      "presetReferenceGain": 2.737073,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3102,7 +3299,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H030": {
-      "presetReferenceGain": 10.986166,
+      "presetReferenceGain": 10.928577,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3120,7 +3317,12 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "delay": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_heritage200_H032": {
       "presetReferenceGain": 8.190396,
@@ -3141,10 +3343,15 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "delay": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_heritage200_H033": {
-      "presetReferenceGain": 10.809911,
+      "presetReferenceGain": 10.699082,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3162,7 +3369,12 @@
       "macroRoute2_2": 0,
       "delayEnabled": 1,
       "delay": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_heritage200_H034": {
       "presetReferenceGain": 12.306937,
@@ -3186,7 +3398,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H037": {
-      "presetReferenceGain": 9.797224,
+      "presetReferenceGain": 9.763697,
       "labWarmth": 0.025,
       "labVariation": 0.04,
       "analogueLabEnabled": 1,
@@ -3222,10 +3434,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H040": {
-      "presetReferenceGain": 1.52947,
+      "presetReferenceGain": 1.529471,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -3241,7 +3457,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H042": {
       "presetReferenceGain": -1.510918,
@@ -3260,7 +3480,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H043": {
       "presetReferenceGain": 5.615426,
@@ -3279,10 +3503,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H047": {
-      "presetReferenceGain": 6.51817,
+      "presetReferenceGain": 6.518171,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -3362,7 +3590,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H051": {
-      "presetReferenceGain": 13.656895,
+      "presetReferenceGain": 13.656897,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -3386,7 +3614,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H052": {
-      "presetReferenceGain": 13.061225,
+      "presetReferenceGain": 13.061224,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -3410,7 +3638,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H054": {
-      "presetReferenceGain": 8.394308,
+      "presetReferenceGain": 8.394307,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -3462,7 +3690,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H057": {
-      "presetReferenceGain": 7.70379,
+      "presetReferenceGain": 7.703789,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3484,7 +3712,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H058": {
-      "presetReferenceGain": 13.177649,
+      "presetReferenceGain": 13.17765,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3527,7 +3755,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H060": {
-      "presetReferenceGain": 14.897545,
+      "presetReferenceGain": 14.847944,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3548,7 +3776,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H062": {
-      "presetReferenceGain": 11.950863,
+      "presetReferenceGain": 11.950864,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3570,7 +3798,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H063": {
-      "presetReferenceGain": 7.210402,
+      "presetReferenceGain": 7.210401,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3636,7 +3864,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H066": {
-      "presetReferenceGain": 16.59682,
+      "presetReferenceGain": 16.596818,
       "reverbWetLowFreq": 210,
       "reverbWetLowGain": -3.5,
       "reverbWetMidFreq": 650,
@@ -3658,7 +3886,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H067": {
-      "presetReferenceGain": 7.85461,
+      "presetReferenceGain": 7.854609,
       "reverbWetLowFreq": 210,
       "reverbWetLowGain": -3.5,
       "reverbWetMidFreq": 650,
@@ -3681,7 +3909,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H068": {
-      "presetReferenceGain": 12.413108,
+      "presetReferenceGain": 12.413109,
       "reverbWetLowFreq": 210,
       "reverbWetLowGain": -3.5,
       "reverbWetMidFreq": 650,
@@ -3704,7 +3932,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H069": {
-      "presetReferenceGain": 11.520829,
+      "presetReferenceGain": 11.520827,
       "reverbWetLowFreq": 210,
       "reverbWetLowGain": -3.5,
       "reverbWetMidFreq": 650,
@@ -3749,7 +3977,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H071": {
-      "presetReferenceGain": 11.600567,
+      "presetReferenceGain": 11.600566,
       "reverbWetLowFreq": 210,
       "reverbWetLowGain": -3.5,
       "reverbWetMidFreq": 650,
@@ -3815,7 +4043,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H077": {
-      "presetReferenceGain": 10.776963,
+      "presetReferenceGain": 10.776964,
       "reverbWetLowFreq": 220,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3836,7 +4064,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H078": {
-      "presetReferenceGain": 7.523597,
+      "presetReferenceGain": 7.523595,
       "reverbWetLowFreq": 220,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3857,7 +4085,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H079": {
-      "presetReferenceGain": 11.412641,
+      "presetReferenceGain": 11.412642,
       "reverbWetLowFreq": 220,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -3878,11 +4106,11 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H081": {
-      "presetReferenceGain": 10.014689,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 10.032714,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -3901,11 +4129,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H082": {
-      "presetReferenceGain": 13.592568,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 13.591739,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -3924,11 +4152,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H083": {
-      "presetReferenceGain": 8.600946,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 8.610338,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -3947,11 +4175,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H084": {
-      "presetReferenceGain": 0.240048,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 0.22908,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -3970,11 +4198,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H085": {
-      "presetReferenceGain": -2.865122,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -2.844762,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -3993,11 +4221,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H086": {
-      "presetReferenceGain": 11.547396,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 11.552568,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4016,14 +4244,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H088": {
-      "presetReferenceGain": 17.246864,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 17.251201,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -4041,11 +4269,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H090": {
-      "presetReferenceGain": -4.351694,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -4.377315,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4064,14 +4292,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H091": {
-      "presetReferenceGain": 7.182378,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 7.182267,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -4089,11 +4317,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H093": {
-      "presetReferenceGain": -2.595394,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -2.578247,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4112,11 +4340,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H094": {
-      "presetReferenceGain": -1.76793,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -1.749929,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4135,11 +4363,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H096": {
-      "presetReferenceGain": -2.272794,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -2.258374,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4158,7 +4386,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H098": {
-      "presetReferenceGain": 11.457359,
+      "presetReferenceGain": 11.45736,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -4212,7 +4440,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H100": {
-      "presetReferenceGain": 7.337185,
+      "presetReferenceGain": 7.337186,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -4239,7 +4467,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H101": {
-      "presetReferenceGain": 8.398524,
+      "presetReferenceGain": 8.398523,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -4293,7 +4521,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H103": {
-      "presetReferenceGain": 9.879548,
+      "presetReferenceGain": 9.879547,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -4347,7 +4575,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H106": {
-      "presetReferenceGain": 11.837205,
+      "presetReferenceGain": 11.837206,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -4400,7 +4628,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H108": {
-      "presetReferenceGain": 10.865588,
+      "presetReferenceGain": 10.865587,
       "reverb": 0.29,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
@@ -4427,7 +4655,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H110": {
-      "presetReferenceGain": 10.715893,
+      "presetReferenceGain": 10.531386,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4519,7 +4747,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H114": {
-      "presetReferenceGain": 9.081327,
+      "presetReferenceGain": 9.081328,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4565,7 +4793,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H117": {
-      "presetReferenceGain": 10.158393,
+      "presetReferenceGain": 10.158392,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4588,7 +4816,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H118": {
-      "presetReferenceGain": 9.158018,
+      "presetReferenceGain": 9.158016,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4611,7 +4839,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H119": {
-      "presetReferenceGain": 12.508795,
+      "presetReferenceGain": 12.454854,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4634,7 +4862,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H120": {
-      "presetReferenceGain": 8.967404,
+      "presetReferenceGain": 8.919811,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4673,7 +4901,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H124": {
       "presetReferenceGain": 6.359275,
@@ -4692,7 +4924,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H126": {
       "presetReferenceGain": 6.733424,
@@ -4711,10 +4947,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H127": {
-      "presetReferenceGain": 6.489839,
+      "presetReferenceGain": 6.48984,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -4730,10 +4970,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H128": {
-      "presetReferenceGain": 4.52791,
+      "presetReferenceGain": 4.527911,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -4749,10 +4993,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H130": {
-      "presetReferenceGain": 4.040219,
+      "presetReferenceGain": 4.040218,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -4768,10 +5016,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H135": {
-      "presetReferenceGain": 7.191992,
+      "presetReferenceGain": 7.191991,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -4805,7 +5057,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H137": {
-      "presetReferenceGain": 1.032791,
+      "presetReferenceGain": 1.03279,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -4829,7 +5081,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H138": {
-      "presetReferenceGain": 2.520836,
+      "presetReferenceGain": 2.425519,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -4853,7 +5105,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H139": {
-      "presetReferenceGain": 7.450705,
+      "presetReferenceGain": 7.450706,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -4877,11 +5129,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H141": {
-      "presetReferenceGain": -2.090004,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -2.087385,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4900,14 +5152,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H142": {
-      "presetReferenceGain": 7.716499,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 7.722908,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -4925,14 +5177,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H143": {
-      "presetReferenceGain": 5.486337,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 6.176857,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -4947,14 +5199,16 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "mix": 0.22,
+      "osc2Gain": -1.5
     },
     "Uuser_heritage200_H144": {
-      "presetReferenceGain": -3.47219,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -2.53313,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4970,14 +5224,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "osc2Enabled": 1,
+      "osc2Wave": 3,
+      "osc2Octave": 0,
+      "osc2Gain": -2,
+      "mix": 0.13,
+      "osc2Unison": 1
     },
     "Uuser_heritage200_H145": {
-      "presetReferenceGain": 10.587453,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 11.350313,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -4993,14 +5253,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "osc2Enabled": 1,
+      "osc2Wave": 4,
+      "osc2Octave": -1,
+      "osc2Gain": -1,
+      "mix": 0.105,
+      "osc2Unison": 1
     },
     "Uuser_heritage200_H146": {
-      "presetReferenceGain": 7.333172,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 7.3495,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -5019,14 +5285,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H147": {
-      "presetReferenceGain": 17.881291,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 17.879637,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -5044,14 +5310,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H148": {
-      "presetReferenceGain": 4.137322,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 4.142568,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -5069,14 +5335,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H149": {
-      "presetReferenceGain": 18.580785,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 18.584081,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -5094,11 +5360,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H150": {
-      "presetReferenceGain": -1.231547,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": -1.225167,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -5117,14 +5383,14 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H151": {
-      "presetReferenceGain": 5.381567,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 5.378984,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.09,
@@ -5142,11 +5408,11 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H152": {
-      "presetReferenceGain": 1.863331,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "presetReferenceGain": 1.859631,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -5181,7 +5447,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H154": {
       "presetReferenceGain": 6.038213,
@@ -5200,7 +5470,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H155": {
       "presetReferenceGain": 4.182536,
@@ -5219,10 +5493,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H157": {
-      "presetReferenceGain": 2.468518,
+      "presetReferenceGain": 2.46852,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -5248,10 +5526,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H158": {
-      "presetReferenceGain": 1.378971,
+      "presetReferenceGain": 1.529442,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -5271,7 +5553,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "subOctave": -1,
+      "subLevel": 0.32,
+      "echoMix": 0.13,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H159": {
       "presetReferenceGain": -0.550038,
@@ -5290,10 +5579,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H160": {
-      "presetReferenceGain": -2.192463,
+      "presetReferenceGain": -2.192462,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -5309,10 +5602,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H162": {
-      "presetReferenceGain": 7.601306,
+      "presetReferenceGain": 7.601305,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -5328,10 +5625,14 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H164": {
-      "presetReferenceGain": 6.027795,
+      "presetReferenceGain": 6.027797,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -5347,7 +5648,11 @@
       "delayEnabled": 1,
       "delay": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6
     },
     "Uuser_heritage200_H166": {
       "reverbEnabled": 1.0,
@@ -5355,7 +5660,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 10.666489,
+      "presetReferenceGain": 10.666487,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -5381,7 +5686,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 13.705231,
+      "presetReferenceGain": 13.705233,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -5407,7 +5712,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 6.73649,
+      "presetReferenceGain": 6.736491,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -5459,7 +5764,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": -3.135722,
+      "presetReferenceGain": -3.135723,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -5537,7 +5842,7 @@
       "reverbSpace": 0.0,
       "reverbSize": 0.280000001192093,
       "reverbDamping": 0.600000023841858,
-      "presetReferenceGain": 7.765665,
+      "presetReferenceGain": 7.765666,
       "reverbWetLowFreq": 180,
       "reverbWetLowGain": -3,
       "reverbWetMidFreq": 650,
@@ -5558,7 +5863,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H177": {
-      "presetReferenceGain": 5.537051,
+      "presetReferenceGain": 5.53705,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -5609,7 +5914,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H179": {
-      "presetReferenceGain": 5.595874,
+      "presetReferenceGain": 5.595876,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -5744,7 +6049,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H184": {
-      "presetReferenceGain": 5.185265,
+      "presetReferenceGain": 5.185264,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
       "reverbWetMidFreq": 600,
@@ -5768,7 +6073,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H185": {
-      "presetReferenceGain": 4.704111,
+      "presetReferenceGain": 4.704112,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -5792,7 +6097,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H186": {
-      "presetReferenceGain": 1.446732,
+      "presetReferenceGain": 1.328556,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -5816,7 +6121,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H187": {
-      "presetReferenceGain": 0.423543,
+      "presetReferenceGain": 0.363137,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -5840,7 +6145,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H188": {
-      "presetReferenceGain": 4.304408,
+      "presetReferenceGain": 4.304409,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -5864,7 +6169,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_heritage200_H189": {
-      "presetReferenceGain": 3.34117,
+      "presetReferenceGain": 3.296202,
       "delayWetLowFreq": 220,
       "delayWetLowGain": -4,
       "patternMode": 0,
@@ -5945,19 +6250,19 @@
       "fxOutput1": 0
     },
     "Uuser_lushtrance20_LT002": {
-      "presetReferenceGain": 7.938103,
+      "presetReferenceGain": 7.936149,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -5967,19 +6272,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT003": {
-      "presetReferenceGain": 8.224021,
+      "presetReferenceGain": 8.224095,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -5989,20 +6294,20 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT004": {
-      "presetReferenceGain": 7.591547,
+      "presetReferenceGain": 7.590189,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6012,19 +6317,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT005": {
-      "presetReferenceGain": 7.039709,
+      "presetReferenceGain": 7.043973,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6034,21 +6339,21 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT007": {
-      "presetReferenceGain": 7.972208,
+      "presetReferenceGain": 7.971249,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "release": 0.32,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6058,19 +6363,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT008": {
-      "presetReferenceGain": 5.688472,
+      "presetReferenceGain": 5.684351,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6080,19 +6385,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT009": {
-      "presetReferenceGain": 7.317148,
+      "presetReferenceGain": 7.318383,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6102,21 +6407,21 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT010": {
-      "presetReferenceGain": 8.03058,
+      "presetReferenceGain": 8.029525,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "release": 0.32,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6126,19 +6431,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT011": {
-      "presetReferenceGain": 9.316289,
+      "presetReferenceGain": 9.318869,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6148,19 +6453,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT012": {
-      "presetReferenceGain": 8.249894,
+      "presetReferenceGain": 8.248209,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6170,20 +6475,20 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT013": {
-      "presetReferenceGain": 9.406575,
+      "presetReferenceGain": 9.408533,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6193,20 +6498,20 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT014": {
-      "presetReferenceGain": 9.207434,
+      "presetReferenceGain": 9.20706,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "release": 0.32,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6216,19 +6521,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT015": {
-      "presetReferenceGain": 8.302312,
+      "presetReferenceGain": 8.298719,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6238,20 +6543,20 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT016": {
-      "presetReferenceGain": 8.836963,
+      "presetReferenceGain": 8.843667,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6261,19 +6566,19 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT017": {
-      "presetReferenceGain": 8.825579,
+      "presetReferenceGain": 8.825244,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6283,20 +6588,20 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT019": {
-      "presetReferenceGain": 7.456885,
+      "presetReferenceGain": 7.454247,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
+      "delayWetLowFreq": 220,
       "delayWetHighFreq": 6500,
       "labWarmth": 0.16,
       "labMovement": 0.09,
       "labVariation": 0.12,
       "analogueLabRange": 1,
-      "reverbWetLowGain": -4,
+      "reverbWetLowGain": -3,
       "echoMix": 0.08,
-      "delayWetLowGain": -4,
+      "delayWetLowGain": -2.5,
       "outputSafety": 1,
       "macroRoute1": 0,
       "macroRoute1_1": 0,
@@ -6326,10 +6631,15 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O006": {
-      "presetReferenceGain": 4.561476,
+      "presetReferenceGain": 4.561477,
       "reverbWetLowFreq": 210,
       "reverbWetLowGain": -3.5,
       "reverbWetMidFreq": 650,
@@ -6349,7 +6659,12 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O007": {
       "presetReferenceGain": 10.241267,
@@ -6387,18 +6702,23 @@
       "sampleEnd": 0.8,
       "ampDecay": 0.28,
       "ampSustain": 0.3,
-      "attack": 0.003
+      "attack": 0.003,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O013": {
-      "presetReferenceGain": 6.170512,
+      "presetReferenceGain": 6.169474,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "labWarmth": 0.16,
@@ -6411,15 +6731,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O014": {
-      "presetReferenceGain": 7.330117,
+      "presetReferenceGain": 7.327879,
       "reverb": 0.16,
       "reverbWetLowFreq": 220,
-      "reverbWetLowGain": -4,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
@@ -6436,18 +6761,23 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O015": {
-      "presetReferenceGain": 5.91025,
+      "presetReferenceGain": 5.914969,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.32,
@@ -6462,15 +6792,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O016": {
-      "presetReferenceGain": 6.368567,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "presetReferenceGain": 6.344857,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -6508,18 +6843,23 @@
       "eq6Frequency": 4500,
       "eq6Q": 0.7071,
       "eq0Frequency": 180,
-      "eq0Q": 0.7071
+      "eq0Q": 0.7071,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O017": {
-      "presetReferenceGain": 8.346473,
+      "presetReferenceGain": 8.332009,
       "sampleStart": 0.029801096922294466,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "labWarmth": 0.16,
@@ -6532,18 +6872,23 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O019": {
-      "presetReferenceGain": 6.448908,
+      "presetReferenceGain": 6.457258,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.32,
@@ -6558,15 +6903,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O020": {
-      "presetReferenceGain": 6.58721,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "presetReferenceGain": 6.587501,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -6604,18 +6954,23 @@
       "eq6Frequency": 4500,
       "eq6Q": 0.7071,
       "eq0Frequency": 180,
-      "eq0Q": 0.7071
+      "eq0Q": 0.7071,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O021": {
-      "presetReferenceGain": 5.142761,
+      "presetReferenceGain": 5.14561,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "labWarmth": 0.16,
@@ -6628,15 +6983,27 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "sampleOscEnabled": 1,
+      "osc2Enabled": 1,
+      "osc2Wave": 4,
+      "osc2Octave": 0,
+      "osc2Gain": -20,
+      "osc2Unison": 1,
+      "osc2Width": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O022": {
-      "presetReferenceGain": 7.443479,
+      "presetReferenceGain": 7.447515,
       "reverb": 0.16,
       "reverbWetLowFreq": 220,
-      "reverbWetLowGain": -4,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
@@ -6653,18 +7020,23 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O023": {
-      "presetReferenceGain": 2.925105,
+      "presetReferenceGain": 2.92516,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.32,
@@ -6679,15 +7051,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O024": {
-      "presetReferenceGain": 7.290621,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "presetReferenceGain": 7.290299,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -6725,18 +7102,23 @@
       "eq6Frequency": 4500,
       "eq6Q": 0.7071,
       "eq0Frequency": 180,
-      "eq0Q": 0.7071
+      "eq0Q": 0.7071,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O025": {
-      "presetReferenceGain": 6.432332,
+      "presetReferenceGain": 6.44421,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "labWarmth": 0.16,
@@ -6749,15 +7131,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O026": {
-      "presetReferenceGain": 6.730314,
+      "presetReferenceGain": 6.734182,
       "reverb": 0.16,
       "reverbWetLowFreq": 220,
-      "reverbWetLowGain": -4,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
@@ -6774,18 +7161,23 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O027": {
-      "presetReferenceGain": 6.805539,
+      "presetReferenceGain": 6.804809,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.32,
@@ -6800,15 +7192,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O028": {
-      "presetReferenceGain": 5.097192,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "presetReferenceGain": 5.094976,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -6846,18 +7243,23 @@
       "eq6Frequency": 4500,
       "eq6Q": 0.7071,
       "eq0Frequency": 180,
-      "eq0Q": 0.7071
+      "eq0Q": 0.7071,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O029": {
-      "presetReferenceGain": 4.442914,
+      "presetReferenceGain": 4.435536,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "labWarmth": 0.16,
@@ -6870,15 +7272,20 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O030": {
-      "presetReferenceGain": 5.649101,
+      "presetReferenceGain": 5.667346,
       "reverb": 0.16,
       "reverbWetLowFreq": 220,
-      "reverbWetLowGain": -4,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "reverbWetLowGain": -3,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
@@ -6895,18 +7302,23 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O031": {
-      "presetReferenceGain": 2.369746,
+      "presetReferenceGain": 2.383093,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "release": 0.32,
@@ -6921,15 +7333,27 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "sampleOscEnabled": 1,
+      "osc2Enabled": 1,
+      "osc2Wave": 3,
+      "osc2Octave": -1,
+      "osc2Gain": -23,
+      "osc2Unison": 1,
+      "osc2Width": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O032": {
-      "presetReferenceGain": 7.22428,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "presetReferenceGain": 7.219113,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "sampleStart": 0.0,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
@@ -6967,18 +7391,23 @@
       "eq6Frequency": 4500,
       "eq6Q": 0.7071,
       "eq0Frequency": 180,
-      "eq0Q": 0.7071
+      "eq0Q": 0.7071,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O033": {
-      "presetReferenceGain": 4.386374,
+      "presetReferenceGain": 4.383625,
       "sampleStart": 0.001119162335445199,
-      "reverbWetLowFreq": 240,
-      "reverbWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -3,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
       "reverbWetMidQ": 0.7,
-      "delayWetLowFreq": 230,
-      "delayWetLowGain": -4,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -2.5,
       "delayWetHighFreq": 6500,
       "delayWetHighGain": -1,
       "labWarmth": 0.16,
@@ -6991,7 +7420,12 @@
       "macroRoute1_2": 0,
       "macroRoute2": 0,
       "macroRoute2_1": 0,
-      "macroRoute2_2": 0
+      "macroRoute2_2": 0,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O034": {
       "presetReferenceGain": -1.417566,
@@ -7010,10 +7444,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O035": {
-      "presetReferenceGain": 0.512539,
+      "presetReferenceGain": 0.51254,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7029,10 +7472,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O036": {
-      "presetReferenceGain": -9.289329,
+      "presetReferenceGain": -9.289328,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7048,7 +7500,16 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O037": {
       "presetReferenceGain": 1.369809,
@@ -7067,10 +7528,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O038": {
-      "presetReferenceGain": -1.275439,
+      "presetReferenceGain": -1.27544,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7086,7 +7556,16 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O039": {
       "presetReferenceGain": -0.764038,
@@ -7105,10 +7584,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O040": {
-      "presetReferenceGain": -3.660025,
+      "presetReferenceGain": -3.660024,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7124,10 +7612,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O041": {
-      "presetReferenceGain": -3.799739,
+      "presetReferenceGain": -2.632981,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7148,10 +7645,26 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "sampleOscEnabled": 1,
+      "osc2Enabled": 0,
+      "subEnabled": 1,
+      "subWave": 0,
+      "subLevel": 0.14,
+      "subOctave": -1,
+      "routeSub": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O042": {
-      "presetReferenceGain": -0.4998,
+      "presetReferenceGain": -0.499801,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7167,7 +7680,16 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O043": {
       "presetReferenceGain": -1.082373,
@@ -7186,10 +7708,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O044": {
-      "presetReferenceGain": -2.7309,
+      "presetReferenceGain": -2.730899,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7205,10 +7736,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O045": {
-      "presetReferenceGain": -3.975542,
+      "presetReferenceGain": -3.975541,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7239,10 +7779,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O046": {
-      "presetReferenceGain": -4.570645,
+      "presetReferenceGain": -4.570644,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7258,10 +7807,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O047": {
-      "presetReferenceGain": -2.643184,
+      "presetReferenceGain": -2.643185,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7277,10 +7835,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     },
     "Uuser_orbitvoices093_O048": {
-      "presetReferenceGain": -8.841694,
+      "presetReferenceGain": -8.841693,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabEnabled": 1,
@@ -7296,10 +7863,19 @@
       "delayEnabled": 1,
       "echoMix": 0,
       "fxOutput7": 0,
-      "fxOutput1": 0
+      "fxOutput1": 0,
+      "delayWetLowFreq": 220,
+      "delayWetLowGain": -4,
+      "reverbWetLowFreq": 220,
+      "reverbWetLowGain": -6,
+      "chorusEnabled": 1,
+      "chorus": 0,
+      "chorusEngine": 1,
+      "dimensionMode": 0,
+      "fxOutput4": 0
     }
   },
-  "revision": "Sound & Play 2026",
+  "revision": "Studio Workflow 2026",
   "sampled_presets": 38,
   "role_counts": {
     "Bass": 58,

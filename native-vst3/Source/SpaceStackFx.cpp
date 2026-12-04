@@ -20,6 +20,9 @@ namespace infinity_space_stack {
 }
 #undef INFINITY_EMBEDDED_SUITE
 #include "../Tests/SpaceStackVisualCapture.h"
+#include "PluginProcessor.h"
+#include "ModulationInspector.h"
+#include "PopupScope.h"
 std::unique_ptr<juce::LookAndFeel_V4> SpaceStackFx::createHardwareSkin(){return std::make_unique<infinity_space_stack::Hardware>();}
 juce::Font SpaceStackFx::hardwareFont(float h,float tracking,bool bold){return infinity_space_stack::Hardware::type(h,tracking,bold);}
 void SpaceStackFx::paintHardwarePanel(juce::Graphics& g,juce::Rectangle<float> r){infinity_space_stack::Hardware::panel(g,juce::roundToInt(r.getX()),juce::roundToInt(r.getY()),juce::roundToInt(r.getWidth()),juce::roundToInt(r.getHeight()),0xff292c30,0xff181a1d);}
@@ -55,22 +58,31 @@ public:
         return p;
     }
 };
-class EmbeddedSuiteView final:public juce::Component,private juce::Timer {
+class EmbeddedSuiteView final:public juce::Component,private juce::Timer,public infinity_space_stack::EmbeddedModulationHost,public PopupHost {
+    SpaceInfinityProcessor* native=nullptr;std::unique_ptr<ModulationInspector> inspector;std::unique_ptr<juce::CallOutBox> callout;
     infinity_space_stack::Editor editor;juce::Component canvas;juce::Viewport viewport;float fit=1;int lastW=0,lastH=0;
     void updateCanvas(){const int w=juce::roundToInt(editor.getWidth()*fit),h=juce::roundToInt(editor.getHeight()*fit);if(w!=lastW||h!=lastH){lastW=w;lastH=h;canvas.setSize(w,h);}}
     juce::Point<int> fittedSize()const{const float zoom=editor.r.uiZoom*.01f;return {juce::roundToInt(1188*zoom),juce::roundToInt(juce::jlimit(382.f,1100.f,getHeight()/fit/zoom)*zoom)};}
     void timerCallback()override{if(juce::Point<int>{editor.getWidth(),editor.getHeight()}!=fittedSize())resized();else updateCanvas();}
 public:
-    explicit EmbeddedSuiteView(infinity_space_stack::Rack& r):editor(r){editor.showBranding=false;setName("SpaceStack native effects suite");addAndMakeVisible(viewport);viewport.setViewedComponent(&canvas,false);canvas.addAndMakeVisible(editor);editor.setResizable(false,false);viewport.setScrollBarsShown(true,true);startTimerHz(15);}
+    explicit EmbeddedSuiteView(infinity_space_stack::Rack& r,SpaceInfinityProcessor* p=nullptr):native(p),editor(r){editor.showBranding=false;setName("SpaceStack native effects suite");addAndMakeVisible(viewport);viewport.setViewedComponent(&canvas,false);canvas.addAndMakeVisible(editor);editor.setResizable(false,false);viewport.setScrollBarsShown(true,true);startTimerHz(15);}
     infinity_space_stack::Editor& sourceEditor(){return editor;}
-    ~EmbeddedSuiteView()override{stopTimer();viewport.setViewedComponent(nullptr,false);}
+    ~EmbeddedSuiteView()override{callout.reset();inspector.reset();stopTimer();viewport.setViewedComponent(nullptr,false);}
     void resized()override{viewport.setBounds(getLocalBounds());fit=float(juce::jmax(1,getWidth()-12))/1188;editor.syncLayout();editor.sizing=true;const auto size=fittedSize();editor.setSize(size.x,size.y);editor.sizing=false;editor.resized();editor.hint.setBounds(36,editor.logicalHeight()/2-21,1116,42);editor.setTransform(juce::AffineTransform::scale(fit));updateCanvas();}
-    void visibilityChanged()override{if(!isShowing())juce::PopupMenu::dismissAllActiveMenus();}
+    void dismissPopupsFor(juce::Component* keep)override{if(!keep||!inspector||(keep!=inspector.get()&&!inspector->isParentOf(keep))){callout.reset();inspector.reset();}}
+    bool acceptsModulation(juce::RangedAudioParameter& p)override{return native&&native->flexibleTargetIndex("SS_"+p.paramID)>=0;}
+    void selectModulationTarget(juce::RangedAudioParameter& p)override{getTopLevelComponent()->getProperties().set("inspectedParameter","SS_"+p.paramID);}
+    juce::RangedAudioParameter* activeModulationAmount(juce::RangedAudioParameter& p)override{if(!native)return nullptr;const auto id="SS_"+p.paramID;const auto chosen=getTopLevelComponent()->getProperties()["selectedModSource"].toString();auto depth=native->modulationDepthFor(chosen,id);if(depth.isEmpty()){const int t=native->flexibleTargetIndex(id);for(int s=0;s<10&&depth.isEmpty();++s)for(int k=0;k<16&&depth.isEmpty();++k)if(t>=0&&native->flexibleSourceTarget(s,k)==t)depth=native->flexibleDepthId(s,k);}return depth.isEmpty()?nullptr:native->state.getParameter(depth);}
+    bool dropModulation(const juce::String& source,juce::RangedAudioParameter& p,juce::Component& control)override{if(!native||!native->dropModulation(source,"SS_"+p.paramID))return false;getTopLevelComponent()->getProperties().set("selectedModSource",source);selectModulationTarget(p);inspectModulation(p,control);return true;}
+    void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);callout=std::make_unique<juce::CallOutBox>(*inspector,getLocalArea(&control,control.getLocalBounds()),this);callout->enterModalState(true,nullptr,false);}
+    void visibilityChanged()override{if(!isShowing()){dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();}}
 };
 }
 struct SpaceStackFx::Impl:private juce::AudioProcessorListener,private juce::AsyncUpdater {
     SpaceStackFx& owner;infinity_space_stack::Rack rack;SuiteClock clock;juce::AudioBuffer<float> work;std::vector<std::unique_ptr<ParameterMirror>> mirrors;juce::MemoryBlock blank;
+    SpaceInfinityProcessor* native=nullptr;
     std::atomic<int> count{0};std::atomic<bool> content{false};
+    void clearOffsets(){const auto clear=[](infinity_space_stack::State& state){for(auto& entry:state.audioCache)entry.second->offset.store(0,std::memory_order_relaxed);};clear(rack.globals);for(auto& slot:rack.slots)clear(slot->state);}
     void contentChanged(){if(count.load()>0||rack.input->load()!=0||rack.output->load()!=0||rack.wet->load()!=100||rack.protect->load()>.5f)content.store(true);}
     void audioProcessorParameterChanged(juce::AudioProcessor*,int,float)override{contentChanged();}
     void audioProcessorChanged(juce::AudioProcessor*,const juce::AudioProcessor::ChangeDetails&)override{count.store(rack.snapshot().count);contentChanged();triggerAsyncUpdate();}
@@ -91,17 +103,17 @@ void SpaceStackFx::process(juce::AudioBuffer<float>& main,const juce::AudioBuffe
     if(!hasContent())return;const int n=main.getNumSamples();jassert(n<=impl->work.getNumSamples());
     impl->clock.offset=offset;
     for(int ch=0;ch<2;++ch){impl->work.copyFrom(ch,0,main,ch,0,n);impl->work.copyFrom(ch+2,0,side,ch,0,n);}
-    float* channels[]{impl->work.getWritePointer(0),impl->work.getWritePointer(1),impl->work.getWritePointer(2),impl->work.getWritePointer(3)};juce::AudioBuffer<float> b(channels,4,n);impl->rack.processBlock(b,midi);
+    float* channels[]{impl->work.getWritePointer(0),impl->work.getWritePointer(1),impl->work.getWritePointer(2),impl->work.getWritePointer(3)};juce::AudioBuffer<float> b(channels,4,n);const bool previous=infinity_space_stack::readingAudioModulation;infinity_space_stack::readingAudioModulation=true;impl->rack.processBlock(b,midi);infinity_space_stack::readingAudioModulation=previous;
     for(int ch=0;ch<2;++ch)main.copyFrom(ch,0,impl->work,ch,0,n);
 }
-bool SpaceStackFx::hasContent()const noexcept{return impl->content.load();}
+bool SpaceStackFx::hasContent()const noexcept{return impl->content.load()||impl->rack.input->offset.load()!=0||impl->rack.output->offset.load()!=0||impl->rack.wet->offset.load()!=0;}
 int SpaceStackFx::latency()const noexcept{return impl->rack.getLatencySamples();}
 double SpaceStackFx::tail()const noexcept{return impl->rack.getTailLengthSeconds();}
 int SpaceStackFx::parameterCount()const{return impl->rack.getParameters().size();}
-void SpaceStackFx::reset(){impl->rack.restore(impl->blank.getData(),int(impl->blank.getSize()),false,true);impl->count.store(0);impl->content.store(false);impl->contentChanged();}
+void SpaceStackFx::reset(){impl->clearOffsets();impl->rack.restore(impl->blank.getData(),int(impl->blank.getSize()),false,true);impl->count.store(0);impl->content.store(false);impl->contentChanged();}
 void SpaceStackFx::save(juce::MemoryBlock& b){juce::MemoryBlock raw;impl->rack.getStateInformation(raw);b.reset();juce::MemoryOutputStream out(b,false);{juce::GZIPCompressorOutputStream zip(out,6);zip.write(raw.getData(),raw.getSize());}}
-bool SpaceStackFx::restore(const juce::MemoryBlock& b){if(!b.getSize()){reset();return true;}juce::MemoryInputStream in(b,false);juce::GZIPDecompressorInputStream zip(in);juce::MemoryOutputStream raw;const auto bytes=raw.writeFromInputStream(zip,512*1024*1024+1);if(bytes<=0||bytes>512*1024*1024){reset();return false;}const auto before=impl->rack.revision.load();impl->rack.setStateInformation(raw.getData(),int(raw.getDataSize()));impl->count.store(impl->rack.snapshot().count);impl->content.store(false);impl->contentChanged();if(before==impl->rack.revision.load()){reset();return false;}return true;}
-std::unique_ptr<juce::Component> SpaceStackFx::createView(){return std::make_unique<EmbeddedSuiteView>(impl->rack);}
+bool SpaceStackFx::restore(const juce::MemoryBlock& b){if(!b.getSize()){reset();return true;}juce::MemoryInputStream in(b,false);juce::GZIPDecompressorInputStream zip(in);juce::MemoryOutputStream raw;const auto bytes=raw.writeFromInputStream(zip,512*1024*1024+1);if(bytes<=0||bytes>512*1024*1024){reset();return false;}impl->clearOffsets();const auto before=impl->rack.revision.load();impl->rack.setStateInformation(raw.getData(),int(raw.getDataSize()));impl->count.store(impl->rack.snapshot().count);impl->content.store(false);impl->contentChanged();if(before==impl->rack.revision.load()){reset();return false;}return true;}
+std::unique_ptr<juce::Component> SpaceStackFx::createView(){return std::make_unique<EmbeddedSuiteView>(impl->rack,impl->native);}
 void SpaceStackFx::addEffect(int type,int duplicateSlot){impl->rack.add(type,duplicateSlot);}
 void SpaceStackFx::moveEffect(int slot,int position){impl->rack.move(slot,position);}
 void SpaceStackFx::removeEffect(int slot){impl->rack.remove(slot);}
@@ -152,4 +164,22 @@ juce::Result SpaceStackFx::verifyDirectSource(juce::String& details){
     rack.compare(0);if(std::abs(drive->getValue()-.72f)>1e-6)return juce::Result::fail("Inactive A state not saved");
     reset();if(rack.bank!=0||rack.alternate.getSize())return juce::Result::fail("Init retained previous A/B state");
     details+="Original undo/redo, module snapshots, A/B, inactive-chain recall, embedded IR and workspace verified\n";return juce::Result::ok();
+}
+
+void SpaceStackFx::setModulationHost(SpaceInfinityProcessor* p){impl->native=p;}
+std::atomic<float>* SpaceStackFx::modulationOffset(const juce::String& outer){
+    if(!outer.startsWith("SS_"))return nullptr;const auto id=outer.substring(3);infinity_space_stack::State::AudioValue* value=nullptr;
+    if(id.startsWith("S")&&id.contains("_")){const int slot=id.substring(1).getIntValue()-1;if(slot<0||slot>=16)return nullptr;const auto key=id.fromFirstOccurrenceOf("_",false,false);
+        // These prepare convolution kernels on a worker, not in the audio callback.
+        if(juce::StringArray{"size","irTone","attack","decay","damp","irStart","irEnd","irReverse"}.contains(key))return nullptr;
+        value=impl->rack.slots[size_t(slot)]->state.audioRaw(key);
+    }else value=impl->rack.globals.audioRaw(id);
+    if(!value||!dynamic_cast<juce::AudioParameterFloat*>(value->parameter))return nullptr;
+    return &value->offset;
+}
+
+bool SpaceStackFx::modulationTargetAvailable(const juce::String& outer)const{
+    if(!outer.startsWith("SS_S"))return true;const auto id=outer.substring(3);const int slot=id.substring(1).getIntValue()-1;const auto key=id.fromFirstOccurrenceOf("_",false,false);int type=2;
+    if(key.startsWith("fx"))type=key.substring(2).upToFirstOccurrenceOf("p",false,false).getIntValue();else if(key=="post8")type=8;else if(key.startsWith("f"))type=0;else if(juce::StringArray{"rate","depth","delay","tone","width","mix","level","cut"}.contains(key))type=1;
+    bool found=false;impl->rack.snapshot().each([&](int current,int kind){if(current==slot&&kind==type)found=true;});return found;
 }

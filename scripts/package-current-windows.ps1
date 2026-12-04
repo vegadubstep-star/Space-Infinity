@@ -28,6 +28,10 @@ foreach ($name in @('100_IMPROVEMENTS_2026-12-04.md','200_IMPROVEMENTS_2026-12-0
     Copy-Item "$root/docs/appearance/$name" "$ReleaseDir/audit/$name"
     $files += "audit/$name"
 }
+foreach ($name in @('PLAN.md','USING_THE_TOOLS.md','REFINEMENTS.json','CALIBRATION.json','FILTER_OPEN_RECHECK.json','RENDER_OPTIMIZATION_CHECK.json','ASSET_PRESERVATION.json','PARAMETER_COMPATIBILITY.json','VALIDATION.json')) {
+    $source = "$root/docs/studio-workflow/$name"
+    if (Test-Path -LiteralPath $source) { Copy-Item $source "$ReleaseDir/audit/STUDIO_WORKFLOW_$name"; $files += "audit/STUDIO_WORKFLOW_$name" }
+}
 foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY.json','SOURCE_PRESERVATION.json')) {
     Copy-Item "$root/docs/sound-usability/$name" "$ReleaseDir/audit/SOUND_USABILITY_$name"
     $files += "audit/SOUND_USABILITY_$name"

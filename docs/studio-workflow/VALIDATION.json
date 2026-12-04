@@ -1,0 +1,196 @@
+{
+  "status": "local_passed",
+  "native_version": "0.9.8",
+  "native_regressions": 33,
+  "presets": 300,
+  "final_scenes": 1200,
+  "maximum_true_peak_4x": 0.932703077793121,
+  "open_macro_difference_db": {
+    "open_mid": [
+      -1.8505944031566806,
+      -0.018943359291869653,
+      0.0030656971257485566,
+      0.23875414864339767,
+      1.3947454074439527
+    ],
+    "open_full": [
+      -1.1852711510639438,
+      -0.00954502379541502,
+      7.449404920478742e-06,
+      0.01611160909718699,
+      0.2547020234597639
+    ]
+  },
+  "similarity_candidates": [],
+  "host_parameters_preserved": 10532,
+  "unaltered_suite_dsp_and_helpers": 16,
+  "suite_effects_verified": 15,
+  "suite_maximum_sample_delta": 0,
+  "embedded_sample_table_ir_and_names_preserved": true,
+  "explicit_voicing_measurements": {
+    "F1045": {
+      "name": "Desert Blade",
+      "before_band_energy_ratios": [
+        8.797542123531066e-07,
+        0.010213388543386,
+        0.120393131699606,
+        0.74963729599596,
+        0.091308364211037,
+        0.028446939795798
+      ],
+      "after_band_energy_ratios": [
+        1.762574027426019e-07,
+        0.011295208412872,
+        0.131094965024191,
+        0.739489146138516,
+        0.090064326814143,
+        0.028056177352875
+      ]
+    },
+    "Uuser_heritage200_H143": {
+      "name": "Metal Fjord",
+      "before_band_energy_ratios": [
+        9.61278435355722e-06,
+        0.026798754575881,
+        0.043584345816594,
+        0.90736686941616,
+        0.022148899382902,
+        9.1518024109e-05
+      ],
+      "after_band_energy_ratios": [
+        2.3195158711e-05,
+        0.060802996249307,
+        0.042491677744068,
+        0.874939023323059,
+        0.021670096437709,
+        7.3011087146e-05
+      ]
+    },
+    "Uuser_heritage200_H144": {
+      "name": "Sync Needle",
+      "before_band_energy_ratios": [
+        9.396458279836162e-07,
+        0.000969732936054,
+        0.021989222767521,
+        0.74920902481147,
+        0.198127407622725,
+        0.029703672216402
+      ],
+      "after_band_energy_ratios": [
+        2.360348072120408e-06,
+        0.006141736475648,
+        0.06794697487976,
+        0.709167681559044,
+        0.18868737901392,
+        0.028053867723556
+      ]
+    },
+    "Uuser_heritage200_H145": {
+      "name": "Ring Halo",
+      "before_band_energy_ratios": [
+        9.877061208964117e-08,
+        9.5207076055e-05,
+        0.002185563146512,
+        0.995928462763964,
+        0.001784315503155,
+        6.352739702731005e-06
+      ],
+      "after_band_energy_ratios": [
+        2.1696496695e-05,
+        0.015456015607873,
+        0.003023829881467,
+        0.980055595709552,
+        0.001438499669072,
+        4.362635339183351e-06
+      ]
+    },
+    "Uuser_heritage200_H158": {
+      "name": "Ring Undertow",
+      "before_band_energy_ratios": [
+        0.042538838162794,
+        0.316185954984167,
+        0.638463350965064,
+        0.002811654164058,
+        2.01089292935178e-07,
+        6.346247637825665e-10
+      ],
+      "after_band_energy_ratios": [
+        0.202561173816661,
+        0.236309138377584,
+        0.55869659247233,
+        0.002432963744322,
+        1.309143152137045e-07,
+        6.747879905691179e-10
+      ]
+    },
+    "Uuser_orbitvoices093_O021": {
+      "name": "Gravity Pulse",
+      "before_band_energy_ratios": [
+        7.1960332802e-05,
+        0.003033047717834,
+        0.043206642458413,
+        0.855532455423223,
+        0.086840631369386,
+        0.011315262698342
+      ],
+      "after_band_energy_ratios": [
+        7.3701786754e-05,
+        0.003085952706447,
+        0.044039004854375,
+        0.854630551388588,
+        0.086853301237959,
+        0.011317488025877
+      ]
+    },
+    "Uuser_orbitvoices093_O031": {
+      "name": "Deep Space Relay",
+      "before_band_energy_ratios": [
+        5.557036946941891e-06,
+        2.8724966727e-05,
+        0.001919076306884,
+        0.628789402302004,
+        0.347619923999808,
+        0.021637315387631
+      ],
+      "after_band_energy_ratios": [
+        6.835489196606497e-06,
+        0.001364058524488,
+        0.001913806521524,
+        0.627960927597719,
+        0.3471515643078,
+        0.021602807559272
+      ]
+    },
+    "Uuser_orbitvoices093_O041": {
+      "name": "Magnetic Knock",
+      "before_band_energy_ratios": [
+        0.051760980168649,
+        0.276030694903478,
+        0.45300375423341,
+        0.202055398075534,
+        0.01709885444087,
+        5.0318178058e-05
+      ],
+      "after_band_energy_ratios": [
+        0.053530372288814,
+        0.28503711626049,
+        0.467145133740572,
+        0.181400866964305,
+        0.01283910133858,
+        4.7409407239e-05
+      ]
+    }
+  },
+  "local_test_log_sha256": "4d331a95a59ab74f981b6557ab734836737afd6b1386349c339c2dc5f5fc6007",
+  "fx_test_log_sha256": "c7f02accfd1c10b6918af94202eb92fdb719e70d23a2c92420434e77a8ce110c",
+  "bank_report_sha256": "0374389e82a3b4be17458b846471d4b496387a6f97df4e52c966adebdb7f4075",
+  "windows_preview": {
+    "status": "pending"
+  },
+  "limits": "Native measurements and feature similarity are diagnostics, not a subjective guarantee that every sound is perfect. Open compensation is bounded; natural attack and peak headroom constrain loudness matching.",
+  "filter_endpoint_rechecks": {
+    "presets": 5,
+    "supplemental_scenes": 20,
+    "retained_final_scenes": 1200
+  }
+}

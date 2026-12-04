@@ -46,6 +46,8 @@ jobs:
         run: |
           & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --section-previews native-vst3/build/audition/Industrial-Sections
           if ($LASTEXITCODE -ne 0) { throw 'Native section screenshots failed.' }
+          & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --studio-workflow-tests "$pwd/native-vst3/build/audition/Studio-Workflow"
+          if ($LASTEXITCODE -ne 0) { throw 'Studio workflow checks/captures failed.' }
       - name: Capture embedded SpaceStack suite
         run: |
           & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --space-stack-tests "$pwd/native-vst3/Tests/fixtures/LegacyParameters096.json" "$pwd/native-vst3/build/audition/SpaceStack"
@@ -66,6 +68,20 @@ jobs:
             "$($hash.Hash.ToLowerInvariant())  $(Split-Path -Leaf $path)"
           }
           $checksums | Set-Content release/SHA256SUMS.txt -Encoding utf8
+          $studioAudit = 'release/audit/STUDIO_WORKFLOW_VALIDATION.json'
+          if (Test-Path -LiteralPath $studioAudit) {
+            $nativeChecks = Get-Content release/audit/WINDOWS_NATIVE_TESTS.txt -Raw
+            if ($nativeChecks -notmatch '(?:0 tests failed|tests passed) out of 33\b') { throw 'Studio delivery requires all 33 Windows checks.' }
+            $audit = Get-Content $studioAudit -Raw | ConvertFrom-Json
+            $audit.windows_preview = [pscustomobject]@{
+              status = 'passed'
+              source_commit = $env:GITHUB_SHA
+              workflow_run_id = $env:GITHUB_RUN_ID
+              native_regressions = 33
+              test_log_sha256 = (Get-FileHash release/audit/WINDOWS_NATIVE_TESTS.txt -Algorithm SHA256).Hash.ToLowerInvariant()
+            }
+            $audit | ConvertTo-Json -Depth 24 | Set-Content $studioAudit -Encoding utf8
+          }
           python scripts/package-installer-zip.py release $version
           if ($LASTEXITCODE -ne 0) { throw 'Installer ZIP verification failed.' }
           python scripts/tests/test_installer_contents.py "release/SPACE_INFINITY_${version}_Windows_x64_Installer.zip"

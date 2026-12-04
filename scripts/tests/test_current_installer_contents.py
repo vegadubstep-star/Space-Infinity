@@ -23,16 +23,24 @@ def verify_current(archive):
             assert len(suite['impulses'])==18 and 'largest sample delta 0.0000000000' in read('audit/SPACESTACK_NATIVE_TESTS.txt').decode()
         else: assert len(ids)==1248
         assert {'labWarmth','labMovement','labVariation','distFollowCutoff','gateVolSource','gateCutSource','gateResSource','gatePanSource','gateHz','sampleOscEnabled','sampleGain','subWave','noiseMode','pitchUpLimit','pitchDownLimit'}<=ids
-        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'out of (?:29|30|31|32)\b',native)
-        if re.search(r'out of 32\b',native): assert 'SpaceInfinitySecondPass' in native
-        if tuple(map(int,version.split('.'))) >= (0,9,7): assert 'SpaceInfinitySpaceStack' in native and re.search(r'out of (?:31|32)\b',native)
+        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'out of (?:29|30|31|32|33)\b',native)
+        if re.search(r'out of (?:32|33)\b',native): assert 'SpaceInfinitySecondPass' in native
+        if re.search(r'out of 33\b',native): assert 'SpaceInfinityStudioWorkflow' in native
+        if tuple(map(int,version.split('.'))) >= (0,9,7): assert 'SpaceInfinitySpaceStack' in native and re.search(r'out of (?:31|32|33)\b',native)
         if 'audit/SOUND_USABILITY_BANK_REPORT.json' in m['files']:
-            audit=doc('audit/SOUND_USABILITY_BANK_REPORT.json');assert audit['status']=='passed' and audit['presets']==300 and audit['scenes']==600 and not audit['errors']
-            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and re.search(r'out of (?:30|31|32)\b',native)
+            audit=doc('audit/SOUND_USABILITY_BANK_REPORT.json');assert audit['status']=='passed' and audit['presets']==300 and audit['scenes']==(1200 if tuple(map(int,version.split('.'))) >= (0,9,8) else 600) and not audit['errors']
+            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and re.search(r'out of (?:30|31|32|33)\b',native)
         else:
             audit=doc('audit/STUDIO_OVERHAUL_20261202_VERIFICATION.json');assert audit['status']=='passed' and audit['presets_freshly_rendered']==300 and audit['phrase_and_stress_scenes']==600 and not audit['errors']
             assert audit['maximum_default_true_peak_4x']<1 and audit['maximum_stress_true_peak_4x']<1
         catalog=doc('audit/INSTALLED_CATALOGUE.json');assert catalog['active_presets']==len(catalog['settings'])==300
+        if tuple(map(int,version.split('.'))) >= (0,9,8):
+            assert 'SpaceInfinityStudioWorkflow' in native and re.search(r'out of 33\b',native)
+            assert set(audit['open_macro_difference_db'])=={'open_mid','open_full'}
+            compatible=doc('audit/STUDIO_WORKFLOW_PARAMETER_COMPATIBILITY.json');assert compatible['same_ids_order_defaults_ranges_and_choices'] and compatible['parameter_count']==10532
+            assert doc('audit/STUDIO_WORKFLOW_ASSET_PRESERVATION.json')['source_assets_preserved']
+            studio=doc('audit/STUDIO_WORKFLOW_VALIDATION.json');assert studio['status']=='local_passed' and studio['windows_preview']['status']=='passed' and studio['windows_preview']['native_regressions']==33 and studio['windows_preview']['source_commit']==m['source_commit']
+            assert studio['windows_preview']['test_log_sha256']==hashlib.sha256(read('audit/WINDOWS_NATIVE_TESTS.txt')).hexdigest()
         for name,bank in catalog['banks'].items():
             data=read(name);digest=hashlib.sha256(data).hexdigest();assert digest==bank['sha256']==audit['bundled_bank_sha256s'][name]==read(name+'.sha256').decode('utf-8-sig').split()[0]
             with zipfile.ZipFile(io.BytesIO(data)) as inner:

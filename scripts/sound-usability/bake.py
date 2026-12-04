@@ -5,12 +5,13 @@ import json,struct,zipfile,hashlib,xml.etree.ElementTree as E
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];BASE=ROOT/'native-vst3/Presets'
 recipes=json.loads((ROOT/'scripts/sound-usability/Recipes.json').read_text());catalog=json.loads((BASE/'Installed094.json').read_text())
-TAG='Sound & Play 2026';prefix=lambda source:'freeMacroTarget'+str(source) if source<3 else 'performanceFlexTarget'+str(source-6)
+TAG='Studio Workflow 2026';prefix=lambda source:'freeMacroTarget'+str(source) if source<3 else 'performanceFlexTarget'+str(source-6)
 depth=lambda source:'freeMacroDepth'+str(source) if source<3 else 'performanceFlexDepth'+str(source-6)
 def xml_patch(x,r):
  x.set('signalFlowRevision','1')
+ if r.get('description'):x.set('factoryDescription',r['description'])
  for i,label in enumerate(r['macro_labels']):x.set('macroLabel'+str(i),label)
- for source in (0,2,7,8):
+ for source in (0,1,2,7,8):
   for slot in range(16):x.set(prefix(source)+'_'+str(slot),'')
  values=dict(r['settings']);slots={}
  for route in r['routes']:
@@ -26,8 +27,8 @@ factory=BASE/'TranceFactoryBank.json';doc=json.loads(factory.read_text())
 for i,r in enumerate(doc['presets'],1001):
  key='F'+str(i)
  if key not in recipes:continue
- recipe=recipes[key];r['settings'].update(recipe['settings']);r['macro_labels']=recipe['macro_labels'];r['signalFlowRevision']=1
- r['macros']=[m for m in r.get('macros',[]) if m['source'] not in (0,2,7,8)]+recipe['routes'];r['tags']=', '.join(dict.fromkeys(r.get('tags','').split(', ')+[TAG]))
+ recipe=recipes[key];r['settings'].update(recipe['settings']);r['description']=recipe.get('description',r.get('description',''));r['play']=recipe.get('description',r.get('play',''));r['macro_labels']=recipe['macro_labels'];r['signalFlowRevision']=1
+ r['macros']=[m for m in r.get('macros',[]) if m['source'] not in (0,1,2,7,8)]+recipe['routes'];r['tags']=', '.join(dict.fromkeys(r.get('tags','').split(', ')+[TAG]))
  override=BASE/'Overrides'/f'{key}.sipreset'
  if override.exists():
   b=override.read_bytes();x=E.fromstring(b[8:8+struct.unpack('<I',b[4:8])[0]]);xml_patch(x,recipe);raw=E.tostring(x,encoding='utf-8');override.write_bytes(struct.pack('<II',0x21324356,len(raw))+raw+b'\0')
@@ -52,5 +53,5 @@ for folder,name in [('Heritage200','SPACE_INFINITY_Heritage_200.zip'),('Lush20',
   if key in recipes:r['settings'].update(recipes[key]['settings']);r['performance_routes']=recipes[key]['routes'];r['macro_labels']=recipes[key]['macro_labels']
  design.write_text(json.dumps(d,indent=2)+'\n')
 for k,r in recipes.items():catalog['settings'][k].update(r['settings'])
-catalog.pop('target_lufs',None);catalog['target_active_level_db']=-18;catalog['loudness_metric']='K-weighted 50 ms active-window level';catalog.update(version='0.9.6',revision=TAG,banks=banks);(BASE/'Installed094.json').write_text(json.dumps(catalog,indent=2)+'\n')
+catalog.pop('target_lufs',None);catalog['target_active_level_db']=-18;catalog['loudness_metric']='K-weighted 50 ms active-window level';catalog.update(version='0.9.8',revision=TAG,banks=banks);(BASE/'Installed094.json').write_text(json.dumps(catalog,indent=2)+'\n')
 print('Baked',len(recipes),'revised presets with stable keys and safe update hashes')

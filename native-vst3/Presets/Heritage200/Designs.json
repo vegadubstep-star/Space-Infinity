@@ -833,7 +833,7 @@
         "drive": 0,
         "distEnabled": 0,
         "distHot": 0,
-        "chorusEnabled": 0,
+        "chorusEnabled": 1,
         "flangerEnabled": 0,
         "phaserEnabled": 0,
         "delayEnabled": 1,
@@ -853,7 +853,7 @@
         "reverb": 0.11,
         "reverbSize": 0.5,
         "outputSafety": 1,
-        "presetReferenceGain": 13.163262,
+        "presetReferenceGain": 13.163261,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -868,7 +868,11 @@
         "macroRoute2_1": 0,
         "macroRoute2_2": 0,
         "delay": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "modulation": [],
       "description": "M1-influenced upright voice. Play your own notes; no sequencer.",
@@ -906,17 +910,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -1012,7 +1026,7 @@
         "drive": 0,
         "distEnabled": 0,
         "distHot": 0,
-        "chorusEnabled": 0,
+        "chorusEnabled": 1,
         "flangerEnabled": 0,
         "phaserEnabled": 0,
         "delayEnabled": 1,
@@ -1037,7 +1051,7 @@
         "sampleReverse": 1,
         "sampleStart": 0,
         "sampleEnd": 0.28,
-        "presetReferenceGain": 8.663037,
+        "presetReferenceGain": 8.66304,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -1054,7 +1068,11 @@
         "macroRoute1_2": 0,
         "macroRoute2": 0,
         "macroRoute2_1": 0,
-        "macroRoute2_2": 0
+        "macroRoute2_2": 0,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "modulation": [],
       "description": "M1-influenced grand voice. Play your own notes; no sequencer.",
@@ -1092,17 +1110,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -1443,7 +1471,7 @@
         "drive": 0,
         "distEnabled": 0,
         "distHot": 0,
-        "chorusEnabled": 0,
+        "chorusEnabled": 1,
         "flangerEnabled": 0,
         "phaserEnabled": 0,
         "delayEnabled": 1,
@@ -1464,7 +1492,7 @@
         "reverbSize": 0.5,
         "outputSafety": 1,
         "echoMix": 0.08,
-        "presetReferenceGain": 9.269933,
+        "presetReferenceGain": 9.269934,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -1479,7 +1507,11 @@
         "macroRoute2_1": 0,
         "macroRoute2_2": 0,
         "delay": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "modulation": [],
       "description": "M1-influenced ep voice. Play your own notes; no sequencer.",
@@ -1517,17 +1549,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -1821,17 +1863,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -1950,7 +1997,7 @@
         "eq3Gain": -2.5,
         "chorus": 0.22,
         "outputSafety": 1,
-        "presetReferenceGain": 9.597103,
+        "presetReferenceGain": 9.597101,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -1978,7 +2025,7 @@
         {
           "source": 0,
           "target": "cutoff",
-          "depth": 0.464824
+          "depth": 0.021985
         },
         {
           "source": 2,
@@ -2003,17 +2050,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.023115
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -2378,7 +2440,7 @@
         "reverbSize": 0.5,
         "chorus": 0.18,
         "outputSafety": 1,
-        "presetReferenceGain": 10.982684,
+        "presetReferenceGain": 10.982683,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -2431,17 +2493,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001273
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -3174,7 +3246,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 2.196006,
+        "presetReferenceGain": 2.196008,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -3227,17 +3299,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -3596,7 +3673,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 5.625029,
+        "presetReferenceGain": 5.625028,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -3649,17 +3726,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -3777,7 +3859,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 7.834679,
+        "presetReferenceGain": 7.834681,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -3830,17 +3912,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -3962,7 +4049,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 2.737074,
+        "presetReferenceGain": 2.737073,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -4015,17 +4102,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -4242,7 +4334,7 @@
         "drive": 0,
         "distEnabled": 0,
         "distHot": 0,
-        "chorusEnabled": 0,
+        "chorusEnabled": 1,
         "flangerEnabled": 0,
         "phaserEnabled": 0,
         "delayEnabled": 1,
@@ -4262,7 +4354,7 @@
         "reverb": 0.11,
         "reverbSize": 0.5,
         "outputSafety": 1,
-        "presetReferenceGain": 10.986166,
+        "presetReferenceGain": 10.928577,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -4277,7 +4369,11 @@
         "macroRoute2_1": 0,
         "macroRoute2_2": 0,
         "delay": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "modulation": [],
       "description": "M1-influenced recorder voice. Play your own notes; no sequencer.",
@@ -4315,17 +4411,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -4542,7 +4648,7 @@
         "drive": 0,
         "distEnabled": 0,
         "distHot": 0,
-        "chorusEnabled": 0,
+        "chorusEnabled": 1,
         "flangerEnabled": 0,
         "phaserEnabled": 0,
         "delayEnabled": 1,
@@ -4577,7 +4683,11 @@
         "macroRoute2_1": 0,
         "macroRoute2_2": 0,
         "delay": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "modulation": [],
       "description": "M1-influenced vibe voice. Play your own notes; no sequencer.",
@@ -4615,17 +4725,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -4721,7 +4841,7 @@
         "drive": 0,
         "distEnabled": 0,
         "distHot": 0,
-        "chorusEnabled": 0,
+        "chorusEnabled": 1,
         "flangerEnabled": 0,
         "phaserEnabled": 0,
         "delayEnabled": 1,
@@ -4743,7 +4863,7 @@
         "eq3Frequency": 750,
         "eq3Gain": 2,
         "outputSafety": 1,
-        "presetReferenceGain": 10.809911,
+        "presetReferenceGain": 10.699082,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -4758,7 +4878,11 @@
         "macroRoute2_1": 0,
         "macroRoute2_2": 0,
         "delay": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "chorus": 0,
+        "chorusEngine": 1,
+        "dimensionMode": 0,
+        "fxOutput4": 0
       },
       "modulation": [],
       "description": "M1-influenced lute voice. Play your own notes; no sequencer.",
@@ -4796,17 +4920,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -4974,17 +5108,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -5340,7 +5479,7 @@
         "presetTrim": 7.29064,
         "engineMode": 1,
         "outputSafety": 1,
-        "presetReferenceGain": 9.797224,
+        "presetReferenceGain": 9.763697,
         "labWarmth": 0.025,
         "labVariation": 0.04,
         "reverb": 0.2,
@@ -5391,17 +5530,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -5652,7 +5796,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "M1-influenced organbass voice. Play your own notes; no sequencer.",
@@ -5700,12 +5848,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -5824,7 +5982,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 1.52947,
+        "presetReferenceGain": 1.529471,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -5836,7 +5994,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "M1-influenced bass voice. Play your own notes; no sequencer.",
@@ -5884,12 +6046,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.002665
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -6140,7 +6317,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "M1-influenced fmbass voice. Play your own notes; no sequencer.",
@@ -6188,12 +6369,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -6322,7 +6513,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "M1-influenced organbass voice. Play your own notes; no sequencer.",
@@ -6370,12 +6565,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -6877,7 +7082,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 6.51817,
+        "presetReferenceGain": 6.518171,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -6945,17 +7150,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -7158,17 +7373,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -7498,17 +7723,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -7630,7 +7865,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 13.656895,
+        "presetReferenceGain": 13.656897,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -7691,17 +7926,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.003109
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -7823,7 +8078,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 13.061225,
+        "presetReferenceGain": 13.061224,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -7884,17 +8139,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -8175,7 +8445,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 8.394308,
+        "presetReferenceGain": 8.394307,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -8243,17 +8513,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -8436,17 +8716,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -8714,7 +9009,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 7.70379,
+        "presetReferenceGain": 7.703789,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -8742,7 +9037,7 @@
         {
           "source": 0,
           "target": "cutoff",
-          "depth": 0.741206
+          "depth": 0.021985
         },
         {
           "source": 2,
@@ -8767,17 +9062,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.010899
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -8902,7 +9212,7 @@
         "chorusEngine": 1,
         "dimensionMode": 1,
         "dimensionWidth": 1,
-        "presetReferenceGain": 13.177649,
+        "presetReferenceGain": 13.17765,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -8955,17 +9265,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.008258
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -9139,17 +9464,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -9274,7 +9609,7 @@
         "eq3Gain": 2,
         "outputSafety": 1,
         "echoMix": 0.04,
-        "presetReferenceGain": 14.897545,
+        "presetReferenceGain": 14.847944,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -9327,17 +9662,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001096
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -9586,7 +9936,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 11.950863,
+        "presetReferenceGain": 11.950864,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -9639,17 +9989,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.025628
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -9772,7 +10137,7 @@
         "chorusDepth": 0.25,
         "outputSafety": 1,
         "echoMix": 0.06,
-        "presetReferenceGain": 7.210402,
+        "presetReferenceGain": 7.210401,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -9825,17 +10190,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -10012,17 +10387,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.013971
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -10198,17 +10588,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -10330,7 +10730,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 16.59682,
+        "presetReferenceGain": 16.596818,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -10384,17 +10784,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -10515,7 +10925,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 7.85461,
+        "presetReferenceGain": 7.854609,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -10569,17 +10979,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -10701,7 +11116,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 12.413108,
+        "presetReferenceGain": 12.413109,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -10755,17 +11170,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -10887,7 +11312,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 11.520829,
+        "presetReferenceGain": 11.520827,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -10941,17 +11366,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -11126,17 +11561,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -11258,7 +11698,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 11.600567,
+        "presetReferenceGain": 11.600566,
         "reverbWetLowFreq": 210,
         "reverbWetLowGain": -3.5,
         "reverbWetMidFreq": 650,
@@ -11312,17 +11752,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.01903
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -11782,17 +12237,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -12108,17 +12568,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -12249,7 +12719,7 @@
         "designerLfo1Y1": 1,
         "designerLfo1Y2": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 10.776963,
+        "presetReferenceGain": 10.776964,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -12308,17 +12778,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -12449,7 +12924,7 @@
         "designerLfo1Y1": 1,
         "designerLfo1Y2": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 7.523597,
+        "presetReferenceGain": 7.523595,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -12508,17 +12983,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -12640,7 +13120,7 @@
         "chorusRate": 0.12,
         "chorusDepth": 0.25,
         "outputSafety": 1,
-        "presetReferenceGain": 11.412641,
+        "presetReferenceGain": 11.412642,
         "reverbWetLowFreq": 220,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -12668,7 +13148,7 @@
         {
           "source": 0,
           "target": "cutoff",
-          "depth": 0.75
+          "depth": -0.015829
         },
         {
           "source": 2,
@@ -12693,17 +13173,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 7,
+          "target": "chorus",
           "depth": 0.12
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.069255
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -12955,11 +13450,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 10.014689,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 10.032714,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -13011,17 +13506,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -13148,11 +13658,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 13.592568,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 13.591739,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -13204,17 +13714,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -13337,11 +13862,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 8.600946,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 8.610338,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -13393,17 +13918,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -13530,11 +14070,11 @@
         "distMix": 0.2,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 0.240048,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 0.22908,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -13586,17 +14126,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -13719,11 +14274,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": -2.865122,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -2.844762,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -13775,17 +14330,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -13912,11 +14482,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 11.547396,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 11.552568,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -13968,17 +14538,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -14238,14 +14823,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 17.246864,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 17.251201,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -14294,8 +14879,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -14330,12 +14915,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ]
     },
@@ -14590,11 +15190,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": -4.351694,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -4.377315,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -14646,17 +15246,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -14788,14 +15403,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 7.182378,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 7.182267,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -14844,8 +15459,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -14880,12 +15495,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ]
     },
@@ -15140,11 +15770,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": -2.595394,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -2.578247,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -15196,17 +15826,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -15329,11 +15974,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": -1.76793,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -1.749929,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -15385,17 +16030,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.001303
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -15650,11 +16315,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": -2.272794,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -2.258374,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -15706,17 +16371,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -15979,7 +16659,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 11.457359,
+        "presetReferenceGain": 11.45736,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -16041,17 +16721,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.005652
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -16238,17 +16933,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -16383,7 +17088,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 7.337185,
+        "presetReferenceGain": 7.337186,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -16451,17 +17156,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -16586,7 +17301,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 8.398524,
+        "presetReferenceGain": 8.398523,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -16648,17 +17363,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.001243
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -16849,17 +17579,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -16988,7 +17728,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 9.879548,
+        "presetReferenceGain": 9.879547,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -17050,17 +17790,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.003537
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -17251,17 +18006,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -17520,7 +18285,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 11.837205,
+        "presetReferenceGain": 11.837206,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -17582,17 +18347,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -17795,17 +18570,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001353
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -17934,7 +18724,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 10.865588,
+        "presetReferenceGain": 10.865587,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -17996,17 +18786,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -18326,7 +19126,7 @@
         "reverbWetLowFreq": 250,
         "reverbWetLowGain": -4,
         "outputSafety": 1,
-        "presetReferenceGain": 10.715893,
+        "presetReferenceGain": 10.531386,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -18402,8 +19202,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -18420,12 +19220,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -18460,12 +19260,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.026161
         }
       ]
     },
@@ -18668,8 +19488,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -18686,12 +19506,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -18726,12 +19546,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.039518
         }
       ]
     },
@@ -18934,8 +19774,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -18952,12 +19792,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -18992,12 +19832,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.03611
         }
       ]
     },
@@ -19201,8 +20061,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -19219,12 +20079,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -19259,12 +20119,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.055401
         }
       ]
     },
@@ -19391,7 +20271,7 @@
         "reverbWetLowFreq": 250,
         "reverbWetLowGain": -4,
         "outputSafety": 1,
-        "presetReferenceGain": 9.081327,
+        "presetReferenceGain": 9.081328,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -19467,8 +20347,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -19485,12 +20365,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -19525,12 +20405,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.031276
         }
       ]
     },
@@ -19926,8 +20826,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -19944,12 +20844,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -19984,12 +20884,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.033579
         }
       ]
     },
@@ -20116,7 +21036,7 @@
         "reverbWetLowFreq": 250,
         "reverbWetLowGain": -4,
         "outputSafety": 1,
-        "presetReferenceGain": 10.158393,
+        "presetReferenceGain": 10.158392,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -20192,8 +21112,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -20210,12 +21130,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -20250,12 +21170,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.027672
         }
       ]
     },
@@ -20381,7 +21321,7 @@
         "reverbWetLowFreq": 250,
         "reverbWetLowGain": -4,
         "outputSafety": 1,
-        "presetReferenceGain": 9.158018,
+        "presetReferenceGain": 9.158016,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -20457,8 +21397,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -20475,12 +21415,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -20515,12 +21455,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.036417
         }
       ]
     },
@@ -20647,7 +21607,7 @@
         "reverbWetLowFreq": 250,
         "reverbWetLowGain": -4,
         "outputSafety": 1,
-        "presetReferenceGain": 12.508795,
+        "presetReferenceGain": 12.454854,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -20723,8 +21683,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -20741,12 +21701,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -20781,12 +21741,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.035597
         }
       ]
     },
@@ -20913,7 +21893,7 @@
         "reverbWetLowFreq": 250,
         "reverbWetLowGain": -4,
         "outputSafety": 1,
-        "presetReferenceGain": 8.967404,
+        "presetReferenceGain": 8.919811,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -20989,8 +21969,8 @@
       "description": "OPEN / LEAD opens the filter while reducing echo and reverb wet levels; adds a little drive, width and room size. Synth plucks gain sustain; sampled instruments keep their natural decay. Velocity shapes expression.",
       "status": "measured_peak_calibrated",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_revision": "track-ready-080",
@@ -21007,12 +21987,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.084375
+          "depth": -0.121875004842877
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -21047,12 +22027,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.050459
         }
       ]
     },
@@ -21183,7 +22183,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "JP-influenced bass voice. Play your own notes; no sequencer.",
@@ -21231,12 +22235,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -21609,7 +22623,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "JP-influenced bass voice. Play your own notes; no sequencer.",
@@ -21657,12 +22675,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.006244
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -21914,7 +22947,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "JP-influenced bass voice. Play your own notes; no sequencer.",
@@ -21962,12 +22999,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.007039
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -22084,7 +23136,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 6.489839,
+        "presetReferenceGain": 6.48984,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -22096,7 +23148,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "JP-influenced organbass voice. Play your own notes; no sequencer.",
@@ -22144,12 +23200,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -22269,7 +23335,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 4.52791,
+        "presetReferenceGain": 4.527911,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -22281,7 +23347,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "JP-influenced bass voice. Play your own notes; no sequencer.",
@@ -22329,12 +23399,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.03125
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -22576,7 +23661,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 4.040219,
+        "presetReferenceGain": 4.040218,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -22588,7 +23673,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "JP-influenced fmbass voice. Play your own notes; no sequencer.",
@@ -22636,12 +23725,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -23294,7 +24393,7 @@
         "arpOrder": 2,
         "patternGate": 0.7,
         "outputSafety": 1,
-        "presetReferenceGain": 7.191992,
+        "presetReferenceGain": 7.191991,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -23330,12 +24429,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -23370,17 +24469,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.027879
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -23638,7 +24757,7 @@
         "arpOrder": 0,
         "patternGate": 0.42,
         "outputSafety": 1,
-        "presetReferenceGain": 1.032791,
+        "presetReferenceGain": 1.03279,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -23674,12 +24793,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -23714,17 +24833,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.025587
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -23851,7 +24990,7 @@
         "arpOrder": 2,
         "patternGate": 0.32,
         "outputSafety": 1,
-        "presetReferenceGain": 2.520836,
+        "presetReferenceGain": 2.425519,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -23887,12 +25026,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -23927,17 +25066,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.031206
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -24067,7 +25226,7 @@
         "arpOrder": 1,
         "patternGate": 0.8,
         "outputSafety": 1,
-        "presetReferenceGain": 7.450705,
+        "presetReferenceGain": 7.450706,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -24103,12 +25262,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -24143,17 +25302,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.025215
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -24408,11 +25587,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": -2.090004,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -2.087385,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -24464,17 +25643,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -24606,14 +25800,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 7.716499,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 7.722908,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -24662,8 +25856,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -24698,12 +25892,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ]
     },
@@ -24723,7 +25932,7 @@
         "osc1Enabled": 1,
         "osc2Enabled": 1,
         "osc1Gain": 0,
-        "osc2Gain": 0,
+        "osc2Gain": -1.5,
         "osc1Unison": 1,
         "osc2Unison": 1,
         "osc1Width": 0.25,
@@ -24733,7 +25942,7 @@
         "osc2Semitone": 0,
         "osc1Tune": 0,
         "osc2Tune": 0,
-        "mix": 0.13,
+        "mix": 0.22,
         "masterOctave": 0,
         "manualUnison": 1,
         "modernUnison": 1,
@@ -24836,14 +26045,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 5.486337,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 6.176857,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -24892,8 +26101,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -24928,12 +26137,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.001355
         }
       ]
     },
@@ -24951,9 +26180,9 @@
         "wave": 30,
         "osc2Wave": 3,
         "osc1Enabled": 1,
-        "osc2Enabled": 0,
+        "osc2Enabled": 1,
         "osc1Gain": 0,
-        "osc2Gain": 0,
+        "osc2Gain": -2,
         "osc1Unison": 1,
         "osc2Unison": 1,
         "osc1Width": 0,
@@ -24963,7 +26192,7 @@
         "osc2Semitone": 0,
         "osc1Tune": 0,
         "osc2Tune": 0,
-        "mix": 0,
+        "mix": 0.13,
         "masterOctave": 0,
         "manualUnison": 1,
         "modernUnison": 1,
@@ -25056,11 +26285,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": -3.47219,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -2.53313,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -25112,17 +26341,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.001882
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -25138,21 +26387,21 @@
       "settings": {
         "source": 0,
         "wave": 30,
-        "osc2Wave": 3,
+        "osc2Wave": 4,
         "osc1Enabled": 1,
-        "osc2Enabled": 0,
+        "osc2Enabled": 1,
         "osc1Gain": 0,
-        "osc2Gain": 0,
+        "osc2Gain": -1,
         "osc1Unison": 1,
         "osc2Unison": 1,
         "osc1Width": 0,
         "osc2Width": 0,
         "osc1Octave": 0,
-        "osc2Octave": 0,
+        "osc2Octave": -1,
         "osc2Semitone": 0,
         "osc1Tune": 0,
         "osc2Tune": 0,
-        "mix": 0,
+        "mix": 0.105,
         "masterOctave": 0,
         "manualUnison": 1,
         "modernUnison": 1,
@@ -25245,11 +26494,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 10.587453,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 11.350313,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -25301,17 +26550,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -25434,11 +26698,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 7.333172,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 7.3495,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -25490,17 +26754,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -25632,14 +26911,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 17.881291,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 17.879637,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -25688,8 +26967,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -25724,12 +27003,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.004481
         }
       ]
     },
@@ -25862,14 +27161,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 4.137322,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 4.142568,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -25918,8 +27217,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -25954,12 +27253,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ]
     },
@@ -26091,14 +27405,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 18.580785,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 18.584081,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -26147,8 +27461,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -26183,12 +27497,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ]
     },
@@ -26311,11 +27640,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0,
         "outputSafety": 1,
-        "presetReferenceGain": -1.231547,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": -1.225167,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -26367,17 +27696,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": 0.002031
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -26510,14 +27859,14 @@
         "fxOutput8": -1.5,
         "pitchEnvDecay": 0.025,
         "outputSafety": 1,
-        "presetReferenceGain": 5.381567,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 5.378984,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
         "delayWetHighFreq": 6500,
         "delayWetHighGain": -1,
         "labWarmth": 0.16,
@@ -26566,8 +27915,8 @@
       "status": "measured_peak_calibrated",
       "review_revision": "track-ready-080",
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ],
       "review_level_mode": "peak",
@@ -26602,12 +27951,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ]
     },
@@ -26730,11 +28094,11 @@
         "reverbSize": 0.65,
         "oscMelt": 0.035,
         "outputSafety": 1,
-        "presetReferenceGain": 1.863331,
-        "delayWetLowFreq": 230,
-        "delayWetLowGain": -4,
-        "reverbWetLowFreq": 240,
-        "reverbWetLowGain": -4,
+        "presetReferenceGain": 1.859631,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -2.5,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -3,
         "reverbWetMidFreq": 700,
         "reverbWetMidGain": -1.2,
         "reverbWetMidQ": 0.7,
@@ -26786,17 +28150,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.12
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.08
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.3
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.014427
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -26925,7 +28309,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced bass voice. Play your own notes; no sequencer.",
@@ -26973,12 +28361,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.003908
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -27107,7 +28510,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced bass voice. Play your own notes; no sequencer.",
@@ -27155,12 +28562,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.009668
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -27293,7 +28715,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced fmbass voice. Play your own notes; no sequencer.",
@@ -27341,12 +28767,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -27584,7 +29020,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 2.468518,
+        "presetReferenceGain": 2.46852,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "subOctave": 0,
@@ -27601,7 +29037,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced sync voice. Play your own notes; no sequencer.",
@@ -27649,12 +29089,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.003702
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -27700,7 +29155,7 @@
         "osc1WarpAmount": 0,
         "osc2WarpAmount": 0,
         "subEnabled": 1,
-        "subLevel": 0.25,
+        "subLevel": 0.32,
         "noiseLevel": 0,
         "routeA": 1,
         "routeB": 1,
@@ -27767,11 +29222,11 @@
         "gain": 0.4,
         "presetTrim": 18.73148,
         "engineMode": 0,
-        "subOctave": 0,
+        "subOctave": -1,
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 1.378971,
+        "presetReferenceGain": 1.529442,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "eq0Gain": 1.5,
@@ -27784,7 +29239,12 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "echoMix": 0.13,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced ring voice. Play your own notes; no sequencer.",
@@ -27832,12 +29292,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -27966,7 +29436,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced organbass voice. Play your own notes; no sequencer.",
@@ -28014,12 +29488,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -28140,7 +29624,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": -2.192463,
+        "presetReferenceGain": -2.192462,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -28152,7 +29636,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced bass voice. Play your own notes; no sequencer.",
@@ -28200,12 +29688,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.006262
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -28445,7 +29948,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 7.601306,
+        "presetReferenceGain": 7.601305,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -28457,7 +29960,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced fmbass voice. Play your own notes; no sequencer.",
@@ -28505,12 +30012,22 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -28752,7 +30269,7 @@
         "subPan": 0,
         "subWave": 0,
         "outputSafety": 1,
-        "presetReferenceGain": 6.027795,
+        "presetReferenceGain": 6.027797,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -28764,7 +30281,11 @@
         "reverb": 0,
         "delay": 0,
         "fxOutput7": 0,
-        "fxOutput1": 0
+        "fxOutput1": 0,
+        "delayWetLowFreq": 220,
+        "delayWetLowGain": -4,
+        "reverbWetLowFreq": 220,
+        "reverbWetLowGain": -6
       },
       "modulation": [],
       "description": "Nord-influenced bass voice. Play your own notes; no sequencer.",
@@ -28812,12 +30333,27 @@
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.06
+          "depth": 0.04
+        },
+        {
+          "source": 1,
+          "target": "filterDecay",
+          "depth": -0.015
+        },
+        {
+          "source": 1,
+          "target": "filterEnvAmount",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.058588
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "SNAP",
         "BODY"
       ]
     },
@@ -29059,7 +30595,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 10.666489,
+        "presetReferenceGain": 10.666487,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -29112,17 +30648,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -29240,7 +30781,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 13.705231,
+        "presetReferenceGain": 13.705233,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -29293,17 +30834,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -29422,7 +30968,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 6.73649,
+        "presetReferenceGain": 6.736491,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -29475,17 +31021,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -29657,17 +31208,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -29785,7 +31341,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": -3.135722,
+        "presetReferenceGain": -3.135723,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -29838,17 +31394,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.002283
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -30020,17 +31586,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001777
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -30201,17 +31777,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -30453,7 +32034,7 @@
         "reverbSpace": 0.0,
         "reverbSize": 0.280000001192093,
         "reverbDamping": 0.600000023841858,
-        "presetReferenceGain": 7.765665,
+        "presetReferenceGain": 7.765666,
         "reverbWetLowFreq": 180,
         "reverbWetLowGain": -3,
         "reverbWetMidFreq": 650,
@@ -30506,17 +32087,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -30911,7 +32497,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 5.537051,
+        "presetReferenceGain": 5.53705,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -30979,17 +32565,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -31189,17 +32785,32 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.001176
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -31334,7 +32945,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 5.595874,
+        "presetReferenceGain": 5.595876,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -31402,17 +33013,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -31599,17 +33220,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -31797,17 +33428,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -32010,17 +33651,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -32223,17 +33874,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -32368,7 +34029,7 @@
         "dimensionTone": 0.63,
         "dimensionWidth": 1.12,
         "outputSafety": 1,
-        "presetReferenceGain": 5.185265,
+        "presetReferenceGain": 5.185264,
         "reverbWetLowFreq": 260,
         "reverbWetLowGain": -4.5,
         "reverbWetMidFreq": 600,
@@ -32433,17 +34094,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.2
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "attack",
+          "depth": 0.15
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "SWELL",
         "BODY"
       ]
     },
@@ -32570,7 +34241,7 @@
         "arpOrder": 0,
         "patternGate": 0.38,
         "outputSafety": 1,
-        "presetReferenceGain": 4.704111,
+        "presetReferenceGain": 4.704112,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -32606,12 +34277,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -32646,17 +34317,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.064154
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -32783,7 +34474,7 @@
         "arpOrder": 1,
         "patternGate": 0.38,
         "outputSafety": 1,
-        "presetReferenceGain": 1.446732,
+        "presetReferenceGain": 1.328556,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -32819,12 +34510,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -32859,17 +34550,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.030591
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -32995,7 +34706,7 @@
         "arpOrder": 2,
         "patternGate": 0.62,
         "outputSafety": 1,
-        "presetReferenceGain": 0.423543,
+        "presetReferenceGain": 0.363137,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -33031,12 +34742,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -33071,17 +34782,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.034062
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -33207,7 +34938,7 @@
         "arpOrder": 0,
         "patternGate": 0.45,
         "outputSafety": 1,
-        "presetReferenceGain": 4.304408,
+        "presetReferenceGain": 4.304409,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -33243,12 +34974,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -33283,17 +35014,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.025939
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -33419,7 +35170,7 @@
         "arpOrder": 2,
         "patternGate": 0.7,
         "outputSafety": 1,
-        "presetReferenceGain": 3.34117,
+        "presetReferenceGain": 3.296202,
         "delayWetLowFreq": 220,
         "delayWetLowGain": -4,
         "reverbWetLowFreq": 250,
@@ -33455,12 +35206,12 @@
         {
           "source": 0,
           "target": "reverb",
-          "depth": -0.0675
+          "depth": -0.09749999782070518
         },
         {
           "source": 0,
           "target": "echoMix",
-          "depth": -0.049
+          "depth": -0.07700000032782531
         },
         {
           "source": 0,
@@ -33495,17 +35246,37 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "echoMix",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "ampSustain",
+          "depth": 0.48
+        },
+        {
+          "source": 1,
+          "target": "ampDecay",
+          "depth": 0.035
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.08
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.043058
         }
       ],
       "macro_labels": [
-        "TONE",
-        "CONTOUR",
+        "OPEN",
+        "HOLD",
         "BODY"
       ]
     },
@@ -34187,17 +35958,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -34696,7 +36472,7 @@
         {
           "source": 0,
           "target": "cutoff",
-          "depth": 0.471106
+          "depth": -0.142902
         },
         {
           "source": 2,
@@ -34721,17 +36497,27 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
+        },
+        {
+          "source": 0,
+          "target": "presetTrim",
+          "depth": -0.026833
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     },
@@ -35017,17 +36803,22 @@
         {
           "source": 8,
           "target": "reverb",
-          "depth": 0.18
+          "depth": 0.16
         },
         {
           "source": 8,
           "target": "delay",
-          "depth": 0.12
+          "depth": 0.1
+        },
+        {
+          "source": 1,
+          "target": "release",
+          "depth": 0.045
         }
       ],
       "macro_labels": [
         "TONE",
-        "CONTOUR",
+        "TAIL",
         "BODY"
       ]
     }

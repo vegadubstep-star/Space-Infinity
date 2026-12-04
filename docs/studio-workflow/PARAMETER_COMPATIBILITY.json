@@ -1,0 +1,8 @@
+{
+  "baseline_native_version": "0.9.7",
+  "current_native_version": "0.9.8",
+  "parameter_count": 10532,
+  "same_ids_order_defaults_ranges_and_choices": true,
+  "baseline_inventory_sha256": "f8285aebf4b289c0b5ecccda8097475200179d7c066e2b612784e9d756532fa7",
+  "current_inventory_sha256": "8670343719e5c3f2da0078afcd3a47b7255ad4bb98c916f7891fbc44d5009157"
+}

@@ -24,6 +24,17 @@ maximum velocity, three registers, chords for non-bass sounds, and maximum
 performance controls. The complete parameter snapshot and installed file hash
 are recorded. Sample data remain embedded; no external sample folder is needed.
 
+Version 0.9.8 also renders the same repeated/held-note phrase with the Open
+macro at 50% and 100%: four scenes per preset, 1,200 final scenes in total.
+Matched-note preliminary renders guide bounded Open compensation and static
+reference gain, then an independent fresh install is rendered after baking.
+Each final state hash, native host parameter count and performance route is
+recorded and checked against the shipped recipes and bank files. Source PCM,
+wavetable and impulse data are compared byte-for-byte with the prior bank.
+Five high-pass/band-pass Open mappings receive a focused second calibration and
+20 supplemental scenes. Their rechecked rows replace the initial rows in the
+final 1,200-scene dataset; the other 295 preset payload hashes remain unchanged.
+
 Standard gated BS.1770 K-weighted loudness uses 400 ms windows with 75% overlap,
 absolute -70 LUFS gating and relative -10 LU gating. The fixed 48 kHz meter is
 independently checked against FFmpeg's `ebur128` implementation using continuous
@@ -52,8 +63,9 @@ uniqueness. It is not sufficient grounds to delete a useful preset automatically
 ## Reproduction
 
 `SpaceInfinityReview` is a native authoring target in CMake. Its output includes
-both scenes, parameters and source hashes. `scripts/sound-usability/calibrate.py`
-derives static trim proposals from those renders; `bake.py` writes the reviewed
+all requested scenes, parameters and source hashes. `scripts/studio-workflow/calibrate.py`
+derives reference trim and Open compensation from matched-note renders;
+`scripts/sound-usability/bake.py` writes the reviewed
 recipes to bundled resources while retaining factory update hashes. `report.py`
 checks a second fresh installed-bank render against those exact bundled bytes.
 No authoring script writes to a customer's library.
