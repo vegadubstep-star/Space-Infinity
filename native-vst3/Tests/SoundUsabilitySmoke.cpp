@@ -19,6 +19,7 @@ int runSoundUsabilitySmoke(){try{
  require(instrument::body(12).getTypefaceName().containsIgnoreCase("Barlow"),"control font fell back to system UI font");
  require(instrument::heading(12).getTypefaceName().containsIgnoreCase("Condensed"),"heading font fell back to system UI font");
  require(instrument::digital(12).getTypefaceName().containsIgnoreCase("Plex"),"numeric font fell back to system UI font");
+ {SubPanel panel(*p);for(int width:{100,136,180}){panel.setSize(width,82);for(auto* child:panel.getChildren())if(child->isVisible())require(panel.getLocalBounds().contains(child->getBounds()),"compact sub controls escape their panel");}}
  // The compact hardware skin and new editing paths must reach the same host
  // parameters, including callbacks that enable timed envelopes and glide.
  require(presetsearch::matches("Warm_Roller Bass Orbital Audio","bass warm"),"unordered search words fail");

@@ -1,0 +1,127 @@
+Infinity 100-improvement pass — native validation, 4 December 2026
+
+The full matrix initially passed 28/31. The browser teardown dependency was fixed; two existing curve tests were updated for deliberate Alt-wheel editing. All three failing checks and two affected UI/usability checks then passed. Audio regressions were not repeated for these final presentation/test changes.
+
+Original 17 DSP/rack/preset file hashes and adapted convolver hash verified unchanged.
+
+FULL MATRIX BEFORE FOLLOW-UP FIXES
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start 30: SpaceInfinityAirwavePad
+      Start  4: SpaceInfinityInstalledBank
+ 1/31 Test  #4: SpaceInfinityInstalledBank .........   Passed  129.56 sec
+      Start 10: SpaceInfinityBassVoicing
+ 2/31 Test #10: SpaceInfinityBassVoicing ...........   Passed   57.15 sec
+      Start  6: SpaceInfinityHeritageBank
+ 3/31 Test  #6: SpaceInfinityHeritageBank ..........   Passed   64.28 sec
+      Start 28: SpaceInfinityGrooveBank
+ 4/31 Test #30: SpaceInfinityAirwavePad ............   Passed  275.47 sec
+      Start 16: SpaceInfinityPresetManagement
+ 5/31 Test #28: SpaceInfinityGrooveBank ............   Passed   24.96 sec
+      Start  5: SpaceInfinitySamplerHybrid
+ 6/31 Test #16: SpaceInfinityPresetManagement ......***Exception: SegFault 25.27 sec
+
+      Start  2: SpaceInfinitySpaceStack
+ 7/31 Test  #5: SpaceInfinitySamplerHybrid .........   Passed   31.43 sec
+      Start 11: SpaceInfinityAcidDrive
+ 8/31 Test  #2: SpaceInfinitySpaceStack ............   Passed    8.52 sec
+      Start 18: SpaceInfinityAnalogueExpansion
+ 9/31 Test #11: SpaceInfinityAcidDrive .............   Passed    9.54 sec
+      Start 12: SpaceInfinityCreativeWorkflow
+10/31 Test #18: SpaceInfinityAnalogueExpansion .....   Passed   18.97 sec
+      Start 29: SpaceInfinityLeads
+11/31 Test #12: SpaceInfinityCreativeWorkflow ......   Passed   14.19 sec
+      Start 21: SpaceInfinityChorusMelt
+12/31 Test #29: SpaceInfinityLeads .................   Passed   10.44 sec
+      Start  9: SpaceInfinitySoundCharacter
+13/31 Test #21: SpaceInfinityChorusMelt ............   Passed   12.07 sec
+      Start 23: SpaceInfinityNoiseModes
+14/31 Test  #9: SpaceInfinitySoundCharacter ........   Passed    6.90 sec
+      Start 26: SpaceInfinityWorkflow
+15/31 Test #26: SpaceInfinityWorkflow ..............   Passed    9.18 sec
+      Start 13: SpaceInfinityUsability
+16/31 Test #23: SpaceInfinityNoiseModes ............   Passed   14.20 sec
+      Start  8: SpaceInfinityLushBank
+17/31 Test  #8: SpaceInfinityLushBank ..............   Passed    4.02 sec
+      Start 25: SpaceInfinityRhythmWorkflow
+18/31 Test #13: SpaceInfinityUsability .............   Passed    6.74 sec
+      Start  3: SpaceInfinitySoundUsability
+19/31 Test #25: SpaceInfinityRhythmWorkflow ........***Failed    2.32 sec
+Rhythm workflow failure: bend segment with mouse wheel
+
+      Start 24: SpaceInfinityDualLFO
+20/31 Test #24: SpaceInfinityDualLFO ...............***Failed    0.98 sec
+Dual LFO failure: LFO segment bend
+
+      Start 20: SpaceInfinityPitchTravel
+21/31 Test  #3: SpaceInfinitySoundUsability ........   Passed    5.82 sec
+      Start 19: SpaceInfinityOscillatorWorkflow
+22/31 Test #20: SpaceInfinityPitchTravel ...........   Passed    4.58 sec
+      Start 17: SpaceInfinityExtendedSmoke
+23/31 Test #19: SpaceInfinityOscillatorWorkflow ....   Passed    3.00 sec
+      Start 27: SpaceInfinityStudioSmoke
+24/31 Test #17: SpaceInfinityExtendedSmoke .........   Passed    3.01 sec
+      Start 22: SpaceInfinityModulationWorkflow
+25/31 Test #27: SpaceInfinityStudioSmoke ...........   Passed    4.09 sec
+      Start  1: SpaceInfinityCharacterFilterCore
+26/31 Test  #1: SpaceInfinityCharacterFilterCore ...   Passed    0.33 sec
+      Start 31: SpaceInfinityAnalogueProbe
+27/31 Test #31: SpaceInfinityAnalogueProbe .........   Passed    0.07 sec
+      Start  7: SpaceInfinityExtendedCore
+28/31 Test  #7: SpaceInfinityExtendedCore ..........   Passed    0.00 sec
+29/31 Test #22: SpaceInfinityModulationWorkflow ....   Passed    3.84 sec
+      Start 14: SpaceInfinitySmoke
+30/31 Test #14: SpaceInfinitySmoke .................   Passed   73.34 sec
+      Start 15: SpaceInfinityHardwareUI
+31/31 Test #15: SpaceInfinityHardwareUI ............   Passed    4.89 sec
+
+90% tests passed, 3 tests failed out of 31
+
+Total Test time (real) = 454.38 sec
+
+The following tests FAILED:
+	 16 - SpaceInfinityPresetManagement (SEGFAULT)
+	 24 - SpaceInfinityDualLFO (Failed)
+	 25 - SpaceInfinityRhythmWorkflow (Failed)
+Errors while running CTest
+
+TARGETED FOLLOW-UP AFTER FIXES
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 16: SpaceInfinityPresetManagement
+    Start 24: SpaceInfinityDualLFO
+1/5 Test #24: SpaceInfinityDualLFO .............   Passed    8.87 sec
+    Start 25: SpaceInfinityRhythmWorkflow
+2/5 Test #25: SpaceInfinityRhythmWorkflow ......   Passed   11.42 sec
+    Start  3: SpaceInfinitySoundUsability
+3/5 Test  #3: SpaceInfinitySoundUsability ......   Passed    9.40 sec
+4/5 Test #16: SpaceInfinityPresetManagement ....   Passed   48.93 sec
+    Start 15: SpaceInfinityHardwareUI
+5/5 Test #15: SpaceInfinityHardwareUI ..........   Passed    8.75 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  57.69 sec
+
+DIRECT ORIGINAL-SOURCE VERIFICATION AND CURRENT FX SCREENSHOTS
+Preserved 1248 legacy mappings; added 9284 original suite parameters
+Filter: max delta 0.0000000000; energy 357.0467
+Chorus: max delta 0.0000000000; energy 352.1485
+Convolve: max delta 0.0000000000; energy 306.2366
+Distortion: max delta 0.0000000000; energy 732.5460
+Flux / Space: max delta 0.0000000000; energy 237.4122
+Utility: max delta 0.0000000000; energy 400.5190
+Parametric EQ: max delta 0.0000000000; energy 400.5190
+Multiband Advanced: max delta 0.0000000000; energy 343.6861
+Multiband: max delta 0.0000000000; energy 380.4110
+Delay: max delta 0.0000000000; energy 269.6969
+Reverb: max delta 0.0000000000; energy 275.4449
+Phaser: max delta 0.0000000000; energy 444.7009
+Flanger: max delta 0.0000000000; energy 584.2054
+Enhancer: max delta 0.0000000000; energy 455.6918
+Trance Gate: max delta 0.0000000000; energy 199.8110
+All 15 original effect paths verified; largest sample delta 0.0000000000
+Original undo/redo, module snapshots, A/B, inactive-chain recall, embedded IR and workspace verified
+PASS: direct source audio, host parameters, duplicate/reorder/remove, 16 slots, factory chain, session recall, legacy reset, latency and embedded editor
+
+FINAL LINUX VST3 BUILD
+Built successfully after the follow-up fixes.
+SHA256 f1196d1170a183267fe145ddb9d612c9f73c00b5e8d1ec9f8eb3f9c870b9b538

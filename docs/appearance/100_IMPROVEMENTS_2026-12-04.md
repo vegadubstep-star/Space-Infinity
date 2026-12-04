@@ -125,3 +125,9 @@ Implementation record. Entries include individual panel corrections and musical 
 - Move Orbital Trance to the header centre, to the right of Source and before presets, with responsive spacing.
 - Remove SpaceStack logos from the embedded FX rack, keeping its actual effects and controls.
 - Bundle Barlow Condensed SemiBold headings, Barlow control labels and IBM Plex Mono values across native and embedded FX views.
+
+## Verification follow-up
+
+- Keep the compact sub controls inside their panel at 100, 136 and 180 logical pixels.
+- Cache the browser preference path and detach its list model before teardown, avoiding a processor-lifetime dependency while saving UI preferences.
+- Update curve editing regressions to verify ordinary scrolling leaves bends unchanged and Alt-wheel edits them.

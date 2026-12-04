@@ -316,6 +316,14 @@ public:
     void itemDropped(const SourceDetails& details)override{if(level.isInterestedInDragSource(details)){p.state.getParameter("subEnabled")->setValueNotifyingHost(1);level.itemDropped(details);}}
     void resized()override{
         const int side=getWidth()-124;
+        if(getHeight()>70&&getHeight()<110&&getWidth()<160){
+            const int cell=juce::jmax(18,(getWidth()-54)/2);
+            on.setBounds(4,0,40,22);wave.setBounds(48,0,getWidth()-52,22);
+            label.setText("OCT",juce::dontSendNotification);label.setBounds(4,24,44,11);
+            octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,20,22);octave.setBounds(4,43,44,23);
+            pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,cell-2,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,cell-2,12);
+            pan.setBounds(50,34,cell,48);level.setBounds(50+cell,34,cell,48);return;
+        }
         if(getHeight()>70&&getHeight()<110&&getWidth()>=160){
             const int cell=(getWidth()-8)/3;on.setBounds(4,0,44,22);wave.setBounds(50,0,getWidth()-54,22);label.setText("OCTAVE",juce::dontSendNotification);label.setBounds(4,24,cell-2,11);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,24,22);octave.setBounds(4,43,cell-4,23);pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);pan.setBounds(4+cell,34,cell-2,48);level.setBounds(4+cell*2,34,cell-2,48);return;
         }
@@ -326,7 +334,7 @@ public:
         }
         on.setBounds(4,0,70,20);wave.setBounds(4,23,getWidth()-8,21);const bool narrow=getWidth()<120;label.setText(narrow?"OCT":"OCTAVE",juce::dontSendNotification);label.setBounds(4,47,narrow?24:48,18);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,narrow?24:34,22);octave.setBounds(narrow?32:getWidth()-72,45,narrow?getWidth()-36:68,23);pan.setBounds(3,81,getWidth()/2-4,48);level.setBounds(getWidth()/2,81,getWidth()/2-3,48);
     }
-    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffdbd6df));if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
+    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffdbd6df));if(getHeight()>70&&getHeight()<110&&getWidth()<160){const int cell=juce::jmax(18,(getWidth()-54)/2);g.drawText("PAN",50,24,cell,11,juce::Justification::centred);g.drawText("LEVEL",50+cell,24,cell,11,juce::Justification::centred);}else if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
 
 };
 class MasterReadout:public juce::Component,public juce::SettableTooltipClient {
