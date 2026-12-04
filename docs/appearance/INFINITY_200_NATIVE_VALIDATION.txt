@@ -1,0 +1,115 @@
+Infinity second 100-improvement pass — native validation, 4 December 2026
+Source code commit: d3a74b97ccd40b7a9d63542fd30542c2af512a51
+Linux Release / JUCE 8.0.7
+
+Full regression suite (single coherent binary):
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start 31: SpaceInfinityAirwavePad
+      Start  5: SpaceInfinityInstalledBank
+ 1/32 Test  #5: SpaceInfinityInstalledBank .........   Passed  138.51 sec
+      Start  7: SpaceInfinityHeritageBank
+ 2/32 Test  #7: SpaceInfinityHeritageBank ..........   Passed   63.44 sec
+      Start 11: SpaceInfinityBassVoicing
+ 3/32 Test #11: SpaceInfinityBassVoicing ...........   Passed   38.70 sec
+      Start 29: SpaceInfinityGrooveBank
+ 4/32 Test #29: SpaceInfinityGrooveBank ............   Passed   23.98 sec
+      Start 17: SpaceInfinityPresetManagement
+ 5/32 Test #31: SpaceInfinityAirwavePad ............   Passed  284.05 sec
+      Start  6: SpaceInfinitySamplerHybrid
+ 6/32 Test #17: SpaceInfinityPresetManagement ......   Passed   21.91 sec
+      Start  2: SpaceInfinitySpaceStack
+ 7/32 Test  #2: SpaceInfinitySpaceStack ............   Passed    6.90 sec
+      Start 19: SpaceInfinityAnalogueExpansion
+ 8/32 Test #19: SpaceInfinityAnalogueExpansion .....   Passed   18.73 sec
+      Start 13: SpaceInfinityCreativeWorkflow
+ 9/32 Test  #6: SpaceInfinitySamplerHybrid .........   Passed   29.04 sec
+      Start 12: SpaceInfinityAcidDrive
+10/32 Test #12: SpaceInfinityAcidDrive .............   Passed   10.42 sec
+      Start 30: SpaceInfinityLeads
+11/32 Test #13: SpaceInfinityCreativeWorkflow ......   Passed   14.19 sec
+      Start 22: SpaceInfinityChorusMelt
+12/32 Test #30: SpaceInfinityLeads .................   Passed   11.72 sec
+      Start 10: SpaceInfinitySoundCharacter
+13/32 Test #22: SpaceInfinityChorusMelt ............   Passed   12.74 sec
+      Start 24: SpaceInfinityNoiseModes
+14/32 Test #10: SpaceInfinitySoundCharacter ........   Passed    7.57 sec
+      Start  4: SpaceInfinitySoundUsability
+15/32 Test  #4: SpaceInfinitySoundUsability ........   Passed    6.49 sec
+      Start 27: SpaceInfinityWorkflow
+16/32 Test #24: SpaceInfinityNoiseModes ............   Passed   12.70 sec
+      Start 26: SpaceInfinityRhythmWorkflow
+17/32 Test #27: SpaceInfinityWorkflow ..............   Passed    7.47 sec
+      Start 25: SpaceInfinityDualLFO
+18/32 Test #26: SpaceInfinityRhythmWorkflow ........   Passed    6.13 sec
+      Start 14: SpaceInfinityUsability
+19/32 Test #25: SpaceInfinityDualLFO ...............   Passed    3.54 sec
+      Start  9: SpaceInfinityLushBank
+20/32 Test #14: SpaceInfinityUsability .............   Passed    6.06 sec
+      Start 21: SpaceInfinityPitchTravel
+21/32 Test  #9: SpaceInfinityLushBank ..............   Passed    3.94 sec
+      Start 20: SpaceInfinityOscillatorWorkflow
+22/32 Test #20: SpaceInfinityOscillatorWorkflow ....   Passed    3.09 sec
+      Start 18: SpaceInfinityExtendedSmoke
+23/32 Test #21: SpaceInfinityPitchTravel ...........   Passed    4.77 sec
+      Start 28: SpaceInfinityStudioSmoke
+24/32 Test #18: SpaceInfinityExtendedSmoke .........   Passed    2.98 sec
+      Start 23: SpaceInfinityModulationWorkflow
+25/32 Test #28: SpaceInfinityStudioSmoke ...........   Passed    3.73 sec
+      Start  1: SpaceInfinityCharacterFilterCore
+26/32 Test  #1: SpaceInfinityCharacterFilterCore ...   Passed    0.25 sec
+      Start 32: SpaceInfinityAnalogueProbe
+27/32 Test #32: SpaceInfinityAnalogueProbe .........   Passed    0.04 sec
+      Start  8: SpaceInfinityExtendedCore
+28/32 Test  #8: SpaceInfinityExtendedCore ..........   Passed    0.00 sec
+      Start  3: SpaceInfinitySecondPass
+29/32 Test #23: SpaceInfinityModulationWorkflow ....   Passed    3.19 sec
+30/32 Test  #3: SpaceInfinitySecondPass ............   Passed    2.34 sec
+      Start 15: SpaceInfinitySmoke
+31/32 Test #15: SpaceInfinitySmoke .................   Passed   59.84 sec
+      Start 16: SpaceInfinityHardwareUI
+32/32 Test #16: SpaceInfinityHardwareUI ............   Passed    5.01 sec
+
+100% tests passed out of 32
+
+Total Test time (real) = 440.03 sec
+
+Source-preserving SpaceStack integration and screenshot check:
+Preserved 1248 legacy mappings; added 9284 original suite parameters
+Filter: max delta 0.0000000000; energy 357.0467
+Chorus: max delta 0.0000000000; energy 352.1485
+Convolve: max delta 0.0000000000; energy 306.2366
+Distortion: max delta 0.0000000000; energy 732.5460
+Flux / Space: max delta 0.0000000000; energy 237.4122
+Utility: max delta 0.0000000000; energy 400.5190
+Parametric EQ: max delta 0.0000000000; energy 400.5190
+Multiband Advanced: max delta 0.0000000000; energy 343.6861
+Multiband: max delta 0.0000000000; energy 380.4110
+Delay: max delta 0.0000000000; energy 269.6969
+Reverb: max delta 0.0000000000; energy 275.4449
+Phaser: max delta 0.0000000000; energy 444.7009
+Flanger: max delta 0.0000000000; energy 584.2054
+Enhancer: max delta 0.0000000000; energy 455.6918
+Trance Gate: max delta 0.0000000000; energy 199.8110
+All 15 original effect paths verified; largest sample delta 0.0000000000
+Original undo/redo, module snapshots, A/B, inactive-chain recall, embedded IR and workspace verified
+PASS: direct source audio, host parameters, duplicate/reorder/remove, 16 slots, factory chain, session recall, legacy reset, latency and embedded editor
+
+Section previews:
+Captured section pictures into /workspace/Infinity-200-Review
+
+Native VST3 build:
+[ 95%] Linking CXX shared module "SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so"
+removing moduleinfo.json
+creating /workspace/work/native-design/native-vst3/build-linux/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target SpaceInfinity_VST3
+
+Preset edits importer:
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK
+
+All 17 recorded original SpaceStack DSP/rack hashes verified unchanged.
+Historical 0.9.5 installer verification also passed with the updated wrapper checker.
+Windows preview verification is recorded separately by workflow 47329471336.

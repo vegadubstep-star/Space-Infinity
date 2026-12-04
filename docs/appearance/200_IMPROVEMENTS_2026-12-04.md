@@ -129,3 +129,12 @@ Implementation checklist; validation is recorded separately. New tools use graph
 - Offer 5/10/25 ms loop crossfade starts that enable looping.
 - Distinguish stereo cancellation from silence in the mono scope view.
 - Validate bundled font identity without platform-specific family-name assumptions.
+
+## Finding the new tools
+
+- **Sample waveform:** right-click for onset/zero-crossing trim, loop fades and history. Alt-wheel zooms; middle-drag pans. S/E chooses IN/OUT, then arrows move the handle one sample frame (Shift: ten). Ctrl/Cmd-Z undoes a sample edit.
+- **Live output:** right-click for channel views, display magnification, freeze and time windows. Space freezes only the picture; sound keeps playing. Magnification does not raise output gain.
+- **Amp/filter envelope graph:** right-click for copy/paste with contours, undo/redo, stage resets, half/double time and tempo-based decay/release.
+- **Filter response:** left/right arrows change cutoff by semitones; up/down changes resonance. Hold Shift for finer steps. Right-click to copy/paste a tone or reset cutoff/resonance.
+- **Preset browser:** VIEW selects origin/recent filters and display sorting. The bottom arrows and Alt-left/right navigate only the current results. Search examples: `type:bass -tag:acid`, `creator:Orbital`, `name:"choir stab" | tag:choir`. Sorting the view does not rearrange the saved bank.
+- **Sustain:** CC64 now holds oscillator and sample voices, including mono/legato. Pedal-up releases notes no longer held on the keyboard.
