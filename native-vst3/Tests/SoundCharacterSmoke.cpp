@@ -22,6 +22,29 @@ int runSoundCharacterSmoke(){try{
 #if JUCE_WINDOWS
  ULONG guarantee=65536;SetThreadStackGuarantee(&guarantee);SetUnhandledExceptionFilter(reportWindowsException);
 #endif
+ // Measure unwanted non-harmonic energy in the actual single-voice
+ // stereo difference signal, after host-rate downsampling.
+ auto widthProbe=std::make_unique<SpaceInfinityProcessor>();
+ const auto widthAliases=[&](int shape,bool corrected,bool manual){
+     clean(*widthProbe);set(*widthProbe,"manualUnison",manual?1.f:0.f);set(*widthProbe,"cleanVCO",corrected?1.f:0.f);set(*widthProbe,"wave",float(shape));
+     set(*widthProbe,"osc1Width",1);set(*widthProbe,"routeA",0);set(*widthProbe,"drive",0);set(*widthProbe,"detune",0);
+     set(*widthProbe,"wavetableScan",0);widthProbe->prepareToPlay(48000,128);
+     std::array<float,16384> fftData{};int sample=0;
+     for(int block=0;block<160;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;
+         if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,105,.8f),0);
+         widthProbe->processBlock(audio,midi);
+         if(block>=96)for(int n=0;n<128;++n){const float phase=float(sample)/8191;
+             fftData[size_t(sample++)]=(audio.getSample(0,n)-audio.getSample(1,n))*(.5f-.5f*std::cos(phase*juce::MathConstants<float>::twoPi));}
+     }
+     juce::dsp::FFT fft(13);fft.performFrequencyOnlyForwardTransform(fftData.data());double unwanted=0,total=0;
+     for(int bin=8;bin<4096;++bin){const double hz=bin*48000.0/8192,nearest=std::round(hz/3520)*3520;
+         const double power=double(fftData[size_t(bin)])*fftData[size_t(bin)];total+=power;if(std::abs(hz-nearest)>40)unwanted+=power;}
+     need(total>1.e-6,"single-voice width is silent");return unwanted/total;
+ };
+ for(bool manual:{false,true})for(int shape:{0,1}){const double raw=widthAliases(shape,false,manual),cleaned=widthAliases(shape,true,manual);
+     std::cout<<"Stereo width alias fraction manual "<<manual<<" shape "<<shape<<": "<<raw<<" -> "<<cleaned<<std::endl;
+     need(cleaned<raw*.65,"single-voice Width reintroduces oscillator aliasing");}
+ widthProbe.reset();
  std::cout<<"Sound character: filter renders"<<std::endl;
  auto p=std::make_unique<SpaceInfinityProcessor>();clean(*p);set(*p,"cutoff",1000);set(*p,"res",.8f);double previous=0;
  for(int mode=7;mode<15;++mode){set(*p,"characterFilterMode",float(mode-6));need(p->filterSelection()==mode,"extended filter selection");const auto audio=render(*p,80);double energy=0;for(auto x:audio)energy+=x*x;need(energy>1.e-7,"new filter is silent in actual synth");previous+=energy;}

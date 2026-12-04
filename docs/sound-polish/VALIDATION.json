@@ -1,0 +1,332 @@
+{
+  "status": "local_passed",
+  "scope": "Existing control arrangement and single-voice oscillator Width; no added host parameters or synthesis/effect modules.",
+  "baseline_source": "20e5fe3",
+  "new_full_bank_audit": false,
+  "native_regressions": 33,
+  "final_layout_focused_regressions": 5,
+  "affected_factory_presets": 31,
+  "fresh_native_scenes": 124,
+  "host_parameters": 10532,
+  "maximum_true_peak_4x": 0.932859480381012,
+  "oscillator_alias_probe": [
+    {
+      "manual_unison": false,
+      "shape": "Saw",
+      "uncorrected_fraction": 0.0231538,
+      "corrected_fraction": 0.000723861,
+      "reduction_percent": 96.87368380136306
+    },
+    {
+      "manual_unison": false,
+      "shape": "Pulse",
+      "uncorrected_fraction": 0.0193776,
+      "corrected_fraction": 0.000929366,
+      "reduction_percent": 95.20391586161341
+    },
+    {
+      "manual_unison": true,
+      "shape": "Saw",
+      "uncorrected_fraction": 0.0231538,
+      "corrected_fraction": 0.000723861,
+      "reduction_percent": 96.87368380136306
+    },
+    {
+      "manual_unison": true,
+      "shape": "Pulse",
+      "uncorrected_fraction": 0.0193776,
+      "corrected_fraction": 0.000929366,
+      "reduction_percent": 95.20391586161341
+    }
+  ],
+  "preset_comparisons": [
+    {
+      "key": "F1045",
+      "name": "Desert Blade",
+      "old_active_level_db": -17.999998413052214,
+      "new_active_level_db": -17.63286173701358,
+      "default_level_difference_db": 0.3671366760386334,
+      "maximum_true_peak_4x": 0.358927011489868,
+      "open_full_relative_to_default_db": -0.03259559094151143
+    },
+    {
+      "key": "F1046",
+      "name": "Reptile Signal",
+      "old_active_level_db": -17.999999602148904,
+      "new_active_level_db": -18.231391984027,
+      "default_level_difference_db": -0.23139238187809497,
+      "maximum_true_peak_4x": 0.394019067287445,
+      "open_full_relative_to_default_db": -0.021770911291145723
+    },
+    {
+      "key": "F1051",
+      "name": "Orbital Steel",
+      "old_active_level_db": -17.9999996412021,
+      "new_active_level_db": -17.969074823716536,
+      "default_level_difference_db": 0.030924817485562528,
+      "maximum_true_peak_4x": 0.345158636569977,
+      "open_full_relative_to_default_db": -0.008656878832269399
+    },
+    {
+      "key": "F1063",
+      "name": "Metronomic Edge",
+      "old_active_level_db": -17.999998101636333,
+      "new_active_level_db": -17.927361898105683,
+      "default_level_difference_db": 0.07263620353064937,
+      "maximum_true_peak_4x": 0.344550162553787,
+      "open_full_relative_to_default_db": -0.00588605420325905
+    },
+    {
+      "key": "F1066",
+      "name": "Glass Meridian",
+      "old_active_level_db": -18.000000005251085,
+      "new_active_level_db": -17.80692865034083,
+      "default_level_difference_db": 0.19307135491025562,
+      "maximum_true_peak_4x": 0.930885672569275,
+      "open_full_relative_to_default_db": -0.050137052262808623
+    },
+    {
+      "key": "F1067",
+      "name": "Pearl Harbour",
+      "old_active_level_db": -17.99999849185091,
+      "new_active_level_db": -17.939213726523047,
+      "default_level_difference_db": 0.060784765327863255,
+      "maximum_true_peak_4x": 0.929996311664581,
+      "open_full_relative_to_default_db": 0.00896571359210796
+    },
+    {
+      "key": "F1072",
+      "name": "Neon Compass",
+      "old_active_level_db": -18.816327530352734,
+      "new_active_level_db": -18.69567034742702,
+      "default_level_difference_db": 0.12065718292571503,
+      "maximum_true_peak_4x": 0.931218862533569,
+      "open_full_relative_to_default_db": 0.1111476271448808
+    },
+    {
+      "key": "F1074",
+      "name": "Vowel Snow",
+      "old_active_level_db": -17.999998336092816,
+      "new_active_level_db": -17.61279532264075,
+      "default_level_difference_db": 0.38720301345206565,
+      "maximum_true_peak_4x": 0.930320680141449,
+      "open_full_relative_to_default_db": 0.05485730863675897
+    },
+    {
+      "key": "F1075",
+      "name": "Needle Arc",
+      "old_active_level_db": -17.999999194867346,
+      "new_active_level_db": -17.738440881592386,
+      "default_level_difference_db": 0.2615583132749606,
+      "maximum_true_peak_4x": 0.930498421192169,
+      "open_full_relative_to_default_db": 0.062112166429862725
+    },
+    {
+      "key": "F1076",
+      "name": "Twilight Meow",
+      "old_active_level_db": -17.99999853789531,
+      "new_active_level_db": -17.83202389493972,
+      "default_level_difference_db": 0.1679746429555884,
+      "maximum_true_peak_4x": 0.931830942630768,
+      "open_full_relative_to_default_db": -0.019057180589605593
+    },
+    {
+      "key": "F1077",
+      "name": "Nineties Drawbar",
+      "old_active_level_db": -18.000000496505,
+      "new_active_level_db": -17.780761440535343,
+      "default_level_difference_db": 0.21923905596965554,
+      "maximum_true_peak_4x": 0.931879639625549,
+      "open_full_relative_to_default_db": 0.05351757048975614
+    },
+    {
+      "key": "F1078",
+      "name": "Quartz Horizon",
+      "old_active_level_db": -18.00000191254415,
+      "new_active_level_db": -17.877609384669267,
+      "default_level_difference_db": 0.12239252787488297,
+      "maximum_true_peak_4x": 0.931080222129822,
+      "open_full_relative_to_default_db": -0.015473721044998001
+    },
+    {
+      "key": "F1079",
+      "name": "Ribbon Pulse",
+      "old_active_level_db": -17.999997142811768,
+      "new_active_level_db": -18.045262706175883,
+      "default_level_difference_db": -0.045265563364115025,
+      "maximum_true_peak_4x": 0.931566655635834,
+      "open_full_relative_to_default_db": 0.012071392148872206
+    },
+    {
+      "key": "F1080",
+      "name": "Ice Drops",
+      "old_active_level_db": -17.999997218673958,
+      "new_active_level_db": -17.520555478083825,
+      "default_level_difference_db": 0.4794417405901328,
+      "maximum_true_peak_4x": 0.931401610374451,
+      "open_full_relative_to_default_db": 0.02249495873003937
+    },
+    {
+      "key": "F1082",
+      "name": "Prism Fold",
+      "old_active_level_db": -17.99999749887642,
+      "new_active_level_db": -17.78972277361646,
+      "default_level_difference_db": 0.2102747252599606,
+      "maximum_true_peak_4x": 0.93168842792511,
+      "open_full_relative_to_default_db": 0.007122071612908343
+    },
+    {
+      "key": "F1085",
+      "name": "Crystal Relay",
+      "old_active_level_db": -18.39115407344862,
+      "new_active_level_db": -18.315159562523466,
+      "default_level_difference_db": 0.07599451092515608,
+      "maximum_true_peak_4x": 0.93147200345993,
+      "open_full_relative_to_default_db": 0.03027539827853687
+    },
+    {
+      "key": "F1122",
+      "name": "Polar Cascade",
+      "old_active_level_db": -19.366633861200746,
+      "new_active_level_db": -19.29927904272299,
+      "default_level_difference_db": 0.0673548184777566,
+      "maximum_true_peak_4x": 0.931585192680359,
+      "open_full_relative_to_default_db": 0.027860586990541947
+    },
+    {
+      "key": "F1124",
+      "name": "Glass Triplets",
+      "old_active_level_db": -17.999999168721413,
+      "new_active_level_db": -17.94755373308798,
+      "default_level_difference_db": 0.052445435633433846,
+      "maximum_true_peak_4x": 0.930218040943146,
+      "open_full_relative_to_default_db": -0.012129031096026921
+    },
+    {
+      "key": "F1129",
+      "name": "Prism Random",
+      "old_active_level_db": -17.999996825770587,
+      "new_active_level_db": -17.98987769573889,
+      "default_level_difference_db": 0.010119130031696955,
+      "maximum_true_peak_4x": 0.930302560329437,
+      "open_full_relative_to_default_db": 0.019944173127502296
+    },
+    {
+      "key": "F1132",
+      "name": "Reptile Circuit",
+      "old_active_level_db": -18.59711666016596,
+      "new_active_level_db": -18.583212053799887,
+      "default_level_difference_db": 0.013904606366072159,
+      "maximum_true_peak_4x": 0.928042113780975,
+      "open_full_relative_to_default_db": 0.008066119046834075
+    },
+    {
+      "key": "F1133",
+      "name": "Yellow Sequence",
+      "old_active_level_db": -17.999996872530257,
+      "new_active_level_db": -17.972116527425147,
+      "default_level_difference_db": 0.027880345105110393,
+      "maximum_true_peak_4x": 0.926218152046204,
+      "open_full_relative_to_default_db": -0.0015717116752078653
+    },
+    {
+      "key": "F1134",
+      "name": "Lunar Pizzicato",
+      "old_active_level_db": -18.00000301313057,
+      "new_active_level_db": -19.005504025138112,
+      "default_level_difference_db": -1.0055010120075423,
+      "maximum_true_peak_4x": 0.932859480381012,
+      "open_full_relative_to_default_db": 0.5062948900410547
+    },
+    {
+      "key": "F1135",
+      "name": "Liquid Voltage",
+      "old_active_level_db": -17.999999234554,
+      "new_active_level_db": -17.83380012806981,
+      "default_level_difference_db": 0.16619910648418923,
+      "maximum_true_peak_4x": 0.929059445858002,
+      "open_full_relative_to_default_db": -0.18052003250734927
+    },
+    {
+      "key": "F1136",
+      "name": "Foundry Pulse",
+      "old_active_level_db": -17.999998457101526,
+      "new_active_level_db": -17.716289672874982,
+      "default_level_difference_db": 0.283708784226544,
+      "maximum_true_peak_4x": 0.822938203811646,
+      "open_full_relative_to_default_db": 0.10112705176238279
+    },
+    {
+      "key": "F1137",
+      "name": "Emerald Relay",
+      "old_active_level_db": -17.999999533331746,
+      "new_active_level_db": -17.939975497777642,
+      "default_level_difference_db": 0.06002403555410396,
+      "maximum_true_peak_4x": 0.728502750396729,
+      "open_full_relative_to_default_db": 0.014760251008855363
+    },
+    {
+      "key": "F1138",
+      "name": "Night Train",
+      "old_active_level_db": -17.999999402614296,
+      "new_active_level_db": -17.846874758707624,
+      "default_level_difference_db": 0.15312464390667202,
+      "maximum_true_peak_4x": 0.930393874645233,
+      "open_full_relative_to_default_db": 0.007878362632041558
+    },
+    {
+      "key": "F1139",
+      "name": "Velvet Clockwork",
+      "old_active_level_db": -18.12939378891523,
+      "new_active_level_db": -18.09341855972185,
+      "default_level_difference_db": 0.03597522919337948,
+      "maximum_true_peak_4x": 0.929991006851196,
+      "open_full_relative_to_default_db": 0.023321836554799802
+    },
+    {
+      "key": "Uuser_heritage200_H104",
+      "name": "Fifth Atmosphere",
+      "old_active_level_db": -18.00000185820475,
+      "new_active_level_db": -16.551499500268886,
+      "default_level_difference_db": 1.4485023579358653,
+      "maximum_true_peak_4x": 0.929931342601776,
+      "open_full_relative_to_default_db": 0.04819288077921868
+    },
+    {
+      "key": "Uuser_heritage200_H114",
+      "name": "Copper String",
+      "old_active_level_db": -17.999998331582535,
+      "new_active_level_db": -17.78329167652539,
+      "default_level_difference_db": 0.21670665505714481,
+      "maximum_true_peak_4x": 0.931478321552277,
+      "open_full_relative_to_default_db": -0.058433713596009795
+    },
+    {
+      "key": "Uuser_heritage200_H143",
+      "name": "Metal Fjord",
+      "old_active_level_db": -17.99999941393937,
+      "new_active_level_db": -17.896714180692875,
+      "default_level_difference_db": 0.10328523324649552,
+      "maximum_true_peak_4x": 0.478188931941986,
+      "open_full_relative_to_default_db": -0.00029858516969838433
+    },
+    {
+      "key": "Uuser_heritage200_H148",
+      "name": "Hollow Signal",
+      "old_active_level_db": -18.00000049590312,
+      "new_active_level_db": -17.9290313946309,
+      "default_level_difference_db": 0.07096910127221889,
+      "maximum_true_peak_4x": 0.356108903884888,
+      "open_full_relative_to_default_db": -0.02636230390991301
+    }
+  ],
+  "source_sha256": {
+    "native-vst3/Source/PluginProcessor.cpp": "ff7fab710891c8492cc9afb63a3e8bb2de7f4f3432453bf9c79de8658d5a8ca3",
+    "native-vst3/Source/PluginEditor.cpp": "7c30e74562d724d113052f5528f608a7281db2d19135d7483d6169fc17998d34"
+  },
+  "evidence_sha256": {
+    "broad_tests": "c8d4932cf1f1dcd88ee9b1129c1144aab53afb386c28062f38d8345e72077818",
+    "final_focused_tests": "613c0bfb2dabd06e3683ba363fc2bb6381cc6b9608a91d06d00fbcfce37c3b49"
+  },
+  "limitations": "The spectral probe measures a held 3520 Hz saw/pulse stereo difference signal. It compares clean-VCO correction on/off, not subjective sound quality or every wavetable. Phase-offset Width deliberately changes stereo energy; macro and note-dependent level differences are documented. Windows installer verification from the previous commit does not cover this source iteration."
+}

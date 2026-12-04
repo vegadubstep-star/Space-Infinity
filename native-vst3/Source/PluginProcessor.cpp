@@ -1172,15 +1172,23 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     position+=increment;
                     position-=std::floor(position);
                     const float frame=juce::jlimit(0.0f,1.0f,scan+(manualUnison?float(spread)*wtSpread[size_t(oscillator)]:0));const float warpAmount=juce::jlimit(0.0f,1.0f,amount+(manualUnison?float(spread)*warpSpread[size_t(oscillator)]:0));
-                    float sample=readWarp(position,shape,warp,warpAmount,modulator,frame,increment);
-                    if(warp==0&&(cleanVco||character>0.0f)){const float edgeAmount=cleanVco?juce::jlimit(0.0f,1.0f,1-frame*16):character;
-                        if(shape==0)sample-=edgeAmount*analoguePolyBlep(position,increment);
-                        if(shape==1)sample+=edgeAmount*(analoguePolyBlep(position,increment)-analoguePolyBlep(position-(.48+detail[5]*drift[1]*pulseDriftScale),increment));
-                    }
-                    if(cleanVco&&std::abs(increment)>=.5)sample=0;
+                    // Both stereo taps must use the same anti-alias treatment.
+                    // Otherwise single-voice Width subtracts a raw, discontinuous
+                    // waveform from the corrected carrier and reintroduces aliases.
+                    const auto stereoTap=[&](double tapPhase,float tapAmount,float tapFrame){
+                        if(cleanVco&&std::abs(increment)>=.5)return 0.0f;
+                        float tap=readWarp(tapPhase,shape,warp,tapAmount,modulator,tapFrame,increment);
+                        if(warp==0&&(cleanVco||character>0.0f)){
+                            const float edgeAmount=cleanVco?juce::jlimit(0.0f,1.0f,1-tapFrame*16):character;
+                            if(shape==0)tap-=edgeAmount*analoguePolyBlep(tapPhase,increment);
+                            if(shape==1)tap+=edgeAmount*(analoguePolyBlep(tapPhase,increment)-analoguePolyBlep(tapPhase-(.48+detail[5]*drift[1]*pulseDriftScale),increment));
+                        }
+                        return tap;
+                    };
+                    const float sample=stereoTap(position,warpAmount,frame);
                     raw+=sample*level;
                     if(width>0.0f){
-                        if(count==1&&!manualUnison)rawSide+=width*level*(sample-readWarp(position+offset,shape,warp,amount,modulator,scan,increment))*0.5f;
+                        if(count==1&&(!manualUnison||settings.groups()==1))rawSide+=width*level*(sample-stereoTap(position+offset,amount,scan))*0.5f;
                         else if(count>1)rawSide+=sample*level*width*(2.0f*float(local)/float(count-1)-1.0f);
                     }
                 }

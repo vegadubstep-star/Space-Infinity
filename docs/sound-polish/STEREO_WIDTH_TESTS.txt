@@ -1,0 +1,4 @@
+11: Stereo width alias fraction manual 0 shape 0: 0.0231538 -> 0.000723861
+11: Stereo width alias fraction manual 0 shape 1: 0.0193776 -> 0.000929366
+11: Stereo width alias fraction manual 1 shape 0: 0.0231538 -> 0.000723861
+11: Stereo width alias fraction manual 1 shape 1: 0.0193776 -> 0.000929366

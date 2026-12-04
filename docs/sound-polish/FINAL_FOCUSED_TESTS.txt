@@ -1,0 +1,140 @@
+UpdateCTestConfiguration  from :/workspace/work/native-design/native-vst3/build-linux/DartConfiguration.tcl
+Test project /workspace/work/native-design/native-vst3/build-linux
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 4
+    Start  4: SpaceInfinityStudioWorkflow
+
+4: Test command: /workspace/work/native-design/native-vst3/build-linux/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke "--studio-workflow-tests"
+4: Working Directory: /workspace/work/native-design/native-vst3/build-linux
+4: Test timeout computed to be: 10000000
+4: Studio workflow: pitch/loop analysis, stale-result guard, original audition, full-preset compare/save/keep, audible suite modulation/base preservation/recall and compact UI passed
+1/5 Test  #4: SpaceInfinityStudioWorkflow ......   Passed    4.46 sec
+test 7
+    Start  7: SpaceInfinitySamplerHybrid
+
+7: Test command: /workspace/work/native-design/native-vst3/build-linux/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke "--sampler-hybrid-tests"
+7: Working Directory: /workspace/work/native-design/native-vst3/build-linux
+7: Test timeout computed to be: 10000000
+7: Clean sample channel 0: 50Hz=0.15 800Hz=0.0499657
+7: Clean sample channel 1: 50Hz=0.15 800Hz=0.0499657
+7: 30ms up glide mode 1: 514.887 -> 880 Hz
+7: 30ms up glide mode 2: 504.658 -> 880 Hz
+7: 30ms down glide mode 1: 770.653 -> 440 Hz
+7: 30ms down glide mode 2: 767.169 -> 440 Hz
+7: Bundled Astral Chorus Stab peak 0.80834
+7: Bundled Astral Chorus Cathedral peak 0.243868
+7: Bundled Astral Chorus Hybrid peak 0.583675
+7: Bundled Stellar Sanctum Stab peak 0.51342
+7: Bundled Stellar Sanctum Cathedral peak 0.175131
+7: Bundled Stellar Sanctum Hybrid peak 0.352624
+7: Bundled Celestial Oath Stab peak 0.500799
+7: Bundled Celestial Oath Cathedral peak 0.196218
+7: Bundled Celestial Oath Hybrid peak 0.294542
+7: Bundled Nebula Voices Stab peak 0.58107
+7: Bundled Nebula Voices Cathedral peak 0.205325
+7: Bundled Nebula Voices Hybrid peak 0.277578
+7: Bundled Ion Lance peak 0.411332
+7: Bundled Photon Crest peak 0.551317
+7: Bundled Reactor Edge peak 0.478585
+7: Bundled Quantum Blade peak 0.45281
+7: Bundled Solar Needle peak 0.698996
+7: Bundled Zenith Current peak 0.289684
+7: Bundled Prism Engine peak 0.376779
+7: Bundled Velocity Arc peak 0.390048
+7: Bundled Gravity Pulse peak 0.10929
+7: Bundled Event Horizon peak 0.574166
+7: Bundled Aurora Beam peak 0.586226
+7: Bundled Starlight Alloy peak 0.450829
+7: Bundled Violet Core peak 0.264638
+7: Bundled Infinity Signal peak 0.523003
+7: Bundled Spectral Flare peak 0.29092
+7: Bundled Orbital Vector peak 0.591585
+7: Bundled Chromatic Orbit peak 0.496242
+7: Bundled Eclipse Crown peak 0.638311
+7: Bundled Deep Space Relay peak 0.363787
+7: Bundled Pulse Meridian peak 0.462045
+7: Bundled Radiant Flight peak 0.4283
+7: Bundled Dark Matter peak 0.61004
+7: Bundled Sub Reactor peak 0.665806
+7: Bundled Gravity Well peak 0.239731
+7: Bundled Ion Impact peak 0.55679
+7: Bundled Void Anchor peak 0.509864
+7: Bundled Plasma Roller peak 0.577569
+7: Bundled Quantum Engine peak 0.533129
+7: Bundled Magnetic Knock peak 0.531423
+7: Bundled Low Orbit peak 0.516575
+7: Bundled Reactor Coil peak 0.596599
+7: Bundled Proton Punch peak 0.452851
+7: Bundled Metallic Undertow peak 0.383038
+7: Bundled Violet Pressure peak 0.532999
+7: Bundled Blackstar Sub peak 0.498558
+7: Bundled Deep Field peak 0.240716
+7: Stereo bass fidelity, independent hybrid oscillator, one-shot lifetime, controls, fine portamento and bundled banks passed
+2/5 Test  #7: SpaceInfinitySamplerHybrid .......   Passed   20.55 sec
+test 11
+    Start 11: SpaceInfinitySoundCharacter
+
+11: Test command: /workspace/work/native-design/native-vst3/build-linux/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke "--sound-character-tests"
+11: Working Directory: /workspace/work/native-design/native-vst3/build-linux
+11: Test timeout computed to be: 10000000
+11: Stereo width alias fraction manual 0 shape 0: 0.0231538 -> 0.000723861
+11: Stereo width alias fraction manual 0 shape 1: 0.0193776 -> 0.000929366
+11: Stereo width alias fraction manual 1 shape 0: 0.0231538 -> 0.000723861
+11: Stereo width alias fraction manual 1 shape 1: 0.0193776 -> 0.000929366
+11: Sound character: filter renders
+11: Sound character: sample fixture/import
+11: Sampler octave -1: 220.312 Hz
+11: Sampler octave 0: 440.625 Hz
+11: Sampler octave 1: 878.906 Hz
+11: Sampler octave 2: 1757.81 Hz
+11: Sample portamento mode 1 gap 0 reverse 0 panic 0 channel 1: 421.669 -> 871.875 Hz
+11: Sample portamento mode 1 gap 1 reverse 0 panic 0 channel 1: 421.669 -> 871.875 Hz
+11: Sample portamento mode 2 gap 0 reverse 0 panic 0 channel 1: 491.947 -> 881.25 Hz
+11: Sample portamento mode 2 gap 1 reverse 0 panic 0 channel 1: 913.616 -> 881.25 Hz
+11: Sample portamento mode 1 gap 0 reverse 1 panic 0 channel 1: 491.947 -> 881.25 Hz
+11: Sample portamento mode 1 gap 1 reverse 1 panic 0 channel 1: 491.947 -> 881.25 Hz
+11: Sample portamento mode 2 gap 0 reverse 1 panic 0 channel 1: 421.669 -> 881.25 Hz
+11: Sample portamento mode 2 gap 1 reverse 1 panic 0 channel 1: 843.338 -> 881.25 Hz
+11: Sample portamento mode 1 gap 1 reverse 0 panic 1 channel 1: 913.616 -> 881.25 Hz
+11: Sample portamento mode 1 gap 1 reverse 0 panic 0 channel 2: 913.616 -> 881.25 Hz
+11: Sound character: granular blend and state recall
+11: Sound character: sampler editor creation
+11: Sound character: editor teardown
+11: Sound character: close/reopen passed
+11: Sound character: voice-life renders
+11: Sound character: oscillator journeys
+11: Full synth filters, sampler octave audio/UI/recall, granular blending and stable voice-life level passed
+3/5 Test #11: SpaceInfinitySoundCharacter ......   Passed    7.43 sec
+test 17
+    Start 17: SpaceInfinityHardwareUI
+
+17: Test command: /workspace/work/native-design/native-vst3/build-linux/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke "--ui-only"
+17: Working Directory: /workspace/work/native-design/native-vst3/build-linux
+17: Test timeout computed to be: 10000000
+17: Native hardware editor: Main/FX/Gate screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels
+4/5 Test #17: SpaceInfinityHardwareUI ..........   Passed    5.40 sec
+test 22
+    Start 22: SpaceInfinityPitchTravel
+
+22: Test command: /workspace/work/native-design/native-vst3/build-linux/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke "--pitch-travel-tests"
+22: Working Directory: /workspace/work/native-design/native-vst3/build-linux
+22: Test timeout computed to be: 10000000
+22: Keyboard native window 51 -359 1000 760 key 267.905, 56 screen 512, 384
+22: Pitch travel: bottom-left placement, independent stops, centred spring return, recall, host/MIDI bounds, held-wheel rescaling and playable keyboard passed
+5/5 Test #22: SpaceInfinityPitchTravel .........   Passed    5.31 sec
+
+The following tests passed:
+	SpaceInfinityStudioWorkflow
+	SpaceInfinitySamplerHybrid
+	SpaceInfinitySoundCharacter
+	SpaceInfinityHardwareUI
+	SpaceInfinityPitchTravel
+
+100% tests passed out of 5
+
+Total Test time (real) =  43.15 sec
