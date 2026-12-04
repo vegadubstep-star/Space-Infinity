@@ -17,5 +17,21 @@
       "unchanged_embedded_samples": 48
     }
   ],
-  "sample_bytes_changed": 0
+  "sample_bytes_changed": 0,
+  "sample_playback_window_changes": [
+    {
+      "bank": "SPACE_INFINITY_Orbit_Voices.zip",
+      "id": "O007",
+      "settings": {
+        "sampleStart": {
+          "before": 0.13,
+          "after": 0.25
+        },
+        "sampleEnd": {
+          "before": 0.86,
+          "after": 0.8
+        }
+      }
+    }
+  ]
 }

@@ -35,3 +35,7 @@ priority. Their measured loudness and peak headroom are reviewed together, with
 repeated-note, sustained, chord, register and macro stress scenes. Very transient
 sounds can remain quieter to preserve their attacks. See the current sound audit
 for actual measurements and validation status.
+
+Installer delivery is currently held for the requested Space Stack FX-rack
+integration. Its separate source project is needed; no 0.9.6 Windows installer
+has been published.

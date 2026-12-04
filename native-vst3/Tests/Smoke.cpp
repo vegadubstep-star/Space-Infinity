@@ -420,12 +420,12 @@ int main(int argc,char* argv[])
     for(auto* child:editor->getChildren())
         if(auto* button=dynamic_cast<juce::TextButton*>(child))
             if(button->getButtonText()=="MAIN")button->onClick();
-    // Exercise the visible workbench source and destination ring. Legacy root
-    // macro hit areas are intentionally hidden when the workbench is present.
+    // Exercise a primary visible workbench source and destination ring. Energy
+    // is now under More; Tone remains directly available on the simplified Main.
     ModSourceButton* energy=nullptr;ModSlider* cutoffControl=nullptr;
     std::function<void(juce::Component&)> visit=[&](juce::Component& c){
         if(&c==editor.get()||c.isVisible()){
-            if(auto* source=dynamic_cast<ModSourceButton*>(&c))if(source->description=="INFINITY:PERFORMANCE:0")energy=source;
+            if(auto* source=dynamic_cast<ModSourceButton*>(&c))if(source->description=="INFINITY:MACRO:0")energy=source;
             if(auto* slider=dynamic_cast<ModSlider*>(&c))if(c.getProperties()["modParam"].toString()=="cutoff")cutoffControl=slider;
             for(auto* child:c.getChildren())visit(*child);
         }

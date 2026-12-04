@@ -1,0 +1,5137 @@
+{
+  "status": "passed",
+  "date": "2026-12-04",
+  "native_versions": [
+    "0.9.6"
+  ],
+  "presets": 300,
+  "scenes": 600,
+  "target_active_level_db": -18,
+  "calibration_metric": "K-weighted 50 ms active-window level, absolute and relative gating; standard 400 ms LUFS retained as a separate diagnostic",
+  "lufs_quantiles": [
+    -25.908009652690104,
+    -21.088051041118163,
+    -18.649505938541363,
+    -18.137028412525087,
+    -17.745497869882453
+  ],
+  "active_level_quantiles": [
+    -20.107864042008654,
+    -18.000003128805385,
+    -18.000000059830867,
+    -17.999997136690872,
+    -17.815492783580925
+  ],
+  "maximum_true_peak": 0.933024883270264,
+  "stress_safety_engagement": 149,
+  "similarity_candidates": [],
+  "errors": [],
+  "bundled_bank_sha256s": {
+    "SPACE_INFINITY_Heritage_200.zip": "8476272b18059979c1b3886ca7da05e7f1171dfe8a311c1f9efe7a902aa7f97e",
+    "SPACE_INFINITY_Lush_Trance_20.zip": "35208705300cbf79f508d8c5f443d8cd08c0441d725b086840ba3c6a2470a64d",
+    "SPACE_INFINITY_Orbit_Voices.zip": "46e63ff06a31eee69fb24d706e415a862b656d5d87811b2dff126bb57304ad4f"
+  },
+  "measurements": [
+    {
+      "key": "F1001",
+      "name": "Tunnel Knock",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -20.30736032308637,
+      "active_level_db": -19.412207360685546,
+      "peak": 0.899731695652008,
+      "true_peak": 0.899999737739563,
+      "stress_true_peak": 0.927629768848419,
+      "stress_pre_safety_peak": 0.954165637493134,
+      "bass_and_mid_energy": [
+        0.339316939623119,
+        0.44223478002746,
+        0.194524480595349,
+        0.023471786846416
+      ]
+    },
+    {
+      "key": "F1002",
+      "name": "Reptile Rubber",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.87766840528076,
+      "active_level_db": -17.99999718439489,
+      "peak": 0.645461678504944,
+      "true_peak": 0.645461678504944,
+      "stress_true_peak": 0.708264708518982,
+      "stress_pre_safety_peak": 0.708255469799042,
+      "bass_and_mid_energy": [
+        0.457482346371329,
+        0.512354943079594,
+        0.025308951918817,
+        0.004815439242739
+      ]
+    },
+    {
+      "key": "F1003",
+      "name": "Gate Impact",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.95509275356706,
+      "active_level_db": -18.000000956664415,
+      "peak": 0.797236323356628,
+      "true_peak": 0.797236323356628,
+      "stress_true_peak": 0.814316689968109,
+      "stress_pre_safety_peak": 0.814332723617554,
+      "bass_and_mid_energy": [
+        0.459888182136438,
+        0.508883516696372,
+        0.030271815985183,
+        0.000956170647356
+      ]
+    },
+    {
+      "key": "F1004",
+      "name": "Yellow Reactor",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.805933931037156,
+      "active_level_db": -18.00000159747896,
+      "peak": 0.854650557041168,
+      "true_peak": 0.854721486568451,
+      "stress_true_peak": 0.929560840129852,
+      "stress_pre_safety_peak": 1.295822381973267,
+      "bass_and_mid_energy": [
+        0.264847664954671,
+        0.54108246913515,
+        0.15271984753871,
+        0.041291738384072
+      ]
+    },
+    {
+      "key": "F1005",
+      "name": "Ocean Hammer",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.776976365041563,
+      "active_level_db": -18.00000008059207,
+      "peak": 0.816799581050873,
+      "true_peak": 0.816799581050873,
+      "stress_true_peak": 0.863288760185242,
+      "stress_pre_safety_peak": 0.863078415393829,
+      "bass_and_mid_energy": [
+        0.459896240909551,
+        0.413213691677285,
+        0.110582258770694,
+        0.015926435330625
+      ]
+    },
+    {
+      "key": "F1006",
+      "name": "District Vowel",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -20.218396676654386,
+      "active_level_db": -19.23627261338817,
+      "peak": 0.898931086063385,
+      "true_peak": 0.899999976158142,
+      "stress_true_peak": 0.888709664344788,
+      "stress_pre_safety_peak": 0.888435781002045,
+      "bass_and_mid_energy": [
+        0.353146118467183,
+        0.522860299521641,
+        0.088818048696208,
+        0.034047101662666
+      ]
+    },
+    {
+      "key": "F1007",
+      "name": "Razor Offbeat",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.866185430062718,
+      "active_level_db": -17.99999842815344,
+      "peak": 0.504538178443909,
+      "true_peak": 0.504646956920624,
+      "stress_true_peak": 0.508115291595459,
+      "stress_pre_safety_peak": 0.507889568805695,
+      "bass_and_mid_energy": [
+        0.260433174156904,
+        0.507276318202154,
+        0.22433635731996,
+        0.007634394226652
+      ]
+    },
+    {
+      "key": "F1008",
+      "name": "Steel Bounce",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.828332702393585,
+      "active_level_db": -17.999999806960396,
+      "peak": 0.846230983734131,
+      "true_peak": 0.846238076686859,
+      "stress_true_peak": 0.884499907493591,
+      "stress_pre_safety_peak": 0.884511411190033,
+      "bass_and_mid_energy": [
+        0.040617595618532,
+        0.549037112604378,
+        0.388953773970167,
+        0.021266898565183
+      ]
+    },
+    {
+      "key": "F1009",
+      "name": "Velvet Punch",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.73783092546845,
+      "active_level_db": -18.00000066976683,
+      "peak": 0.334970861673355,
+      "true_peak": 0.334970861673355,
+      "stress_true_peak": 0.352698534727097,
+      "stress_pre_safety_peak": 0.352699041366577,
+      "bass_and_mid_energy": [
+        0.491296939039422,
+        0.50496255485378,
+        0.003722024002198,
+        1.8451552517e-05
+      ]
+    },
+    {
+      "key": "F1010",
+      "name": "Octane Kickback",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.851930860020097,
+      "active_level_db": -18.000003358987577,
+      "peak": 0.549283564090729,
+      "true_peak": 0.549283564090729,
+      "stress_true_peak": 0.587998449802399,
+      "stress_pre_safety_peak": 0.587817668914795,
+      "bass_and_mid_energy": [
+        0.447882466847456,
+        0.477654555466684,
+        0.069874629982624,
+        0.004495442190013
+      ]
+    },
+    {
+      "key": "F1012",
+      "name": "Foundry Bite",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -20.49265685386596,
+      "active_level_db": -19.509487686030578,
+      "peak": 0.899950683116913,
+      "true_peak": 0.899985790252686,
+      "stress_true_peak": 0.917784988880157,
+      "stress_pre_safety_peak": 0.917804777622223,
+      "bass_and_mid_energy": [
+        0.246258706849706,
+        0.476022703092001,
+        0.27576338207783,
+        0.001954099456425
+      ]
+    },
+    {
+      "key": "F1014",
+      "name": "Acid Anchor",
+      "category": "Offbeat Bass Stabs",
+      "lufs": -18.768526590744397,
+      "active_level_db": -17.999999665125255,
+      "peak": 0.573151350021362,
+      "true_peak": 0.573151350021362,
+      "stress_true_peak": 0.58920019865036,
+      "stress_pre_safety_peak": 0.589178800582886,
+      "bass_and_mid_energy": [
+        0.062931295088472,
+        0.784266113002634,
+        0.141781731527125,
+        0.011006505061293
+      ]
+    },
+    {
+      "key": "F1016",
+      "name": "Sine Foundation",
+      "category": "Sub Bass Stabs",
+      "lufs": -18.628745028265897,
+      "active_level_db": -17.999999841693793,
+      "peak": 0.363268971443176,
+      "true_peak": 0.363268971443176,
+      "stress_true_peak": 0.468812167644501,
+      "stress_pre_safety_peak": 0.468814074993134,
+      "bass_and_mid_energy": [
+        0.992844046872503,
+        0.007125882305533,
+        2.9830320558e-05,
+        2.401266569300535e-07
+      ]
+    },
+    {
+      "key": "F1018",
+      "name": "Filtered Pulse Sub",
+      "category": "Sub Bass Stabs",
+      "lufs": -18.693490227500757,
+      "active_level_db": -18.00000089303609,
+      "peak": 0.618798971176147,
+      "true_peak": 0.618798971176147,
+      "stress_true_peak": 0.63498455286026,
+      "stress_pre_safety_peak": 0.634983479976654,
+      "bass_and_mid_energy": [
+        0.886556059195903,
+        0.107324371154163,
+        0.006104099420049,
+        1.5469540192e-05
+      ]
+    },
+    {
+      "key": "F1020",
+      "name": "Octave Undertow",
+      "category": "Sub Bass Stabs",
+      "lufs": -18.667381722439387,
+      "active_level_db": -17.99999850610536,
+      "peak": 0.433065295219421,
+      "true_peak": 0.433065295219421,
+      "stress_true_peak": 0.524322092533112,
+      "stress_pre_safety_peak": 0.524331510066986,
+      "bass_and_mid_energy": [
+        0.97158675151371,
+        0.028332480057196,
+        8.0378506751e-05,
+        3.893460042002759e-07
+      ]
+    },
+    {
+      "key": "F1023",
+      "name": "FM Rail",
+      "category": "Rolling Bass",
+      "lufs": -18.7933607266661,
+      "active_level_db": -18.00000079070013,
+      "peak": 0.732649087905884,
+      "true_peak": 0.732649087905884,
+      "stress_true_peak": 0.755980014801025,
+      "stress_pre_safety_peak": 0.75598418712616,
+      "bass_and_mid_energy": [
+        0.272675602939782,
+        0.482892044684013,
+        0.235256017297595,
+        0.009159150036744
+      ]
+    },
+    {
+      "key": "F1024",
+      "name": "Reed Motor",
+      "category": "Rolling Bass",
+      "lufs": -18.79394712816207,
+      "active_level_db": -18.000001377800782,
+      "peak": 0.592944383621216,
+      "true_peak": 0.592951774597168,
+      "stress_true_peak": 0.623474776744843,
+      "stress_pre_safety_peak": 0.623473525047302,
+      "bass_and_mid_energy": [
+        0.420715172535413,
+        0.498803344737147,
+        0.079132871012435,
+        0.001347860149955
+      ]
+    },
+    {
+      "key": "F1025",
+      "name": "Rounded Momentum",
+      "category": "Rolling Bass",
+      "lufs": -18.755688440213323,
+      "active_level_db": -17.999999048435225,
+      "peak": 0.454176217317581,
+      "true_peak": 0.454176217317581,
+      "stress_true_peak": 0.478475540876389,
+      "stress_pre_safety_peak": 0.478477776050568,
+      "bass_and_mid_energy": [
+        0.463413833361368,
+        0.517564140666434,
+        0.01879073637498,
+        0.000231280288301
+      ]
+    },
+    {
+      "key": "F1027",
+      "name": "Needle Motion",
+      "category": "Rolling Bass",
+      "lufs": -18.828043287827544,
+      "active_level_db": -17.99999918832017,
+      "peak": 0.721624135971069,
+      "true_peak": 0.721805274486542,
+      "stress_true_peak": 0.816145598888397,
+      "stress_pre_safety_peak": 0.816119492053986,
+      "bass_and_mid_energy": [
+        0.175152150697893,
+        0.651222006945559,
+        0.168597898797505,
+        0.004942764683605
+      ]
+    },
+    {
+      "key": "F1028",
+      "name": "Sync Conveyor",
+      "category": "Rolling Bass",
+      "lufs": -18.78028945809527,
+      "active_level_db": -17.99999538610312,
+      "peak": 0.758510410785675,
+      "true_peak": 0.758510410785675,
+      "stress_true_peak": 0.794866502285004,
+      "stress_pre_safety_peak": 0.794875979423523,
+      "bass_and_mid_energy": [
+        0.379989891064827,
+        0.542238651677581,
+        0.073188868379074,
+        0.004571750981285
+      ]
+    },
+    {
+      "key": "F1031",
+      "name": "Fifth Locomotion",
+      "category": "Rolling Bass",
+      "lufs": -19.086578396475563,
+      "active_level_db": -18.258766962975013,
+      "peak": 0.899921119213104,
+      "true_peak": 0.900000214576721,
+      "stress_true_peak": 0.917949795722961,
+      "stress_pre_safety_peak": 0.917817115783691,
+      "bass_and_mid_energy": [
+        0.044618533508149,
+        0.45170886552341,
+        0.392001604732375,
+        0.108888438082831
+      ]
+    },
+    {
+      "key": "F1032",
+      "name": "Metal Pursuit",
+      "category": "Rolling Bass",
+      "lufs": -20.588530655054335,
+      "active_level_db": -20.00046799447103,
+      "peak": 0.899806082248688,
+      "true_peak": 0.900000095367432,
+      "stress_true_peak": 0.908820390701294,
+      "stress_pre_safety_peak": 0.908755719661713,
+      "bass_and_mid_energy": [
+        0.260745022313213,
+        0.408289736519182,
+        0.31443970373655,
+        0.016493567957172
+      ]
+    },
+    {
+      "key": "F1033",
+      "name": "Drawbar Roller",
+      "category": "Rolling Bass",
+      "lufs": -18.813694383198406,
+      "active_level_db": -17.999997259980663,
+      "peak": 0.756886959075928,
+      "true_peak": 0.756886959075928,
+      "stress_true_peak": 0.797473728656769,
+      "stress_pre_safety_peak": 0.797483503818512,
+      "bass_and_mid_energy": [
+        0.314270194401121,
+        0.487841936402153,
+        0.194436806558182,
+        0.003450663961374
+      ]
+    },
+    {
+      "key": "F1034",
+      "name": "Acid Tread",
+      "category": "Rolling Bass",
+      "lufs": -19.916970816618942,
+      "active_level_db": -18.945663585071724,
+      "peak": 0.899993181228638,
+      "true_peak": 0.900000095367432,
+      "stress_true_peak": 0.923266470432281,
+      "stress_pre_safety_peak": 0.926675975322723,
+      "bass_and_mid_energy": [
+        0.154482000763368,
+        0.427436933642675,
+        0.397358214663578,
+        0.020696343003564
+      ]
+    },
+    {
+      "key": "F1037",
+      "name": "Gilded Flight",
+      "category": "Uplifting Leads",
+      "lufs": -18.46838212026708,
+      "active_level_db": -17.999998467969775,
+      "peak": 0.430906265974045,
+      "true_peak": 0.43610954284668,
+      "stress_true_peak": 0.930073261260986,
+      "stress_pre_safety_peak": 1.153907299041748,
+      "bass_and_mid_energy": [
+        5.0315551361e-05,
+        0.168988076256593,
+        0.553856409921056,
+        0.233064352411682
+      ]
+    },
+    {
+      "key": "F1038",
+      "name": "Northern Horizon",
+      "category": "Uplifting Leads",
+      "lufs": -18.41604792352315,
+      "active_level_db": -17.99999751240579,
+      "peak": 0.345480501651764,
+      "true_peak": 0.34553587436676,
+      "stress_true_peak": 0.929308772087097,
+      "stress_pre_safety_peak": 1.298901557922363,
+      "bass_and_mid_energy": [
+        1.378433395562559e-06,
+        0.054412604095987,
+        0.907725120136721,
+        0.037694475268519
+      ]
+    },
+    {
+      "key": "F1039",
+      "name": "Universal Flame",
+      "category": "Uplifting Leads",
+      "lufs": -18.54629678520799,
+      "active_level_db": -17.999998974554803,
+      "peak": 0.357660531997681,
+      "true_peak": 0.357975125312805,
+      "stress_true_peak": 0.807936429977417,
+      "stress_pre_safety_peak": 0.79933375120163,
+      "bass_and_mid_energy": [
+        3.297060083346888e-06,
+        0.07078030149749,
+        0.718759187895533,
+        0.177443517294487
+      ]
+    },
+    {
+      "key": "F1041",
+      "name": "Solar Promise",
+      "category": "Uplifting Leads",
+      "lufs": -18.514565240542478,
+      "active_level_db": -17.999999188174986,
+      "peak": 0.404713869094849,
+      "true_peak": 0.404713869094849,
+      "stress_true_peak": 0.930252909660339,
+      "stress_pre_safety_peak": 1.112256050109863,
+      "bass_and_mid_energy": [
+        5.0248554558e-05,
+        0.165385641525968,
+        0.585298134867041,
+        0.197350324795492
+      ]
+    },
+    {
+      "key": "F1042",
+      "name": "Frost Anthem",
+      "category": "Uplifting Leads",
+      "lufs": -18.46532241795658,
+      "active_level_db": -18.00000045811318,
+      "peak": 0.420591056346893,
+      "true_peak": 0.424255281686783,
+      "stress_true_peak": 0.930155098438263,
+      "stress_pre_safety_peak": 1.25679886341095,
+      "bass_and_mid_energy": [
+        1.966159138698174e-06,
+        0.060657977471211,
+        0.652361370107297,
+        0.237746473956611
+      ]
+    },
+    {
+      "key": "F1045",
+      "name": "Desert Blade",
+      "category": "Uplifting Leads",
+      "lufs": -18.852881078574992,
+      "active_level_db": -17.99999869164236,
+      "peak": 0.307689279317856,
+      "true_peak": 0.309014797210693,
+      "stress_true_peak": 0.295827895402908,
+      "stress_pre_safety_peak": 0.291285336017609,
+      "bass_and_mid_energy": [
+        8.797542123531066e-07,
+        0.010213388543386,
+        0.120393131699606,
+        0.74963729599596
+      ]
+    },
+    {
+      "key": "F1046",
+      "name": "Reptile Signal",
+      "category": "Hard Trance Leads",
+      "lufs": -18.608965387252596,
+      "active_level_db": -18.000001363032332,
+      "peak": 0.373463690280914,
+      "true_peak": 0.373463690280914,
+      "stress_true_peak": 0.369621336460114,
+      "stress_pre_safety_peak": 0.369176924228668,
+      "bass_and_mid_energy": [
+        5.099212800441139e-06,
+        0.067530053659039,
+        0.801879824742921,
+        0.129005861578606
+      ]
+    },
+    {
+      "key": "F1047",
+      "name": "Iguana Chrome",
+      "category": "Hard Trance Leads",
+      "lufs": -18.576837147435597,
+      "active_level_db": -17.99999867823151,
+      "peak": 0.267033845186234,
+      "true_peak": 0.267039388418198,
+      "stress_true_peak": 0.300325214862823,
+      "stress_pre_safety_peak": 0.299659669399261,
+      "bass_and_mid_energy": [
+        3.4745122512e-05,
+        0.121801251969452,
+        0.854668839577377,
+        0.023415597013149
+      ]
+    },
+    {
+      "key": "F1049",
+      "name": "Proxima Horn",
+      "category": "Hard Trance Leads",
+      "lufs": -18.51718834209189,
+      "active_level_db": -17.99999765804202,
+      "peak": 0.277436435222626,
+      "true_peak": 0.277466833591461,
+      "stress_true_peak": 0.346537262201309,
+      "stress_pre_safety_peak": 0.335701793432236,
+      "bass_and_mid_energy": [
+        2.984823958244801e-06,
+        0.069892275670816,
+        0.854737047770279,
+        0.074931548349742
+      ]
+    },
+    {
+      "key": "F1051",
+      "name": "Orbital Steel",
+      "category": "Hard Trance Leads",
+      "lufs": -18.56113534889452,
+      "active_level_db": -18.000003076710136,
+      "peak": 0.289576560258865,
+      "true_peak": 0.289606392383575,
+      "stress_true_peak": 0.340257197618484,
+      "stress_pre_safety_peak": 0.340062141418457,
+      "bass_and_mid_energy": [
+        6.269639206690217e-06,
+        0.09687032879576,
+        0.883085249007561,
+        0.019340182373328
+      ]
+    },
+    {
+      "key": "F1052",
+      "name": "Ion Wire",
+      "category": "Hard Trance Leads",
+      "lufs": -19.82951813644874,
+      "active_level_db": -17.9999998339221,
+      "peak": 0.29972705245018,
+      "true_peak": 0.300260812044144,
+      "stress_true_peak": 0.75226765871048,
+      "stress_pre_safety_peak": 0.749880075454712,
+      "bass_and_mid_energy": [
+        1.081503448260251e-06,
+        0.028402201297305,
+        0.673390758123195,
+        0.224997632433426
+      ]
+    },
+    {
+      "key": "F1053",
+      "name": "Ocean Descent",
+      "category": "Hard Trance Leads",
+      "lufs": -18.523188980153517,
+      "active_level_db": -18.000006027334727,
+      "peak": 0.305103540420532,
+      "true_peak": 0.305172979831696,
+      "stress_true_peak": 0.279739230871201,
+      "stress_pre_safety_peak": 0.279227375984192,
+      "bass_and_mid_energy": [
+        1.518747405948106e-06,
+        0.051603112525863,
+        0.780594524778441,
+        0.135408603791126
+      ]
+    },
+    {
+      "key": "F1054",
+      "name": "Rainbow Pressure",
+      "category": "Hard Trance Leads",
+      "lufs": -18.54553783105999,
+      "active_level_db": -18.000000538519686,
+      "peak": 0.26559516787529,
+      "true_peak": 0.265737295150757,
+      "stress_true_peak": 0.309756487607956,
+      "stress_pre_safety_peak": 0.293226957321167,
+      "bass_and_mid_energy": [
+        1.477379421256203e-06,
+        0.065974469481279,
+        0.86624618592004,
+        0.059549926511842
+      ]
+    },
+    {
+      "key": "F1056",
+      "name": "Virtual Voltage",
+      "category": "90s German Leads",
+      "lufs": -18.58507108574116,
+      "active_level_db": -17.999998473657318,
+      "peak": 0.356475114822388,
+      "true_peak": 0.356475114822388,
+      "stress_true_peak": 0.381817936897278,
+      "stress_pre_safety_peak": 0.375867426395416,
+      "bass_and_mid_energy": [
+        1.769884472343573e-06,
+        0.061095668827086,
+        0.679407680068244,
+        0.215682585252535
+      ]
+    },
+    {
+      "key": "F1057",
+      "name": "Power District",
+      "category": "90s German Leads",
+      "lufs": -18.55671638747177,
+      "active_level_db": -17.999999499536212,
+      "peak": 0.223429054021835,
+      "true_peak": 0.223601803183556,
+      "stress_true_peak": 0.23425118625164,
+      "stress_pre_safety_peak": 0.234239026904106,
+      "bass_and_mid_energy": [
+        4.909483844034851e-06,
+        0.006827957113579,
+        0.131029050059264,
+        0.779286957654802
+      ]
+    },
+    {
+      "key": "F1059",
+      "name": "Saucer Alloy",
+      "category": "90s German Leads",
+      "lufs": -18.56203723811552,
+      "active_level_db": -18.000001045870047,
+      "peak": 0.267566204071045,
+      "true_peak": 0.267566204071045,
+      "stress_true_peak": 0.281637102365494,
+      "stress_pre_safety_peak": 0.28170970082283,
+      "bass_and_mid_energy": [
+        9.698420743311787e-06,
+        0.045315494710838,
+        0.709119590967998,
+        0.22703549812058
+      ]
+    },
+    {
+      "key": "F1061",
+      "name": "Yellow Cathode",
+      "category": "90s German Leads",
+      "lufs": -18.60478698024174,
+      "active_level_db": -17.999999814827554,
+      "peak": 0.233652710914612,
+      "true_peak": 0.233893722295761,
+      "stress_true_peak": 0.245279923081398,
+      "stress_pre_safety_peak": 0.244706839323044,
+      "bass_and_mid_energy": [
+        2.729586088681764e-06,
+        0.033117350302284,
+        0.391471550379866,
+        0.228428672681528
+      ]
+    },
+    {
+      "key": "F1062",
+      "name": "Energetic Fifth",
+      "category": "90s German Leads",
+      "lufs": -18.591317728122522,
+      "active_level_db": -17.999998688453854,
+      "peak": 0.310676276683807,
+      "true_peak": 0.31223851442337,
+      "stress_true_peak": 0.334420740604401,
+      "stress_pre_safety_peak": 0.322220832109451,
+      "bass_and_mid_energy": [
+        1.107887965563072e-06,
+        0.041329251114582,
+        0.54462291036153,
+        0.2666582362443
+      ]
+    },
+    {
+      "key": "F1063",
+      "name": "Metronomic Edge",
+      "category": "90s German Leads",
+      "lufs": -18.63385869013376,
+      "active_level_db": -18.0000012053446,
+      "peak": 0.301043212413788,
+      "true_peak": 0.301071614027023,
+      "stress_true_peak": 0.340688437223434,
+      "stress_pre_safety_peak": 0.340541034936905,
+      "bass_and_mid_energy": [
+        7.725375009534904e-07,
+        0.08031930881931,
+        0.827972485950044,
+        0.091096318632801
+      ]
+    },
+    {
+      "key": "F1065",
+      "name": "Never Over",
+      "category": "90s German Leads",
+      "lufs": -18.591805461779945,
+      "active_level_db": -18.000001463104898,
+      "peak": 0.285460561513901,
+      "true_peak": 0.286034733057022,
+      "stress_true_peak": 0.302586287260056,
+      "stress_pre_safety_peak": 0.302127629518509,
+      "bass_and_mid_energy": [
+        7.956748979357133e-06,
+        0.03329095511642,
+        0.446374131620431,
+        0.305453355851232
+      ]
+    },
+    {
+      "key": "F1066",
+      "name": "Glass Meridian",
+      "category": "Trance Plucks",
+      "lufs": -18.641017050414476,
+      "active_level_db": -18.00000104561116,
+      "peak": 0.687359571456909,
+      "true_peak": 0.687498509883881,
+      "stress_true_peak": 0.93113249540329,
+      "stress_pre_safety_peak": 2.415645837783813,
+      "bass_and_mid_energy": [
+        1.5818149983e-05,
+        0.109862831890581,
+        0.859209145747597,
+        0.030393855393114
+      ]
+    },
+    {
+      "key": "F1067",
+      "name": "Pearl Harbour",
+      "category": "Trance Plucks",
+      "lufs": -18.647119044540585,
+      "active_level_db": -18.00000137454171,
+      "peak": 0.696560800075531,
+      "true_peak": 0.696930527687073,
+      "stress_true_peak": 0.93162739276886,
+      "stress_pre_safety_peak": 3.495447397232056,
+      "bass_and_mid_energy": [
+        5.099857636223412e-06,
+        0.093271684446553,
+        0.89430026123019,
+        0.012393094884145
+      ]
+    },
+    {
+      "key": "F1068",
+      "name": "Emerald Chime",
+      "category": "Trance Plucks",
+      "lufs": -19.76673127031741,
+      "active_level_db": -18.00000105622512,
+      "peak": 0.475744187831879,
+      "true_peak": 0.476246476173401,
+      "stress_true_peak": 0.930453896522522,
+      "stress_pre_safety_peak": 4.248212814331055,
+      "bass_and_mid_energy": [
+        0.001613426871373,
+        0.05668759753736,
+        0.736786703520793,
+        0.203664551475491
+      ]
+    },
+    {
+      "key": "F1070",
+      "name": "Mallet Moon",
+      "category": "Trance Plucks",
+      "lufs": -22.09943013561313,
+      "active_level_db": -17.92197287639448,
+      "peak": 0.38053897023201,
+      "true_peak": 0.380615234375,
+      "stress_true_peak": 0.932304441928864,
+      "stress_pre_safety_peak": 3.488804578781128,
+      "bass_and_mid_energy": [
+        3.825313758598642e-06,
+        0.147131693438844,
+        0.799954407055087,
+        0.052869595470995
+      ]
+    },
+    {
+      "key": "F1071",
+      "name": "Balearic Nylon",
+      "category": "Trance Plucks",
+      "lufs": -20.86984931514154,
+      "active_level_db": -17.879484359023667,
+      "peak": 0.502940773963928,
+      "true_peak": 0.503347158432007,
+      "stress_true_peak": 0.930577874183655,
+      "stress_pre_safety_peak": 2.574345350265503,
+      "bass_and_mid_energy": [
+        0.000251026523488,
+        0.035697369694122,
+        0.636853614886758,
+        0.279264311373818
+      ]
+    },
+    {
+      "key": "F1072",
+      "name": "Neon Compass",
+      "category": "Trance Plucks",
+      "lufs": -19.35389591580838,
+      "active_level_db": -18.816322727070617,
+      "peak": 0.900000333786011,
+      "true_peak": 0.900000333786011,
+      "stress_true_peak": 0.931051135063171,
+      "stress_pre_safety_peak": 1.861108660697937,
+      "bass_and_mid_energy": [
+        3.132230622646784e-06,
+        0.062932887406522,
+        0.615973288138785,
+        0.314414298805249
+      ]
+    },
+    {
+      "key": "F1073",
+      "name": "Pearl Clavicle",
+      "category": "Trance Plucks",
+      "lufs": -21.191278311597912,
+      "active_level_db": -17.99999999161946,
+      "peak": 0.613893568515778,
+      "true_peak": 0.613893568515778,
+      "stress_true_peak": 0.930249512195587,
+      "stress_pre_safety_peak": 2.371960163116455,
+      "bass_and_mid_energy": [
+        2.074817686500475e-07,
+        0.029321263231631,
+        0.745838324701426,
+        0.218546343430576
+      ]
+    },
+    {
+      "key": "F1074",
+      "name": "Vowel Snow",
+      "category": "Trance Plucks",
+      "lufs": -18.720867574322334,
+      "active_level_db": -17.999998336092816,
+      "peak": 0.675981879234314,
+      "true_peak": 0.676445305347443,
+      "stress_true_peak": 0.932608604431152,
+      "stress_pre_safety_peak": 2.8839271068573,
+      "bass_and_mid_energy": [
+        9.106789493680816e-07,
+        0.026982655138166,
+        0.480443753941119,
+        0.492305097327359
+      ]
+    },
+    {
+      "key": "F1075",
+      "name": "Needle Arc",
+      "category": "Trance Plucks",
+      "lufs": -18.658863463642582,
+      "active_level_db": -17.999999194867346,
+      "peak": 0.725349724292755,
+      "true_peak": 0.725647985935211,
+      "stress_true_peak": 0.931132376194,
+      "stress_pre_safety_peak": 3.552707195281982,
+      "bass_and_mid_energy": [
+        1.2880618781e-05,
+        0.085667754956815,
+        0.86769843310278,
+        0.046448380217072
+      ]
+    },
+    {
+      "key": "F1076",
+      "name": "Twilight Meow",
+      "category": "Trance Plucks",
+      "lufs": -18.87014451512459,
+      "active_level_db": -17.99999853789531,
+      "peak": 0.853508174419403,
+      "true_peak": 0.85711008310318,
+      "stress_true_peak": 0.929530501365662,
+      "stress_pre_safety_peak": 1.358826518058777,
+      "bass_and_mid_energy": [
+        1.82451318940967e-06,
+        0.045031548828091,
+        0.734466402869372,
+        0.211391311676647
+      ]
+    },
+    {
+      "key": "F1077",
+      "name": "Nineties Drawbar",
+      "category": "Trance Plucks",
+      "lufs": -18.587939297241615,
+      "active_level_db": -18.000000496505,
+      "peak": 0.663351356983185,
+      "true_peak": 0.663924276828766,
+      "stress_true_peak": 0.933024883270264,
+      "stress_pre_safety_peak": 2.719350814819336,
+      "bass_and_mid_energy": [
+        1.8103717944e-05,
+        0.065184199898206,
+        0.755925669518372,
+        0.177910478980462
+      ]
+    },
+    {
+      "key": "F1078",
+      "name": "Quartz Horizon",
+      "category": "Trance Plucks",
+      "lufs": -18.712884613957605,
+      "active_level_db": -18.00000191254415,
+      "peak": 0.88391500711441,
+      "true_peak": 0.884520530700684,
+      "stress_true_peak": 0.931073427200317,
+      "stress_pre_safety_peak": 2.684617042541504,
+      "bass_and_mid_energy": [
+        2.512328363465112e-06,
+        0.066193007448939,
+        0.623398184998915,
+        0.299600374730793
+      ]
+    },
+    {
+      "key": "F1079",
+      "name": "Ribbon Pulse",
+      "category": "Trance Plucks",
+      "lufs": -18.793531877783774,
+      "active_level_db": -18.000001318912386,
+      "peak": 0.834842681884766,
+      "true_peak": 0.837523341178894,
+      "stress_true_peak": 0.930851876735687,
+      "stress_pre_safety_peak": 3.061042070388794,
+      "bass_and_mid_energy": [
+        8.75195002099651e-06,
+        0.081484434047895,
+        0.79953812901567,
+        0.111134387324962
+      ]
+    },
+    {
+      "key": "F1080",
+      "name": "Ice Drops",
+      "category": "Trance Plucks",
+      "lufs": -18.758000761280755,
+      "active_level_db": -17.999997218673958,
+      "peak": 0.743004322052002,
+      "true_peak": 0.743209421634674,
+      "stress_true_peak": 0.930883169174194,
+      "stress_pre_safety_peak": 2.982835292816162,
+      "bass_and_mid_energy": [
+        4.934499765936152e-06,
+        0.03548051543125,
+        0.34737674671413,
+        0.616470503533583
+      ]
+    },
+    {
+      "key": "F1081",
+      "name": "Copper Strings",
+      "category": "Trance Plucks",
+      "lufs": -20.4173966011935,
+      "active_level_db": -18.00000063094631,
+      "peak": 0.343721151351929,
+      "true_peak": 0.344887375831604,
+      "stress_true_peak": 0.931564748287201,
+      "stress_pre_safety_peak": 1.691906690597534,
+      "bass_and_mid_energy": [
+        1.336162016394519e-07,
+        8.0224949088e-05,
+        0.36196892564413,
+        0.402554428826483
+      ]
+    },
+    {
+      "key": "F1082",
+      "name": "Prism Fold",
+      "category": "Trance Plucks",
+      "lufs": -18.636161735400762,
+      "active_level_db": -18.000002019487898,
+      "peak": 0.633140742778778,
+      "true_peak": 0.633330464363098,
+      "stress_true_peak": 0.929909527301788,
+      "stress_pre_safety_peak": 2.701302528381348,
+      "bass_and_mid_energy": [
+        4.5191877539e-05,
+        0.138862285306917,
+        0.85203725141435,
+        0.009040365734388
+      ]
+    },
+    {
+      "key": "F1084",
+      "name": "Cathedral Tear",
+      "category": "Trance Plucks",
+      "lufs": -19.143315894493536,
+      "active_level_db": -17.99400840895202,
+      "peak": 0.378865748643875,
+      "true_peak": 0.378914654254913,
+      "stress_true_peak": 0.930087447166443,
+      "stress_pre_safety_peak": 3.801901340484619,
+      "bass_and_mid_energy": [
+        3.892625489742809e-07,
+        0.143487815172268,
+        0.850061527789642,
+        0.006436749304285
+      ]
+    },
+    {
+      "key": "F1085",
+      "name": "Crystal Relay",
+      "category": "Trance Plucks",
+      "lufs": -19.15911872636415,
+      "active_level_db": -18.39115407344862,
+      "peak": 0.900000214576721,
+      "true_peak": 0.900000214576721,
+      "stress_true_peak": 0.930546581745148,
+      "stress_pre_safety_peak": 3.322880983352661,
+      "bass_and_mid_energy": [
+        4.682470973973498e-06,
+        0.086531981075256,
+        0.82677707889655,
+        0.080222345310536
+      ]
+    },
+    {
+      "key": "F1087",
+      "name": "Polar Choir",
+      "category": "Airy Pads",
+      "lufs": -17.824655442506984,
+      "active_level_db": -17.999997193814732,
+      "peak": 0.414222925901413,
+      "true_peak": 0.414222925901413,
+      "stress_true_peak": 0.930585861206055,
+      "stress_pre_safety_peak": 1.672098398208618,
+      "bass_and_mid_energy": [
+        4.602488417873501e-08,
+        0.003485666649202,
+        0.072758368594937,
+        0.866086221969257
+      ]
+    },
+    {
+      "key": "F1088",
+      "name": "Granular Stardust",
+      "category": "Airy Pads",
+      "lufs": -17.78181185932941,
+      "active_level_db": -17.999999300407197,
+      "peak": 0.53542298078537,
+      "true_peak": 0.53542298078537,
+      "stress_true_peak": 0.93080061674118,
+      "stress_pre_safety_peak": 2.535044193267822,
+      "bass_and_mid_energy": [
+        3.574823865698238e-07,
+        0.051076194412878,
+        0.691039602629779,
+        0.255989023657061
+      ]
+    },
+    {
+      "key": "F1090",
+      "name": "Ooh Dawn",
+      "category": "Airy Pads",
+      "lufs": -18.096121160434667,
+      "active_level_db": -17.99999832727605,
+      "peak": 0.429647833108902,
+      "true_peak": 0.430073529481888,
+      "stress_true_peak": 0.931115925312042,
+      "stress_pre_safety_peak": 2.465289354324341,
+      "bass_and_mid_energy": [
+        2.13200722732936e-07,
+        0.033292043803503,
+        0.703221649957913,
+        0.259974112343781
+      ]
+    },
+    {
+      "key": "F1092",
+      "name": "Crystalline Heaven",
+      "category": "Airy Pads",
+      "lufs": -18.068129094375816,
+      "active_level_db": -18.000004839255748,
+      "peak": 0.280714154243469,
+      "true_peak": 0.280787706375122,
+      "stress_true_peak": 0.929741024971008,
+      "stress_pre_safety_peak": 1.584376096725464,
+      "bass_and_mid_energy": [
+        3.050408266876713e-06,
+        0.09608454385869,
+        0.885614242802619,
+        0.017761286433844
+      ]
+    },
+    {
+      "key": "F1093",
+      "name": "Fifth Heaven",
+      "category": "Airy Pads",
+      "lufs": -18.00234774514461,
+      "active_level_db": -17.999997878360897,
+      "peak": 0.326512843370438,
+      "true_peak": 0.326639890670776,
+      "stress_true_peak": 0.930465996265411,
+      "stress_pre_safety_peak": 1.466206789016724,
+      "bass_and_mid_energy": [
+        8.1376019207879e-08,
+        0.07111367535407,
+        0.84898265263882,
+        0.075492372291762
+      ]
+    },
+    {
+      "key": "F1094",
+      "name": "Aurora Silk",
+      "category": "Airy Pads",
+      "lufs": -18.13975620062678,
+      "active_level_db": -18.000000987149537,
+      "peak": 0.467234790325165,
+      "true_peak": 0.467702031135559,
+      "stress_true_peak": 0.930545687675476,
+      "stress_pre_safety_peak": 1.620361924171448,
+      "bass_and_mid_energy": [
+        8.379285282187387e-08,
+        0.066976989883034,
+        0.668972413562406,
+        0.22567673103011
+      ]
+    },
+    {
+      "key": "F1096",
+      "name": "Obsidian Choir",
+      "category": "Dark Pads",
+      "lufs": -18.122565766247064,
+      "active_level_db": -18.000001782702174,
+      "peak": 0.37087693810463,
+      "true_peak": 0.37087693810463,
+      "stress_true_peak": 0.930542469024658,
+      "stress_pre_safety_peak": 1.729719519615173,
+      "bass_and_mid_energy": [
+        7.89445387984761e-06,
+        0.033423755830238,
+        0.960216356242748,
+        0.006120541217087
+      ]
+    },
+    {
+      "key": "F1097",
+      "name": "Midnight Formant",
+      "category": "Dark Pads",
+      "lufs": -18.051404161551787,
+      "active_level_db": -18.000000043988646,
+      "peak": 0.406738609075546,
+      "true_peak": 0.406864792108536,
+      "stress_true_peak": 0.838933229446411,
+      "stress_pre_safety_peak": 0.837631106376648,
+      "bass_and_mid_energy": [
+        2.837867241521697e-07,
+        0.006033399800837,
+        0.065404356520087,
+        0.928506257013195
+      ]
+    },
+    {
+      "key": "F1098",
+      "name": "Ghost Chamber",
+      "category": "Dark Pads",
+      "lufs": -18.072792811342868,
+      "active_level_db": -18.000220075701872,
+      "peak": 0.477834612131119,
+      "true_peak": 0.477844804525375,
+      "stress_true_peak": 0.930343985557556,
+      "stress_pre_safety_peak": 2.47829008102417,
+      "bass_and_mid_energy": [
+        1.848979950682134e-06,
+        0.051568749700982,
+        0.838000094792763,
+        0.105931744214652
+      ]
+    },
+    {
+      "key": "F1100",
+      "name": "Shadow Bow",
+      "category": "Dark Pads",
+      "lufs": -17.942913709545138,
+      "active_level_db": -18.000001400793554,
+      "peak": 0.322411745786667,
+      "true_peak": 0.323074877262115,
+      "stress_true_peak": 0.930024981498718,
+      "stress_pre_safety_peak": 1.276870250701904,
+      "bass_and_mid_energy": [
+        6.089387903734452e-08,
+        7.5904915515e-05,
+        0.418714547966618,
+        0.531198658929644
+      ]
+    },
+    {
+      "key": "F1101",
+      "name": "Iron Cathedral",
+      "category": "Dark Pads",
+      "lufs": -17.994550794023954,
+      "active_level_db": -17.99999270651045,
+      "peak": 0.344424307346344,
+      "true_peak": 0.344424307346344,
+      "stress_true_peak": 0.929242670536041,
+      "stress_pre_safety_peak": 1.554077506065369,
+      "bass_and_mid_energy": [
+        2.5017573451e-05,
+        0.141337878563133,
+        0.690099864149113,
+        0.168510144262576
+      ]
+    },
+    {
+      "key": "F1102",
+      "name": "Submerged Halo",
+      "category": "Dark Pads",
+      "lufs": -18.010757334659957,
+      "active_level_db": -18.000000057359898,
+      "peak": 0.38944336771965,
+      "true_peak": 0.38944336771965,
+      "stress_true_peak": 0.929709494113922,
+      "stress_pre_safety_peak": 1.227890253067017,
+      "bass_and_mid_energy": [
+        1.6763435682e-05,
+        0.098052213016264,
+        0.463014043021987,
+        0.438795358981823
+      ]
+    },
+    {
+      "key": "F1103",
+      "name": "Dusk Circuit",
+      "category": "Dark Pads",
+      "lufs": -18.148483603462612,
+      "active_level_db": -17.999999727380544,
+      "peak": 0.374501585960388,
+      "true_peak": 0.374525547027588,
+      "stress_true_peak": 0.929198563098907,
+      "stress_pre_safety_peak": 1.240268230438232,
+      "bass_and_mid_energy": [
+        1.3815285357e-05,
+        0.112224589167429,
+        0.73362450481341,
+        0.153386265133249
+      ]
+    },
+    {
+      "key": "F1104",
+      "name": "Eclipse Air",
+      "category": "Dark Pads",
+      "lufs": -17.745497869882453,
+      "active_level_db": -17.999997522477447,
+      "peak": 0.556154310703278,
+      "true_peak": 0.556411504745483,
+      "stress_true_peak": 0.930891692638397,
+      "stress_pre_safety_peak": 2.658191204071045,
+      "bass_and_mid_energy": [
+        2.413044755822198e-07,
+        0.037591746875756,
+        0.802067052565257,
+        0.15988125443886
+      ]
+    },
+    {
+      "key": "F1105",
+      "name": "Nocturne Machine",
+      "category": "Dark Pads",
+      "lufs": -18.15634587690112,
+      "active_level_db": -18.00000127798049,
+      "peak": 0.367283970117569,
+      "true_peak": 0.367447376251221,
+      "stress_true_peak": 0.929975569248199,
+      "stress_pre_safety_peak": 1.399126768112183,
+      "bass_and_mid_energy": [
+        1.448787743e-05,
+        0.097036153034363,
+        0.717108892890367,
+        0.185276345340306
+      ]
+    },
+    {
+      "key": "F1109",
+      "name": "Cathedral Arco",
+      "category": "Strings",
+      "lufs": -17.967555114958188,
+      "active_level_db": -17.93833606152596,
+      "peak": 0.392928183078766,
+      "true_peak": 0.392928183078766,
+      "stress_true_peak": 0.930952429771423,
+      "stress_pre_safety_peak": 1.857710719108582,
+      "bass_and_mid_energy": [
+        2.02170013717019e-08,
+        2.994399587e-05,
+        0.579981930114395,
+        0.358423956280803
+      ]
+    },
+    {
+      "key": "F1110",
+      "name": "Staccato Voltage",
+      "category": "Strings",
+      "lufs": -20.32650904726522,
+      "active_level_db": -17.9503346281602,
+      "peak": 0.39026215672493,
+      "true_peak": 0.391442567110062,
+      "stress_true_peak": 0.930430352687836,
+      "stress_pre_safety_peak": 1.852153778076172,
+      "bass_and_mid_energy": [
+        2.368560090713959e-07,
+        0.000117738840794,
+        0.526273722539955,
+        0.313759738603208
+      ]
+    },
+    {
+      "key": "F1112",
+      "name": "Trembling Skyline",
+      "category": "Strings",
+      "lufs": -18.55454484852884,
+      "active_level_db": -18.000001252683692,
+      "peak": 0.390389502048492,
+      "true_peak": 0.390389502048492,
+      "stress_true_peak": 0.93021434545517,
+      "stress_pre_safety_peak": 2.714986085891724,
+      "bass_and_mid_energy": [
+        9.204564126564868e-07,
+        0.059038134920804,
+        0.562637865654373,
+        0.338312612793969
+      ]
+    },
+    {
+      "key": "F1114",
+      "name": "Solina Silver",
+      "category": "Strings",
+      "lufs": -17.99486857823902,
+      "active_level_db": -17.99999895753503,
+      "peak": 0.394106715917587,
+      "true_peak": 0.394473522901535,
+      "stress_true_peak": 0.930500984191895,
+      "stress_pre_safety_peak": 1.492657542228699,
+      "bass_and_mid_energy": [
+        8.612232659085989e-08,
+        0.068214511650118,
+        0.786448325537329,
+        0.129710434643539
+      ]
+    },
+    {
+      "key": "F1115",
+      "name": "Noir Ensemble",
+      "category": "Strings",
+      "lufs": -18.08273591867527,
+      "active_level_db": -18.000001296347204,
+      "peak": 0.298252254724503,
+      "true_peak": 0.298278748989105,
+      "stress_true_peak": 0.930621147155762,
+      "stress_pre_safety_peak": 1.872977018356323,
+      "bass_and_mid_energy": [
+        5.602313858887809e-08,
+        0.050627877168385,
+        0.908573012893075,
+        0.040713275358104
+      ]
+    },
+    {
+      "key": "F1117",
+      "name": "Rave Hammer Piano",
+      "category": "Trance Pianos",
+      "lufs": -19.529676131400315,
+      "active_level_db": -17.99999983864798,
+      "peak": 0.363290667533875,
+      "true_peak": 0.363290667533875,
+      "stress_true_peak": 0.93198424577713,
+      "stress_pre_safety_peak": 2.505407571792603,
+      "bass_and_mid_energy": [
+        3.653903618162869e-06,
+        0.007001480579795,
+        0.868477322898463,
+        0.113782986074431
+      ]
+    },
+    {
+      "key": "F1118",
+      "name": "Sunlit Grand",
+      "category": "Trance Pianos",
+      "lufs": -20.127153623323,
+      "active_level_db": -17.95328054810332,
+      "peak": 0.444094151258469,
+      "true_peak": 0.446016371250153,
+      "stress_true_peak": 0.931469678878784,
+      "stress_pre_safety_peak": 2.585581541061401,
+      "bass_and_mid_energy": [
+        0.00032465170894,
+        0.060393753760437,
+        0.724666629620189,
+        0.188475905682298
+      ]
+    },
+    {
+      "key": "F1122",
+      "name": "Polar Cascade",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.94770019668037,
+      "active_level_db": -19.366633861200746,
+      "peak": 0.899913012981415,
+      "true_peak": 0.899982035160065,
+      "stress_true_peak": 0.93039608001709,
+      "stress_pre_safety_peak": 3.639112234115601,
+      "bass_and_mid_energy": [
+        6.4794598357e-05,
+        0.116534375990751,
+        0.871139816565364,
+        0.011928330397122
+      ]
+    },
+    {
+      "key": "F1123",
+      "name": "Silk Pendulum",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.042106505466503,
+      "active_level_db": -17.99999908533449,
+      "peak": 0.69534295797348,
+      "true_peak": 0.696642637252808,
+      "stress_true_peak": 0.931192815303802,
+      "stress_pre_safety_peak": 3.375230550765991,
+      "bass_and_mid_energy": [
+        0.000403936795653,
+        0.038202299362025,
+        0.646521554010002,
+        0.267537983789739
+      ]
+    },
+    {
+      "key": "F1124",
+      "name": "Glass Triplets",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.49538395186573,
+      "active_level_db": -17.999999168721413,
+      "peak": 0.779513359069824,
+      "true_peak": 0.779520750045776,
+      "stress_true_peak": 0.931717097759247,
+      "stress_pre_safety_peak": 1.893885254859924,
+      "bass_and_mid_energy": [
+        4.6500428181e-05,
+        0.064933375064394,
+        0.589796429749501,
+        0.342714716001687
+      ]
+    },
+    {
+      "key": "F1125",
+      "name": "Ivory Orbit",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.1590033341947,
+      "active_level_db": -17.99999817681838,
+      "peak": 0.816575109958649,
+      "true_peak": 0.817967355251312,
+      "stress_true_peak": 0.930844485759735,
+      "stress_pre_safety_peak": 4.08202075958252,
+      "bass_and_mid_energy": [
+        7.1202373165e-05,
+        0.055500493196055,
+        0.637452039432301,
+        0.284527568716529
+      ]
+    },
+    {
+      "key": "F1127",
+      "name": "Marimba Constellation",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.281709812874755,
+      "active_level_db": -18.00000006230184,
+      "peak": 0.527690708637238,
+      "true_peak": 0.527690708637238,
+      "stress_true_peak": 0.932164907455444,
+      "stress_pre_safety_peak": 3.798511743545532,
+      "bass_and_mid_energy": [
+        3.7889375891913e-06,
+        0.130180560197866,
+        0.833242761007721,
+        0.036545473157316
+      ]
+    },
+    {
+      "key": "F1128",
+      "name": "Choir Spiral",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.532454827023482,
+      "active_level_db": -17.99999903484325,
+      "peak": 0.667936205863953,
+      "true_peak": 0.670271039009094,
+      "stress_true_peak": 0.930843532085419,
+      "stress_pre_safety_peak": 3.704870700836182,
+      "bass_and_mid_energy": [
+        1.066926369302166e-06,
+        0.078954866341217,
+        0.757360266252148,
+        0.147359307168012
+      ]
+    },
+    {
+      "key": "F1129",
+      "name": "Prism Random",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.521350850018628,
+      "active_level_db": -18.000004424672998,
+      "peak": 0.73999285697937,
+      "true_peak": 0.73999285697937,
+      "stress_true_peak": 0.928948938846588,
+      "stress_pre_safety_peak": 2.119486570358276,
+      "bass_and_mid_energy": [
+        6.6520414842e-05,
+        0.148224155140539,
+        0.844186815976389,
+        0.007461671716428
+      ]
+    },
+    {
+      "key": "F1130",
+      "name": "Pizzicato Conductor",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.465167983482274,
+      "active_level_db": -17.95723316858735,
+      "peak": 0.516613245010376,
+      "true_peak": 0.518405258655548,
+      "stress_true_peak": 0.930633783340454,
+      "stress_pre_safety_peak": 2.208422660827637,
+      "bass_and_mid_energy": [
+        8.868624531510568e-07,
+        0.000698930276529,
+        0.84649784791028,
+        0.146776641046155
+      ]
+    },
+    {
+      "key": "F1132",
+      "name": "Reptile Circuit",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.346748813980813,
+      "active_level_db": -18.59711666016596,
+      "peak": 0.899779260158539,
+      "true_peak": 0.899988770484924,
+      "stress_true_peak": 0.928259372711182,
+      "stress_pre_safety_peak": 1.104784727096558,
+      "bass_and_mid_energy": [
+        0.000243982257939,
+        0.207486834459853,
+        0.787543323750301,
+        0.004682711777246
+      ]
+    },
+    {
+      "key": "F1133",
+      "name": "Yellow Sequence",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.604065478878205,
+      "active_level_db": -17.999996872530257,
+      "peak": 0.757274270057678,
+      "true_peak": 0.757274270057678,
+      "stress_true_peak": 0.857978045940399,
+      "stress_pre_safety_peak": 0.809482753276825,
+      "bass_and_mid_energy": [
+        6.1376370038e-05,
+        0.05721663543746,
+        0.46939300578132,
+        0.472212539841407
+      ]
+    },
+    {
+      "key": "F1134",
+      "name": "Lunar Pizzicato",
+      "category": "Rhythmic Plucks",
+      "lufs": -21.944039164174548,
+      "active_level_db": -18.21822528879744,
+      "peak": 0.810744822025299,
+      "true_peak": 0.810744822025299,
+      "stress_true_peak": 0.932245016098022,
+      "stress_pre_safety_peak": 3.636317014694214,
+      "bass_and_mid_energy": [
+        2.4112583593e-05,
+        0.066159441264722,
+        0.74628760990044,
+        0.166302186587595
+      ]
+    },
+    {
+      "key": "F1135",
+      "name": "Liquid Voltage",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.60542558044009,
+      "active_level_db": -17.999999234554,
+      "peak": 0.832583010196686,
+      "true_peak": 0.833108901977539,
+      "stress_true_peak": 0.867911219596863,
+      "stress_pre_safety_peak": 0.86789083480835,
+      "bass_and_mid_energy": [
+        2.3359441933e-05,
+        0.097648747269907,
+        0.885976532501345,
+        0.016344068702657
+      ]
+    },
+    {
+      "key": "F1136",
+      "name": "Foundry Pulse",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.59299611671722,
+      "active_level_db": -17.999998457101526,
+      "peak": 0.811116278171539,
+      "true_peak": 0.824018716812134,
+      "stress_true_peak": 0.871389150619507,
+      "stress_pre_safety_peak": 0.809588849544525,
+      "bass_and_mid_energy": [
+        3.7585523946e-05,
+        0.028809520029546,
+        0.77303998886837,
+        0.143414197722615
+      ]
+    },
+    {
+      "key": "F1137",
+      "name": "Emerald Relay",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.627183550219268,
+      "active_level_db": -18.000002200675553,
+      "peak": 0.693674027919769,
+      "true_peak": 0.69421261548996,
+      "stress_true_peak": 0.732079982757568,
+      "stress_pre_safety_peak": 0.732683658599854,
+      "bass_and_mid_energy": [
+        1.232343922e-05,
+        0.059470780068606,
+        0.624820925735909,
+        0.313742239298665
+      ]
+    },
+    {
+      "key": "F1138",
+      "name": "Night Train",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.63327664553795,
+      "active_level_db": -17.999999402614296,
+      "peak": 0.87909322977066,
+      "true_peak": 0.87909322977066,
+      "stress_true_peak": 0.929608762264252,
+      "stress_pre_safety_peak": 1.003666877746582,
+      "bass_and_mid_energy": [
+        7.7133316903e-05,
+        0.071219326403786,
+        0.769626072184334,
+        0.150104787827244
+      ]
+    },
+    {
+      "key": "F1139",
+      "name": "Velvet Clockwork",
+      "category": "Rhythmic Plucks",
+      "lufs": -18.712514244961838,
+      "active_level_db": -18.12939378891523,
+      "peak": 0.899860262870789,
+      "true_peak": 0.899999976158142,
+      "stress_true_peak": 0.93012946844101,
+      "stress_pre_safety_peak": 1.059504866600037,
+      "bass_and_mid_energy": [
+        5.5293080297e-05,
+        0.144262902358328,
+        0.693243287045761,
+        0.159869778939914
+      ]
+    },
+    {
+      "key": "F1142",
+      "name": "Iron Tenor",
+      "category": "Choir Stabs",
+      "lufs": -19.242711494308313,
+      "active_level_db": -17.99999985487449,
+      "peak": 0.590584218502045,
+      "true_peak": 0.590675532817841,
+      "stress_true_peak": 0.929888010025024,
+      "stress_pre_safety_peak": 2.703208684921265,
+      "bass_and_mid_energy": [
+        0.000354196663774,
+        0.758564019613959,
+        0.168442541296866,
+        0.072580453171504
+      ]
+    },
+    {
+      "key": "F1144",
+      "name": "Soprano Blade",
+      "category": "Choir Stabs",
+      "lufs": -18.775224485836294,
+      "active_level_db": -18.000003759152126,
+      "peak": 0.840688705444336,
+      "true_peak": 0.841667354106903,
+      "stress_true_peak": 0.93136727809906,
+      "stress_pre_safety_peak": 5.700340270996094,
+      "bass_and_mid_energy": [
+        1.023369291971033e-06,
+        0.032960889239497,
+        0.353616819853882,
+        0.219818297401487
+      ]
+    },
+    {
+      "key": "F1146",
+      "name": "Monastery Impact",
+      "category": "Choir Stabs",
+      "lufs": -20.074196929617404,
+      "active_level_db": -19.237830456661552,
+      "peak": 0.899275541305542,
+      "true_peak": 0.900000095367432,
+      "stress_true_peak": 0.927627682685852,
+      "stress_pre_safety_peak": 3.028813600540161,
+      "bass_and_mid_energy": [
+        0.000870725176567,
+        0.527629394254291,
+        0.452439601165769,
+        0.018933225274881
+      ]
+    },
+    {
+      "key": "F1147",
+      "name": "Silver Vowel",
+      "category": "Choir Stabs",
+      "lufs": -20.446806307275033,
+      "active_level_db": -17.999999112860106,
+      "peak": 0.382670700550079,
+      "true_peak": 0.38349774479866,
+      "stress_true_peak": 0.93092280626297,
+      "stress_pre_safety_peak": 4.40045690536499,
+      "bass_and_mid_energy": [
+        1.3967163812e-05,
+        0.103306283968405,
+        0.874936497395394,
+        0.015098579442429
+      ]
+    },
+    {
+      "key": "F1148",
+      "name": "Granitic Oh",
+      "category": "Choir Stabs",
+      "lufs": -19.503535466698487,
+      "active_level_db": -18.163375325008282,
+      "peak": 0.899963676929474,
+      "true_peak": 0.899999856948853,
+      "stress_true_peak": 0.930571019649506,
+      "stress_pre_safety_peak": 2.819108486175537,
+      "bass_and_mid_energy": [
+        4.7448825977e-05,
+        0.086863306530209,
+        0.899532375839386,
+        0.012659190167568
+      ]
+    },
+    {
+      "key": "F1150",
+      "name": "Vocal Circuit",
+      "category": "Choir Stabs",
+      "lufs": -22.79888965980422,
+      "active_level_db": -18.00000243086607,
+      "peak": 0.544762313365936,
+      "true_peak": 0.546495914459229,
+      "stress_true_peak": 0.929830491542816,
+      "stress_pre_safety_peak": 1.492173790931702,
+      "bass_and_mid_energy": [
+        1.8347958896e-05,
+        0.08573485935017,
+        0.415003566133201,
+        0.190103269464476
+      ]
+    },
+    {
+      "key": "F1151",
+      "name": "Liquid Chronicle",
+      "category": "Acid",
+      "lufs": -18.609416532355652,
+      "active_level_db": -18.000000697993457,
+      "peak": 0.263759344816208,
+      "true_peak": 0.264955580234528,
+      "stress_true_peak": 0.274866372346878,
+      "stress_pre_safety_peak": 0.273169755935669,
+      "bass_and_mid_energy": [
+        0.172545762248511,
+        0.520359751563309,
+        0.278223717328667,
+        0.028557013000713
+      ]
+    },
+    {
+      "key": "F1153",
+      "name": "Pulse Corrosion",
+      "category": "Acid",
+      "lufs": -18.599624368333732,
+      "active_level_db": -18.00000127624991,
+      "peak": 0.290672719478607,
+      "true_peak": 0.290761262178421,
+      "stress_true_peak": 0.311306476593018,
+      "stress_pre_safety_peak": 0.309305667877197,
+      "bass_and_mid_energy": [
+        0.385925739126273,
+        0.478342358125197,
+        0.116980236814736,
+        0.017951319939309
+      ]
+    },
+    {
+      "key": "F1154",
+      "name": "Resonant Wire",
+      "category": "Acid",
+      "lufs": -18.607660834687948,
+      "active_level_db": -17.999999616797123,
+      "peak": 0.225635930895805,
+      "true_peak": 0.226439669728279,
+      "stress_true_peak": 0.249080151319504,
+      "stress_pre_safety_peak": 0.248625129461288,
+      "bass_and_mid_energy": [
+        0.079747759379025,
+        0.184359271479145,
+        0.647009605038406,
+        0.086058294750167
+      ]
+    },
+    {
+      "key": "F1155",
+      "name": "Squelch Reactor",
+      "category": "Acid",
+      "lufs": -18.552659539276377,
+      "active_level_db": -17.99999966630605,
+      "peak": 0.276518672704697,
+      "true_peak": 0.276518672704697,
+      "stress_true_peak": 0.282031059265137,
+      "stress_pre_safety_peak": 0.279646188020706,
+      "bass_and_mid_energy": [
+        0.318743888321295,
+        0.394602293268351,
+        0.206428655252264,
+        0.078240814199285
+      ]
+    },
+    {
+      "key": "F1156",
+      "name": "Biting Cathode",
+      "category": "Acid",
+      "lufs": -18.56493416477922,
+      "active_level_db": -18.000000185618802,
+      "peak": 0.301652848720551,
+      "true_peak": 0.305456340312958,
+      "stress_true_peak": 0.310297012329102,
+      "stress_pre_safety_peak": 0.301905930042267,
+      "bass_and_mid_energy": [
+        0.401424897695966,
+        0.471589008304756,
+        0.104918841484713,
+        0.020622922608961
+      ]
+    },
+    {
+      "key": "F1157",
+      "name": "Deep Silver Acid",
+      "category": "Acid",
+      "lufs": -18.59395392958982,
+      "active_level_db": -17.999999738497724,
+      "peak": 0.291046470403671,
+      "true_peak": 0.291411995887756,
+      "stress_true_peak": 0.309203147888184,
+      "stress_pre_safety_peak": 0.307685136795044,
+      "bass_and_mid_energy": [
+        0.247736196988665,
+        0.43109727445307,
+        0.30042065867889,
+        0.02033695468625
+      ]
+    },
+    {
+      "key": "F1158",
+      "name": "Glass Acid",
+      "category": "Acid",
+      "lufs": -18.604310871475626,
+      "active_level_db": -18.00000026487849,
+      "peak": 0.2740618288517,
+      "true_peak": 0.275211155414581,
+      "stress_true_peak": 0.294118523597717,
+      "stress_pre_safety_peak": 0.289089471101761,
+      "bass_and_mid_energy": [
+        0.175170189551102,
+        0.302250518871538,
+        0.45641864687024,
+        0.064624695931567
+      ]
+    },
+    {
+      "key": "F1160",
+      "name": "Velvet Slide",
+      "category": "Acid",
+      "lufs": -18.601429468174157,
+      "active_level_db": -17.99999968901903,
+      "peak": 0.285852819681168,
+      "true_peak": 0.288208782672882,
+      "stress_true_peak": 0.317514657974243,
+      "stress_pre_safety_peak": 0.309270292520523,
+      "bass_and_mid_energy": [
+        0.341102557658936,
+        0.409294994464939,
+        0.188183470040153,
+        0.059866428366538
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H007",
+      "name": "Amber Upright",
+      "category": "Piano",
+      "lufs": -20.799918542993254,
+      "active_level_db": -17.999999557206266,
+      "peak": 0.434584498405457,
+      "true_peak": 0.437191277742386,
+      "stress_true_peak": 0.931202113628387,
+      "stress_pre_safety_peak": 2.294150829315186,
+      "bass_and_mid_energy": [
+        8.189601316820789e-07,
+        0.000657017464505,
+        0.825487346484943,
+        0.160289091508389
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H008",
+      "name": "Dream Corridor",
+      "category": "Piano",
+      "lufs": -19.150761376015847,
+      "active_level_db": -18.8456089079143,
+      "peak": 0.897493124008179,
+      "true_peak": 0.89999920129776,
+      "stress_true_peak": 0.566913485527039,
+      "stress_pre_safety_peak": 0.566887676715851,
+      "bass_and_mid_energy": [
+        0.000285478646231,
+        0.044599899758944,
+        0.744978080513442,
+        0.20003643866608
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H011",
+      "name": "Tine Nocturne",
+      "category": "Electric Keys",
+      "lufs": -20.43903101259252,
+      "active_level_db": -18.000001721494304,
+      "peak": 0.425548017024994,
+      "true_peak": 0.425673723220825,
+      "stress_true_peak": 0.930008053779602,
+      "stress_pre_safety_peak": 1.094860792160034,
+      "bass_and_mid_energy": [
+        3.3041038091e-05,
+        0.074080879644026,
+        0.825039429961278,
+        0.100718987281342
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H013",
+      "name": "Silver Dyno",
+      "category": "Electric Keys",
+      "lufs": -19.22557008908632,
+      "active_level_db": -17.99999986660627,
+      "peak": 0.279069036245346,
+      "true_peak": 0.279069036245346,
+      "stress_true_peak": 0.929106295108795,
+      "stress_pre_safety_peak": 1.060091376304626,
+      "bass_and_mid_energy": [
+        1.9677025315e-05,
+        0.093666317970516,
+        0.831260789490005,
+        0.073339911345473
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H014",
+      "name": "Glass Suitcase",
+      "category": "Electric Keys",
+      "lufs": -21.45897520686956,
+      "active_level_db": -17.999998173057325,
+      "peak": 0.43661504983902,
+      "true_peak": 0.439353495836258,
+      "stress_true_peak": 0.929525136947632,
+      "stress_pre_safety_peak": 1.327226042747498,
+      "bass_and_mid_energy": [
+        8.172909100916986e-08,
+        0.013394228796524,
+        0.320210678833861,
+        0.632338132167614
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H017",
+      "name": "Electric Velvet",
+      "category": "Electric Keys",
+      "lufs": -19.157445355244167,
+      "active_level_db": -17.999998303721068,
+      "peak": 0.299603015184402,
+      "true_peak": 0.299603015184402,
+      "stress_true_peak": 0.928136587142944,
+      "stress_pre_safety_peak": 0.956187188625336,
+      "bass_and_mid_energy": [
+        1.5574369483e-05,
+        0.005404272086445,
+        0.062763161161779,
+        0.892430472233888
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H023",
+      "name": "Chapel Bass",
+      "category": "Organ",
+      "lufs": -18.697760364729067,
+      "active_level_db": -18.000000794868853,
+      "peak": 0.486166745424271,
+      "true_peak": 0.486255705356598,
+      "stress_true_peak": 0.532268285751343,
+      "stress_pre_safety_peak": 0.532249987125397,
+      "bass_and_mid_energy": [
+        0.000129180783361,
+        0.186349024541765,
+        0.813515621006629,
+        6.171213216987604e-06
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H026",
+      "name": "Velvet Chapel",
+      "category": "Organ",
+      "lufs": -18.63631598817143,
+      "active_level_db": -17.999997776165223,
+      "peak": 0.183045357465744,
+      "true_peak": 0.183053195476532,
+      "stress_true_peak": 0.754978656768799,
+      "stress_pre_safety_peak": 0.754970610141754,
+      "bass_and_mid_energy": [
+        4.678598201999667e-06,
+        0.071789818925502,
+        0.839590418294513,
+        0.088596822543432
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H027",
+      "name": "Digital Nave",
+      "category": "Organ",
+      "lufs": -18.640324847972224,
+      "active_level_db": -18.000002528472635,
+      "peak": 0.262979954481125,
+      "true_peak": 0.263015985488892,
+      "stress_true_peak": 0.928091585636139,
+      "stress_pre_safety_peak": 0.975798547267914,
+      "bass_and_mid_energy": [
+        1.524261583412439e-06,
+        0.02266067208667,
+        0.303636663822896,
+        0.67370108878653
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H028",
+      "name": "Rave Congregation Keys",
+      "category": "Organ",
+      "lufs": -18.704029104461764,
+      "active_level_db": -17.99999739435181,
+      "peak": 0.547463655471802,
+      "true_peak": 0.547571897506714,
+      "stress_true_peak": 0.598191618919373,
+      "stress_pre_safety_peak": 0.598139703273773,
+      "bass_and_mid_energy": [
+        6.5923397042e-05,
+        0.114166067328661,
+        0.836017443073504,
+        0.04941617951891
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H030",
+      "name": "Pan Lantern",
+      "category": "Mallets",
+      "lufs": -21.08682928416903,
+      "active_level_db": -17.942409539555484,
+      "peak": 0.294410914182663,
+      "true_peak": 0.294517338275909,
+      "stress_true_peak": 0.929421007633209,
+      "stress_pre_safety_peak": 2.051337242126465,
+      "bass_and_mid_energy": [
+        1.08905629131447e-07,
+        0.058728508389651,
+        0.919793757812094,
+        0.021124415270557
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H032",
+      "name": "Silverwood",
+      "category": "Mallets",
+      "lufs": -19.115427858265022,
+      "active_level_db": -18.00000111020248,
+      "peak": 0.230884686112404,
+      "true_peak": 0.230914071202278,
+      "stress_true_peak": 0.929046928882599,
+      "stress_pre_safety_peak": 1.112890958786011,
+      "bass_and_mid_energy": [
+        3.011559815959364e-07,
+        0.109424423631442,
+        0.890570382388328,
+        3.966501082026593e-06
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H033",
+      "name": "Copper Kalimba",
+      "category": "Mallets",
+      "lufs": -20.690101700821458,
+      "active_level_db": -17.889172379774994,
+      "peak": 0.350008219480515,
+      "true_peak": 0.35001814365387,
+      "stress_true_peak": 0.930821120738983,
+      "stress_pre_safety_peak": 1.503600478172302,
+      "bass_and_mid_energy": [
+        0.013118082067898,
+        0.055020790468232,
+        0.720673883493985,
+        0.191104105297199
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H034",
+      "name": "Wind Chimes",
+      "category": "Mallets",
+      "lufs": -18.43225730716104,
+      "active_level_db": -17.99999930665027,
+      "peak": 0.421333074569702,
+      "true_peak": 0.421333074569702,
+      "stress_true_peak": 0.932390451431274,
+      "stress_pre_safety_peak": 1.740713834762573,
+      "bass_and_mid_energy": [
+        6.506606131739223e-09,
+        2.243876581673982e-06,
+        0.684739725782729,
+        0.216175809813852
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H037",
+      "name": "Wire Garden",
+      "category": "Mallets",
+      "lufs": -19.493584708806754,
+      "active_level_db": -17.96647088257938,
+      "peak": 0.367901057004929,
+      "true_peak": 0.367901057004929,
+      "stress_true_peak": 0.930304050445557,
+      "stress_pre_safety_peak": 1.43532383441925,
+      "bass_and_mid_energy": [
+        0.001335982115318,
+        0.786962364538322,
+        0.172481397959387,
+        0.038633577876714
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H039",
+      "name": "Organ Avenue",
+      "category": "Bass",
+      "lufs": -18.725169248023324,
+      "active_level_db": -18.000002014776843,
+      "peak": 0.52600222826004,
+      "true_peak": 0.52600222826004,
+      "stress_true_peak": 0.727760672569275,
+      "stress_pre_safety_peak": 0.727762758731842,
+      "bass_and_mid_energy": [
+        0.450728219221024,
+        0.54916418349418,
+        0.00010672419024,
+        8.611075286734593e-07
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H040",
+      "name": "Digital Pick",
+      "category": "Bass",
+      "lufs": -18.695800661647336,
+      "active_level_db": -18.00000232047707,
+      "peak": 0.524302840232849,
+      "true_peak": 0.524723172187805,
+      "stress_true_peak": 0.649398922920227,
+      "stress_pre_safety_peak": 0.647728025913239,
+      "bass_and_mid_energy": [
+        0.422109035991618,
+        0.481693112663346,
+        0.07610065659869,
+        0.01950611178229
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H042",
+      "name": "Fretless Lantern",
+      "category": "Bass",
+      "lufs": -18.701823347585847,
+      "active_level_db": -18.00000013703413,
+      "peak": 0.312212735414505,
+      "true_peak": 0.312212735414505,
+      "stress_true_peak": 0.367161720991135,
+      "stress_pre_safety_peak": 0.367157399654388,
+      "bass_and_mid_energy": [
+        0.487160997627012,
+        0.512816123582083,
+        2.2068011219e-05,
+        8.039250433440731e-07
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H043",
+      "name": "House Foundation",
+      "category": "Bass",
+      "lufs": -18.740449236939174,
+      "active_level_db": -18.0000012013182,
+      "peak": 0.747379541397095,
+      "true_peak": 0.747379541397095,
+      "stress_true_peak": 0.926773071289062,
+      "stress_pre_safety_peak": 1.030506253242493,
+      "bass_and_mid_energy": [
+        0.273535046388437,
+        0.649440409599361,
+        0.077022294833847,
+        2.239604643966229e-06
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H047",
+      "name": "Cosmic Lobby",
+      "category": "Pads",
+      "lufs": -18.11834931637719,
+      "active_level_db": -18.000001157372743,
+      "peak": 0.215777575969696,
+      "true_peak": 0.215876206755638,
+      "stress_true_peak": 0.878445506095886,
+      "stress_pre_safety_peak": 0.876070439815521,
+      "bass_and_mid_energy": [
+        1.784666971844518e-07,
+        0.078604225436227,
+        0.738898916095462,
+        0.162932683130495
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H048",
+      "name": "Lore Horizon",
+      "category": "Pads",
+      "lufs": -18.137775820889185,
+      "active_level_db": -18.00000011925777,
+      "peak": 0.314819663763046,
+      "true_peak": 0.314992100000381,
+      "stress_true_peak": 0.930153846740723,
+      "stress_pre_safety_peak": 1.158652663230896,
+      "bass_and_mid_energy": [
+        1.397961171719797e-07,
+        0.047813853312982,
+        0.457499543399603,
+        0.485797151994361
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H050",
+      "name": "Magic Terrace",
+      "category": "Pads",
+      "lufs": -18.141617510298072,
+      "active_level_db": -17.999997424018755,
+      "peak": 0.422422528266907,
+      "true_peak": 0.42336317896843,
+      "stress_true_peak": 0.930790960788727,
+      "stress_pre_safety_peak": 1.648095488548279,
+      "bass_and_mid_energy": [
+        1.256178292304018e-09,
+        1.535904486732409e-08,
+        0.395787007056793,
+        0.443061585779989
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H051",
+      "name": "Amber Atmosphere",
+      "category": "Pads",
+      "lufs": -18.228446083876587,
+      "active_level_db": -18.0000021161208,
+      "peak": 0.514561355113983,
+      "true_peak": 0.51632958650589,
+      "stress_true_peak": 0.930533528327942,
+      "stress_pre_safety_peak": 1.515214800834656,
+      "bass_and_mid_energy": [
+        8.52841574484307e-07,
+        0.047212893520083,
+        0.483985562174495,
+        0.385518309376276
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H052",
+      "name": "Polar Atrium",
+      "category": "Pads",
+      "lufs": -18.13780121110201,
+      "active_level_db": -17.99999781431076,
+      "peak": 0.380587339401245,
+      "true_peak": 0.381825745105743,
+      "stress_true_peak": 0.931212186813354,
+      "stress_pre_safety_peak": 1.858191609382629,
+      "bass_and_mid_energy": [
+        1.180780069533634e-06,
+        0.006541434431654,
+        0.108668735730831,
+        0.829893131640719
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H054",
+      "name": "Glass Canopy",
+      "category": "Pads",
+      "lufs": -18.215561675454378,
+      "active_level_db": -17.99999713795464,
+      "peak": 0.274830341339111,
+      "true_peak": 0.274830341339111,
+      "stress_true_peak": 0.928869843482971,
+      "stress_pre_safety_peak": 1.019073128700256,
+      "bass_and_mid_energy": [
+        3.676401597619836e-07,
+        0.080192938210175,
+        0.758529017268148,
+        0.14279558156686
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H055",
+      "name": "Night Exhibition",
+      "category": "Pads",
+      "lufs": -18.12559013226079,
+      "active_level_db": -17.99999950276887,
+      "peak": 0.544661521911621,
+      "true_peak": 0.544979095458984,
+      "stress_true_peak": 0.930819272994995,
+      "stress_pre_safety_peak": 1.961736798286438,
+      "bass_and_mid_energy": [
+        9.552578901604358e-07,
+        0.006041319395206,
+        0.186093706216431,
+        0.807104732301833
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H057",
+      "name": "Symphonic Avenue",
+      "category": "Strings",
+      "lufs": -18.418632191636345,
+      "active_level_db": -18.000000706412134,
+      "peak": 0.363833844661713,
+      "true_peak": 0.364955961704254,
+      "stress_true_peak": 0.859279930591583,
+      "stress_pre_safety_peak": 0.843729674816132,
+      "bass_and_mid_energy": [
+        7.818722967811418e-08,
+        2.737709256037639e-06,
+        0.104307813397715,
+        0.626097938336349
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H058",
+      "name": "Cello Gallery",
+      "category": "Strings",
+      "lufs": -18.18051967143077,
+      "active_level_db": -17.999999491509044,
+      "peak": 0.498720169067383,
+      "true_peak": 0.498807460069656,
+      "stress_true_peak": 0.930949926376343,
+      "stress_pre_safety_peak": 2.328121662139893,
+      "bass_and_mid_energy": [
+        1.0535070045e-05,
+        0.071928046085934,
+        0.669971567911409,
+        0.250650876202528
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H059",
+      "name": "Pizzicato Steps",
+      "category": "Strings",
+      "lufs": -21.996912630908174,
+      "active_level_db": -18.000000313219367,
+      "peak": 0.354502737522125,
+      "true_peak": 0.354703575372696,
+      "stress_true_peak": 0.878536343574524,
+      "stress_pre_safety_peak": 0.879680454730988,
+      "bass_and_mid_energy": [
+        1.610246559012286e-06,
+        0.000592426013374,
+        0.89934102696433,
+        0.09753701186935
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H060",
+      "name": "Chamber Cinema",
+      "category": "Strings",
+      "lufs": -20.45782380519741,
+      "active_level_db": -17.95039912169454,
+      "peak": 0.475093960762024,
+      "true_peak": 0.475382715463638,
+      "stress_true_peak": 0.930782854557037,
+      "stress_pre_safety_peak": 3.048758506774902,
+      "bass_and_mid_energy": [
+        0.001313201258955,
+        0.088323553114011,
+        0.610236201110611,
+        0.264578626599877
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H062",
+      "name": "Velvet Orchestra",
+      "category": "Strings",
+      "lufs": -18.287575853427885,
+      "active_level_db": -17.99999691525063,
+      "peak": 0.376453071832657,
+      "true_peak": 0.377098143100739,
+      "stress_true_peak": 0.930507361888885,
+      "stress_pre_safety_peak": 1.862775325775146,
+      "bass_and_mid_energy": [
+        7.027762520393327e-08,
+        6.4439099654e-05,
+        0.560712489858115,
+        0.428884800456708
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H063",
+      "name": "Digital Quartet",
+      "category": "Strings",
+      "lufs": -22.32655050636734,
+      "active_level_db": -17.99999799647599,
+      "peak": 0.375799834728241,
+      "true_peak": 0.375821471214294,
+      "stress_true_peak": 0.766043901443481,
+      "stress_pre_safety_peak": 0.766054511070251,
+      "bass_and_mid_energy": [
+        5.632920696175453e-07,
+        0.00070919413251,
+        0.857016974758221,
+        0.137242659498457
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H064",
+      "name": "Staccato Hall",
+      "category": "Strings",
+      "lufs": -22.013966997728335,
+      "active_level_db": -18.000000844090284,
+      "peak": 0.540708243846893,
+      "true_peak": 0.547542333602905,
+      "stress_true_peak": 0.93010139465332,
+      "stress_pre_safety_peak": 1.467712640762329,
+      "bass_and_mid_energy": [
+        1.245265732585905e-06,
+        7.1389393355e-05,
+        0.232404097249038,
+        0.51720693382068
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H065",
+      "name": "Ooh Observatory",
+      "category": "Voices",
+      "lufs": -18.224122619567193,
+      "active_level_db": -17.999999647512347,
+      "peak": 0.319923758506775,
+      "true_peak": 0.320135295391083,
+      "stress_true_peak": 0.930719017982483,
+      "stress_pre_safety_peak": 1.525330305099487,
+      "bass_and_mid_energy": [
+        5.61001630871119e-07,
+        0.024697058788843,
+        0.776155991544881,
+        0.198628639724649
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H066",
+      "name": "Ah Glasshouse",
+      "category": "Voices",
+      "lufs": -20.973447142621865,
+      "active_level_db": -20.107864042008654,
+      "peak": 0.89911961555481,
+      "true_peak": 0.899596035480499,
+      "stress_true_peak": 0.931977212429047,
+      "stress_pre_safety_peak": 2.815160512924194,
+      "bass_and_mid_energy": [
+        0.000255884450169,
+        0.008028870595307,
+        0.121176354151588,
+        0.824103998678098
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H067",
+      "name": "Vocal Crystal",
+      "category": "Voices",
+      "lufs": -18.134446419463597,
+      "active_level_db": -17.999995232215515,
+      "peak": 0.305903106927872,
+      "true_peak": 0.306110978126526,
+      "stress_true_peak": 0.929842174053192,
+      "stress_pre_safety_peak": 1.178227543830872,
+      "bass_and_mid_energy": [
+        1.159184068587811e-07,
+        0.052096136150684,
+        0.48824532914643,
+        0.454027304361789
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H068",
+      "name": "Choir Lantern",
+      "category": "Voices",
+      "lufs": -18.563719546150732,
+      "active_level_db": -18.00000066057116,
+      "peak": 0.433603465557098,
+      "true_peak": 0.434100091457367,
+      "stress_true_peak": 0.930740475654602,
+      "stress_pre_safety_peak": 1.42733359336853,
+      "bass_and_mid_energy": [
+        9.487396557211932e-07,
+        0.006215429125128,
+        0.049967177760625,
+        0.926895064493096
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H069",
+      "name": "Air Chapel",
+      "category": "Voices",
+      "lufs": -18.08106697777541,
+      "active_level_db": -17.9999987127106,
+      "peak": 0.41086345911026,
+      "true_peak": 0.411711394786835,
+      "stress_true_peak": 0.930861413478851,
+      "stress_pre_safety_peak": 1.542888283729553,
+      "bass_and_mid_energy": [
+        3.874011321289851e-06,
+        0.09499371221266,
+        0.659429931793961,
+        0.092335379995565
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H070",
+      "name": "Digital Syllable",
+      "category": "Voices",
+      "lufs": -21.159502786343833,
+      "active_level_db": -17.999996437172797,
+      "peak": 0.527189671993256,
+      "true_peak": 0.527903914451599,
+      "stress_true_peak": 0.931371331214905,
+      "stress_pre_safety_peak": 1.572307229042053,
+      "bass_and_mid_energy": [
+        7.7415627785e-05,
+        0.069682873160802,
+        0.501916225720358,
+        0.427244770081169
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H071",
+      "name": "Soft Congregation",
+      "category": "Voices",
+      "lufs": -18.20924829170896,
+      "active_level_db": -17.999999121544423,
+      "peak": 0.415869623422623,
+      "true_peak": 0.41880065202713,
+      "stress_true_peak": 0.930587351322174,
+      "stress_pre_safety_peak": 1.195900082588196,
+      "bass_and_mid_energy": [
+        2.46691467090421e-06,
+        0.017157624779521,
+        0.118109604031205,
+        0.86268124360429
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H074",
+      "name": "Pole Reflection",
+      "category": "Textures",
+      "lufs": -18.496260068362606,
+      "active_level_db": -18.000000577567235,
+      "peak": 0.261565059423447,
+      "true_peak": 0.261896759271622,
+      "stress_true_peak": 0.868179023265839,
+      "stress_pre_safety_peak": 0.868248462677002,
+      "bass_and_mid_energy": [
+        3.76089048960093e-06,
+        4.5290986813e-05,
+        0.896118327380126,
+        0.081324977169875
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H076",
+      "name": "Bottled Light",
+      "category": "Textures",
+      "lufs": -20.34828198779959,
+      "active_level_db": -17.999998079437923,
+      "peak": 0.240293025970459,
+      "true_peak": 0.240318015217781,
+      "stress_true_peak": 0.928669333457947,
+      "stress_pre_safety_peak": 1.020803093910217,
+      "bass_and_mid_energy": [
+        7.261073784419291e-07,
+        0.082613229395397,
+        0.906988049781215,
+        0.010174367300616
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H077",
+      "name": "Metal Rainfall",
+      "category": "Textures",
+      "lufs": -18.978509999338964,
+      "active_level_db": -18.000001225599707,
+      "peak": 0.392028033733368,
+      "true_peak": 0.392346531152725,
+      "stress_true_peak": 0.931052982807159,
+      "stress_pre_safety_peak": 1.59054172039032,
+      "bass_and_mid_energy": [
+        0.000748412704761,
+        0.776839932230177,
+        0.152908291506848,
+        0.067628727995306
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H078",
+      "name": "Spectrum Pavilion",
+      "category": "Textures",
+      "lufs": -18.120992508384635,
+      "active_level_db": -17.999997445978742,
+      "peak": 0.29425984621048,
+      "true_peak": 0.29425984621048,
+      "stress_true_peak": 0.930404424667358,
+      "stress_pre_safety_peak": 1.185750365257263,
+      "bass_and_mid_energy": [
+        1.254765204395107e-07,
+        0.05338652791542,
+        0.500160472682274,
+        0.443855328864438
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H079",
+      "name": "Bowed Planet",
+      "category": "Textures",
+      "lufs": -18.20975531550282,
+      "active_level_db": -18.00000624164444,
+      "peak": 0.570243954658508,
+      "true_peak": 0.570243954658508,
+      "stress_true_peak": 0.93240749835968,
+      "stress_pre_safety_peak": 1.821142077445984,
+      "bass_and_mid_energy": [
+        7.481483611236833e-08,
+        0.002883312463567,
+        0.306502101723083,
+        0.661896458744527
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H081",
+      "name": "Skyline Seven",
+      "category": "Leads",
+      "lufs": -18.54455968120666,
+      "active_level_db": -17.999998296201912,
+      "peak": 0.372865468263626,
+      "true_peak": 0.373647928237915,
+      "stress_true_peak": 0.930868685245514,
+      "stress_pre_safety_peak": 1.238132119178772,
+      "bass_and_mid_energy": [
+        7.741135145683833e-06,
+        0.061129363527482,
+        0.733247765136561,
+        0.167833591786909
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H082",
+      "name": "Anthem Beacon",
+      "category": "Leads",
+      "lufs": -18.557481350378406,
+      "active_level_db": -17.99999927787636,
+      "peak": 0.422488540410995,
+      "true_peak": 0.422488540410995,
+      "stress_true_peak": 0.930497467517853,
+      "stress_pre_safety_peak": 1.251081228256226,
+      "bass_and_mid_energy": [
+        3.484862012232537e-07,
+        0.029967226851371,
+        0.595004304471451,
+        0.286577840764964
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H083",
+      "name": "Pulse Runway",
+      "category": "Leads",
+      "lufs": -18.583728668907934,
+      "active_level_db": -18.000002181647144,
+      "peak": 0.264230281114578,
+      "true_peak": 0.265605241060257,
+      "stress_true_peak": 0.912117958068848,
+      "stress_pre_safety_peak": 0.889426946640015,
+      "bass_and_mid_energy": [
+        4.8166441701e-05,
+        0.074625335135356,
+        0.808685009888187,
+        0.0870142567064
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H084",
+      "name": "Feedback Crown",
+      "category": "Leads",
+      "lufs": -18.705070283902906,
+      "active_level_db": -18.00000091403432,
+      "peak": 0.366537511348724,
+      "true_peak": 0.366812735795975,
+      "stress_true_peak": 0.421834230422974,
+      "stress_pre_safety_peak": 0.421744108200073,
+      "bass_and_mid_energy": [
+        1.8513833856e-05,
+        0.02437007508137,
+        0.879143285865807,
+        0.087692678043921
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H085",
+      "name": "Triangle Voltage",
+      "category": "Leads",
+      "lufs": -18.611932012877595,
+      "active_level_db": -18.00000480704654,
+      "peak": 0.247100979089737,
+      "true_peak": 0.247100979089737,
+      "stress_true_peak": 0.268985539674759,
+      "stress_pre_safety_peak": 0.269057363271713,
+      "bass_and_mid_energy": [
+        7.4997139559e-05,
+        0.136368798588564,
+        0.860145123306988,
+        0.003406453087916
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H086",
+      "name": "Fifth Horizon",
+      "category": "Leads",
+      "lufs": -18.495608236505266,
+      "active_level_db": -18.000001380589246,
+      "peak": 0.405016511678696,
+      "true_peak": 0.405038595199585,
+      "stress_true_peak": 0.930098176002502,
+      "stress_pre_safety_peak": 1.21881103515625,
+      "bass_and_mid_energy": [
+        9.783564346439813e-06,
+        0.055528746397891,
+        0.71980438777704,
+        0.181956582518926
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H088",
+      "name": "Silver Ribbon",
+      "category": "Leads",
+      "lufs": -18.68530015432289,
+      "active_level_db": -17.999999451471457,
+      "peak": 0.566116213798523,
+      "true_peak": 0.566116213798523,
+      "stress_true_peak": 0.930257499217987,
+      "stress_pre_safety_peak": 2.067775011062622,
+      "bass_and_mid_energy": [
+        4.0353867564e-05,
+        0.152293605677657,
+        0.655785592685334,
+        0.171243175729891
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H090",
+      "name": "Copper Feedback",
+      "category": "Leads",
+      "lufs": -18.602808019400932,
+      "active_level_db": -17.999998653461002,
+      "peak": 0.227963730692863,
+      "true_peak": 0.230470657348633,
+      "stress_true_peak": 0.249723464250565,
+      "stress_pre_safety_peak": 0.247407048940659,
+      "bass_and_mid_energy": [
+        2.472194572801418e-06,
+        0.000230467493273,
+        0.878757607438057,
+        0.092461339296046
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H091",
+      "name": "Narrow Laser",
+      "category": "Leads",
+      "lufs": -18.682395932232144,
+      "active_level_db": -18.00000102555157,
+      "peak": 0.365725725889206,
+      "true_peak": 0.365798115730286,
+      "stress_true_peak": 0.50752991437912,
+      "stress_pre_safety_peak": 0.507506608963013,
+      "bass_and_mid_energy": [
+        1.386040633e-05,
+        0.084995308827904,
+        0.806617392408728,
+        0.108309137341105
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H093",
+      "name": "Warm Airfoil",
+      "category": "Leads",
+      "lufs": -18.639983615831618,
+      "active_level_db": -18.000000024932344,
+      "peak": 0.23985193669796,
+      "true_peak": 0.240043714642525,
+      "stress_true_peak": 0.263400346040726,
+      "stress_pre_safety_peak": 0.263414889574051,
+      "bass_and_mid_energy": [
+        1.692731627e-05,
+        0.090435322812383,
+        0.868432682276438,
+        0.038188160423831
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H094",
+      "name": "Resonant Launch",
+      "category": "Leads",
+      "lufs": -18.621923080725583,
+      "active_level_db": -17.999998957510016,
+      "peak": 0.257014781236649,
+      "true_peak": 0.257014781236649,
+      "stress_true_peak": 0.297990292310715,
+      "stress_pre_safety_peak": 0.296955347061157,
+      "bass_and_mid_energy": [
+        1.72116846e-05,
+        0.091050293145711,
+        0.841445807067866,
+        0.061088041158705
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H096",
+      "name": "Dawn Driver",
+      "category": "Leads",
+      "lufs": -18.601321469588584,
+      "active_level_db": -17.999995217729754,
+      "peak": 0.259388029575348,
+      "true_peak": 0.259388029575348,
+      "stress_true_peak": 0.292962610721588,
+      "stress_pre_safety_peak": 0.292753398418427,
+      "bass_and_mid_energy": [
+        1.9972878987e-05,
+        0.084284226723696,
+        0.848011068666741,
+        0.063895382256855
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H098",
+      "name": "Amber Supersky",
+      "category": "Pads",
+      "lufs": -18.09255729220341,
+      "active_level_db": -18.000000386630656,
+      "peak": 0.387402564287186,
+      "true_peak": 0.388098537921906,
+      "stress_true_peak": 0.929988980293274,
+      "stress_pre_safety_peak": 1.084508419036865,
+      "bass_and_mid_energy": [
+        1.241617773275252e-07,
+        0.033317656735626,
+        0.55394392119949,
+        0.375659696741712
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H099",
+      "name": "Triangle Aurora",
+      "category": "Pads",
+      "lufs": -18.285141892208603,
+      "active_level_db": -17.999999026235262,
+      "peak": 0.216718778014183,
+      "true_peak": 0.216734260320663,
+      "stress_true_peak": 0.888487160205841,
+      "stress_pre_safety_peak": 0.888250768184662,
+      "bass_and_mid_energy": [
+        1.995366394105477e-07,
+        0.093950741148269,
+        0.903818464879524,
+        0.002197422160979
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H100",
+      "name": "Feedback Nebula",
+      "category": "Pads",
+      "lufs": -18.133550257900634,
+      "active_level_db": -18.000000627346065,
+      "peak": 0.233653903007507,
+      "true_peak": 0.233710959553719,
+      "stress_true_peak": 0.868768692016602,
+      "stress_pre_safety_peak": 0.868734240531921,
+      "bass_and_mid_energy": [
+        1.470322882580606e-07,
+        0.057980754891407,
+        0.856855707075438,
+        0.079758394631148
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H101",
+      "name": "Pulse Constellation",
+      "category": "Pads",
+      "lufs": -18.174635749152895,
+      "active_level_db": -17.999998156465345,
+      "peak": 0.297149449586868,
+      "true_peak": 0.297199428081512,
+      "stress_true_peak": 0.928415477275848,
+      "stress_pre_safety_peak": 0.964417934417725,
+      "bass_and_mid_energy": [
+        2.766024660236562e-06,
+        0.048094416243834,
+        0.727834262879746,
+        0.169755425001969
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H102",
+      "name": "Silver Canopy",
+      "category": "Pads",
+      "lufs": -18.083751716434413,
+      "active_level_db": -18.000002533662002,
+      "peak": 0.387247204780579,
+      "true_peak": 0.387247204780579,
+      "stress_true_peak": 0.928912341594696,
+      "stress_pre_safety_peak": 0.951187789440155,
+      "bass_and_mid_energy": [
+        1.395550956500173e-07,
+        0.030802484769601,
+        0.366622948846372,
+        0.514938937201131
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H103",
+      "name": "Quiet Horizon",
+      "category": "Pads",
+      "lufs": -18.137634023439738,
+      "active_level_db": -17.999999722590598,
+      "peak": 0.37873375415802,
+      "true_peak": 0.378768622875214,
+      "stress_true_peak": 0.92962783575058,
+      "stress_pre_safety_peak": 1.032659292221069,
+      "bass_and_mid_energy": [
+        2.359755108413963e-06,
+        0.066425283069478,
+        0.830767567330927,
+        0.102792287162693
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H104",
+      "name": "Fifth Atmosphere",
+      "category": "Pads",
+      "lufs": -18.13731530064303,
+      "active_level_db": -18.00000185820475,
+      "peak": 0.317076325416565,
+      "true_peak": 0.319564133882523,
+      "stress_true_peak": 0.925540030002594,
+      "stress_pre_safety_peak": 0.883578598499298,
+      "bass_and_mid_energy": [
+        9.817297521625265e-08,
+        0.015338591832874,
+        0.183216713161793,
+        0.699676288135733
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H106",
+      "name": "Northern Assembly",
+      "category": "Pads",
+      "lufs": -18.245119716434818,
+      "active_level_db": -18.000002102408114,
+      "peak": 0.32294163107872,
+      "true_peak": 0.32294163107872,
+      "stress_true_peak": 0.928793251514435,
+      "stress_pre_safety_peak": 1.188305616378784,
+      "bass_and_mid_energy": [
+        1.768188441001806e-07,
+        0.079954638916178,
+        0.879825314648097,
+        0.040219647280533
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H107",
+      "name": "Dusk Feedback",
+      "category": "Pads",
+      "lufs": -18.129809831189757,
+      "active_level_db": -18.000003025811314,
+      "peak": 0.219159036874771,
+      "true_peak": 0.21940778195858,
+      "stress_true_peak": 0.927664279937744,
+      "stress_pre_safety_peak": 0.946215212345123,
+      "bass_and_mid_energy": [
+        9.577129573508835e-08,
+        4.3973011669e-05,
+        0.798646622133377,
+        0.173717150382356
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H108",
+      "name": "Airwave Terrace",
+      "category": "Pads",
+      "lufs": -18.148001556970332,
+      "active_level_db": -18.000001992968873,
+      "peak": 0.366228371858597,
+      "true_peak": 0.36634349822998,
+      "stress_true_peak": 0.823667526245117,
+      "stress_pre_safety_peak": 0.816262781620026,
+      "bass_and_mid_energy": [
+        1.537456528214745e-07,
+        0.045564971590895,
+        0.868930604073788,
+        0.051760587047275
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H110",
+      "name": "Pulse Raindrop",
+      "category": "Plucks",
+      "lufs": -21.84012021239216,
+      "active_level_db": -17.815492783580925,
+      "peak": 0.491643875837326,
+      "true_peak": 0.491643875837326,
+      "stress_true_peak": 0.930736124515533,
+      "stress_pre_safety_peak": 1.630937457084656,
+      "bass_and_mid_energy": [
+        0.00106366285364,
+        0.126261449420018,
+        0.802085159541562,
+        0.070348880695734
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H111",
+      "name": "Anthem Fragment",
+      "category": "Plucks",
+      "lufs": -20.81545878168929,
+      "active_level_db": -18.00000144826423,
+      "peak": 0.462459355592728,
+      "true_peak": 0.464968264102936,
+      "stress_true_peak": 0.931242704391479,
+      "stress_pre_safety_peak": 1.685837030410767,
+      "bass_and_mid_energy": [
+        0.000149149707213,
+        0.08607334770663,
+        0.623199093802625,
+        0.253618379217965
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H112",
+      "name": "Glass Shortwave",
+      "category": "Plucks",
+      "lufs": -19.770587757208826,
+      "active_level_db": -17.999998047198503,
+      "peak": 0.303968071937561,
+      "true_peak": 0.303968071937561,
+      "stress_true_peak": 0.929905593395233,
+      "stress_pre_safety_peak": 1.212537169456482,
+      "bass_and_mid_energy": [
+        2.2475442483e-05,
+        0.057675806787185,
+        0.512587556945896,
+        0.426576002908921
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H113",
+      "name": "Seven Sparks",
+      "category": "Plucks",
+      "lufs": -21.322715832049155,
+      "active_level_db": -17.999999258119935,
+      "peak": 0.557839512825012,
+      "true_peak": 0.559003949165344,
+      "stress_true_peak": 0.931527316570282,
+      "stress_pre_safety_peak": 1.98538076877594,
+      "bass_and_mid_energy": [
+        0.001422083428162,
+        0.057870730257072,
+        0.655132299284753,
+        0.277612104155583
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H114",
+      "name": "Copper String",
+      "category": "Plucks",
+      "lufs": -20.42178064939292,
+      "active_level_db": -17.999998331582535,
+      "peak": 0.347554117441177,
+      "true_peak": 0.347557336091995,
+      "stress_true_peak": 0.931254029273987,
+      "stress_pre_safety_peak": 1.34598171710968,
+      "bass_and_mid_energy": [
+        0.000182021454909,
+        0.094625374049991,
+        0.720587100051381,
+        0.165111034116059
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H116",
+      "name": "Digital Plectrum",
+      "category": "Plucks",
+      "lufs": -20.321425521757092,
+      "active_level_db": -18.00000110551762,
+      "peak": 0.464019507169724,
+      "true_peak": 0.465899407863617,
+      "stress_true_peak": 0.930932343006134,
+      "stress_pre_safety_peak": 1.77255642414093,
+      "bass_and_mid_energy": [
+        8.1525434813e-05,
+        0.062843398097977,
+        0.512629881919391,
+        0.406795807746304
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H117",
+      "name": "Neon Harp",
+      "category": "Plucks",
+      "lufs": -21.3784672246081,
+      "active_level_db": -17.999998574739767,
+      "peak": 0.416054755449295,
+      "true_peak": 0.416054755449295,
+      "stress_true_peak": 0.929447948932648,
+      "stress_pre_safety_peak": 1.437544703483582,
+      "bass_and_mid_energy": [
+        0.000262596432691,
+        0.11048408060572,
+        0.859746824025783,
+        0.013410924221551
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H118",
+      "name": "Velvet Sequence Key",
+      "category": "Plucks",
+      "lufs": -21.099046853660358,
+      "active_level_db": -17.99999634425355,
+      "peak": 0.386307507753372,
+      "true_peak": 0.386340379714966,
+      "stress_true_peak": 0.929841637611389,
+      "stress_pre_safety_peak": 1.266029119491577,
+      "bass_and_mid_energy": [
+        0.000469412950112,
+        0.10741653464318,
+        0.823115194889784,
+        0.068619715645593
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H119",
+      "name": "Fifth Flicker",
+      "category": "Plucks",
+      "lufs": -20.410755544130634,
+      "active_level_db": -17.946057460773538,
+      "peak": 0.508855044841766,
+      "true_peak": 0.5256108045578,
+      "stress_true_peak": 0.932321608066559,
+      "stress_pre_safety_peak": 1.912030696868896,
+      "bass_and_mid_energy": [
+        0.000137749921605,
+        0.075585889700289,
+        0.70320492474717,
+        0.198731456292598
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H120",
+      "name": "Silver Icicle",
+      "category": "Plucks",
+      "lufs": -19.830297070416,
+      "active_level_db": -17.952407395185492,
+      "peak": 0.342674314975739,
+      "true_peak": 0.342674314975739,
+      "stress_true_peak": 0.930669009685516,
+      "stress_pre_safety_peak": 1.167900204658508,
+      "bass_and_mid_energy": [
+        4.5474868689e-05,
+        0.026820318766986,
+        0.360240296347494,
+        0.360950940859558
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H121",
+      "name": "Seven Engine",
+      "category": "Bass",
+      "lufs": -18.803692755229154,
+      "active_level_db": -17.99999905899792,
+      "peak": 0.739022552967072,
+      "true_peak": 0.739075183868408,
+      "stress_true_peak": 0.809146344661713,
+      "stress_pre_safety_peak": 0.809167325496674,
+      "bass_and_mid_energy": [
+        0.364474047538484,
+        0.474935310052096,
+        0.142034469271461,
+        0.018541770406988
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H124",
+      "name": "Rubber Airfoil",
+      "category": "Bass",
+      "lufs": -18.764432880457377,
+      "active_level_db": -17.99999916438502,
+      "peak": 0.773398578166962,
+      "true_peak": 0.774447202682495,
+      "stress_true_peak": 0.787997543811798,
+      "stress_pre_safety_peak": 0.787556946277618,
+      "bass_and_mid_energy": [
+        0.337949675161665,
+        0.572481378837429,
+        0.075168604652657,
+        0.014189292308923
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H126",
+      "name": "Octave Motor",
+      "category": "Bass",
+      "lufs": -18.717693177285742,
+      "active_level_db": -18.000002366042533,
+      "peak": 0.849221348762512,
+      "true_peak": 0.849221348762512,
+      "stress_true_peak": 0.915144681930542,
+      "stress_pre_safety_peak": 0.912276387214661,
+      "bass_and_mid_energy": [
+        0.155683243272394,
+        0.614700901479993,
+        0.193544582121925,
+        0.035002945386068
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H127",
+      "name": "Sub Terminal",
+      "category": "Bass",
+      "lufs": -18.744251544455153,
+      "active_level_db": -18.000001875182672,
+      "peak": 0.621312141418457,
+      "true_peak": 0.621312141418457,
+      "stress_true_peak": 0.925672590732574,
+      "stress_pre_safety_peak": 1.187489032745361,
+      "bass_and_mid_energy": [
+        0.976799017436562,
+        0.022496800068104,
+        0.000676164151486,
+        2.7974925823e-05
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H128",
+      "name": "Resonant Landing",
+      "category": "Bass",
+      "lufs": -18.756586624462383,
+      "active_level_db": -18.00000228959427,
+      "peak": 0.700739085674286,
+      "true_peak": 0.700739085674286,
+      "stress_true_peak": 0.750384569168091,
+      "stress_pre_safety_peak": 0.750347077846527,
+      "bass_and_mid_energy": [
+        0.006446251158333,
+        0.792278152784653,
+        0.193103478333373,
+        0.008165276685837
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H130",
+      "name": "Metal Wing",
+      "category": "Bass",
+      "lufs": -18.712972780767185,
+      "active_level_db": -17.999999521360568,
+      "peak": 0.525113821029663,
+      "true_peak": 0.525134205818176,
+      "stress_true_peak": 0.573799073696136,
+      "stress_pre_safety_peak": 0.573803246021271,
+      "bass_and_mid_energy": [
+        0.454967807045998,
+        0.496119794686063,
+        0.043874064398074,
+        0.005035955845801
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H135",
+      "name": "Triangle Compass",
+      "category": "Rhythmic Plucks",
+      "lufs": -20.6590641652323,
+      "active_level_db": -17.99999712531695,
+      "peak": 0.489661872386932,
+      "true_peak": 0.491418868303299,
+      "stress_true_peak": 0.931805372238159,
+      "stress_pre_safety_peak": 1.876789450645447,
+      "bass_and_mid_energy": [
+        0.000317115168273,
+        0.098671567809133,
+        0.797923807839369,
+        0.102533894676661
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H137",
+      "name": "Velvet Motion",
+      "category": "Rhythmic Plucks",
+      "lufs": -21.08631640447169,
+      "active_level_db": -17.999998825109632,
+      "peak": 0.400316566228867,
+      "true_peak": 0.401978075504303,
+      "stress_true_peak": 0.93080735206604,
+      "stress_pre_safety_peak": 1.269974946975708,
+      "bass_and_mid_energy": [
+        0.000390944508782,
+        0.100751973829774,
+        0.770717089437482,
+        0.107503218906583
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H138",
+      "name": "Crystal Runway",
+      "category": "Rhythmic Plucks",
+      "lufs": -22.00516525820583,
+      "active_level_db": -17.904682835572437,
+      "peak": 0.353947103023529,
+      "true_peak": 0.35400265455246,
+      "stress_true_peak": 0.927865087985992,
+      "stress_pre_safety_peak": 1.250036954879761,
+      "bass_and_mid_energy": [
+        0.00034405209558,
+        0.137166588960946,
+        0.83959004685154,
+        0.022876173413519
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H139",
+      "name": "Neon Traverse",
+      "category": "Rhythmic Plucks",
+      "lufs": -21.743051840826997,
+      "active_level_db": -17.99999927131835,
+      "peak": 0.658958971500397,
+      "true_peak": 0.668903470039368,
+      "stress_true_peak": 0.930915951728821,
+      "stress_pre_safety_peak": 1.614188671112061,
+      "bass_and_mid_energy": [
+        7.3622524278e-05,
+        0.059806590983558,
+        0.732862165992872,
+        0.168191811107872
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H141",
+      "name": "Scarlet Saw",
+      "category": "Leads",
+      "lufs": -18.605553122612925,
+      "active_level_db": -17.999999857926305,
+      "peak": 0.246269524097443,
+      "true_peak": 0.248007223010063,
+      "stress_true_peak": 0.263839602470398,
+      "stress_pre_safety_peak": 0.266122102737427,
+      "bass_and_mid_energy": [
+        2.0814976464e-05,
+        0.076264526490648,
+        0.447282614473997,
+        0.301350774549589
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H142",
+      "name": "Pulse Ice",
+      "category": "Leads",
+      "lufs": -18.707898975970217,
+      "active_level_db": -18.00000047745131,
+      "peak": 0.352955311536789,
+      "true_peak": 0.353445172309875,
+      "stress_true_peak": 0.539433717727661,
+      "stress_pre_safety_peak": 0.539046287536621,
+      "bass_and_mid_energy": [
+        1.9737834621e-05,
+        0.113222644052205,
+        0.685945558331326,
+        0.19909203666956
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H143",
+      "name": "Metal Fjord",
+      "category": "Leads",
+      "lufs": -18.601308512294295,
+      "active_level_db": -18.00000008281245,
+      "peak": 0.393134832382202,
+      "true_peak": 0.394102156162262,
+      "stress_true_peak": 0.427804827690125,
+      "stress_pre_safety_peak": 0.426768213510513,
+      "bass_and_mid_energy": [
+        9.61278435355722e-06,
+        0.026798754575881,
+        0.043584345816594,
+        0.90736686941616
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H144",
+      "name": "Sync Needle",
+      "category": "Leads",
+      "lufs": -18.57390110890355,
+      "active_level_db": -18.000001610586963,
+      "peak": 0.242121741175652,
+      "true_peak": 0.244881838560104,
+      "stress_true_peak": 0.264265537261963,
+      "stress_pre_safety_peak": 0.257176607847214,
+      "bass_and_mid_energy": [
+        9.396458279836162e-07,
+        0.000969732936054,
+        0.021989222767521,
+        0.74920902481147
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H145",
+      "name": "Ring Halo",
+      "category": "Leads",
+      "lufs": -18.667533772446653,
+      "active_level_db": -18.00000074220167,
+      "peak": 0.461369574069977,
+      "true_peak": 0.461369574069977,
+      "stress_true_peak": 0.930083453655243,
+      "stress_pre_safety_peak": 1.097920060157776,
+      "bass_and_mid_energy": [
+        9.877061208964117e-08,
+        9.5207076055e-05,
+        0.002185563146512,
+        0.995928462763964
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H146",
+      "name": "Velvet Brass",
+      "category": "Leads",
+      "lufs": -18.59469061764045,
+      "active_level_db": -17.999996246661055,
+      "peak": 0.221718311309814,
+      "true_peak": 0.222241938114166,
+      "stress_true_peak": 0.852171421051025,
+      "stress_pre_safety_peak": 0.833566665649414,
+      "bass_and_mid_energy": [
+        4.054922733063325e-06,
+        0.081788704879096,
+        0.766422555657905,
+        0.129052081681869
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H147",
+      "name": "Nordic Fifth",
+      "category": "Leads",
+      "lufs": -18.64872554388347,
+      "active_level_db": -18.000004852607816,
+      "peak": 0.559293985366821,
+      "true_peak": 0.562865495681763,
+      "stress_true_peak": 0.932238578796387,
+      "stress_pre_safety_peak": 1.942067861557007,
+      "bass_and_mid_energy": [
+        2.739963477132916e-06,
+        0.160784593626507,
+        0.393018059548997,
+        0.296544838974452
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H148",
+      "name": "Hollow Signal",
+      "category": "Leads",
+      "lufs": -18.60210897846844,
+      "active_level_db": -18.00000121904613,
+      "peak": 0.300805181264877,
+      "true_peak": 0.300805181264877,
+      "stress_true_peak": 0.33021491765976,
+      "stress_pre_safety_peak": 0.330166608095169,
+      "bass_and_mid_energy": [
+        1.503289845074773e-06,
+        0.077047383617093,
+        0.736063050734255,
+        0.186428675677177
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H149",
+      "name": "Bright Compass",
+      "category": "Leads",
+      "lufs": -18.753673280905048,
+      "active_level_db": -17.999998091935495,
+      "peak": 0.855197608470917,
+      "true_peak": 0.857038557529449,
+      "stress_true_peak": 0.932499945163727,
+      "stress_pre_safety_peak": 2.859150409698486,
+      "bass_and_mid_energy": [
+        1.1705087755e-05,
+        0.095018538057757,
+        0.652503113766634,
+        0.218508162186963
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H150",
+      "name": "Vocal Relay",
+      "category": "Leads",
+      "lufs": -18.589423069717693,
+      "active_level_db": -18.00000070440956,
+      "peak": 0.308890670537949,
+      "true_peak": 0.309011906385422,
+      "stress_true_peak": 0.339873969554901,
+      "stress_pre_safety_peak": 0.339868515729904,
+      "bass_and_mid_energy": [
+        1.1918442625e-05,
+        0.056834796546683,
+        0.520886253653017,
+        0.420518639387777
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H151",
+      "name": "Steel Ribbon",
+      "category": "Leads",
+      "lufs": -18.61487368750717,
+      "active_level_db": -17.999997447293133,
+      "peak": 0.284539371728897,
+      "true_peak": 0.284545719623566,
+      "stress_true_peak": 0.361373960971832,
+      "stress_pre_safety_peak": 0.362540721893311,
+      "bass_and_mid_energy": [
+        1.985960867760862e-06,
+        0.075356284318107,
+        0.390541275649718,
+        0.453262563790848
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H152",
+      "name": "Resonant Ember",
+      "category": "Leads",
+      "lufs": -18.60847597988612,
+      "active_level_db": -17.999999619066383,
+      "peak": 0.323883920907974,
+      "true_peak": 0.323883920907974,
+      "stress_true_peak": 0.375020354986191,
+      "stress_pre_safety_peak": 0.374629110097885,
+      "bass_and_mid_energy": [
+        5.408045050854155e-06,
+        0.036155006828804,
+        0.690168861895936,
+        0.265763773093334
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H153",
+      "name": "Red Attack",
+      "category": "Bass",
+      "lufs": -20.410339116679225,
+      "active_level_db": -19.634026916497838,
+      "peak": 0.899999976158142,
+      "true_peak": 0.899999976158142,
+      "stress_true_peak": 0.928490519523621,
+      "stress_pre_safety_peak": 0.987381219863892,
+      "bass_and_mid_energy": [
+        0.363165038924853,
+        0.426854381382104,
+        0.167556322411756,
+        0.041490829336357
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H154",
+      "name": "Rubber Glacier",
+      "category": "Bass",
+      "lufs": -18.761830650768633,
+      "active_level_db": -18.000000732923592,
+      "peak": 0.735751152038574,
+      "true_peak": 0.735990762710571,
+      "stress_true_peak": 0.750224411487579,
+      "stress_pre_safety_peak": 0.750081837177277,
+      "bass_and_mid_energy": [
+        0.387657363420614,
+        0.546158792153842,
+        0.06104367569426,
+        0.005058408808524
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H155",
+      "name": "FM Sledge",
+      "category": "Bass",
+      "lufs": -18.7036988637135,
+      "active_level_db": -18.00000226183555,
+      "peak": 0.556208252906799,
+      "true_peak": 0.556208252906799,
+      "stress_true_peak": 0.609296202659607,
+      "stress_pre_safety_peak": 0.609108209609985,
+      "bass_and_mid_energy": [
+        0.433443152559306,
+        0.47168001078703,
+        0.073230839359088,
+        0.021430964868219
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H157",
+      "name": "Sync Excavator",
+      "category": "Bass",
+      "lufs": -18.715818441355697,
+      "active_level_db": -18.000002521394926,
+      "peak": 0.520208716392517,
+      "true_peak": 0.520227134227753,
+      "stress_true_peak": 0.627859711647034,
+      "stress_pre_safety_peak": 0.627856075763702,
+      "bass_and_mid_energy": [
+        0.207892246503556,
+        0.225504423903825,
+        0.409673187868691,
+        0.155613352931001
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H158",
+      "name": "Ring Undertow",
+      "category": "Bass",
+      "lufs": -18.722129304111466,
+      "active_level_db": -18.000000096063395,
+      "peak": 0.437819927930832,
+      "true_peak": 0.437819927930832,
+      "stress_true_peak": 0.490169644355774,
+      "stress_pre_safety_peak": 0.490171134471893,
+      "bass_and_mid_energy": [
+        0.042538838162794,
+        0.316185954984167,
+        0.638463350965064,
+        0.002811654164058
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H159",
+      "name": "Sub Fjord",
+      "category": "Bass",
+      "lufs": -18.66977081139912,
+      "active_level_db": -17.999999522094537,
+      "peak": 0.277789264917374,
+      "true_peak": 0.277789264917374,
+      "stress_true_peak": 0.332487434148788,
+      "stress_pre_safety_peak": 0.332487314939499,
+      "bass_and_mid_energy": [
+        0.487892161947738,
+        0.504522259883363,
+        0.007583389208705,
+        2.182894073482621e-06
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H160",
+      "name": "Acid Ember",
+      "category": "Bass",
+      "lufs": -18.681710319911808,
+      "active_level_db": -18.000000491394005,
+      "peak": 0.368934065103531,
+      "true_peak": 0.368934065103531,
+      "stress_true_peak": 0.39557284116745,
+      "stress_pre_safety_peak": 0.395446002483368,
+      "bass_and_mid_energy": [
+        0.351829168778045,
+        0.58761569989436,
+        0.05759554706301,
+        0.002844420976092
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H162",
+      "name": "Wooden Circuit",
+      "category": "Bass",
+      "lufs": -18.906139322440218,
+      "active_level_db": -17.999994690211654,
+      "peak": 0.70980179309845,
+      "true_peak": 0.70980179309845,
+      "stress_true_peak": 0.817198157310486,
+      "stress_pre_safety_peak": 0.817173659801483,
+      "bass_and_mid_energy": [
+        0.464518791492895,
+        0.530413884739354,
+        0.00504704765377,
+        2.0236551015e-05
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H164",
+      "name": "Deep Aurora",
+      "category": "Bass",
+      "lufs": -18.684650195493944,
+      "active_level_db": -18.000003120448472,
+      "peak": 0.419368803501129,
+      "true_peak": 0.419368863105774,
+      "stress_true_peak": 0.639791488647461,
+      "stress_pre_safety_peak": 0.639145612716675,
+      "bass_and_mid_energy": [
+        0.43792471531272,
+        0.555964777781795,
+        0.006109332322046,
+        1.167591886858364e-06
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H166",
+      "name": "Ring Clav",
+      "category": "Keys",
+      "lufs": -18.61154023671678,
+      "active_level_db": -17.99999844623669,
+      "peak": 0.485731989145279,
+      "true_peak": 0.486502975225449,
+      "stress_true_peak": 0.929626703262329,
+      "stress_pre_safety_peak": 1.410866856575012,
+      "bass_and_mid_energy": [
+        1.197966390910409e-07,
+        4.1665758211e-05,
+        0.013689351528076,
+        0.985840272067428
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H167",
+      "name": "Pulse Brass Key",
+      "category": "Keys",
+      "lufs": -18.708839606898326,
+      "active_level_db": -18.00000187513271,
+      "peak": 0.458611667156219,
+      "true_peak": 0.459217369556427,
+      "stress_true_peak": 0.930378317832947,
+      "stress_pre_safety_peak": 1.774180293083191,
+      "bass_and_mid_energy": [
+        2.235337367e-05,
+        0.093717214923338,
+        0.832386153057847,
+        0.072954102332952
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H168",
+      "name": "Steel Petal",
+      "category": "Keys",
+      "lufs": -19.48529253290644,
+      "active_level_db": -18.000002630886755,
+      "peak": 0.253152966499329,
+      "true_peak": 0.253152966499329,
+      "stress_true_peak": 0.927715063095093,
+      "stress_pre_safety_peak": 0.947094619274139,
+      "bass_and_mid_energy": [
+        7.816343443931566e-06,
+        0.062012283793965,
+        0.564412561086875,
+        0.326569068739034
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H169",
+      "name": "Hollow Mallet",
+      "category": "Keys",
+      "lufs": -19.189673676174504,
+      "active_level_db": -18.000001317063077,
+      "peak": 0.28569358587265,
+      "true_peak": 0.285720467567444,
+      "stress_true_peak": 0.928928673267365,
+      "stress_pre_safety_peak": 1.156810641288757,
+      "bass_and_mid_energy": [
+        3.2369530765e-05,
+        0.096285805467248,
+        0.901139022508707,
+        0.002541650371386
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H170",
+      "name": "Sync Harp",
+      "category": "Keys",
+      "lufs": -18.616055095871403,
+      "active_level_db": -18.000000037730747,
+      "peak": 0.265644013881683,
+      "true_peak": 0.265644013881683,
+      "stress_true_peak": 0.288752377033234,
+      "stress_pre_safety_peak": 0.286922514438629,
+      "bass_and_mid_energy": [
+        2.209851345103827e-06,
+        0.002516941833045,
+        0.063160635501751,
+        0.815448123834526
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H171",
+      "name": "Violet Organ",
+      "category": "Keys",
+      "lufs": -18.63693882783854,
+      "active_level_db": -18.00000240760948,
+      "peak": 0.244437158107758,
+      "true_peak": 0.244639694690704,
+      "stress_true_peak": 0.928729891777039,
+      "stress_pre_safety_peak": 1.01646101474762,
+      "bass_and_mid_energy": [
+        9.218526165301716e-06,
+        0.03242909353052,
+        0.805607226374808,
+        0.154136278067107
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H172",
+      "name": "Digital Nord Bell",
+      "category": "Keys",
+      "lufs": -19.312132879502556,
+      "active_level_db": -17.999999724023667,
+      "peak": 0.26897057890892,
+      "true_peak": 0.26897057890892,
+      "stress_true_peak": 0.929776608943939,
+      "stress_pre_safety_peak": 1.153867721557617,
+      "bass_and_mid_energy": [
+        4.428473359e-05,
+        0.086083625996746,
+        0.755943758569898,
+        0.143256634077817
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H174",
+      "name": "Glass Hammer",
+      "category": "Keys",
+      "lufs": -18.720226803133833,
+      "active_level_db": -18.000002494321585,
+      "peak": 0.355625808238983,
+      "true_peak": 0.35667896270752,
+      "stress_true_peak": 0.92982143163681,
+      "stress_pre_safety_peak": 1.091924905776978,
+      "bass_and_mid_energy": [
+        7.146586429653895e-08,
+        7.406100347483653e-06,
+        0.00040287997545,
+        0.99603123590862
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H177",
+      "name": "FM Twilight",
+      "category": "Pads",
+      "lufs": -18.118149825648498,
+      "active_level_db": -17.999998167270142,
+      "peak": 0.184894278645515,
+      "true_peak": 0.184894278645515,
+      "stress_true_peak": 0.703015804290771,
+      "stress_pre_safety_peak": 0.70288872718811,
+      "bass_and_mid_energy": [
+        1.812970748243512e-07,
+        0.084030007414665,
+        0.794622035534017,
+        0.121201540693906
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H178",
+      "name": "Sync Aurora",
+      "category": "Pads",
+      "lufs": -18.14591266278514,
+      "active_level_db": -18.00000092627784,
+      "peak": 0.2032211124897,
+      "true_peak": 0.204021245241165,
+      "stress_true_peak": 0.747354567050934,
+      "stress_pre_safety_peak": 0.72653591632843,
+      "bass_and_mid_energy": [
+        7.47127737007256e-08,
+        0.000692764551855,
+        0.016699614346511,
+        0.780552060536206
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H179",
+      "name": "Ring Mist",
+      "category": "Pads",
+      "lufs": -18.166023978454913,
+      "active_level_db": -18.000000909230405,
+      "peak": 0.210266470909119,
+      "true_peak": 0.210331127047539,
+      "stress_true_peak": 0.928924322128296,
+      "stress_pre_safety_peak": 0.987815260887146,
+      "bass_and_mid_energy": [
+        8.255538562720787e-08,
+        1.1846044385e-05,
+        0.000945602882941,
+        0.998083459852423
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H180",
+      "name": "Fifth Glacier",
+      "category": "Pads",
+      "lufs": -18.132700084636117,
+      "active_level_db": -17.999999728725758,
+      "peak": 0.254666686058044,
+      "true_peak": 0.254740297794342,
+      "stress_true_peak": 0.778733968734741,
+      "stress_pre_safety_peak": 0.771743893623352,
+      "bass_and_mid_energy": [
+        2.158195785859619e-06,
+        0.073559428737393,
+        0.734758577791658,
+        0.146072877440796
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H181",
+      "name": "Scarlet Strings",
+      "category": "Pads",
+      "lufs": -18.088326776437274,
+      "active_level_db": -18.000000422404163,
+      "peak": 0.382340729236603,
+      "true_peak": 0.385810613632202,
+      "stress_true_peak": 0.92987859249115,
+      "stress_pre_safety_peak": 1.074446558952332,
+      "bass_and_mid_energy": [
+        1.620738545379404e-06,
+        0.07036168543603,
+        0.721952627127897,
+        0.159976888443767
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H182",
+      "name": "Hollow Horizon",
+      "category": "Pads",
+      "lufs": -18.13162562246817,
+      "active_level_db": -17.999999371411832,
+      "peak": 0.196373999118805,
+      "true_peak": 0.196387454867363,
+      "stress_true_peak": 0.822304010391235,
+      "stress_pre_safety_peak": 0.82081127166748,
+      "bass_and_mid_energy": [
+        1.67516347953669e-07,
+        0.078504186099879,
+        0.828221593527518,
+        0.093222986410362
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H183",
+      "name": "Velvet Ice",
+      "category": "Pads",
+      "lufs": -18.13226946557481,
+      "active_level_db": -17.999999345876258,
+      "peak": 0.216052368283272,
+      "true_peak": 0.21609902381897,
+      "stress_true_peak": 0.927910983562469,
+      "stress_pre_safety_peak": 0.959793090820312,
+      "bass_and_mid_energy": [
+        1.8121166699e-05,
+        0.131977415579317,
+        0.785596581776262,
+        0.082332714099497
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H184",
+      "name": "Metal Atmosphere",
+      "category": "Pads",
+      "lufs": -18.087005546271985,
+      "active_level_db": -17.999999566157122,
+      "peak": 0.184746742248535,
+      "true_peak": 0.185130313038826,
+      "stress_true_peak": 0.720196783542633,
+      "stress_pre_safety_peak": 0.722259163856506,
+      "bass_and_mid_energy": [
+        8.25152270234848e-08,
+        0.00041775986464,
+        0.009837862725626,
+        0.759643627084717
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H185",
+      "name": "Scarlet Staircase",
+      "category": "Rhythmic Plucks",
+      "lufs": -21.539546478594584,
+      "active_level_db": -18.000002805317703,
+      "peak": 0.583143413066864,
+      "true_peak": 0.583143413066864,
+      "stress_true_peak": 0.931860029697418,
+      "stress_pre_safety_peak": 1.638009786605835,
+      "bass_and_mid_energy": [
+        0.000320424745082,
+        0.075386267528745,
+        0.498651313152714,
+        0.407476561752587
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H186",
+      "name": "FM Clockwork",
+      "category": "Rhythmic Plucks",
+      "lufs": -20.68198827479829,
+      "active_level_db": -17.881824517226814,
+      "peak": 0.35657149553299,
+      "true_peak": 0.356862425804138,
+      "stress_true_peak": 0.930200755596161,
+      "stress_pre_safety_peak": 1.268755316734314,
+      "bass_and_mid_energy": [
+        3.8016855515e-05,
+        0.048197748621705,
+        0.403330971290534,
+        0.543450701322479
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H187",
+      "name": "Sync Transit",
+      "category": "Rhythmic Plucks",
+      "lufs": -20.803737087144658,
+      "active_level_db": -17.939594725948098,
+      "peak": 0.3842713534832,
+      "true_peak": 0.388156950473785,
+      "stress_true_peak": 0.413805276155472,
+      "stress_pre_safety_peak": 0.412883520126343,
+      "bass_and_mid_energy": [
+        7.566820091939785e-06,
+        0.000464341872499,
+        0.007572631162783,
+        0.738780870597457
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H188",
+      "name": "Pulse Steps",
+      "category": "Rhythmic Plucks",
+      "lufs": -22.026820690023417,
+      "active_level_db": -17.99999956701695,
+      "peak": 0.432715803384781,
+      "true_peak": 0.432715803384781,
+      "stress_true_peak": 0.930868566036224,
+      "stress_pre_safety_peak": 1.386691212654114,
+      "bass_and_mid_energy": [
+        0.00118915350634,
+        0.102397059646854,
+        0.785180184640875,
+        0.090154366255772
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H189",
+      "name": "Ring Current",
+      "category": "Rhythmic Plucks",
+      "lufs": -19.656608593521288,
+      "active_level_db": -17.95503113273543,
+      "peak": 0.406211823225021,
+      "true_peak": 0.406631827354431,
+      "stress_true_peak": 0.930027484893799,
+      "stress_pre_safety_peak": 1.167500734329224,
+      "bass_and_mid_energy": [
+        2.646886531766199e-07,
+        1.744043532e-05,
+        0.001190407812354,
+        0.997343159956338
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H194",
+      "name": "Copper Tom",
+      "category": "Percussion",
+      "lufs": -21.1670695445551,
+      "active_level_db": -17.999999767859958,
+      "peak": 0.383537411689758,
+      "true_peak": 0.383537411689758,
+      "stress_true_peak": 0.431733250617981,
+      "stress_pre_safety_peak": 0.431736260652542,
+      "bass_and_mid_energy": [
+        0.771278804554935,
+        0.227351645231635,
+        0.001355906290136,
+        1.331506761e-05
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H198",
+      "name": "Noise Hat",
+      "category": "Percussion",
+      "lufs": -25.908009652690104,
+      "active_level_db": -17.999999666974908,
+      "peak": 0.509791374206543,
+      "true_peak": 0.515192866325378,
+      "stress_true_peak": 0.479925066232681,
+      "stress_pre_safety_peak": 0.481998652219772,
+      "bass_and_mid_energy": [
+        7.86295688145588e-07,
+        2.949240563191928e-06,
+        9.343435828563455e-06,
+        0.000745491798245
+      ]
+    },
+    {
+      "key": "Uuser_heritage200_H200",
+      "name": "Glass Clonk",
+      "category": "Percussion",
+      "lufs": -22.05972668890906,
+      "active_level_db": -17.999999453535718,
+      "peak": 0.255699515342712,
+      "true_peak": 0.255699515342712,
+      "stress_true_peak": 0.284049391746521,
+      "stress_pre_safety_peak": 0.283180683851242,
+      "bass_and_mid_energy": [
+        1.431112334498366e-06,
+        0.017908325011793,
+        0.15585305300064,
+        0.606719699816193
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT002",
+      "name": "Opal Current",
+      "category": "Lead",
+      "lufs": -18.59263674075253,
+      "active_level_db": -18.000000315691697,
+      "peak": 0.333507359027863,
+      "true_peak": 0.333507359027863,
+      "stress_true_peak": 0.902478098869324,
+      "stress_pre_safety_peak": 0.899678587913513,
+      "bass_and_mid_energy": [
+        6.781121114826202e-07,
+        0.063794571009252,
+        0.606051685950278,
+        0.289498728633655
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT003",
+      "name": "Silken Orbit",
+      "category": "Lead",
+      "lufs": -18.497803684212013,
+      "active_level_db": -17.999999356810743,
+      "peak": 0.40174663066864,
+      "true_peak": 0.40174663066864,
+      "stress_true_peak": 0.929934501647949,
+      "stress_pre_safety_peak": 1.128914475440979,
+      "bass_and_mid_energy": [
+        7.063314125943669e-07,
+        0.035629157947326,
+        0.375601703704482,
+        0.537178194532202
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT004",
+      "name": "Crystal Canopy",
+      "category": "Lead",
+      "lufs": -18.462194312575182,
+      "active_level_db": -18.000000594422325,
+      "peak": 0.343279153108597,
+      "true_peak": 0.344101101160049,
+      "stress_true_peak": 0.791573345661163,
+      "stress_pre_safety_peak": 0.783451974391937,
+      "bass_and_mid_energy": [
+        4.817508124003649e-07,
+        0.042307204378818,
+        0.638700503618236,
+        0.245195749916032
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT005",
+      "name": "Hollow Aurora",
+      "category": "Lead",
+      "lufs": -18.50053940942134,
+      "active_level_db": -17.99999844137034,
+      "peak": 0.33652052283287,
+      "true_peak": 0.336880385875702,
+      "stress_true_peak": 0.655794978141785,
+      "stress_pre_safety_peak": 0.6548792719841,
+      "bass_and_mid_energy": [
+        8.924552720645235e-07,
+        0.078275200496621,
+        0.739160998565249,
+        0.167812392548414
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT007",
+      "name": "Astral Silk",
+      "category": "Lead",
+      "lufs": -18.454614508463603,
+      "active_level_db": -18.00000163965377,
+      "peak": 0.342180371284485,
+      "true_peak": 0.342935532331467,
+      "stress_true_peak": 0.872035622596741,
+      "stress_pre_safety_peak": 0.870350658893585,
+      "bass_and_mid_energy": [
+        4.98624238900533e-07,
+        0.062992085542098,
+        0.717353185317434,
+        0.199361333561089
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT008",
+      "name": "Emerald Halo",
+      "category": "Lead",
+      "lufs": -18.47569091437085,
+      "active_level_db": -18.000000400286,
+      "peak": 0.300884187221527,
+      "true_peak": 0.300895988941193,
+      "stress_true_peak": 0.811295092105865,
+      "stress_pre_safety_peak": 0.811198472976685,
+      "bass_and_mid_energy": [
+        1.537557923024857e-07,
+        0.050836320324234,
+        0.838039459607814,
+        0.109722525854289
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT009",
+      "name": "Celestial Ribbon",
+      "category": "Lead",
+      "lufs": -18.443613859645005,
+      "active_level_db": -18.00000125974579,
+      "peak": 0.393205434083939,
+      "true_peak": 0.395420849323273,
+      "stress_true_peak": 0.924160897731781,
+      "stress_pre_safety_peak": 0.925520718097687,
+      "bass_and_mid_energy": [
+        4.911390570090398e-07,
+        0.051486045508287,
+        0.655479391166929,
+        0.247075629809021
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT010",
+      "name": "Iridescent Promise",
+      "category": "Lead",
+      "lufs": -18.46000567090478,
+      "active_level_db": -18.000001555049018,
+      "peak": 0.470436453819275,
+      "true_peak": 0.47100293636322,
+      "stress_true_peak": 0.929247617721558,
+      "stress_pre_safety_peak": 1.035434246063232,
+      "bass_and_mid_energy": [
+        5.111804004783425e-07,
+        0.051904567931926,
+        0.800363925376546,
+        0.136587503501716
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT011",
+      "name": "Luminous Reed",
+      "category": "Lead",
+      "lufs": -18.59655338974032,
+      "active_level_db": -18.00000087192002,
+      "peak": 0.297811508178711,
+      "true_peak": 0.29804790019989,
+      "stress_true_peak": 0.872589468955994,
+      "stress_pre_safety_peak": 0.872274816036224,
+      "bass_and_mid_energy": [
+        4.262867066990012e-07,
+        0.038930864634117,
+        0.383238047805087,
+        0.576478380191257
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT012",
+      "name": "Prismatic Breath",
+      "category": "Lead",
+      "lufs": -18.484337003199457,
+      "active_level_db": -18.00000126891142,
+      "peak": 0.319042801856995,
+      "true_peak": 0.319150030612946,
+      "stress_true_peak": 0.929930150508881,
+      "stress_pre_safety_peak": 1.11821973323822,
+      "bass_and_mid_energy": [
+        3.669973124295748e-07,
+        0.081873201484819,
+        0.829784321831218,
+        0.083977293961308
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT013",
+      "name": "Sapphire Aperture",
+      "category": "Lead",
+      "lufs": -18.474492459485653,
+      "active_level_db": -18.000001050984295,
+      "peak": 0.42011833190918,
+      "true_peak": 0.420813679695129,
+      "stress_true_peak": 0.928028523921967,
+      "stress_pre_safety_peak": 0.948294401168823,
+      "bass_and_mid_energy": [
+        8.32296790725792e-06,
+        0.07398400643389,
+        0.612267233933406,
+        0.263512423876318
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT014",
+      "name": "Ivory Radiance",
+      "category": "Lead",
+      "lufs": -18.48315929669271,
+      "active_level_db": -17.999998337026124,
+      "peak": 0.297790974378586,
+      "true_peak": 0.297804147005081,
+      "stress_true_peak": 0.926857650279999,
+      "stress_pre_safety_peak": 0.944441854953766,
+      "bass_and_mid_energy": [
+        5.182147929800167e-07,
+        0.070503277947836,
+        0.867472456087016,
+        0.061678056949984
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT015",
+      "name": "Violet Choirline",
+      "category": "Lead",
+      "lufs": -18.484370102767745,
+      "active_level_db": -18.000000655646684,
+      "peak": 0.399974942207336,
+      "true_peak": 0.399974942207336,
+      "stress_true_peak": 0.863381266593933,
+      "stress_pre_safety_peak": 0.839188873767853,
+      "bass_and_mid_energy": [
+        2.457516378611224e-07,
+        0.051871308004792,
+        0.600071260171167,
+        0.29561378168655
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT016",
+      "name": "Golden Airfoil",
+      "category": "Lead",
+      "lufs": -18.52433683344179,
+      "active_level_db": -18.00000439714735,
+      "peak": 0.321216076612473,
+      "true_peak": 0.321434736251831,
+      "stress_true_peak": 0.880861937999725,
+      "stress_pre_safety_peak": 0.871380805969238,
+      "bass_and_mid_energy": [
+        8.07345604249883e-07,
+        0.056071294806014,
+        0.830995086311526,
+        0.100985493572536
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT017",
+      "name": "Serene Hypersky",
+      "category": "Lead",
+      "lufs": -18.476543564707928,
+      "active_level_db": -18.000003204017613,
+      "peak": 0.476169794797897,
+      "true_peak": 0.47626730799675,
+      "stress_true_peak": 0.930121123790741,
+      "stress_pre_safety_peak": 1.112164497375488,
+      "bass_and_mid_energy": [
+        6.291638951422438e-07,
+        0.025725251922766,
+        0.493009932569836,
+        0.377244516612411
+      ]
+    },
+    {
+      "key": "Uuser_lushtrance20_LT019",
+      "name": "Diamond Horizon",
+      "category": "Lead",
+      "lufs": -18.5100974711238,
+      "active_level_db": -17.99999781399103,
+      "peak": 0.341110557317734,
+      "true_peak": 0.341949641704559,
+      "stress_true_peak": 0.923838555812836,
+      "stress_pre_safety_peak": 0.926626205444336,
+      "bass_and_mid_energy": [
+        1.338713777865968e-07,
+        0.030502401360297,
+        0.712594431436811,
+        0.20769619800644
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O003",
+      "name": "Astral Chorus Hybrid",
+      "category": "Choir",
+      "lufs": -18.567037542051654,
+      "active_level_db": -18.000003101804154,
+      "peak": 0.56414258480072,
+      "true_peak": 0.56479412317276,
+      "stress_true_peak": 0.930830180644989,
+      "stress_pre_safety_peak": 1.742618083953857,
+      "bass_and_mid_energy": [
+        8.1413230064e-05,
+        0.109678263646429,
+        0.733492948800166,
+        0.133245259030338
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O006",
+      "name": "Stellar Sanctum Hybrid",
+      "category": "Choir",
+      "lufs": -18.515913298446762,
+      "active_level_db": -17.999999123492408,
+      "peak": 0.357978910207748,
+      "true_peak": 0.357978910207748,
+      "stress_true_peak": 0.929514646530151,
+      "stress_pre_safety_peak": 1.049538254737854,
+      "bass_and_mid_energy": [
+        2.5079876614e-05,
+        0.01213584121923,
+        0.884138302348995,
+        0.095107665541407
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O007",
+      "name": "Celestial Oath Stab",
+      "category": "Choir",
+      "lufs": -18.577314636864422,
+      "active_level_db": -17.999999320536983,
+      "peak": 0.491978913545609,
+      "true_peak": 0.491978913545609,
+      "stress_true_peak": 0.831944048404694,
+      "stress_pre_safety_peak": 0.826825797557831,
+      "bass_and_mid_energy": [
+        1.0262082833e-05,
+        0.000128343104642,
+        0.390182114096023,
+        0.578518502718673
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O013",
+      "name": "Ion Lance",
+      "category": "Lead",
+      "lufs": -18.584343399668718,
+      "active_level_db": -18.000002688427113,
+      "peak": 0.397613823413849,
+      "true_peak": 0.40601834654808,
+      "stress_true_peak": 0.84344619512558,
+      "stress_pre_safety_peak": 0.823025286197662,
+      "bass_and_mid_energy": [
+        0.000120842032861,
+        0.016806124857535,
+        0.203879310557885,
+        0.161740630801094
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O014",
+      "name": "Photon Crest",
+      "category": "Lead",
+      "lufs": -18.518859611386443,
+      "active_level_db": -18.000000744058873,
+      "peak": 0.535872220993042,
+      "true_peak": 0.535872220993042,
+      "stress_true_peak": 0.929089963436127,
+      "stress_pre_safety_peak": 1.008839726448059,
+      "bass_and_mid_energy": [
+        1.300570570936515e-06,
+        0.040273412970254,
+        0.458609364586431,
+        0.45612974396036
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O015",
+      "name": "Reactor Edge",
+      "category": "Lead",
+      "lufs": -18.466643397638094,
+      "active_level_db": -17.9999991994632,
+      "peak": 0.462318032979965,
+      "true_peak": 0.464449405670166,
+      "stress_true_peak": 0.929221034049988,
+      "stress_pre_safety_peak": 1.219394207000732,
+      "bass_and_mid_energy": [
+        4.6764990694e-05,
+        0.083974230386191,
+        0.805867366984016,
+        0.090743336463854
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O016",
+      "name": "Quantum Blade",
+      "category": "Lead",
+      "lufs": -18.59211099072002,
+      "active_level_db": -17.9999984323707,
+      "peak": 0.444568932056427,
+      "true_peak": 0.444568932056427,
+      "stress_true_peak": 0.931100010871887,
+      "stress_pre_safety_peak": 1.251384973526001,
+      "bass_and_mid_energy": [
+        1.5407791968e-05,
+        0.078356573119454,
+        0.810555726176411,
+        0.084307769000351
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O017",
+      "name": "Solar Needle",
+      "category": "Lead",
+      "lufs": -18.675609058023145,
+      "active_level_db": -17.999999940298974,
+      "peak": 0.676519453525543,
+      "true_peak": 0.686857104301453,
+      "stress_true_peak": 0.930821716785431,
+      "stress_pre_safety_peak": 1.300180315971375,
+      "bass_and_mid_energy": [
+        2.0700677423e-05,
+        0.101276701786149,
+        0.635825764888917,
+        0.225199228951846
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O019",
+      "name": "Prism Engine",
+      "category": "Lead",
+      "lufs": -18.82078344610557,
+      "active_level_db": -18.000001711275115,
+      "peak": 0.369745880365372,
+      "true_peak": 0.369877547025681,
+      "stress_true_peak": 0.916605591773987,
+      "stress_pre_safety_peak": 0.920657575130463,
+      "bass_and_mid_energy": [
+        2.2846199084e-05,
+        0.060158460970829,
+        0.748332435019288,
+        0.163049394815057
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O020",
+      "name": "Velocity Arc",
+      "category": "Lead",
+      "lufs": -18.625661317074393,
+      "active_level_db": -17.999997461024797,
+      "peak": 0.379623860120773,
+      "true_peak": 0.381046772003174,
+      "stress_true_peak": 0.796392679214478,
+      "stress_pre_safety_peak": 0.835856437683105,
+      "bass_and_mid_energy": [
+        0.000530186844315,
+        0.059367072298446,
+        0.499364433016064,
+        0.275171753398571
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O021",
+      "name": "Gravity Pulse",
+      "category": "Lead",
+      "lufs": -18.58891092502561,
+      "active_level_db": -17.999999607482298,
+      "peak": 0.109380774199963,
+      "true_peak": 0.110191784799099,
+      "stress_true_peak": 0.433962404727936,
+      "stress_pre_safety_peak": 0.425792753696442,
+      "bass_and_mid_energy": [
+        7.1960332802e-05,
+        0.003033047717834,
+        0.043206642458413,
+        0.855532455423223
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O022",
+      "name": "Event Horizon",
+      "category": "Lead",
+      "lufs": -18.607811652974245,
+      "active_level_db": -18.000000904932687,
+      "peak": 0.573760569095612,
+      "true_peak": 0.573760569095612,
+      "stress_true_peak": 0.929799914360046,
+      "stress_pre_safety_peak": 1.203041911125183,
+      "bass_and_mid_energy": [
+        4.8796418941e-05,
+        0.058639298332037,
+        0.642174881898372,
+        0.161375994097835
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O023",
+      "name": "Aurora Beam",
+      "category": "Lead",
+      "lufs": -20.060149184694758,
+      "active_level_db": -17.99999842286876,
+      "peak": 0.567087292671204,
+      "true_peak": 0.567087292671204,
+      "stress_true_peak": 0.931046366691589,
+      "stress_pre_safety_peak": 1.578416228294373,
+      "bass_and_mid_energy": [
+        7.0177998485e-05,
+        0.030911857051347,
+        0.36584039174262,
+        0.481763083875359
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O024",
+      "name": "Starlight Alloy",
+      "category": "Lead",
+      "lufs": -18.596335219981498,
+      "active_level_db": -18.00000190796092,
+      "peak": 0.437911748886108,
+      "true_peak": 0.437911748886108,
+      "stress_true_peak": 0.930440247058868,
+      "stress_pre_safety_peak": 1.078697323799133,
+      "bass_and_mid_energy": [
+        1.9267119696e-05,
+        0.014084557567047,
+        0.519663020720597,
+        0.244022523293447
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O025",
+      "name": "Violet Core",
+      "category": "Lead",
+      "lufs": -18.55324023909334,
+      "active_level_db": -18.00000433510457,
+      "peak": 0.374383687973022,
+      "true_peak": 0.375459909439087,
+      "stress_true_peak": 0.849302589893341,
+      "stress_pre_safety_peak": 0.849768817424774,
+      "bass_and_mid_energy": [
+        1.5450359997e-05,
+        0.081091155512842,
+        0.765290384623947,
+        0.134990328916229
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O026",
+      "name": "Infinity Signal",
+      "category": "Lead",
+      "lufs": -18.584291152466758,
+      "active_level_db": -18.0000018762304,
+      "peak": 0.508316934108734,
+      "true_peak": 0.513786792755127,
+      "stress_true_peak": 0.929783582687378,
+      "stress_pre_safety_peak": 1.349179029464722,
+      "bass_and_mid_energy": [
+        0.0006801813364,
+        0.067661616679742,
+        0.702451472423498,
+        0.16505152320323
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O027",
+      "name": "Spectral Flare",
+      "category": "Lead",
+      "lufs": -18.48522226915836,
+      "active_level_db": -18.000000557998383,
+      "peak": 0.422048658132553,
+      "true_peak": 0.422105461359024,
+      "stress_true_peak": 0.927985548973083,
+      "stress_pre_safety_peak": 1.016132235527039,
+      "bass_and_mid_energy": [
+        0.073326498533281,
+        0.517556302224023,
+        0.382970522327048,
+        0.022730871754849
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O028",
+      "name": "Orbital Vector",
+      "category": "Lead",
+      "lufs": -19.475756680307974,
+      "active_level_db": -18.00000157244673,
+      "peak": 0.571983933448792,
+      "true_peak": 0.598795652389526,
+      "stress_true_peak": 0.931024432182312,
+      "stress_pre_safety_peak": 1.402271032333374,
+      "bass_and_mid_energy": [
+        5.6999108814e-05,
+        0.018131821096567,
+        0.522771764751429,
+        0.154044178506354
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O029",
+      "name": "Chromatic Orbit",
+      "category": "Lead",
+      "lufs": -19.09203354031189,
+      "active_level_db": -18.000004622463823,
+      "peak": 0.482848793268204,
+      "true_peak": 0.482848793268204,
+      "stress_true_peak": 0.929552793502808,
+      "stress_pre_safety_peak": 1.109268426895142,
+      "bass_and_mid_energy": [
+        2.19399036546049e-06,
+        0.093833585054511,
+        0.876838731478492,
+        0.027175199825501
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O030",
+      "name": "Eclipse Crown",
+      "category": "Lead",
+      "lufs": -19.4282206741408,
+      "active_level_db": -17.999999785200647,
+      "peak": 0.617690443992615,
+      "true_peak": 0.632768571376801,
+      "stress_true_peak": 0.930583834648132,
+      "stress_pre_safety_peak": 1.13347315788269,
+      "bass_and_mid_energy": [
+        0.00010183750532,
+        0.025410677230015,
+        0.30652420669676,
+        0.342195937741086
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O031",
+      "name": "Deep Space Relay",
+      "category": "Lead",
+      "lufs": -20.073326825302185,
+      "active_level_db": -17.99999845358239,
+      "peak": 0.356437593698502,
+      "true_peak": 0.364663183689117,
+      "stress_true_peak": 0.871902108192444,
+      "stress_pre_safety_peak": 0.87162572145462,
+      "bass_and_mid_energy": [
+        5.557036946941891e-06,
+        2.8724966727e-05,
+        0.001919076306884,
+        0.628789402302004
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O032",
+      "name": "Pulse Meridian",
+      "category": "Lead",
+      "lufs": -18.65764724116671,
+      "active_level_db": -17.99999837140678,
+      "peak": 0.448837429285049,
+      "true_peak": 0.448837429285049,
+      "stress_true_peak": 0.931233823299408,
+      "stress_pre_safety_peak": 1.534243702888489,
+      "bass_and_mid_energy": [
+        1.694698216e-05,
+        0.000192006588591,
+        0.322626695653846,
+        0.672703696503878
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O033",
+      "name": "Radiant Flight",
+      "category": "Lead",
+      "lufs": -18.613418886929704,
+      "active_level_db": -17.999997645155048,
+      "peak": 0.416159123182297,
+      "true_peak": 0.417575716972351,
+      "stress_true_peak": 0.929932534694672,
+      "stress_pre_safety_peak": 1.118748903274536,
+      "bass_and_mid_energy": [
+        8.2283166994e-05,
+        0.004100917647957,
+        0.766211190603686,
+        0.21756125362879
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O034",
+      "name": "Dark Matter",
+      "category": "Bass",
+      "lufs": -21.806073911552176,
+      "active_level_db": -17.999998496741174,
+      "peak": 0.665225327014923,
+      "true_peak": 0.666001737117767,
+      "stress_true_peak": 0.693865656852722,
+      "stress_pre_safety_peak": 0.693712174892426,
+      "bass_and_mid_energy": [
+        0.352075056259019,
+        0.420906606473963,
+        0.11408762427255,
+        0.111294079715812
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O035",
+      "name": "Sub Reactor",
+      "category": "Bass",
+      "lufs": -23.285446939987363,
+      "active_level_db": -18.000001078381697,
+      "peak": 0.79098242521286,
+      "true_peak": 0.797798037528992,
+      "stress_true_peak": 0.831175804138184,
+      "stress_pre_safety_peak": 0.829372823238373,
+      "bass_and_mid_energy": [
+        0.144790061621454,
+        0.629515139196269,
+        0.140973610309808,
+        0.065022392327106
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O036",
+      "name": "Gravity Well",
+      "category": "Bass",
+      "lufs": -18.647525226618626,
+      "active_level_db": -18.000001645087632,
+      "peak": 0.23021899163723,
+      "true_peak": 0.230247676372528,
+      "stress_true_peak": 0.239880621433258,
+      "stress_pre_safety_peak": 0.239876717329025,
+      "bass_and_mid_energy": [
+        0.215409895752247,
+        0.28561362349824,
+        0.474413864781412,
+        0.024427710677602
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O037",
+      "name": "Ion Impact",
+      "category": "Bass",
+      "lufs": -21.93236620525267,
+      "active_level_db": -18.00000098212192,
+      "peak": 0.722940802574158,
+      "true_peak": 0.72422993183136,
+      "stress_true_peak": 0.795610845088959,
+      "stress_pre_safety_peak": 0.79665869474411,
+      "bass_and_mid_energy": [
+        0.178883488056152,
+        0.358907964999342,
+        0.297122487252247,
+        0.125218246905817
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O038",
+      "name": "Void Anchor",
+      "category": "Bass",
+      "lufs": -21.301887520380475,
+      "active_level_db": -17.99999679976873,
+      "peak": 0.463476300239563,
+      "true_peak": 0.475579649209976,
+      "stress_true_peak": 0.495476722717285,
+      "stress_pre_safety_peak": 0.490438997745514,
+      "bass_and_mid_energy": [
+        0.006122190641231,
+        0.535295258553922,
+        0.305801584534629,
+        0.127075447303674
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O039",
+      "name": "Plasma Roller",
+      "category": "Bass",
+      "lufs": -19.93712256663514,
+      "active_level_db": -18.000000301300737,
+      "peak": 0.639078617095947,
+      "true_peak": 0.639137804508209,
+      "stress_true_peak": 0.665877819061279,
+      "stress_pre_safety_peak": 0.665786862373352,
+      "bass_and_mid_energy": [
+        0.014725223357929,
+        0.755063335972619,
+        0.213363968020745,
+        0.016847231071009
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O040",
+      "name": "Quantum Engine",
+      "category": "Bass",
+      "lufs": -21.32418941688356,
+      "active_level_db": -18.000002681758684,
+      "peak": 0.471200793981552,
+      "true_peak": 0.471231758594513,
+      "stress_true_peak": 0.506458461284637,
+      "stress_pre_safety_peak": 0.506495237350464,
+      "bass_and_mid_energy": [
+        0.406915145935338,
+        0.473617511657509,
+        0.095038543522972,
+        0.024141178170116
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O041",
+      "name": "Magnetic Knock",
+      "category": "Bass",
+      "lufs": -23.281003012719054,
+      "active_level_db": -18.000000997648172,
+      "peak": 0.460790395736694,
+      "true_peak": 0.46169900894165,
+      "stress_true_peak": 0.481036514043808,
+      "stress_pre_safety_peak": 0.481213867664337,
+      "bass_and_mid_energy": [
+        0.051760980168649,
+        0.276030694903478,
+        0.45300375423341,
+        0.202055398075534
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O042",
+      "name": "Low Orbit",
+      "category": "Bass",
+      "lufs": -18.65563630185029,
+      "active_level_db": -18.000000413180835,
+      "peak": 0.608130276203156,
+      "true_peak": 0.608130276203156,
+      "stress_true_peak": 0.633739590644836,
+      "stress_pre_safety_peak": 0.633746325969696,
+      "bass_and_mid_energy": [
+        0.417900472001077,
+        0.455665970742891,
+        0.105363157604452,
+        0.021022903987335
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O043",
+      "name": "Reactor Coil",
+      "category": "Bass",
+      "lufs": -21.37548848069731,
+      "active_level_db": -18.00000115864011,
+      "peak": 0.555954813957214,
+      "true_peak": 0.556536674499512,
+      "stress_true_peak": 0.579820811748505,
+      "stress_pre_safety_peak": 0.579367518424988,
+      "bass_and_mid_energy": [
+        0.344611204067732,
+        0.510540140754917,
+        0.115814211571575,
+        0.027526108000692
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O044",
+      "name": "Proton Punch",
+      "category": "Bass",
+      "lufs": -22.96261585178921,
+      "active_level_db": -18.00000052034389,
+      "peak": 0.493680596351624,
+      "true_peak": 0.497987151145935,
+      "stress_true_peak": 0.518821597099304,
+      "stress_pre_safety_peak": 0.517037212848663,
+      "bass_and_mid_energy": [
+        0.350117848338335,
+        0.452533951947385,
+        0.087010520825162,
+        0.088556677319273
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O045",
+      "name": "Metallic Undertow",
+      "category": "Bass",
+      "lufs": -18.650286333199258,
+      "active_level_db": -17.999998764481926,
+      "peak": 0.522150635719299,
+      "true_peak": 0.522199094295502,
+      "stress_true_peak": 0.542430579662323,
+      "stress_pre_safety_peak": 0.542300462722778,
+      "bass_and_mid_energy": [
+        0.199384157893099,
+        0.208160111350829,
+        0.219067589817485,
+        0.373314614446015
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O046",
+      "name": "Violet Pressure",
+      "category": "Bass",
+      "lufs": -21.38027300384031,
+      "active_level_db": -18.00000078658966,
+      "peak": 0.447486758232117,
+      "true_peak": 0.447486758232117,
+      "stress_true_peak": 0.466208577156067,
+      "stress_pre_safety_peak": 0.466064751148224,
+      "bass_and_mid_energy": [
+        0.445895724586163,
+        0.448727795830716,
+        0.081242332953648,
+        0.022439929714771
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O047",
+      "name": "Blackstar Sub",
+      "category": "Bass",
+      "lufs": -21.187342798850967,
+      "active_level_db": -18.000000115256377,
+      "peak": 0.484510779380798,
+      "true_peak": 0.486038714647293,
+      "stress_true_peak": 0.506373405456543,
+      "stress_pre_safety_peak": 0.504984259605408,
+      "bass_and_mid_energy": [
+        0.163893270054384,
+        0.387725015156929,
+        0.332859819839481,
+        0.09590510037965
+      ]
+    },
+    {
+      "key": "Uuser_orbitvoices093_O048",
+      "name": "Deep Field",
+      "category": "Bass",
+      "lufs": -18.681802768924218,
+      "active_level_db": -18.000000930510456,
+      "peak": 0.248623117804527,
+      "true_peak": 0.248635292053223,
+      "stress_true_peak": 0.259037554264069,
+      "stress_pre_safety_peak": 0.259036809206009,
+      "bass_and_mid_energy": [
+        0.466514978649319,
+        0.483165228628311,
+        0.04189371119697,
+        0.008339848703307
+      ]
+    }
+  ],
+  "limits": "48 kHz authoring; active-note level and conventional gated LUFS are distinct metrics. Static matching is approximate across different articulations and playing densities; default note phrase and three-register maximum-velocity/macro/chord stress. A single feature screen cannot establish perceptual uniqueness or subjective perfection; headroom limits matching of very transient sounds."
+}
