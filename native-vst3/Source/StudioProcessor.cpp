@@ -19,7 +19,7 @@ private:
     }}
 };
 void SpaceInfinityProcessor::startImpulseWorker(){impulseWorker=std::make_unique<ImpulseWorker>(*this);}
-SpaceInfinityProcessor::~SpaceInfinityProcessor(){impulseWorker.reset();}
+SpaceInfinityProcessor::~SpaceInfinityProcessor(){if(spaceStack)spaceStack->onStructureChange={};spaceStack.reset();impulseWorker.reset();}
 double SpaceInfinityProcessor::getTailLengthSeconds()const{
     double tail=1;
     if(param("delayEnabled")>.5f){
@@ -34,7 +34,7 @@ double SpaceInfinityProcessor::getTailLengthSeconds()const{
     if(param("reverbEnabled")>.5f&&param("reverb")>.001f)tail+=2+6*param("reverbSize");
     if(param("convolverEnabled")>.5f&&param("convolverMix")>.001f){static constexpr double lengths[]{4,.45,1.4,2.5,.75};
         tail+=lengths[juce::jlimit(0,4,int(param("irPreset")))]*param("irSize")+2;}
-    return juce::jmin(600.0,tail);
+    return juce::jmin(600.0,tail)+(suiteProcessing()?spaceStack->tail():0.0);
 }
 
 void SpaceInfinityProcessor::rebuildImpulse(){

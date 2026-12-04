@@ -123,6 +123,7 @@ int renderHardwarePreview()
 }
 
 int runSoundUsabilitySmoke();
+int runSpaceStackSmoke(const juce::File&, const juce::File&);
 int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
 int runInstalledBankSmoke(const juce::File&);
@@ -132,6 +133,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--bank-zip-tests"){juce::ScopedJuceInitialiser_GUI init;return runBankZipSmoke(juce::File(argv[2]));}
 
     juce::ScopedJuceInitialiser_GUI gui;
+    if(argc>2&&juce::String(argv[1])=="--space-stack-tests")return runSpaceStackSmoke(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});
     if(argc>=3&&juce::String(argv[1])=="--acid-sweep-probe")return runAcidSweepProbe(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--section-previews")return sectionpreviews::render(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--bass-range-profile")return exportBassRangeProfile(juce::File(argv[2]));

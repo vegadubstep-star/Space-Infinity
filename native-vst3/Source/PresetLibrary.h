@@ -102,7 +102,7 @@ public:
     juce::Result read(int index,juce::MemoryBlock& bytes) const {
         if(!valid(index)||bank[size_t(index)].file.isEmpty())return juce::Result::fail("Select a saved preset or edited factory slot.");
         const auto file=directory.getChildFile(bank[size_t(index)].file);
-        if(file.getSize()>64*1024*1024||!file.loadFileAsData(bytes))return juce::Result::fail("Cannot read preset file.");
+        if(file.getSize()>512*1024*1024||!file.loadFileAsData(bytes))return juce::Result::fail("Cannot read preset file.");
         auto xml=juce::AudioProcessor::getXmlFromBinary(bytes.getData(),int(bytes.getSize()));
         if(!xml||!xml->hasTagName("PARAMETERS"))return juce::Result::fail("This is not a Space Infinity preset.");
         const auto& e=bank[size_t(index)];xml->setAttribute("presetDisplayName",e.name);xml->setAttribute("creator",e.creator);xml->setAttribute("tags",e.tags);juce::AudioProcessor::copyXmlToBinary(*xml,bytes);return juce::Result::ok();
@@ -140,7 +140,7 @@ public:
             const auto path=row["file"].toString(),patchId=row["id"].toString();
             if(patchId.isEmpty()||patchId.length()>32||!patchId.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||seen.contains(patchId)||!path.endsWith(".sipreset")||path.startsWith("/")||path.contains("..")||path.contains("\\")||path.contains(":"))return juce::Result::fail("Invalid or duplicate preset path/ID.");
             seen.add(patchId);const int index=zip.getIndexOfFileName(path);const auto* z=index>=0?zip.getEntry(index):nullptr;
-            if(index<0||!z||z->uncompressedSize<1||z->uncompressedSize>64*1024*1024||(total+=z->uncompressedSize)>512*1024*1024)return juce::Result::fail("Missing preset or bank exceeds the size limit.");
+            if(index<0||!z||z->uncompressedSize<1||z->uncompressedSize>512*1024*1024||(total+=z->uncompressedSize)>512*1024*1024)return juce::Result::fail("Missing preset or bank exceeds the size limit.");
             std::unique_ptr<juce::InputStream> stream(zip.createStreamForEntry(index));Pending p;
             if(!stream||stream->readIntoMemoryBlock(p.bytes,z->uncompressedSize)!=z->uncompressedSize)return juce::Result::fail("Incomplete preset in ZIP.");
             auto xml=juce::AudioProcessor::getXmlFromBinary(p.bytes.getData(),int(p.bytes.getSize()));

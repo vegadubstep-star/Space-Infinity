@@ -14,13 +14,20 @@ def verify_current(archive):
         instructions=read('READ_ME_FIRST.md').decode('utf-8-sig');assert version in instructions and 'no bank import' in instructions and 'filter section' in instructions
         setup=read(prefix+'_Setup.exe');assert setup[:2]==b'MZ';assert hashlib.sha256(setup).hexdigest()==read('INSTALLER_SHA256.txt').decode('utf-8-sig').split()[0]
         pe=struct.unpack_from('<I',setup,0x3c)[0];assert setup[pe:pe+4]==b'PE\0\0'
-        inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');assert inventory['native_version']==version and inventory['parameter_count']==len(inventory['parameters'])==1248
-        ids={p['id'] for p in inventory['parameters']};assert len(ids)==1248
+        inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');assert inventory['native_version']==version and inventory['parameter_count']==len(inventory['parameters'])
+        ids={p['id'] for p in inventory['parameters']};assert len(ids)==inventory['parameter_count']
+        if tuple(map(int,version.split('.'))) >= (0,9,7):
+            assert len(ids)>1248 and all(p['id'].startswith('SS_') for p in inventory['parameters'][1248:])
+            assert not any(p['id'].startswith('SS_') for p in inventory['parameters'][:1248])
+            suite=doc('audit/SPACESTACK_SOURCE.json');assert suite['effects']==15 and suite['slot_capacity']==16 and suite['host_parameters_appended']==len(ids)-1248
+            assert len(suite['impulses'])==18 and 'largest sample delta 0.0000000000' in read('audit/SPACESTACK_NATIVE_TESTS.txt').decode()
+        else: assert len(ids)==1248
         assert {'labWarmth','labMovement','labVariation','distFollowCutoff','gateVolSource','gateCutSource','gateResSource','gatePanSource','gateHz','sampleOscEnabled','sampleGain','subWave','noiseMode','pitchUpLimit','pitchDownLimit'}<=ids
-        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'out of (?:29|30)\b',native)
+        native=read('audit/WINDOWS_NATIVE_TESTS.txt' if 'audit/WINDOWS_NATIVE_TESTS.txt' in m['files'] else 'audit/WINDOWS_095_NATIVE_TESTS.txt').decode('utf-8-sig');assert '100% tests passed' in native and re.search(r'out of (?:29|30|31)\b',native)
+        if tuple(map(int,version.split('.'))) >= (0,9,7): assert 'SpaceInfinitySpaceStack' in native and re.search(r'out of 31\b',native)
         if 'audit/SOUND_USABILITY_BANK_REPORT.json' in m['files']:
             audit=doc('audit/SOUND_USABILITY_BANK_REPORT.json');assert audit['status']=='passed' and audit['presets']==300 and audit['scenes']==600 and not audit['errors']
-            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and re.search(r'out of 30\b',native)
+            assert audit['maximum_true_peak']<1 and 'SpaceInfinitySoundUsability' in native and re.search(r'out of (?:30|31)\b',native)
         else:
             audit=doc('audit/STUDIO_OVERHAUL_20261202_VERIFICATION.json');assert audit['status']=='passed' and audit['presets_freshly_rendered']==300 and audit['phrase_and_stress_scenes']==600 and not audit['errors']
             assert audit['maximum_default_true_peak_4x']<1 and audit['maximum_stress_true_peak_4x']<1
@@ -33,4 +40,4 @@ def verify_current(archive):
         assert 'SIL OPEN FONT LICENSE' in read('Barlow-OFL.txt').decode()
         for notice in ('BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt'):
             if notice in m['files']:assert 'SIL OPEN FONT LICENSE' in read(notice).decode()
-    print('Current installer wrapper: Windows tests, 1248 parameters, 300 presets, bank hashes, notices and installer checksum passed')
+    print('Current installer wrapper: Windows tests, host parameter mappings, 300 presets, bank hashes, notices and installer checksum passed')

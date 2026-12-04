@@ -6,6 +6,10 @@ authentic Orbital Trance branding, dark industrial panels and rose-pink illumina
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
+[0.9.7 SpaceStack integration](docs/UPDATE_097.md) embeds the supplied standalone
+suite's native 16-slot rack and all 15 effect engines. Its original module controls,
+graph editors, chain presets, A/B and undo remain available inside Infinity.
+
 [0.9.6 Sound & Play preview](docs/UPDATE_096.md) improves dry signal fidelity,
 filter level compensation, performance macros, modulation adjustment and FX
 Quick/Detail views. Its 300 presets are reviewed with native audio renders;

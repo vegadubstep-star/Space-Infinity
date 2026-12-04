@@ -18,6 +18,12 @@ foreach ($name in @('STUDIO_OVERHAUL_20261202_VERIFICATION.json','STUDIO_OVERHAU
 }
 Copy-Item "$root/docs/sound-usability/BANK_REPORT.json" "$ReleaseDir/audit/SOUND_USABILITY_BANK_REPORT.json"
 $files += 'audit/SOUND_USABILITY_BANK_REPORT.json'
+if ([version]$Version -ge [version]'0.9.7') {
+    foreach ($name in @('SPACESTACK_SOURCE.json','SPACESTACK_UPSTREAM_TESTS.txt','SPACESTACK_NATIVE_TESTS.txt')) {
+        Copy-Item "$root/docs/appearance/$name" "$ReleaseDir/audit/$name"
+        $files += "audit/$name"
+    }
+}
 foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY.json','SOURCE_PRESERVATION.json')) {
     Copy-Item "$root/docs/sound-usability/$name" "$ReleaseDir/audit/SOUND_USABILITY_$name"
     $files += "audit/SOUND_USABILITY_$name"

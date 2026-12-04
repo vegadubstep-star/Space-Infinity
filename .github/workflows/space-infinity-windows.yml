@@ -46,6 +46,10 @@ jobs:
         run: |
           & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --section-previews native-vst3/build/audition/Industrial-Sections
           if ($LASTEXITCODE -ne 0) { throw 'Native section screenshots failed.' }
+      - name: Capture embedded SpaceStack suite
+        run: |
+          & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --space-stack-tests "$pwd/native-vst3/Tests/fixtures/LegacyParameters096.json" "$pwd/native-vst3/build/audition/SpaceStack"
+          if ($LASTEXITCODE -ne 0) { throw 'Embedded SpaceStack verification/captures failed.' }
       - name: Verify preset-edit ZIP importer
         run: python scripts/tests/test_factory_edits.py
       - name: Verify installer and VST3 archive

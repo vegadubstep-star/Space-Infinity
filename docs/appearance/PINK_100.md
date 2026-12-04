@@ -156,6 +156,6 @@ Rendering: `FrequencySplitter.h / HardwareTheme.h / PluginEditor.cpp / LogoArtwo
 
 The screenshot audit also found sampler tools crowding the performance macros. More now lives in the performance header; Import Clean, Sample Gain and loop controls have their own clear rows beneath the macros. Native screenshots and UI regression results are recorded after the final build. Pink replaces signal cyan/teal; amber headroom and red clipping remain distinct status colours. All lighting stays on the GUI thread; static texture, fonts and reflection maps remain cached.
 
-The separate Space Stack DSP source is still pending from the owner. This visual pass proceeds independently; installer delivery remains held for that integration.
+The separate SpaceStack source was subsequently supplied and is integrated in the 0.9.7 development version; see ../UPDATE_097.md.
 
 Final evidence: 43 native section captures, five focused UI/workflow checks passed, post-polish hardware layout check passed, all 1,248 parameter definitions and Init values unchanged, DSP/preset source diff empty. Native VST3 build completed successfully. See PINK_100_AUDIT.json and PINK_100_UI_TESTS.txt.

@@ -304,17 +304,18 @@ public:
 };
 }
 struct StudioRack::Impl {
-    explicit Impl(SpaceInfinityProcessor& p,std::function<void()> openGate){
+    explicit Impl(SpaceInfinityProcessor& p,std::function<void()> openGate):suite(p.suiteFx().createView()){
         add(std::make_unique<CompressorModule>(p),215);add(std::make_unique<DelayModule>(p),238);add(std::make_unique<ConvolverModule>(p),226);add(std::make_unique<RhythmModule>(p,std::move(openGate)),145);
         add(std::make_unique<ChorusModule>(p),151);add(std::make_unique<FlangerModule>(p),122);add(std::make_unique<BasicModule>(p,3),119);add(std::make_unique<BasicModule>(p,5),119);add(std::make_unique<DistortionModule>(p),252);
         viewport.setViewedComponent(&content,false);viewport.setScrollBarsShown(true,false);viewport.setScrollBarThickness(10);
     }
     void add(std::unique_ptr<Module> m,int height){auto& processor=m->processor;auto slot=std::make_unique<EffectSlot>(processor,int(modules.size()),std::move(m),height);content.addAndMakeVisible(*slot);heights.push_back(slot->height());modules.push_back(std::move(slot));}
+    std::unique_ptr<juce::Component> suite;juce::TextButton suiteTab{"SPACE STACK"},presetTab{"PRESET FX"};juce::Label routing;bool showSuite=true;
     juce::Component content;juce::Viewport viewport;std::vector<std::unique_ptr<EffectSlot>> modules;std::vector<int> heights;
 };
-StudioRack::StudioRack(SpaceInfinityProcessor& p):impl(std::make_unique<Impl>(p,[this]{if(onOpenGate)onOpenGate();})){addAndMakeVisible(impl->viewport);setName("Studio FX rack");startTimerHz(20);}
+StudioRack::StudioRack(SpaceInfinityProcessor& p):impl(std::make_unique<Impl>(p,[this]{if(onOpenGate)onOpenGate();})){addAndMakeVisible(impl->viewport);addAndMakeVisible(*impl->suite);for(auto* b:{&impl->suiteTab,&impl->presetTab}){addAndMakeVisible(*b);b->setClickingTogglesState(false);}addAndMakeVisible(impl->routing);impl->suiteTab.setName("SpaceStack FX view");impl->presetTab.setName("Preset FX view");impl->suiteTab.onClick=[this]{impl->showSuite=true;resized();};impl->presetTab.onClick=[this]{impl->showSuite=false;resized();};impl->routing.setText("SIGNAL FLOW: PRESET FX  >  SPACE STACK  >  MASTER",juce::dontSendNotification);impl->routing.setFont(instrument::body(10));impl->routing.setJustificationType(juce::Justification::centredRight);setName("Studio FX rack");startTimerHz(20);}
 StudioRack::~StudioRack(){stopTimer();}
-void StudioRack::resized(){impl->viewport.setBounds(getLocalBounds());int y=0,focusOrder=1;const int available=juce::jmax(1,getWidth()-13),width=juce::jmin(1040,available),left=(available-width)/2;
+void StudioRack::resized(){auto area=getLocalBounds();auto top=area.removeFromTop(30);impl->suiteTab.setBounds(top.removeFromLeft(125).reduced(2));impl->presetTab.setBounds(top.removeFromLeft(105).reduced(2));impl->routing.setBounds(top.reduced(8,0));impl->suiteTab.setToggleState(impl->showSuite,juce::dontSendNotification);impl->presetTab.setToggleState(!impl->showSuite,juce::dontSendNotification);impl->suite->setBounds(area);impl->suite->setVisible(impl->showSuite);impl->viewport.setBounds(area);impl->viewport.setVisible(!impl->showSuite);int y=0,focusOrder=1;const int available=juce::jmax(1,getWidth()-13),width=juce::jmin(1040,available),left=(available-width)/2;
     for(const int stage:{8,3,0,4,5,6,1,7,2}){const auto i=size_t(stage);const int height=impl->modules[i]->height();impl->modules[i]->setBounds(left,y,width,height);impl->modules[i]->setExplicitFocusOrder(focusOrder++);y+=height+8;}impl->content.setSize(available,y);}
 void StudioRack::timerCallback(){if(!isShowing())return;for(auto& m:impl->modules)m->tick(m->getBounds().intersects(impl->viewport.getViewArea()));}
 juce::Component* StudioRack::module(int index)const{return index>=0&&index<int(impl->modules.size())?impl->modules[size_t(index)].get():nullptr;}

@@ -1,0 +1,156 @@
+Chorus 44100 mode 0 width 160 mono error 2.98e-08 side/mid -8.97 dB bass in-phase 0.935
+Chorus 44100 mode 1 width 160 mono error 5.96e-08 side/mid -7.10 dB bass in-phase 0.980
+Chorus 44100 mode 2 width 160 mono error 2.98e-08 side/mid -9.74 dB bass in-phase 0.955
+Chorus 44100 mode 3 width 160 mono error 5.96e-08 side/mid -12.47 dB bass in-phase 0.900
+Chorus 44100 mode 4 width 160 mono error 2.98e-08 side/mid -11.33 dB bass in-phase 0.863
+Flux 44100 voice change worst first-sample difference from uninterrupted path 0.00000000
+Flux 44100 retrigger worst first-sample difference from uninterrupted path 0.00000000
+Chorus 48000 mode 0 width 160 mono error 2.98e-08 side/mid -8.96 dB bass in-phase 0.934
+Chorus 48000 mode 1 width 160 mono error 5.96e-08 side/mid -7.09 dB bass in-phase 0.980
+Chorus 48000 mode 2 width 160 mono error 2.98e-08 side/mid -9.73 dB bass in-phase 0.955
+Chorus 48000 mode 3 width 160 mono error 5.96e-08 side/mid -12.46 dB bass in-phase 0.900
+Chorus 48000 mode 4 width 160 mono error 5.96e-08 side/mid -11.32 dB bass in-phase 0.863
+Flux 48000 voice change worst first-sample difference from uninterrupted path 0.00000000
+Flux 48000 retrigger worst first-sample difference from uninterrupted path 0.00000000
+Chorus 88200 mode 0 width 160 mono error 2.98e-08 side/mid -8.93 dB bass in-phase 0.934
+Chorus 88200 mode 1 width 160 mono error 5.96e-08 side/mid -7.06 dB bass in-phase 0.980
+Chorus 88200 mode 2 width 160 mono error 2.98e-08 side/mid -9.70 dB bass in-phase 0.955
+Chorus 88200 mode 3 width 160 mono error 5.96e-08 side/mid -12.42 dB bass in-phase 0.899
+Chorus 88200 mode 4 width 160 mono error 5.96e-08 side/mid -11.28 dB bass in-phase 0.863
+Flux 88200 voice change worst first-sample difference from uninterrupted path 0.00000000
+Flux 88200 retrigger worst first-sample difference from uninterrupted path 0.00000000
+Chorus 96000 mode 0 width 160 mono error 2.98e-08 side/mid -8.92 dB bass in-phase 0.934
+Chorus 96000 mode 1 width 160 mono error 5.96e-08 side/mid -7.05 dB bass in-phase 0.980
+Chorus 96000 mode 2 width 160 mono error 2.98e-08 side/mid -9.69 dB bass in-phase 0.955
+Chorus 96000 mode 3 width 160 mono error 5.96e-08 side/mid -12.42 dB bass in-phase 0.899
+Chorus 96000 mode 4 width 160 mono error 5.96e-08 side/mid -11.28 dB bass in-phase 0.863
+Flux 96000 voice change worst first-sample difference from uninterrupted path 0.00000000
+Flux 96000 retrigger worst first-sample difference from uninterrupted path 0.00000000
+Chorus 192000 mode 0 width 160 mono error 2.98e-08 side/mid -8.90 dB bass in-phase 0.934
+Chorus 192000 mode 1 width 160 mono error 5.96e-08 side/mid -7.03 dB bass in-phase 0.980
+Chorus 192000 mode 2 width 160 mono error 2.98e-08 side/mid -9.67 dB bass in-phase 0.955
+Chorus 192000 mode 3 width 160 mono error 5.96e-08 side/mid -12.40 dB bass in-phase 0.899
+Chorus 192000 mode 4 width 160 mono error 2.98e-08 side/mid -11.25 dB bass in-phase 0.863
+Flux 192000 voice change worst first-sample difference from uninterrupted path 0.00000000
+Flux 192000 retrigger worst first-sample difference from uninterrupted path 0.00000000
+Four-bar sweep 0.129 to 6.303 ms at 44100 Hz
+independent mix 1.00 change 0.0002 dB
+independent mix 0.75 change -0.0001 dB
+independent mix 0.50 change -0.0002 dB
+independent mix 0.25 change -0.0001 dB
+independent mix 0.00 change 0.0000 dB
+identical mix 1.00 change 0.0000 dB
+identical mix 0.75 change 0.0000 dB
+identical mix 0.50 change 0.0000 dB
+identical mix 0.25 change 0.0000 dB
+identical mix 0.00 change 0.0000 dB
+Four-bar sweep 0.129 to 6.303 ms at 48000 Hz
+Four-bar sweep 0.129 to 6.303 ms at 96000 Hz
+Wet EQ response, flat null, channel isolation and dry paths passed
+44100 Hz, 48 synced impulse timings and stereo isolation passed
+48000 Hz, 48 synced impulse timings and stereo isolation passed
+88200 Hz, 48 synced impulse timings and stereo isolation passed
+96000 Hz, 48 synced impulse timings and stereo isolation passed
+192000 Hz, 48 synced impulse timings and stereo isolation passed
+Worst filtered impulse peak offset 0.500 samples
+Ping pair 44100 Hz peaks 2205 and 5512, R/L -0.762 dB
+Ping pair 48000 Hz peaks 2400 and 6000, R/L 0.000 dB
+Ping pair 96000 Hz peaks 4800 and 12000, R/L 0.000 dB
+Ping pair 192000 Hz peaks 9600 and 24000, R/L 0.000 dB
+Normal, ping-pong, feedback decay and 120 to 165 BPM settling passed
+12 kHz half-sample loss at 48 kHz, linear -3.010 dB, cubic -1.072 dB
+44100 Hz silence, fresh bypass and parameter stress finite
+48000 Hz silence, fresh bypass and parameter stress finite
+88200 Hz silence, fresh bypass and parameter stress finite
+96000 Hz silence, fresh bypass and parameter stress finite
+192000 Hz silence, fresh bypass and parameter stress finite
+factor 0 10 kHz drive 75 mode 0, 18 kHz component -19.40 dBc
+factor 0 10 kHz drive 75 mode 1, 18 kHz component -19.25 dBc
+factor 0 10 kHz drive 75 mode 2, 18 kHz component -14.15 dBc
+factor 0 10 kHz drive 75 mode 5, 18 kHz component 4.73 dBc
+factor 1 10 kHz drive 75 mode 0, 18 kHz component -14.33 dBc
+factor 1 10 kHz drive 75 mode 1, 18 kHz component -14.07 dBc
+factor 1 10 kHz drive 75 mode 2, 18 kHz component -9.84 dBc
+factor 1 10 kHz drive 75 mode 5, 18 kHz component 6.31 dBc
+factor 2 10 kHz drive 75 mode 0, 18 kHz component -93.69 dBc
+factor 2 10 kHz drive 75 mode 1, 18 kHz component -93.87 dBc
+factor 2 10 kHz drive 75 mode 2, 18 kHz component -63.43 dBc
+factor 2 10 kHz drive 75 mode 5, 18 kHz component -31.54 dBc
+factor 4 10 kHz drive 75 mode 0, 18 kHz component -78.22 dBc
+factor 4 10 kHz drive 75 mode 1, 18 kHz component -93.95 dBc
+factor 4 10 kHz drive 75 mode 2, 18 kHz component -61.04 dBc
+factor 4 10 kHz drive 75 mode 5, 18 kHz component -43.64 dBc
+50000 publications and aligned dry/wet passed
+Hall and Plate onset, mono width, control updates, diffusion attenuation and dry mix passed
+44100 Hz delay taps 441/1323, gate clock and six effects passed
+48000 Hz delay taps 480/1440, gate clock and six effects passed
+88200 Hz delay taps 882/2646, gate clock and six effects passed
+96000 Hz delay taps 960/2880, gate clock and six effects passed
+192000 Hz delay taps 1920/5760, gate clock and six effects passed
+Reverb 0 late/early -111.00 dB
+Reverb 1 late/early -111.73 dB
+IR boundary tap gain preserved across five rate ratios
+Direct double convolution worst absolute error 1.74996133e-07
+5 s mono IR, 3 s input at 48 kHz, wall 0.131427 s, checksum -91.352682
+LR4 44100 Hz worst magnitude deviation 0.000000000 dB, linked peak/RMS passed
+LR4 48000 Hz worst magnitude deviation 0.000000000 dB, linked peak/RMS passed
+LR4 88200 Hz worst magnitude deviation 0.000000000 dB, linked peak/RMS passed
+LR4 96000 Hz worst magnitude deviation 0.000000000 dB, linked peak/RMS passed
+LR4 192000 Hz worst magnitude deviation 0.000000000 dB, linked peak/RMS passed
+44100 module 3 passed
+44100 module 4 passed
+44100 module 5 passed
+44100 module 6 passed
+44100 module 7 passed
+48000 module 3 passed
+48000 module 4 passed
+48000 module 5 passed
+48000 module 6 passed
+48000 module 7 passed
+96000 module 3 passed
+96000 module 4 passed
+96000 module 5 passed
+96000 module 6 passed
+96000 module 7 passed
+External key, range, mono width, side isolation, waveshaping and Space mono sum passed
+Empty, duplicates, routing, reorder, removal, slot reuse and capacity passed
+44100 Hz passed, stress peak 0.397
+48000 Hz passed, stress peak 0.405
+96000 Hz passed, stress peak 0.475
+DSP checks passed
+44100 mode 0 passed
+44100 mode 1 passed
+44100 mode 2 passed
+44100 mode 3 passed
+44100 mode 4 passed
+48000 mode 0 passed
+48000 mode 1 passed
+48000 mode 2 passed
+48000 mode 3 passed
+48000 mode 4 passed
+96000 mode 0 passed
+96000 mode 1 passed
+96000 mode 2 passed
+96000 mode 3 passed
+96000 mode 4 passed
+IR/CabA.wav passed
+IR/CabB.wav passed
+IR/DarkVault.wav passed
+IR/GlassResonator.wav passed
+IR/GrandChamber.wav passed
+IR/HallA.wav passed
+IR/HallB.wav passed
+IR/MetallicA.wav passed
+IR/MetallicB.wav passed
+IR/Orbit165.wav passed
+IR/PianoA.wav passed
+IR/PianoB.wav passed
+IR/ReverseBloom.wav passed
+IR/SilverPlate.wav passed
+IR/SmallRoom.wav passed
+IR/TranceCloud.wav passed
+IR/WoodA.wav passed
+IR/WoodB.wav passed
+384 measured wet responses matched graph, including flat transparency.
+Stereo centre, collapse and unity passed
+96 mono width, mix, bass and fold-down cases passed

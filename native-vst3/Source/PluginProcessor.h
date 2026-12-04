@@ -1,5 +1,6 @@
 #pragma once
 #include "TruePeakSafety.h"
+#include "SpaceStackFx.h"
 #include "FilterLevelMatch.h"
 #include "DimensionChorus.h"
 #include "CharacterFilters.h"
@@ -47,6 +48,9 @@ public:
     void setStateInformation(const void*,int) override;
     juce::AudioProcessorValueTreeState state;
     void loadPreset(int index);
+    SpaceStackFx& suiteFx() noexcept {return *spaceStack;}
+    bool suiteProcessing()const noexcept {return spaceStack&&spaceStack->hasContent();}
+    void syncSuiteLatency();
     PresetLibrary& presetBank() noexcept {return *library;}
     juce::Result loadBankPreset(int index);
     juce::Result ensureBundledPresets();
@@ -136,6 +140,8 @@ public:
     static int legacyTargetIndex(const juce::String&);
     int gateStep() const {return displayedGateStep.load();}
 private:
+    std::unique_ptr<SpaceStackFx> spaceStack;bool suiteForChunk=false;float suiteMasterTarget=.65f;
+    juce::AudioBuffer<float> suiteSidechain;juce::MidiBuffer suiteMidi;
     juce::File lastPresetExportFolder;
     friend class ImpulseWorker;
     std::unique_ptr<juce::Thread> impulseWorker;
