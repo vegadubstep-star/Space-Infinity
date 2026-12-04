@@ -32,7 +32,7 @@ $version = $Matches[1]
 $release = Join-Path $ProjectRoot "release"
 New-Item -ItemType Directory -Path $release -Force | Out-Null
 $definition = Join-Path $ProjectRoot "installer\SpaceInfinity.iss"
-& $InnoCompiler "/DVst3Bundle=$bundle" "/DReleaseDir=$release" $definition
+& $InnoCompiler "/DVst3Bundle=$bundle" "/DReleaseDir=$release" "/DInfinityVersion=$version" $definition
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
 $setup = Join-Path $release "SPACE_INFINITY_${version}_Windows_x64_Setup.exe"
 if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "Installer output is missing." }

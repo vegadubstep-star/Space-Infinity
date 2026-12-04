@@ -4,11 +4,14 @@
 #ifndef ReleaseDir
   #error Pass /DReleaseDir=<absolute output directory>
 #endif
+#ifndef InfinityVersion
+  #error Pass /DInfinityVersion=<version from native-vst3/CMakeLists.txt>
+#endif
 
 [Setup]
 AppId=OrbitalAudio.SpaceInfinity.VST3
 AppName=SPACE INFINITY
-AppVersion=0.9.7
+AppVersion={#InfinityVersion}
 AppPublisher=Orbital Audio
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -18,7 +21,7 @@ DisableDirPage=yes
 DisableProgramGroupPage=yes
 UninstallFilesDir={commonappdata}\Orbital Audio\SPACE INFINITY\Uninstall
 OutputDir={#ReleaseDir}
-OutputBaseFilename=SPACE_INFINITY_0.9.7_Windows_x64_Setup
+OutputBaseFilename=SPACE_INFINITY_{#InfinityVersion}_Windows_x64_Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

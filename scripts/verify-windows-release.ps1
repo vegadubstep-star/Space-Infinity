@@ -1,6 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $release = Join-Path $root 'release'
+$project = Get-Content (Join-Path $root 'native-vst3/CMakeLists.txt') -Raw
+if ($project -notmatch 'project\(SpaceInfinity VERSION ([0-9]+\.[0-9]+\.[0-9]+)') { throw 'Missing project version.' }
+$version = $Matches[1]
 $setup = @(Get-ChildItem -LiteralPath $release -Filter '*_Setup.exe')
 $archive = @(Get-ChildItem -LiteralPath $release -Filter '*_VST3.zip')
 if ($setup.Count -ne 1 -or $archive.Count -ne 1) { throw 'Expected one installer and one VST3 archive.' }
@@ -15,11 +18,14 @@ try {
     Write-Host '2. The manual archive contains the Windows x64 VST3 module.'
     $manifest = Get-Content -LiteralPath (Join-Path $bundle 'Contents\Resources\moduleinfo.json') -Raw | ConvertFrom-Json
     if ($manifest.Name -ne 'SPACE INFINITY' -or $manifest.Classes.Count -lt 1) { throw 'Invalid VST3 manifest.' }
+    if ($manifest.Version -ne $version) { throw "VST3 manifest version differs from $version." }
     Write-Host '3. The VST3 manifest identifies the plugin and lists its classes.'
     $log = Join-Path $temp 'setup.log'
     $setupArgs = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="' + $log + '"'
     $install = Start-Process -FilePath $setup[0].FullName -ArgumentList $setupArgs -Wait -PassThru
     if ($install.ExitCode -ne 0) { Get-Content -LiteralPath $log; throw "Installer exit $($install.ExitCode)." }
+    $installedVersion = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\OrbitalAudio.SpaceInfinity.VST3_is1'
+    if ($installedVersion.DisplayVersion -ne $version) { throw "Installed application version differs from $version." }
     Write-Host '4. The installer ran successfully.'
     $installed = Join-Path $env:CommonProgramFiles 'VST3\SPACE INFINITY.vst3'
     $installedBinary = Join-Path $installed $modulePath
