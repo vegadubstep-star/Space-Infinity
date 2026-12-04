@@ -1,17 +1,18 @@
 #pragma once
 #include "PluginProcessor.h"
 #include "VisualStyle.h"
+#include "PrecisionSlider.h"
 
 class ModulationInspector final:public juce::Component,private juce::Timer {
     SpaceInfinityProcessor& p;juce::String destination,signature;
     juce::Label title,readout,message;juce::Viewport view;juce::Component content;
     juce::ComboBox sources;juce::TextButton add{"ADD SOURCE"};
     struct Row:juce::Component {
-        juce::Label name;juce::Slider amount;juce::TextButton bypass{"ON"},remove{"REMOVE"},polarity{"UNI"};
+        juce::Label name;PrecisionSlider amount;juce::TextButton bypass{"ON"},remove{"REMOVE"},polarity{"UNI"};
         std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> binding;std::function<void()> refreshState;
         Row(SpaceInfinityProcessor& p,const juce::String& label,const juce::String& depth,const juce::String& polar,std::function<void()> erase){
             setSize(610,60);name.setText(label,juce::dontSendNotification);name.setFont(instrument::body(12));name.setBounds(8,1,400,20);addAndMakeVisible(name);
-            amount.setSliderStyle(juce::Slider::LinearHorizontal);amount.setTextBoxStyle(juce::Slider::TextBoxRight,false,72,24);amount.setBounds(8,25,365,28);amount.setName(label+" amount");binding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,depth,amount);amount.textFromValueFunction=[](double v){return (v>0?"+":"")+juce::String(v*100,1)+"%";};amount.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};amount.setMouseDragSensitivity(400);amount.setDoubleClickReturnValue(true,0);amount.updateText();addAndMakeVisible(amount);
+            amount.setSliderStyle(juce::Slider::LinearHorizontal);amount.setTextBoxStyle(juce::Slider::TextBoxRight,false,72,24);amount.setBounds(8,25,365,28);amount.setName(label+" amount");amount.setControlProfile(depth,label+" modulation depth");binding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,depth,amount);amount.textFromValueFunction=[](double v){return (v>0?"+":"")+juce::String(v*100,2)+"%";};amount.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};amount.setMouseDragSensitivity(400);amount.setDoubleClickReturnValue(true,0);amount.updateText();addAndMakeVisible(amount);
             bypass.setBounds(380,25,55,27);polarity.setBounds(440,25,63,27);remove.setBounds(510,25,90,27);for(auto* b:{&bypass,&polarity,&remove})addAndMakeVisible(*b);
             const auto refresh=[this,&p,depth,polar]{const bool on=p.state.getRawParameterValue(depth)->load()!=0;bypass.setButtonText(on?"ON":"OFF");bypass.setToggleState(on,juce::dontSendNotification);if(polar.isNotEmpty()){const int mode=int(p.state.getRawParameterValue(polar)->load());polarity.setButtonText(polar.startsWith("modPolarity")?(mode==0?"AUTO":mode==2?"BIPOLAR":"UNI"):(mode?"BIPOLAR":"UNI"));}};refreshState=refresh;refresh();
             bypass.onClick=[this,&p,depth,refresh]{const auto key="bypassed_"+depth;auto* parameter=p.state.getParameter(depth);float next=0;const float current=p.state.getRawParameterValue(depth)->load();if(current!=0)p.state.state.setProperty(key,current,nullptr);else next=float(p.state.state.getProperty(key,.25f));parameter->beginChangeGesture();parameter->setValueNotifyingHost(parameter->convertTo0to1(next));parameter->endChangeGesture();refresh();};
@@ -21,7 +22,13 @@ class ModulationInspector final:public juce::Component,private juce::Timer {
     std::vector<std::unique_ptr<Row>> rows;
     juce::String sourceName(int source)const{return source==9?juce::String("AMP ENV"):source<3?p.state.state.getProperty("macroLabel"+juce::String(source),"Macro "+juce::String(source+4)).toString():source<6?"LFO "+juce::String(source-2):p.macroNames()[source-6];}
     void refresh(){
-        auto* parameter=p.state.getParameter(destination);if(!parameter)return;const float base=parameter->convertFrom0to1(parameter->getValue()),current=p.effectiveParameter(destination.toRawUTF8());const auto display=[&](float v){return juce::String(v,std::abs(v)>=100?1:2)+(parameter->getLabel().isNotEmpty()?" "+parameter->getLabel():juce::String{});};readout.setText("Base: "+display(base)+"    Current: "+display(current),juce::dontSendNotification);
+        auto* parameter=p.state.getParameter(destination);if(!parameter)return;const float base=parameter->convertFrom0to1(parameter->getValue()),current=p.effectiveParameter(destination.toRawUTF8());const auto display=[&](float value){
+            const auto response=controlresponse::profile(destination,parameter->getName(120),parameter->convertFrom0to1(0),parameter->convertFrom0to1(1),parameter->isDiscrete());
+            if(response.curve==controlresponse::Curve::time){const float scale=(destination=="attack"||destination=="release")&&p.state.getRawParameterValue("ampLong")->load()>.5f?3.f:1.f;return controlresponse::timeText(value*scale/(response.milliseconds?1000:1));}
+            if(response.curve==controlresponse::Curve::amplitude)return controlresponse::amplitudeText(value);
+            if(response.curve==controlresponse::Curve::frequency)return value>=1000?juce::String(value/1000,2)+" kHz":juce::String(value,value<10?3:1)+" Hz";
+            return parameter->getText(parameter->convertTo0to1(value),32)+(parameter->getLabel().isNotEmpty()?" "+parameter->getLabel():juce::String{});
+        };readout.setText("Base: "+display(base)+"    Current: "+display(current),juce::dontSendNotification);
         const int target=p.flexibleTargetIndex(destination),old=p.legacyTargetIndex(destination);juce::String next;
         bool voiceLocal=false;for(int source=4;source<8;++source)for(int slot=0;slot<3;++slot)voiceLocal|=old>0&&int(p.state.getRawParameterValue(p.modulationRouteId(source,slot,false))->load())==old;
         if(voiceLocal)readout.setText("Base: "+display(base)+"    Modulation follows each note",juce::dontSendNotification);

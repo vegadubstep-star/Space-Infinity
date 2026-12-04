@@ -10,7 +10,7 @@ public:
     RoutePanel(SpaceInfinityProcessor& processor,int source,bool generic):p(processor){const int count=generic?16:3;setSize(550,juce::jmin(440,65+count*49));addAndMakeVisible(view);view.setViewedComponent(&content,false);view.setBounds(0,0,getWidth(),getHeight());content.setSize(535,30+count*49);
         auto title=std::make_unique<juce::Label>();title->setText(generic?"Choose a control and signed amount. Drag sources onto supported knobs for quicker assignment.":"Performance source: choose destination and amount.",juce::dontSendNotification);title->setBounds(8,0,520,30);content.addAndMakeVisible(*title);controls.push_back(std::move(title));
         const auto available=p.availableFlexibleTargets();
-        for(int slot=0;slot<count;++slot){auto box=std::make_unique<juce::ComboBox>();box->addItem("Unassigned",1);if(generic){for(const auto& item:available)box->addItem(item.second,item.first+2);const int selected=p.flexibleSourceTarget(source,slot);if(selected>=0&&box->indexOfItemId(selected+2)<0)box->addItem("Inactive FX / "+p.flexibleTargets()[selected],selected+2);}else box->addItemList(p.macroTargets(),2);box->setBounds(8,32+slot*49,337,32);auto amount=std::make_unique<juce::Slider>();amount->setSliderStyle(juce::Slider::LinearHorizontal);amount->setTextBoxStyle(juce::Slider::TextBoxRight,false,64,25);amount->setBounds(350,32+slot*49,178,32);
+        for(int slot=0;slot<count;++slot){auto box=std::make_unique<juce::ComboBox>();box->addItem("Unassigned",1);if(generic){for(const auto& item:available)box->addItem(item.second,item.first+2);const int selected=p.flexibleSourceTarget(source,slot);if(selected>=0&&box->indexOfItemId(selected+2)<0)box->addItem("Inactive FX / "+p.flexibleTargets()[selected],selected+2);}else box->addItemList(p.macroTargets(),2);box->setBounds(8,32+slot*49,337,32);auto amount=std::make_unique<PrecisionSlider>();amount->setControlProfile("modDepth","Modulation depth");amount->setSliderStyle(juce::Slider::LinearHorizontal);amount->setTextBoxStyle(juce::Slider::TextBoxRight,false,64,25);amount->setBounds(350,32+slot*49,178,32);
             if(generic){box->setSelectedId(p.flexibleSourceTarget(source,slot)+2,juce::dontSendNotification);box->onChange=[this,source,slot,b=box.get()]{p.assignFlexibleSource(source,slot,b->getSelectedId()-2);};const auto id=p.flexibleDepthId(source,slot);sliders.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,*amount));}
             else{box->clear(juce::dontSendNotification);box->addItemList(p.macroTargets(),1);choices.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.modulationRouteId(source,slot,false),*box));sliders.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,p.modulationRouteId(source,slot,true),*amount));}
             amount->textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};amount->valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};amount->updateText();content.addAndMakeVisible(*box);content.addAndMakeVisible(*amount);controls.push_back(std::move(box));controls.push_back(std::move(amount));}
@@ -241,6 +241,7 @@ public:
         for(int i=0;i<(amp?5:6);++i){auto& knob=knobs[size_t(i)];const juce::String id=amp?ampIds[i]:filterIds[i];knob.initialiseModulation(p,id);knob.setName(juce::String(amp?"Amp ":"Filter ")+captions[i]);knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,65,16);knob.setMouseDragSensitivity(350);auto* parameter=p.state.getParameter(id);knob.setDoubleClickReturnValue(true,parameter->convertFrom0to1(parameter->getDefaultValue()));bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,knob));
             labels[size_t(i)].setText(captions[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);labels[size_t(i)].setFont(instrument::body(9));labels[size_t(i)].setColour(juce::Label::textColourId,juce::Colour(0xffaab8c3));addAndMakeVisible(labels[size_t(i)]);addAndMakeVisible(knob);
             if(i==0||i==1||i==2||i==4)configureTimeKnob(knob);
+            if(amp&&(i==0||i==4)){knob.getProperties().set("mainAmpTime",true);knob.getProperties().set("timeDisplayScale",p.state.getRawParameterValue("ampLong")->load()>.5f?3.0:1.0);}
             if(amp)knob.onDragStart=[this]{p.state.getParameter("ampTimed")->setValueNotifyingHost(1);};
             if(i==3){knob.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};knob.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};}
             if(i==5){knob.textFromValueFunction=[](double v){return juce::String(v,2)+" oct";};knob.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};}
@@ -249,7 +250,7 @@ public:
             if(!amp&&i==5){knob.textFromValueFunction=[k=&knob](double v){return juce::String(v,k->getWidth()<46?1:2)+(k->getWidth()<46?"":" oct");};knob.setTooltip("Filter envelope amount in octaves.");}knob.updateText();
         }
         contours.onClick=[this]{showContours();};addAndMakeVisible(contours);
-        if(amp){addAndMakeVisible(longEnv);addAndMakeVisible(declick);longBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"ampLong",longEnv);declickBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"declickEnabled",declick);longEnv.onStateChange=[this]{knobs[0].updateText();knobs[4].updateText();};}
+        if(amp){addAndMakeVisible(longEnv);addAndMakeVisible(declick);longBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"ampLong",longEnv);declickBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"declickEnabled",declick);longEnv.onStateChange=[this]{for(int i:{0,4}){knobs[size_t(i)].getProperties().set("timeDisplayScale",longEnv.getToggleState()?3.0:1.0);knobs[size_t(i)].updateText();knobs[size_t(i)].repaint();}};}
         else{addAndMakeVisible(levelMatch);levelBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"levelMatch",levelMatch);levelMatch.setTooltip("Learns the filter tone, then reduces extra loudness as the filter opens. Does not follow delay/reverb tails or change master gain. Toggle off/on to relearn.");}startTimerHz(24);
     }
     void resized()override{
@@ -270,27 +271,27 @@ class MainWorkbench:public juce::Component,private juce::Timer {
     std::array<ModSlider,6> macro;std::array<ModSourceButton,6> macroLabels;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;EnvelopePane amp;std::array<std::unique_ptr<LfoPane>,2> lfos;juce::Rectangle<int> macroArea;
     void timerCallback()override{for(int i=0;i<3;++i)macroLabels[size_t(i+3)].setButtonText(p.state.state.getProperty("macroLabel"+juce::String(i),"MACRO "+juce::String(i+4)).toString()+" +");}
 public:
-    int panelHeight()const{return juce::jmax(180,getHeight()-86);}
+    int panelHeight()const{return juce::jmax(180,getHeight()-116);}
     juce::Point<int> ampGraphSize()const{return amp.graphSize();}
     juce::Point<int> lfoPanelSize()const{return {lfos[0]->getWidth(),lfos[0]->getHeight()};}
     int performanceWidth()const{return 470;}
     void setToneWidth(int width){toneWidth=width;resized();}
     void selectSource(int i){lfos[size_t(i==1?1:0)]->select(juce::jlimit(0,2,i));}
     MainWorkbench(SpaceInfinityProcessor& processor,decltype(open) opener):p(processor),open(std::move(opener)),amp(p,true,open){setName("Main envelopes, performance macros and LFO editor");setInterceptsMouseClicks(false,true);addAndMakeVisible(amp);addAndMakeVisible(more);more.setName("Show additional performance macros");more.onClick=[this]{allMacros=!allMacros;more.setButtonText(allMacros?"LESS":"MORE");resized();};
-        for(int i=0;i<6;++i){const auto id=i<3?"macro"+juce::String(i):"freeMacro"+juce::String(i-3);auto& k=macro[size_t(i)];k.initialiseModulation(p,id);k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);k.setTextBoxStyle(juce::Slider::TextBoxBelow,false,50,12);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,k));auto* a=p.state.getParameter(id);k.setDoubleClickReturnValue(true,a->convertFrom0to1(a->getDefaultValue()));macroLabels[size_t(i)].setButtonText(i<3?p.macroNames()[i]+" +":p.state.state.getProperty("macroLabel"+juce::String(i-3),"MACRO "+juce::String(i+1)).toString()+" +");macroLabels[size_t(i)].description=i<3?"INFINITY:PERFORMANCE:"+juce::String(i):"INFINITY:MACRO:"+juce::String(i-3);macroLabels[size_t(i)].onClick=[this,i]{open(std::make_unique<RoutePanel>(p,i<3?i+6:i-3,true),*this,getLocalBounds());};k.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};k.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};k.updateText();addAndMakeVisible(k);addAndMakeVisible(macroLabels[size_t(i)]);}
+        for(int i=0;i<6;++i){const auto id=i<3?"macro"+juce::String(i):"freeMacro"+juce::String(i-3);auto& k=macro[size_t(i)];k.initialiseModulation(p,id);k.getProperties().set("hardwarePrimary",true);k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);k.setTextBoxStyle(juce::Slider::TextBoxBelow,false,50,12);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,k));auto* a=p.state.getParameter(id);k.setDoubleClickReturnValue(true,a->convertFrom0to1(a->getDefaultValue()));macroLabels[size_t(i)].setButtonText(i<3?p.macroNames()[i]+" +":p.state.state.getProperty("macroLabel"+juce::String(i-3),"MACRO "+juce::String(i+1)).toString()+" +");macroLabels[size_t(i)].description=i<3?"INFINITY:PERFORMANCE:"+juce::String(i):"INFINITY:MACRO:"+juce::String(i-3);macroLabels[size_t(i)].onClick=[this,i]{open(std::make_unique<RoutePanel>(p,i<3?i+6:i-3,true),*this,getLocalBounds());};k.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};k.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};k.updateText();addAndMakeVisible(k);addAndMakeVisible(macroLabels[size_t(i)]);}
         for(int i=0;i<2;++i){lfos[size_t(i)]=std::make_unique<LfoPane>(p,i,open);addAndMakeVisible(*lfos[size_t(i)]);}startTimerHz(24);
     }
     void resized()override{
         auto area=juce::Rectangle<int>(0,0,toneWidth,panelHeight());const int width=(area.getWidth()-16)/3;
         amp.setBounds(area.removeFromLeft(width));area.removeFromLeft(8);
         lfos[0]->setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[1]->setBounds(area.withWidth(width));
-        macroArea={0,getHeight()-78,performanceWidth(),78};
+        macroArea={0,getHeight()-108,performanceWidth(),108};
         const int order[]{3,5,1,2,0,4},count=allMacros?6:4;
         for(int i=0;i<6;++i){macro[size_t(i)].setVisible(false);macroLabels[size_t(i)].setVisible(false);}
         for(int n=0;n<count;++n){const int i=order[n],cellWidth=macroArea.getWidth()/count;
-            auto cell=juce::Rectangle<int>(macroArea.getX()+n*cellWidth,macroArea.getY()+16,cellWidth,62);
+            auto cell=juce::Rectangle<int>(macroArea.getX()+n*cellWidth,macroArea.getY()+20,cellWidth,84);
             macroLabels[size_t(i)].setBounds(cell.removeFromTop(15).reduced(3,0));
-            macro[size_t(i)].setBounds(cell.withSizeKeepingCentre(64,47));
+            macro[size_t(i)].setBounds(cell.withSizeKeepingCentre(76,69));
             macro[size_t(i)].setVisible(true);macroLabels[size_t(i)].setVisible(true);
         }
         more.setBounds(macroArea.getRight()-46,macroArea.getY()+2,40,14);

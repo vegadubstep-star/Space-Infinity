@@ -23,6 +23,6 @@ inline float knobRadius(const juce::Slider& slider,float width,float height){
     // Leave room for the source renderer's skirt and scale marks; the soft shadow is clipped by the cell.
     // This radius is also used by ModSlider's modulation hit testing.
     const float available=juce::jmax(0.f,(juce::jmin(width,height)-4.f)/2.35f);
-    return juce::jmin(available,bool(slider.getProperties()["hardwarePrimary"])?19.f:16.f);
+    return juce::jmin(available,bool(slider.getProperties()["hardwarePrimary"])?26.f:20.f);
 }
 }

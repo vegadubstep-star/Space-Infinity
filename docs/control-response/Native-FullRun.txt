@@ -1,0 +1,110 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start  1: SpaceInfinityCharacterFilterCore
+ 1/33 Test  #1: SpaceInfinityCharacterFilterCore ...   Passed    0.26 sec
+      Start  2: SpaceInfinitySpaceStack
+ 2/33 Test  #2: SpaceInfinitySpaceStack ............   Passed    6.63 sec
+      Start  3: SpaceInfinitySecondPass
+ 3/33 Test  #3: SpaceInfinitySecondPass ............   Passed    3.60 sec
+      Start  4: SpaceInfinityStudioWorkflow
+ 4/33 Test  #4: SpaceInfinityStudioWorkflow ........   Passed    4.21 sec
+      Start  5: SpaceInfinitySoundUsability
+ 5/33 Test  #5: SpaceInfinitySoundUsability ........***Failed    4.07 sec
+Unity reverb null 44100: 0
+Unity reverb null 48000: 0
+Unity reverb null 96000: 0
+Legacy / studio dry ratio 1.99026
+Sound usability: Shift fine adjustment is only advertised, not implemented
+
+      Start  6: SpaceInfinityInstalledBank
+ 6/33 Test  #6: SpaceInfinityInstalledBank .........   Passed   94.87 sec
+      Start  7: SpaceInfinitySamplerHybrid
+ 7/33 Test  #7: SpaceInfinitySamplerHybrid .........***Failed    5.62 sec
+Clean sample channel 0: 50Hz=0.15 800Hz=0.0499657
+Clean sample channel 1: 50Hz=0.15 800Hz=0.0499657
+Sampler hybrid: portamento fine range overwritten by attachment
+
+      Start  8: SpaceInfinityHeritageBank
+ 8/33 Test  #8: SpaceInfinityHeritageBank ..........   Passed   29.80 sec
+      Start  9: SpaceInfinityExtendedCore
+ 9/33 Test  #9: SpaceInfinityExtendedCore ..........   Passed    0.01 sec
+      Start 10: SpaceInfinityLushBank
+10/33 Test #10: SpaceInfinityLushBank ..............   Passed    2.48 sec
+      Start 11: SpaceInfinitySoundCharacter
+11/33 Test #11: SpaceInfinitySoundCharacter ........   Passed    6.88 sec
+      Start 12: SpaceInfinityBassVoicing
+12/33 Test #12: SpaceInfinityBassVoicing ...........   Passed   43.33 sec
+      Start 13: SpaceInfinityAcidDrive
+13/33 Test #13: SpaceInfinityAcidDrive .............   Passed   15.83 sec
+      Start 14: SpaceInfinityCreativeWorkflow
+14/33 Test #14: SpaceInfinityCreativeWorkflow ......   Passed   15.88 sec
+      Start 15: SpaceInfinityUsability
+15/33 Test #15: SpaceInfinityUsability .............   Passed    8.32 sec
+      Start 16: SpaceInfinitySmoke
+16/33 Test #16: SpaceInfinitySmoke .................   Passed  100.25 sec
+      Start 17: SpaceInfinityHardwareUI
+17/33 Test #17: SpaceInfinityHardwareUI ............   Passed    9.11 sec
+      Start 18: SpaceInfinityPresetManagement
+18/33 Test #18: SpaceInfinityPresetManagement ......   Passed   35.79 sec
+      Start 19: SpaceInfinityExtendedSmoke
+19/33 Test #19: SpaceInfinityExtendedSmoke .........   Passed    2.08 sec
+      Start 20: SpaceInfinityAnalogueExpansion
+20/33 Test #20: SpaceInfinityAnalogueExpansion .....***Failed   25.55 sec
+Analogue Lab calibrated/Studio matched-level waveform correlation 0.965469
+High saw alias fraction 0.0101196 -> 0.000124713
+Analogue expansion failure: actual output illuminates inside logo
+
+      Start 21: SpaceInfinityOscillatorWorkflow
+21/33 Test #21: SpaceInfinityOscillatorWorkflow ....***Failed    2.40 sec
+Acid 31 energy 171.222 morph delta 8.02553 DC sum 2.50864e-05
+Acid 32 energy 484.667 morph delta 9.2086 DC sum -3.76114e-05
+Acid 33 energy 35.7258 morph delta 71.9315 DC sum -2.80832e-07
+Acid 34 energy 177.955 morph delta 6.88234 DC sum 7.95776e-06
+Acid 35 energy 410.567 morph delta 22.1052 DC sum 3.84535e-05
+Acid 36 energy 426.025 morph delta 29.0079 DC sum -5.29825e-05
+Oscillator workflow failure: drag modulation ring edits amount without changing base value
+
+      Start 22: SpaceInfinityPitchTravel
+22/33 Test #22: SpaceInfinityPitchTravel ...........***Failed    1.38 sec
+Pitch travel: default editor uses supported adaptive dimensions
+
+      Start 23: SpaceInfinityChorusMelt
+23/33 Test #23: SpaceInfinityChorusMelt ............   Passed   32.14 sec
+      Start 24: SpaceInfinityModulationWorkflow
+24/33 Test #24: SpaceInfinityModulationWorkflow ....   Passed    5.30 sec
+      Start 25: SpaceInfinityNoiseModes
+25/33 Test #25: SpaceInfinityNoiseModes ............   Passed   15.58 sec
+      Start 26: SpaceInfinityDualLFO
+26/33 Test #26: SpaceInfinityDualLFO ...............   Passed    5.73 sec
+      Start 27: SpaceInfinityRhythmWorkflow
+27/33 Test #27: SpaceInfinityRhythmWorkflow ........   Passed    7.39 sec
+      Start 28: SpaceInfinityWorkflow
+28/33 Test #28: SpaceInfinityWorkflow ..............***Failed    8.19 sec
+Workflow failure: fine short-time knob travel
+
+      Start 29: SpaceInfinityStudioSmoke
+29/33 Test #29: SpaceInfinityStudioSmoke ...........   Passed    5.69 sec
+      Start 30: SpaceInfinityGrooveBank
+30/33 Test #30: SpaceInfinityGrooveBank ............   Passed   40.58 sec
+      Start 31: SpaceInfinityLeads
+31/33 Test #31: SpaceInfinityLeads .................   Passed   20.03 sec
+      Start 32: SpaceInfinityAirwavePad
+Process not started
+ /workspace/work/native-design/native-vst3/build-linux/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke
+[permission denied]
+32/33 Test #32: SpaceInfinityAirwavePad ............***Not Run   0.00 sec
+      Start 33: SpaceInfinityAnalogueProbe
+33/33 Test #33: SpaceInfinityAnalogueProbe .........   Passed    0.08 sec
+
+79% tests passed, 7 tests failed out of 33
+
+Total Test time (real) = 559.08 sec
+
+The following tests FAILED:
+	  5 - SpaceInfinitySoundUsability (Failed)
+	  7 - SpaceInfinitySamplerHybrid (Failed)
+	 20 - SpaceInfinityAnalogueExpansion (Failed)
+	 21 - SpaceInfinityOscillatorWorkflow (Failed)
+	 22 - SpaceInfinityPitchTravel (Failed)
+	 28 - SpaceInfinityWorkflow (Failed)
+	 32 - SpaceInfinityAirwavePad (BAD_COMMAND)
+Errors while running CTest

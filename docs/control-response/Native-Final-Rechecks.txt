@@ -1,0 +1,35 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start  2: SpaceInfinitySpaceStack
+ 1/15 Test  #2: SpaceInfinitySpaceStack ...........   Passed    6.02 sec
+      Start  4: SpaceInfinityStudioWorkflow
+ 2/15 Test  #4: SpaceInfinityStudioWorkflow .......   Passed    4.10 sec
+      Start  5: SpaceInfinitySoundUsability
+ 3/15 Test  #5: SpaceInfinitySoundUsability .......   Passed    4.90 sec
+      Start  7: SpaceInfinitySamplerHybrid
+ 4/15 Test  #7: SpaceInfinitySamplerHybrid ........   Passed   19.47 sec
+      Start 14: SpaceInfinityCreativeWorkflow
+ 5/15 Test #14: SpaceInfinityCreativeWorkflow .....   Passed    9.94 sec
+      Start 17: SpaceInfinityHardwareUI
+ 6/15 Test #17: SpaceInfinityHardwareUI ...........   Passed    5.82 sec
+      Start 20: SpaceInfinityAnalogueExpansion
+ 7/15 Test #20: SpaceInfinityAnalogueExpansion ....   Passed   20.65 sec
+      Start 21: SpaceInfinityOscillatorWorkflow
+ 8/15 Test #21: SpaceInfinityOscillatorWorkflow ...   Passed    1.79 sec
+      Start 22: SpaceInfinityPitchTravel
+ 9/15 Test #22: SpaceInfinityPitchTravel ..........   Passed    4.09 sec
+      Start 24: SpaceInfinityModulationWorkflow
+10/15 Test #24: SpaceInfinityModulationWorkflow ...   Passed    2.74 sec
+      Start 25: SpaceInfinityNoiseModes
+11/15 Test #25: SpaceInfinityNoiseModes ...........   Passed   10.20 sec
+      Start 26: SpaceInfinityDualLFO
+12/15 Test #26: SpaceInfinityDualLFO ..............   Passed    3.18 sec
+      Start 27: SpaceInfinityRhythmWorkflow
+13/15 Test #27: SpaceInfinityRhythmWorkflow .......   Passed    4.30 sec
+      Start 28: SpaceInfinityWorkflow
+14/15 Test #28: SpaceInfinityWorkflow .............   Passed    4.91 sec
+      Start 32: SpaceInfinityAirwavePad
+15/15 Test #32: SpaceInfinityAirwavePad ...........   Passed  157.19 sec
+
+100% tests passed out of 15
+
+Total Test time (real) = 259.33 sec

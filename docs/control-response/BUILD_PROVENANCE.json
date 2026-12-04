@@ -1,0 +1,31 @@
+{
+  "distribution": "held; local validation artifacts only",
+  "production_artifacts": [
+    {
+      "artifact": "native-vst3/build-linux/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so",
+      "bytes": 106088856,
+      "sha256": "4a98e0801845aafc7d1937ef40c0eee8e20f794e328dda17f1c54733b3660c34",
+      "format": "Linux x86_64 ELF; not a Windows installer"
+    },
+    {
+      "artifact": "native-vst3/build-linux/SpaceInfinity_artefacts/Release/Standalone/SPACE INFINITY",
+      "bytes": 105943496,
+      "sha256": "df48b1dda16ce49cfa7a396a55702bfbabc3cf78b367f379eb22f750013c2cd3",
+      "format": "Linux x86_64 ELF; not a Windows installer"
+    }
+  ],
+  "source_sha256": {
+    "native-vst3/Source/ControlResponse.h": "a959aae0cbcb3b4a9620eae19f937672bd09194ffe1a7a28dc790b81cc207f5e",
+    "native-vst3/Source/MainWorkbench.h": "5ae7bd39f8244c9c5e684357f42d2e9306373879e727e1cecbd8d4c823c76948",
+    "native-vst3/Source/ModulationInspector.h": "7a74dbdac6533b50542f94e1268b37decdca2b198bd286b403368ef8808c143e",
+    "native-vst3/Source/PluginEditor.cpp": "3f3ec51bdaa458d26776620172646a93c184e4c7548ece35fa39b9f0958ee1c0",
+    "native-vst3/Source/PluginEditor.h": "73fe8304cc677a6df3430a4c97d62c16d381d42caa0b97dbc892a9ff652fae85",
+    "native-vst3/Source/PluginProcessor.cpp": "4306d83145cf23f6346a73b179b701b0719aa552da1b2ff56d06be1be7902181",
+    "native-vst3/Source/PluginProcessor.h": "da909d8f568d33252f9faf2df0bceaa7e9ec45888d78e09c33adf3b6106e4a78",
+    "native-vst3/Source/PrecisionSlider.h": "dedfe2732281c8b5ae07c7031e39215600d4e1209392d63b38ed581c4e097abb",
+    "native-vst3/Source/SpaceStack/Reset.h": "ce75d7be42ec24d8ae1e6331674e032cc0b4c5ed964701762862c8456a7aac0a",
+    "native-vst3/Source/SpaceStackFx.cpp": "81a14aad29c0ab238bddb1ac077462d9278c0d18e7995488fc8bbb4e6be38479",
+    "native-vst3/Source/VisualStyle.h": "628396cfb7c198e152b25a3d92e1a1a92a4829469c574846296f7360f887e8b3",
+    "native-vst3/Source/WorkflowControls.h": "ba272f7c36d6bca6fc0d90244efbf2c240a0dcbf336b0e4ab0827309e639da0c"
+  }
+}

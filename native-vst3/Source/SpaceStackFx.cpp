@@ -1,6 +1,7 @@
 #include "SpaceStackFx.h"
 #include <SpaceStackIR.h>
 #include "InstrumentFonts.h"
+#include "PrecisionSlider.h"
 #include <algorithm>
 #include <array>
 #include <atomic>

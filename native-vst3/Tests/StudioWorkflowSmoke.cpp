@@ -1,6 +1,7 @@
 #include "../Source/PluginEditor.h"
 #include "../Source/SampleAssistPanel.h"
 #include "../Source/ModulationInspector.h"
+#include "ControlResponseChecks.h"
 #include <iostream>
 #include <stdexcept>
 namespace {
@@ -12,6 +13,7 @@ void wavStudio(const juce::File& path,const juce::AudioBuffer<float>& audio){aut
 std::vector<float> soundStudio(SpaceInfinityProcessor& p){p.prepareToPlay(48000,128);std::vector<float> result;for(int block=0;block<100;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,60,1.f),0);p.processBlock(audio,midi);for(int i=0;i<128;++i){requireStudio(std::isfinite(audio.getSample(0,i)),"nonfinite audio");result.push_back(audio.getSample(0,i));}}return result;}
 }
 int runStudioWorkflowSmoke(const juce::File& previews){try{
+ controlchecks::run();
  const auto capture=[&](juce::Component& c,const char* name){if(previews==juce::File{})return;previews.createDirectory();auto file=previews.getChildFile(juce::String(name)+".png");file.deleteFile();auto stream=file.createOutputStream();requireStudio(stream&&juce::PNGImageFormat{}.writeImageToStream(c.createComponentSnapshot(c.getLocalBounds(),true,1.5f),*stream),"studio preview capture");};
  juce::AudioBuffer<float> audio(2,96000);for(int i=0;i<96000;++i){const float x=.25f*std::sin(float(juce::MathConstants<double>::twoPi*220*i/48000));audio.setSample(0,i,x);audio.setSample(1,i,-x);}
  const auto analysis=sampleassist::analyse(audio,48000);requireStudio(analysis.note==57&&analysis.confidence>.9f&&std::abs(analysis.cents)<8,"pitch suggestion fails on anti-phase stereo");requireStudio(analysis.loop&&analysis.start<analysis.end&&analysis.fadeMs>=5,"smooth loop suggestion missing");juce::AudioBuffer<float> noise(1,12000);juce::Random random(917);for(int i=0;i<12000;++i)noise.setSample(0,i,random.nextFloat()*.5f-.25f);requireStudio(sampleassist::analyse(noise,48000).note<0,"noise received a confident root suggestion");

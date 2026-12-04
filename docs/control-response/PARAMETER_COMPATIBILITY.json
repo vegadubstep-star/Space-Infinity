@@ -1,0 +1,22 @@
+{
+  "parameter_count": 10532,
+  "same_ids_order_defaults_ranges_choices_and_init": true,
+  "response_families": {
+    "logarithmic frequency": 880,
+    "quadratic intensity": 55,
+    "quartic time": 157,
+    "discrete steps": 3331,
+    "linear": 3262,
+    "centred signed linear": 2259,
+    "squared amplitude / dB readout": 3,
+    "quintic glide time": 1,
+    "power 2.5 detune": 21,
+    "logarithmic ratio / Q": 511,
+    "feedback limit precision": 52
+  },
+  "scope": "All host parameter metadata, including inactive legacy controls, switches and repeated FX slots; not a hands-on or subjective audit of every sound.",
+  "baseline_sha256": "8670343719e5c3f2da0078afcd3a47b7255ad4bb98c916f7891fbc44d5009157",
+  "inventory_sha256": "7e5a2e16e36615e7cdc4da8b6d8c5671e4089b2765208df79eff6c4ddfd5c13d",
+  "main_amp_legacy_exception": "Existing x3 times and automation recalled unchanged; newly edited main attack/release limited to one actual second.",
+  "embedded_fx": "Custom unit formatters also supply their physical unit to the runtime profile; inventory derives units from parameter metadata."
+}

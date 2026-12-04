@@ -192,7 +192,7 @@ private:
     infinity::Wavetable wavetable;
     std::atomic<bool> studioSignalFlow{true};
     infinity::FilterLevelMatch filterLevelMatch;
-    juce::SmoothedValue<float> coreDrive;
+    juce::SmoothedValue<float> coreDrive,inputDriveSmoothing;
     std::array<std::atomic<bool>,9> fxCompare{};
     std::array<infinity::EffectLevelMatch,9> fxComparisons;
     std::array<double,9> fxInputEnergy{};

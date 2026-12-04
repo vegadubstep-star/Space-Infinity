@@ -238,7 +238,7 @@ struct MainLayout {
 MainLayout mainLayout(int width,int height){
     const int margin=30,gap=8;
     const int total=width-margin*2;
-    const int topHeight=294;
+    const int topHeight=310;
     const int oscillatorWidth=total/3;
     const int top=120;
     MainLayout result;
@@ -248,8 +248,8 @@ MainLayout mainLayout(int width,int height){
     const int lower=top+topHeight+gap;
     const int lowerHeight=height-80-lower;
     result.macros={margin,lower,total,lowerHeight};
-    result.envelope={margin,lower,(oscillatorWidth*2-gap-16)/3,lowerHeight-86};
-    result.motion={result.envelope.getRight()+gap,lower,oscillatorWidth*2-gap-result.envelope.getWidth()-gap,lowerHeight-86};
+    result.envelope={margin,lower,(oscillatorWidth*2-gap-16)/3,lowerHeight-116};
+    result.motion={result.envelope.getRight()+gap,lower,oscillatorWidth*2-gap-result.envelope.getWidth()-gap,lowerHeight-116};
     return result;
 }
 juce::Rectangle<int> effectRowBounds(int width,int height,int row){
@@ -266,7 +266,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     const LogoArtwork badge(juce::ImageCache::getFromMemory(Artwork::InfinityMetalBadge_png,Artwork::InfinityMetalBadge_pngSize),true);
     infinityLogo=badge.metal;logoShadow=badge.shadow;logoLight=badge.light;orbitalBrand=juce::ImageCache::getFromMemory(Artwork::OrbitalTranceBrand_png,Artwork::OrbitalTranceBrand_pngSize);
 
-    setResizable(true,true);setResizeLimits(840,540,1680,1050);getConstrainer()->setFixedAspectRatio(1.6);setSize(1280,800);fitToScreen();
+    setResizable(true,true);setResizeLimits(640,420,1920,1260);getConstrainer()->setFixedAspectRatio(1280.0/840.0);setSize(1280,840);fitToScreen();
     title.setText("SPACE INFINITY",juce::dontSendNotification);title.setFont(juce::Font(juce::FontOptions(29.0f,juce::Font::bold).withKerningFactor(.075f)));title.setColour(juce::Label::textColourId,juce::Colour(0xffefe4cb));addAndMakeVisible(title);
     subtitle.setText("POLYPHONIC ANALOGUE SYNTHESIZER",juce::dontSendNotification);subtitle.setFont(juce::Font(juce::FontOptions(8.5f).withKerningFactor(.09f)));subtitle.setColour(juce::Label::textColourId,juce::Colour(0xff9aa0a8));addAndMakeVisible(subtitle);
     refreshPresetMenu();
@@ -1142,8 +1142,8 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
         if(noiseLevel.isVisible())HardwareTheme::module(g,noiseBounds.toFloat());
         if(parameter("source")>.5f){const auto sampleArea=layout.oscillators[0];HardwareTheme::module(g,juce::Rectangle<float>(float(sampleArea.getRight()-106),float(sampleArea.getY()+103+sampleArea.getHeight()-280),98,float(sampleArea.getHeight()-110-(sampleArea.getHeight()-280))));}
         if(workbench){
-            const int y=layout.macros.getBottom()-78;
-            HardwareTheme::module(g,juce::Rectangle<float>(30,float(y),float(layoutWidth()-60),78));
+            const int y=layout.macros.getBottom()-108;
+            HardwareTheme::module(g,juce::Rectangle<float>(30,float(y),float(layoutWidth()-60),108));
             g.setColour(instrument::colour(instrument::text));g.setFont(instrument::heading(9));
             g.drawText("VOICING",520,y+3,100,13,juce::Justification::centredLeft);
             const juce::Rectangle<float> scope(1095,float(y+24),145,42);
@@ -1228,7 +1228,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
             bool rotary=false;
             for(auto* child:getChildren())if(auto* slider=dynamic_cast<juce::Slider*>(child))
                 if(slider->isVisible()&&slider->getBounds()==area
-                   &&slider->getSliderStyle()==juce::Slider::RotaryHorizontalVerticalDrag)rotary=true;
+                   &&slider->isRotary())rotary=true;
             if(!rotary)g.drawRoundedRectangle(area.toFloat().reduced(1.0f),3.0f,1.0f+std::abs(amount));
         }
         if(hoverTarget>0){
@@ -1246,8 +1246,8 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     if(meterHeldPeak>.00001f&&!meterBounds.isEmpty()){const float held=juce::jlimit(0.f,1.f,(juce::Decibels::gainToDecibels(meterHeldPeak,-60.f)+60)/60);const int y=meterBounds.getBottom()-juce::jlimit(1,meterBounds.getHeight(),int(held*meterBounds.getHeight()));g.setColour(instrument::colour(instrument::text));g.drawHorizontalLine(y,float(meterBounds.getX()),float(meterBounds.getRight()));}
 }
 void SpaceInfinityEditor::resized(){
-    interfaceScale=juce::jmax(.1f,juce::jmin(float(juce::Component::getWidth())/1280.f,float(juce::Component::getHeight())/800.f));
-    interfaceOffset={.5f*(juce::Component::getWidth()-1280*interfaceScale),.5f*(juce::Component::getHeight()-800*interfaceScale)};
+    interfaceScale=juce::jmax(.1f,juce::jmin(float(juce::Component::getWidth())/1280.f,float(juce::Component::getHeight())/840.f));
+    interfaceOffset={.5f*(juce::Component::getWidth()-1280*interfaceScale),.5f*(juce::Component::getHeight()-840*interfaceScale)};
     const int w=layoutWidth(),h=layoutHeight();
     title.setBounds(38,23,juce::jmin(450,w-390),40);
     subtitle.setBounds(34,60,juce::jmin(450,w-390),13);
@@ -1286,19 +1286,19 @@ void SpaceInfinityEditor::resized(){
     labels[4].setBounds(oscBottom.getRight()-96,oscBottom.getBottom()-80,90,15);
     labels[4].setText("GLOBAL DETUNE",juce::dontSendNotification);
     knobs[4].setBounds(oscBottom.getRight()-92,oscBottom.getBottom()-64,79,62);
-    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-16,27+extra);
-    auto filterControls=layout.filter.reduced(7).withTrimmedTop(44+extra);
+    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-16,36);
+    auto filterControls=layout.filter.reduced(7).withTrimmedTop(63);
     // Read left-to-right through tone shaping, then character/output colour.
-    // The controls share the same height and leave room for routing below.
+    // Primary tone knobs get taller cells; supporting colour controls keep routing clear.
     labels[6].setText("SATURATION",juce::dontSendNotification);
     preDriveLabel.setText("INPUT DRIVE",juce::dontSendNotification);
     juce::Label* filterLabels[]{&labels[0],&labels[1],&preDriveLabel,&analogueLabel,&labels[6]};
     juce::Slider* filterKnobs[]{&knobs[0],&knobs[1],&preDrive,&analogueCharacter,&knobs[6]};
     for(int i=0;i<5;++i){
         const int width=filterControls.getWidth()/(i<3?3:2);
-        auto cell=juce::Rectangle<int>(filterControls.getX()+(i<3?i:i-3)*width,filterControls.getY()+(i<3?0:60),width,60).reduced(1,0);
+        auto cell=juce::Rectangle<int>(filterControls.getX()+(i<3?i:i-3)*width,filterControls.getY()+(i<3?0:86),width,i<3?86:48).reduced(1,0);
         auto* label=filterLabels[i];label->setFont(instrument::body(9));label->setBounds(cell.removeFromTop(10));
-        auto* slider=filterKnobs[i];slider->setTextBoxStyle(juce::Slider::TextBoxBelow,false,64,13);slider->setBounds(cell);
+        auto* slider=filterKnobs[i];slider->getProperties().set("hardwarePrimary",i<2);slider->setTextBoxStyle(i<3?juce::Slider::TextBoxBelow:juce::Slider::TextBoxRight,false,i<3?64:48,13);slider->setBounds(cell);
     }
     analogueOn.setBounds(layout.filter.getRight()-141,layout.filter.getY()+2,100,18);analogueLabButton.setBounds(layout.filter.getRight()-40,layout.filter.getY()+2,35,18);
     filterMode.setBounds(layout.filter.getX()+8,layout.filter.getBottom()-71,layout.filter.getWidth()-70,22);
@@ -1404,12 +1404,12 @@ void SpaceInfinityEditor::resized(){
     for(int i=0;i<2;++i){auto r=layout.oscillators[i];gainLabels[size_t(i)].setBounds(oscillatorGains[size_t(i)].getBounds().translated(0,-15).withHeight(13));}
     const int routeWidth=(layout.filter.getWidth()-10)/4;for(int i=0;i<4;++i){const char* names[]{"A","B","SUB","NOISE"};filterRoutes[size_t(i)].setButtonText(routeWidth<52?(i==2?"S":i==3?"N":names[i]):names[i]);filterRoutes[size_t(i)].setBounds(layout.filter.getX()+5+i*routeWidth,sourceTop-24,routeWidth,22);}
     if(!fxPage&&workbench){
-        const int y=layout.macros.getBottom()-78;
-        voiceMode.setBounds(520,y+30,100,28);
-        portamentoLabel.setText("GLIDE",juce::dontSendNotification);portamentoLabel.setBounds(633,y+3,72,13);portamento.setBounds(633,y+20,72,55);
-        labels[5].setBounds(713,y+3,72,13);knobs[5].setBounds(713,y+20,72,55);
-        meltLabel.setBounds(793,y+3,72,13);melt.setBounds(793,y+20,72,55);
-        lifeButton.setBounds(879,y+27,76,29);transitionButton.setBounds(963,y+27,76,29);
+        const int y=layout.macros.getBottom()-108;
+        voiceMode.setBounds(520,y+45,100,28);
+        portamentoLabel.setText("GLIDE",juce::dontSendNotification);portamentoLabel.setBounds(633,y+18,72,13);portamento.setBounds(633,y+35,72,55);
+        labels[5].setBounds(713,y+18,72,13);knobs[5].setBounds(713,y+35,72,55);
+        meltLabel.setBounds(793,y+18,72,13);melt.setBounds(793,y+35,72,55);
+        lifeButton.setBounds(879,y+42,76,29);transitionButton.setBounds(963,y+42,76,29);
     }
 
     // Global output stays in one place on Main, FX and Gate, outside
@@ -1417,7 +1417,7 @@ void SpaceInfinityEditor::resized(){
     labels[12].setText("OUTPUT",juce::dontSendNotification);
     labels[12].setBounds(w-266,89,52,22);
     knobs[12].setSliderStyle(juce::Slider::LinearHorizontal);
-    knobs[12].setTextBoxStyle(juce::Slider::TextBoxRight,false,38,20);
+    knobs[12].setTextBoxStyle(juce::Slider::TextBoxRight,false,60,20);
     knobs[12].setBounds(w-211,88,105,25);
     knobs[12].setColour(juce::Slider::thumbColourId,HardwareTheme::activeLight());
     masterReadout.setBounds(w-101,89,58,22);
@@ -1436,5 +1436,5 @@ void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDeta
 
 void SpaceInfinityEditor::fitToScreen(){
     const auto& displays=juce::Desktop::getInstance().getDisplays();auto* display=displays.getDisplayForRect(getScreenBounds());if(!display)display=displays.getPrimaryDisplay();if(!display)return;
-    const auto usable=display->userArea.reduced(24,40);const double scale=juce::jmin(1.0,usable.getWidth()/1280.0,usable.getHeight()/800.0);setSize(juce::jmax(840,juce::roundToInt(1280*scale)),juce::jmax(540,juce::roundToInt(800*scale)));
+    const auto usable=display->userArea.reduced(24,40);const double scale=juce::jmin(1.0,usable.getWidth()/1280.0,usable.getHeight()/840.0);setSize(juce::jmax(640,juce::roundToInt(1280*scale)),juce::jmax(420,juce::roundToInt(840*scale)));
 }

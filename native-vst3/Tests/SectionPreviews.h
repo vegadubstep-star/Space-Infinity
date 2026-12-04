@@ -19,15 +19,18 @@ inline int render(const juce::File& folder){
     p->dropModulation("INFINITY:LFO:0","cutoff");p->prepareToPlay(48000,256);
     // Select demonstrated effect engines before constructing their control layouts.
     set("compMode",2);set("echoMode",2);
-    auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1280,800);editor->setVisible(true);
+    auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1280,840);editor->setVisible(true);
     const auto sound=[&]{juce::AudioBuffer<float> block(2,256);for(int n=0;n<120;++n){juce::MidiBuffer notes;if(n==0){notes.addEvent(juce::MidiMessage::allSoundOff(1),0);for(int key:{48,55,60})notes.addEvent(juce::MidiMessage::noteOn(1,key,.8f),1);}p->processBlock(block,notes);}settle();};
     sound();if(!capture(*editor,folder,"01_Main"))return 201;
+    for(float scale:{1.f,1.25f,1.5f,1.75f,2.f})if(!capture(*editor,folder,"Scale_Main_"+juce::String(juce::roundToInt(scale*100)),scale))return 220;
+    for(auto size:{juce::Point<int>{1280,840},juce::Point<int>{960,630},juce::Point<int>{800,525}}){editor->setSize(size.x,size.y);settle();if(!capture(*editor,folder,"Size_Main_"+juce::String(size.x),1))return 221;}editor->setSize(1280,840);settle();
     for(const auto& detail:std::array<std::pair<const char*,const char*>,5>{{{"Amp envelope editor","40_Amp_Envelope"},{"Filter envelope editor","41_Filter_Envelope"},{"LFO 1 editor","42_LFO_1"},{"LFO 2 editor","43_LFO_2"},{"Sub oscillator","44_Sub_Oscillator"}}})if(auto* c=named(*editor,detail.first))if(!capture(*c,folder,detail.second,2))return 202;
     const auto page=[&](const char* text,const char* file){for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()==text){button->onClick();settle();return !file||!*file||capture(*editor,folder,file);}return false;};
     set("gain",.04f);set("convolverEnabled",1);set("irPreset",2);set("compMode",2);set("echoMode",2);set("distEnabled",1);set("distFilterPosition",1);set("distDrive",.35f);set("chorusEnabled",1);set("delayEnabled",1);set("reverbEnabled",1);sound();
     if(!page("FX","02_FX_Overview"))return 203;
     for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText().contains("7-BAND EQ")){b->onClick();settle();if(auto* eq=named(*editor,"Seven-band EQ"))if(!capture(*eq,folder,"28_Seven_Band_EQ"))return 209;}
     if(!page("GATE","03_Gate"))return 203;
+    for(auto size:{juce::Point<int>{1280,840},juce::Point<int>{960,630}}){editor->setSize(size.x,size.y);settle();if(!capture(*editor,folder,"Size_Gate_"+juce::String(size.x),1))return 222;}editor->setSize(1280,840);settle();
     if(auto* gate=named(*editor,"Dedicated audio gate and sidechain page"))for(auto* child:gate->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="AUDIO SIDECHAIN +"){b->onClick();settle();if(!capture(*editor,folder,"04_Audio_Sidechain"))return 217;b->onClick();break;}
     StudioRack rack(*p);rack.setLookAndFeel(&editor->getLookAndFeel());rack.setSize(1000,2200);rack.setVisible(true);settle();
     const char* fx[]{"20_Compressor","21_Delay_and_Wet_EQ","22_Convolver","","23_Chorus","24_Flanger","25_Phaser","26_Reverb_and_Wet_EQ","27_Distortion"};
@@ -49,7 +52,7 @@ inline int render(const juce::File& folder){
     set("sampleOscEnabled",1);set("osc2Enabled",1);sound();page("MAIN","");if(auto* c=named(*editor,"Granular blend controls"))if(c->isVisible())return 213;if(!capture(*editor,folder,"06_Sampler_with_Oscillator"))return 208;
     {PresetPanel bank(*p,[]{});bank.setLookAndFeel(&editor->getLookAndFeel());bank.setVisible(true);settle();if(!capture(bank,folder,"50_Preset_Browser"))return 214;for(auto* child:bank.getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="EDIT / SAVE"){b->setToggleState(true,juce::dontSendNotification);b->onClick();}if(!capture(bank,folder,"51_Preset_Editing"))return 215;bank.setLookAndFeel(nullptr);}
     {set("characterFilterMode",5);filterui::Details detail(*p);detail.setLookAndFeel(&editor->getLookAndFeel());if(!capture(detail,folder,"52_Formant_Filter"))return 216;detail.setLookAndFeel(nullptr);}
-    folder.getChildFile("README.txt").replaceWithText("SPACE INFINITY — section pictures\nActual native component captures, 3 December 2026.\nIndustrial finish: graphite panels, black and machined-metal controls, blue instrument displays, original Orbital Trance brand asset.\nThese are pictures of an unreleased working version, not a Windows installer.\n01–06: pages (no sequencer); 10–13: engine panels; 20–27: individual effects; 40–44: main-page details.\nPreset/dynamics values in these images are demonstration settings.\n");
+    folder.getChildFile("README.txt").replaceWithText("SPACE INFINITY — section pictures\nActual native component captures, 4 December 2026.\nIndustrial finish: graphite panels, black and machined-metal controls, blue instrument displays, original Orbital Trance brand asset.\nThese are pictures of an unreleased working version, not a Windows installer.\n01–06: pages (no sequencer); 10–13: engine panels; 20–27: individual effects; 40–44: main-page details.\nPreset/dynamics values in these images are demonstration settings.\n");
     std::cout<<"Captured section pictures into "<<folder.getFullPathName()<<std::endl;return 0;
 }
 }
