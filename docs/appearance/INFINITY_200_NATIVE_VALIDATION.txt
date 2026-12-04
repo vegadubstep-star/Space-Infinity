@@ -113,3 +113,17 @@ OK
 All 17 recorded original SpaceStack DSP/rack hashes verified unchanged.
 Historical 0.9.5 installer verification also passed with the updated wrapper checker.
 Windows preview verification is recorded separately by workflow 47329471336.
+
+Follow-up logo-only adjustment: cyan/silver artwork and no recessed header plate.
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start  4: SpaceInfinitySoundUsability
+1/3 Test  #4: SpaceInfinitySoundUsability ......   Passed    6.87 sec
+    Start 16: SpaceInfinityHardwareUI
+2/3 Test #16: SpaceInfinityHardwareUI ..........   Passed    4.75 sec
+    Start 19: SpaceInfinityAnalogueExpansion
+3/3 Test #19: SpaceInfinityAnalogueExpansion ...   Passed   18.17 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =  29.79 sec
+Captured section pictures into /workspace/Infinity-Cyan-Logo

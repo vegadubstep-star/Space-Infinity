@@ -1063,7 +1063,6 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     if(infinityLogo.isValid()){
         g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
         const int logoWidth=juce::jlimit(0,194,getWidth()-540);const int placement=juce::RectanglePlacement::xLeft|juce::RectanglePlacement::yMid;
-        HardwareTheme::logoRecess(g,{30,8,float(logoWidth+16),68});
         g.setOpacity(1);g.drawImageWithin(logoShadow,39,19,logoWidth,50,placement,false);
         g.drawImageWithin(infinityLogo,38,17,logoWidth,50,placement,false);
         if(orbitalBrand.isValid()){

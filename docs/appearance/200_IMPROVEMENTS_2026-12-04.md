@@ -138,3 +138,7 @@ Implementation checklist; validation is recorded separately. New tools use graph
 - **Filter response:** left/right arrows change cutoff by semitones; up/down changes resonance. Hold Shift for finer steps. Right-click to copy/paste a tone or reset cutoff/resonance.
 - **Preset browser:** VIEW selects origin/recent filters and display sorting. The bottom arrows and Alt-left/right navigate only the current results. Search examples: `type:bass -tag:acid`, `creator:Orbital`, `name:"choir stab" | tag:choir`. Sorting the view does not rearrange the saved bank.
 - **Sustain:** CC64 now holds oscillator and sample voices, including mono/legato. Pedal-up releases notes no longer held on the keyboard.
+
+## Follow-up logo adjustment
+
+At the owner's request, replace crimson logo inlays with cool cyan-blue metal and remove the rectangular recessed logo plate. The silver logo sits directly on the header; output-reactive illumination remains available.
