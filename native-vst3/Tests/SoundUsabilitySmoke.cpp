@@ -1,5 +1,8 @@
 #include "../Source/PluginEditor.h"
 #include "../Source/StudioRack.h"
+#include "../Source/MainWorkbench.h"
+#include "../Source/PresetPanel.h"
+#include "../Source/FilterDisplay.h"
 #include <iostream>
 #include <stdexcept>
 namespace {
@@ -13,6 +16,43 @@ juce::Component* find(juce::Component& c,const juce::String& name){if(c.getName(
 int runSoundUsabilitySmoke(){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySoundUsability",{},false);
  auto p=std::make_unique<SpaceInfinityProcessor>(folder);clean(*p);
+ require(instrument::body(12).getTypefaceName().containsIgnoreCase("Barlow"),"control font fell back to system UI font");
+ require(instrument::heading(12).getTypefaceName().containsIgnoreCase("Condensed"),"heading font fell back to system UI font");
+ require(instrument::digital(12).getTypefaceName().containsIgnoreCase("Plex"),"numeric font fell back to system UI font");
+ // The compact hardware skin and new editing paths must reach the same host
+ // parameters, including callbacks that enable timed envelopes and glide.
+ require(presetsearch::matches("Warm_Roller Bass Orbital Audio","bass warm"),"unordered search words fail");
+ require(presetsearch::matches("Warm_Roller Bass Orbital Audio","warm -bright"),"negative search excludes unrelated sound");
+ require(!presetsearch::matches("Bright Warm Bass","warm -bright"),"negative search fails to exclude sound");
+ require(presetsearch::matches("Huge Choir Stab","\"choir stab\""),"quoted search phrase fails");
+ require(!presetsearch::matches("Choir huge Stab","\"choir stab\""),"quoted search incorrectly matches scattered words");
+ {
+  ModSlider k;k.initialiseModulation(*p,"ampHold");k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);juce::AudioProcessorValueTreeState::SliderAttachment binding(p->state,"ampHold",k);
+  int begins=0,ends=0;k.onDragStart=[&]{++begins;};k.onDragEnd=[&]{++ends;};
+  const double before=k.getValue();require(k.keyPressed(juce::KeyPress(juce::KeyPress::upKey)),"keyboard adjustment unhandled");require(k.getValue()>before,"keyboard adjustment has no effect");require(begins==1&&ends==1,"keyboard gesture unbalanced");
+  k.keyPressed(juce::KeyPress(juce::KeyPress::endKey));require(k.getValue()==k.getMaximum(),"End fails to reach maximum");k.keyPressed(juce::KeyPress(juce::KeyPress::homeKey));require(k.getValue()==k.getMinimum(),"Home fails to reach minimum");
+  k.keyPressed(juce::KeyPress(juce::KeyPress::deleteKey));auto* parameter=p->state.getParameter("ampHold");require(std::abs(k.getValue()-parameter->convertFrom0to1(parameter->getDefaultValue()))<.0001,"keyboard reset differs from default");
+  for(int width:{30,38,45,60,100})for(int height:{24,36,48,80}){const float r=instrument::knobRadius(k,float(width),float(height));require(r*2.35f+4<=std::min(width,height)+.01f,"knob artwork exceeds its reserved cell");}
+  require(k.getTooltip().contains("after Attack"),"musical hold help missing");
+ }
+ {
+  CurveEditor a(*p,false),b(*p,false);a.selectLfo(0);b.selectLfo(1);a.shape(1);auto original=p->lfoCurve(0);
+  a.keyPressed(juce::KeyPress('C',juce::ModifierKeys::commandModifier,0));a.shape(2);a.keyPressed(juce::KeyPress('Z',juce::ModifierKeys::commandModifier,0));require(p->lfoCurve(0).count==original.count&&std::abs(p->lfoCurve(0).value(.5f)-original.value(.5f))<1e-5,"curve undo failed");
+  a.keyPressed(juce::KeyPress('Z',juce::ModifierKeys::commandModifier|juce::ModifierKeys::shiftModifier,0));require(std::abs(p->lfoCurve(0).value(.5f)-.5f)<1e-4,"curve redo failed");
+  b.keyPressed(juce::KeyPress('V',juce::ModifierKeys::commandModifier,0));require(p->lfoCurve(1).count==original.count&&std::abs(p->lfoCurve(1).value(.5f)-original.value(.5f))<1e-5,"cross-LFO shape paste failed");
+ }
+ clean(*p);
+ {
+  PresetPanel browser(*p,[]{});auto* star=dynamic_cast<juce::Button*>(find(browser,"Toggle selected preset favourite"));require(star&&star->isEnabled(),"current preset cannot be favourited");star->onClick();auto saved=juce::parseXML(folder.getChildFile("browser-preferences.xml"));require(saved&&saved->getNumChildElements()==1,"favourite was not persisted separately from sound");
+ }
+ {
+  PresetPanel browser(*p,[]{});auto* only=dynamic_cast<juce::Button*>(find(browser,"Show favourite presets"));require(only,"favourite filter missing");only->setToggleState(true,juce::dontSendNotification);only->onClick();auto* results=dynamic_cast<juce::ListBox*>(find(browser,"Preset bank"));require(results&&results->getModel()->getNumRows()==1,"restored favourites filter is incorrect");
+  auto* query=dynamic_cast<juce::TextEditor*>(find(browser,"Preset search"));require(query,"preset query missing");query->setText("zzzz-no-such-preset",false);query->onTextChange();require(results->getModel()->getNumRows()==0,"no-results search does not clear the list");query->setText({},false);query->onTextChange();require(results->getModel()->getNumRows()==1,"clearing search loses favourite filter");
+ }
+ {
+  filterui::ResponsePlot plot(*p);plot.setBounds(0,0,300,40);set(*p,"cutoff",1000);set(*p,"res",.3f);const auto now=juce::Time::getCurrentTime();auto event=[&](juce::Point<float> pos){return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),pos,juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier|juce::ModifierKeys::altModifier),1,0,0,0,0,&plot,&plot,now,{30,20},now,1,false);};plot.mouseDown(event({30,20}));require(std::abs(p->state.getRawParameterValue("cutoff")->load()-1000)<.01f,"filter graph jumps on mouse-down");plot.mouseDrag(event({80,10}));plot.mouseUp(event({80,10}));require(p->state.getRawParameterValue("cutoff")->load()>1000,"relative filter drag has no effect");require(std::abs(p->state.getRawParameterValue("res")->load()-.3f)<.0001f,"cutoff-only filter drag changes resonance");
+ }
+ clean(*p);
  for(int rate:{44100,48000,96000}){const auto dry=render(*p,rate);set(*p,"reverbEnabled",1);set(*p,"reverb",0);const auto zero=render(*p,rate);require(dry.size()==zero.size(),"comparison lengths");double delta=0;for(size_t n=0;n<dry.size();++n)delta=std::max(delta,double(std::abs(dry[n]-zero[n])));std::cout<<"Unity reverb null "<<rate<<": "<<delta<<'\n';require(delta<1e-6,"zero-wet reverb changes dry signal");set(*p,"reverbEnabled",0);set(*p,"drive",.00001f);const auto tiny=render(*p,rate);require(std::abs(rms(tiny)/rms(dry)-1)<.001,"drive jumps at zero");set(*p,"drive",0);}
  // A saved stage mute must be effective from the first rendered sample.
  for(int stage=0;stage<9;++stage){clean(*p);set(*p,"wave",0);const char* enabled[]{"compEnabled","delayEnabled","convolverEnabled","gateEnabled","chorusEnabled","flangerEnabled","phaserEnabled","reverbEnabled","distEnabled"};set(*p,enabled[stage],1);if(stage==5)set(*p,"flanger",.4f);if(stage==6)set(*p,"phaser",.4f);set(*p,("fxOutput"+juce::String(stage)).toRawUTF8(),-24);const auto muted=render(*p);float peak=0;for(auto x:muted)peak=std::max(peak,std::abs(x));require(peak<1e-7,"saved FX mute leaks a cold-start transient");}

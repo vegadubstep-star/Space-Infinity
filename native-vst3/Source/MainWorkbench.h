@@ -50,6 +50,36 @@ class CurveEditor:public juce::Component,public juce::SettableTooltipClient {
     int lfo=0,drag=-1,segment=-1,snap=16;
     float startBend=0;
     bool showPosition=false;juce::Point<float> cursor;
+    std::vector<studio::EditableCurve> undoCurves,redoCurves;
+    juce::String historyPreset;
+    void syncHistory(){const auto key=p.selectedPresetKey();if(historyPreset!=key){undoCurves.clear();redoCurves.clear();historyPreset=key;}}
+    inline static studio::EditableCurve copiedCurve;
+    inline static bool hasCopiedCurve=false;
+    void checkpoint(){syncHistory();undoCurves.push_back(curve());if(undoCurves.size()>32)undoCurves.erase(undoCurves.begin());redoCurves.clear();}
+    void apply(const studio::EditableCurve& c){finish();ensureCurve();set(field("Count"),float(c.count));for(int i=0;i<c.count;++i){set(pointId("X",i),c.x[size_t(i)]);set(yId(i),c.y[size_t(i)]);set(pointId("Bend",i),c.bend[size_t(i)]);}changed();}
+    void edit(int action){
+        syncHistory();
+        if(action==1){copiedCurve=curve();hasCopiedCurve=true;return;}
+        if(action==3){if(undoCurves.empty())return;redoCurves.push_back(curve());auto c=undoCurves.back();undoCurves.pop_back();apply(c);return;}
+        if(action==4){if(redoCurves.empty())return;undoCurves.push_back(curve());auto c=redoCurves.back();redoCurves.pop_back();apply(c);return;}
+        if(action==2&&!hasCopiedCurve)return;
+        auto c=action==2?copiedCurve:curve();checkpoint();
+        if(action==5)for(int i=0;i<c.count;++i)c.y[size_t(i)]=1-c.y[size_t(i)];
+        if(action==6){auto old=c;for(int i=0;i<c.count;++i){const int j=c.count-1-i;c.x[size_t(i)]=1-old.x[size_t(j)];c.y[size_t(i)]=old.y[size_t(j)];c.bend[size_t(i)]=i<c.count-1?-old.bend[size_t(j-1)]:0;}}
+        if(action==7||action==8)for(int i=0;i<c.count;++i)c.y[size_t(i)]=juce::jlimit(0.f,1.f,.5f+(c.y[size_t(i)]-.5f)*(action==7?.5f:2.f));
+        if(action==9)for(int i=0;i<c.count;++i)c.bend[size_t(i)]=0;
+        if(action==10){float lo=1,hi=0;for(int i=0;i<c.count;++i){lo=std::min(lo,c.y[size_t(i)]);hi=std::max(hi,c.y[size_t(i)]);}if(hi-lo>.00001f)for(int i=0;i<c.count;++i)c.y[size_t(i)]=(c.y[size_t(i)]-lo)/(hi-lo);}
+        if(action==11)for(int i=1;i<c.count-1;++i)c.x[size_t(i)]=float(i)/(c.count-1);
+        if(action==12||action==13||action==14){c.count=2;c.x[0]=0;c.x[1]=1;c.y[0]=c.y[1]=action==12?0.f:action==13?.5f:1.f;c.bend[0]=c.bend[1]=0;}
+        apply(c);
+    }
+    void menuAt(const juce::MouseEvent& e){
+        juce::PopupMenu menu;menu.addItem(1,"Copy shape");menu.addItem(2,"Paste shape",hasCopiedCurve);menu.addSeparator();menu.addItem(3,"Undo curve edit",!undoCurves.empty());menu.addItem(4,"Redo curve edit",!redoCurves.empty());menu.addSeparator();
+        menu.addItem(5,"Invert vertically");menu.addItem(6,"Reverse in time");menu.addItem(7,"Half depth around centre");menu.addItem(8,"Double depth around centre");menu.addItem(9,"Straighten all segments");menu.addItem(10,"Fit shape to full depth");menu.addItem(11,"Space points evenly");menu.addSeparator();menu.addItem(12,"Flat at 0%");menu.addItem(13,"Flat at 50%");menu.addItem(14,"Flat at 100%");
+        const float x=juce::jlimit(0.0f,.999f,(e.position.x-graph().getX())/graph().getWidth());
+        if(!gate){menu.addSeparator();menu.addItem(20,"Set envelope loopback here");menu.addItem(21,"Clear envelope loopback");}
+        juce::Component::SafePointer<CurveEditor> safe(this);menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),[safe,x](int action){if(!safe||action==0)return;if(action>=20)safe->set(safe->p.lfoParameterId(safe->lfo,"Loopback"),action==20?x:-1);else safe->edit(action);});
+    }
     double spanSeconds()const{if(gate){if(get("gateSync")<.5f)return 1.0/juce::jmax(.01f,get("gateHz"));const int rate=int(get("gateMode"))==0?int(get("gateRate"))+4:int(get("gateCurveRate"));return 60.0/p.hostBpm()*std::exp2(juce::jlimit(0,10,rate)-4);}const auto value=[this](const char* field){return get(p.lfoParameterId(lfo,field));};return timingui::cycleSeconds(value("Sync")>.5f,value("Speed"),int(value("Bars")),p.hostBpm(),value("Triplet")>.5f,value("Dotted")>.5f,0);}
     void track(juce::Point<float> pos){cursor=pos;showPosition=true;setTooltip("Curve position: "+positionText()+". Time is the base forward pass; ping-pong returns across the same graph.");repaint();}
     juce::StringArray gestures;
@@ -64,7 +94,7 @@ class CurveEditor:public juce::Component,public juce::SettableTooltipClient {
     juce::Rectangle<float> graph()const{return graphui::plot(getLocalBounds());}
     juce::Point<float> point(int i)const{auto r=graph();return {r.getX()+xAt(i)*r.getWidth(),r.getBottom()-(gate?get(yId(i)):p.lfoCurve(lfo).y[size_t(i)])*r.getHeight()};}
     int nearest(juce::Point<float> pos)const{int best=-1;float distance=10;for(int i=0;i<count();++i){const float d=pos.getDistanceFrom(point(i));if(d<distance){distance=d;best=i;}}return best;}
-    studio::EditableCurve curve()const{if(!gate)return p.lfoCurve(lfo);studio::EditableCurve c;c.count=count();for(int i=0;i<c.count;++i){c.x[size_t(i)]=xAt(i);c.y[size_t(i)]=get(yId(i));c.bend[size_t(i)]=get(pointId("Bend",i));}return c;}
+    studio::EditableCurve curve()const{if(!gate)return p.lfoCurve(lfo);studio::EditableCurve c;if(get("gateMode")<.5f){c.count=0;float previous=get("gateStep0");const auto add=[&](float x,float y){const auto n=size_t(c.count++);c.x[n]=x;c.y[n]=y;c.bend[n]=0;};add(0,previous);for(int i=1;i<16;++i){const float next=get("gateStep"+juce::String(i));if(std::abs(next-previous)>.000001f){add(float(i)/16-.00001f,previous);add(float(i)/16,next);}previous=next;}add(1,previous);return c;}c.count=count();for(int i=0;i<c.count;++i){c.x[size_t(i)]=xAt(i);c.y[size_t(i)]=get(yId(i));c.bend[size_t(i)]=get(pointId("Bend",i));}return c;}
     void begin(const juce::String& id){if(!gestures.contains(id)){p.state.getParameter(id)->beginChangeGesture();gestures.add(id);}}
     void finish(){for(const auto& id:gestures)p.state.getParameter(id)->endChangeGesture();gestures.clear();drag=segment=-1;painting=false;}
     void ensureCurve(){if(gate){if(get("gateMode")<.5f)p.useGateCurveFromSteps();}else p.enableLfoCurve(lfo);}
@@ -75,9 +105,10 @@ public:
     void mouseMove(const juce::MouseEvent& e)override{track(e.position);}
     void mouseExit(const juce::MouseEvent&)override{showPosition=false;repaint();}
     std::function<void()> edited;
-    CurveEditor(SpaceInfinityProcessor& processor,bool isGate):p(processor),gate(isGate){setName(gate?"Audio gate curve":"LFO 1 curve");setMouseCursor(juce::MouseCursor::CrosshairCursor);}
+    CurveEditor(SpaceInfinityProcessor& processor,bool isGate):p(processor),gate(isGate){setName(gate?"Audio gate curve":"LFO 1 curve");setMouseCursor(juce::MouseCursor::CrosshairCursor);setWantsKeyboardFocus(true);setTooltip("Drag points; drag between points to bend. Double-click adds/removes points. Right-click: shape tools, copy/paste and undo. Alt snaps to grid. Ctrl-drag assigns an LFO.");}
     ~CurveEditor()override{finish();}
-    void selectLfo(int i){finish();lfo=i;setName("LFO "+juce::String(i+1)+" curve");repaint();}
+    void selectLfo(int i){finish();if(lfo!=i){undoCurves.clear();redoCurves.clear();}lfo=i;setName("LFO "+juce::String(i+1)+" curve");repaint();}
+    bool keyPressed(const juce::KeyPress& key)override{if(!key.getModifiers().isCommandDown())return false;const auto code=key.getKeyCode();if(code=='C'){edit(1);return true;}if(code=='V'){edit(2);return true;}if(code=='Z'){edit(key.getModifiers().isShiftDown()?4:3);return true;}if(code=='Y'){edit(4);return true;}return false;}
     void setSnap(int n){snap=juce::jlimit(2,64,n);repaint();}
     void setSnapEnabled(bool enabled){snapEnabled=enabled;}
     void setPaintMode(bool enabled){paintMode=enabled;}
@@ -99,8 +130,8 @@ public:
     }
     void mouseDown(const juce::MouseEvent& e)override{
         if(!gate&&e.mods.isCtrlDown()){finish();return;}
-        if(!gate&&e.mods.isPopupMenu()){juce::PopupMenu menu;menu.addItem(1,"Set envelope loopback here");menu.addItem(2,"Clear envelope loopback");const float x=juce::jlimit(0.0f,.999f,(e.position.x-graph().getX())/graph().getWidth());const juce::Component::SafePointer<CurveEditor> safe(this);menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),[safe,x](int choice){if(safe&&choice>0)safe->set(safe->p.lfoParameterId(safe->lfo,"Loopback"),choice==1?x:-1);});return;}
-        finish();if(!graph().expanded(4).contains(e.position))return;ensureCurve();painting=paintMode||e.mods.isShiftDown();
+        if(e.mods.isPopupMenu()){finish();menuAt(e);return;}
+        finish();if(!graph().expanded(4).contains(e.position))return;checkpoint();ensureCurve();painting=paintMode||e.mods.isShiftDown();
         if(painting){const auto c=curve();set(field("Count"),17);for(int i=0;i<17;++i){set(pointId("X",i),float(i)/16);set(yId(i),c.value(float(i)/16));set(pointId("Bend",i),0);}}
         if(painting){drag=juce::jlimit(0,16,juce::roundToInt((e.position.x-graph().getX())/graph().getWidth()*16));for(int i=0;i<17;++i)begin(yId(i));}
         else{drag=nearest(e.position);if(drag>=0){begin(yId(drag));if(drag>0&&drag<count()-1)begin(pointId("X",drag));}
@@ -118,14 +149,14 @@ public:
     }
     void mouseUp(const juce::MouseEvent&)override{finish();}
     void mouseDoubleClick(const juce::MouseEvent& e)override{
-        finish();if(!graph().expanded(4).contains(e.position))return;ensureCurve();
+        finish();if(!graph().expanded(4).contains(e.position))return;checkpoint();ensureCurve();
         const int old=count(),hit=nearest(e.position);
         if(hit>0&&hit<old-1){for(int i=hit;i<old-1;++i){set(pointId("X",i),xAt(i+1));set(yId(i),get(yId(i+1)));set(pointId("Bend",i),get(pointId("Bend",i+1)));}set(field("Count"),float(old-1));}
         else if(hit<0&&old<33){const auto r=graph();float x=juce::jlimit(.00001f,.99999f,(e.position.x-r.getX())/r.getWidth());if(snapEnabled||e.mods.isAltDown())x=juce::jlimit(.00001f,.99999f,std::round(x*snap)/snap);int at=1;while(at<old-1&&xAt(at)<x)++at;for(int i=old;i>at;--i){set(pointId("X",i),xAt(i-1));set(yId(i),get(yId(i-1)));set(pointId("Bend",i),get(pointId("Bend",i-1)));}set(pointId("X",at),x);set(yId(at),1-juce::jlimit(0.0f,1.0f,(e.position.y-r.getY())/r.getHeight()));set(pointId("Bend",at),0);set(field("Count"),float(old+1));}
         changed();
     }
-    void mouseWheelMove(const juce::MouseEvent& e,const juce::MouseWheelDetails& wheel)override{ensureCurve();const float x=(e.position.x-graph().getX())/graph().getWidth();int at=0;while(at<count()-2&&xAt(at+1)<x)++at;const auto id=pointId("Bend",at);set(id,juce::jlimit(-1.0f,1.0f,get(id)+wheel.deltaY*.5f));changed();}
-    void shape(int index){finish();ensureCurve();if(gate)set("gateMode",1);
+    void mouseWheelMove(const juce::MouseEvent& e,const juce::MouseWheelDetails& wheel)override{if(!e.mods.isAltDown()){juce::Component::mouseWheelMove(e,wheel);return;}checkpoint();ensureCurve();const float x=(e.position.x-graph().getX())/graph().getWidth();int at=0;while(at<count()-2&&xAt(at+1)<x)++at;const auto id=pointId("Bend",at);set(id,juce::jlimit(-1.0f,1.0f,get(id)+wheel.deltaY*(e.mods.isShiftDown()?.05f:.5f)));changed();}
+    void shape(int index){finish();checkpoint();ensureCurve();if(gate)set("gateMode",1);
         const auto preset=curveui::shape(index);set(field("Count"),float(preset.count));
         for(int i=0;i<preset.count;++i){const auto n=size_t(i);set(pointId("X",i),preset.x[n]);set(pointId("Bend",i),preset.bend[n]);set(yId(i),preset.y[n]);}
         changed();}
@@ -228,7 +259,7 @@ public:
         const int count=amp?5:6;const bool twoRows=getWidth()<(amp?215:310);const int rows=twoRows?2:1,columns=twoRows?3:count;
         auto controls=r.removeFromBottom(rows*65);auto graphArea=r.reduced(0,2);
         if(!amp&&referenceGraphSize.x>0&&referenceGraphSize.y>0)graphArea=graphArea.withSizeKeepingCentre(juce::jmin(graphArea.getWidth(),referenceGraphSize.x),juce::jmin(graphArea.getHeight(),referenceGraphSize.y));graph.setBounds(graphArea);
-        for(int i=0;i<count;++i){const int row=i/columns,col=i%columns,cells=twoRows&&row==1?count-columns:columns,width=controls.getWidth()/columns,offset=(controls.getWidth()-width*cells)/2;auto cell=juce::Rectangle<int>(controls.getX()+offset+col*width,controls.getY()+row*65,width,65);labels[size_t(i)].setFont(juce::Font(juce::FontOptions(width<45?8.f:9.f)));labels[size_t(i)].setBounds(cell.removeFromTop(13));knobs[size_t(i)].setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(30,width-2),15);knobs[size_t(i)].setBounds(cell.reduced(1,0));knobs[size_t(i)].updateText();}
+        for(int i=0;i<count;++i){const int row=i/columns,col=i%columns,cells=twoRows&&row==1?count-columns:columns,width=controls.getWidth()/columns,offset=(controls.getWidth()-width*cells)/2;auto cell=juce::Rectangle<int>(controls.getX()+offset+col*width,controls.getY()+row*65,width,65);labels[size_t(i)].setFont(instrument::heading(width<45?9.f:10.f));labels[size_t(i)].setBounds(cell.removeFromTop(13));knobs[size_t(i)].setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(30,width-2),15);knobs[size_t(i)].setBounds(cell.reduced(1,0));knobs[size_t(i)].updateText();}
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
 };
@@ -298,7 +329,10 @@ public:
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffdbd6df));if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
 
 };
-class MasterReadout:public juce::Component {
-public:float peak=0;bool clip=false,cleanSafety=false;
+class MasterReadout:public juce::Component,public juce::SettableTooltipClient {
+public:float peak=0,maximum=0;bool clip=false,cleanSafety=false;std::function<void()> reset;
+    MasterReadout(){setName("Master peak and headroom");setMouseCursor(juce::MouseCursor::PointingHandCursor);}
+    void mouseMove(const juce::MouseEvent&)override{maximum=std::max(maximum,peak);setTooltip("Output peak: "+juce::String(juce::Decibels::gainToDecibels(peak,-100.f),1)+" dBFS. Highest observed: "+juce::String(juce::Decibels::gainToDecibels(maximum,-100.f),1)+" dBFS. Click to reset peak memory. Leave headroom for chords and macro changes.");}
+    void mouseDown(const juce::MouseEvent&)override{maximum=peak;if(reset)reset();repaint();}
     void paint(juce::Graphics& g)override{HardwareTheme::display(g,getLocalBounds().toFloat().reduced(2));g.setColour(juce::Colour(clip?0xffff6b6b:0xffc5d5df));g.setFont(instrument::heading(10));g.drawText(clip?(cleanSafety?"LIMIT":"CLIP"):(peak>.00001f?juce::String(juce::Decibels::gainToDecibels(peak),1):"-inf")+" dB",getLocalBounds().reduced(3),juce::Justification::centred);}
 };

@@ -47,7 +47,7 @@ void paintFocus(Graphics& g){
  if(v[n+5])read+="  SOLO";if(v[n+11])read+="  KEY";
  g.drawText(read,x,178,133,20,Justification::centred);}
  g.setColour(Colour(0x33ffffff));g.drawHorizontalLine(207,22,980);
- g.setColour(Colour(0xffd7c5b0));g.setFont(14.f);
+ g.setColour(Colour(0xffd7c5b0));g.setFont(Hardware::type(14.f,.02f));
  g.drawText(StringArray{"Select a band above. Negative range reduces its level. Positive range boosts it.","Choose what triggers this band. Turn off Listen to return to the mix.","Drag the three split lines in the graph or adjust their frequencies below.","These settings affect every band."}[page],25,343,950,24,Justification::centredLeft);
 }
 void paintTime(Graphics& g){

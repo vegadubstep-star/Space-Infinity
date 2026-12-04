@@ -8,8 +8,19 @@ struct LogoArtwork {
         if(auto xml=juce::XmlDocument::parse(svg))if(auto drawable=juce::Drawable::createFromSVG(*xml)){juce::Graphics g(image);drawable->drawWithin(g,image.getBounds().toFloat(),juce::RectanglePlacement::centred,1);}
         return image;
     }
-    explicit LogoArtwork(const juce::Image& master){
+    explicit LogoArtwork(const juce::Image& master,bool preserveColour=false){
         if(!master.isValid())return;
+        if(preserveColour){
+            juce::Rectangle<int> ink;juce::Image::BitmapData pixels(master,juce::Image::BitmapData::readOnly);
+            for(int y=0;y<pixels.height;++y)for(int x=0;x<pixels.width;++x)if(pixels.getPixelColour(x,y).getAlpha()>12)ink=ink.getUnion({x,y,1,1});
+            if(ink.isEmpty())return;
+            const auto source=master.getClippedImage(ink.expanded(4).getIntersection(master.getBounds()));
+            metal=juce::Image(juce::Image::ARGB,1000,232,true,juce::SoftwareImageType{});shadow=metal.createCopy();light=metal.createCopy();
+            {juce::Graphics g(metal);g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);g.drawImageWithin(source,8,4,984,224,juce::RectanglePlacement::centred,false);}
+            {juce::Graphics g(shadow);g.setColour(juce::Colour(0x70000000));g.drawImageAt(metal,0,0,true);}
+            {juce::Graphics g(light);g.setColour(juce::Colour(0x22ffffff));g.drawImageAt(metal,0,0,true);}
+            return;
+        }
         const auto accent=[](juce::Colour c){return c.getBlue()>64&&float(c.getBlue())>float(c.getRed())*1.25f&&float(c.getBlue())>float(c.getGreen())*1.4f;};
         const auto coverage=[](juce::Colour c){return juce::jlimit(0.f,1.f,(c.getBrightness()-.12f)/.76f)*c.getFloatAlpha();};
         juce::Rectangle<int> ink;

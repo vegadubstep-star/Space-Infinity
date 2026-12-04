@@ -35,7 +35,7 @@ juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPA
     Presets/Curation093.json)
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityExtraBanks)
 juce_generate_juce_header(SpaceInfinity)
-juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwork SOURCES Assets/Fonts/BarlowCondensedRegular.ttf Assets/Fonts/BarlowCondensedSemiBold.ttf Assets/Fonts/IBMPlexMonoRegular.ttf Assets/Fonts/BarlowRegular.ttf Assets/Fonts/BarlowSemiBold.ttf Assets/InfinityWordmark.svg Assets/OrbitalTranceBrand.png Assets/InfinityLogo.png Assets/Hardware/KnobSilver.png Assets/Hardware/KnobViolet.png Assets/Hardware/BrushedGrain.png)
+juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwork SOURCES Assets/Fonts/BarlowCondensedRegular.ttf Assets/Fonts/BarlowCondensedSemiBold.ttf Assets/Fonts/IBMPlexMonoRegular.ttf Assets/Fonts/BarlowRegular.ttf Assets/Fonts/BarlowSemiBold.ttf Assets/InfinityWordmark.svg Assets/InfinityMetalBadge.png Assets/OrbitalTranceBrand.png Assets/InfinityLogo.png Assets/Hardware/KnobSilver.png Assets/Hardware/KnobViolet.png Assets/Hardware/BrushedGrain.png)
 file(GLOB SPACE_STACK_IMPULSES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Samples/SpaceStackIR/*.wav")
 juce_add_binary_data(SpaceStackIR HEADER_NAME SpaceStackIR.h NAMESPACE SpaceStackIRData SOURCES ${SPACE_STACK_IMPULSES})
 target_link_libraries(SpaceInfinity PRIVATE SpaceStackIR)

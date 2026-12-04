@@ -66,5 +66,23 @@
     "void captureState(MemoryBlock& b,bool session)": "598d06a8b8c44b7c28cd5ff52872f7eef16afaa81afcb89e82153e056f4e5df3",
     "void restore(const void* d,int n,bool fromFile": "058557f3a8b05a1ad12f29fe5c87c9d9e6a8df936668e67749267f2ffd1a2fb4"
   },
-  "resource_adapted_convolver_sha256": "32666285daf4b2d1c1bd717e49ce2b3e19ce250a5c74ceec564111a37cd296fc"
+  "resource_adapted_convolver_sha256": "32666285daf4b2d1c1bd717e49ce2b3e19ce250a5c74ceec564111a37cd296fc",
+  "presentation_overrides_2026_12_04": {
+    "requested_by_user": [
+      "Remove SpaceStack logos from the embedded FX section",
+      "Use instrument-style typography instead of default JUCE fonts"
+    ],
+    "changes": {
+      "Plugin.cpp": "Editor branding can be hidden; embedded view hides both source badges and the duplicate brand, replacing the header with EFFECTS RACK. The empty-rack prompt is centred.",
+      "Hardware.h": "Embedded-only bundled Barlow/IBM Plex Mono fonts and font getters. Original knob/button renderers retained.",
+      "text_labels": [
+        "FilterPanel.h",
+        "Focus.inc",
+        "Strip.h",
+        "WetGraph.h"
+      ]
+    },
+    "dsp_changed": false,
+    "previous_pixel_match": "SPACESTACK_VISUAL_COMPARISON.json records the original-colour baseline before these later presentation requests."
+  }
 }

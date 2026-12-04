@@ -91,7 +91,19 @@ struct Hardware:juce::LookAndFeel_V4{
  setColour(juce::TextButton::buttonOnColourId,C(0xff983f32));setColour(juce::Slider::thumbColourId,C(0xffe6eef5));
  }
  static juce::Font type(float h,float tracking=.085f,bool bold=false){
- return juce::Font(juce::FontOptions(h,bold?juce::Font::bold:juce::Font::plain)).withExtraKerningFactor(tracking*.78f);}
+ #ifdef INFINITY_EMBEDDED_SUITE
+ return ::instrumentfonts::font(h,bold?.06f:.012f,bold,!bold&&tracking<.02f);
+ #else
+ return juce::Font(juce::FontOptions(h,bold?juce::Font::bold:juce::Font::plain)).withExtraKerningFactor(tracking*.78f);
+ #endif
+ }
+ #ifdef INFINITY_EMBEDDED_SUITE
+ juce::Typeface::Ptr getTypefaceForFont(const juce::Font& font)override{return ::instrumentfonts::forFont(font);}
+ juce::Font getLabelFont(juce::Label& label)override{const auto f=label.getFont();const auto name=f.getTypefaceName();if(name.containsIgnoreCase("Barlow")||name.containsIgnoreCase("Plex"))return f;return ::instrumentfonts::font(f.getHeight(),.012f,f.isBold());}
+ juce::Font getComboBoxFont(juce::ComboBox& box)override{return ::instrumentfonts::font(juce::jmin(15.f,box.getHeight()*.65f));}
+ juce::Font getPopupMenuFont()override{return ::instrumentfonts::font(14);}
+ juce::Font getTextButtonFont(juce::TextButton&,int height)override{return ::instrumentfonts::font(juce::jmin(15.f,height*.55f),.06f,true);}
+ #endif
  void drawButtonBackground(G& g,juce::Button& b,const C&,bool over,bool down)override{
  auto r=b.getLocalBounds().toFloat().reduced(1);auto t=b.getButtonText();
  if(b.getProperties().contains("tool")&&!over&&!down)return;

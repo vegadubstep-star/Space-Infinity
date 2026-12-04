@@ -63,6 +63,6 @@ struct Strip:Component,FileDragAndDropTarget,Timer{
  float peak=.000001f;for(float a:graph)peak=std::max(peak,std::abs(a));
  Path envelope;for(int j=0;j<280;j++){int i=j<140?j:279-j;float x=30+2.12f*i,y=62+(j<140?-44:44)*std::sqrt(std::abs(graph[i])/peak);if(j)envelope.lineTo(x,y);else envelope.startNewSubPath(x,y);}
  envelope.closeSubPath();g.setGradientFill(ColourGradient(Colour(0xff86e6ff),30,62,Colour(0xff9075fa),325,62,false));g.fillPath(envelope);g.strokePath(envelope,PathStrokeType(.8f));
- g.setColour(Colour(0xffe9edf4));g.setFont(13.f);g.drawFittedText(status,24,149,307,21,Justification::centred,1);
+ g.setColour(Colour(0xffe9edf4));g.setFont(Hardware::type(13.f,.02f));g.drawFittedText(status,24,149,307,21,Justification::centred,1);
  }
 };

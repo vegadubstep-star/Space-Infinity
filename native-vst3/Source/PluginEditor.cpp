@@ -264,7 +264,7 @@ void drawInset(juce::Graphics& g,juce::Rectangle<float> bounds){
 }
 SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcessorEditor(&p),processor(p){
     setLookAndFeel(&hardwareLook);
-    const LogoArtwork badge(LogoArtwork::fromSvg(juce::String::fromUTF8(Artwork::InfinityWordmark_svg,Artwork::InfinityWordmark_svgSize)));
+    const LogoArtwork badge(juce::ImageCache::getFromMemory(Artwork::InfinityMetalBadge_png,Artwork::InfinityMetalBadge_pngSize),true);
     infinityLogo=badge.metal;logoShadow=badge.shadow;logoLight=badge.light;orbitalBrand=juce::ImageCache::getFromMemory(Artwork::OrbitalTranceBrand_png,Artwork::OrbitalTranceBrand_pngSize);
 
     setResizable(true,true);setResizeLimits(1000,760,1500,950);setSize(1280,760);
@@ -548,6 +548,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
             const double scale=(i==2||i==3)&&longEnvelope.getToggleState()?3.0:1.0;
             return juce::String(value*scale,precision)+suffix;
         };
+        if(i==0)slider.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()*(text.containsIgnoreCase("khz")?1000:1);};
         if(i==2||i==3)slider.valueFromTextFunction=[this](const juce::String& text){return text.getDoubleValue()/(longEnvelope.getToggleState()?3:1);};
         slider.updateText();
         const auto* parameter=processor.state.getParameter(ids[i]);
@@ -651,7 +652,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     liveDisplay=std::make_unique<SamplerDisplay>(processor,true);addAndMakeVisible(*liveDisplay);
     title.setVisible(false);subtitle.setVisible(false);
     workbench=std::make_unique<MainWorkbench>(processor,[this](std::unique_ptr<juce::Component> c,juce::Rectangle<int> r){openPopup(std::move(c),r);});addAndMakeVisible(*workbench);filterEnvelope=std::make_unique<EnvelopePane>(processor,false,[this](std::unique_ptr<juce::Component> c,juce::Rectangle<int> r){openPopup(std::move(c),r);});addAndMakeVisible(*filterEnvelope);
-    subPanel=std::make_unique<SubPanel>(processor);addAndMakeVisible(*subPanel);addAndMakeVisible(masterReadout);
+    subPanel=std::make_unique<SubPanel>(processor);addAndMakeVisible(*subPanel);addAndMakeVisible(masterReadout);masterReadout.reset=[this]{clipHold=0;meterHeldPeak=meterPeak;meterPeakHold=0;};
     keyboard=std::make_unique<juce::MidiKeyboardComponent>(processor.keyboardState,juce::MidiKeyboardComponent::horizontalKeyboard);keyboard->setName("Playable piano keyboard");keyboard->setAvailableRange(0,127);keyboard->setLowestVisibleKey(36);keyboard->setKeyWidth(14);keyboard->setWantsKeyboardFocus(false);keyboard->setColour(juce::MidiKeyboardComponent::whiteNoteColourId,juce::Colour(0xffdee6e9));keyboard->setColour(juce::MidiKeyboardComponent::blackNoteColourId,juce::Colour(0xff141a1d));keyboard->setColour(juce::MidiKeyboardComponent::keySeparatorLineColourId,juce::Colour(0xff5e666f));keyboard->setColour(juce::MidiKeyboardComponent::textLabelColourId,juce::Colour(0xff4c5960));keyboard->setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId,juce::Colour(0xff76ceff));keyboard->setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId,juce::Colour(0x3576ceff));addAndMakeVisible(*keyboard);
     for(int i=0;i<2;++i){auto& button=unisonButtons[size_t(i)];button.setButtonText("UNI");button.setName("Oscillator "+juce::String(i+1)+" unison options");button.setTooltip("Unison mode, stacking, range, phase, random phase and frame/warp spread");button.onClick=[this,i]{openPopup(std::make_unique<UnisonPanel>(processor,i),unisonButtons[size_t(i)].getBounds());};addAndMakeVisible(button);}
     for(int i=0;i<2;++i){auto& knob=oscillatorPans[size_t(i)];const auto id="osc"+juce::String(i+1)+"Pan";knob.initialiseModulation(processor,id);knob.setName("Oscillator "+juce::String(i+1)+" pan");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,55,18);attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,knob));knob.setDoubleClickReturnValue(true,0);knob.textFromValueFunction=[](double v){return std::abs(v)<.005?juce::String("C"):juce::String(std::abs(v)*100,0)+(v<0?" L":" R");};knob.valueFromTextFunction=[](const juce::String& t){return t.containsIgnoreCase("C")?0:t.getDoubleValue()*(t.containsIgnoreCase("L")?-1:1)/100;};knob.updateText();addAndMakeVisible(knob);}
@@ -713,7 +714,7 @@ void SpaceInfinityEditor::updateSourceControls(){
     knobs[5].setEnabled(!sampled);labels[5].setEnabled(!sampled);
     knobs[5].setTooltip(sampled?"Sample and Oscillator B use their independent gain controls.":"Balance oscillator A against oscillator B.");
     for(auto* control:std::array<juce::Component*,3>{&noiseLevel,&noiseType,&noiseMode})control->setEnabled(!sampled||layer);noiseOpen.setEnabled(!sampled||layer);
-    filterRoutes[0].setButtonText(sampled?"SAMPLE":"A");filterRoutes[0].setTooltip(sampled?"Route the sample through the filter. Off preserves full-range sample playback.":"Route oscillator A through the filter.");
+    filterRoutes[0].setButtonText(sampled?(filterRoutes[0].getWidth()<70?"S":"SMP"):"A");filterRoutes[0].setTooltip(sampled?"Route the sample through the filter. Off preserves full-range sample playback.":"Route oscillator A through the filter.");
     sampleOsc.setVisible(!fxPage&&sampled);sampleGrains.setVisible(!fxPage&&sampled&&layer);sampleGainKnob.setVisible(!fxPage&&sampled);sampleGainLabel.setVisible(!fxPage&&sampled);if(!fxPage&&sampled){sampleGainKnob.toFront(false);sampleGainLabel.toFront(false);}
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled&&!layer);
     for(int i=0;i<2;++i){const bool oscillator=!fxPage&&(!sampled||(i==1&&layer));
@@ -750,7 +751,7 @@ void SpaceInfinityEditor::timerCallback(){
     for(auto* c:std::array<juce::Component*,6>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]})c->setVisible(false);
     for(auto* c:std::array<juce::Component*,7>{&voiceMode,&portamento,&portamentoLabel,&melt,&meltLabel,&lifeButton,&transitionButton}){c->setVisible(!fxPage);if(!fxPage)c->toFront(false);}lifeButton.setVisible(!fxPage);transitionButton.setVisible(!fxPage);transitionButton.setEnabled(!sampled);updateSamplerOctaves();
     updateSourceControls();
-    masterReadout.peak=meterPeak;masterReadout.clip=clipHold>0;masterReadout.cleanSafety=processor.state.getRawParameterValue("outputSafety")->load()>.5f;masterReadout.repaint();
+    masterReadout.maximum=juce::jmax(masterReadout.maximum,peak);masterReadout.peak=meterPeak;masterReadout.clip=clipHold>0;masterReadout.cleanSafety=processor.state.getRawParameterValue("outputSafety")->load()>.5f;masterReadout.repaint();
     refreshModulationIndicators();
     repaint();
 }
@@ -1063,13 +1064,18 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
         g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
         const int logoWidth=juce::jlimit(0,194,getWidth()-540);const int placement=juce::RectanglePlacement::xLeft|juce::RectanglePlacement::yMid;
         HardwareTheme::logoRecess(g,{30,8,float(logoWidth+16),68});
-        g.setOpacity(1);g.drawImageWithin(logoShadow,39,11,logoWidth,44,placement,false);
-        g.drawImageWithin(infinityLogo,38,9,logoWidth,44,placement,false);
-        if(orbitalBrand.isValid()){g.setColour(juce::Colour(0xffc3cad2));g.drawImageWithin(orbitalBrand,38+(logoWidth-114)/2,49,114,25,juce::RectanglePlacement::centred,true);}
+        g.setOpacity(1);g.drawImageWithin(logoShadow,39,19,logoWidth,50,placement,false);
+        g.drawImageWithin(infinityLogo,38,17,logoWidth,50,placement,false);
+        if(orbitalBrand.isValid()){
+            const int left=source.getRight()+18,right=presets.getX()-18;
+            const int width=juce::jlimit(0,170,right-left);
+            g.setColour(juce::Colour(0xffc3cad2));
+            g.drawImageWithin(orbitalBrand,juce::jlimit(left+width/2,right-width/2,getWidth()/2)-width/2,19,width,38,juce::RectanglePlacement::centred,true);
+        }
         if(logoLevel>0){
             juce::Graphics::ScopedSaveState illuminated(g);
-            g.reduceClipRegion(juce::Rectangle<int>(38,9,juce::roundToInt(logoWidth*logoLevel),44));
-            g.setOpacity(.2f+.75f*logoLevel);g.drawImageWithin(logoLight,38,9,logoWidth,44,placement,false);
+            g.reduceClipRegion(juce::Rectangle<int>(38,17,juce::roundToInt(logoWidth*logoLevel),50));
+            g.setOpacity(.2f+.75f*logoLevel);g.drawImageWithin(logoLight,38,17,logoWidth,50,placement,false);
         }
     }
 

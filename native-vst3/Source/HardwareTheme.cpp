@@ -1,5 +1,10 @@
 #include "HardwareTheme.h"
 #include <Artwork.h>
+namespace instrumentfonts {
+juce::Typeface::Ptr body(){static const auto face=juce::Typeface::createSystemTypefaceFor(Artwork::BarlowRegular_ttf,Artwork::BarlowRegular_ttfSize);return face;}
+juce::Typeface::Ptr heading(){static const auto face=juce::Typeface::createSystemTypefaceFor(Artwork::BarlowCondensedSemiBold_ttf,Artwork::BarlowCondensedSemiBold_ttfSize);return face;}
+juce::Typeface::Ptr mono(){static const auto face=juce::Typeface::createSystemTypefaceFor(Artwork::IBMPlexMonoRegular_ttf,Artwork::IBMPlexMonoRegular_ttfSize);return face;}
+}
 
 void HardwareTheme::drawKnob(juce::Graphics& g,juce::Point<float> c,float radius,bool silver){
     const auto body=juce::Rectangle<float>(radius*1.83f,radius*1.83f).withCentre(c);
@@ -28,5 +33,5 @@ juce::Typeface::Ptr headingTypeface(){static auto type=juce::Typeface::createSys
 juce::Typeface::Ptr digitalTypeface(){static auto type=juce::Typeface::createSystemTypefaceFor(Artwork::IBMPlexMonoRegular_ttf,Artwork::IBMPlexMonoRegular_ttfSize);return type;}
 }
 juce::Typeface::Ptr HardwareTheme::getTypefaceForFont(const juce::Font& font){
-    return spaceStackSkin->getTypefaceForFont(font);
+    return instrumentfonts::forFont(font);
 }

@@ -1,3 +1,5 @@
+> Later user requests (4 December 2026): the current embedded view hides SpaceStack logos and uses bundled instrument fonts. The exact pixel-comparison results below describe the original-colour baseline before those requested presentation changes. DSP and control/rack behaviour still use the original source.
+
 # SpaceStack visual reconstruction
 
 The owner selected **the original SpaceStack colours**, superseding the earlier

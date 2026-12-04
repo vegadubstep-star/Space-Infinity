@@ -159,7 +159,7 @@ struct Panel:Component,Timer{
  g.setFont(Hardware::type(12,.06f,true));g.setColour(cyan);
  g.drawText("VOICE MODE",22,64,157,22,Justification::centred);
  g.drawText("STEREO MOTION",450,48,184,24,Justification::centred);
- g.setFont(13.f);g.setColour(Colour(0xffb9b4ae));if(!s[7].isVisible())g.drawText("Right-click to tune",22,177,157,18,Justification::centred);
+ g.setFont(Hardware::type(13.f,.02f));g.setColour(Colour(0xffb9b4ae));if(!s[7].isVisible())g.drawText("Right-click to tune",22,177,157,18,Justification::centred);
  Hardware::glass(g,450,78,184,106,6);
  g.setColour(Colour(0x20ffffff));for(int x=470;x<625;x+=24)g.drawVerticalLine(x,86,177);
  for(int y=95;y<175;y+=18)g.drawHorizontalLine(y,458,626);
@@ -414,6 +414,7 @@ struct Row:Component,SettableTooltipClient,private Timer{
 };
 #include "OrbitalMark.h"
 struct Editor:AudioProcessorEditor,Timer{
+ bool showBranding=true;
  TextButton foldAll{"Fold all"};
  int layoutSeen=-1;bool sizing=false;
  void syncLayout(){
@@ -604,14 +605,15 @@ struct Editor:AudioProcessorEditor,Timer{
  Hardware::outputMeter(g,792,h,228,5,float(d),false,!i&&r.overload.load());}
  Hardware::panel(g,0,0,1116,59,0xff24272b,0xff131518);
 
- badge::draw(g,23,4,52);
+ if(showBranding)badge::draw(g,23,4,52);
+ else {g.setFont(Hardware::type(22,.07f,true));g.setColour(Colour(0xffd9e4eb));g.drawText("EFFECTS RACK",23,12,300,35,Justification::centredLeft);}
  if(rows.empty()){
  float size=std::min(154.f,(logicalHeight()-197)/1.42f);
  Hardware::panel(g,0,94,1116,logicalHeight()-154,0xff1c1c1e,0xff080809);
- badge::draw(g,558-.5f*size,logicalHeight()*.5f-.71f*size-17,size,true);
+ if(showBranding)badge::draw(g,558-.5f*size,logicalHeight()*.5f-.71f*size-17,size,true);
  }
  Hardware::panel(g,0,60,1116,34,0xff212429,0xff181a1d);
- orbital::draw(g,953,13,130);}
+ if(showBranding)orbital::draw(g,953,13,130);}
 };
 AudioProcessorEditor* Rack::createEditor(){return new Editor(*this);}
 #ifndef INFINITY_EMBEDDED_SUITE

@@ -40,7 +40,7 @@ struct WetGraph:Component,private Timer{
  }
  String title(int i)const{return StringArray{"Bass","Mid","Treble","Bass edge","Treble edge","Low cut","High cut"}[i];}
  void paint(Graphics& g)override{
-  g.fillAll(Colour(0xff10151b));g.setFont(13.f);g.setColour(Colour(0xffe4edf6));
+  g.fillAll(Colour(0xff10151b));g.setFont(Hardware::type(13.f,.02f));g.setColour(Colour(0xffe4edf6));
   bool off=(selected==5&&v[5]<=20.01)||(selected==6&&v[6]>=19999.9);
   g.drawText("WET EQ     "+title(selected)+"   "+(selected<3?String(frequency(selected),0)+" Hz   ":String())+(off?String("Off"):String(v[selected],selected<3?1:0)+(selected<3?" dB":" Hz")),14,6,270,22,Justification::centredLeft);
   g.drawText("Drag for Hz and dB     Shift: fine",251,6,getWidth()-660,22,Justification::centredLeft);

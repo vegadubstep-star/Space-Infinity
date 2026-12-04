@@ -1,5 +1,6 @@
 #include "SpaceStackFx.h"
 #include <SpaceStackIR.h>
+#include "InstrumentFonts.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -60,10 +61,10 @@ class EmbeddedSuiteView final:public juce::Component,private juce::Timer {
     juce::Point<int> fittedSize()const{const float zoom=editor.r.uiZoom*.01f;return {juce::roundToInt(1188*zoom),juce::roundToInt(juce::jlimit(382.f,1100.f,getHeight()/fit/zoom)*zoom)};}
     void timerCallback()override{if(juce::Point<int>{editor.getWidth(),editor.getHeight()}!=fittedSize())resized();else updateCanvas();}
 public:
-    explicit EmbeddedSuiteView(infinity_space_stack::Rack& r):editor(r){setName("SpaceStack native effects suite");addAndMakeVisible(viewport);viewport.setViewedComponent(&canvas,false);canvas.addAndMakeVisible(editor);editor.setResizable(false,false);viewport.setScrollBarsShown(true,true);startTimerHz(15);}
+    explicit EmbeddedSuiteView(infinity_space_stack::Rack& r):editor(r){editor.showBranding=false;setName("SpaceStack native effects suite");addAndMakeVisible(viewport);viewport.setViewedComponent(&canvas,false);canvas.addAndMakeVisible(editor);editor.setResizable(false,false);viewport.setScrollBarsShown(true,true);startTimerHz(15);}
     infinity_space_stack::Editor& sourceEditor(){return editor;}
     ~EmbeddedSuiteView()override{stopTimer();viewport.setViewedComponent(nullptr,false);}
-    void resized()override{viewport.setBounds(getLocalBounds());fit=float(juce::jmax(1,getWidth()-12))/1188;editor.syncLayout();editor.sizing=true;const auto size=fittedSize();editor.setSize(size.x,size.y);editor.sizing=false;editor.resized();editor.setTransform(juce::AffineTransform::scale(fit));updateCanvas();}
+    void resized()override{viewport.setBounds(getLocalBounds());fit=float(juce::jmax(1,getWidth()-12))/1188;editor.syncLayout();editor.sizing=true;const auto size=fittedSize();editor.setSize(size.x,size.y);editor.sizing=false;editor.resized();editor.hint.setBounds(36,editor.logicalHeight()/2-21,1116,42);editor.setTransform(juce::AffineTransform::scale(fit));updateCanvas();}
     void visibilityChanged()override{if(!isShowing())juce::PopupMenu::dismissAllActiveMenus();}
 };
 }

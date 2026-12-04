@@ -71,8 +71,12 @@ public:
         const auto radial=[c](float a,float radius){return c.getPointOnCircumference(radius,a);};
         // Use the standalone's actual metal/grip/reflection renderer. The
         // existing modulation ring geometry and hit targets remain intact.
-        const int d=juce::roundToInt(2*r/.353f);
+        const int d=juce::roundToInt(r/.353f);
         spaceStackSkin->drawRotarySlider(g,juce::roundToInt(c.x-d*.5f),juce::roundToInt(c.y-d*.5f),d,d,pos,start,end,slider);
+        if(slider.hasKeyboardFocus(false)){
+            g.setColour(activeLight().withAlpha(.65f));
+            g.drawRoundedRectangle(b.reduced(1),3,.8f);
+        }
         const auto& props=slider.getProperties();if(props.contains("modDepth")){
             const float first=start+float(props.contains("modStart")?double(props["modStart"]):pos)*(end-start);
             const float last=start+juce::jlimit(0.f,1.f,props.contains("modEnd")?float(double(props["modEnd"])):pos+float(double(props["modDepth"])*.5))*(end-start);

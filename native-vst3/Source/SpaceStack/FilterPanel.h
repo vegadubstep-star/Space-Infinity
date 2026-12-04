@@ -52,7 +52,7 @@ struct Face:Component,Timer{
  float y=float(std::clamp(45.-20*std::log10(std::max(1e-8,mag)),17.,105.));if(i)path.lineTo(float(171+i),y);else path.startNewSubPath(171,y);}
  Path area(path);area.lineTo(411,105);area.lineTo(171,105);area.closeSubPath();g.setGradientFill(ColourGradient(Colour(0x9988dfff),0,17,Colour(0x18624ecb),0,105,false));g.fillPath(area);g.setColour(gold);g.strokePath(path,PathStrokeType(1.8f));
  float x=171+80*std::log10(m.v("fHz")/20),y=float(105-88*res);g.setColour(gold.withAlpha(.4f));g.drawVerticalLine(roundToInt(x),17,105);g.setColour(gold);g.fillEllipse(x-5,y-5,10,10);g.setColour(Colours::white);g.drawEllipse(x-8,y-8,16,16,1);
- g.setFont(12.f);g.drawText("Drag cutoff / resonance     "+String(roundToInt(hz))+" Hz",164,119,254,22,Justification::centred);
+ g.setFont(Hardware::type(12.f,.02f));g.drawText("Drag cutoff / resonance     "+String(roundToInt(hz))+" Hz",164,119,254,22,Justification::centred);
  }
 };
 }

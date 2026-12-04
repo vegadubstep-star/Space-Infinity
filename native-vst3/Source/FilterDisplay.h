@@ -6,7 +6,7 @@
 namespace filterui {
 class ResponsePlot final : public juce::Component, public juce::SettableTooltipClient, private juce::Timer {
 public:
-    explicit ResponsePlot(SpaceInfinityProcessor& p):processor(p){setTooltip("Drag horizontally for cutoff, vertically for resonance. The bright curve follows the latest sounding voice; the faint curve shows the knob setting.");startTimerHz(25);}
+    explicit ResponsePlot(SpaceInfinityProcessor& p):processor(p){setTooltip("Drag horizontally for cutoff, vertically for resonance. Shift: fine; Alt: cutoff only; Ctrl: resonance only. Double-click resets both. Bright curve: sounding voice; faint curve: base setting.");setMouseCursor(juce::MouseCursor::DraggingHandCursor);startTimerHz(25);}
     ~ResponsePlot() override {endGesture();}
     void paint(juce::Graphics& g) override {
         auto bounds=getLocalBounds().toFloat();HardwareTheme::display(g,bounds);
@@ -24,14 +24,16 @@ public:
         if(large){g.setColour(juce::Colour(0xffb5d5da));g.setFont(instrument::body(11));g.drawText(juce::String(processor.filterDisplayCutoff(),0)+" Hz   "+(settings.mode==5||settings.mode==6?"Circuit response (approx.)":"Filter response"),plot.toNearestInt().removeFromTop(17),juce::Justification::centredLeft);}
         g.restoreState();
     }
-    void mouseDown(const juce::MouseEvent& e) override {endGesture();cutoff=processor.state.getParameter("cutoff");res=processor.state.getParameter("res");cutoff->beginChangeGesture();res->beginChangeGesture();apply(e);}
+    void mouseDown(const juce::MouseEvent& e) override {if(e.mods.isPopupMenu())return;endGesture();cutoff=processor.state.getParameter("cutoff");res=processor.state.getParameter("res");startCutoff=value("cutoff");startRes=value("res");cutoff->beginChangeGesture();res->beginChangeGesture();}
     void mouseDrag(const juce::MouseEvent& e) override {apply(e);}
     void mouseUp(const juce::MouseEvent&) override {endGesture();}
+    void mouseDoubleClick(const juce::MouseEvent&)override{endGesture();for(const auto* id:{"cutoff","res"}){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->getDefaultValue());a->endChangeGesture();}repaint();}
 private:
     SpaceInfinityProcessor& processor;juce::RangedAudioParameter *cutoff=nullptr,*res=nullptr;
+    float startCutoff=2500,startRes=.1f;
     float value(const char* id) const{return processor.state.getRawParameterValue(id)->load();}
     void timerCallback() override {if(isShowing())repaint();}
-    void apply(const juce::MouseEvent& e){if(!cutoff)return;const auto b=getLocalBounds().reduced(5,4);const float x=juce::jlimit(0.f,1.f,float(e.x-b.getX())/juce::jmax(1,b.getWidth()));const float hz=juce::jlimit(80.f,16000.f,20*std::pow(1000.f,x));cutoff->setValueNotifyingHost(cutoff->convertTo0to1(hz));res->setValueNotifyingHost(juce::jlimit(0.f,1.f,1-float(e.y-b.getY())/juce::jmax(1,b.getHeight())));}
+    void apply(const juce::MouseEvent& e){if(!cutoff)return;const auto b=getLocalBounds().reduced(5,4);const float fine=e.mods.isShiftDown()?.1f:1.f;const float hz=juce::jlimit(80.f,16000.f,startCutoff*std::pow(200.f,float(e.getDistanceFromDragStartX())/juce::jmax(1,b.getWidth())*fine));if(!e.mods.isCtrlDown())cutoff->setValueNotifyingHost(cutoff->convertTo0to1(hz));if(!e.mods.isAltDown())res->setValueNotifyingHost(res->convertTo0to1(juce::jlimit(0.f,1.f,startRes-float(e.getDistanceFromDragStartY())/juce::jmax(60,b.getHeight())*fine)));repaint();}
     void endGesture(){if(cutoff)cutoff->endChangeGesture();if(res)res->endChangeGesture();cutoff=res=nullptr;}
 };
 class Details final : public juce::Component {
