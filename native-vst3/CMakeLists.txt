@@ -96,5 +96,8 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     add_test(NAME SpaceInfinityLeads COMMAND SpaceInfinitySmoke --lead-tests)
     add_test(NAME SpaceInfinityAirwavePad COMMAND SpaceInfinitySmoke --pad-tests)
     add_test(NAME SpaceInfinityAnalogueProbe COMMAND SpaceInfinityAnalogueProbe)
+    # These two capture real desktop windows. Keep other windows from obscuring
+    # the native DPI/logo checks while independent DSP/state checks run in pairs.
+    set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI PROPERTIES RUN_SERIAL TRUE)
 endif()
 

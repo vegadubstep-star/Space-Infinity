@@ -85,7 +85,7 @@ int runStudioSmoke(){
     for(int i=0;i<8;++i){auto* m=rack->module(i);require(m!=nullptr,"FX module");require(screenshot(*m,"Studio-FX-"+juce::String(i+1)),"FX screenshot");}
     require(screenshot(*editor,"Studio-FX-Rack"),"rack screenshot");
     juce::TextButton* eqButton=nullptr;
-    for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()=="OPEN 7-BAND EQ")eqButton=button;
+    for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText().contains("7-BAND EQ"))eqButton=button;
     require(eqButton!=nullptr,"EQ button");eqButton->onClick();
     auto* eq=named(*editor,"Seven-band EQ");require(eq!=nullptr,"EQ popup");require(screenshot(*eq,"Studio-EQ"),"EQ screenshot");
     juce::Component::SafePointer<juce::Component> firstPopup(eq);

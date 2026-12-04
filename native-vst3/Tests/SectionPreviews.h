@@ -26,7 +26,7 @@ inline int render(const juce::File& folder){
     const auto page=[&](const char* text,const char* file){for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()==text){button->onClick();settle();return !file||!*file||capture(*editor,folder,file);}return false;};
     set("gain",.04f);set("convolverEnabled",1);set("irPreset",2);set("compMode",2);set("echoMode",2);set("distEnabled",1);set("distFilterPosition",1);set("distDrive",.35f);set("chorusEnabled",1);set("delayEnabled",1);set("reverbEnabled",1);sound();
     if(!page("FX","02_FX_Overview"))return 203;
-    for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="OPEN 7-BAND EQ"){b->onClick();settle();if(auto* eq=named(*editor,"Seven-band EQ"))if(!capture(*eq,folder,"28_Seven_Band_EQ"))return 209;}
+    for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText().contains("7-BAND EQ")){b->onClick();settle();if(auto* eq=named(*editor,"Seven-band EQ"))if(!capture(*eq,folder,"28_Seven_Band_EQ"))return 209;}
     if(!page("GATE","03_Gate"))return 203;
     if(auto* gate=named(*editor,"Dedicated audio gate and sidechain page"))for(auto* child:gate->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="AUDIO SIDECHAIN +"){b->onClick();settle();if(!capture(*editor,folder,"04_Audio_Sidechain"))return 217;b->onClick();break;}
     StudioRack rack(*p);rack.setLookAndFeel(&editor->getLookAndFeel());rack.setSize(1000,2200);rack.setVisible(true);settle();
