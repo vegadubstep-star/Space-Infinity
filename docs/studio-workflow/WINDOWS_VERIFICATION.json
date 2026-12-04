@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "native_version": "0.9.8",
+  "source_commit": "88453eca274ce2c6853b58c56929d45e3de705ae",
+  "workflow_run_id": 47369451213,
+  "workflow_url": "https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47369451213",
+  "artifact_id": 15860856526,
+  "artifact_sha256": "70a5de168f59b4b9c2b4303bb52d397f0f40fc8227a9e280c47ec2d40b7c92c3",
+  "installer_zip_sha256": "3fad6283c77f1a167c33396cfaf31d88234298ad55e2bd0e995a3a7afc1cb801",
+  "setup_sha256": "a3486bcffbede5d096ba153871a7f11f99ceb197ec522c24f58d54abe996fbe9",
+  "windows_native_regressions": 33,
+  "host_parameter_inventory_identical_to_linux": true,
+  "host_parameters": 10532,
+  "installed_presets": 300,
+  "real_install_uninstall_and_binary_comparison": "passed",
+  "installed_version_registry_check": "passed",
+  "installer_zip_crc_banks_checksums_notices_and_manifest": "passed",
+  "public_release_published": false,
+  "native_screenshots_captured": true,
+  "windows_test_log_sha256": "c3c136b901f85699337ee2fed54bc0df075f18787b4ab194c870d58b26fa24ca"
+}

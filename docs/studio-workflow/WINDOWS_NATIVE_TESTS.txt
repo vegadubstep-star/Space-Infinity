@@ -1,0 +1,72 @@
+Internal ctest changing into directory: D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+Test project D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+      Start  7: SpaceInfinitySamplerHybrid
+      Start 22: SpaceInfinityPitchTravel
+ 1/33 Test #22: SpaceInfinityPitchTravel ...........   Passed   14.13 sec
+      Start 32: SpaceInfinityAirwavePad
+ 2/33 Test  #7: SpaceInfinitySamplerHybrid .........   Passed   23.04 sec
+      Start  6: SpaceInfinityInstalledBank
+ 3/33 Test  #6: SpaceInfinityInstalledBank .........   Passed   57.34 sec
+      Start 20: SpaceInfinityAnalogueExpansion
+ 4/33 Test #20: SpaceInfinityAnalogueExpansion .....   Passed   59.19 sec
+      Start 12: SpaceInfinityBassVoicing
+ 5/33 Test #12: SpaceInfinityBassVoicing ...........   Passed   52.48 sec
+      Start 30: SpaceInfinityGrooveBank
+ 6/33 Test #30: SpaceInfinityGrooveBank ............   Passed   48.22 sec
+      Start 31: SpaceInfinityLeads
+ 7/33 Test #31: SpaceInfinityLeads .................   Passed   41.52 sec
+      Start  8: SpaceInfinityHeritageBank
+ 8/33 Test  #8: SpaceInfinityHeritageBank ..........   Passed   25.60 sec
+      Start 25: SpaceInfinityNoiseModes
+ 9/33 Test #25: SpaceInfinityNoiseModes ............   Passed   29.01 sec
+      Start 13: SpaceInfinityAcidDrive
+10/33 Test #13: SpaceInfinityAcidDrive .............   Passed   24.15 sec
+      Start 18: SpaceInfinityPresetManagement
+11/33 Test #32: SpaceInfinityAirwavePad ............   Passed  351.15 sec
+      Start 23: SpaceInfinityChorusMelt
+12/33 Test #18: SpaceInfinityPresetManagement ......   Passed   28.16 sec
+      Start 14: SpaceInfinityCreativeWorkflow
+13/33 Test #23: SpaceInfinityChorusMelt ............   Passed   30.38 sec
+      Start 27: SpaceInfinityRhythmWorkflow
+14/33 Test #14: SpaceInfinityCreativeWorkflow ......   Passed   10.58 sec
+      Start 11: SpaceInfinitySoundCharacter
+15/33 Test #27: SpaceInfinityRhythmWorkflow ........   Passed   12.90 sec
+      Start 28: SpaceInfinityWorkflow
+16/33 Test #11: SpaceInfinitySoundCharacter ........   Passed   11.29 sec
+      Start 15: SpaceInfinityUsability
+17/33 Test #28: SpaceInfinityWorkflow ..............   Passed   10.11 sec
+      Start 26: SpaceInfinityDualLFO
+18/33 Test #15: SpaceInfinityUsability .............   Passed    8.93 sec
+      Start 29: SpaceInfinityStudioSmoke
+19/33 Test #26: SpaceInfinityDualLFO ...............   Passed    7.99 sec
+      Start  2: SpaceInfinitySpaceStack
+20/33 Test #29: SpaceInfinityStudioSmoke ...........   Passed    7.92 sec
+      Start 24: SpaceInfinityModulationWorkflow
+21/33 Test  #2: SpaceInfinitySpaceStack ............   Passed    6.20 sec
+      Start  5: SpaceInfinitySoundUsability
+22/33 Test #24: SpaceInfinityModulationWorkflow ....   Passed    6.73 sec
+      Start 19: SpaceInfinityExtendedSmoke
+23/33 Test  #5: SpaceInfinitySoundUsability ........   Passed    5.99 sec
+      Start 21: SpaceInfinityOscillatorWorkflow
+24/33 Test #19: SpaceInfinityExtendedSmoke .........   Passed    4.74 sec
+      Start  4: SpaceInfinityStudioWorkflow
+25/33 Test  #4: SpaceInfinityStudioWorkflow ........   Passed    4.47 sec
+      Start 10: SpaceInfinityLushBank
+26/33 Test #21: SpaceInfinityOscillatorWorkflow ....   Passed    4.97 sec
+      Start  3: SpaceInfinitySecondPass
+27/33 Test #10: SpaceInfinityLushBank ..............   Passed    3.56 sec
+      Start  1: SpaceInfinityCharacterFilterCore
+28/33 Test  #1: SpaceInfinityCharacterFilterCore ...   Passed    0.35 sec
+      Start 33: SpaceInfinityAnalogueProbe
+29/33 Test #33: SpaceInfinityAnalogueProbe .........   Passed    0.07 sec
+      Start  9: SpaceInfinityExtendedCore
+30/33 Test  #9: SpaceInfinityExtendedCore ..........   Passed    0.01 sec
+31/33 Test  #3: SpaceInfinitySecondPass ............   Passed    5.12 sec
+      Start 16: SpaceInfinitySmoke
+32/33 Test #16: SpaceInfinitySmoke .................   Passed   79.54 sec
+      Start 17: SpaceInfinityHardwareUI
+33/33 Test #17: SpaceInfinityHardwareUI ............   Passed   27.16 sec
+
+100% tests passed, 0 tests failed out of 33
+
+Total Test time (real) = 555.69 sec

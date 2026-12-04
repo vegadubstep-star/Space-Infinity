@@ -6,11 +6,14 @@
   "focused_checks": 5,
   "focused_status": "passed",
   "focused_test_log_sha256": "ebf19fee029cab080151730cbaf1b3757217d2cfbd5ae1361aa24c5e39840b6a",
-  "full_33_test_run": "in_progress",
+  "full_33_test_run": "passed",
   "changes": [
     "Adaptive default size assertion uses available logical desktop rather than fixed1280x760",
     "Sampler gain hit test converts to rendered editor coordinates",
     "LFO drawing retains a landscape aspect while complete envelope panels keep their controls and matched graph space"
   ],
-  "audio_code_or_bank_changes": false
+  "audio_code_or_bank_changes": false,
+  "full_test_log_sha256": "80210bfaed56241b34e17cfe7b6de1d9b74aa8952bddb93f85fa153d28d5e6b3",
+  "large_desktop_focused_checks": 3,
+  "large_desktop_status": "passed"
 }

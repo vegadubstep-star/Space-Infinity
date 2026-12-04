@@ -181,11 +181,17 @@
       ]
     }
   },
-  "local_test_log_sha256": "4d331a95a59ab74f981b6557ab734836737afd6b1386349c339c2dc5f5fc6007",
+  "local_test_log_sha256": "80210bfaed56241b34e17cfe7b6de1d9b74aa8952bddb93f85fa153d28d5e6b3",
   "fx_test_log_sha256": "c7f02accfd1c10b6918af94202eb92fdb719e70d23a2c92420434e77a8ce110c",
   "bank_report_sha256": "0374389e82a3b4be17458b846471d4b496387a6f97df4e52c966adebdb7f4075",
   "windows_preview": {
-    "status": "pending"
+    "status": "passed",
+    "source_commit": "88453eca274ce2c6853b58c56929d45e3de705ae",
+    "workflow_run_id": "47369451213",
+    "native_regressions": 33,
+    "test_log_sha256": "c3c136b901f85699337ee2fed54bc0df075f18787b4ab194c870d58b26fa24ca",
+    "artifact_id": 15860856526,
+    "installer_zip_sha256": "3fad6283c77f1a167c33396cfaf31d88234298ad55e2bd0e995a3a7afc1cb801"
   },
   "limits": "Native measurements and feature similarity are diagnostics, not a subjective guarantee that every sound is perfect. Open compensation is bounded; natural attack and peak headroom constrain loudness matching.",
   "filter_endpoint_rechecks": {
@@ -196,10 +202,12 @@
   "additional_small_desktop_validation": {
     "focused_checks": 5,
     "focused_status": "passed",
-    "full_33_test_run": "in_progress",
+    "full_33_test_run": "passed",
     "desktop_pixels": [
       1024,
       768
-    ]
+    ],
+    "large_desktop_focused_checks": 3,
+    "large_desktop_status": "passed"
   }
 }
