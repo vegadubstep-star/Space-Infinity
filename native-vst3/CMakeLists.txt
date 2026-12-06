@@ -26,13 +26,9 @@ juce_add_binary_data(SpaceInfinitySamples SOURCES ${TRANCE_SAMPLE_FILES}
     Samples/VCSL_Recorder_Stab.wav
     Samples/VCSL_Vibraphone.wav
 )
-file(GLOB FACTORY_OVERRIDES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Overrides/*.sipreset")
-juce_add_binary_data(SpaceInfinityFactoryBank HEADER_NAME FactoryBankData.h NAMESPACE FactoryBankData SOURCES Presets/TranceFactoryBank.json ${FACTORY_OVERRIDES})
-juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPACE ExtraBankData SOURCES
-    Presets/Heritage200/SPACE_INFINITY_Heritage_200.zip
-    Presets/Lush20/SPACE_INFINITY_Lush_Trance_20.zip
-    Presets/UserVoices093/SPACE_INFINITY_Orbit_Voices.zip
-    Presets/Curation093.json)
+juce_add_binary_data(SpaceInfinityFactoryBank HEADER_NAME FactoryBankData.h NAMESPACE FactoryBankData SOURCES Presets/TranceFactoryBank.json)
+# Retirement fingerprints are metadata only. Old sound banks are no longer embedded.
+juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPACE ExtraBankData SOURCES Presets/FactoryRetirement.json)
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityExtraBanks)
 juce_generate_juce_header(SpaceInfinity)
 juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwork SOURCES Assets/Fonts/BarlowCondensedRegular.ttf Assets/Fonts/BarlowCondensedSemiBold.ttf Assets/Fonts/IBMPlexMonoRegular.ttf Assets/Fonts/BarlowRegular.ttf Assets/Fonts/BarlowSemiBold.ttf Assets/InfinityWordmark.svg Assets/InfinityMetalBadge.png Assets/OrbitalTranceBrand.png Assets/InfinityLogo.png Assets/Hardware/KnobSilver.png Assets/Hardware/KnobViolet.png Assets/Hardware/BrushedGrain.png)
@@ -90,13 +86,14 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     target_sources(SpaceInfinityReview PRIVATE ../scripts/overhaul20261202/ReviewBank.cpp)
     target_compile_definitions(SpaceInfinityReview PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(SpaceInfinityReview PRIVATE SpaceInfinity SpaceInfinitySamples juce::juce_audio_utils juce::juce_dsp)
-    add_test(NAME SpaceInfinityInstalledBank COMMAND SpaceInfinitySmoke --installed-bank-tests "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Installed094.json")
+    add_test(NAME SpaceInfinityInstalledBank COMMAND SpaceInfinitySmoke --installed-bank-tests "${CMAKE_CURRENT_SOURCE_DIR}/Presets/FactoryRetirement.json")
     add_test(NAME SpaceInfinitySamplerHybrid COMMAND SpaceInfinitySmoke --sampler-hybrid-tests)
     add_test(NAME SpaceInfinityHeritageBank COMMAND SpaceInfinitySmoke --bank-zip-tests "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Heritage200/SPACE_INFINITY_Heritage_200.zip")
     add_test(NAME SpaceInfinityExtendedCore COMMAND SpaceInfinityExtendedCore)
     add_test(NAME SpaceInfinityLushBank COMMAND SpaceInfinitySmoke --lush-bank-tests "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Lush20/SPACE_INFINITY_Lush_Trance_20.zip")
     add_test(NAME SpaceInfinitySoundCharacter COMMAND SpaceInfinitySmoke --sound-character-tests)
-    add_test(NAME SpaceInfinityBassVoicing COMMAND SpaceInfinitySmoke --bass-tests)
+    # The four retired-bank audition suites remain historical source fixtures.
+    # Core DSP, sampler, FX and the Init-only migration suite stay active.
     add_test(NAME SpaceInfinityAcidDrive COMMAND SpaceInfinitySmoke --acid-tests)
     add_test(NAME SpaceInfinityCreativeWorkflow COMMAND SpaceInfinitySmoke --creative-tests)
     add_test(NAME SpaceInfinityUsability COMMAND SpaceInfinitySmoke --usability-tests)
@@ -114,9 +111,6 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     add_test(NAME SpaceInfinityRhythmWorkflow COMMAND SpaceInfinitySmoke --rhythm-workflow-tests)
     add_test(NAME SpaceInfinityWorkflow COMMAND SpaceInfinitySmoke --workflow-tests)
     add_test(NAME SpaceInfinityStudioSmoke COMMAND SpaceInfinitySmoke --studio-tests)
-    add_test(NAME SpaceInfinityGrooveBank COMMAND SpaceInfinitySmoke --groove-tests)
-    add_test(NAME SpaceInfinityLeads COMMAND SpaceInfinitySmoke --lead-tests)
-    add_test(NAME SpaceInfinityAirwavePad COMMAND SpaceInfinitySmoke --pad-tests)
     add_test(NAME SpaceInfinityAnalogueProbe COMMAND SpaceInfinityAnalogueProbe)
     # These two capture real desktop windows. Keep other windows from obscuring
     # the native DPI/logo checks while independent DSP/state checks run in pairs.

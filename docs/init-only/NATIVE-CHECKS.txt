@@ -1,0 +1,21 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 12: SpaceInfinityInstalledBank
+    Start 13: SpaceInfinitySamplerHybrid
+1/8 Test #12: SpaceInfinityInstalledBank .......   Passed    4.50 sec
+    Start 10: SpaceInfinityTranceArp
+2/8 Test #10: SpaceInfinityTranceArp ...........   Passed    1.49 sec
+    Start  9: SpaceInfinityStudioWorkflow
+3/8 Test #13: SpaceInfinitySamplerHybrid .......   Passed   11.12 sec
+    Start 23: SpaceInfinityPresetManagement
+4/8 Test  #9: SpaceInfinityStudioWorkflow ......   Passed    6.41 sec
+    Start 14: SpaceInfinityHeritageBank
+5/8 Test #23: SpaceInfinityPresetManagement ....   Passed    6.65 sec
+    Start 16: SpaceInfinityLushBank
+6/8 Test #16: SpaceInfinityLushBank ............   Passed    2.63 sec
+7/8 Test #14: SpaceInfinityHeritageBank ........   Passed   19.86 sec
+    Start 22: SpaceInfinityHardwareUI
+8/8 Test #22: SpaceInfinityHardwareUI ..........   Passed    7.34 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =  39.60 sec

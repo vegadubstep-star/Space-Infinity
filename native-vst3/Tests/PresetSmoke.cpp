@@ -47,9 +47,7 @@ int runPresetSmoke(){
     // Heap allocation also exercises multiple simultaneous plugin instances without large test stack frames.
     auto synth=std::make_unique<SpaceInfinityProcessor>(folder);
     const int factoryCount=synth->presetNames().size();
-    int revisedFactory=0;
-    for(int i=1;i<factoryCount;++i)if(synth->presetTags(i).contains("Research 091"))++revisedFactory;
-    if(revisedFactory!=90){std::cerr<<"Expected ninety revised embedded factory presets; bank data may be stale\n";return 233;}
+    if(factoryCount!=1||synth->presetNames()[0]!="Init")return 233;
     // Upgrade a complete old bank with a user sound: all old factory IDs retire.
     const auto legacyFolder=folder.getChildFile("Legacy");
     juce::StringArray legacyNames,legacyCategories;
@@ -92,15 +90,15 @@ int runPresetSmoke(){
     PresetLibrary initOnly({"Init"},{"Init"},initFolder,-1,1000);
     if(initOnly.rename(0,"Init").failed())return 112;
     auto upgraded=std::make_unique<SpaceInfinityProcessor>(initFolder);
-    if(upgraded->presetBank().entries().size()!=size_t(factoryCount)||upgraded->presetBank().indexForKey("F1001")<0)return 113;
-    if(upgraded->presetBank().remove(upgraded->presetBank().indexForKey("F1001")).failed()||upgraded->presetBank().reload().failed()||upgraded->presetBank().indexForKey("F1001")!=-1)return 114;
+    if(upgraded->presetBank().entries().size()!=1||upgraded->presetBank().indexForKey("F1001")!=-1)return 113;
+    if(upgraded->presetBank().restoreFactory().failed()||upgraded->presetBank().entries().size()!=1)return 114;
     upgraded.reset();
     const auto padFolder=folder.getChildFile("PadGeneration");
     PresetLibrary previousPad({"Init","Airwave Pad"},{"Init","Pads"},padFolder,-1,120);
     if(previousPad.rename(0,"Init").failed())return 115;
     auto renamedPad=std::make_unique<SpaceInfinityProcessor>(padFolder);
     const auto& renamedBank=renamedPad->presetBank();
-    if(renamedBank.entries().size()!=size_t(factoryCount)||renamedBank.entries()[size_t(renamedBank.indexForKey("F1001"))].name!="Tunnel Knock")return 116;
+    if(renamedBank.entries().size()!=size_t(factoryCount)||renamedBank.entries().front().name!="Init")return 116;
     renamedPad.reset();
     synth->loadPreset(0);auto* cutoff=synth->state.getParameter("cutoff");cutoff->setValueNotifyingHost(cutoff->convertTo0to1(1234));
     const auto exportedFolder=folder.getChildFile("Chosen Folder");exportedFolder.createDirectory();const auto exportedFile=exportedFolder.getChildFile("My Custom Sound.sipreset");
@@ -142,12 +140,6 @@ int runPresetSmoke(){
     if(bank.remove(bank.indexForKey(key)).failed()||bank.entries().size()!=size_t(factoryCount))return 81;
     if(folder.getChildFile("Deleted").findChildFiles(juce::File::findFiles,false,"*.sipreset").isEmpty())return 82;
     if(synth->replaceBankPreset(0).wasOk())return 83;
-    const auto factoryIndex=bank.indexForKey("F1001");
-    if(bank.updateDetails(factoryIndex,"Tagged Factory","Factory Author","Acid, Custom").failed()||bank.reload().failed())return 130;
-    if(synth->loadBankPreset(bank.indexForKey("F1001")).failed()||synth->state.state.getProperty("tags").toString()!="Acid, Custom")return 131;
-    const auto metadataZip=folder.getChildFile("Factory Details.zip");if(bank.exportEdits(metadataZip).failed())return 132;
-    juce::ZipFile editArchive(metadataZip);std::unique_ptr<juce::InputStream> editManifest(editArchive.createStreamForEntry(editArchive.getIndexOfFileName("FactoryEdits.json")));
-    if(!editManifest)return 133;auto editRows=juce::JSON::parse(editManifest->readEntireStreamAsString())["presets"];if(!editRows.isArray()||editRows.size()!=1||!bool(editRows[0]["metadata_only"])||editRows[0]["tags"].toString()!="Acid, Custom")return 134;
     PresetPanel panel(*synth,[]{});panel.setSize(710,465);
     const auto audition=juce::File::getCurrentWorkingDirectory().getChildFile("audition");audition.createDirectory();
     const auto screenshotFile=audition.getChildFile("Preset-Manager.png");screenshotFile.deleteFile();auto stream=screenshotFile.createOutputStream();if(stream)juce::PNGImageFormat{}.writeImageToStream(panel.createComponentSnapshot(panel.getLocalBounds()),*stream);
@@ -159,6 +151,7 @@ int runPresetSmoke(){
     // Compare the arrows with the displayed (saved/manual) dropdown order.
     // Load by click/host recall without pumping the editor timer first.
     {
+        for(const auto* name:{"Test Bass","Test Lead","Test Pad"})if(synth->saveNewPreset(name).failed())return 130;
         auto editor=std::unique_ptr<juce::AudioProcessorEditor>(synth->createEditor());
         juce::Button* previous=nullptr;juce::Button* next=nullptr;juce::ComboBox* menu=nullptr;
         const auto controls=[&]{previous=nullptr;next=nullptr;menu=nullptr;for(auto* child:editor->getChildren()){

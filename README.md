@@ -7,6 +7,10 @@ silver, cyan and multicolour hardware design.
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
+[Current factory-bank reset](docs/init-only/README.md): Init only while the replacement
+song-inspired bank is prepared. Personal presets and saved projects are retained;
+no updated installer has been released.
+
 [Physical waveform, FM and voice-modulation refinement](docs/hundred-sound/README.md)
 
 [Custom wavetable, sub and modulation-path refinement](docs/wave-paths/README.md)

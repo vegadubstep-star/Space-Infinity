@@ -456,8 +456,8 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     juce::StringArray categories,creators,tags;for(int i=0;i<presetNames().size();++i){categories.add(presetCategory(i));creators.add(presetCreator(i));tags.add(presetTags(i));}
     for(int i=0;i<7;++i){eqTypes[size_t(i)]=state.getRawParameterValue("eqMode"+juce::String(i));eqSlopes[size_t(i)]=state.getRawParameterValue("eqSlope"+juce::String(i));}
     for(int i=0;i<16;++i)gateParameters[size_t(i)]=state.getRawParameterValue("gateStep"+juce::String(i));
-    library=std::make_unique<PresetLibrary>(presetNames(),categories,presetDirectory,-1,1000,creators,tags);
-    if(presetDirectory==juce::File{}||installIncludedBanks){auto r=ensureBundledPresets();if(r.failed())bundledPresetError=r.getErrorMessage();int bytes=0;if(const char* data=ExtraBankData::getNamedResource("Curation093_json",bytes))library->setCuration(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));}
+    library=std::make_unique<PresetLibrary>(presetNames(),categories,presetDirectory,-1,1000,creators,tags,true);
+    (void)installIncludedBanks;{auto r=ensureBundledPresets();if(r.failed())bundledPresetError=r.getErrorMessage();}
     spaceStack=std::make_unique<SpaceStackFx>(state);spaceStack->onStructureChange=[this]{syncSuiteLatency();updateHostDisplay(juce::AudioProcessor::ChangeDetails().withNonParameterStateChanged(true));};
     spaceStack->setModulationHost(this);
     initialiseWorkflow();
@@ -1583,11 +1583,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         displayedSamplePosition.store(float(at/juce::jmax(1,sample.audio->getNumSamples()-1)),std::memory_order_relaxed);break;}
 }
 juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
-    auto prepared=PresetLibrary::prepareProcessLock(library->folder(),"BundledInstall");if(prepared.failed())return prepared;
-    juce::InterProcessLock install(PresetLibrary::processLockName(library->folder(),"BundledInstall"));
-    if(!install.enter(10000))return juce::Result::fail("Another instance is installing the bundled presets. Reopen BANK to retry.");
-    const auto result=[&]()->juce::Result{for(const auto& id:juce::StringArray{"SPACE_INFINITY_Heritage_200_zip","SPACE_INFINITY_Lush_Trance_20_zip","SPACE_INFINITY_Orbit_Voices_zip"}){int bytes=0;const char* data=ExtraBankData::getNamedResource(id.toRawUTF8(),bytes);if(!data||bytes<=0)return juce::Result::fail("Bundled bank resource is missing.");auto r=library->ensureBundled(id,data,size_t(bytes));if(r.failed())return juce::Result::fail(id+": "+r.getErrorMessage());}return juce::Result::ok();}();
-    install.exit();bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
+    // Retire untouched sounds from older automatic installs; never reinstall them.
+    int bytes=0;const auto* data=ExtraBankData::getNamedResource("FactoryRetirement_json",bytes);
+    if(!data||bytes<=0)return juce::Result::fail("Factory retirement metadata is missing.");
+    const auto result=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
 void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{

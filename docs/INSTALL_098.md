@@ -3,8 +3,9 @@
 Close FL Studio, extract the installer ZIP, then run
 SPACE_INFINITY_0.9.8_Windows_x64_Setup.exe inside the extracted folder.
 
-All 300 factory sounds and their samples load automatically; no bank import
-is needed. Personal replacements retain priority. If necessary, rescan VST3
+This development revision starts with Init only; the previous factory sound
+banks have been retired. Saved user presets and personal sound replacements
+are retained. If necessary, rescan VST3
 plugins in your host after installation.
 
 Open FX → SPACE STACK to use the embedded standalone suite. Add an effect or

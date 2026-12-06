@@ -36,17 +36,15 @@ foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY
     Copy-Item "$root/docs/sound-usability/$name" "$ReleaseDir/audit/SOUND_USABILITY_$name"
     $files += "audit/SOUND_USABILITY_$name"
 }
-Copy-Item "$root/native-vst3/Presets/Installed094.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
+Copy-Item "$root/native-vst3/Presets/FactoryRetirement.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
 $files += 'audit/INSTALLED_CATALOGUE.json'
 $smoke = "$root/native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe"
 & $smoke --parameter-inventory "$ReleaseDir/audit/NATIVE_PARAMETER_INVENTORY.json"
 if ($LASTEXITCODE -ne 0) { throw 'Native parameter inventory export failed.' }
 $files += 'audit/NATIVE_PARAMETER_INVENTORY.json'
-foreach ($bank in @(@('Heritage200','SPACE_INFINITY_Heritage_200.zip'),@('Lush20','SPACE_INFINITY_Lush_Trance_20.zip'),@('UserVoices093','SPACE_INFINITY_Orbit_Voices.zip'))) {
-    foreach ($suffix in @('', '.sha256')) { $name=$bank[1]+$suffix; Copy-Item "$root/native-vst3/Presets/$($bank[0])/$name" "$ReleaseDir/$name"; $files += $name }
-}
+# Factory sound banks were retired. Keep historical archives out of new deliveries.
 $files += 'audit/WINDOWS_NATIVE_TESTS.txt'
 $sourceCommit=$env:GITHUB_SHA
 if (-not $sourceCommit) { $sourceCommit=(& git -C $root rev-parse HEAD).Trim(); if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source revision.' } }
-@{ version=$Version; source_commit=$sourceCommit; active_presets=300; files=$files } | ConvertTo-Json -Depth 4 | Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8
+@{ version=$Version; source_commit=$sourceCommit; active_presets=0; files=$files } | ConvertTo-Json -Depth 4 | Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8
 Write-Host "Prepared current $Version delivery; Windows test evidence is added by the workflow."
