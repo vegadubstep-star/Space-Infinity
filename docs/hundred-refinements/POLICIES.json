@@ -1,0 +1,242 @@
+[
+  {
+    "id": "chorusDelay",
+    "curve": "time",
+    "reason": "Precise short chorus delay; native milliseconds.",
+    "milliseconds": true
+  },
+  {
+    "id": "delayTime",
+    "curve": "time",
+    "reason": "Seconds-based timing with expanded short-time travel and explicit time units.",
+    "milliseconds": false
+  },
+  {
+    "id": "echoTimeL",
+    "curve": "time",
+    "reason": "Seconds-based timing with expanded short-time travel and explicit time units.",
+    "milliseconds": false
+  },
+  {
+    "id": "echoTimeR",
+    "curve": "time",
+    "reason": "Seconds-based timing with expanded short-time travel and explicit time units.",
+    "milliseconds": false
+  },
+  {
+    "id": "gateDelay",
+    "curve": "time",
+    "reason": "Seconds-based timing with expanded short-time travel and explicit time units.",
+    "milliseconds": false
+  },
+  {
+    "id": "gateFade",
+    "curve": "time",
+    "reason": "Seconds-based timing with expanded short-time travel and explicit time units.",
+    "milliseconds": false
+  },
+  {
+    "id": "scopeWindow",
+    "curve": "time",
+    "reason": "Seconds-based timing with expanded short-time travel and explicit time units.",
+    "milliseconds": false
+  },
+  {
+    "id": "gateLow",
+    "curve": "frequency",
+    "reason": "Logarithmic crossover tuning with Hz/kHz entry.",
+    "milliseconds": false
+  },
+  {
+    "id": "gateHigh",
+    "curve": "frequency",
+    "reason": "Logarithmic crossover tuning with Hz/kHz entry.",
+    "milliseconds": false
+  },
+  {
+    "id": "compXLow",
+    "curve": "frequency",
+    "reason": "Logarithmic crossover tuning with Hz/kHz entry.",
+    "milliseconds": false
+  },
+  {
+    "id": "compXHigh",
+    "curve": "frequency",
+    "reason": "Logarithmic crossover tuning with Hz/kHz entry.",
+    "milliseconds": false
+  },
+  {
+    "id": "grainDensity",
+    "curve": "ratio",
+    "reason": "Logarithmic grains-per-second density: retain fine control over sparse textures.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc1WTSpread",
+    "curve": "gentle",
+    "reason": "Expanded low wavetable-spread travel for subtle differences between unison voices.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc2WTSpread",
+    "curve": "gentle",
+    "reason": "Expanded low wavetable-spread travel for subtle differences between unison voices.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc1Range",
+    "curve": "detune",
+    "reason": "Expanded low-spread travel for tight unison before wide settings.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc2Range",
+    "curve": "detune",
+    "reason": "Expanded low-spread travel for tight unison before wide settings.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc1WarpAmount",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc2WarpAmount",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "oscMelt",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "soundLife",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "labWarmth",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "labMovement",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "labVariation",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "analogueCharacter",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "sampleCloudMix",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "sampleSmear",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "sampleDarken",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "grainSpray",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "grainSpread",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "filterVelocity",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "pitchEnvVelocity",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "ampVelocity",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "chorusDepth",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "flangerDepth",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "phaserDepth",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "compAmount",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "dimensionWidth",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "dimensionTone",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc1WarpSpread",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  },
+  {
+    "id": "osc2WarpSpread",
+    "curve": "gentle",
+    "reason": "Quadratic response makes subtle colour and modulation easier to set.",
+    "milliseconds": false
+  }
+]

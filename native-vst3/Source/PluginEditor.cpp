@@ -238,7 +238,7 @@ struct MainLayout {
 MainLayout mainLayout(int width,int height){
     const int margin=30,gap=8;
     const int total=width-margin*2;
-    const int topHeight=310;
+    const int topHeight=338;
     const int oscillatorWidth=total/3;
     const int top=120;
     MainLayout result;
@@ -266,7 +266,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     const LogoArtwork badge(juce::ImageCache::getFromMemory(Artwork::InfinityMetalBadge_png,Artwork::InfinityMetalBadge_pngSize),true);
     infinityLogo=badge.metal;logoShadow=badge.shadow;logoLight=badge.light;orbitalBrand=juce::ImageCache::getFromMemory(Artwork::OrbitalTranceBrand_png,Artwork::OrbitalTranceBrand_pngSize);
 
-    setResizable(true,true);setResizeLimits(640,420,1920,1260);getConstrainer()->setFixedAspectRatio(1280.0/840.0);setSize(1280,840);fitToScreen();
+    setResizable(true,true);setResizeLimits(640,layoutHeight()/2,1920,layoutHeight()*3/2);getConstrainer()->setFixedAspectRatio(1280.0/layoutHeight());setSize(1280,layoutHeight());fitToScreen();
     title.setText("SPACE INFINITY",juce::dontSendNotification);title.setFont(juce::Font(juce::FontOptions(29.0f,juce::Font::bold).withKerningFactor(.075f)));title.setColour(juce::Label::textColourId,juce::Colour(0xffefe4cb));addAndMakeVisible(title);
     subtitle.setText("POLYPHONIC ANALOGUE SYNTHESIZER",juce::dontSendNotification);subtitle.setFont(juce::Font(juce::FontOptions(8.5f).withKerningFactor(.09f)));subtitle.setColour(juce::Label::textColourId,juce::Colour(0xff9aa0a8));addAndMakeVisible(subtitle);
     refreshPresetMenu();
@@ -1246,8 +1246,8 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     if(meterHeldPeak>.00001f&&!meterBounds.isEmpty()){const float held=juce::jlimit(0.f,1.f,(juce::Decibels::gainToDecibels(meterHeldPeak,-60.f)+60)/60);const int y=meterBounds.getBottom()-juce::jlimit(1,meterBounds.getHeight(),int(held*meterBounds.getHeight()));g.setColour(instrument::colour(instrument::text));g.drawHorizontalLine(y,float(meterBounds.getX()),float(meterBounds.getRight()));}
 }
 void SpaceInfinityEditor::resized(){
-    interfaceScale=juce::jmax(.1f,juce::jmin(float(juce::Component::getWidth())/1280.f,float(juce::Component::getHeight())/840.f));
-    interfaceOffset={.5f*(juce::Component::getWidth()-1280*interfaceScale),.5f*(juce::Component::getHeight()-840*interfaceScale)};
+    interfaceScale=juce::jmax(.1f,juce::jmin(float(juce::Component::getWidth())/1280.f,float(juce::Component::getHeight())/float(layoutHeight())));
+    interfaceOffset={.5f*(juce::Component::getWidth()-1280*interfaceScale),.5f*(juce::Component::getHeight()-layoutHeight()*interfaceScale)};
     const int w=layoutWidth(),h=layoutHeight();
     title.setBounds(38,23,juce::jmin(450,w-390),40);
     subtitle.setBounds(34,60,juce::jmin(450,w-390),13);
@@ -1286,8 +1286,8 @@ void SpaceInfinityEditor::resized(){
     labels[4].setBounds(oscBottom.getRight()-96,oscBottom.getBottom()-80,90,15);
     labels[4].setText("GLOBAL DETUNE",juce::dontSendNotification);
     knobs[4].setBounds(oscBottom.getRight()-92,oscBottom.getBottom()-64,79,62);
-    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-16,36);
-    auto filterControls=layout.filter.reduced(7).withTrimmedTop(63);
+    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-16,64);
+    auto filterControls=layout.filter.reduced(7).withTrimmedTop(91);
     // Read left-to-right through tone shaping, then character/output colour.
     // Primary tone knobs get taller cells; supporting colour controls keep routing clear.
     labels[6].setText("SATURATION",juce::dontSendNotification);
@@ -1436,5 +1436,5 @@ void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDeta
 
 void SpaceInfinityEditor::fitToScreen(){
     const auto& displays=juce::Desktop::getInstance().getDisplays();auto* display=displays.getDisplayForRect(getScreenBounds());if(!display)display=displays.getPrimaryDisplay();if(!display)return;
-    const auto usable=display->userArea.reduced(24,40);const double scale=juce::jmin(1.0,usable.getWidth()/1280.0,usable.getHeight()/840.0);setSize(juce::jmax(640,juce::roundToInt(1280*scale)),juce::jmax(420,juce::roundToInt(840*scale)));
+    const auto usable=display->userArea.reduced(24,40);const double scale=juce::jmin(1.0,usable.getWidth()/1280.0,usable.getHeight()/double(layoutHeight()));setSize(juce::jmax(640,juce::roundToInt(1280*scale)),juce::jmax(layoutHeight()/2,juce::roundToInt(layoutHeight()*scale)));
 }

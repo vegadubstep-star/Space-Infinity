@@ -18,8 +18,52 @@ struct Profile {
         case Curve::feedback:return "feedback limit precision";case Curve::ratio:return "logarithmic ratio / Q";case Curve::stepped:return "discrete steps";default:return "linear";}
     }
 };
+// Deliberate front-panel travel for existing controls; never changes host ranges.
+struct RefinementPolicy {const char* id;Curve curve;bool milliseconds;};
+inline constexpr RefinementPolicy refinementPolicies[]{
+    {"chorusDelay",Curve::time,true},
+    {"delayTime",Curve::time,false},
+    {"echoTimeL",Curve::time,false},
+    {"echoTimeR",Curve::time,false},
+    {"gateDelay",Curve::time,false},
+    {"gateFade",Curve::time,false},
+    {"scopeWindow",Curve::time,false},
+    {"gateLow",Curve::frequency,false},
+    {"gateHigh",Curve::frequency,false},
+    {"compXLow",Curve::frequency,false},
+    {"compXHigh",Curve::frequency,false},
+    {"grainDensity",Curve::ratio,false},
+    {"osc1WTSpread",Curve::gentle,false},
+    {"osc2WTSpread",Curve::gentle,false},
+    {"osc1Range",Curve::detune,false},
+    {"osc2Range",Curve::detune,false},
+    {"osc1WarpAmount",Curve::gentle,false},
+    {"osc2WarpAmount",Curve::gentle,false},
+    {"oscMelt",Curve::gentle,false},
+    {"soundLife",Curve::gentle,false},
+    {"labWarmth",Curve::gentle,false},
+    {"labMovement",Curve::gentle,false},
+    {"labVariation",Curve::gentle,false},
+    {"analogueCharacter",Curve::gentle,false},
+    {"sampleCloudMix",Curve::gentle,false},
+    {"sampleSmear",Curve::gentle,false},
+    {"sampleDarken",Curve::gentle,false},
+    {"grainSpray",Curve::gentle,false},
+    {"grainSpread",Curve::gentle,false},
+    {"filterVelocity",Curve::gentle,false},
+    {"pitchEnvVelocity",Curve::gentle,false},
+    {"ampVelocity",Curve::gentle,false},
+    {"chorusDepth",Curve::gentle,false},
+    {"flangerDepth",Curve::gentle,false},
+    {"phaserDepth",Curve::gentle,false},
+    {"compAmount",Curve::gentle,false},
+    {"dimensionWidth",Curve::gentle,false},
+    {"dimensionTone",Curve::gentle,false},
+    {"osc1WarpSpread",Curve::gentle,false},
+    {"osc2WarpSpread",Curve::gentle,false},
+};
 inline bool milliseconds(const juce::String& id,const juce::String& label={}) {
-    const juce::StringArray ids{"compAttack","compRelease","gateAttack","gateRelease","pumpAttack","pumpRelease","irPredelay","irAttack","echoTimeL","echoTimeR","flangerDelay","grainSize","sampleLoopFade"};
+    const juce::StringArray ids{"compAttack","compRelease","gateAttack","gateRelease","pumpAttack","pumpRelease","irPredelay","irAttack","flangerDelay","grainSize","sampleLoopFade"};
     return ids.contains(id)||label.containsIgnoreCase(" ms")||id.endsWith("Smooth")||(id.startsWith("S")&&id.endsWith("_attack"))||(id.startsWith("S")&&id.endsWith("_predelay"));
 }
 inline bool seconds(const juce::String& id,const juce::String& label={}) {
@@ -31,6 +75,7 @@ inline Profile profile(juce::String id,const juce::String& label,double lo,doubl
     if(id.startsWith("SS_"))id=id.substring(3);
     Profile p;
     if(discrete){p.curve=Curve::stepped;p.pixels=240;return p;}
+    for(const auto& rule:refinementPolicies)if(id==rule.id){p.curve=rule.curve;p.pixels=350;p.milliseconds=rule.milliseconds;return p;}
     if(milliseconds(id,label)||seconds(id,label)){p.curve=Curve::time;p.pixels=350;p.milliseconds=milliseconds(id,label);p.timePower=id=="glideTime"?5:4;return p;}
     if(id=="gain"||id=="subLevel"||id=="noiseLevel"){p.curve=Curve::amplitude;return p;}
     if(id.endsWithIgnoreCase("pan")||label.containsIgnoreCase(" pan")){p.curve=Curve::bipolar;p.pan=true;p.pixels=280;return p;}

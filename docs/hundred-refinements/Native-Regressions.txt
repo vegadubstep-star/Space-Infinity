@@ -1,0 +1,43 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start 12: SpaceInfinityBassVoicing
+      Start 23: SpaceInfinityChorusMelt
+ 1/19 Test #23: SpaceInfinityChorusMelt ...........   Passed   39.26 sec
+      Start 13: SpaceInfinityAcidDrive
+ 2/19 Test #13: SpaceInfinityAcidDrive ............   Passed   15.09 sec
+      Start 20: SpaceInfinityAnalogueExpansion
+ 3/19 Test #12: SpaceInfinityBassVoicing ..........   Passed   59.48 sec
+      Start 14: SpaceInfinityCreativeWorkflow
+ 4/19 Test #14: SpaceInfinityCreativeWorkflow .....   Passed   30.73 sec
+      Start  4: SpaceInfinityStudioWorkflow
+ 5/19 Test  #4: SpaceInfinityStudioWorkflow .......   Passed   19.79 sec
+      Start  7: SpaceInfinitySamplerHybrid
+ 6/19 Test #20: SpaceInfinityAnalogueExpansion ....   Passed   58.98 sec
+      Start  2: SpaceInfinitySpaceStack
+ 7/19 Test  #2: SpaceInfinitySpaceStack ...........   Passed    9.60 sec
+      Start 25: SpaceInfinityNoiseModes
+ 8/19 Test  #7: SpaceInfinitySamplerHybrid ........   Passed   28.34 sec
+      Start  3: SpaceInfinitySecondPass
+ 9/19 Test #25: SpaceInfinityNoiseModes ...........   Passed   20.06 sec
+      Start 15: SpaceInfinityUsability
+10/19 Test  #3: SpaceInfinitySecondPass ...........   Passed    6.05 sec
+      Start 26: SpaceInfinityDualLFO
+11/19 Test #15: SpaceInfinityUsability ............   Passed    7.50 sec
+      Start 11: SpaceInfinitySoundCharacter
+12/19 Test #26: SpaceInfinityDualLFO ..............   Passed    7.65 sec
+      Start  5: SpaceInfinitySoundUsability
+13/19 Test  #5: SpaceInfinitySoundUsability .......   Passed    5.37 sec
+      Start 21: SpaceInfinityOscillatorWorkflow
+14/19 Test #11: SpaceInfinitySoundCharacter .......   Passed    7.72 sec
+      Start 27: SpaceInfinityRhythmWorkflow
+15/19 Test #21: SpaceInfinityOscillatorWorkflow ...   Passed    1.82 sec
+      Start 22: SpaceInfinityPitchTravel
+16/19 Test #27: SpaceInfinityRhythmWorkflow .......   Passed    4.30 sec
+      Start 24: SpaceInfinityModulationWorkflow
+17/19 Test #22: SpaceInfinityPitchTravel ..........   Passed    4.64 sec
+18/19 Test #24: SpaceInfinityModulationWorkflow ...   Passed    2.44 sec
+      Start 17: SpaceInfinityHardwareUI
+19/19 Test #17: SpaceInfinityHardwareUI ...........   Passed    5.48 sec
+
+100% tests passed out of 19
+
+Total Test time (real) = 170.48 sec

@@ -35,7 +35,7 @@ public:
     double proportionOfLengthToValue(double t)override {if(controlId.isEmpty()||controlId=="pitchBend")return juce::Slider::proportionOfLengthToValue(t);return controlresponse::fromPosition(responseProfile(),t,getMinimum(),interactionMaximum());}
     juce::String getTextFromValue(double value)override {
         const auto p=responseProfile();
-        if(!controlId.isEmpty()&&p.curve==controlresponse::Curve::time){const double scale=double(getProperties().getWithDefault("timeDisplayScale",1.0));return controlresponse::timeText(value*scale/(p.milliseconds?1000:1));}
+        if(!controlId.isEmpty()&&p.curve==controlresponse::Curve::time){if(bool(getProperties()["derivedTimeReadout"])&&textFromValueFunction)return textFromValueFunction(value);const double scale=double(getProperties().getWithDefault("timeDisplayScale",1.0));return controlresponse::timeText(value*scale/(p.milliseconds?1000:1));}
         if(p.curve==controlresponse::Curve::amplitude)return controlresponse::amplitudeText(value);
         if(p.curve==controlresponse::Curve::frequency)return controltext::frequencyText(value);
         if(p.pan&&getMinimum()<0&&getMaximum()>0){if(std::abs(value)<.000001)return "C";return juce::String(std::abs(value)/(value<0?-getMinimum():getMaximum())*100,1)+"% "+(value<0?"L":"R");}

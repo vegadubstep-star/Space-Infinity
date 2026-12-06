@@ -1,0 +1,320 @@
+[
+  {
+    "file": "01_Main.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "f46f54f32122e84e2c6404f56d187eb9f04772984bc1b223a121a8bb8a13eb5c"
+  },
+  {
+    "file": "02_FX_Overview.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "b079afca2fa90e31eae2b64f8817bc57a59019d124bbbd06ef1c2c9e14158bce"
+  },
+  {
+    "file": "03_Gate.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "4cd62a31dea2274f8879906dfbf9b4bb982fe3a4754e6ec1611313f380fde799"
+  },
+  {
+    "file": "04_Audio_Sidechain.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "6ba9835064b3d0d10edec45f6ce6c6ed14a92a5978104fb409c992d163915d17"
+  },
+  {
+    "file": "05_Sampler_and_Granular.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "5bbc98b9e46b7651f5f78bd47b66b076417000b70363a76b2c6f6d457f065946"
+  },
+  {
+    "file": "06_Sampler_with_Oscillator.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "29070e37a2afb334f39137a48dcd4b3bbcb2070c3b1c70e1e901859f2ecd9786"
+  },
+  {
+    "file": "10_Engine_Expression.png",
+    "width": 1095,
+    "height": 698,
+    "sha256": "3ce5f4c8d9e47137b92b2ad3746324f486bde488c67a58fbb1a9518ec3388bf2"
+  },
+  {
+    "file": "11_Engine_Wavetable.png",
+    "width": 1095,
+    "height": 698,
+    "sha256": "895fbcf58fd98094c6faa20120e173489d2ee3453a8ba3a05bd2809c47fec9fc"
+  },
+  {
+    "file": "12_Engine_Analogue_Lab.png",
+    "width": 1095,
+    "height": 698,
+    "sha256": "11a9f655f7cdbb51b7e1c621108f2a9a73b03804c8c6c22793cf54b55c33e9a4"
+  },
+  {
+    "file": "13_Engine_Pitch.png",
+    "width": 1095,
+    "height": 698,
+    "sha256": "255ff2e4e915c9627af60fb4e90ffe03f5701e6b7c0a3e198c9fba216d359867"
+  },
+  {
+    "file": "20_Compressor.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "b95564bc2b8c5e4a62b804bfe28bb0a2ed70354b1430e01b990785c93b7ca09c"
+  },
+  {
+    "file": "20_Compressor_Detail.png",
+    "width": 1480,
+    "height": 322,
+    "sha256": "07c2572317ac0841692a9dde5972cfc3b6f07b501f1b7333983a06dd82c17c82"
+  },
+  {
+    "file": "20a_Compressor_Single_Band.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "055c5baa549777e42949166bc16d59099e1994bda0cc4e0c901e670aea778ebf"
+  },
+  {
+    "file": "20b_Compressor_Legacy.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "8dad0ee7c4985c7027154e285aa420244330578da34c0f301e62521060f07286"
+  },
+  {
+    "file": "21_Delay_and_Wet_EQ.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "93ab54064285d1a1efd709bc3613353496a21bc0c612bb0f7fb4f8dc991b6c5c"
+  },
+  {
+    "file": "21_Delay_and_Wet_EQ_Detail.png",
+    "width": 1480,
+    "height": 522,
+    "sha256": "0f99f361ff11701c12dba5d04259c5e8e15eb0b1e6e849125f4538e357d7ca3f"
+  },
+  {
+    "file": "21a_Delay_Legacy.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "b8a3c192b799b621bd2b11896dad874d6981acdad294f6ac64f4d93b0fba79f1"
+  },
+  {
+    "file": "22_Convolver.png",
+    "width": 1480,
+    "height": 339,
+    "sha256": "ce1370ec3e967b9f146d5e68576dd0a49e6885738dbbfc12c474499ed9ae1d8c"
+  },
+  {
+    "file": "22a_Convolver_Advanced.png",
+    "width": 1480,
+    "height": 339,
+    "sha256": "9244c8f4ee62f5654dd414716570301ce7683cf356a6a0a0262cd3bb0e1031f8"
+  },
+  {
+    "file": "23_Chorus.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "04298a7cd6ee7770705bc9e43476f2efcb6b164ab054b7330c6e92939aabf5a2"
+  },
+  {
+    "file": "23_Chorus_Detail.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "39a21e63609001004715f517b0eabc3cc8e2bd02cfb80259847535b5dd9bb5f9"
+  },
+  {
+    "file": "23a_Chorus_Classic.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "55c87a8ae4547a801f0da37b8c64fb2a469141de0d46a10e8bff81692baea758"
+  },
+  {
+    "file": "24_Flanger.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "1a007f06e5f74331121a6fb39cb9475d379d2de71c1f7a6ad7d022b32f95daac"
+  },
+  {
+    "file": "24_Flanger_Detail.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "29ba0a35c34431c4b8511dc0ec3bb9fd31246d4d4c2ed6e0d1b06f08c2dab326"
+  },
+  {
+    "file": "24a_Flanger_Legacy.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "a61cbe25c8bcdf5ad3719be20212aeaeeea62783b8e08c1712369a2ff0c7a075"
+  },
+  {
+    "file": "25_Phaser.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "7264262b50b2d6481d5ff7c9bc5d43e08d9d1057c16135db33afb35f9e429f4c"
+  },
+  {
+    "file": "25_Phaser_Detail.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "4c5c79a47fed4d57dc31ed79db0de72a993e7e632e1449d7b623983fdcc384b6"
+  },
+  {
+    "file": "26_Reverb_and_Wet_EQ.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "35aa8637a70c3a0c549c1f20a98299ef3cb8f24fa246525fc7ab11e6912472b9"
+  },
+  {
+    "file": "26_Reverb_and_Wet_EQ_Detail.png",
+    "width": 1480,
+    "height": 344,
+    "sha256": "bc8e11e0ff02bfbe101ebb261aad7f637eb064d4b6bc31bb4254c1963b60b308"
+  },
+  {
+    "file": "27_Distortion.png",
+    "width": 1480,
+    "height": 264,
+    "sha256": "305c5282f22e5c2896c037705197700a4cbf897fbf988112372aaddf9a3e6de1"
+  },
+  {
+    "file": "27_Distortion_Detail.png",
+    "width": 1480,
+    "height": 378,
+    "sha256": "d7341bc34c79640b3302e943efadd30680f628275176d7d1b7b85f3125563eca"
+  },
+  {
+    "file": "28_Seven_Band_EQ.png",
+    "width": 1140,
+    "height": 660,
+    "sha256": "33c99e1da0a31e493a216ca9ed463f2c6b93f361f82445eab155400d42b33422"
+  },
+  {
+    "file": "40_Amp_Envelope.png",
+    "width": 524,
+    "height": 412,
+    "sha256": "9f09b457ac3c275a95f6c0ee6eea77fd1e4c6cb6829aab43a96908f91e205ce7"
+  },
+  {
+    "file": "41_Filter_Envelope.png",
+    "width": 816,
+    "height": 412,
+    "sha256": "38d5dce4235e861c8db57d28d8b83395f03ab40e9a200c3a5887825a2a93d20e"
+  },
+  {
+    "file": "42_LFO_1.png",
+    "width": 524,
+    "height": 412,
+    "sha256": "0ea2f6466f2a1aef604773d84b359a123f2e5eb9eac20126d16e23794b9eb8c7"
+  },
+  {
+    "file": "43_LFO_2.png",
+    "width": 524,
+    "height": 412,
+    "sha256": "3229072600c41821ac1419a436545db0a7b1a097b9712a38759a81a72c2e73eb"
+  },
+  {
+    "file": "44_Sub_Oscillator.png",
+    "width": 398,
+    "height": 164,
+    "sha256": "9af9e9e26611306f505773a7c47a08dccad7703322fa78c479255c9398b2d520"
+  },
+  {
+    "file": "45_Unison_Settings.png",
+    "width": 1240,
+    "height": 470,
+    "sha256": "12d3057149cc3044abd1665251a14ac53066966ce3764e4992bc093124001209"
+  },
+  {
+    "file": "46_Envelope_Curves.png",
+    "width": 1095,
+    "height": 495,
+    "sha256": "ed869157380cfb389837067f1a1ab0ea7d236568eb149d2faceaac6f05b5e255"
+  },
+  {
+    "file": "47_Warp_Settings.png",
+    "width": 480,
+    "height": 368,
+    "sha256": "d576168dfe2fab1163857d66b11c733b1845e464af0f06aa08413f8512b73948"
+  },
+  {
+    "file": "50_Preset_Browser.png",
+    "width": 1110,
+    "height": 900,
+    "sha256": "923c78577f0f82bbba1fdfe8c9dd9245c0fc75c42c4b1e500a7a6abdc6f96caa"
+  },
+  {
+    "file": "51_Preset_Editing.png",
+    "width": 1110,
+    "height": 900,
+    "sha256": "d23bd8a0bd208151ade2818a8b0f2a547c140ced408af2a80ef53b58597890ef"
+  },
+  {
+    "file": "52_Formant_Filter.png",
+    "width": 690,
+    "height": 510,
+    "sha256": "a58aef21f8707480edc60c1470f16f2de2c14cb3a95418ae7492e60e8433783a"
+  },
+  {
+    "file": "Scale_Main_100.png",
+    "width": 1280,
+    "height": 868,
+    "sha256": "2fdc99888461b68ab583cb2cd9090c27a038c7a58317759185ccea0a17306e92"
+  },
+  {
+    "file": "Scale_Main_125.png",
+    "width": 1600,
+    "height": 1085,
+    "sha256": "bf9c983bdef6dd6865ae390a9f720db8baf0ab45fd1a43b07ce7f502f5f13320"
+  },
+  {
+    "file": "Scale_Main_150.png",
+    "width": 1920,
+    "height": 1302,
+    "sha256": "f46f54f32122e84e2c6404f56d187eb9f04772984bc1b223a121a8bb8a13eb5c"
+  },
+  {
+    "file": "Scale_Main_175.png",
+    "width": 2240,
+    "height": 1519,
+    "sha256": "b882cd4a0370763d172b328a7ab9360e93e0e1cb09424db7e5dc8178da1ed705"
+  },
+  {
+    "file": "Scale_Main_200.png",
+    "width": 2560,
+    "height": 1736,
+    "sha256": "37674ffa6b1f37d73ee5c13a6091b6b13f24a2df70042157cb7fc03fbb798e3d"
+  },
+  {
+    "file": "Size_Gate_1280.png",
+    "width": 1280,
+    "height": 868,
+    "sha256": "2fc8104cf8ac458bfd8fc5cef07c7cbcddd0301ac006ed7922501b1e08c4f950"
+  },
+  {
+    "file": "Size_Gate_960.png",
+    "width": 960,
+    "height": 651,
+    "sha256": "ce9b9f56af0ad7ecce3e7120f11c90afafab40a7d4ce292099dddc78eb86583d"
+  },
+  {
+    "file": "Size_Main_1280.png",
+    "width": 1280,
+    "height": 868,
+    "sha256": "6b482cdf660fe27f87a613ad18a469a73221ead64740d309c6c8275b0bf80ee7"
+  },
+  {
+    "file": "Size_Main_800.png",
+    "width": 800,
+    "height": 543,
+    "sha256": "ecc45d9ff232cd80a4b3eaf71052cf6b8ecda233ce27d6f6001dc1b3044a51fc"
+  },
+  {
+    "file": "Size_Main_960.png",
+    "width": 960,
+    "height": 651,
+    "sha256": "31010c6816769b3d607091f34e0378f07359fc05c59bdf03833731a3148d47d1"
+  }
+]

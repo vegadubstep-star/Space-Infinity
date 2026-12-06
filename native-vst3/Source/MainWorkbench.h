@@ -206,6 +206,8 @@ public:
     }
     ~LfoPane()override{stopTimer();}
     juce::Label hint;
+    int referenceGraphHeight=0;
+    void matchGraphHeight(int height){if(referenceGraphHeight==height)return;referenceGraphHeight=height;resized();}
     void select(int i){selected=juce::jlimit(0,2,i);setName("LFO "+juce::String(selected+1)+" editor");selector.setSelectedId(selected+1,juce::dontSendNotification);source.setButtonText("LFO "+juce::String(selected+1)+" +");source.description="INFINITY:LFO:"+juce::String(selected);source.setTooltip("Drag onto a knob or anywhere on SUB to modulate bass level. Ctrl-drag the graph also assigns this LFO. Adjust amount on the destination.");graph.selectLfo(selected);
         advancedBindings.clear();advancedButtonBindings.clear();directionBind.reset();const char* fields[]{"Phase","Delay","Rise","Smooth"};const char* toggles[]{"Mono","Triplet","Dotted","Host"};for(int n=0;n<4;++n){auto& knob=advanced[size_t(n)];const auto id=p.lfoParameterId(selected,fields[n]);knob.initialiseModulation(p,id);knob.setName("LFO "+juce::String(selected+1)+" "+fields[n]);advancedBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,knob));advancedButtonBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,p.lfoParameterId(selected,toggles[n]),advancedButtons[size_t(n)]));knob.textFromValueFunction=[n](double v){return n==0?juce::String(v*360,1)+" deg":n==3?juce::String(v,1)+" ms":timingui::duration(v);};knob.valueFromTextFunction=[n](const juce::String& text){return n==0?text.getDoubleValue()/360:n==3?text.getDoubleValue()*(text.containsIgnoreCase("ms")?1:text.trim().endsWithIgnoreCase("s")?1000:1):timingui::secondsFromText(text);};knob.updateText();}directionBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Direction"),direction);
         syncBind.reset();rateBind.reset();modeBind.reset();speedBind.reset();enabledBind.reset();
@@ -219,7 +221,7 @@ public:
         auto tools=r.removeFromBottom(23);if(full){const int w=tools.getWidth()/5;grid.setBounds(tools.removeFromLeft(w));snap.setBounds(tools.removeFromLeft(w));draw.setBounds(tools.removeFromLeft(w));routes.setBounds(tools.removeFromLeft(w));expand.setBounds(tools);}else{routes.setBounds(tools.removeFromLeft(tools.getWidth()/2).reduced(1));expand.setBounds(tools.reduced(1));}
         direction.setVisible(full);for(auto& button:advancedButtons)button.setVisible(full);for(int i=0;i<4;++i){advanced[size_t(i)].setVisible(full);advancedLabels[size_t(i)].setVisible(full);}
         if(full){auto knobs=r.removeFromBottom(75);for(int i=0;i<4;++i){auto cell=knobs.removeFromLeft(knobs.getWidth()/(4-i));advancedLabels[size_t(i)].setBounds(cell.removeFromTop(17));advanced[size_t(i)].setBounds(cell);}auto switches=r.removeFromBottom(24);direction.setBounds(switches.removeFromLeft(switches.getWidth()/3));for(int i=0;i<4;++i)advancedButtons[size_t(i)].setBounds(switches.removeFromLeft(switches.getWidth()/(4-i)));}
-        hint.setVisible(full);if(full)hint.setBounds(r.removeFromBottom(15));const int graphHeight=juce::jmin(r.getHeight(),juce::jmax(32,juce::roundToInt(r.getWidth()/1.5f)));graph.setBounds(r.withSizeKeepingCentre(r.getWidth(),graphHeight));
+        hint.setVisible(full);if(full)hint.setBounds(r.removeFromBottom(15));int graphHeight=juce::jmin(r.getHeight(),juce::jmax(32,juce::roundToInt(r.getWidth()/1.5f)));if(!full&&referenceGraphHeight>0)graphHeight=juce::jmin(graphHeight,referenceGraphHeight);graph.setBounds(r.withSizeKeepingCentre(r.getWidth(),graphHeight));
 
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff0e0f10));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}
@@ -251,7 +253,7 @@ public:
         }
         contours.onClick=[this]{showContours();};addAndMakeVisible(contours);
         if(amp){addAndMakeVisible(longEnv);addAndMakeVisible(declick);longBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"ampLong",longEnv);declickBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"declickEnabled",declick);longEnv.onStateChange=[this]{for(int i:{0,4}){knobs[size_t(i)].getProperties().set("timeDisplayScale",longEnv.getToggleState()?3.0:1.0);knobs[size_t(i)].updateText();knobs[size_t(i)].repaint();}};}
-        else{addAndMakeVisible(levelMatch);levelBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"levelMatch",levelMatch);levelMatch.setTooltip("Learns the filter tone, then reduces extra loudness as the filter opens. Does not follow delay/reverb tails or change master gain. Toggle off/on to relearn.");}startTimerHz(24);
+        else{addAndMakeVisible(levelMatch);levelBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"levelMatch",levelMatch);levelMatch.setTooltip(controlhelp::forParameter("levelMatch")+" Toggle off/on to relearn; delay and reverb tails are not followed.");}startTimerHz(24);
     }
     void resized()override{
         auto r=getLocalBounds().reduced(6);auto header=r.removeFromTop(22);const bool compact=!amp&&getHeight()<190;
@@ -284,7 +286,7 @@ public:
     void resized()override{
         auto area=juce::Rectangle<int>(0,0,toneWidth,panelHeight());const int width=(area.getWidth()-16)/3;
         amp.setBounds(area.removeFromLeft(width));area.removeFromLeft(8);
-        lfos[0]->setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[1]->setBounds(area.withWidth(width));
+        lfos[0]->setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[1]->setBounds(area.withWidth(width));for(auto& lfo:lfos)lfo->matchGraphHeight(amp.graphSize().y);
         macroArea={0,getHeight()-108,performanceWidth(),108};
         const int order[]{3,5,1,2,0,4},count=allMacros?6:4;
         for(int i=0;i<6;++i){macro[size_t(i)].setVisible(false);macroLabels[size_t(i)].setVisible(false);}

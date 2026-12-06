@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "f783aab",
+  "documented_refinements": 100,
+  "changed_response_policies": 40,
+  "contextual_help_improvements": 40,
+  "layout_and_filter_editor_refinements": 20,
+  "native_tests_passed": [
+    "SpaceInfinityChorusMelt",
+    "SpaceInfinityAcidDrive",
+    "SpaceInfinityBassVoicing",
+    "SpaceInfinityCreativeWorkflow",
+    "SpaceInfinityStudioWorkflow",
+    "SpaceInfinityAnalogueExpansion",
+    "SpaceInfinitySpaceStack",
+    "SpaceInfinitySamplerHybrid",
+    "SpaceInfinityNoiseModes",
+    "SpaceInfinitySecondPass",
+    "SpaceInfinityUsability",
+    "SpaceInfinityDualLFO",
+    "SpaceInfinitySoundUsability",
+    "SpaceInfinitySoundCharacter",
+    "SpaceInfinityOscillatorWorkflow",
+    "SpaceInfinityRhythmWorkflow",
+    "SpaceInfinityPitchTravel",
+    "SpaceInfinityModulationWorkflow",
+    "SpaceInfinityHardwareUI"
+  ],
+  "all_host_metadata_preserved": true,
+  "original_suite_dsp_helpers_preserved": 16,
+  "sound_processing_and_presets": "Unchanged; this pass improves access to and adjustment of existing sound controls.",
+  "source_sha256": {
+    "native-vst3/Source/ControlHelp.h": "1b2487c41aecbaf9d0c32cf5694f5fb3addf5a235ba5c2ba07c4368da0c36c4c",
+    "native-vst3/Source/ControlResponse.h": "d5592fece502ff9d4af3a1c2f55614e5fec811cc1dafd3330ea1fafe8b612615",
+    "native-vst3/Source/FilterDisplay.h": "a84849cf3fc7bb84a981241644e839561938532a8b7567d9add6022d0dfc54b5",
+    "native-vst3/Source/MainWorkbench.h": "4ec32130ae42e4952fddd3c5e7759e3896f5040802022590a15cfdc63c1fe67a",
+    "native-vst3/Source/PluginEditor.cpp": "e26ca4018c9d494fabb11022ac619ff90ecba6765e827bd7672ae3cae7d61c0c",
+    "native-vst3/Source/PluginEditor.h": "1409a88d922cd78ea74552984a6e239c26e0a9b0d30ea78e51c69fbc205e9a68",
+    "native-vst3/Source/PrecisionSlider.h": "b00d155d319c74592af3cc52c49c1d4d6bf2085312319d8034c7e28c7759b97e",
+    "native-vst3/Source/StudioRack.cpp": "490c2760e4e33545f761ab803b91da1d8cc9d1facc8b8f0684792557269c1d27"
+  },
+  "native_captures": 53,
+  "artifacts": {
+    "native-vst3/build-linux/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so": "4c49df213522bef39cd66c64be93a6681dee1f932c630ae094f86271b0ecc11e",
+    "native-vst3/build-linux/SpaceInfinity_artefacts/Release/Standalone/SPACE INFINITY": "1a65645f8776673e31dc976db4e46dcd65298fdd013bf80be26ddcb27d9d29dd"
+  },
+  "windows_fl_studio_verification": "Pending physical host testing.",
+  "distribution": "Held; no installer or public release delivered."
+}
