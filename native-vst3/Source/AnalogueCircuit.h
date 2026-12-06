@@ -166,7 +166,7 @@ struct AnalogueColourSettings {
     static AnalogueColourSettings voltage(float drive,float asymmetry,float memory,float coupling,double sr,float range) noexcept {
         AnalogueColourSettings s;s.active=drive>0||asymmetry>0||memory>0||coupling>0;if(!s.active)return s;
         const float vintage=std::max(0.0f,std::min(1.0f,range-1));s.gain=1+(3+5*vintage)*drive;s.bias=(.04f+.06f*vintage)*asymmetry;s.centre=std::tanh(s.bias*s.gain);s.normalisation=1/std::tanh(s.gain);
-        s.distort=drive>0||asymmetry>0;s.shapeWet=std::sqrt(std::max(drive,asymmetry));s.memory=(.08f+.10f*vintage)*memory;s.memorySlew=float(1-std::exp(-1/(sr*(.0006+.003*memory))));s.dcCoefficient=float(std::exp(-6.283185307179586*(2+(28+50*vintage)*coupling)/sr));s.wet=std::max({drive,asymmetry,memory,coupling});return s;
+        s.distort=drive>0||asymmetry>0;s.shapeWet=std::sqrt(std::max(drive,asymmetry));s.memory=(.08f+.10f*vintage)*memory;s.memorySlew=float(1-std::exp(-1/(sr*(.0006+.003*memory))));s.dcCoefficient=float(std::exp(-6.283185307179586*(2+(6+12*vintage)*coupling)/sr));s.wet=std::max({drive,asymmetry,memory,coupling});return s;
     }
 };
 struct AnalogueColour {

@@ -1,5 +1,6 @@
 #include "../Source/PluginProcessor.h"
 #include "../Source/CustomTableQuality.h"
+#include <set>
 #include <iostream>
 #include <stdexcept>
 
@@ -118,19 +119,105 @@ void scanTests(SpaceInfinityProcessor& p){
         std::cout<<"Osc "<<oscillator+1<<" WT position onset RMS "<<abrupt<<" -> "<<slewed<<"; settled difference "<<settled<<'\n';
     }
 }
+void physicalFrames(const juce::File& output){
+    juce::Array<juce::var> rows;const auto names=SpaceInfinityProcessor::oscillatorWaves();
+    for(int wave=4;wave<=9;++wave){std::set<juce::String> fingerprints;
+        for(int frame=0;frame<17;++frame){const float scan=frame/16.f;std::array<float,512> table{};double mean=0,energy=0,delta=0;float peak=0;
+            for(int n=0;n<512;++n){const float x=SpaceInfinityProcessor::oscillatorFrameSample(double(n)/512,wave,scan,0,true),old=SpaceInfinityProcessor::oscillatorFrameSample(double(n)/512,wave,scan,0,false);table[size_t(n)]=x;mean+=x/512.;energy+=double(x)*x/512;delta+=double(x-old)*(x-old)/512;peak=std::max(peak,std::abs(x));}
+            need(std::abs(mean)<1.e-5&&peak>.99f&&peak<=1.00001f&&energy>.0025,"physical frame headroom/DC/energy");need(std::sqrt(delta)>.01,"physical frame was not revised");
+            const double h1=coefficient(table,1),h2=coefficient(table,2);
+            if(wave==4||wave==5){const double duty=wave==4?.125+.1*scan:.72-.12*scan;need(std::abs(h2/h1-std::abs(std::cos(infinity::pi*duty)))<.004,"pulse duty spectrum is inaccurate");}
+            if(wave==6)need(std::abs(h2/h1-.5*std::exp(-(.06+.22*scan)))<.0002,"rounded-saw rolloff is inaccurate");
+            if(wave==7)need(h2<1.e-5,"symmetric folded sine has even harmonics");
+            if(wave==8)need(std::abs(h2/h1-(.45+.55*scan))<.0002,"double-sine harmonic balance");
+            if(wave==9){const double ratio=.375*scan/((1-.375*scan)*4/(3*infinity::pi));need(std::abs(h1/h2-ratio)<.002,"rectification spectrum is inaccurate");}
+            const auto fingerprint=juce::SHA256(table.data(),sizeof(table)).toHexString();fingerprints.insert(fingerprint);
+            auto* row=new juce::DynamicObject;row->setProperty("wave",wave);row->setProperty("name",names[wave]);row->setProperty("frame",frame);row->setProperty("scan",scan);row->setProperty("peak",peak);row->setProperty("mean",mean);row->setProperty("rms",std::sqrt(energy));row->setProperty("rms_difference_from_legacy",std::sqrt(delta));row->setProperty("sha256",fingerprint);rows.add(juce::var(row));
+        }need(fingerprints.size()==17,"revised waveform positions are duplicated");
+    }
+    need(rows.size()==102,"physical frame revision count");if(output!=juce::File{}){output.getParentDirectory().createDirectory();need(output.replaceWithText(juce::JSON::toString(juce::var(rows))),"cannot save frame revision ledger");}
+    std::cout<<"102 distinct physical waveform frames revised; duty, rolloff, folding and rectification checks passed\n";
 }
-int main(){try{juce::ScopedJuceInitialiser_GUI gui;
+double warpAlias(SpaceInfinityProcessor& p,int shape,int mode,float amount,bool quality){
+    set(p,"wave",float(shape));set(p,"osc1Warp",float(mode));set(p,"osc1WarpAmount",amount);set(p,"cleanVCO",quality?1:0);set(p,"osc1Enabled",1);set(p,"osc2Enabled",0);set(p,"osc2Wave",3);set(p,"osc2Octave",1);set(p,"mix",0);set(p,"wavetableScan",0);set(p,"osc1Width",0);set(p,"declickEnabled",1);
+    p.prepareToPlay(48000,128);double energy=0,dc=0;std::array<double,6> re{},im{};
+    constexpr int begin=14400,length=4800;
+    for(int block=0;block<150;++block){juce::AudioBuffer<float> b(2,128);juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,105,juce::uint8(110)),0);p.processBlock(b,midi);
+        for(int n=0;n<128;++n){const int i=block*128+n;if(i<begin)continue;const double x=b.getSample(0,n);need(std::isfinite(x)&&std::abs(x)<1,"warp output invalid");energy+=x*x/length;dc+=x/length;for(int h=1;h<=6;++h){const double phase=2*infinity::pi*3520*h*i/48000;re[size_t(h-1)]+=x*std::cos(phase);im[size_t(h-1)]+=x*std::sin(phase);}}}
+    double wanted=dc*dc;for(int h=0;h<6;++h)wanted+=2*(re[size_t(h)]*re[size_t(h)]+im[size_t(h)]*im[size_t(h)])/(length*length);
+    return std::max(0.,(energy-wanted)/std::max(1.e-30,energy));
+}
+void warpTests(SpaceInfinityProcessor& p){
+    int improved=0,eligible=0;double sum=0;
+    for(int shape:{0,1,2})for(int mode:{1,2,3})for(float amount:{.2f,.55f,.9f}){
+        const double raw=warpAlias(p,shape,mode,amount,false),quality=warpAlias(p,shape,mode,amount,true);
+        std::cout<<"Warp alias shape "<<shape<<" mode "<<mode<<" amount "<<amount<<": "<<raw<<" -> "<<quality<<'\n';
+        if(raw>1.e-5){++eligible;sum+=std::log(std::max(1.e-12,quality/raw));if(quality<raw)++improved;}
+    }
+    need(eligible>=6&&improved>=eligible*3/4&&std::exp(sum/eligible)<.8,"warp quality did not improve representative foldback");
+    std::cout<<"Warp checks passed: improved "<<improved<<" / "<<eligible<<" eligible; geometric ratio "<<std::exp(sum/eligible)<<'\n';
+}
+std::vector<float> flexibleScanAudio(SpaceInfinityProcessor& p,int blockSize,bool enabled,int mode){
+    for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot)p.assignFlexibleSource(source,slot,-1);set(p,"osc1Enabled",0);set(p,"osc2Enabled",1);set(p,"osc2Wave",3);set(p,"osc2Octave",0);set(p,"osc1Warp",0);set(p,"osc2Warp",0);set(p,"mix",1);set(p,"osc2WTPos",.1f);set(p,"independentWTPos",1);
+    for(auto field:{"Delay","Rise","Smooth","Phase","Host"})set(p,p.lfoParameterId(0,field),0);
+    set(p,p.lfoParameterId(0,"Enabled"),enabled?1:0);set(p,p.lfoParameterId(0,"Sync"),0);set(p,p.lfoParameterId(0,"Speed"),7);set(p,p.lfoParameterId(0,"Mode"),float(mode));set(p,p.lfoParameterId(0,"Mono"),0);
+    p.assignFlexibleSource(3,0,p.flexibleTargetIndex("osc2WTPos"));set(p,p.flexibleDepthId(3,0),.8f);
+    p.prepareToPlay(48000,blockSize);std::vector<float> result;
+    for(int offset=0;offset<19200;offset+=blockSize){const int count=std::min(blockSize,19200-offset);juce::AudioBuffer<float> audio(2,count);juce::MidiBuffer midi;if(offset==0)midi.addEvent(juce::MidiMessage::noteOn(1,69,juce::uint8(110)),0);
+        if(offset<=3840&&offset+count>3840)midi.addEvent(juce::MidiMessage::noteOn(1,76,juce::uint8(100)),3840-offset);
+        p.processBlock(audio,midi);for(int n=0;n<count;++n)result.push_back(audio.getSample(0,n));}
+    return result;
+}
+void flexibleScanTests(SpaceInfinityProcessor& p){
+    for(int mode:{0,1}){
+        const auto a=flexibleScanAudio(p,64,true,mode),b=flexibleScanAudio(p,257,true,mode),off=flexibleScanAudio(p,64,false,mode);double maximum=0,change=0;
+        for(size_t n=0;n<a.size();++n){maximum=std::max(maximum,std::abs(double(a[n])-b[n]));change+=double(a[n]-off[n])*(a[n]-off[n])/a.size();}
+        need(maximum<2.e-5,"oscillator 2 flexible WT modulation depends on block size");need(std::sqrt(change)>1.e-4,"flexible WT modulation has no sound effect");
+        std::cout<<"WT 2 flexible LFO mode "<<mode<<" block64/257 maximum error "<<maximum<<"; modulation RMS change "<<std::sqrt(change)<<'\n';
+    }for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot)p.assignFlexibleSource(source,slot,-1);
+}
+std::vector<float> tightEnvelopeAudio(SpaceInfinityProcessor& p,float inactiveSub){
+    set(p,"osc1Enabled",1);set(p,"osc2Enabled",0);set(p,"mix",0);set(p,"wave",2);set(p,"osc1Warp",0);set(p,"subEnabled",0);set(p,"subLevel",inactiveSub);set(p,"attack",0);set(p,"release",0);set(p,"ampTimed",0);set(p,"analogueUpgrade",0);set(p,"declickEnabled",1);set(p,"ampSustain",1);set(p,"wavetableScan",0);
+    p.prepareToPlay(48000,128);std::vector<float> result;
+    for(int offset=0;offset<2048;offset+=128){juce::AudioBuffer<float> b(2,128);juce::MidiBuffer midi;if(offset==0)midi.addEvent(juce::MidiMessage::noteOn(1,69,juce::uint8(110)),0);if(offset<=960&&offset+128>960)midi.addEvent(juce::MidiMessage::noteOff(1,69),960-offset);p.processBlock(b,midi);for(int n=0;n<128;++n)result.push_back(b.getSample(0,n));}
+    return result;
+}
+void tightEnvelopeTests(SpaceInfinityProcessor& p){
+    const auto a=tightEnvelopeAudio(p,0),b=tightEnvelopeAudio(p,.9f);double maximum=0,tail=0;for(size_t n=0;n<a.size();++n){maximum=std::max(maximum,std::abs(double(a[n])-b[n]));if(n>=1920)tail+=double(a[n])*a[n]/128;}
+    need(maximum<1.e-7,"disabled sub setting softens the attack");need(std::sqrt(tail)<1.e-5,"legacy zero-release envelope has an extended tail");
+    std::cout<<"Inactive sub envelope difference "<<maximum<<"; tight legacy release tail RMS "<<std::sqrt(tail)<<'\n';
+}
+void callbackTiming(SpaceInfinityProcessor& p,const juce::File& output){
+    juce::Array<juce::var> rows;
+    for(int voices:{1,4,8})for(int unison:{1,7}){
+        set(p,"source",0);set(p,"wave",6);set(p,"osc2Wave",10);set(p,"osc1Enabled",1);set(p,"osc2Enabled",1);set(p,"mix",.5f);set(p,"cleanVCO",1);set(p,"manualUnison",1);set(p,"osc1Unison",float(unison));set(p,"osc2Unison",float(unison));set(p,"ampSustain",1);set(p,"gain",.1f);
+        p.prepareToPlay(48000,128);juce::AudioBuffer<float> audio(2,128);std::vector<double> times;times.reserve(384);
+        for(int block=0;block<400;++block){juce::MidiBuffer midi;if(block==0)for(int v=0;v<voices;++v)midi.addEvent(juce::MidiMessage::noteOn(1,48+v*3,juce::uint8(90)),0);
+            const double start=juce::Time::getMillisecondCounterHiRes();p.processBlock(audio,midi);const double elapsed=juce::Time::getMillisecondCounterHiRes()-start;
+            if(block>=16)times.push_back(elapsed);
+        }
+        std::sort(times.begin(),times.end());auto* row=new juce::DynamicObject;
+        row->setProperty("voices",voices);row->setProperty("unison_per_oscillator",unison);row->setProperty("sample_rate",48000);row->setProperty("block_size",128);row->setProperty("processing_factor",4);
+        row->setProperty("median_callback_ms",times[times.size()/2]);row->setProperty("p99_callback_ms",times[size_t(times.size()*.99)]);row->setProperty("maximum_callback_ms",times.back());row->setProperty("block_budget_ms",128000./48000.);rows.add(juce::var(row));
+    }
+    output.replaceWithText(juce::JSON::toString(rows));
+    std::cout<<"Six callback timing cases recorded; platform diagnostics, not a real-time certification\n";
+}
+}
+int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;
     // Constructor must prepare shared tables before a host starts its callback.
     const auto start=juce::Time::getMillisecondCounterHiRes();auto synth=std::make_unique<SpaceInfinityProcessor>();
     const double startup=juce::Time::getMillisecondCounterHiRes()-start;
+    if(argc>2&&juce::String(argv[1])=="--timing"){callbackTiming(*synth,juce::File(argv[2]));return 0;}
     int scenarios=0,aliasCases=0;double worstRatio=0,maxLowShift=0;
     for(int wave=0;wave<52;++wave){if(wave==30)continue;
         for(float scan:{0.f,.375f,1.f}){
             // Base saw/pulse/sine keep their existing analytic/BLEP paths.
             if(wave<3&&scan==0)continue;
-            const auto raw=measure(wave,scan,false,fundamental),clean=measure(wave,scan,true,fundamental);
+            const bool physical=wave>=4&&wave<=9;
+            const auto raw=physical?measureFunction([&](double phase){return SpaceInfinityProcessor::oscillatorFrameSample(phase,wave,scan,0,true);},fundamental):measure(wave,scan,false,fundamental),clean=measure(wave,scan,true,fundamental);
             if(wave<37&&raw.alias>1.e-5){const double ratio=clean.alias/raw.alias;worstRatio=std::max(worstRatio,ratio);need(ratio<.65,"Clean VCO fails to reduce non-harmonic foldback");++aliasCases;}
-            const auto lowRaw=measure(wave,scan,false,1),lowClean=measure(wave,scan,true,1);
+            const auto lowRaw=physical?measureFunction([&](double phase){return SpaceInfinityProcessor::oscillatorFrameSample(phase,wave,scan,0,true);},1):measure(wave,scan,false,1),lowClean=measure(wave,scan,true,1);
             if(lowRaw.fundamentalAmplitude>1.e-5){const double shift=20*std::log10(lowClean.fundamentalAmplitude/lowRaw.fundamentalAmplitude);maxLowShift=std::max(maxLowShift,std::abs(shift));need(std::abs(shift)<.01,"Clean VCO weakens bass fundamental");}
             need(std::abs(clean.dc)<1.e-5,"Clean VCO introduces DC");
             for(double rate:{-.5,.5,.8})need(SpaceInfinityProcessor::oscillatorFrameSample(.31,wave,scan,rate,true)==0,"beyond-Nyquist oscillator is not muted");
@@ -140,6 +227,10 @@ int main(){try{juce::ScopedJuceInitialiser_GUI gui;
     need(aliasCases>=20,"insufficient alias comparison coverage");
     customTests(*synth);
     scanTests(*synth);
+    physicalFrames(argc>1?juce::File(argv[1]):juce::File{});
+    warpTests(*synth);
+    flexibleScanTests(*synth);
+    tightEnvelopeTests(*synth);
     std::cout<<"Waveform/scan scenarios "<<scenarios<<"; alias comparisons "<<aliasCases
              <<"; worst cleaned/raw alias-energy ratio "<<worstRatio
              <<"; max low-fundamental shift dB "<<maxLowShift

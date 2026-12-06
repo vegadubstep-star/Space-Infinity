@@ -22,8 +22,8 @@ inline bool smoothSeam(const float* data,int start,int end) noexcept {
     const float error=(data[start]-data[end])-.5f*(outgoing+incoming);
     return std::abs(error)<.00001f+.005f*(std::abs(outgoing)+std::abs(incoming));
 }
-inline std::array<float,2> loop(const float* left,const float* right,int start,int end,double& position,double fade,bool reverse) noexcept {
-    if(smoothSeam(left,start,end)&&smoothSeam(right,start,end)){
+inline std::array<float,2> loop(const float* left,const float* right,int start,int end,double& position,double fade,bool reverse,int knownSmooth=-1) noexcept {
+    if(knownSmooth>=0?knownSmooth!=0:smoothSeam(left,start,end)&&smoothSeam(right,start,end)){
         const double length=std::max(1,end-start+1);position=start+std::fmod(position-start,length);if(position<start)position+=length;
         return {cubic(left,start,end,position,true),cubic(right,start,end,position,true)};
     }

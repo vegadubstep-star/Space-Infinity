@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include "SampleRead.h"
 namespace infinity {
 constexpr double pi=3.14159265358979323846;
 struct Envelope {
@@ -19,7 +20,7 @@ struct Granulator {
     std::array<Grain,32> grains{}; double until=0;uint32_t rng=23719;
     float random() noexcept {rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return float(rng>>8)/16777215.0f;}
     std::array<float,2> next(const float* data,int start,int end,double ratio,double sr,
-        float position,float sizeMs,float density,float spray,float spread,bool reverse) noexcept {
+        float position,float sizeMs,float density,float spray,float spread,bool reverse,bool fidelity=false) noexcept {
         std::array<float,2> out{}; if(end-start<2)return out;
         if(until--<=0){
             for(auto& grain:grains)if(!grain.active){
@@ -30,17 +31,17 @@ struct Granulator {
             }
             until=sr/std::max(1.0f,density);
         }
-        const double range=end-start;
+        const double range=end-start+(fidelity?1:0);double weight=0;
         for(auto& grain:grains)if(grain.active){
             double offset=std::fmod(grain.position-start,range);if(offset<0)offset+=range;
             const double index=start+offset;const int i=int(index);
-            const float value=data[i]+float(index-i)*(data[std::min(i+1,end)]-data[i]);
-            const float window=float(.5-.5*std::cos(2*pi*grain.age/grain.length));
+            const float value=fidelity?sampleread::cubic(data,start,end,index,true):data[i]+float(index-i)*(data[std::min(i+1,end)]-data[i]);
+            const float window=float(.5-.5*std::cos(2*pi*grain.age/grain.length));weight+=window;
             out[0]+=value*window*std::sqrt((1-grain.pan)*.5f);
             out[1]+=value*window*std::sqrt((1+grain.pan)*.5f);
             grain.position+=grain.step;grain.age+=1;if(grain.age>=grain.length)grain.active=false;
         }
-        const float norm=1.0f/std::sqrt(std::max(1.0f,density*sizeMs*.001f));
+        const float norm=fidelity?float(std::sqrt(2.)/std::max(1.,weight)):1.0f/std::sqrt(std::max(1.0f,density*sizeMs*.001f));
         out[0]*=norm;out[1]*=norm;return out;
     }
 };

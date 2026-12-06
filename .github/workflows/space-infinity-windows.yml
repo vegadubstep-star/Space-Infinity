@@ -2,6 +2,10 @@ name: Space Infinity Windows build
 on:
   workflow_dispatch:
     inputs:
+      validation_only:
+        description: Run native Windows sound checks without packaging or publishing a build
+        type: boolean
+        default: false
       installer_zip_only:
         description: Package the already verified release installer into a ZIP
         type: boolean
@@ -19,8 +23,33 @@ on:
 permissions:
   contents: write
 jobs:
+  sound-validation:
+    if: ${{ inputs.validation_only }}
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native Windows test targets
+        run: .\scripts\build-windows.ps1
+      - name: Run Windows regressions and sound probes
+        run: |
+          New-Item -ItemType Directory -Force validation | Out-Null
+          & ctest --test-dir native-vst3/build -C Release --output-on-failure -j 2 2>&1 | Tee-Object validation/WINDOWS_NATIVE_TESTS.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Windows native regression failed.' }
+          & native-vst3/build/SpaceInfinityAnalogueWaveProbe_artefacts/Release/SpaceInfinityAnalogueWaveProbe.exe "$pwd/validation/FRAME-REVISIONS.json" 2>&1 | Tee-Object validation/WAVEFORM_QUALITY.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Windows waveform quality probe failed.' }
+          & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --parameter-inventory "$pwd/validation/PARAMETER_INVENTORY.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows parameter inventory failed.' }
+      - name: Save validation evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinity-windows-sound-validation
+          path: validation/
+          if-no-files-found: warn
   package:
-    if: ${{ !inputs.installer_zip_only }}
+    if: ${{ !inputs.installer_zip_only && !inputs.validation_only }}
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
@@ -71,13 +100,15 @@ jobs:
           $studioAudit = 'release/audit/STUDIO_WORKFLOW_VALIDATION.json'
           if (Test-Path -LiteralPath $studioAudit) {
             $nativeChecks = Get-Content release/audit/WINDOWS_NATIVE_TESTS.txt -Raw
-            if ($nativeChecks -notmatch '(?:0 tests failed|tests passed) out of 33\b') { throw 'Studio delivery requires all 33 Windows checks.' }
+            $testManifest = & ctest --test-dir native-vst3/build -C Release --show-only=json-v1 | ConvertFrom-Json
+            $testCount = @($testManifest.tests).Count
+            if ($testCount -lt 1 -or $nativeChecks -notmatch "(?:0 tests failed|tests passed) out of $testCount\b") { throw 'Studio delivery requires every configured Windows check.' }
             $audit = Get-Content $studioAudit -Raw | ConvertFrom-Json
             $audit.windows_preview = [pscustomobject]@{
               status = 'passed'
               source_commit = $env:GITHUB_SHA
               workflow_run_id = $env:GITHUB_RUN_ID
-              native_regressions = 33
+              native_regressions = $testCount
               test_log_sha256 = (Get-FileHash release/audit/WINDOWS_NATIVE_TESTS.txt -Algorithm SHA256).Hash.ToLowerInvariant()
             }
             $audit | ConvertTo-Json -Depth 24 | Set-Content $studioAudit -Encoding utf8
@@ -120,7 +151,7 @@ jobs:
           key: ${{ steps.native-cache.outputs.cache-primary-key }}
 
   installer-zip:
-    if: ${{ inputs.installer_zip_only }}
+    if: ${{ inputs.installer_zip_only && !inputs.validation_only }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}

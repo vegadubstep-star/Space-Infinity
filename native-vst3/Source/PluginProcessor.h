@@ -68,7 +68,7 @@ public:
     static juce::String eqId(int band,const char* field);
     static constexpr std::array<float,7> eqFrequencies{60,120,250,500,1000,3000,8000};
     static juce::StringArray oscillatorWaves(bool follow=false);
-    static float oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement=0,bool bandlimited=false);
+    static float oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement=0,bool bandlimited=false,bool forceTable=false);
     static float oscillatorSample(double phase,int wave);
     static float warpedSample(double phase,int wave,int mode,float amount,float modulator);
     static juce::StringArray filterNames(bool originalOnly=false);
@@ -248,6 +248,7 @@ private:
         AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
         VoiceCalibration calibration;
         double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,lifePhase=0,noteSeconds=0;
+        std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};
         float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
         int source = 0,sampleZone=-1,sampleLoopStart=0;
         double samplePosition = 0, sampleStep = 0;
