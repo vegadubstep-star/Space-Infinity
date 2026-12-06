@@ -53,5 +53,17 @@
     "software_100_percent": "491/491 strokes matched",
     "software_125_percent": "512/523 strokes matched",
     "only_failure": "Old fixed1000x760 assertion conflicts with1280x868 aspect constrainer afterWM_DPICHANGED; actual1000x678 is correct. Test now uses canonical1000x678, allowing1pixelOSrounding."
+  },
+  "aspect_retry": {
+    "run_id": 47680575400,
+    "source_commit": "b2701b603769fb724f10a44642291deda2bdc45f",
+    "software_capture_matches": {
+      "100": "523/523",
+      "125": "512/523",
+      "150": "516/523",
+      "200": "382/523"
+    },
+    "remaining_cause": "GDI screen-DC capture of2000px-wide window on1024px-wide CI desktop. Pixel analysis proves allcolumns1024..1999 black. Test now horizontally centres tested logo on the visible desktop.",
+    "artifact_sha256": "42a51624485162d72e5a00b4a6fbedac6b982cc0e463ae41088d7caf8243b417"
   }
 }

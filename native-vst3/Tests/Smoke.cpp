@@ -55,7 +55,12 @@ int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder
         desktop.setGlobalScaleFactor(scale);
         // WM_DPICHANGED reapplies the fixed-aspect constrainer. Use a canonical
         // logical size, allowing one pixel of OS DPI rounding after it settles.
-        editor.setSize(width,height);editor.setTopLeftPosition(desktop.getDisplays().getPrimaryDisplay()->userArea.getTopLeft());
+        editor.setSize(width,height);
+        const auto workArea=desktop.getDisplays().getPrimaryDisplay()->userArea;
+        // GDI snapshots blit the visible window DC. A 200% window is wider
+        // than the runner's 1024px desktop; keep the tested header on-screen.
+        editor.setTopLeftPosition(workArea.getX()+(workArea.getWidth()-width)/2,workArea.getY());
+        std::cout<<"Native logo capture desktop at "<<scale<<": "<<workArea.getWidth()<<"x"<<workArea.getHeight()<<" logical\n";
         auto* peer=editor.getPeer();peer->setCurrentRenderingEngine(engine);editor.toFront(false);editor.repaint();
         for(int tick=0;tick<30;++tick){MSG message;const auto deadline=juce::Time::getMillisecondCounterHiRes()+5;while(juce::Time::getMillisecondCounterHiRes()<deadline&&PeekMessageW(&message,nullptr,0,0,PM_REMOVE)){TranslateMessage(&message);DispatchMessageW(&message);}peer->performAnyPendingRepaintsNow();juce::Thread::sleep(15);}
         const auto actual=juce::createSnapshotOfNativeWindow(peer->getNativeHandle());

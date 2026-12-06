@@ -92,7 +92,7 @@
     "Tests/AnalogueWaveProbe.cpp": "1307f093fc0493f0cfe0a2b39dd960d10bb957aaa84d00a410c6637553da65e1",
     "Tests/SoundRefinementCore.cpp": "565e320c595f4a606ddb81dc0fc68efcf4a8892184928f22ed6a390c63f15b81",
     "Tests/SoundQualityAudit.cpp": "2611e509a9143b1a0e0cf172bd46549cf210c879e3dd7714fc3a07814756aa90",
-    "Tests/Smoke.cpp": "7f8d7d1271e8e72da890119481981ea9c9fcd7b2040aa816b66cae7dd9e9500c",
+    "Tests/Smoke.cpp": "c4a09bf57e3841b13bec059461abae60c2fc60017c55e9549fa02ce45436b7b0",
     "Tests/RefinementChecks.h": "c79029d6c91c94eb9975f8ae1c2b07330923f327d71f4a2b21cdbd5d9c9ed33e",
     "Tests/LogoCaptureChecks.h": "c47ab7f11d92b03b057ea726007e26c92f969e905d15bb8f9c244a38fd2fa88b",
     "CMakeLists.txt": "2b2ef1969f7dd34d4dbd5728efd2f81f9e89ea57fe86750f71093eaeb5245234"
@@ -117,7 +117,7 @@
     "LEVEL-CHANGES.json": "b2bf68ed26ebc8c6e0bde407dee97f5d5efc30702872754b692f5053f5599bd7",
     "Waveform-Quality.txt": "88e400f587e09dce278284323520ed845b52d5d49450139097809a5585daaf1a",
     "CALLBACK-TIMING.json": "e11ba649b98a00ca75e0acf5193601661180bbff661cf4796b1d0add47b8787e",
-    "README.md": "95726b4199dc736f448b1a799b4be0b8610cb91d3d8f1f1c642695541e6c8e76",
+    "README.md": "f98e299df1cc9ac08ca452768220305ffa993fe12babff30fcf8e72b327320ec",
     "Native-Windows-Initial.txt": "c5ad73ddac1a28268b6c22a7eab122c7cbffccf6b2e767a712811a76e89ba20b",
     "LEVEL-FLAG-DISPOSITIONS.json": "76f18a278bd6daf60cec98c7a076d3dbf487a2fd366d0ccdaee2c1e9fdeec55b",
     "Level-Headroom-Limits.json": "e4d3e8361bc8033466ec211f729e024657c614399e86e377468159b22e728ddf",
@@ -130,6 +130,6 @@
     "Small-Stack-Workflow.txt": "ae4b3215a0f6ab34b6ecea80b72fe39129f04d6efed9659157bfee51f80a15e6",
     "SOURCE-PARITY.json": "6a24c7e9dd33c7362a19d1cc07c656fec13e38bcedcd242a443b798d58e9e553",
     "Native-Windows-Visual-Retry.txt": "3d41c646d2ae61af51b1f43415f5c1abf880164054b6597c2f66693fd6ca1bdc",
-    "WINDOWS-VALIDATION.json": "e83d5c4445a51e6385c6178d0dcf0077dc16771ea648bb9256d698890b38434d"
+    "WINDOWS-VALIDATION.json": "c6803480e71af2de85a3a6df5f24b0c78d88e7283ccdfb4f267a98b689652b07"
   }
 }
