@@ -33,6 +33,10 @@ int runStudioWorkflowSmoke(const juce::File& previews){try{
  requireStudio(ampPane&&lfoOne&&lfoTwo,"modulation row panels missing");
  auto ampArea=editor->getLocalArea(ampPane,ampPane->getLocalBounds()),oneArea=editor->getLocalArea(lfoOne,lfoOne->getLocalBounds()),twoArea=editor->getLocalArea(lfoTwo,lfoTwo->getLocalBounds());
  requireStudio(std::abs(ampArea.getWidth()-oneArea.getWidth())<3&&std::abs(oneArea.getWidth()-twoArea.getWidth())<3&&ampArea.getY()==oneArea.getY()&&oneArea.getY()==twoArea.getY(),"modulation row lacks shared proportions");
+ auto* filterPane=findStudio(*editor,"Filter envelope editor");auto* envelopeDepth=dynamic_cast<juce::Slider*>(findStudio(*editor,"Filter AMOUNT"));
+ requireStudio(filterPane&&envelopeDepth,"filter envelope/depth missing");
+ const auto filterArea=editor->getLocalArea(filterPane,filterPane->getLocalBounds());
+ requireStudio(std::abs(filterArea.getWidth()-ampArea.getWidth())<3&&filterArea.getY()==ampArea.getY()&&filterArea.getHeight()==ampArea.getHeight(),"filter envelope is wider than the shared modulation grid");
  // Global output belongs outside the filter and retains its position on every page.
  auto* output=findStudio(*editor,"OUTPUT");auto* balance=findStudio(*editor,"A/B BALANCE");
  auto* melt=findStudio(*editor,"Oscillator melt");auto* filter=findStudio(*editor,"Main filter response");
@@ -40,7 +44,11 @@ int runStudioWorkflowSmoke(const juce::File& previews){try{
  auto* ampGraph=findStudio(*editor,"Amp envelope graph");auto* filterGraph=findStudio(*editor,"Filter envelope graph");auto* lfoGraph=findStudio(*editor,"LFO 1 curve");auto* lfoGraphTwo=findStudio(*editor,"LFO 2 curve");
  requireStudio(ampGraph&&filterGraph&&lfoGraph&&lfoGraphTwo,"main modulation graphs missing");
  requireStudio(ampGraph->getHeight()==filterGraph->getHeight()&&ampGraph->getHeight()==lfoGraph->getHeight()&&ampGraph->getHeight()==lfoGraphTwo->getHeight(),"main envelope and LFO graphs have unequal heights");
+ for(auto* graph:{ampGraph,filterGraph,lfoGraph,lfoGraphTwo})requireStudio(graph->getWidth()>=graph->getParentComponent()->getWidth()-14,"modulation graph leaves barren side margins");
  requireStudio(filter->getHeight()>=60&&filter->getHeight()<ampGraph->getHeight(),"filter response is not readable or overwhelms the envelope row");
+ const auto depthArea=editor->getLocalArea(envelopeDepth,envelopeDepth->getLocalBounds()),responseArea=editor->getLocalArea(filter,filter->getLocalBounds());
+ requireStudio(depthArea.getY()>responseArea.getBottom()&&depthArea.getBottom()<filterArea.getY()&&depthArea.getX()>=responseArea.getX()&&depthArea.getRight()<=responseArea.getRight(),"envelope depth is not grouped with filter tone controls");
+ envelopeDepth->setValue(2.25,juce::sendNotificationSync);requireStudio(std::abs(value(*p,"filterEnvAmount")-2.25f)<.001f,"relocated envelope depth lost its parameter binding");
 
  const auto outputArea=editor->getLocalArea(output,output->getLocalBounds());
  requireStudio(outputArea.getBottom()<editor->getLocalArea(filter,filter->getLocalBounds()).getY(),"master output remains inside filter controls");
@@ -49,6 +57,7 @@ int runStudioWorkflowSmoke(const juce::File& previews){try{
  editor->setVisible(true);auto* balanceHit=editor->getComponentAt(balanceArea.getCentre());requireStudio(balanceHit==balance||balance->isParentOf(balanceHit),"oscillator balance is covered by the modulation workbench");
  for(const auto* page:{"FX","GATE","MAIN"}){for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()==page){button->onClick();break;}
      requireStudio(output->isVisible()&&editor->getLocalArea(output,output->getLocalBounds())==outputArea,"master output moves or disappears across pages");}
+ for(const auto* page:{"FX","GATE","MAIN"}){for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()==page){button->onClick();break;}requireStudio(envelopeDepth->isVisible()==(juce::String(page)=="MAIN"),"relocated filter depth leaks across pages");}
  for(auto name:{"Fit interface to screen","Inspect selected parameter modulation","Compare original preset","Open Sampler Assist"})requireStudio(findStudio(*editor,name),"new workflow control missing");
  {p->dropModulation("INFINITY:LFO:0","cutoff");ModulationInspector inspector(*p,"cutoff");inspector.setLookAndFeel(&editor->getLookAndFeel());requireStudio(inspector.createComponentSnapshot(inspector.getLocalBounds()).isValid(),"modulation inspector render failed");capture(inspector,"Modulation-Inspector");}
  {SampleAssistPanel assist(*p);assist.setLookAndFeel(&editor->getLookAndFeel());for(int i=0;i<30;++i){juce::Thread::sleep(10);juce::Timer::callPendingTimersSynchronously();}capture(assist,"Sampler-Assist");}

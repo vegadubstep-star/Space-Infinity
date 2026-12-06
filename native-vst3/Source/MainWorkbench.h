@@ -213,7 +213,7 @@ public:
         syncBind.reset();rateBind.reset();modeBind.reset();speedBind.reset();enabledBind.reset();
         syncBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Sync"),sync);rateBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Bars"),rate);modeBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Mode"),mode);speedBind=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,p.lfoParameterId(selected,"Speed"),speed);enabledBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,p.lfoParameterId(selected,"Enabled"),enabled);speed.initialiseModulation(p,p.lfoParameterId(selected,"Speed"));speed.setName("LFO "+juce::String(selected+1)+" rate");speed.textFromValueFunction=[](double v){return juce::String(v,3)+" Hz";};speed.valueFromTextFunction=timingui::frequencyFromText;speed.updateText();resized();updateTiming();updateShape();repaint();
     }
-    void resized()override{auto r=getLocalBounds().reduced(5);auto top=r.removeFromTop(23);enabled.setBounds(top.removeFromRight(49));const bool compact=getWidth()<220;selector.setVisible(!compact);source.setBounds(compact?top:top.removeFromLeft(76));if(!compact)selector.setBounds(top);
+    void resized()override{auto r=getLocalBounds().reduced(6);auto top=r.removeFromTop(23);enabled.setBounds(top.removeFromRight(49));const bool compact=getWidth()<220;selector.setVisible(!compact);source.setBounds(compact?top:top.removeFromLeft(76));if(!compact)selector.setBounds(top);
         top=r.removeFromTop(24);shape.setBounds(top.removeFromLeft(top.getWidth()/2).reduced(1));mode.setBounds(top.reduced(1));
         auto foot=r.removeFromBottom(23);sync.setBounds(foot.removeFromLeft(57));rate.setBounds(foot);speed.setBounds(foot);rate.setVisible(sync.getSelectedId()==2);speed.setVisible(sync.getSelectedId()==1);
         timing.setBounds(r.removeFromBottom(19).reduced(1,0));
@@ -227,7 +227,7 @@ public:
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff0e0f10));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}
 };
 class EnvelopePane:public juce::Component,private juce::Timer {
-    SpaceInfinityProcessor& p;bool amp;std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> open;EnvelopeView graph;juce::Point<int> referenceGraphSize;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"};
+    SpaceInfinityProcessor& p;bool amp;bool amountDocked=false;std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> open;EnvelopeView graph;juce::Point<int> referenceGraphSize;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"};
     std::array<ModSlider,6> knobs;std::array<juce::Label,6> labels;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> longBind,declickBind,levelBind;
@@ -236,6 +236,10 @@ class EnvelopePane:public juce::Component,private juce::Timer {
 public:
     juce::Point<int> graphSize()const{return {graph.getWidth(),graph.getHeight()};}
     void matchGraphSize(juce::Point<int> size){if(referenceGraphSize==size)return;referenceGraphSize=size;resized();}
+    // Keep a single parameter attachment while placing depth with the filter.
+    void dockAmount(juce::Component& host){if(amp)return;amountDocked=true;host.addAndMakeVisible(labels[5]);host.addAndMakeVisible(knobs[5]);labels[5].setText("ENV DEPTH",juce::dontSendNotification);resized();}
+    void placeAmount(juce::Rectangle<int> cell){if(!amountDocked)return;labels[5].setBounds(cell.removeFromTop(10));knobs[5].setTextBoxStyle(juce::Slider::TextBoxBelow,false,64,13);knobs[5].setBounds(cell);}
+    void visibilityChanged()override{if(amountDocked){labels[5].setVisible(isVisible());knobs[5].setVisible(isVisible());}}
     EnvelopePane(SpaceInfinityProcessor& processor,bool amplitude,std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> opener={}):p(processor),amp(amplitude),open(std::move(opener)),graph(p,amp){
         setName(amp?"Amp envelope editor":"Filter envelope editor");graph.setPanelStyle(true);addAndMakeVisible(graph);
         if(amp){source.setButtonText("AMP ENV +");source.setName("Amp envelope modulation source");source.description="INFINITY:ENV:0";source.setTooltip("Drag AMP ENV onto a synth or FX knob; adjust its destination ring to set amount.");addAndMakeVisible(source);}else{title.setText("FILTER ENV",juce::dontSendNotification);title.setFont(instrument::heading(10));title.setColour(juce::Label::textColourId,HardwareTheme::activeLight());addAndMakeVisible(title);}
@@ -260,7 +264,7 @@ public:
         contours.setBounds(header.removeFromRight(compact?50:62));
         if(compact){levelMatch.setButtonText("MATCH");levelMatch.setBounds(header.removeFromRight(65));title.setBounds(header);}
         else{if(amp)source.setBounds(header.reduced(0,1));else title.setBounds(header);auto options=r.removeFromTop(24);if(amp){longEnv.setBounds(options.removeFromLeft(78));declick.setBounds(options);}else{levelMatch.setButtonText("LEVEL MATCH");levelMatch.setBounds(options.removeFromRight(108));}}
-        const int count=amp?5:6;const bool twoRows=getWidth()<(amp?215:310);const int rows=twoRows?2:1,columns=twoRows?3:count;
+        const int count=amp||amountDocked?5:6;const bool twoRows=getWidth()<(count==5?215:310);const int rows=twoRows?2:1,columns=twoRows?3:count;
         auto controls=r.removeFromBottom(rows*65);auto graphArea=r.reduced(0,2);
         if(!amp&&referenceGraphSize.x>0&&referenceGraphSize.y>0)graphArea=graphArea.withSizeKeepingCentre(juce::jmin(graphArea.getWidth(),referenceGraphSize.x),juce::jmin(graphArea.getHeight(),referenceGraphSize.y));graph.setBounds(graphArea);
         for(int i=0;i<count;++i){const int row=i/columns,col=i%columns,cells=twoRows&&row==1?count-columns:columns,width=controls.getWidth()/columns,offset=(controls.getWidth()-width*cells)/2;auto cell=juce::Rectangle<int>(controls.getX()+offset+col*width,controls.getY()+row*65,width,65);labels[size_t(i)].setFont(instrument::heading(width<45?9.f:10.f));labels[size_t(i)].setBounds(cell.removeFromTop(13));knobs[size_t(i)].setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(30,width-2),15);knobs[size_t(i)].setBounds(cell.reduced(1,0));knobs[size_t(i)].updateText();}

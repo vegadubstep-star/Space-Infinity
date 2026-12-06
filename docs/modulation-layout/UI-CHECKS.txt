@@ -1,0 +1,2 @@
+Central logo coverage fixture: 494 strokes; erased match 0; lower-half-clipped match 365
+Native hardware editor: Main/FX/Gate screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels
