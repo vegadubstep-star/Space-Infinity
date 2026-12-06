@@ -57,11 +57,11 @@
     "native-vst3/Tests/SampleReadCore.cpp": "9e672d4c723888b25b06ea9ed308e716aee38870a1efd484bfa18d44b9bea1f1",
     "native-vst3/CMakeLists.txt": "15a0a65820cbaabe6990bade3803968e9e2246bfffdbb4183679edaa912c7d51",
     "scripts/sound-quality/validate.py": "be66e4e9cc61104edb5fcaae05fa9c8550d7c3412542410700cbb07ec972a4fa",
-    "scripts/sound-quality/review.py": "9741eebca2ef15edf8f6b0b6b7a293d1c76a889c4306a209d950aea596a98945",
+    "scripts/sound-quality/review.py": "b4560106e34010f0b890a8808aaa44c3dbe920a398cbe50e52f0c938a846a203",
     "scripts/sound-quality/mix-context.py": "c26c751314e33957e7dbe55c3a173630be181e3bb208156e28fb55165dd5513b",
     "scripts/sound-quality/bake-levels.py": "d1f10fb78fb8413254024b913560ac2f15d0fb8caa66bda83879a2cc0cb449b8",
     "scripts/sound-quality/levels.py": "5b2b6bd32f6b87aa83d2aff2fd38a572680b991e67b22a52d8bb750a98dd2af6",
-    "scripts/sound-quality/plot.py": "f2b7f99bedca2315c0328023e1c3059105f415b4bdadf123d562b83c027682ec"
+    "scripts/sound-quality/plot.py": "be286249ce04ab1094e7bd82497eec7e8a5a7acb4a99bd0e9dfba433e13b197d"
   },
   "sanitizer_source_verification": {
     "date": "2026-12-06",
@@ -83,7 +83,7 @@
     "FINDINGS.json": "40dcac3ec2a151633c9e5ffad16e29632e79ec514e6dda9e96f09f218526cf8d",
     "SERUM-MANUAL-SOURCE.json": "f3e6a9253f47684c41af6c90bc4d05bf09d788886416104697a264e81e47e5a3",
     "SANITIZERS.json": "04a95ab36ecb1ab2563e26c94ec48bb5c62db2bf39ff478d119a2b02b41cadb6",
-    "SCENARIOS.csv": "14146a4becd017600ced4ab0f2ad9af75b6eb93aa139899c0afec5aaa4c4bdf6",
+    "SCENARIOS.csv": "f69b7258596564ce84bcd22ce8e988486f12b28e40bf2c0c9f893f7fb07c82b8",
     "SUMMARY.json": "6cc934275163dcd0be2dfdee791bfab4dbc76d59fbaec8b1ebd9621fc37a7cd6",
     "Level-Headroom-Limits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "MIX-CONTEXT.json": "ef09db8306672e2c45a1062222871776567ec98c7321e4f1054f7dbbacd1305c",

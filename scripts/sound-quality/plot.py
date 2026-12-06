@@ -21,3 +21,5 @@ for data,label,colour,offset in [(before,'Previous loop','#eb8f83',-.16),(after,
 axes[1].set(title='Periodic bass loop at raised octaves',ylabel='Fundamental relative to source (dB)');axes[1].set_xticks([0,1],['+1 octave, loop on','+2 octaves, loop on']);axes[1].set_ylim(-14,1);axes[1].axhline(0,color='white',alpha=.3,lw=.8);axes[1].legend(fontsize=8)
 fig.suptitle('Infinity — measured sampler improvements',fontsize=14)
 fig.savefig(a.output/'Sampler-Measurements.png',dpi=170);fig.savefig(a.output/'Sampler-Measurements.svg');plt.close(fig)
+
+svg=a.output/'Sampler-Measurements.svg';svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')

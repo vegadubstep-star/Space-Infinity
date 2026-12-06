@@ -1,5 +1,5 @@
 """Merge fresh native scenarios; flag level/similarity concerns without inventing listening approval."""
-import argparse,json,math,statistics,hashlib
+import argparse,json,math,statistics,hashlib,gzip,csv
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('folder',type=Path);p.add_argument('output',type=Path);p.add_argument('--replacements',type=Path);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
 rows=[]
@@ -30,3 +30,10 @@ for r in rows:g=groups.setdefault(r['group'],dict(cases=0,passed=0));g['cases']+
 report={'date':'2026-12-06','native_render_scenarios':500,'passed':500-len(failed),'require_investigation':len(failed),'groups':groups,'low_frequency_fidelity_max_abs_error_db':max(r['metrics']['max_source_error_db'] for r in sampler if r['metrics']['source_hz']<=100),'high_frequency_fidelity_max_abs_error_db':max(r['metrics']['max_source_error_db'] for r in sampler if r['metrics']['source_hz']>=8000),'roles':roles,'repeated_note_level_flags':fade,'bass_mono_flags':mono,'similarity_candidates':pairs,'failures':failed,'limitations':['Automated renders are not 500 human listening approvals.','LUFS comparisons apply to the fixed 48 kHz authoring phrase; they do not guarantee identical loudness in every performance.','4x reconstructed peaks are measured; all possible inter-sample peaks cannot be guaranteed.','Windows/FL Studio host testing requires that platform and is not certified by this Linux run.']}
 for file,data in [('SUMMARY.json',report),('SCENARIOS.json',rows),('SIMILARITY.json',pairs)]: (a.output/file).write_text(json.dumps(data,indent=2)+'\n')
 print('500 scenarios:',500-len(failed),'passed;',len(failed),'investigate;',len(pairs),'similarity candidates;',len(fade),'repeated-note flags;',len(mono),'bass mono flags')
+
+with gzip.GzipFile(filename=str(a.output/'SCENARIOS.json.gz'),mode='wb',mtime=0) as f:f.write((a.output/'SCENARIOS.json').read_bytes())
+fields=['id','group','name','category','lufs','rms','true_peak_4x','low_band_correlation','passed']
+with (a.output/'SCENARIOS.csv').open('w',newline='') as f:
+ w=csv.DictWriter(f,fields,lineterminator='\n');w.writeheader()
+ for r in rows:
+  m=r['metrics'];n=m.get('normal',m);w.writerow({'id':r['id'],'group':r['group'],'name':r['name'],'category':m.get('category',''),'lufs':n.get('lufs',''),'rms':n['rms'],'true_peak_4x':n['true_peak_4x'],'low_band_correlation':n['low_band_correlation'],'passed':r['passed']})
