@@ -9,7 +9,7 @@
   },
   "package_job": "skipped",
   "installer_zip_job": "skipped",
-  "status": "native_audio_workflow_and_bank_checks_passed_logo_comparison_follow_up_pending",
+  "status": "passed_affected_checks_waveforms_inventory_and_native_dpi_capture",
   "scope": "Native Windows compilation and regressions only. Actual FL Studio host validation remains separate.",
   "initial_passed": 36,
   "initial_total": 38,
@@ -22,7 +22,7 @@
   "follow_up_run_id": 47676618992,
   "follow_up_source_commit": "f3c170f85dddf9973f63f10c294d7d08506f43cc",
   "follow_up_run_url": "https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47676618992",
-  "follow_up_status": "five_of_six_passed_native_logo_pixel_alignment_under_revision",
+  "follow_up_status": "resolved_by_final_run",
   "local_qa_recheck": "Two affected tests passed; central logo fixture 494 pixels with erased match0; processor fixture sizeof2176200bytes now on heap.",
   "follow_up_passed": 5,
   "follow_up_total": 6,
@@ -65,5 +65,36 @@
     },
     "remaining_cause": "GDI screen-DC capture of2000px-wide window on1024px-wide CI desktop. Pixel analysis proves allcolumns1024..1999 black. Test now horizontally centres tested logo on the visible desktop.",
     "artifact_sha256": "42a51624485162d72e5a00b4a6fbedac6b982cc0e463ae41088d7caf8243b417"
-  }
+  },
+  "final": {
+    "run_id": 47681535259,
+    "source_commit": "049c502d7dc5413b5dd3d07938dd74fb6ac6512d",
+    "run_url": "https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47681535259",
+    "job_conclusion": "success",
+    "native_affected_passed": 6,
+    "native_affected_total": 6,
+    "fresh_full_suite_rerun": false,
+    "waveform_probe": "passed",
+    "host_parameter_records_matching_baseline": 10532,
+    "native_logo_captures_verified": 8,
+    "reference_captures": 8,
+    "native_renderers": [
+      "Software Renderer",
+      "Direct2D"
+    ],
+    "native_dpi_percent": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "artifact_id": 16001385708,
+    "artifact_sha256": "e8cb0f39c9aad26815953a2f6ed6999c3e4f045c7da46d08a3324efcd5a1aa65",
+    "package_job": "skipped",
+    "installer_zip_job": "skipped",
+    "production_source_identical_to_full_initial_engine_suite": true
+  },
+  "remaining_release_work": [
+    "Heavy4xunison CPU tuning; actual FLStudio performance/automation/recall and human audition."
+  ]
 }

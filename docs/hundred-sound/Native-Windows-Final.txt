@@ -1,0 +1,18 @@
+Internal ctest changing into directory: D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+Test project D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+    Start 22: SpaceInfinityHardwareUI
+1/6 Test #22: SpaceInfinityHardwareUI ..........   Passed   24.32 sec
+    Start 11: SpaceInfinityInstalledBank
+    Start 13: SpaceInfinityHeritageBank
+2/6 Test #13: SpaceInfinityHeritageBank ........   Passed   20.45 sec
+    Start 23: SpaceInfinityPresetManagement
+3/6 Test #23: SpaceInfinityPresetManagement ....   Passed   23.98 sec
+    Start  9: SpaceInfinityStudioWorkflow
+4/6 Test #11: SpaceInfinityInstalledBank .......   Passed   44.91 sec
+    Start 15: SpaceInfinityLushBank
+5/6 Test #15: SpaceInfinityLushBank ............   Passed    3.05 sec
+6/6 Test  #9: SpaceInfinityStudioWorkflow ......   Passed    7.34 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  76.14 sec

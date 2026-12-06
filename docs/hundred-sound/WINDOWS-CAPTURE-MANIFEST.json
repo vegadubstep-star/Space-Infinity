@@ -1,0 +1,178 @@
+[
+  {
+    "file": "Logo-Native-0-100.png",
+    "kind": "Native",
+    "engine": "Software Renderer",
+    "scale_percent": 100,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "58b4e46282f4903b3b477443ab0995dcd98d04b7bd5db064d464b32c625e90b4"
+  },
+  {
+    "file": "Logo-Native-0-125.png",
+    "kind": "Native",
+    "engine": "Software Renderer",
+    "scale_percent": 125,
+    "size": [
+      1250,
+      848
+    ],
+    "sha256": "0a80d3e14da04bb164baebc2faa7fff75c49205c3318f75cdf7666f3802529ac"
+  },
+  {
+    "file": "Logo-Native-0-150.png",
+    "kind": "Native",
+    "engine": "Software Renderer",
+    "scale_percent": 150,
+    "size": [
+      1500,
+      1017
+    ],
+    "sha256": "f31bf1a496600149bffcd6d03a499a73e0c2181b489ddceb84dc57b17a22609b"
+  },
+  {
+    "file": "Logo-Native-0-200.png",
+    "kind": "Native",
+    "engine": "Software Renderer",
+    "scale_percent": 200,
+    "size": [
+      2000,
+      1356
+    ],
+    "sha256": "a27791a18ccaa255f483e61fa29cc3e36ad793e2e03f5bc84623bf5a3c08e4f4"
+  },
+  {
+    "file": "Logo-Native-1-100.png",
+    "kind": "Native",
+    "engine": "Direct2D",
+    "scale_percent": 100,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "12d4790f965a519aea99763960ab3be5741cb1364777df7a6dd6b7b416fdc344"
+  },
+  {
+    "file": "Logo-Native-1-125.png",
+    "kind": "Native",
+    "engine": "Direct2D",
+    "scale_percent": 125,
+    "size": [
+      1250,
+      848
+    ],
+    "sha256": "eac6de81f2c1ad4a20291934e229a0e3e0d3f574146382fe4088d01a740ec78e"
+  },
+  {
+    "file": "Logo-Native-1-150.png",
+    "kind": "Native",
+    "engine": "Direct2D",
+    "scale_percent": 150,
+    "size": [
+      1500,
+      1017
+    ],
+    "sha256": "9655d29179a766274e5f1383799f8f73fc9783b640f3907b41db518f9d21310d"
+  },
+  {
+    "file": "Logo-Native-1-200.png",
+    "kind": "Native",
+    "engine": "Direct2D",
+    "scale_percent": 200,
+    "size": [
+      2000,
+      1356
+    ],
+    "sha256": "6694828ef82ed50916958c38da4fae952fed96db5cf0eb7025e89f1def671e69"
+  },
+  {
+    "file": "Logo-Reference-0-100.png",
+    "kind": "Reference",
+    "engine": "Software Renderer",
+    "scale_percent": 100,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "e2162d39b8b8820547cfd6fb004516177045d398df482b4e037e29536b9e4565"
+  },
+  {
+    "file": "Logo-Reference-0-125.png",
+    "kind": "Reference",
+    "engine": "Software Renderer",
+    "scale_percent": 125,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "33a1ca9a0423d0516739a512cb5a9c0ab6f5725ab065b837227cd819a5cf7195"
+  },
+  {
+    "file": "Logo-Reference-0-150.png",
+    "kind": "Reference",
+    "engine": "Software Renderer",
+    "scale_percent": 150,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "5699b369773a5cb0ddb7d94d9f820dc7a115342ec18413712937d52fb624a4cb"
+  },
+  {
+    "file": "Logo-Reference-0-200.png",
+    "kind": "Reference",
+    "engine": "Software Renderer",
+    "scale_percent": 200,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "0fc7b5be4a61ac380d0cd053fb138bacaea8e7f2c3b4d524c2842b80defe86ab"
+  },
+  {
+    "file": "Logo-Reference-1-100.png",
+    "kind": "Reference",
+    "engine": "Direct2D",
+    "scale_percent": 100,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "561f672f14252d56d64d3dd17f2b51ff59b3cfe04e391e3b28330ad10e109b41"
+  },
+  {
+    "file": "Logo-Reference-1-125.png",
+    "kind": "Reference",
+    "engine": "Direct2D",
+    "scale_percent": 125,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "1fa0eef255ec873df92664d4d9828e7a35da0063c00a754272bd4de5bd40f736"
+  },
+  {
+    "file": "Logo-Reference-1-150.png",
+    "kind": "Reference",
+    "engine": "Direct2D",
+    "scale_percent": 150,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "08206275e7f496e2fd8bd5396cde31c1dae5287ebc30b47dae6777da79505ee4"
+  },
+  {
+    "file": "Logo-Reference-1-200.png",
+    "kind": "Reference",
+    "engine": "Direct2D",
+    "scale_percent": 200,
+    "size": [
+      1000,
+      678
+    ],
+    "sha256": "5af312ac7e92009a0d54b119893627d325c2dc1f3d95bf762f1190c813ee5d87"
+  }
+]

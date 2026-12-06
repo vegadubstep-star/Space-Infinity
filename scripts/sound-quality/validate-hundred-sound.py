@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 from pathlib import Path
 
 p = argparse.ArgumentParser()
@@ -72,6 +73,26 @@ assert len(win) == len(base)
 for x, y in zip(base, win):
     for key in ('id', 'name', 'type', 'minimum', 'maximum', 'host_default', 'init_value', 'choices'):
         assert x.get(key) == y.get(key), ('Windows', y['id'], key)
+windows_report = read(out / 'WINDOWS-VALIDATION.json')
+final_windows = windows_report['final']
+assert final_windows['job_conclusion'] == 'success'
+assert final_windows['native_affected_passed'] == final_windows['native_affected_total'] == 6
+assert final_windows['package_job'] == final_windows['installer_zip_job'] == 'skipped'
+assert final_windows['production_source_identical_to_full_initial_engine_suite']
+subprocess.run(['git', 'diff', '--exit-code', '064ff0f', '--', 'native-vst3/Source'],
+               cwd=root, check=True, stdout=subprocess.DEVNULL)
+windows_log = (out / 'Native-Windows-Final.txt').read_text()
+assert '100% tests passed' in windows_log and 'out of 6' in windows_log
+captures = read(out / 'WINDOWS-CAPTURE-MANIFEST.json')
+assert len(captures) == len({c['file'] for c in captures}) == 16
+for kind in ('Native', 'Reference'):
+    selected = [c for c in captures if c['kind'] == kind]
+    assert {(c['engine'], c['scale_percent']) for c in selected} == {
+        (engine, scale) for engine in ('Software Renderer', 'Direct2D') for scale in (100, 125, 150, 200)}
+    for c in selected:
+        factor = c['scale_percent'] / 100 if kind == 'Native' else 1
+        assert abs(c['size'][0] - 1000 * factor) <= 2
+        assert abs(c['size'][1] - 678 * factor) <= 2
 probe = (out / 'Waveform-Quality.txt').read_text()
 assert 'Warp checks passed: improved 25 / 26 eligible' in probe
 assert 'Waveform/scan scenarios 150; alias comparisons 42;' in probe
@@ -109,6 +130,9 @@ report = {
     'static_preset_level_corrections': len(plan), 'gain_follow_up_regressions': gain_tests,
     'test_harness_follow_up_regressions': qa_tests,
     'windows_host_parameter_records_preserved': len(win),
+    'windows_affected_follow_up_passed': 6, 'windows_final_run_id': final_windows['run_id'],
+    'windows_full_suite_follow_up_scope': 'Initial36/38 plus final6/6 affected checks; no fresh full-suite claim.',
+    'windows_native_logo_captures': final_windows['native_logo_captures_verified'],
     'original_suite_dsp_hashes_preserved': len(fx),
     'maximum_measured_true_peak_4x': peak, 'maximum_measured_dbtp_4x': 20 * math.log10(peak),
     'freshness': 'All 500 scenarios rendered using this pass; changed preset gains require replacement renders.',
