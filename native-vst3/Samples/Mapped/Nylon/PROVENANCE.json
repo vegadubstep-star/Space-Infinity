@@ -1,0 +1,202 @@
+{
+  "instrument": "Infinity Nylon Guitar",
+  "source": "https://freepats.zenvoid.org/Guitar/acoustic-guitar.html",
+  "source_version": "2019-06-18",
+  "creator": "roberto@zenvoid.org / FreePats",
+  "license": "CC0-1.0",
+  "changes": "WAV recordings unchanged. Filenames renamed for Infinity; original key mappings and release retained. No ROM content or track recordings.",
+  "files": [
+    {
+      "file": "Infinity_Nylon_01.wav",
+      "sha256": "ddf726f93811ee23babfbfc248f8188c292f9c62d056faca05a0392c621db5da"
+    },
+    {
+      "file": "Infinity_Nylon_02.wav",
+      "sha256": "844071e2067cb915f14c7844b820a708834678910fa4f02b839bdfdd7f3a8d77"
+    },
+    {
+      "file": "Infinity_Nylon_03.wav",
+      "sha256": "c61f9a23baccce2dbe7c52f8390c9b5a7b8cb3e17e74f6695df5b88bea4ad4b0"
+    },
+    {
+      "file": "Infinity_Nylon_04.wav",
+      "sha256": "c6669c8d12f6e828f37df9ab6bbc4bd155c26a94383b564556ee2fef020e6d04"
+    },
+    {
+      "file": "Infinity_Nylon_05.wav",
+      "sha256": "e076472f52a4da0b1dbb672649c3a3f9919174e14f31a359aebfd559d4195c17"
+    },
+    {
+      "file": "Infinity_Nylon_06.wav",
+      "sha256": "ff911e7712198dcaf3677f19ec6c11e8522b9dfe42e5e9151c9ff32c4f413541"
+    },
+    {
+      "file": "Infinity_Nylon_07.wav",
+      "sha256": "978cd852a9e3e4ae658fed42f77ca7c5b9225e8efadd5d1b9ce4b18bbf7449b5"
+    },
+    {
+      "file": "Infinity_Nylon_08.wav",
+      "sha256": "6cb6ebcb818ccb5d6e72467d05c9fe82f4bd89cdfe21280e3ae65d224b52788e"
+    },
+    {
+      "file": "Infinity_Nylon_09.wav",
+      "sha256": "4ed852bdaa965ef7eaf319fcc656f754f090043e9004ea47dd2fd4180f2a8f69"
+    },
+    {
+      "file": "Infinity_Nylon_10.wav",
+      "sha256": "22a7c914051a82b2a461f998bcefccb9868e67887af036270664c370913732a0"
+    },
+    {
+      "file": "Infinity_Nylon_11.wav",
+      "sha256": "81131f7e292a74893641777f5fe754873466e8e44a030dc57fd631c749ce8c2c"
+    },
+    {
+      "file": "Infinity_Nylon_12.wav",
+      "sha256": "06114b39af585030ba24c90a0cf213973e88c823fda2fc8ba976ddb74cf6aacc"
+    },
+    {
+      "file": "Infinity_Nylon_13.wav",
+      "sha256": "1ed5725737f894444461e8778340c223e5ff1e0578ca08cd823582949d628db7"
+    },
+    {
+      "file": "Infinity_Nylon_14.wav",
+      "sha256": "aa5fa8000f0714a6e201617551add81f771af07eaf2340a3c68d12bbd388ed86"
+    },
+    {
+      "file": "Infinity_Nylon_15.wav",
+      "sha256": "d7b5d1f1bf9a1852859376a4e2ed462d5339b9128f8c682a3eed7661dea41c65"
+    },
+    {
+      "file": "Infinity_Nylon_16.wav",
+      "sha256": "ad05903b63e490bacbd8f90d2ee4c3e763bf5675840ceef7374616c51421139a"
+    },
+    {
+      "file": "Infinity_Nylon_17.wav",
+      "sha256": "3b84c5f8d76f61b242e812c86bd0a876b065a8ff576a0769801bb2f690bff90b"
+    },
+    {
+      "file": "Infinity_Nylon_18.wav",
+      "sha256": "e5fa4e9722a5042aa89b60bcdbb0756aaf8396ffdb18589d3a4368400cc09ee7"
+    },
+    {
+      "file": "Infinity_Nylon_19.wav",
+      "sha256": "c89e24f62497a67a5d8223a1b1af7eea20b47639c29a4b5a3536d5d88de89cf8"
+    },
+    {
+      "file": "Infinity_Nylon_20.wav",
+      "sha256": "c2d1a00e90a4ce14756a45836be5a9f4bb379c4ac72f6a124f4227426e9e1541"
+    },
+    {
+      "file": "Infinity_Nylon_21.wav",
+      "sha256": "b26c8dcd839bf926d131a7276f35947794a6e4c28b469bbaa0fdaedc259fab69"
+    },
+    {
+      "file": "Infinity_Nylon_22.wav",
+      "sha256": "a44a5f172bbd11dec66d4ac57b67ddbdecc0328883a9114fd0b676868f09d671"
+    },
+    {
+      "file": "Infinity_Nylon_23.wav",
+      "sha256": "64b0721878e1affa39f7c03382d1a95caa14316fa691dc499968d4a8d34ead78"
+    },
+    {
+      "file": "Infinity_Nylon_24.wav",
+      "sha256": "7e2c073fa60c7732024b07979286a7956ba7bbfd12c9a07ee032f3014073bdbb"
+    },
+    {
+      "file": "Infinity_Nylon_25.wav",
+      "sha256": "b37fb9279079aa3334cd217bb4e0eba8e2618219c9cd646c793fab685a4bed46"
+    },
+    {
+      "file": "Infinity_Nylon_26.wav",
+      "sha256": "b2b3dfdd7a2c883a97653be084e3237cacc716267b7c73eb18e2b8daa9b8a811"
+    },
+    {
+      "file": "Infinity_Nylon_27.wav",
+      "sha256": "7301c859f712429a36baf56c37bc7f7808f2a913ae22e033c45938aede13c5f0"
+    },
+    {
+      "file": "Infinity_Nylon_28.wav",
+      "sha256": "251b7e827972bf3406e204ae158d1f7db8b9ea8ba503373438234bd0d02e4c80"
+    },
+    {
+      "file": "Infinity_Nylon_29.wav",
+      "sha256": "b58da5a2a380a2facf051c71b8178711a676d6b8b1021e0ffc3691841fe34e3a"
+    },
+    {
+      "file": "Infinity_Nylon_30.wav",
+      "sha256": "ef6f34ad82b29469a535b38573ff478159cdf0abcf5ad354173304b3e014daad"
+    },
+    {
+      "file": "Infinity_Nylon_31.wav",
+      "sha256": "5809556edc5a2de5bd0fbd5ec5985ea21f47805d1328a88ec3bb53104badca72"
+    },
+    {
+      "file": "Infinity_Nylon_32.wav",
+      "sha256": "b1d36a1cc9863eed45bef4b7027c9b651ba8284dd7b325cba998fdb17638d02b"
+    },
+    {
+      "file": "Infinity_Nylon_33.wav",
+      "sha256": "4347049a573a20e970c05913d7fce065adfd5365eaa651156004550e8ef5d175"
+    },
+    {
+      "file": "Infinity_Nylon_34.wav",
+      "sha256": "743ee18e7f01b14e270698681ae1837506a7a1ef3d0f160c30dacadcf5786d60"
+    },
+    {
+      "file": "Infinity_Nylon_35.wav",
+      "sha256": "71c6336d7fee2f24f00b4b9b9bbe6de2c77daeb6ff5d1d87813aa93e0973a873"
+    },
+    {
+      "file": "Infinity_Nylon_36.wav",
+      "sha256": "d3b547c93fa6711647eaf921ec06f05171103f6ef04af3db2d52289a37e36764"
+    },
+    {
+      "file": "Infinity_Nylon_37.wav",
+      "sha256": "586b35854d1a75ce32c8dd0faae5affd4b7d8e22b32276188b3c46ce3db1feab"
+    },
+    {
+      "file": "Infinity_Nylon_38.wav",
+      "sha256": "1380dff1a61f6364c8971a39b11e734a98c4358492307febaa9341fb114bfb28"
+    },
+    {
+      "file": "Infinity_Nylon_39.wav",
+      "sha256": "012aef2b8ad3999aa472d57482047f90aea09ff8fb82cf1d4773a58e94152b6a"
+    },
+    {
+      "file": "Infinity_Nylon_40.wav",
+      "sha256": "1eaf4b6548d96781caf3b26a3a1a569ca097d3bbdfbc8e6fc58ffe15f3febd56"
+    },
+    {
+      "file": "Infinity_Nylon_41.wav",
+      "sha256": "84f1e8db070649fbc2abcd525612b5bb49c8371ba196a421a70efec7a5518e61"
+    },
+    {
+      "file": "Infinity_Nylon_42.wav",
+      "sha256": "3da6b8bc2bd4d56253937de6c68f8a4e985563b95e23f82a9b7efec69374131a"
+    },
+    {
+      "file": "Infinity_Nylon_43.wav",
+      "sha256": "5612e7b0f421da28e673e7a02169777418dccb805d494e83ffda4dbbd3504fbc"
+    },
+    {
+      "file": "Infinity_Nylon_44.wav",
+      "sha256": "08704c9c1bdaecdb16d1b7b33586508d96f7ed523e0c28247af566bdaeb4fd04"
+    },
+    {
+      "file": "Infinity_Nylon_45.wav",
+      "sha256": "39d1cc6d041796e2bdb57f973b9f6bf80c6b19bd296ae99a6202065896677190"
+    },
+    {
+      "file": "Infinity_Nylon_46.wav",
+      "sha256": "88ac184123e4fd187ccceda8e66f8137005313802cc09f594a7ecbfda7dc465d"
+    },
+    {
+      "file": "Infinity_Nylon_47.wav",
+      "sha256": "9ef813bc3570c8042f06598df755ffa8ee049206e3dd14588c27b05557a49748"
+    },
+    {
+      "file": "Infinity_Nylon_48.wav",
+      "sha256": "a297c63a94eb823a2f7515b20c36c1760990cb33c699d3fe2d0b3b7da0135007"
+    }
+  ]
+}

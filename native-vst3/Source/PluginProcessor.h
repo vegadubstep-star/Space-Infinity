@@ -6,6 +6,7 @@
 #include "CharacterFilters.h"
 #include "SampleBlend.h"
 #include "SampleAssist.h"
+#include "SampleMap.h"
 #include "TranceArp.h"
 #include <unordered_map>
 #include "OscillatorMelt.h"
@@ -101,6 +102,7 @@ public:
     float lfoDisplayPhase(int index) const noexcept {return displayedLfoPhase[size_t(index)].load();}
     static juce::String motionPointId(int index);
     juce::Result importSample(const juce::File&,bool cleanStart=false);
+    int importedSampleRegions()const {const juce::SpinLock::ScopedLockType lock(sampleLock);return int(importedRegions.size());}
     sampleassist::Suggestion analyseSample();
     bool applySampleSuggestion(const sampleassist::Suggestion&,bool root,bool loop);
     void auditionOriginalSample(bool on){sampleOriginal.store(on&&state.getRawParameterValue("source")->load()>0);}
@@ -234,6 +236,7 @@ private:
     struct Sample {
         std::shared_ptr<juce::AudioBuffer<float>> audio=std::make_shared<juce::AudioBuffer<float>>();
         double sampleRate = 0;
+        int embeddedRoot=-1;
         SampleView view;
         std::shared_ptr<const WaveformOverview> overview;
     };
@@ -241,15 +244,24 @@ private:
     Sample choirAh, choirOoh, importedSample;
     std::array<Sample,16> extraSamples;
     std::array<Sample,factorySampleZones.size()> factorySamples;
+    struct MappedAsset {Sample sample;juce::MemoryBlock bytes;};
+    std::vector<MappedAsset> importedAssets;
+    std::vector<infinity::samplemap::Region> importedRegions;
+    juce::Result readSampleMap(const juce::File&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
+    juce::Result restoreSampleMap(const juce::XmlElement&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
+    void saveSampleMap(juce::XmlElement&)const;
+    struct Voice;
+    void updateSampleVoice(Voice&);
     int factoryZoneForSource(int source,int note,float velocity)const;
     int rootForSource(int source,int zone,int importedRoot)const;
     const Sample& sampleForSource(int source,int zone=-1) const {
+        if(userSample(source)&&!importedRegions.empty()){const int selected=zone>=0?zone:juce::jmax(0,infinity::samplemap::select(importedRegions,60,.7f));if(selected<int(importedRegions.size()))return importedAssets[size_t(importedRegions[size_t(selected)].asset)].sample;}
         if(source>=21){const int selected=zone>=0?zone:factoryZoneForSource(source,60,.7f);if(selected>=0&&selected<int(factorySamples.size()))return factorySamples[size_t(selected)];}
         return source==1?choirAh:source==2?choirOoh:source>=5&&source<21?extraSamples[size_t(source-5)]:importedSample;
     }
     static bool userSample(int source) noexcept {return source==3||source==4;}
     juce::MemoryBlock importedBytes;
-    juce::SpinLock sampleLock;
+    mutable juce::SpinLock sampleLock;
     unsigned sampleRevision = 0;
     struct Voice {
         infinity::Granulator granular,granularRight;
@@ -265,6 +277,7 @@ private:
         double glideStart=0,glideProgress=1;
         int sampleStart = 0, sampleEnd = 0;
         bool sampleLoop = false,sampleFinished=false;
+        int mappedLoopEnd=0;float mappedGain=1,mappedPan=0;
         float stereoSide=0.0f, noiseMemory=0.0f;
         float releaseStart=-1.0f;
         double dcInput[2]{},dcOutput[2]{};

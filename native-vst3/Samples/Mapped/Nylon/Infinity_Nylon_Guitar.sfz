@@ -1,0 +1,168 @@
+//+ Name: Spanish classical guitar
+//+ Date: 2019-06-18
+//+ URL: http://freepats.zenvoid.org/Guitar/acoustic-guitar.html
+
+<global>
+ //+ Instrument: Classical guitar
+ ampeg_release=1.5
+
+<group>
+ loop_mode=no_loop
+<region>
+ lokey=29 hikey=31
+ pitch_keycenter=31
+ sample=Infinity_Nylon_01.wav
+<region>
+ key=32
+ sample=Infinity_Nylon_02.wav
+<region>
+ key=33
+ sample=Infinity_Nylon_03.wav
+<region>
+ key=34
+ sample=Infinity_Nylon_04.wav
+<region>
+ key=35
+ sample=Infinity_Nylon_05.wav
+<region>
+ key=36
+ sample=Infinity_Nylon_06.wav
+<region>
+ key=37
+ sample=Infinity_Nylon_07.wav
+<region>
+ key=38
+ sample=Infinity_Nylon_08.wav
+<region>
+ key=39
+ sample=Infinity_Nylon_09.wav
+<region>
+ key=40
+ sample=Infinity_Nylon_10.wav
+<region>
+ key=41
+ sample=Infinity_Nylon_11.wav
+<region>
+ lokey=42
+ hikey=43
+ pitch_keycenter=43
+ sample=Infinity_Nylon_12.wav
+<region>
+ lokey=44
+ hikey=45
+ pitch_keycenter=45
+ sample=Infinity_Nylon_13.wav
+<region>
+ lokey=46
+ hikey=47
+ pitch_keycenter=47
+ sample=Infinity_Nylon_14.wav
+<region>
+ key=48
+ sample=Infinity_Nylon_15.wav
+<region>
+ lokey=49
+ hikey=50
+ pitch_keycenter=50
+ sample=Infinity_Nylon_16.wav
+<region>
+ lokey=51
+ hikey=52
+ pitch_keycenter=52
+ sample=Infinity_Nylon_17.wav
+<region>
+ key=53
+ sample=Infinity_Nylon_18.wav
+<region>
+ key=54
+ sample=Infinity_Nylon_19.wav
+<region>
+ key=55
+ sample=Infinity_Nylon_20.wav
+<region>
+ key=56
+ sample=Infinity_Nylon_21.wav
+<region>
+ key=57
+ sample=Infinity_Nylon_22.wav
+<region>
+ key=58
+ sample=Infinity_Nylon_23.wav
+<region>
+ key=59
+ sample=Infinity_Nylon_24.wav
+<region>
+ key=60
+ sample=Infinity_Nylon_25.wav
+<region>
+ key=61
+ sample=Infinity_Nylon_26.wav
+<region>
+ key=62
+ sample=Infinity_Nylon_27.wav
+<region>
+ key=63
+ sample=Infinity_Nylon_28.wav
+<region>
+ key=64
+ sample=Infinity_Nylon_29.wav
+<region>
+ key=65
+ sample=Infinity_Nylon_30.wav
+<region>
+ key=66
+ sample=Infinity_Nylon_31.wav
+<region>
+ key=67
+ sample=Infinity_Nylon_32.wav
+<region>
+ lokey=68
+ hikey=69
+ pitch_keycenter=69
+ sample=Infinity_Nylon_33.wav
+<region>
+ key=70
+ sample=Infinity_Nylon_34.wav
+<region>
+ key=71
+ sample=Infinity_Nylon_35.wav
+<region>
+ key=72
+ sample=Infinity_Nylon_36.wav
+<region>
+ key=73
+ sample=Infinity_Nylon_37.wav
+<region>
+ key=74
+ sample=Infinity_Nylon_38.wav
+<region>
+ key=75
+ sample=Infinity_Nylon_39.wav
+<region>
+ key=76
+ sample=Infinity_Nylon_40.wav
+<region>
+ key=77
+ sample=Infinity_Nylon_41.wav
+<region>
+ key=78
+ sample=Infinity_Nylon_42.wav
+<region>
+ key=79
+ sample=Infinity_Nylon_43.wav
+<region>
+ key=80
+ sample=Infinity_Nylon_44.wav
+<region>
+ key=81
+ sample=Infinity_Nylon_45.wav
+<region>
+ key=82
+ sample=Infinity_Nylon_46.wav
+<region>
+ key=83
+ sample=Infinity_Nylon_47.wav
+<region>
+ lokey=84 hikey=88
+ pitch_keycenter=84
+ sample=Infinity_Nylon_48.wav

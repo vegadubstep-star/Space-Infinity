@@ -328,19 +328,19 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     sampleGainKnob.initialiseModulation(processor,"sampleGain");sampleGainKnob.setName("Sample gain");sampleGainKnob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);sampleGainKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,62,16);sampleGainKnob.setDoubleClickReturnValue(true,0);addAndMakeVisible(sampleGainKnob);sampleGainBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"sampleGain",sampleGainKnob);sampleGainKnob.textFromValueFunction=[](double value){return juce::String(value,1)+" dB";};sampleGainKnob.updateText();sampleGainLabel.setText("SAMPLE GAIN",juce::dontSendNotification);sampleGainLabel.setFont(instrument::body(9));sampleGainLabel.setJustificationType(juce::Justification::centred);addAndMakeVisible(sampleGainLabel);
     sampleRoot.initialiseModulation(processor,"sampleRoot");sampleRoot.setSliderStyle(juce::Slider::IncDecButtons);
     sampleRoot.setTextBoxStyle(juce::Slider::TextBoxLeft,false,68,24);
-    sampleRoot.setTooltip("Root MIDI note for imported WAV");
+    sampleRoot.setTooltip("Root MIDI note for a single WAV. For an SFZ instrument, 60 keeps its mapped roots; changing this transposes the whole map.");
     addAndMakeVisible(sampleRoot);
     rootAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"sampleRoot",sampleRoot);
     addAndMakeVisible(importButton);
     importButton.onClick=[this]{
-        sampleChooser=std::make_unique<juce::FileChooser>("Choose an audio sample",juce::File{},"*.wav");
+        sampleChooser=std::make_unique<juce::FileChooser>("Choose a WAV sample or SFZ instrument",juce::File{},"*.wav;*.sfz");
         const juce::Component::SafePointer<SpaceInfinityEditor> editor(this);
         sampleChooser->launchAsync(juce::FileBrowserComponent::openMode|juce::FileBrowserComponent::canSelectFiles,
             [editor](const juce::FileChooser& chooser){
                 if(editor==nullptr||chooser.getResult()==juce::File{})return;
                 const auto result=editor->processor.importSample(chooser.getResult(),true);
                 if(result.failed())juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Sample import",result.getErrorMessage());
-                else editor->importButton.setTooltip(chooser.getResult().getFileName());
+                else editor->importButton.setTooltip(chooser.getResult().getFileName()+(editor->processor.importedSampleRegions()>0?" · "+juce::String(editor->processor.importedSampleRegions())+" mapped regions":""));
             });
     };
     auto bindChoice=[this](juce::ComboBox& box,const char* id,const juce::StringArray& labels){
@@ -720,6 +720,8 @@ void SpaceInfinityEditor::refreshPresetMenu(){
     if(index>=0)presets.setSelectedId(index+1,juce::dontSendNotification);else if(processor.state.state.getProperty("presetDisplayName").toString().isNotEmpty())presets.setText(processor.state.state.getProperty("presetDisplayName").toString(),juce::dontSendNotification);
 }
 void SpaceInfinityEditor::updateSourceControls(){
+    const bool mapped=processor.importedSampleRegions()>0;
+    source.changeItemText(4,mapped?"Mapped instrument":"Imported WAV");source.changeItemText(5,mapped?"Granular instrument":"Granular WAV");
     sampleAssistButton.setVisible(!fxPage&&processor.state.getRawParameterValue("source")->load()>0);
     for(auto* c:std::array<juce::Component*,5>{&noiseHeader,&noiseLevelLabel,&noiseType,&noiseMode,&noiseLevel}){c->setVisible(!fxPage&&inlineFilterSources);if(!fxPage&&inlineFilterSources)c->toFront(false);}
     noiseOpen.setVisible(!fxPage&&!inlineFilterSources);subOpen.setVisible(!fxPage&&!inlineFilterSources);

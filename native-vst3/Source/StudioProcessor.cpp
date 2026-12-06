@@ -225,7 +225,7 @@ sampleassist::Suggestion SpaceInfinityProcessor::analyseSample(){
     auto result=sampleassist::analyse(*audio,rate,onset);result.revision=revision;result.source=source;return result;
 }
 bool SpaceInfinityProcessor::applySampleSuggestion(const sampleassist::Suggestion& s,bool root,bool loop){
-    {const juce::SpinLock::ScopedLockType lock(sampleLock);if(s.revision!=sampleRevision||s.source!=int(state.getRawParameterValue("source")->load()))return false;}
+    {const juce::SpinLock::ScopedLockType lock(sampleLock);if(s.revision!=sampleRevision||s.source!=int(state.getRawParameterValue("source")->load())||(userSample(s.source)&&!importedRegions.empty()))return false;}
     const auto set=[this](const char* id,float value){auto* p=state.getParameter(id);p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(value));p->endChangeGesture();};
     if(root&&s.note>=0&&s.confidence>=.8f)set("sampleRoot",float(s.note));
     if(loop&&s.loop){set("sampleStart",s.start);set("sampleEnd",s.end);set("sampleLoopFade",s.fadeMs);set("sampleLoop",1);}
