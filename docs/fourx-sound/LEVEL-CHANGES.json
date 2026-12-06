@@ -1,0 +1,1502 @@
+[
+  {
+    "key": "F1001",
+    "name": "Tunnel Knock",
+    "lufs_change": -0.0146037919271933
+  },
+  {
+    "key": "F1002",
+    "name": "Reptile Rubber",
+    "lufs_change": -0.022831181415714497
+  },
+  {
+    "key": "F1003",
+    "name": "Gate Impact",
+    "lufs_change": -0.022457881581896544
+  },
+  {
+    "key": "F1004",
+    "name": "Yellow Reactor",
+    "lufs_change": -0.014504211518602261
+  },
+  {
+    "key": "F1005",
+    "name": "Ocean Hammer",
+    "lufs_change": -0.016584691427947718
+  },
+  {
+    "key": "F1006",
+    "name": "District Vowel",
+    "lufs_change": -0.014253997817711195
+  },
+  {
+    "key": "F1007",
+    "name": "Razor Offbeat",
+    "lufs_change": -0.012936446833162307
+  },
+  {
+    "key": "F1008",
+    "name": "Steel Bounce",
+    "lufs_change": -0.013084895645100403
+  },
+  {
+    "key": "F1009",
+    "name": "Velvet Punch",
+    "lufs_change": -0.02432140855678
+  },
+  {
+    "key": "F1010",
+    "name": "Octane Kickback",
+    "lufs_change": -0.02118288422739667
+  },
+  {
+    "key": "F1012",
+    "name": "Foundry Bite",
+    "lufs_change": -0.013466922652181523
+  },
+  {
+    "key": "F1014",
+    "name": "Acid Anchor",
+    "lufs_change": -0.01325706529136994
+  },
+  {
+    "key": "F1016",
+    "name": "Sine Foundation",
+    "lufs_change": 0.14070994037930618
+  },
+  {
+    "key": "F1018",
+    "name": "Filtered Pulse Sub",
+    "lufs_change": 0.09670363705861007
+  },
+  {
+    "key": "F1020",
+    "name": "Octave Undertow",
+    "lufs_change": 0.13648776383541872
+  },
+  {
+    "key": "F1023",
+    "name": "FM Rail",
+    "lufs_change": -0.014929216985400728
+  },
+  {
+    "key": "F1024",
+    "name": "Reed Motor",
+    "lufs_change": -0.019599855793586585
+  },
+  {
+    "key": "F1025",
+    "name": "Rounded Momentum",
+    "lufs_change": -0.023157064432414387
+  },
+  {
+    "key": "F1027",
+    "name": "Needle Motion",
+    "lufs_change": -0.01197308221621185
+  },
+  {
+    "key": "F1028",
+    "name": "Sync Conveyor",
+    "lufs_change": -0.020140189278741616
+  },
+  {
+    "key": "F1031",
+    "name": "Fifth Locomotion",
+    "lufs_change": -0.008527215227953633
+  },
+  {
+    "key": "F1032",
+    "name": "Metal Pursuit",
+    "lufs_change": -0.008319842968020907
+  },
+  {
+    "key": "F1033",
+    "name": "Drawbar Roller",
+    "lufs_change": -0.016347085093357805
+  },
+  {
+    "key": "F1034",
+    "name": "Acid Tread",
+    "lufs_change": -0.013232806538940878
+  },
+  {
+    "key": "F1037",
+    "name": "Gilded Flight",
+    "lufs_change": -0.003714457589662601
+  },
+  {
+    "key": "F1038",
+    "name": "Northern Horizon",
+    "lufs_change": 0.004817185400252555
+  },
+  {
+    "key": "F1039",
+    "name": "Universal Flame",
+    "lufs_change": -0.0008530807429742993
+  },
+  {
+    "key": "F1041",
+    "name": "Solar Promise",
+    "lufs_change": -0.011271504212423622
+  },
+  {
+    "key": "F1042",
+    "name": "Frost Anthem",
+    "lufs_change": -0.007343288272529946
+  },
+  {
+    "key": "F1045",
+    "name": "Desert Blade",
+    "lufs_change": 0.04350538577386587
+  },
+  {
+    "key": "F1046",
+    "name": "Reptile Signal",
+    "lufs_change": 0.009838814015953545
+  },
+  {
+    "key": "F1047",
+    "name": "Iguana Chrome",
+    "lufs_change": 0.0028265017386495117
+  },
+  {
+    "key": "F1049",
+    "name": "Proxima Horn",
+    "lufs_change": -0.0023605870917187133
+  },
+  {
+    "key": "F1051",
+    "name": "Orbital Steel",
+    "lufs_change": 0.0023866867884443366
+  },
+  {
+    "key": "F1052",
+    "name": "Ion Wire",
+    "lufs_change": -0.016035883694254238
+  },
+  {
+    "key": "F1053",
+    "name": "Ocean Descent",
+    "lufs_change": -0.005715366173586034
+  },
+  {
+    "key": "F1054",
+    "name": "Rainbow Pressure",
+    "lufs_change": 0.0003210602565921761
+  },
+  {
+    "key": "F1056",
+    "name": "Virtual Voltage",
+    "lufs_change": 0.000505912675215825
+  },
+  {
+    "key": "F1057",
+    "name": "Power District",
+    "lufs_change": -0.005617172831978934
+  },
+  {
+    "key": "F1059",
+    "name": "Saucer Alloy",
+    "lufs_change": 0.003723460848355842
+  },
+  {
+    "key": "F1061",
+    "name": "Yellow Cathode",
+    "lufs_change": -0.012662004673451577
+  },
+  {
+    "key": "F1062",
+    "name": "Energetic Fifth",
+    "lufs_change": -0.02476623494908381
+  },
+  {
+    "key": "F1063",
+    "name": "Metronomic Edge",
+    "lufs_change": 0.0005641229558257521
+  },
+  {
+    "key": "F1065",
+    "name": "Never Over",
+    "lufs_change": -0.015329532448244976
+  },
+  {
+    "key": "F1066",
+    "name": "Glass Meridian",
+    "lufs_change": 0.014757781888214083
+  },
+  {
+    "key": "F1067",
+    "name": "Pearl Harbour",
+    "lufs_change": 0.01499474373903098
+  },
+  {
+    "key": "F1068",
+    "name": "Emerald Chime",
+    "lufs_change": 0.00471968598992234
+  },
+  {
+    "key": "F1070",
+    "name": "Mallet Moon",
+    "lufs_change": -0.0007952725346953571
+  },
+  {
+    "key": "F1071",
+    "name": "Balearic Nylon",
+    "lufs_change": -0.012926677952169285
+  },
+  {
+    "key": "F1072",
+    "name": "Neon Compass",
+    "lufs_change": 0.006850144478644182
+  },
+  {
+    "key": "F1073",
+    "name": "Pearl Clavicle",
+    "lufs_change": -0.0007962188708532381
+  },
+  {
+    "key": "F1074",
+    "name": "Vowel Snow",
+    "lufs_change": -0.017530062237128163
+  },
+  {
+    "key": "F1075",
+    "name": "Needle Arc",
+    "lufs_change": 0.006533706898999014
+  },
+  {
+    "key": "F1076",
+    "name": "Twilight Meow",
+    "lufs_change": 0.001245920814707091
+  },
+  {
+    "key": "F1077",
+    "name": "Nineties Drawbar",
+    "lufs_change": 0.003931383472089323
+  },
+  {
+    "key": "F1078",
+    "name": "Quartz Horizon",
+    "lufs_change": 0.02018330905686838
+  },
+  {
+    "key": "F1079",
+    "name": "Ribbon Pulse",
+    "lufs_change": 0.011391295852661187
+  },
+  {
+    "key": "F1080",
+    "name": "Ice Drops",
+    "lufs_change": 0.011039234371178708
+  },
+  {
+    "key": "F1081",
+    "name": "Copper Strings",
+    "lufs_change": -0.024982229343716966
+  },
+  {
+    "key": "F1082",
+    "name": "Prism Fold",
+    "lufs_change": 0.00667652933875118
+  },
+  {
+    "key": "F1084",
+    "name": "Cathedral Tear",
+    "lufs_change": -0.13909291799543766
+  },
+  {
+    "key": "F1085",
+    "name": "Crystal Relay",
+    "lufs_change": 0.006990432654120582
+  },
+  {
+    "key": "F1087",
+    "name": "Polar Choir",
+    "lufs_change": -0.016104168858092294
+  },
+  {
+    "key": "F1088",
+    "name": "Granular Stardust",
+    "lufs_change": 0.12954017851569688
+  },
+  {
+    "key": "F1090",
+    "name": "Ooh Dawn",
+    "lufs_change": -0.0009530263359565083
+  },
+  {
+    "key": "F1092",
+    "name": "Crystalline Heaven",
+    "lufs_change": 0.008875196662234686
+  },
+  {
+    "key": "F1093",
+    "name": "Fifth Heaven",
+    "lufs_change": 0.01755416240597185
+  },
+  {
+    "key": "F1094",
+    "name": "Aurora Silk",
+    "lufs_change": 0.016024762431488426
+  },
+  {
+    "key": "F1096",
+    "name": "Obsidian Choir",
+    "lufs_change": 0.011250084311317465
+  },
+  {
+    "key": "F1097",
+    "name": "Midnight Formant",
+    "lufs_change": 0.016556354391919825
+  },
+  {
+    "key": "F1098",
+    "name": "Ghost Chamber",
+    "lufs_change": -0.05261029878007761
+  },
+  {
+    "key": "F1100",
+    "name": "Shadow Bow",
+    "lufs_change": -0.003444062642547152
+  },
+  {
+    "key": "F1101",
+    "name": "Iron Cathedral",
+    "lufs_change": -0.060234906167430324
+  },
+  {
+    "key": "F1102",
+    "name": "Submerged Halo",
+    "lufs_change": 0.016051743669947882
+  },
+  {
+    "key": "F1103",
+    "name": "Dusk Circuit",
+    "lufs_change": 0.011943593707268718
+  },
+  {
+    "key": "F1104",
+    "name": "Eclipse Air",
+    "lufs_change": -0.002346911230912241
+  },
+  {
+    "key": "F1105",
+    "name": "Nocturne Machine",
+    "lufs_change": 0.008651021466423714
+  },
+  {
+    "key": "F1109",
+    "name": "Cathedral Arco",
+    "lufs_change": 0.10901072110561572
+  },
+  {
+    "key": "F1110",
+    "name": "Staccato Voltage",
+    "lufs_change": -0.016545993917606694
+  },
+  {
+    "key": "F1112",
+    "name": "Trembling Skyline",
+    "lufs_change": 0.0007407497910918437
+  },
+  {
+    "key": "F1114",
+    "name": "Solina Silver",
+    "lufs_change": 0.021485687328056002
+  },
+  {
+    "key": "F1115",
+    "name": "Noir Ensemble",
+    "lufs_change": 0.007636968063749805
+  },
+  {
+    "key": "F1117",
+    "name": "Rave Hammer Piano",
+    "lufs_change": -0.002138688935072963
+  },
+  {
+    "key": "F1118",
+    "name": "Sunlit Grand",
+    "lufs_change": -0.015462039623578505
+  },
+  {
+    "key": "F1122",
+    "name": "Polar Cascade",
+    "lufs_change": 0.0144217676526317
+  },
+  {
+    "key": "F1123",
+    "name": "Silk Pendulum",
+    "lufs_change": -0.013323469003790223
+  },
+  {
+    "key": "F1124",
+    "name": "Glass Triplets",
+    "lufs_change": 0.005866367441296205
+  },
+  {
+    "key": "F1125",
+    "name": "Ivory Orbit",
+    "lufs_change": -0.004665452195556696
+  },
+  {
+    "key": "F1127",
+    "name": "Marimba Constellation",
+    "lufs_change": 0.0036698296651955786
+  },
+  {
+    "key": "F1128",
+    "name": "Choir Spiral",
+    "lufs_change": -0.00929189576837075
+  },
+  {
+    "key": "F1129",
+    "name": "Prism Random",
+    "lufs_change": 0.008670367938577783
+  },
+  {
+    "key": "F1130",
+    "name": "Pizzicato Conductor",
+    "lufs_change": -0.015414542088695526
+  },
+  {
+    "key": "F1132",
+    "name": "Reptile Circuit",
+    "lufs_change": 0.003063081904066678
+  },
+  {
+    "key": "F1133",
+    "name": "Yellow Sequence",
+    "lufs_change": -0.0021705345224383166
+  },
+  {
+    "key": "F1134",
+    "name": "Lunar Pizzicato",
+    "lufs_change": 0.037693186619353725
+  },
+  {
+    "key": "F1135",
+    "name": "Liquid Voltage",
+    "lufs_change": 0.01897641201793121
+  },
+  {
+    "key": "F1136",
+    "name": "Foundry Pulse",
+    "lufs_change": -0.008158249809607554
+  },
+  {
+    "key": "F1137",
+    "name": "Emerald Relay",
+    "lufs_change": -0.11651193357322498
+  },
+  {
+    "key": "F1138",
+    "name": "Night Train",
+    "lufs_change": 0.007030251893070272
+  },
+  {
+    "key": "F1139",
+    "name": "Velvet Clockwork",
+    "lufs_change": 0.0015713809150774694
+  },
+  {
+    "key": "F1142",
+    "name": "Iron Tenor",
+    "lufs_change": 0.01161235950106132
+  },
+  {
+    "key": "F1144",
+    "name": "Soprano Blade",
+    "lufs_change": -0.029305952076530417
+  },
+  {
+    "key": "F1146",
+    "name": "Monastery Impact",
+    "lufs_change": 0.011048697420669384
+  },
+  {
+    "key": "F1147",
+    "name": "Silver Vowel",
+    "lufs_change": 0.005494624970420858
+  },
+  {
+    "key": "F1148",
+    "name": "Granitic Oh",
+    "lufs_change": 0.00831412829119671
+  },
+  {
+    "key": "F1150",
+    "name": "Vocal Circuit",
+    "lufs_change": -0.020781270453486655
+  },
+  {
+    "key": "F1151",
+    "name": "Liquid Chronicle",
+    "lufs_change": 0.057361609693000304
+  },
+  {
+    "key": "F1153",
+    "name": "Pulse Corrosion",
+    "lufs_change": 0.07473146567745559
+  },
+  {
+    "key": "F1154",
+    "name": "Resonant Wire",
+    "lufs_change": 0.02815605232450835
+  },
+  {
+    "key": "F1155",
+    "name": "Squelch Reactor",
+    "lufs_change": 0.0819035539984192
+  },
+  {
+    "key": "F1156",
+    "name": "Biting Cathode",
+    "lufs_change": 0.1011485547515214
+  },
+  {
+    "key": "F1157",
+    "name": "Deep Silver Acid",
+    "lufs_change": 0.09495259893772356
+  },
+  {
+    "key": "F1158",
+    "name": "Glass Acid",
+    "lufs_change": 0.050210258791114626
+  },
+  {
+    "key": "F1160",
+    "name": "Velvet Slide",
+    "lufs_change": 0.08453015803517161
+  },
+  {
+    "key": "Uuser_heritage200_H007",
+    "name": "Amber Upright",
+    "lufs_change": -0.0034465756570547512
+  },
+  {
+    "key": "Uuser_heritage200_H008",
+    "name": "Dream Corridor",
+    "lufs_change": 0.11354104718943248
+  },
+  {
+    "key": "Uuser_heritage200_H011",
+    "name": "Tine Nocturne",
+    "lufs_change": 0.006355572892292827
+  },
+  {
+    "key": "Uuser_heritage200_H013",
+    "name": "Silver Dyno",
+    "lufs_change": 0.006297998126484572
+  },
+  {
+    "key": "Uuser_heritage200_H014",
+    "name": "Glass Suitcase",
+    "lufs_change": 0.012901145155314708
+  },
+  {
+    "key": "Uuser_heritage200_H017",
+    "name": "Electric Velvet",
+    "lufs_change": 0.0012780221222321586
+  },
+  {
+    "key": "Uuser_heritage200_H023",
+    "name": "Chapel Bass",
+    "lufs_change": 0.01005887451841403
+  },
+  {
+    "key": "Uuser_heritage200_H026",
+    "name": "Velvet Chapel",
+    "lufs_change": 0.006879271936121256
+  },
+  {
+    "key": "Uuser_heritage200_H027",
+    "name": "Digital Nave",
+    "lufs_change": 0.0019697094755990463
+  },
+  {
+    "key": "Uuser_heritage200_H028",
+    "name": "Rave Congregation Keys",
+    "lufs_change": 0.007264512629788555
+  },
+  {
+    "key": "Uuser_heritage200_H030",
+    "name": "Pan Lantern",
+    "lufs_change": 0.002950493468233617
+  },
+  {
+    "key": "Uuser_heritage200_H032",
+    "name": "Silverwood",
+    "lufs_change": 0.012112451617163345
+  },
+  {
+    "key": "Uuser_heritage200_H033",
+    "name": "Copper Kalimba",
+    "lufs_change": -0.0013909705819870055
+  },
+  {
+    "key": "Uuser_heritage200_H034",
+    "name": "Wind Chimes",
+    "lufs_change": 0.005241966188069824
+  },
+  {
+    "key": "Uuser_heritage200_H037",
+    "name": "Wire Garden",
+    "lufs_change": 0.018701742072632754
+  },
+  {
+    "key": "Uuser_heritage200_H039",
+    "name": "Organ Avenue",
+    "lufs_change": -0.015564644269424832
+  },
+  {
+    "key": "Uuser_heritage200_H040",
+    "name": "Digital Pick",
+    "lufs_change": -0.015027317796139528
+  },
+  {
+    "key": "Uuser_heritage200_H042",
+    "name": "Fretless Lantern",
+    "lufs_change": -0.019580797049538745
+  },
+  {
+    "key": "Uuser_heritage200_H043",
+    "name": "House Foundation",
+    "lufs_change": -0.009242609855036221
+  },
+  {
+    "key": "Uuser_heritage200_H047",
+    "name": "Cosmic Lobby",
+    "lufs_change": 0.03869097639407926
+  },
+  {
+    "key": "Uuser_heritage200_H048",
+    "name": "Lore Horizon",
+    "lufs_change": 0.024650253634742825
+  },
+  {
+    "key": "Uuser_heritage200_H050",
+    "name": "Magic Terrace",
+    "lufs_change": 0.030624346295176963
+  },
+  {
+    "key": "Uuser_heritage200_H051",
+    "name": "Amber Atmosphere",
+    "lufs_change": 0.002825327502780084
+  },
+  {
+    "key": "Uuser_heritage200_H052",
+    "name": "Polar Atrium",
+    "lufs_change": -0.012026984920584738
+  },
+  {
+    "key": "Uuser_heritage200_H054",
+    "name": "Glass Canopy",
+    "lufs_change": 0.04100229040826875
+  },
+  {
+    "key": "Uuser_heritage200_H055",
+    "name": "Night Exhibition",
+    "lufs_change": -0.017984478945464843
+  },
+  {
+    "key": "Uuser_heritage200_H057",
+    "name": "Symphonic Avenue",
+    "lufs_change": -0.008369001588643954
+  },
+  {
+    "key": "Uuser_heritage200_H058",
+    "name": "Cello Gallery",
+    "lufs_change": 0.010853869616177292
+  },
+  {
+    "key": "Uuser_heritage200_H059",
+    "name": "Pizzicato Steps",
+    "lufs_change": -0.0017261299765323201
+  },
+  {
+    "key": "Uuser_heritage200_H060",
+    "name": "Chamber Cinema",
+    "lufs_change": -0.00211304220378139
+  },
+  {
+    "key": "Uuser_heritage200_H062",
+    "name": "Velvet Orchestra",
+    "lufs_change": 0.00010380416899380407
+  },
+  {
+    "key": "Uuser_heritage200_H063",
+    "name": "Digital Quartet",
+    "lufs_change": -0.004549281444926834
+  },
+  {
+    "key": "Uuser_heritage200_H064",
+    "name": "Staccato Hall",
+    "lufs_change": -0.02638396443513713
+  },
+  {
+    "key": "Uuser_heritage200_H065",
+    "name": "Ooh Observatory",
+    "lufs_change": 0.008300966036767221
+  },
+  {
+    "key": "Uuser_heritage200_H066",
+    "name": "Ah Glasshouse",
+    "lufs_change": -0.00908114139830829
+  },
+  {
+    "key": "Uuser_heritage200_H067",
+    "name": "Vocal Crystal",
+    "lufs_change": 0.035066222599184016
+  },
+  {
+    "key": "Uuser_heritage200_H068",
+    "name": "Choir Lantern",
+    "lufs_change": -0.02310010550506192
+  },
+  {
+    "key": "Uuser_heritage200_H069",
+    "name": "Air Chapel",
+    "lufs_change": -0.0017497430133026626
+  },
+  {
+    "key": "Uuser_heritage200_H070",
+    "name": "Digital Syllable",
+    "lufs_change": -0.016383838810916984
+  },
+  {
+    "key": "Uuser_heritage200_H071",
+    "name": "Soft Congregation",
+    "lufs_change": -0.022867704947007184
+  },
+  {
+    "key": "Uuser_heritage200_H074",
+    "name": "Pole Reflection",
+    "lufs_change": 0.003690916235161268
+  },
+  {
+    "key": "Uuser_heritage200_H076",
+    "name": "Bottled Light",
+    "lufs_change": 0.007613417332880346
+  },
+  {
+    "key": "Uuser_heritage200_H077",
+    "name": "Metal Rainfall",
+    "lufs_change": 0.01124258423296709
+  },
+  {
+    "key": "Uuser_heritage200_H078",
+    "name": "Spectrum Pavilion",
+    "lufs_change": 0.0407839408916395
+  },
+  {
+    "key": "Uuser_heritage200_H079",
+    "name": "Bowed Planet",
+    "lufs_change": -0.0034918989308891923
+  },
+  {
+    "key": "Uuser_heritage200_H081",
+    "name": "Skyline Seven",
+    "lufs_change": 0.005903231130940156
+  },
+  {
+    "key": "Uuser_heritage200_H082",
+    "name": "Anthem Beacon",
+    "lufs_change": -0.005222014332790792
+  },
+  {
+    "key": "Uuser_heritage200_H083",
+    "name": "Pulse Runway",
+    "lufs_change": 0.009336687624315942
+  },
+  {
+    "key": "Uuser_heritage200_H084",
+    "name": "Feedback Crown",
+    "lufs_change": 0.004624480865651037
+  },
+  {
+    "key": "Uuser_heritage200_H085",
+    "name": "Triangle Voltage",
+    "lufs_change": 0.02003587389499728
+  },
+  {
+    "key": "Uuser_heritage200_H086",
+    "name": "Fifth Horizon",
+    "lufs_change": 0.004539209172225611
+  },
+  {
+    "key": "Uuser_heritage200_H088",
+    "name": "Silver Ribbon",
+    "lufs_change": -0.0011918177098984017
+  },
+  {
+    "key": "Uuser_heritage200_H090",
+    "name": "Copper Feedback",
+    "lufs_change": -0.007063628312643289
+  },
+  {
+    "key": "Uuser_heritage200_H091",
+    "name": "Narrow Laser",
+    "lufs_change": -0.0020818952641050714
+  },
+  {
+    "key": "Uuser_heritage200_H093",
+    "name": "Warm Airfoil",
+    "lufs_change": 0.01770983621201694
+  },
+  {
+    "key": "Uuser_heritage200_H094",
+    "name": "Resonant Launch",
+    "lufs_change": 0.017855939599634496
+  },
+  {
+    "key": "Uuser_heritage200_H096",
+    "name": "Dawn Driver",
+    "lufs_change": 0.0159778640991739
+  },
+  {
+    "key": "Uuser_heritage200_H098",
+    "name": "Amber Supersky",
+    "lufs_change": -0.008753492561751841
+  },
+  {
+    "key": "Uuser_heritage200_H099",
+    "name": "Triangle Aurora",
+    "lufs_change": 0.05173894937525958
+  },
+  {
+    "key": "Uuser_heritage200_H100",
+    "name": "Feedback Nebula",
+    "lufs_change": 0.028338916814480086
+  },
+  {
+    "key": "Uuser_heritage200_H101",
+    "name": "Pulse Constellation",
+    "lufs_change": 0.02578126584560181
+  },
+  {
+    "key": "Uuser_heritage200_H102",
+    "name": "Silver Canopy",
+    "lufs_change": 0.022889522081229075
+  },
+  {
+    "key": "Uuser_heritage200_H103",
+    "name": "Quiet Horizon",
+    "lufs_change": 0.005800862933391215
+  },
+  {
+    "key": "Uuser_heritage200_H104",
+    "name": "Fifth Atmosphere",
+    "lufs_change": 0.019288747653739335
+  },
+  {
+    "key": "Uuser_heritage200_H106",
+    "name": "Northern Assembly",
+    "lufs_change": 0.015355861077118504
+  },
+  {
+    "key": "Uuser_heritage200_H107",
+    "name": "Dusk Feedback",
+    "lufs_change": -0.012386667903960813
+  },
+  {
+    "key": "Uuser_heritage200_H108",
+    "name": "Airwave Terrace",
+    "lufs_change": 0.016792130644468273
+  },
+  {
+    "key": "Uuser_heritage200_H110",
+    "name": "Pulse Raindrop",
+    "lufs_change": 0.004104220495324995
+  },
+  {
+    "key": "Uuser_heritage200_H111",
+    "name": "Anthem Fragment",
+    "lufs_change": -0.0037170173643161775
+  },
+  {
+    "key": "Uuser_heritage200_H112",
+    "name": "Glass Shortwave",
+    "lufs_change": 0.006586592158928539
+  },
+  {
+    "key": "Uuser_heritage200_H113",
+    "name": "Seven Sparks",
+    "lufs_change": -0.002441282228577535
+  },
+  {
+    "key": "Uuser_heritage200_H114",
+    "name": "Copper String",
+    "lufs_change": 0.0008961095918103013
+  },
+  {
+    "key": "Uuser_heritage200_H116",
+    "name": "Digital Plectrum",
+    "lufs_change": -0.004581484228111776
+  },
+  {
+    "key": "Uuser_heritage200_H117",
+    "name": "Neon Harp",
+    "lufs_change": 0.0016091346300406428
+  },
+  {
+    "key": "Uuser_heritage200_H118",
+    "name": "Velvet Sequence Key",
+    "lufs_change": 0.0025816039110715394
+  },
+  {
+    "key": "Uuser_heritage200_H119",
+    "name": "Fifth Flicker",
+    "lufs_change": 0.0009366208186314395
+  },
+  {
+    "key": "Uuser_heritage200_H120",
+    "name": "Silver Icicle",
+    "lufs_change": -0.01891505216183731
+  },
+  {
+    "key": "Uuser_heritage200_H121",
+    "name": "Seven Engine",
+    "lufs_change": -0.014577020704066967
+  },
+  {
+    "key": "Uuser_heritage200_H124",
+    "name": "Rubber Airfoil",
+    "lufs_change": -0.013436404195633855
+  },
+  {
+    "key": "Uuser_heritage200_H126",
+    "name": "Octave Motor",
+    "lufs_change": -0.008827085256100986
+  },
+  {
+    "key": "Uuser_heritage200_H127",
+    "name": "Sub Terminal",
+    "lufs_change": -0.01847917148770506
+  },
+  {
+    "key": "Uuser_heritage200_H128",
+    "name": "Resonant Landing",
+    "lufs_change": -0.0063293274621045725
+  },
+  {
+    "key": "Uuser_heritage200_H130",
+    "name": "Metal Wing",
+    "lufs_change": -0.017227493539262895
+  },
+  {
+    "key": "Uuser_heritage200_H135",
+    "name": "Triangle Compass",
+    "lufs_change": 0.0018676136541415644
+  },
+  {
+    "key": "Uuser_heritage200_H137",
+    "name": "Velvet Motion",
+    "lufs_change": -0.0007276249881229546
+  },
+  {
+    "key": "Uuser_heritage200_H138",
+    "name": "Crystal Runway",
+    "lufs_change": 0.00510847275510784
+  },
+  {
+    "key": "Uuser_heritage200_H139",
+    "name": "Neon Traverse",
+    "lufs_change": 0.0004158300608487764
+  },
+  {
+    "key": "Uuser_heritage200_H141",
+    "name": "Scarlet Saw",
+    "lufs_change": -0.004833782476776349
+  },
+  {
+    "key": "Uuser_heritage200_H142",
+    "name": "Pulse Ice",
+    "lufs_change": -0.000548552729622287
+  },
+  {
+    "key": "Uuser_heritage200_H143",
+    "name": "Metal Fjord",
+    "lufs_change": 0.003756822744691135
+  },
+  {
+    "key": "Uuser_heritage200_H144",
+    "name": "Sync Needle",
+    "lufs_change": 0.0021986138206600003
+  },
+  {
+    "key": "Uuser_heritage200_H145",
+    "name": "Ring Halo",
+    "lufs_change": 0.006251115763738824
+  },
+  {
+    "key": "Uuser_heritage200_H146",
+    "name": "Velvet Brass",
+    "lufs_change": 0.011145784884643462
+  },
+  {
+    "key": "Uuser_heritage200_H147",
+    "name": "Nordic Fifth",
+    "lufs_change": 0.009995803645999501
+  },
+  {
+    "key": "Uuser_heritage200_H148",
+    "name": "Hollow Signal",
+    "lufs_change": 0.001965896739790196
+  },
+  {
+    "key": "Uuser_heritage200_H149",
+    "name": "Bright Compass",
+    "lufs_change": -0.0029188510784798893
+  },
+  {
+    "key": "Uuser_heritage200_H150",
+    "name": "Vocal Relay",
+    "lufs_change": -0.0005783129356515815
+  },
+  {
+    "key": "Uuser_heritage200_H151",
+    "name": "Steel Ribbon",
+    "lufs_change": 0.005335420150210268
+  },
+  {
+    "key": "Uuser_heritage200_H152",
+    "name": "Resonant Ember",
+    "lufs_change": 0.006116498781658208
+  },
+  {
+    "key": "Uuser_heritage200_H153",
+    "name": "Red Attack",
+    "lufs_change": -0.013052019760085187
+  },
+  {
+    "key": "Uuser_heritage200_H154",
+    "name": "Rubber Glacier",
+    "lufs_change": -0.014799688022634427
+  },
+  {
+    "key": "Uuser_heritage200_H155",
+    "name": "FM Sledge",
+    "lufs_change": -0.015590922126225593
+  },
+  {
+    "key": "Uuser_heritage200_H157",
+    "name": "Sync Excavator",
+    "lufs_change": -0.004217013352036503
+  },
+  {
+    "key": "Uuser_heritage200_H158",
+    "name": "Ring Undertow",
+    "lufs_change": -0.000236416770309944
+  },
+  {
+    "key": "Uuser_heritage200_H159",
+    "name": "Sub Fjord",
+    "lufs_change": -0.019614657193578466
+  },
+  {
+    "key": "Uuser_heritage200_H160",
+    "name": "Acid Ember",
+    "lufs_change": -0.013830536636056934
+  },
+  {
+    "key": "Uuser_heritage200_H162",
+    "name": "Wooden Circuit",
+    "lufs_change": -0.018595674281311148
+  },
+  {
+    "key": "Uuser_heritage200_H164",
+    "name": "Deep Aurora",
+    "lufs_change": -0.016519727330209122
+  },
+  {
+    "key": "Uuser_heritage200_H166",
+    "name": "Ring Clav",
+    "lufs_change": 0.00016453613720202043
+  },
+  {
+    "key": "Uuser_heritage200_H167",
+    "name": "Pulse Brass Key",
+    "lufs_change": 0.006754010309762748
+  },
+  {
+    "key": "Uuser_heritage200_H168",
+    "name": "Steel Petal",
+    "lufs_change": -0.009032265636665926
+  },
+  {
+    "key": "Uuser_heritage200_H169",
+    "name": "Hollow Mallet",
+    "lufs_change": 0.007167665316490712
+  },
+  {
+    "key": "Uuser_heritage200_H170",
+    "name": "Sync Harp",
+    "lufs_change": -0.01251550356023401
+  },
+  {
+    "key": "Uuser_heritage200_H171",
+    "name": "Violet Organ",
+    "lufs_change": 0.0023630965666256998
+  },
+  {
+    "key": "Uuser_heritage200_H172",
+    "name": "Digital Nord Bell",
+    "lufs_change": 0.004276084791449364
+  },
+  {
+    "key": "Uuser_heritage200_H174",
+    "name": "Glass Hammer",
+    "lufs_change": -0.007864540303760492
+  },
+  {
+    "key": "Uuser_heritage200_H177",
+    "name": "FM Twilight",
+    "lufs_change": 0.04199028916068315
+  },
+  {
+    "key": "Uuser_heritage200_H178",
+    "name": "Sync Aurora",
+    "lufs_change": 0.043071444603384634
+  },
+  {
+    "key": "Uuser_heritage200_H179",
+    "name": "Ring Mist",
+    "lufs_change": 0.03398793945080669
+  },
+  {
+    "key": "Uuser_heritage200_H180",
+    "name": "Fifth Glacier",
+    "lufs_change": 0.041134152014766556
+  },
+  {
+    "key": "Uuser_heritage200_H181",
+    "name": "Scarlet Strings",
+    "lufs_change": 0.025009065743105907
+  },
+  {
+    "key": "Uuser_heritage200_H182",
+    "name": "Hollow Horizon",
+    "lufs_change": 0.040545049538700084
+  },
+  {
+    "key": "Uuser_heritage200_H183",
+    "name": "Velvet Ice",
+    "lufs_change": 0.0409683324987391
+  },
+  {
+    "key": "Uuser_heritage200_H184",
+    "name": "Metal Atmosphere",
+    "lufs_change": -0.07474958528890596
+  },
+  {
+    "key": "Uuser_heritage200_H185",
+    "name": "Scarlet Staircase",
+    "lufs_change": -0.005003639696262496
+  },
+  {
+    "key": "Uuser_heritage200_H186",
+    "name": "FM Clockwork",
+    "lufs_change": 0.002167768677580284
+  },
+  {
+    "key": "Uuser_heritage200_H187",
+    "name": "Sync Transit",
+    "lufs_change": -0.010475035268978417
+  },
+  {
+    "key": "Uuser_heritage200_H188",
+    "name": "Pulse Steps",
+    "lufs_change": 0.0016365552052945986
+  },
+  {
+    "key": "Uuser_heritage200_H189",
+    "name": "Ring Current",
+    "lufs_change": -0.003330292363294518
+  },
+  {
+    "key": "Uuser_heritage200_H194",
+    "name": "Copper Tom",
+    "lufs_change": 0.06378582578697944
+  },
+  {
+    "key": "Uuser_heritage200_H198",
+    "name": "Noise Hat",
+    "lufs_change": -0.06784845934367212
+  },
+  {
+    "key": "Uuser_heritage200_H200",
+    "name": "Glass Clonk",
+    "lufs_change": -0.02106564380835607
+  },
+  {
+    "key": "Uuser_lushtrance20_LT002",
+    "name": "Opal Current",
+    "lufs_change": -0.0019267793650854514
+  },
+  {
+    "key": "Uuser_lushtrance20_LT003",
+    "name": "Silken Orbit",
+    "lufs_change": -0.0047257356823458
+  },
+  {
+    "key": "Uuser_lushtrance20_LT004",
+    "name": "Crystal Canopy",
+    "lufs_change": -0.011891431201995317
+  },
+  {
+    "key": "Uuser_lushtrance20_LT005",
+    "name": "Hollow Aurora",
+    "lufs_change": 0.010675031635056342
+  },
+  {
+    "key": "Uuser_lushtrance20_LT007",
+    "name": "Astral Silk",
+    "lufs_change": 0.0009892860445113172
+  },
+  {
+    "key": "Uuser_lushtrance20_LT008",
+    "name": "Emerald Halo",
+    "lufs_change": 0.011576834575084405
+  },
+  {
+    "key": "Uuser_lushtrance20_LT009",
+    "name": "Celestial Ribbon",
+    "lufs_change": -0.004754722885728313
+  },
+  {
+    "key": "Uuser_lushtrance20_LT010",
+    "name": "Iridescent Promise",
+    "lufs_change": 0.005961173558123534
+  },
+  {
+    "key": "Uuser_lushtrance20_LT011",
+    "name": "Luminous Reed",
+    "lufs_change": -0.00042917010553367163
+  },
+  {
+    "key": "Uuser_lushtrance20_LT012",
+    "name": "Prismatic Breath",
+    "lufs_change": 0.0039048972965254336
+  },
+  {
+    "key": "Uuser_lushtrance20_LT013",
+    "name": "Sapphire Aperture",
+    "lufs_change": -0.0037892819398805955
+  },
+  {
+    "key": "Uuser_lushtrance20_LT014",
+    "name": "Ivory Radiance",
+    "lufs_change": 0.010328693847782233
+  },
+  {
+    "key": "Uuser_lushtrance20_LT015",
+    "name": "Violet Choirline",
+    "lufs_change": 0.007918551821418873
+  },
+  {
+    "key": "Uuser_lushtrance20_LT016",
+    "name": "Golden Airfoil",
+    "lufs_change": 0.002169638460312484
+  },
+  {
+    "key": "Uuser_lushtrance20_LT017",
+    "name": "Serene Hypersky",
+    "lufs_change": -0.014168600209522708
+  },
+  {
+    "key": "Uuser_lushtrance20_LT019",
+    "name": "Diamond Horizon",
+    "lufs_change": -0.005533292592520667
+  },
+  {
+    "key": "Uuser_orbitvoices093_O003",
+    "name": "Astral Chorus Hybrid",
+    "lufs_change": 0.002475954757379384
+  },
+  {
+    "key": "Uuser_orbitvoices093_O006",
+    "name": "Stellar Sanctum Hybrid",
+    "lufs_change": -7.453930628997796e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O007",
+    "name": "Celestial Oath Stab",
+    "lufs_change": 0.012609125031950441
+  },
+  {
+    "key": "Uuser_orbitvoices093_O013",
+    "name": "Ion Lance",
+    "lufs_change": 0.026016951032932667
+  },
+  {
+    "key": "Uuser_orbitvoices093_O014",
+    "name": "Photon Crest",
+    "lufs_change": 0.0010395674438896663
+  },
+  {
+    "key": "Uuser_orbitvoices093_O015",
+    "name": "Reactor Edge",
+    "lufs_change": 0.0019617113747472104
+  },
+  {
+    "key": "Uuser_orbitvoices093_O016",
+    "name": "Quantum Blade",
+    "lufs_change": -0.0037881796183718563
+  },
+  {
+    "key": "Uuser_orbitvoices093_O017",
+    "name": "Solar Needle",
+    "lufs_change": 0.0038395300260454235
+  },
+  {
+    "key": "Uuser_orbitvoices093_O019",
+    "name": "Prism Engine",
+    "lufs_change": 0.0013128480306257018
+  },
+  {
+    "key": "Uuser_orbitvoices093_O020",
+    "name": "Velocity Arc",
+    "lufs_change": -0.005544593164753309
+  },
+  {
+    "key": "Uuser_orbitvoices093_O021",
+    "name": "Gravity Pulse",
+    "lufs_change": -0.019278527081155516
+  },
+  {
+    "key": "Uuser_orbitvoices093_O022",
+    "name": "Event Horizon",
+    "lufs_change": -0.0014303456845574658
+  },
+  {
+    "key": "Uuser_orbitvoices093_O023",
+    "name": "Aurora Beam",
+    "lufs_change": 0.0010530121964187344
+  },
+  {
+    "key": "Uuser_orbitvoices093_O024",
+    "name": "Starlight Alloy",
+    "lufs_change": -0.0013548663856752796
+  },
+  {
+    "key": "Uuser_orbitvoices093_O025",
+    "name": "Violet Core",
+    "lufs_change": -0.0010837485639250133
+  },
+  {
+    "key": "Uuser_orbitvoices093_O026",
+    "name": "Infinity Signal",
+    "lufs_change": 0.0016734197014969254
+  },
+  {
+    "key": "Uuser_orbitvoices093_O027",
+    "name": "Spectral Flare",
+    "lufs_change": -1.0409066458549887e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O028",
+    "name": "Orbital Vector",
+    "lufs_change": -0.002809968296670462
+  },
+  {
+    "key": "Uuser_orbitvoices093_O029",
+    "name": "Chromatic Orbit",
+    "lufs_change": 0.009143939144667712
+  },
+  {
+    "key": "Uuser_orbitvoices093_O030",
+    "name": "Eclipse Crown",
+    "lufs_change": 0.00620095227965578
+  },
+  {
+    "key": "Uuser_orbitvoices093_O031",
+    "name": "Deep Space Relay",
+    "lufs_change": 0.003831104619525405
+  },
+  {
+    "key": "Uuser_orbitvoices093_O032",
+    "name": "Pulse Meridian",
+    "lufs_change": 0.017523356265897405
+  },
+  {
+    "key": "Uuser_orbitvoices093_O033",
+    "name": "Radiant Flight",
+    "lufs_change": 0.0029129623663450843
+  },
+  {
+    "key": "Uuser_orbitvoices093_O034",
+    "name": "Dark Matter",
+    "lufs_change": -1.0886805696941337e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O035",
+    "name": "Sub Reactor",
+    "lufs_change": -0.00018926618333026113
+  },
+  {
+    "key": "Uuser_orbitvoices093_O036",
+    "name": "Gravity Well",
+    "lufs_change": 9.85919655995815e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O037",
+    "name": "Ion Impact",
+    "lufs_change": 0.0017093036370710024
+  },
+  {
+    "key": "Uuser_orbitvoices093_O038",
+    "name": "Void Anchor",
+    "lufs_change": 0.0010043425057340016
+  },
+  {
+    "key": "Uuser_orbitvoices093_O039",
+    "name": "Plasma Roller",
+    "lufs_change": 2.913869383291967e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O040",
+    "name": "Quantum Engine",
+    "lufs_change": -1.230101287319485e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O041",
+    "name": "Magnetic Knock",
+    "lufs_change": 0.0008963329622240224
+  },
+  {
+    "key": "Uuser_orbitvoices093_O042",
+    "name": "Low Orbit",
+    "lufs_change": 2.2243032237412308e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O043",
+    "name": "Reactor Coil",
+    "lufs_change": 3.5794883679329814e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O044",
+    "name": "Proton Punch",
+    "lufs_change": 0.0001502744110055687
+  },
+  {
+    "key": "Uuser_orbitvoices093_O045",
+    "name": "Metallic Undertow",
+    "lufs_change": -0.0012625694893984019
+  },
+  {
+    "key": "Uuser_orbitvoices093_O046",
+    "name": "Violet Pressure",
+    "lufs_change": -2.7383887072573998e-05
+  },
+  {
+    "key": "Uuser_orbitvoices093_O047",
+    "name": "Blackstar Sub",
+    "lufs_change": 0.00038114822653767533
+  },
+  {
+    "key": "Uuser_orbitvoices093_O048",
+    "name": "Deep Field",
+    "lufs_change": 9.16217841719913e-05
+  }
+]

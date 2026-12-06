@@ -7,6 +7,9 @@ silver, cyan and multicolour hardware design.
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
+[4× processing and filter/unison development pass](docs/fourx-sound/README.md)
+continues the sound work; no updated installer is released.
+
 [6 December development sound audit](docs/sound-quality/README.md): 500 native
 sound scenarios, sampler-fidelity and periodic-loop corrections, and 35 measured
 level refinements. Windows/FL Studio verification is pending and the updated

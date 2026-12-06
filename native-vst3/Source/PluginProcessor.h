@@ -23,6 +23,7 @@
 class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
+    static constexpr int processingOversampling=4;
     juce::MidiKeyboardState keyboardState;
     explicit SpaceInfinityProcessor(const juce::File& presetDirectory={},bool installIncludedBanks=false);
     ~SpaceInfinityProcessor() override;
@@ -185,7 +186,7 @@ private:
     juce::SmoothedValue<float> echoWet,irLevel,studioCompWet,reverbDryGain;
     std::unique_ptr<PresetLibrary> library;
     infinity::TruePeakSafety outputSafetyLimiter;
-    juce::dsp::Oversampling<float> oversampling{2,1,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
+    juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
     juce::MidiBuffer highRateMidi;
     int maximumHostBlock=512;
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);

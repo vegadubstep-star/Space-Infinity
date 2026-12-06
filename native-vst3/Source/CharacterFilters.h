@@ -31,9 +31,10 @@ struct CharacterFilter {
     }
     static double formantDamping(const Settings& s) noexcept {return 1/(2+10*std::clamp(s.resonance/.95,0.0,1.0));}
     static double combFeedback(const Settings& s) noexcept {return .05+.88*std::clamp(s.resonance/.95,0.0,1.0);}
-    static double delay(const Settings& s) noexcept {return std::clamp(s.sampleRate/std::max(20.0,s.cutoff),2.0,8190.0);}
+    static double delay(const Settings& s) noexcept {return std::clamp(s.sampleRate/std::max(20.0,s.cutoff),2.0,65534.0);}
     std::array<SVF,3> stages{};
-    std::array<float,8192> comb{};unsigned write=0;
+    std::array<float,65536> comb{};unsigned write=0,filled=0;
+    void reset() noexcept {stages={};write=filled=0;}
     float process(float input,const Settings& s) noexcept {
         const double g=gFor(s.cutoff,s),k=damping(s);
         if(s.mode==11){
@@ -42,11 +43,12 @@ struct CharacterFilter {
             return float(out/1.35);
         }
         if(s.mode==12||s.mode==13){
-            double read=double(write)-delay(s);if(read<0)read+=8192;
-            const auto a=unsigned(read),b=(a+1)&8191u;
-            const double wet=comb[a]+(comb[b]-comb[a])*(read-a),feedback=combFeedback(s);
+            double read=double(write)-delay(s);if(read<0)read+=65536;
+            const auto a=unsigned(read),b=(a+1)&65535u;
+            const auto tap=[&](unsigned index){const auto distance=(write+65536-index)&65535u;return distance>0&&distance<=filled?comb[index]:0.f;};
+            const double first=tap(a),wet=first+(tap(b)-first)*(read-a),feedback=combFeedback(s);
             const float out=float((1-feedback)*input+(s.mode==12?feedback:-feedback)*wet);
-            comb[write]=std::abs(out)<1.e-20f?0:out;write=(write+1)&8191u;return out;
+            comb[write]=std::abs(out)<1.e-20f?0:out;write=(write+1)&65535u;filled=std::min(65536u,filled+1);return out;
         }
         const auto v=stages[0].next(input,g,k);
         switch(s.mode){

@@ -1,5 +1,7 @@
 # Serum 2 manual audit — SPACE INFINITY 0.4.2
 
+Historical feature inventory. For the current development sound pass, see [4× processing and filter/unison refinements](fourx-sound/README.md); this older table is not the present feature list.
+
 Audited against Xfer’s [official Serum 2 User Guide](https://xferrecords.com/manual/serum-2/docs), accessed 12 November 2026. Page numbers below refer to the printed guide. The supplementary analogue reference is u-he’s [Diva User Guide](https://u-he.com/downloads/manuals/plugins/diva/Diva-user-guide.pdf), especially Trimmers and Transient Mode, pp. 47–48.
 
 **Result: SPACE INFINITY is not yet a complete like-for-like replacement for Serum 2.** Common controls and several workflows are implemented, and this update closes specific gaps. There are substantial architectural and editing features still missing. The manual does not disclose Xfer’s DSP formulas, so matching control names or ranges cannot establish identical sound, alias rejection, compression, filter response or CPU performance. “Better” below is restricted to concrete additional controls; no overall sound-quality superiority is claimed.

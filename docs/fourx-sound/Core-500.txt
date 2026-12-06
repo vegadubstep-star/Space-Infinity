@@ -1,0 +1,1 @@
+500 detune/filter operating points passed (400 unison, 100 filter impulse/tail).

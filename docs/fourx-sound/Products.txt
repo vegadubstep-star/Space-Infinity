@@ -1,0 +1,20 @@
+[ 14%] Built target SpaceInfinityFactoryBank
+[ 17%] Built target SpaceInfinityExtraBanks
+[ 24%] Built target SpaceInfinityArtwork
+[ 65%] Built target SpaceInfinitySamples
+[ 78%] Built target SpaceInfinity
+[100%] Built target SpaceInfinitySmoke
+Built target SpaceInfinityFourXVoiceCore
+Built target SpaceInfinityCharacterFilterCore
+[ 17%] Built target SpaceInfinityFactoryBank
+[ 20%] Built target SpaceInfinityExtraBanks
+[ 28%] Built target SpaceInfinityArtwork
+[ 79%] Built target SpaceInfinitySamples
+[ 95%] Built target SpaceInfinity
+[100%] Built target SpaceInfinity_VST3
+[ 17%] Built target SpaceInfinityFactoryBank
+[ 20%] Built target SpaceInfinityExtraBanks
+[ 29%] Built target SpaceInfinityArtwork
+[ 79%] Built target SpaceInfinitySamples
+[ 95%] Built target SpaceInfinity
+[100%] Built target SpaceInfinity_Standalone
