@@ -659,7 +659,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     keepCompareButton.setName("Keep compared preset version");keepCompareButton.setTooltip("Use the current comparison version as the new editing baseline. This does not overwrite a preset file.");keepCompareButton.onClick=[this]{processor.keepComparedPreset();};
 
     workbench=std::make_unique<MainWorkbench>(processor,[this](std::unique_ptr<juce::Component> c,juce::Component& anchor,juce::Rectangle<int> r){openPopup(std::move(c),getLocalArea(&anchor,r),true);});addAndMakeVisible(*workbench);filterEnvelope=std::make_unique<EnvelopePane>(processor,false,[this](std::unique_ptr<juce::Component> c,juce::Component& anchor,juce::Rectangle<int> r){openPopup(std::move(c),getLocalArea(&anchor,r),true);});addAndMakeVisible(*filterEnvelope);filterEnvelope->dockAmount(*this);
-    subPanel=std::make_unique<SubPanel>(processor);addAndMakeVisible(*subPanel);addAndMakeVisible(masterReadout);masterReadout.reset=[this]{clipHold=0;meterHeldPeak=meterPeak;meterPeakHold=0;};
+    subPanel=std::make_unique<SubPanel>(processor);addAndMakeVisible(*subPanel);addAndMakeVisible(masterReadout);addAndMakeVisible(stereoOutputMeter);masterReadout.reset=[this]{clipHold=0;meterHeldPeak=meterPeak;meterPeakHold=0;stereoOutputMeter.resetPeaks();};stereoOutputMeter.onReset=[this]{masterReadout.maximum=masterReadout.peak;clipHold=0;masterReadout.repaint();};
     keyboard=std::make_unique<juce::MidiKeyboardComponent>(processor.keyboardState,juce::MidiKeyboardComponent::horizontalKeyboard);keyboard->setName("Playable piano keyboard");keyboard->setAvailableRange(0,127);keyboard->setLowestVisibleKey(36);keyboard->setKeyWidth(14);keyboard->setWantsKeyboardFocus(false);keyboard->setColour(juce::MidiKeyboardComponent::whiteNoteColourId,juce::Colour(0xffdee6e9));keyboard->setColour(juce::MidiKeyboardComponent::blackNoteColourId,juce::Colour(0xff141a1d));keyboard->setColour(juce::MidiKeyboardComponent::keySeparatorLineColourId,juce::Colour(0xff5e666f));keyboard->setColour(juce::MidiKeyboardComponent::textLabelColourId,juce::Colour(0xff4c5960));keyboard->setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId,juce::Colour(0xff76ceff));keyboard->setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId,juce::Colour(0x3576ceff));addAndMakeVisible(*keyboard);
     for(int i=0;i<2;++i){auto& button=unisonButtons[size_t(i)];button.setButtonText("UNI");button.setName("Oscillator "+juce::String(i+1)+" unison options");button.setTooltip("Unison mode, stacking, range, phase, random phase and frame/warp spread");button.onClick=[this,i]{openPopup(std::make_unique<UnisonPanel>(processor,i),unisonButtons[size_t(i)].getBounds());};addAndMakeVisible(button);}
     for(int i=0;i<2;++i){auto& knob=oscillatorPans[size_t(i)];const auto id="osc"+juce::String(i+1)+"Pan";knob.initialiseModulation(processor,id);knob.setName("Oscillator "+juce::String(i+1)+" pan");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,55,18);attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,knob));knob.setDoubleClickReturnValue(true,0);knob.textFromValueFunction=[](double v){return std::abs(v)<.005?juce::String("C"):juce::String(std::abs(v)*100,0)+(v<0?" L":" R");};knob.valueFromTextFunction=[](const juce::String& t){return t.containsIgnoreCase("C")?0:t.getDoubleValue()*(t.containsIgnoreCase("L")?-1:1)/100;};knob.updateText();addAndMakeVisible(knob);}
@@ -747,6 +747,7 @@ void SpaceInfinityEditor::timerCallback(){
     filterMode.setSelectedItemIndex(processor.filterSelection(),juce::dontSendNotification);
     if(filterDisplay)filterDisplay->setVisible(!fxPage);
     if(displayedPresetKey!=processor.selectedPresetKey())refreshPresetMenu();
+    const auto channelPeaks=processor.takeOutputChannelPeaks();stereoOutputMeter.pushPeaks(channelPeaks);
     const float peak=processor.takeOutputPeak();
     meterPeak=juce::jmax(peak,meterPeak*0.88f);if(peak>=meterHeldPeak){meterHeldPeak=peak;meterPeakHold=16;}else if(meterPeakHold>0)--meterPeakHold;else meterHeldPeak*=.94f;
     const float targetLogoLevel=peak>.00003f?juce::jlimit(0.0f,1.0f,(juce::Decibels::gainToDecibels(peak)+54.0f)/54.0f):0.0f;
@@ -1097,7 +1098,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     g.setColour(juce::Colour(0xff98a5b3));
     g.drawText("PROGRAM MEMORY",layoutWidth()-330,5,200,15,juce::Justification::centredLeft);
     g.setFont(instrument::body(10));
-    g.drawText("MASTER OCT",layoutWidth()-410,89,72,22,juce::Justification::right);
+    g.drawText("MASTER OCT",layoutWidth()-690,89,72,22,juce::Justification::right);
 
     if(fxPage){
     }else{
@@ -1246,15 +1247,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
             g.setColour(juce::Colour(0xffe1b87d));g.drawRoundedRectangle(targetBounds(hoverTarget).toFloat(),3,2);
         }
     }
-    const float db=juce::Decibels::gainToDecibels(meterPeak,-60.0f);
-    for(int segment=0;segment<12;++segment){
-        const int y=meterBounds.getBottom()-(segment+1)*meterBounds.getHeight()/12;
-        const bool lit=segment==11?clipHold>0:db>=-54.0f+4.8f*float(segment);
-        const auto colour=juce::Colour(segment==11?0xffe67b64:segment>=10?0xffc6a044:0xff76ceff);
-        g.setColour(lit?colour:colour.darker(3));
-        g.fillRect(meterBounds.getX(),y,meterBounds.getWidth(),juce::jmax(1,meterBounds.getHeight()/12-1));
-    }
-    if(meterHeldPeak>.00001f&&!meterBounds.isEmpty()){const float held=juce::jlimit(0.f,1.f,(juce::Decibels::gainToDecibels(meterHeldPeak,-60.f)+60)/60);const int y=meterBounds.getBottom()-juce::jlimit(1,meterBounds.getHeight(),int(held*meterBounds.getHeight()));g.setColour(instrument::colour(instrument::text));g.drawHorizontalLine(y,float(meterBounds.getX()),float(meterBounds.getRight()));}
+
 }
 void SpaceInfinityEditor::resized(){
     interfaceScale=juce::jmax(.1f,juce::jmin(float(juce::Component::getWidth())/1280.f,float(juce::Component::getHeight())/float(layoutHeight())));
@@ -1267,7 +1260,7 @@ void SpaceInfinityEditor::resized(){
     nextPreset.setBounds(w-67,22,29,25);
     bankButton.setBounds(w-330,52,60,23);
     mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);extendedButton.setBounds(217,86,78,25);
-    octaveControls[0].setBounds(w-334,89,52,22);pitchWheel.setBounds(34,h-61,56,52);pitchSettings.setBounds(36,h-72,144,13);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
+    octaveControls[0].setBounds(w-614,89,52,22);pitchWheel.setBounds(34,h-61,56,52);pitchSettings.setBounds(36,h-72,144,13);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
     if(gatePage)gatePage->setBounds(28,150,w-56,h-212);
     for(int i=0;i<3;++i)pageLfoSources[size_t(i)].setBounds(210+i*60,h-53,57,28);
     if(studioRack)studioRack->setBounds(28,150,w-56,h-212);
@@ -1297,8 +1290,8 @@ void SpaceInfinityEditor::resized(){
     labels[4].setBounds(oscBottom.getRight()-96,oscBottom.getBottom()-80,90,15);
     labels[4].setText("GLOBAL DETUNE",juce::dontSendNotification);
     knobs[4].setBounds(oscBottom.getRight()-92,oscBottom.getBottom()-64,79,62);
-    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.filter.getWidth()-16,64);
-    auto filterControls=layout.filter.reduced(7).withTrimmedTop(91);
+    if(filterDisplay)filterDisplay->setBounds(layout.filter.getX()+8,layout.filter.getY()+23,layout.envelope.getWidth()-12,79);
+    auto filterControls=layout.filter.reduced(7).withTrimmedTop(103);
     // Read left-to-right through tone shaping, then character/output colour.
     // Primary tone knobs get taller cells; supporting colour controls keep routing clear.
     labels[6].setText("SATURATION",juce::dontSendNotification);
@@ -1306,13 +1299,17 @@ void SpaceInfinityEditor::resized(){
     juce::Label* filterLabels[]{&labels[0],&labels[1],&preDriveLabel,&analogueLabel,&labels[6]};
     juce::Slider* filterKnobs[]{&knobs[0],&knobs[1],&preDrive,&analogueCharacter,&knobs[6]};
     for(int i=0;i<5;++i){
-        const int width=filterControls.getWidth()/3;
-        const int column=i<3?i:i==3?0:2;
-        auto cell=juce::Rectangle<int>(filterControls.getX()+column*width,filterControls.getY()+(i<3?0:80),width,i<3?80:56).reduced(1,0);
+        if(i==2)continue; // Input Drive sits beside the response, before tone shaping.
+        const int width=filterControls.getWidth()/(i<2?2:3);
+        const int column=i<2?i:i==3?0:2;
+        auto cell=juce::Rectangle<int>(filterControls.getX()+column*width,filterControls.getY()+(i<2?0:64),width,i<2?64:56).reduced(1,0);
         auto* label=filterLabels[i];label->setFont(instrument::body(9));label->setBounds(cell.removeFromTop(10));
         auto* slider=filterKnobs[i];slider->getProperties().set("hardwarePrimary",i<2);slider->setTextBoxStyle(juce::Slider::TextBoxBelow,false,64,13);slider->setBounds(cell);
     }
-    if(filterEnvelope)filterEnvelope->placeAmount({filterControls.getX()+filterControls.getWidth()/3+1,filterControls.getY()+80,filterControls.getWidth()/3-2,56});
+    if(filterEnvelope)filterEnvelope->placeAmount({filterControls.getX()+filterControls.getWidth()/3+1,filterControls.getY()+64,filterControls.getWidth()/3-2,56});
+    const int driveX=layout.filter.getX()+layout.envelope.getWidth()+4;
+    preDriveLabel.setBounds(driveX,layout.filter.getY()+31,layout.filter.getRight()-driveX-8,12);
+    preDrive.setBounds(driveX,layout.filter.getY()+45,layout.filter.getRight()-driveX-8,57);
     analogueOn.setBounds(layout.filter.getRight()-141,layout.filter.getY()+2,100,18);analogueLabButton.setBounds(layout.filter.getRight()-40,layout.filter.getY()+2,35,18);
     filterMode.setBounds(layout.filter.getX()+8,layout.filter.getBottom()-71,layout.filter.getWidth()-70,22);
     const int filterUtilityWidth=layout.filter.getWidth()-74;
@@ -1427,14 +1424,14 @@ void SpaceInfinityEditor::resized(){
 
     // Global output stays in one place on Main, FX and Gate, outside
     // the filter signal controls. Its readout and clipping meter stay together.
-    labels[12].setText("OUTPUT",juce::dontSendNotification);
-    labels[12].setBounds(w-266,89,52,22);
+    labels[12].setText("MASTER",juce::dontSendNotification);
+    labels[12].setBounds(w-554,89,56,22);
     knobs[12].setSliderStyle(juce::Slider::LinearHorizontal);
     knobs[12].setTextBoxStyle(juce::Slider::TextBoxRight,false,60,20);
-    knobs[12].setBounds(w-211,88,105,25);
+    knobs[12].setBounds(w-494,88,138,25);
     knobs[12].setColour(juce::Slider::thumbColourId,HardwareTheme::activeLight());
-    masterReadout.setBounds(w-101,89,58,22);
-    meterBounds={w-38,88,7,25};
+    masterReadout.setBounds(w-350,86,68,28);
+    stereoOutputMeter.setBounds(w-276,85,246,30);
     if(workbench)updateSourceControls();
     fitButton.setBounds(360,86,48,25);inspectButton.setBounds(307,86,48,25);
     compareButton.setBounds(w-264,52,100,23);keepCompareButton.setBounds(w-158,52,55,23);

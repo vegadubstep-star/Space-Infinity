@@ -78,6 +78,7 @@ public:
     float filterDisplayVowel() const noexcept {return displayedFilterVowel.load(std::memory_order_relaxed);}
     float filterDisplayMorph() const noexcept {return displayedFilterMorph.load(std::memory_order_relaxed);}
     float takeOutputPeak() noexcept { return outputPeak.exchange(0.0f); }
+    std::array<float,2> takeOutputChannelPeaks() noexcept {return {outputChannelPeaks[0].exchange(0.f,std::memory_order_relaxed),outputChannelPeaks[1].exchange(0.f,std::memory_order_relaxed)};}
     void loadMotionShape(int index);
     static juce::StringArray motionNames();
     static juce::StringArray macroNames();
@@ -219,6 +220,7 @@ private:
     std::array<std::atomic<float>*,7> eqTypes{},eqSlopes{};
     std::array<std::atomic<float>*,16> gateParameters{};
     std::atomic<float> outputPeak{0.0f};
+    std::array<std::atomic<float>,2> outputChannelPeaks{};
     uint32_t freeNoiseState=0x57a3c9e1u;float freeNoiseMemory=0;
     struct WaveformOverview {std::array<float,8192> low{},high{};};
     struct Sample {

@@ -13,8 +13,23 @@ float value(SpaceInfinityProcessor& p,const char* id){return p.state.getRawParam
 juce::Component* findStudio(juce::Component& c,const juce::String& name){if(c.getName()==name)return &c;for(auto* child:c.getChildren())if(auto* result=findStudio(*child,name))return result;return nullptr;}
 void wavStudio(const juce::File& path,const juce::AudioBuffer<float>& audio){auto stream=path.createOutputStream();juce::WavAudioFormat format;auto writer=std::unique_ptr<juce::AudioFormatWriter>(format.createWriterFor(stream.get(),48000,unsigned(audio.getNumChannels()),24,{},0));requireStudio(bool(writer),"WAV writer");stream.release();requireStudio(writer->writeFromAudioSampleBuffer(audio,0,audio.getNumSamples()),"WAV write");}
 std::vector<float> soundStudio(SpaceInfinityProcessor& p){p.prepareToPlay(48000,128);std::vector<float> result;for(int block=0;block<100;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,60,1.f),0);p.processBlock(audio,midi);for(int i=0;i<128;++i){requireStudio(std::isfinite(audio.getSample(0,i)),"nonfinite audio");result.push_back(audio.getSample(0,i));}}return result;}
+void checkStereoOutput(){
+ StereoOutputMeter meter;meter.pushPeaks({.5f,.125f});requireStudio(meter.displayedPeaks()==std::array<float,2>{.5f,.125f},"stereo meter combines channels");
+ meter.pushPeaks({0,0});requireStudio(meter.heldPeaks()[0]==.5f&&meter.displayedPeaks()[0]<.5f,"meter peak hold/release missing");
+ meter.pushPeaks({1.1f,.2f});for(int i=0;i<40;++i)meter.pushPeaks({0,0});requireStudio(meter.clippedChannels()==std::array<bool,2>{true,false},"channel clipping does not latch independently");meter.resetPeaks();requireStudio(meter.clippedChannels()==std::array<bool,2>{false,false},"meter clipping does not reset");
+ const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinityStereoMeter",{},false);folder.createDirectory();
+ juce::AudioBuffer<float> source(2,24000);for(int i=0;i<source.getNumSamples();++i){const float v=.4f*std::sin(float(juce::MathConstants<double>::twoPi*220*i/48000));source.setSample(0,i,v);source.setSample(1,i,-v*.25f);}wavStudio(folder.getChildFile("Stereo.wav"),source);
+ auto p=std::make_unique<SpaceInfinityProcessor>(folder.getChildFile("Bank"));requireStudio(p->importSample(folder.getChildFile("Stereo.wav"),true).wasOk(),"stereo meter sample import");put(*p,"sampleRoot",57);p->auditionOriginalSample(true);
+ const auto measure=[&](bool expectUnequal){p->prepareToPlay(48000,128);p->takeOutputChannelPeaks();std::array<float,2> expected{};
+   for(int block=0;block<12;++block){juce::AudioBuffer<float> audio(2,259);juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,57,1.f),0);p->processBlock(audio,midi);for(int ch=0;ch<2;++ch)expected[size_t(ch)]=juce::jmax(expected[size_t(ch)],audio.getMagnitude(ch,0,audio.getNumSamples()));}
+   const auto measured=p->takeOutputChannelPeaks();for(size_t ch=0;ch<2;++ch)requireStudio(std::abs(measured[ch]-expected[ch])<.000001f,"stereo meter differs from final host output");requireStudio(measured[0]>.0001f,"stereo meter has no signal");if(expectUnequal)requireStudio(measured[0]>measured[1]*3,"sample L/R meter separation missing");requireStudio(p->takeOutputChannelPeaks()==std::array<float,2>{0,0},"channel peak read does not drain accumulator");};
+ measure(true);p->auditionOriginalSample(false);p->loadPreset(0);put(*p,"gain",.04f);measure(false);p->suiteFx().addEffect(0);measure(false);
+ p->prepareToPlay(48000,128);requireStudio(p->takeOutputChannelPeaks()==std::array<float,2>{0,0},"prepare retains stale channel peaks");p.reset();folder.deleteRecursively();
+ std::cout<<"Stereo meters: independent L/R, release/hold, latched clip/reset, final sample/core/suite output and oversized blocks passed\n";
+}
 }
 int runStudioWorkflowSmoke(const juce::File& previews){try{
+ checkStereoOutput();
  controlchecks::run();refinementchecks::run();hundredchecks::run();
  const auto capture=[&](juce::Component& c,const char* name){if(previews==juce::File{})return;previews.createDirectory();auto file=previews.getChildFile(juce::String(name)+".png");file.deleteFile();auto stream=file.createOutputStream();requireStudio(stream&&juce::PNGImageFormat{}.writeImageToStream(c.createComponentSnapshot(c.getLocalBounds(),true,1.5f),*stream),"studio preview capture");};
  juce::AudioBuffer<float> audio(2,96000);for(int i=0;i<96000;++i){const float x=.25f*std::sin(float(juce::MathConstants<double>::twoPi*220*i/48000));audio.setSample(0,i,x);audio.setSample(1,i,-x);}
@@ -45,18 +60,20 @@ int runStudioWorkflowSmoke(const juce::File& previews){try{
  requireStudio(ampGraph&&filterGraph&&lfoGraph&&lfoGraphTwo,"main modulation graphs missing");
  requireStudio(ampGraph->getHeight()==filterGraph->getHeight()&&ampGraph->getHeight()==lfoGraph->getHeight()&&ampGraph->getHeight()==lfoGraphTwo->getHeight(),"main envelope and LFO graphs have unequal heights");
  for(auto* graph:{ampGraph,filterGraph,lfoGraph,lfoGraphTwo})requireStudio(graph->getWidth()>=graph->getParentComponent()->getWidth()-14,"modulation graph leaves barren side margins");
- requireStudio(filter->getHeight()>=60&&filter->getHeight()<ampGraph->getHeight(),"filter response is not readable or overwhelms the envelope row");
+ requireStudio(filter->getHeight()==ampGraph->getHeight()&&filter->getWidth()==ampGraph->getWidth(),"filter response proportions differ from the envelope graphs");
  const auto depthArea=editor->getLocalArea(envelopeDepth,envelopeDepth->getLocalBounds()),responseArea=editor->getLocalArea(filter,filter->getLocalBounds());
- requireStudio(depthArea.getY()>responseArea.getBottom()&&depthArea.getBottom()<filterArea.getY()&&depthArea.getX()>=responseArea.getX()&&depthArea.getRight()<=responseArea.getRight(),"envelope depth is not grouped with filter tone controls");
+ requireStudio(depthArea.getY()>responseArea.getBottom()&&depthArea.getBottom()<filterArea.getY()&&depthArea.getX()>=responseArea.getX()&&depthArea.getCentreX()<responseArea.getRight(),"envelope depth is not grouped with filter tone controls");
  envelopeDepth->setValue(2.25,juce::sendNotificationSync);requireStudio(std::abs(value(*p,"filterEnvAmount")-2.25f)<.001f,"relocated envelope depth lost its parameter binding");
 
  const auto outputArea=editor->getLocalArea(output,output->getLocalBounds());
+ auto* stereoMeter=findStudio(*editor,"Master stereo output meters");requireStudio(stereoMeter,"master stereo meters missing");const auto stereoArea=editor->getLocalArea(stereoMeter,stereoMeter->getLocalBounds());
+ requireStudio(stereoArea.getX()>=outputArea.getRight()&&std::abs(stereoArea.getCentreY()-outputArea.getCentreY())<3,"L/R meters are not beside master slider");
  requireStudio(outputArea.getBottom()<editor->getLocalArea(filter,filter->getLocalBounds()).getY(),"master output remains inside filter controls");
  const auto balanceArea=editor->getLocalArea(balance,balance->getLocalBounds()),meltArea=editor->getLocalArea(melt,melt->getLocalBounds());
  requireStudio(std::abs(balanceArea.getY()-meltArea.getY())<3&&balanceArea.getRight()<=meltArea.getX(),"oscillator balance is not grouped beside Melt");
  editor->setVisible(true);auto* balanceHit=editor->getComponentAt(balanceArea.getCentre());requireStudio(balanceHit==balance||balance->isParentOf(balanceHit),"oscillator balance is covered by the modulation workbench");
  for(const auto* page:{"FX","GATE","MAIN"}){for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()==page){button->onClick();break;}
-     requireStudio(output->isVisible()&&editor->getLocalArea(output,output->getLocalBounds())==outputArea,"master output moves or disappears across pages");}
+     requireStudio(output->isVisible()&&editor->getLocalArea(output,output->getLocalBounds())==outputArea,"master output moves or disappears across pages");requireStudio(stereoMeter->isVisible()&&editor->getLocalArea(stereoMeter,stereoMeter->getLocalBounds())==stereoArea,"L/R meters move or disappear across pages");}
  for(const auto* page:{"FX","GATE","MAIN"}){for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText()==page){button->onClick();break;}requireStudio(envelopeDepth->isVisible()==(juce::String(page)=="MAIN"),"relocated filter depth leaks across pages");}
  for(auto name:{"Fit interface to screen","Inspect selected parameter modulation","Compare original preset","Open Sampler Assist"})requireStudio(findStudio(*editor,name),"new workflow control missing");
  {p->dropModulation("INFINITY:LFO:0","cutoff");ModulationInspector inspector(*p,"cutoff");inspector.setLookAndFeel(&editor->getLookAndFeel());requireStudio(inspector.createComponentSnapshot(inspector.getLocalBounds()).isValid(),"modulation inspector render failed");capture(inspector,"Modulation-Inspector");}

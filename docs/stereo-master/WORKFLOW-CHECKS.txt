@@ -1,0 +1,12 @@
+Stereo meters: independent L/R, release/hold, latched clip/reset, final sample/core/suite output and oversized blocks passed
+Scale 1 normal 0.1 fine 0.00999999 horizontal 0
+Scale 1.25 normal 0.1 fine 0.00999999 horizontal 0
+Scale 1.5 normal 0.1 fine 0.00999999 horizontal 0
+Scale 1.75 normal 0.1 fine 0.00999999 horizontal 0
+Scale 2 normal 0.1 fine 0.00999999 horizontal 0
+Control responses: 10532 monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed
+Refinement fixture processor size 2176208 bytes; allocated on heap
+Escape value 1000 gestures 1/1
+Fifty refinements: strict units, finite guards, gesture cancellation/balance, automation rebasing, wheel direction/carry, keyboard precision, search semantics and browser context passed
+Hundred refinement pass: 40 runtime profiles, physical timing, grain units, derived sync readouts, incremental filter precision, host rebasing, cancellation and disabled control guards passed
+Studio workflow: pitch/loop analysis, stale-result guard, original audition, full-preset compare/save/keep, audible suite modulation/base preservation/recall and compact UI passed

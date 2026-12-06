@@ -647,6 +647,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     keyboardState.reset();
     dimensionChorus.prepare(sr);oscillatorMeltAmount.reset(sr,.03);oscillatorMeltAmount.setCurrentAndTargetValue(param("oscMelt"));
     delayBpm=120;freeNoiseState=0x57a3c9e1u;freeNoiseMemory=0;
+    for(auto& peak:outputChannelPeaks)peak.store(0.f,std::memory_order_relaxed);
     scopeWrite.store(0);for(auto* values:{&scopeSamples,&scopeMagnitudes,&scopeEnergies,&scopeLeft,&scopeRight})for(auto& x:*values)x.store(0,std::memory_order_relaxed);sustainPedal={};pedalHeld={};midiBendPosition=0;pitchBend.reset(sr,.006);pitchBend.setCurrentAndTargetValue(juce::jlimit(-param("pitchDownLimit"),param("pitchUpLimit"),param("pitchBend")));
     for(size_t i=0;i<voices.size();++i){auto& v=voices[i];v={};v.calibration=VoiceCalibration::forVoice(int(i));
         v.drift.reset(0x83af71u+uint32_t(i)*7193u);
@@ -756,8 +757,10 @@ void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::Midi
         if(suiteForChunk&&!sampleOriginal.load(std::memory_order_relaxed)){float* hostChannels[]{output.getChannelPointer(0),output.getChannelPointer(1)};juce::AudioBuffer<float> hostAudio(hostChannels,2,count);suiteMidi.clear();for(const auto event:midi)if(event.samplePosition>=offset&&event.samplePosition<offset+count)suiteMidi.addEvent(event.getMessage(),event.samplePosition-offset);spaceStack->process(hostAudio,suiteSidechain,suiteMidi,offset);const float target=suiteMasterTarget;hostAudio.applyGainRamp(0,count,previousOutputGain,target);previousOutputGain=target;const float peak=hostAudio.getMagnitude(0,count);auto old=outputPeak.load();while(peak>old&&!outputPeak.compare_exchange_weak(old,peak)){} }
         if(suiteForChunk&&param("outputSafety")<.5f)for(size_t ch=0;ch<output.getNumChannels();++ch)for(size_t n=0;n<output.getNumSamples();++n)output.setSample(int(ch),int(n),std::tanh(output.getSample(int(ch),int(n))));
         outputSafetyLimiter.process(output,param("outputSafety")>.5f);
+        std::array<float,2> channelPeaks{};
         unsigned write=scopeWrite.load(std::memory_order_relaxed);
-        for(int i=0;i<count;++i){const float l=b.getSample(0,offset+i),r=b.getSample(1,offset+i);const auto index=size_t(write%32768);scopeLeft[index].store(l,std::memory_order_relaxed);scopeRight[index].store(r,std::memory_order_relaxed);scopeSamples[index].store((l+r)*.5f,std::memory_order_relaxed);scopeMagnitudes[index].store(juce::jmax(std::abs(l),std::abs(r)),std::memory_order_relaxed);scopeEnergies[index].store((l*l+r*r)*.5f,std::memory_order_relaxed);++write;}
+        for(int i=0;i<count;++i){const float l=b.getSample(0,offset+i),r=b.getSample(1,offset+i);channelPeaks[0]=juce::jmax(channelPeaks[0],std::abs(l));channelPeaks[1]=juce::jmax(channelPeaks[1],std::abs(r));const auto index=size_t(write%32768);scopeLeft[index].store(l,std::memory_order_relaxed);scopeRight[index].store(r,std::memory_order_relaxed);scopeSamples[index].store((l+r)*.5f,std::memory_order_relaxed);scopeMagnitudes[index].store(juce::jmax(std::abs(l),std::abs(r)),std::memory_order_relaxed);scopeEnergies[index].store((l*l+r*r)*.5f,std::memory_order_relaxed);++write;}
+        for(size_t ch=0;ch<2;++ch){auto previous=outputChannelPeaks[ch].load(std::memory_order_relaxed);while(channelPeaks[ch]>previous&&!outputChannelPeaks[ch].compare_exchange_weak(previous,channelPeaks[ch],std::memory_order_relaxed)) {}}
         scopeWrite.store(write,std::memory_order_release);offset+=count;
     }
 }

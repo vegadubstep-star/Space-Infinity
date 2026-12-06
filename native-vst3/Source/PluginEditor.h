@@ -6,6 +6,7 @@
 #include "RhythmPages.h"
 #include "FilterDisplay.h"
 #include "SamplerControls.h"
+#include "StereoOutputMeter.h"
 class ModulationBadge;
 class StudioRack;
 class SamplerDisplay;
@@ -49,7 +50,6 @@ private:
     int lastMotionPoint=-1;
     float lastMotionValue=0.0f;
     std::array<bool,17> motionGestures{};
-    juce::Rectangle<int> meterBounds;
     float meterPeak=0.0f,logoLevel=0.0f,meterHeldPeak=0.0f;
     int clipHold=0,meterPeakHold=0;
     HardwareTheme hardwareLook;
@@ -75,6 +75,7 @@ private:
     std::unique_ptr<SubPanel> subPanel;
     std::unique_ptr<juce::MidiKeyboardComponent> keyboard;std::array<juce::Label,3> samplerLabels;
     MasterReadout masterReadout;
+    StereoOutputMeter stereoOutputMeter;
     ModSlider melt;juce::Label meltLabel;
     std::array<ModSlider,2> oscillatorGains,wtPositions,oscillatorPans;
     std::array<juce::Label,2> gainLabels;

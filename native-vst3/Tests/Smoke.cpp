@@ -137,6 +137,14 @@ int renderHardwarePreview()
    #if JUCE_WINDOWS
     if(const int result=verifyNativeLogo(*editor,folder))return result;
    #endif
+    // Show real processed audio in the new header meters, rather than a mock-up.
+    synth->loadPreset(0);synth->prepareToPlay(48000,128);
+    for(auto* child:editor->getChildren())if(auto* tab=dynamic_cast<juce::TextButton*>(child))if(tab->getButtonText()=="MAIN")tab->onClick();
+    editor->setSize(1280,868);
+    for(int block=0;block<120;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,60,.85f),0);synth->processBlock(audio,midi);}
+    sectionpreviews::settle();auto* stereo=dynamic_cast<StereoOutputMeter*>(sectionpreviews::named(*editor,"Master stereo output meters"));
+    if(!stereo||stereo->displayedPeaks()[0]<=.0001f||stereo->displayedPeaks()[1]<=.0001f)return 117;
+    if(!sectionpreviews::capture(*editor,folder,"Hardware-MAIN-ACTIVE-1280",1))return 118;
     std::cout<<"Native hardware editor: Main/FX/Gate screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels\n";
     return 0;
 }
