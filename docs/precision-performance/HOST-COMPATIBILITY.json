@@ -1,0 +1,23 @@
+{
+  "preserved_host_records": 10532,
+  "compared_fields": [
+    "id",
+    "name",
+    "type",
+    "minimum",
+    "maximum",
+    "host_default"
+  ],
+  "errors": [],
+  "appended": [
+    "tranceArpEnabled",
+    "tranceArpPreset",
+    "tranceArpLatch",
+    "tranceArpClock",
+    "tranceArpSwing",
+    "tranceArpSeed",
+    "tranceArpVariation",
+    "tranceArpNoteMode",
+    "tranceArpCustom"
+  ]
+}

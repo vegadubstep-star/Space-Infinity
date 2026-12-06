@@ -6,6 +6,7 @@
 #include "CharacterFilters.h"
 #include "SampleBlend.h"
 #include "SampleAssist.h"
+#include "TranceArp.h"
 #include <unordered_map>
 #include "OscillatorMelt.h"
 #include <JuceHeader.h>
@@ -80,6 +81,12 @@ public:
     float takeOutputPeak() noexcept { return outputPeak.exchange(0.0f); }
     std::array<float,2> takeOutputChannelPeaks() noexcept {return {outputChannelPeaks[0].exchange(0.f,std::memory_order_relaxed),outputChannelPeaks[1].exchange(0.f,std::memory_order_relaxed)};}
     void loadMotionShape(int index);
+    infinity::trancearp::Settings arpSettings()const;
+    void loadArpPattern(int index);
+    void writeArpPhrase(const infinity::trancearp::Phrase& phrase);
+    void generateArpVariation();
+    int arpPlayingStep()const{return tranceArp.displayStep.load(std::memory_order_relaxed);}
+    int arpPlayingRoot()const{return tranceArp.displayRoot.load(std::memory_order_relaxed);}
     static juce::StringArray motionNames();
     static juce::StringArray macroNames();
     static juce::StringArray macroTargets();
@@ -205,7 +212,8 @@ private:
     void beginEffect(int,const juce::AudioBuffer<float>&);
     bool levelMatchActive=false;double levelMatchEnergy=0,levelMatchReference=0,levelMatchGain=1;int levelMatchSamples=0;
     studio::Distortion distortion;
-    juce::MidiBuffer inputMidi,receivedMidi;
+    juce::MidiBuffer inputMidi,receivedMidi,arpeggiatedMidi;
+    infinity::trancearp::Engine tranceArp;
     juce::dsp::Convolution convolver;
     juce::AudioBuffer<float> convolutionDry;
     juce::SmoothedValue<float> convolutionWet;

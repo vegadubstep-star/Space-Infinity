@@ -87,7 +87,7 @@ public:
         setSize(730,465);addAndMakeVisible(tabs);
         const int visiblePages[]{0,3,7,8};const char* names[]{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH"};
         for(int i=0;i<4;++i)tabs.addTab(names[i],juce::Colour(0xff2a2d31),&pages[size_t(visiblePages[i])],false);
-        knob(0,"ampVelocity","VELOCITY TO VOLUME",30,55,300,"%");knob(0,"filterVelocity","VELOCITY TO FILTER",370,55,300,"oct");
+        knob(0,"ampVelocity","VELOCITY TO VOLUME",30,55,300,"%");label(0,"VELOCITY TO FILTER is beside the MAIN filter response. Formant and Morph filters show their shape control there instead.",{370,55,300,115});
         label(0,"Amp/filter envelopes and contours are on MAIN. Portamento is beside the main-page voicing selector.\nConvolver controls and impulse import are in the FX rack.",{25,210,680,90});
         label(0,"OUTPUT SAFETY",{25,320,145,26});choice(0,"outputSafety",{"Soft saturation","Clean headroom"},175,320,255);
         pages[3].addAndMakeVisible(table);table.setBounds(15,100,690,180);

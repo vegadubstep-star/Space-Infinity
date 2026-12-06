@@ -235,3 +235,24 @@ bool SpaceInfinityProcessor::applySampleSuggestion(const sampleassist::Suggestio
 std::vector<std::pair<int,juce::String>> SpaceInfinityProcessor::availableFlexibleTargets()const{
     std::vector<std::pair<int,juce::String>> entries;for(size_t i=0;i<flexibleTargetList.size();++i){const auto& t=flexibleTargetList[i];if(!t.suiteOffset||spaceStack->modulationTargetAvailable(t.id))entries.emplace_back(int(i),t.name);}return entries;
 }
+
+
+infinity::trancearp::Settings SpaceInfinityProcessor::arpSettings()const{
+    infinity::trancearp::Settings s;s.enabled=param("tranceArpEnabled")>.5f;if(!s.enabled)return s;
+    s.preset=juce::jlimit(0,99,int(param("tranceArpPreset")));s.latch=param("tranceArpLatch")>.5f;s.host=param("tranceArpClock")<.5f;s.swing=param("tranceArpSwing");s.seed=uint32_t(param("tranceArpSeed"));s.chord=param("tranceArpNoteMode")>.5f;s.custom=param("tranceArpCustom")>.5f;
+    s.rate=int(param("patternRate"));s.order=int(param("arpOrder"));s.octaves=int(param("arpOctaves"));s.length=int(param("sequenceLength"));s.gate=param("patternGate");
+    for(int i=0;i<16;++i){s.phrase.notes[size_t(i)]=int(param(("stepPitch"+juce::String(i)).toRawUTF8()));s.phrase.velocity[size_t(i)]=param(("stepOn"+juce::String(i)).toRawUTF8())>.5f?param(("stepVelocity"+juce::String(i)).toRawUTF8()):0;}
+    return s;
+}
+void SpaceInfinityProcessor::writeArpPhrase(const infinity::trancearp::Phrase& phrase){
+    const auto write=[this](juce::String id,float value){if(auto* p=state.getParameter(id)){p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(value));p->endChangeGesture();}};
+    for(int i=0;i<16;++i){write("stepPitch"+juce::String(i),float(phrase.notes[size_t(i)]));write("stepVelocity"+juce::String(i),phrase.velocity[size_t(i)]>0?phrase.velocity[size_t(i)]:.7f);write("stepOn"+juce::String(i),phrase.velocity[size_t(i)]>0?1.f:0.f);}write("tranceArpCustom",1);
+}
+void SpaceInfinityProcessor::loadArpPattern(int index){index=juce::jlimit(0,99,index);writeArpPhrase(infinity::trancearp::original(index));const auto& pattern=infinity::trancearp::patterns[size_t(index)];
+    const auto write=[this](const char* id,float value){auto* p=state.getParameter(id);p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(value));p->endChangeGesture();};
+    write("tranceArpPreset",float(index));write("patternRate",float(pattern.rate));write("patternGate",pattern.gate);write("arpOrder",0);write("arpOctaves",1);write("sequenceLength",16);
+}
+void SpaceInfinityProcessor::generateArpVariation(){auto s=arpSettings();if(!s.enabled){s.preset=int(param("tranceArpPreset"));s.seed=uint32_t(param("tranceArpSeed"));s.custom=param("tranceArpCustom")>.5f;for(int i=0;i<16;++i){s.phrase.notes[size_t(i)]=int(param(("stepPitch"+juce::String(i)).toRawUTF8()));s.phrase.velocity[size_t(i)]=param(("stepOn"+juce::String(i)).toRawUTF8())>.5f?param(("stepVelocity"+juce::String(i)).toRawUTF8()):0;}}
+    writeArpPhrase(infinity::trancearp::variation(s.custom?s.phrase:infinity::trancearp::original(s.preset),s.preset,s.seed,param("tranceArpVariation")));
+    auto* seed=state.getParameter("tranceArpSeed");seed->beginChangeGesture();seed->setValueNotifyingHost(seed->convertTo0to1(float(s.seed%65535+1)));seed->endChangeGesture();
+}

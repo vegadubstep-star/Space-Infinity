@@ -71,7 +71,7 @@ inline bool seconds(const juce::String& id,const juce::String& label={}) {
     return ids.contains(id)||label.endsWithIgnoreCase(" secs")||label.endsWithIgnoreCase(" seconds")||label.endsWith(" s")
         ||(id.startsWith("lfo")&&(id.endsWith("Delay")||id.endsWith("Rise")));
 }
-inline Profile profile(juce::String id,const juce::String& label,double lo,double hi,bool discrete=false) {
+inline Profile baseProfile(juce::String id,const juce::String& label,double lo,double hi,bool discrete=false) {
     if(id.startsWith("SS_"))id=id.substring(3);
     Profile p;
     if(discrete){p.curve=Curve::stepped;p.pixels=240;return p;}
@@ -89,6 +89,18 @@ inline Profile profile(juce::String id,const juce::String& label,double lo,doubl
     if(id.contains("Tune")||id.contains("Depth")||id.contains("depth")||id.contains("modDepth")||id.contains("Mix")||id.contains("mix"))p.pixels=300;
     return p;
 }
+// Slower physical travel where a small adjustment changes the sound most.
+inline Profile profile(juce::String id,const juce::String& label,double lo,double hi,bool discrete=false){
+    auto p=baseProfile(id,label,lo,hi,discrete);
+    switch(p.curve){case Curve::frequency:case Curve::ratio:p.pixels=450;break;
+        case Curve::time:case Curve::detune:p.pixels=520;break;
+        case Curve::gentle:case Curve::feedback:p.pixels=420;break;
+        case Curve::bipolar:p.pixels=360;break;
+        case Curve::amplitude:p.pixels=360;break;
+        default:break;}
+    return p;
+}
+inline double precisionStepScale(const Profile& p){return 350.0/juce::jmax(350,p.pixels);}
 inline double fromPosition(const Profile& p,double position,double lo,double hi) {
     if(!std::isfinite(position)||hi<=lo)return lo;
     const double t=juce::jlimit(0.0,1.0,position);

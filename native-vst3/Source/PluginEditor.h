@@ -7,6 +7,7 @@
 #include "FilterDisplay.h"
 #include "SamplerControls.h"
 #include "StereoOutputMeter.h"
+#include "TranceArpPanel.h"
 class ModulationBadge;
 class StudioRack;
 class SamplerDisplay;
@@ -59,6 +60,7 @@ private:
     SpaceInfinityProcessor& processor;
     std::unique_ptr<StudioRack> studioRack;
     std::unique_ptr<filterui::FilterDisplay> filterDisplay;
+    std::unique_ptr<filterui::ToneControl> filterToneControl;
     std::array<std::unique_ptr<samplerui::Controls>,2> samplerControls;
     juce::TextButton lifeButton{"LIFE"},transitionButton{"A > B"};
     bool sampledOctaveBindings=false,layerOctaveBindings=false;
@@ -67,7 +69,8 @@ private:
     std::unique_ptr<rhythmui::GatePage> gatePage;
     std::array<ModSourceButton,3> pageLfoSources;
     std::array<juce::TextButton,2> unisonButtons;
-    juce::TextButton gateTab{"GATE"};
+    juce::TextButton gateTab{"GATE"},arpTab{"ARP"};
+    std::unique_ptr<arpui::Panel> arpPanel;
     int auxiliaryPage=0;
     void showPage(int page);
     std::unique_ptr<MainWorkbench> workbench;
@@ -94,7 +97,7 @@ private:
     juce::String displayedPresetKey;
     juce::TextButton bankButton{"BANK"};
     PresetSelector presets;
-    juce::ComboBox waveform, waveform2, source, motionShape, motionBars;
+    juce::ComboBox waveform, waveform2, source, layerSource, motionShape, motionBars;
     ModSlider motionDepth, noiseLevel, analogueCharacter;
     juce::Label analogueLabel,preDriveLabel,portamentoLabel;
     ModSlider preDrive,portamento,sampleGainKnob;

@@ -1,6 +1,7 @@
 #include "../Source/PluginProcessor.h"
 #include "SectionPreviews.h"
 #include "LogoCaptureChecks.h"
+#include "TranceArpChecks.h"
 #include <cmath>
 #include <iostream>
 #include <fstream>
@@ -93,7 +94,7 @@ int renderHardwarePreview()
     auto editor=std::unique_ptr<juce::AudioProcessorEditor>(synth->createEditor());
     const auto folder=juce::File::getCurrentWorkingDirectory().getChildFile("audition");
     if(folder.createDirectory().failed())return 101;
-    for(const auto* page:{"MAIN","FX","GATE"}){
+    for(const auto* page:{"MAIN","FX","GATE","ARP"}){
         juce::TextButton* tab=nullptr;
         for(auto* child:editor->getChildren())
             if(auto* button=dynamic_cast<juce::TextButton*>(child))
@@ -145,6 +146,10 @@ int renderHardwarePreview()
     sectionpreviews::settle();auto* stereo=dynamic_cast<StereoOutputMeter*>(sectionpreviews::named(*editor,"Master stereo output meters"));
     if(!stereo||stereo->displayedPeaks()[0]<=.0001f||stereo->displayedPeaks()[1]<=.0001f)return 117;
     if(!sectionpreviews::capture(*editor,folder,"Hardware-MAIN-ACTIVE-1280",1))return 118;
+    synth->loadArpPattern(6);{auto* enabled=synth->state.getParameter("tranceArpEnabled");enabled->setValueNotifyingHost(1);}
+    synth->prepareToPlay(48000,128);for(int block=0;block<360;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(block==0)for(int key:{60,63,67})midi.addEvent(juce::MidiMessage::noteOn(1,key,.85f),0);synth->processBlock(audio,midi);}
+    for(auto* child:editor->getChildren())if(auto* tab=dynamic_cast<juce::TextButton*>(child))if(tab->getButtonText()=="ARP")tab->onClick();
+    sectionpreviews::settle();if(!sectionpreviews::capture(*editor,folder,"Hardware-ARP-ACTIVE-1280",1))return 119;
     std::cout<<"Native hardware editor: Main/FX/Gate screenshots and bounds passed at 800, 1000, 1180, 1280 (wide default) and 1500 pixels\n";
     return 0;
 }
@@ -162,6 +167,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--bank-zip-tests"){juce::ScopedJuceInitialiser_GUI init;return runBankZipSmoke(juce::File(argv[2]));}
 
     juce::ScopedJuceInitialiser_GUI gui;
+    if(argc>1&&juce::String(argv[1])=="--arp-tests")return arpchecks::entry();
     if(argc>2&&juce::String(argv[1])=="--space-stack-visuals"){auto p=std::make_unique<SpaceInfinityProcessor>();auto result=p->suiteFx().exportVisualFrames(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});std::cout<<(result.wasOk()?"Captured all 15 actual SpaceStack modules at 100/125/150/200%":result.getErrorMessage())<<'\n';return result.wasOk()?0:132;}
     if(argc>2&&juce::String(argv[1])=="--space-stack-tests")return runSpaceStackSmoke(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});
     if(argc>=3&&juce::String(argv[1])=="--acid-sweep-probe")return runAcidSweepProbe(juce::File(argv[2]));

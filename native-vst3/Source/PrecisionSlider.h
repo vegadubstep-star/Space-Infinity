@@ -103,7 +103,7 @@ public:
         if(!isEnabled()||relative||cancelled||wheel.deltaY==0||!std::isfinite(wheel.deltaY))return;
         const auto p=responseProfile();const double direction=wheel.isReversed?-1:1;
         const double delta=juce::jlimit(-1.0,1.0,double(wheel.deltaY))*direction;
-        const double step=(e.mods.isShiftDown()?.01:.1)*delta;
+        const double step=(e.mods.isShiftDown()?.01:.1)*delta*controlresponse::precisionStepScale(p);
         double value=proportionOfLengthToValue(juce::jlimit(0.0,1.0,valueToProportionOfLength(getValue())+step));
         if(getInterval()>=1){
             if(e.eventTime-lastWheel>juce::RelativeTime::milliseconds(500)||wheelCarry*delta<0)wheelCarry=0;
@@ -129,7 +129,7 @@ public:
             double value;const bool page=code==juce::KeyPress::pageUpKey||code==juce::KeyPress::pageDownKey;
             if(code==juce::KeyPress::homeKey)value=proportionOfLengthToValue(0);else if(code==juce::KeyPress::endKey)value=proportionOfLengthToValue(1);
             else if(getInterval()>=1)value=getValue()+(negative?-1:1)*getInterval()*(page?10:1);
-            else{const double step=(page?.1:.01)*(key.getModifiers().isShiftDown()?.1:1);value=proportionOfLengthToValue(juce::jlimit(0.,1.,valueToProportionOfLength(getValue())+(negative?-step:step)));}
+            else{const double step=(page?.1:.01)*(key.getModifiers().isShiftDown()?.1:1)*controlresponse::precisionStepScale(responseProfile());value=proportionOfLengthToValue(juce::jlimit(0.,1.,valueToProportionOfLength(getValue())+(negative?-step:step)));}
             commitEditedValue(value);return true;
         }
         return juce::Slider::keyPressed(key);

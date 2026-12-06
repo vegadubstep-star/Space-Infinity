@@ -1,0 +1,68 @@
+[
+  {
+    "voices": 1,
+    "unison_per_oscillator": 1,
+    "sample_rate": 48000,
+    "block_size": 128,
+    "processing_factor": 4,
+    "median_callback_ms": 0.579000003635883,
+    "p99_callback_ms": 1.124000005424023,
+    "maximum_callback_ms": 1.684000000357628,
+    "block_budget_ms": 2.666666666666667
+  },
+  {
+    "voices": 1,
+    "unison_per_oscillator": 7,
+    "sample_rate": 48000,
+    "block_size": 128,
+    "processing_factor": 4,
+    "median_callback_ms": 0.946000002324581,
+    "p99_callback_ms": 1.560999996960163,
+    "maximum_callback_ms": 5.199999995529652,
+    "block_budget_ms": 2.666666666666667
+  },
+  {
+    "voices": 4,
+    "unison_per_oscillator": 1,
+    "sample_rate": 48000,
+    "block_size": 128,
+    "processing_factor": 4,
+    "median_callback_ms": 0.965999998152256,
+    "p99_callback_ms": 1.417999997735023,
+    "maximum_callback_ms": 3.909000001847744,
+    "block_budget_ms": 2.666666666666667
+  },
+  {
+    "voices": 4,
+    "unison_per_oscillator": 7,
+    "sample_rate": 48000,
+    "block_size": 128,
+    "processing_factor": 4,
+    "median_callback_ms": 1.75899999588728,
+    "p99_callback_ms": 3.545000001788139,
+    "maximum_callback_ms": 8.868999995291233,
+    "block_budget_ms": 2.666666666666667
+  },
+  {
+    "voices": 8,
+    "unison_per_oscillator": 1,
+    "sample_rate": 48000,
+    "block_size": 128,
+    "processing_factor": 4,
+    "median_callback_ms": 1.468000002205372,
+    "p99_callback_ms": 1.916999995708466,
+    "maximum_callback_ms": 2.013000003993511,
+    "block_budget_ms": 2.666666666666667
+  },
+  {
+    "voices": 8,
+    "unison_per_oscillator": 7,
+    "sample_rate": 48000,
+    "block_size": 128,
+    "processing_factor": 4,
+    "median_callback_ms": 3.052999995648861,
+    "p99_callback_ms": 4.917000003159046,
+    "maximum_callback_ms": 7.94200000166893,
+    "block_budget_ms": 2.666666666666667
+  }
+]

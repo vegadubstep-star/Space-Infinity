@@ -1,0 +1,53 @@
+{
+  "method": "Mean of the medians from two runs per version, 48 kHz / 128 samples / 4x processing. Shared Linux environment; diagnostic, not real-time certification.",
+  "cases": [
+    {
+      "voices": 1,
+      "unison_per_oscillator": 1,
+      "before_median_ms": 0.600499998778105,
+      "after_median_ms": 0.5850000008940694,
+      "reduction_percent": 2.5811820009283744,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 1,
+      "unison_per_oscillator": 7,
+      "before_median_ms": 1.073500003665686,
+      "after_median_ms": 0.9525000043213365,
+      "reduction_percent": 11.27154158650864,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 4,
+      "unison_per_oscillator": 1,
+      "before_median_ms": 1.0225000008940697,
+      "after_median_ms": 0.9974999986588955,
+      "reduction_percent": 2.4449879915221793,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 4,
+      "unison_per_oscillator": 7,
+      "before_median_ms": 2.041499998420477,
+      "after_median_ms": 1.797499999403954,
+      "reduction_percent": 11.951996042385867,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 8,
+      "unison_per_oscillator": 1,
+      "before_median_ms": 1.502499997615814,
+      "after_median_ms": 1.4879999980330472,
+      "reduction_percent": 0.9650582100349819,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 8,
+      "unison_per_oscillator": 7,
+      "before_median_ms": 3.521000001579523,
+      "after_median_ms": 3.0694999992847443,
+      "reduction_percent": 12.823061689640317,
+      "block_budget_ms": 2.666666666666667
+    }
+  ]
+}

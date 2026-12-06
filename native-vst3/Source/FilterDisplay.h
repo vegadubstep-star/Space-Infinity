@@ -67,15 +67,20 @@ private:
     }
     void endGesture(){if(cutoff)cutoff->endChangeGesture();if(res)res->endChangeGesture();cutoff=res=nullptr;}
 };
-class Details final : public juce::Component,private juce::Timer {
+// One useful shape control, selected by filter type, instead of inactive knobs.
+class ToneControl final : public juce::Component,private juce::Timer {
 public:
-    explicit Details(SpaceInfinityProcessor& p):processor(p),plot(p){setLookAndFeel(&theme);addAndMakeVisible(plot);const char* ids[]{"filterVowel","filterMorph"};const char* names[]{"VOWEL  A / E / I / O / U","MORPH  LP / BP / HP"};for(int i=0;i<2;++i){auto& k=knobs[size_t(i)];k.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);k.setTextBoxStyle(juce::Slider::TextBoxBelow,false,80,18);k.initialiseModulation(p,ids[i]);k.textFromValueFunction=[i](double value){return juce::String(value*(i==0?1:100),i==0?2:0)+(i==0?"":" %");};k.valueFromTextFunction=[i](const juce::String& text){return text.getDoubleValue()/(i==0?1:100);};k.updateText();addAndMakeVisible(k);labels[size_t(i)].setText(names[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(labels[size_t(i)]);attachments[size_t(i)]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,ids[i],k);k.setEnabled(p.filterSelection()==(i==0?11:14));}help.setText("Cutoff shifts the formants / comb tuning. Resonance controls vowel focus / comb feedback. Drag an LFO or macro onto either active shape knob.",juce::dontSendNotification);help.setFont(instrument::body(12));addAndMakeVisible(help);setSize(460,340);startTimerHz(10);}
-    ~Details() override {stopTimer();setLookAndFeel(nullptr);}
-    void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff232629));}
-    void resized() override {plot.setBounds(10,10,getWidth()-20,175);for(int i=0;i<2;++i){labels[size_t(i)].setBounds(10+i*220,191,220,20);knobs[size_t(i)].setBounds(50+i*220,211,140,80);}help.setBounds(14,294,getWidth()-28,42);}
+    explicit ToneControl(SpaceInfinityProcessor& p):processor(p){setName("Filter shape and expression");addAndMakeVisible(knob);addAndMakeVisible(label);label.setJustificationType(juce::Justification::centred);label.setFont(instrument::body(9));knob.setSliderStyle(juce::Slider::RotaryVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,72,13);refresh();startTimerHz(15);}
+    void refresh(){const int selected=processor.filterSelection(),mode=selected==11?1:selected==14?2:0;if(mode==current)return;current=mode;binding.reset();const char* id=mode==1?"filterVowel":mode==2?"filterMorph":"filterVelocity";knob.initialiseModulation(processor,id);binding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,knob);knob.setName(mode==1?"Filter Vowel":mode==2?"Filter Morph":"Filter Velocity");label.setText(mode==1?"VOWEL":mode==2?"LP / BP / HP":"VELOCITY",juce::dontSendNotification);knob.textFromValueFunction=[mode](double v){if(mode==1){const char* vowels[]{"A","E","I","O","U"};return juce::String(vowels[juce::jlimit(0,4,juce::roundToInt(v))])+" "+juce::String(v,2);}return juce::String(mode==2?v*100:v,mode==2?0:2)+(mode==2?"%":" oct");};knob.valueFromTextFunction=[mode](const juce::String& text){return text.retainCharacters("-+.0123456789").getDoubleValue()/(mode==2?100:1);};knob.setDoubleClickReturnValue(true,processor.state.getParameter(id)->convertFrom0to1(processor.state.getParameter(id)->getDefaultValue()));knob.updateText();}
+    void resized()override{auto r=getLocalBounds();label.setBounds(r.removeFromTop(12));knob.setBounds(r);}
 private:
-    void timerCallback()override{knobs[0].setEnabled(processor.filterSelection()==11);knobs[1].setEnabled(processor.filterSelection()==14);}
-    HardwareTheme theme;SpaceInfinityProcessor& processor;ResponsePlot plot;std::array<ModSlider,2> knobs;std::array<juce::Label,2> labels;juce::Label help;std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,2> attachments;
+    void timerCallback()override{refresh();}SpaceInfinityProcessor& processor;ModSlider knob;juce::Label label;int current=-1;std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> binding;
+};
+class Details final : public juce::Component {
+public:
+    explicit Details(SpaceInfinityProcessor& p):plot(p){setName("Filter response detail");setLookAndFeel(&theme);addAndMakeVisible(plot);addAndMakeVisible(help);help.setText("On MAIN, the shape knob beside the response becomes VOWEL for Formant and LP / BP / HP for Morph. Other filters show velocity-to-cutoff. Drag the graph to change Cutoff / Resonance; Shift gives fine movement.",juce::dontSendNotification);help.setFont(instrument::body(12));setSize(460,300);}
+    ~Details()override{setLookAndFeel(nullptr);}void resized()override{plot.setBounds(10,10,getWidth()-20,getHeight()-90);help.setBounds(14,getHeight()-72,getWidth()-28,62);}void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff232629));}
+private:HardwareTheme theme;ResponsePlot plot;juce::Label help;
 };
 class FilterDisplay final : public juce::Component {
 public:

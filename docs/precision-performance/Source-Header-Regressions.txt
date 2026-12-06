@@ -1,0 +1,13 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 13: SpaceInfinitySamplerHybrid
+    Start  9: SpaceInfinityStudioWorkflow
+1/4 Test  #9: SpaceInfinityStudioWorkflow ......   Passed    7.24 sec
+    Start 28: SpaceInfinityPitchTravel
+2/4 Test #28: SpaceInfinityPitchTravel .........   Passed    5.81 sec
+3/4 Test #13: SpaceInfinitySamplerHybrid .......   Passed   20.78 sec
+    Start 23: SpaceInfinityHardwareUI
+4/4 Test #23: SpaceInfinityHardwareUI ..........   Passed    7.53 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  28.31 sec

@@ -35,11 +35,12 @@ public:
         phase-=std::floor(phase);const double x=phase*Wavetable::points;
         const int i=int(x),j=(i+1)&511;const float fraction=float(x-i);
         const float frame=std::clamp(scan,0.f,1.f)*(count-1);const int a=int(frame),b=std::min(count-1,a+1);
-        const float lod=std::clamp(float(std::log2(std::max(1.,std::abs(increment)*1024))),0.f,8.f);
+        const double bandwidth=std::abs(increment)*1024;
+        const float lod=bandwidth<=1?0.f:std::clamp(float(std::log2(bandwidth)),0.f,8.f);
         const int low=int(lod),high=std::min(8,low+1);
         const auto read=[&](int f,int level){const auto* table=tables.data()+(f*levels+level)*Wavetable::points;return table[i]+fraction*(table[j]-table[i]);};
-        const auto at=[&](int f){const float first=read(f,low);return first+(read(f,high)-first)*(lod-low);};
-        const float first=at(a);return first+(at(b)-first)*(frame-a);
+        const auto at=[&](int f){const float first=read(f,low);return lod==low?first:first+(read(f,high)-first)*(lod-low);};
+        const float first=at(a);return frame==a?first:first+(at(b)-first)*(frame-a);
     }
 private:
     static constexpr int levels=9;

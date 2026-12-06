@@ -187,6 +187,27 @@ void tightEnvelopeTests(SpaceInfinityProcessor& p){
     need(maximum<1.e-7,"disabled sub setting softens the attack");need(std::sqrt(tail)<1.e-5,"legacy zero-release envelope has an extended tail");
     std::cout<<"Inactive sub envelope difference "<<maximum<<"; tight legacy release tail RMS "<<std::sqrt(tail)<<'\n';
 }
+void cpuReference(SpaceInfinityProcessor& p,const juce::File& folder,bool compare){
+    folder.createDirectory();juce::Array<juce::var> results;
+    for(int scenario=0;scenario<36;++scenario){
+        p.loadPreset(0);set(p,"gain",.08f);set(p,"cleanVCO",1);set(p,"manualUnison",scenario<30?1:0);set(p,"osc1PhaseReset",1);set(p,"osc2PhaseReset",1);set(p,"osc1Rand",0);set(p,"osc2Rand",0);
+        set(p,"osc1Unison",float(scenario%3==0?1:scenario%3==1?7:16));set(p,"osc2Unison",float(scenario%3==0?1:scenario%3==1?7:16));set(p,"osc1UnisonMode",float(scenario%5));set(p,"osc2UnisonMode",float((scenario+2)%5));
+        set(p,"osc1Stack",scenario==27?4.f:0.f);set(p,"osc2Stack",scenario==28?3.f:0.f);set(p,"osc1Blend",scenario==29?1.f:.62f);set(p,"osc2Blend",.85f);
+        static const int waves[]{0,4,9,31,37,30};set(p,"wave",float(waves[scenario%6]));set(p,"osc2Wave",float(waves[(scenario+2)%6]+1));
+        set(p,"wavetableScan",scenario%2?.37f:0.f);set(p,"independentWTPos",1);set(p,"osc2WTPos",scenario%2?.61f:0.f);
+        if(scenario>=6&&scenario<21){set(p,"osc1Warp",float(1+(scenario-6)/3));set(p,"osc1WarpAmount",.43f);}
+        if(scenario>=21&&scenario<27){set(p,"analogueLabEnabled",1);set(p,"labWarmth",.7f);set(p,"labMovement",.6f);set(p,"analogueCharacter",.6f);set(p,"analogueLabRange",float(scenario%3));}
+        set(p,"osc1Width",.6f);set(p,"osc2Width",.7f);set(p,"filterEnvAmount",1.5f);set(p,"ampSustain",.8f);set(p,"release",.05f);
+        p.prepareToPlay(48000,128);std::vector<float> data;data.reserve(128*2*80);
+        for(int block=0;block<80;++block){if(block==30){set(p,"osc1Detune",.37f);set(p,"wavetableScan",.72f);set(p,"analogueCharacter",.35f);}
+            juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(block==0)for(int note:{48,55,60,64})midi.addEvent(juce::MidiMessage::noteOn(1,note,juce::uint8(90)),0);if(block==55)for(int note:{48,55,60,64})midi.addEvent(juce::MidiMessage::noteOff(1,note),17);p.processBlock(audio,midi);for(int n=0;n<128;++n)for(int ch=0;ch<2;++ch)data.push_back(audio.getSample(ch,n));}
+        const auto file=folder.getChildFile("Case-"+juce::String(scenario)+".f32");double error=0;int different=0;
+        if(compare){juce::MemoryBlock reference;need(file.loadFileAsData(reference)&&reference.getSize()==data.size()*sizeof(float),"CPU reference data missing");const auto* old=static_cast<const float*>(reference.getData());for(size_t n=0;n<data.size();++n){need(std::isfinite(data[n]),"CPU render nonfinite");error=std::max(error,std::abs(double(data[n])-old[n]));if(data[n]!=old[n])++different;}need(error<=1.e-7,"CPU optimisation changes sound");}
+        else need(file.replaceWithData(data.data(),data.size()*sizeof(float)),"CPU reference write failed");
+        auto* row=new juce::DynamicObject;row->setProperty("case",scenario);row->setProperty("maximum_sample_error",error);row->setProperty("different_samples",different);results.add(juce::var(row));
+    }
+    folder.getChildFile(compare?"COMPARISON.json":"BASELINE.json").replaceWithText(juce::JSON::toString(results));std::cout<<"36 CPU audio reference cases "<<(compare?"compared":"written")<<" at 4x processing\n";
+}
 void callbackTiming(SpaceInfinityProcessor& p,const juce::File& output){
     juce::Array<juce::var> rows;
     for(int voices:{1,4,8})for(int unison:{1,7}){
@@ -209,6 +230,7 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;
     const auto start=juce::Time::getMillisecondCounterHiRes();auto synth=std::make_unique<SpaceInfinityProcessor>();
     const double startup=juce::Time::getMillisecondCounterHiRes()-start;
     if(argc>2&&juce::String(argv[1])=="--timing"){callbackTiming(*synth,juce::File(argv[2]));return 0;}
+    if(argc>2&&juce::String(argv[1])=="--cpu-reference"){cpuReference(*synth,juce::File(argv[2]),argc>3);return 0;}
     int scenarios=0,aliasCases=0;double worstRatio=0,maxLowShift=0;
     for(int wave=0;wave<52;++wave){if(wave==30)continue;
         for(float scan:{0.f,.375f,1.f}){

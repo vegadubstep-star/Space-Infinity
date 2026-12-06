@@ -15,7 +15,7 @@ inline void run(){
    if(!a->isDiscrete())require(std::abs(controlresponse::toPosition(response,value,lo,hi)-pos)<.00001,"parameter response inverse is inconsistent");}
   ++audited;
  }
- require(audited==10532,"parameter response inventory changed");
+ require(audited==10541,"parameter response inventory changed");
  const auto drag=[&](float scale,bool fine,bool diagonal){
   juce::Component outer,parent;outer.setBounds(0,0,1800,1800);outer.addAndMakeVisible(parent);parent.setBounds(30,30,700,700);parent.setTransform(juce::AffineTransform::scale(scale));
   ModSlider knob;parent.addAndMakeVisible(knob);knob.setBounds(50,50,100,100);knob.initialiseModulation(*p,"cutoff");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
@@ -26,15 +26,15 @@ inline void run(){
  };
  for(float scale:{1.f,1.25f,1.5f,1.75f,2.f}){const auto normal=drag(scale,false,false),fine=drag(scale,true,false),horizontal=drag(scale,false,true);
   std::cout<<"Scale "<<scale<<" normal "<<normal<<" fine "<<fine<<" horizontal "<<horizontal<<std::endl;
-  require(std::abs(normal-.1)<.0001&&std::abs(fine-.01)<.0001,"drag response depends on display scale or fine mode is not 10x");require(std::abs(horizontal)<.0001,"horizontal jitter changes a vertical knob");}
+  require(std::abs(normal-35./450)<.0001&&std::abs(fine-3.5/450)<.0001,"drag response depends on display scale or fine mode is not 10x");require(std::abs(horizontal)<.0001,"horizontal jitter changes a vertical knob");}
  // Fine mode can be changed mid-turn without a jump; wheel travel is fine-grained too.
  PrecisionSlider precise;precise.setRange(80,16000);precise.setControlProfile("cutoff","Filter Cutoff");precise.setSliderStyle(juce::Slider::RotaryVerticalDrag);precise.setBounds(0,0,100,100);precise.setValue(1000);
  const auto start=juce::Point<float>{50,50};const double initial=precise.valueToProportionOfLength(precise.getValue());
  precise.mouseDown(event(precise,start,start));precise.mouseDrag(event(precise,{50,15},start));precise.mouseDrag(event(precise,{50,-20},start,true));precise.mouseUp(event(precise,{50,-20},start,true));
- require(std::abs(precise.valueToProportionOfLength(precise.getValue())-initial-.11)<.00001,"changing Shift during drag causes a jump");
+ require(std::abs(precise.valueToProportionOfLength(precise.getValue())-initial-38.5/450)<.00001,"changing Shift during drag causes a jump");
  juce::MouseWheelDetails wheel;wheel.deltaY=.1f;const double beforeWheel=precise.valueToProportionOfLength(precise.getValue());precise.mouseWheelMove(event(precise,start,start),wheel);
- require(std::abs(precise.valueToProportionOfLength(precise.getValue())-beforeWheel-.01)<.000001,"ordinary wheel increment is too large");const double beforeFineWheel=precise.valueToProportionOfLength(precise.getValue());precise.mouseWheelMove(event(precise,start,start,true),wheel);
- require(std::abs(precise.valueToProportionOfLength(precise.getValue())-beforeFineWheel-.001)<.000001,"fine wheel increment is not 10x smaller");
+ require(std::abs(precise.valueToProportionOfLength(precise.getValue())-beforeWheel-.01*350/450)<.000001,"ordinary wheel increment is too large");const double beforeFineWheel=precise.valueToProportionOfLength(precise.getValue());precise.mouseWheelMove(event(precise,start,start,true),wheel);
+ require(std::abs(precise.valueToProportionOfLength(precise.getValue())-beforeFineWheel-.001*350/450)<.000001,"fine wheel increment is not 10x smaller");
  PrecisionSlider pan;pan.setRange(-1,1);pan.setControlProfile("osc1Pan","Oscillator pan");pan.setValue(-.02);pan.mouseWheelMove(event(pan,start,start),wheel);require(std::abs(pan.getValue())<.000001,"pan does not snap to centre");
  ModSlider inlineValue;inlineValue.initialiseModulation(*p,"drive");inlineValue.setBounds(0,0,180,48);inlineValue.setSliderStyle(juce::Slider::RotaryVerticalDrag);inlineValue.setTextBoxStyle(juce::Slider::TextBoxRight,false,48,13);juce::AudioProcessorValueTreeState::SliderAttachment inlineBinding(p->state,"drive",inlineValue);
  require(p->dropModulation("INFINITY:LFO:1","drive"),"inline-value control refuses modulation");const auto depth=p->modulationDepthFor("INFINITY:LFO:1","drive");auto* depthParameter=p->state.getParameter(depth);depthParameter->setValueNotifyingHost(depthParameter->convertTo0to1(.2f));inlineValue.getProperties().set("selectedModSource","INFINITY:LFO:1");
@@ -54,6 +54,6 @@ inline void run(){
  require(std::abs(ms.getValueFromText("0.025 s")-25)<.0001&&std::abs(ms.getValueFromText("25 ms")-25)<.0001,"millisecond-native FX timing conversion is wrong");
  ModSlider volume;volume.initialiseModulation(*p,"gain");volume.setRange(0,1);require(std::abs(volume.getValueFromText("-6.0206 dB")-.5)<.00001&&std::abs(volume.getValueFromText("50%")-.5)<.00001,"gain dB / old percentage text does not round trip");
  require(volume.getValueFromText("mute")==0,"mute text is not zero");
- std::cout<<"Control responses: 10532 monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
+ std::cout<<"Control responses: 10541 monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
 }
 }
