@@ -46,15 +46,16 @@ int writeParameterInventory(const juce::File& file){
 
 #if JUCE_WINDOWS
 int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder){
-    editor.setSize(1000,760);editor.setOpaque(true);editor.addToDesktop(0);editor.setVisible(true);
+    constexpr int width=1000,height=678; // 1280x868 design aspect ratio.
+    editor.setSize(width,height);editor.setOpaque(true);editor.addToDesktop(0);editor.setVisible(true);
     auto& desktop=juce::Desktop::getInstance();const float previousScale=desktop.getGlobalScaleFactor();
     struct RestoreDesktop {juce::AudioProcessorEditor& editor;juce::Desktop& desktop;float scale;~RestoreDesktop(){desktop.setGlobalScaleFactor(scale);editor.removeFromDesktop();}} restore{editor,desktop,previousScale};
     const auto engines=editor.getPeer()->getAvailableRenderingEngines();int captures=0;
     for(int engine=0;engine<engines.size();++engine)for(float scale:{1.0f,1.25f,1.5f,2.0f}){
         desktop.setGlobalScaleFactor(scale);
-        // Global scaling preserves physical window bounds. Reapply logical size
-        // so this remains a supported 1000x760 editor, rather than a shrunken editor.
-        editor.setSize(1000,760);editor.setTopLeftPosition(desktop.getDisplays().getPrimaryDisplay()->userArea.getTopLeft());
+        // WM_DPICHANGED reapplies the fixed-aspect constrainer. Use a canonical
+        // logical size, allowing one pixel of OS DPI rounding after it settles.
+        editor.setSize(width,height);editor.setTopLeftPosition(desktop.getDisplays().getPrimaryDisplay()->userArea.getTopLeft());
         auto* peer=editor.getPeer();peer->setCurrentRenderingEngine(engine);editor.toFront(false);editor.repaint();
         for(int tick=0;tick<30;++tick){MSG message;const auto deadline=juce::Time::getMillisecondCounterHiRes()+5;while(juce::Time::getMillisecondCounterHiRes()<deadline&&PeekMessageW(&message,nullptr,0,0,PM_REMOVE)){TranslateMessage(&message);DispatchMessageW(&message);}peer->performAnyPendingRepaintsNow();juce::Thread::sleep(15);}
         const auto actual=juce::createSnapshotOfNativeWindow(peer->getNativeHandle());
@@ -74,7 +75,7 @@ int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder
         const auto measured=logochecks::coverage(reference,image);const int count=measured.expected,matching=measured.matching;
         std::cout<<"Native logo "<<engines[engine]<<" scale "<<scale<<" logical "<<editor.getWidth()<<"x"<<editor.getHeight()<<" native "<<actual.getWidth()<<"x"<<actual.getHeight()<<": "<<matching<<"/"<<count<<" lower-stroke pixels match\n";
         auto file=folder.getChildFile("Logo-Native-"+juce::String(engine)+"-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(actual,*stream))return 106;
-        if(editor.getWidth()!=1000||editor.getHeight()!=760||count<150||matching<count*.9)return 107;++captures;
+        if(std::abs(editor.getWidth()-width)>1||std::abs(editor.getHeight()-height)>1||count<150||matching<count*.9)return 107;++captures;
     }
     return captures>0?0:108;
 }

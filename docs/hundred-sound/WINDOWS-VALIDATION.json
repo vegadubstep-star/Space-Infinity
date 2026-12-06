@@ -46,5 +46,12 @@
     "comparison": "Software native window was being compared with the default Direct2D offscreen image. Reference is now explicitly software for the software peer.",
     "artifact_sha256": "a894249062cec7b1ddd05cfaa6b3e6a7ea35e7729873455e9817520f7ee42cb3",
     "observed_match": "546/622"
+  },
+  "matched_renderer_retry": {
+    "run_id": 47680044831,
+    "source_commit": "461028846e75cb24f00514a55dd3a073886f4978",
+    "software_100_percent": "491/491 strokes matched",
+    "software_125_percent": "512/523 strokes matched",
+    "only_failure": "Old fixed1000x760 assertion conflicts with1280x868 aspect constrainer afterWM_DPICHANGED; actual1000x678 is correct. Test now uses canonical1000x678, allowing1pixelOSrounding."
   }
 }
