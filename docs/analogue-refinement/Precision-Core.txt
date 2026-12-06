@@ -1,0 +1,5 @@
+Analogue precision cases 86
+Ladder relative DC error 0.000316712 (frozen float reference 1)
+Acid relative DC error 0.00124623
+Sustain absolute response error 1.54501e-07
+SVF relative response error 2.8352e-07

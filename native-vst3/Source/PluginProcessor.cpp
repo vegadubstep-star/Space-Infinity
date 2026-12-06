@@ -300,9 +300,9 @@ float SpaceInfinityProcessor::warpedSample(double position,int shape,int mode,fl
     const double mapped=phase<split?0.5*phase/split:0.5+0.5*(phase-split)/(1.0-split);
     return oscillatorSample(mapped,shape);
 }
-float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement){
+float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited){
     wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
-    if(position==0&&wave<30)return oscillatorSample(phase,wave);
+    if(position==0&&wave<30&&!(bandlimited&&wave>=4))return oscillatorSample(phase,wave);
     static const auto bank=[]{
         std::vector<float> data(size_t(51*17*512));
         for(int w=0;w<52;++w){if(w==30)continue;const int family=w>30?w-1:w;
@@ -342,22 +342,23 @@ float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float 
         }return data;
     }();
     const int family=wave>30?wave-1:wave;const float f=position*16;const int a=juce::jmin(15,int(f));const double x=(phase-std::floor(phase))*512;const int i=int(x)&511,j=(i+1)&511;
-    if(wave>=37&&phaseIncrement!=0){
+    if(phaseIncrement!=0&&(wave>=37||(bandlimited&&(wave>=4||position>0)))){
         if(std::abs(phaseIncrement)>=.5)return 0;
-        // Only new families use mipmaps; all legacy lookup paths remain exact.
+        // Existing Clean VCO quality also bandlimits scanned and harmonic-rich families.
+        // Raw/legacy reads remain exact when quality is disabled.
         static const auto mips=[&]{
-            std::vector<float> data(size_t(15*17*7*512));juce::dsp::FFT fft(9);
-            for(int shape=0;shape<15;++shape)for(int frame=0;frame<17;++frame){
-                std::array<float,1024> spectrum{};const auto* original=bank.data()+((shape+36)*17+frame)*512;
+            std::vector<float> data(size_t(51*17*9*512));juce::dsp::FFT fft(9);
+            for(int shape=0;shape<51;++shape)for(int frame=0;frame<17;++frame){
+                std::array<float,1024> spectrum{};const auto* original=bank.data()+(shape*17+frame)*512;
                 std::copy(original,original+512,spectrum.begin());fft.performRealOnlyForwardTransform(spectrum.data());
-                for(int level=0;level<7;++level){auto filtered=spectrum;const int harmonics=64>>level;
+                for(int level=0;level<9;++level){auto filtered=spectrum;const int harmonics=256>>level;
                     for(int bin=harmonics+1;bin<=256;++bin){filtered[size_t(bin*2)]=0;filtered[size_t(bin*2+1)]=0;}
-                    fft.performRealOnlyInverseTransform(filtered.data());auto* target=data.data()+((shape*17+frame)*7+level)*512;std::copy(filtered.begin(),filtered.begin()+512,target);
+                    fft.performRealOnlyInverseTransform(filtered.data());auto* target=data.data()+((shape*17+frame)*9+level)*512;std::copy(filtered.begin(),filtered.begin()+512,target);
                 }
             }return data;
         }();
-        const float lod=juce::jlimit(0.0f,6.0f,float(std::log2(juce::jmax(1.0,std::abs(phaseIncrement)*256))));const int low=int(lod),high=juce::jmin(6,low+1);
-        const auto readMip=[&](int frame,int level){const auto* table=mips.data()+(((wave-37)*17+frame)*7+level)*512;return table[i]+float(x-std::floor(x))*(table[j]-table[i]);};
+        const float lod=juce::jlimit(0.0f,8.0f,float(std::log2(juce::jmax(1.0,std::abs(phaseIncrement)*1024))));const int low=int(lod),high=juce::jmin(8,low+1);
+        const auto readMip=[&](int frame,int level){const auto* table=mips.data()+((family*17+frame)*9+level)*512;return table[i]+float(x-std::floor(x))*(table[j]-table[i]);};
         const auto frameValue=[&](int frame){const float first=readMip(frame,low);return first+(readMip(frame,high)-first)*(lod-low);};
         const float first=frameValue(a);return first+(frameValue(a+1)-first)*(f-a);
     }
@@ -405,6 +406,7 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     state.getParameter("analogueUpgrade")->setValueNotifyingHost(1.0f);
     state.getParameter("ampTimed")->setValueNotifyingHost(1.0f);
     oscillatorFrameSample(0.0,31,0);
+    oscillatorFrameSample(0.0,37,0,.001,true); // Prepare FFT mipmaps off the audio callback.
     oscillatorSample(0.0,4); // Initialise lookup tables before audio processing.
     for(size_t i=0;i<macroValues.size();++i){
         const auto suffix=juce::String(int(i));
@@ -917,7 +919,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     analogueAmount.setTargetValue(digital?0:juce::jlimit(0.0f,1.0f,param("analogueCharacter")+0.5f*fxModulation[20]));
     analogueCutoff.setTargetValue(juce::jlimit(20.0f,float(sr*.4),cutoff));
     analogueResonance.setTargetValue(res);
-    const float dcCoefficient=float(std::exp(-juce::MathConstants<double>::twoPi*10.0/sr));
+    const double dcCoefficient=std::exp(-juce::MathConstants<double>::twoPi*10.0/sr);
     const float driftSlew=float(1.0-std::exp(-1.0/(sr*0.18)));
     const int driftInterval=juce::jmax(1,int(sr*0.043));
     const float hostBend=param("pitchBend"),upLimit=param("pitchUpLimit"),downLimit=param("pitchDownLimit"),midiRange=param("midiBendRange");
@@ -1070,7 +1072,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*std::exp2(cutoffOctaves));
             if(v.smoothFc<=0)v.smoothFc=targetVoiceFc;else v.smoothFc+=(declick?cutoffSmoothing:1)*(targetVoiceFc-v.smoothFc);
             const float voiceFc=v.smoothFc;
-            const float voiceG=std::tan(float(juce::MathConstants<double>::pi*voiceFc/sr));
+            const double voiceG=std::tan(juce::MathConstants<double>::pi*voiceFc/sr);
             const float voiceOnePole=1.0f-std::exp(float(-juce::MathConstants<double>::twoPi*voiceFc/sr));
             const float voiceRes=juce::jlimit(0.0f,.95f,live[9]+.4f*movingModulation[10]);
             visualCutoff=voiceFc;visualResonance=voiceRes;
@@ -1146,7 +1148,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const double driftB=std::exp2(soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200);
             const float pitchOffset=pitchAmount!=0?pitchAmount*(1-pitchVelocity+pitchVelocity*v.velocity)*v.pitchEnvelope.next(v.released,sr,pitchAttack,pitchDecay,0,.03f):0;
             const double freq=concertPitch*bendRatio*std::pow(2.0,(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0);
-            const auto readWave=[&](double phase,int shape,float scan,double increment=0){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(sampleGuard.isLocked()?wavetable.sample(phase,scan):0.0f):oscillatorFrameSample(phase,shape,scan,increment);};
+            const auto readWave=[&](double phase,int shape,float scan,double increment=0){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(sampleGuard.isLocked()?wavetable.sample(phase,scan):0.0f):oscillatorFrameSample(phase,shape,scan,increment,cleanVco);};
             const float scanA=juce::jlimit(0.0f,1.0f,tableScan+movingModulation[23]),scanB=independentWTPos?tableScanB:scanA;
             const auto readWarp=[&](double phase,int shape,int mode,float amount,float mod,float scan,double increment=0){
                 if(mode==1||mode==4)phase+=mod*amount*1.5;
@@ -1184,7 +1186,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     const auto stereoTap=[&](double tapPhase,float tapAmount,float tapFrame){
                         if(cleanVco&&std::abs(increment)>=.5)return 0.0f;
                         float tap=readWarp(tapPhase,shape,warp,tapAmount,modulator,tapFrame,increment);
-                        if(warp==0&&(cleanVco||character>0.0f)){
+                        if(warp==0&&(cleanVco||character>0.0f)&&!(cleanVco&&frame>0)){
                             const float edgeAmount=cleanVco?juce::jlimit(0.0f,1.0f,1-tapFrame*16):character;
                             if(shape==0)tap-=edgeAmount*analoguePolyBlep(tapPhase,increment);
                             if(shape==1)tap+=edgeAmount*(analoguePolyBlep(tapPhase,increment)-analoguePolyBlep(tapPhase-(.48+detail[5]*drift[1]*pulseDriftScale),increment));
@@ -1237,12 +1239,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 filtered=.5f*(left+right);filteredSide=.5f*(left-right);
             }else if(filterMode==6){
                 // Pole spacing is calibrated so the resonance travels with CUTOFF.
-                const float g=std::tan(float(juce::MathConstants<double>::pi*voiceFc/(sr*1.15)));
+                const double g=std::tan(juce::MathConstants<double>::pi*voiceFc/(sr*1.15));
                 const float left=v.acidFilter[0].process(raw+rawSide,g,voiceRes,preFilterDrive);
                 const float right=v.acidFilter[1].process(raw-rawSide,g,voiceRes,preFilterDrive);
                 filtered=.5f*(left+right);filteredSide=.5f*(left-right);
             }else if(filterMode==5){
-                const float coefficient=voiceG/(1.0f+voiceG);
+                const double coefficient=voiceG/(1.0+voiceG);
                 const float preDrive=upgraded?1+character*(.6f+drive*1.5f):1;
                 const float left=v.ladder[0].process((raw+rawSide)*preDrive,coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive);
                 const float right=v.ladder[1].process((raw-rawSide)*preDrive,coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive);
@@ -1252,7 +1254,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 v.cutoff+=voiceOnePole*(raw*(1+voiceRes*0.7f)-v.cutoff);
                 filtered=v.cutoff;
             }else{
-                const auto stage=[g=voiceG](float input,float damping,float* memory){return analogueSvf(input,g,damping,memory);};
+                const auto stage=[g=voiceG](float input,float damping,double* memory){return analogueSvf(input,g,damping,memory);};
                 const auto response=stage(raw,1.4142f-voiceRes*1.34f,v.filterState);
                 filtered=filterMode==4 ? stage(response[0],1.4142f,v.filterCascade)[0]
                                        : response[size_t(filterMode-1)];

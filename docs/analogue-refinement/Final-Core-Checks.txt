@@ -1,0 +1,13 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start  1: SpaceInfinityFourXVoiceCore
+    Start 37: SpaceInfinityAnalogueProbe
+1/4 Test #37: SpaceInfinityAnalogueProbe ...........   Passed    0.19 sec
+    Start  2: SpaceInfinityAnaloguePrecisionCore
+2/4 Test  #1: SpaceInfinityFourXVoiceCore ..........   Passed    0.20 sec
+    Start  3: SpaceInfinityAnalogueWaveProbe
+3/4 Test  #2: SpaceInfinityAnaloguePrecisionCore ...   Passed    1.71 sec
+4/4 Test  #3: SpaceInfinityAnalogueWaveProbe .......   Passed    3.00 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   3.21 sec

@@ -1,0 +1,33 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start 10: SpaceInfinityInstalledBank
+      Start 16: SpaceInfinityBassVoicing
+ 1/14 Test #16: SpaceInfinityBassVoicing ...........   Passed   60.29 sec
+      Start 24: SpaceInfinityAnalogueExpansion
+ 2/14 Test #10: SpaceInfinityInstalledBank .........   Passed   78.25 sec
+      Start 11: SpaceInfinitySamplerHybrid
+ 3/14 Test #24: SpaceInfinityAnalogueExpansion .....   Passed   52.75 sec
+      Start 17: SpaceInfinityAcidDrive
+ 4/14 Test #11: SpaceInfinitySamplerHybrid .........   Passed   65.89 sec
+      Start 29: SpaceInfinityNoiseModes
+ 5/14 Test #17: SpaceInfinityAcidDrive .............   Passed   42.52 sec
+      Start  7: SpaceInfinitySecondPass
+ 6/14 Test  #7: SpaceInfinitySecondPass ............   Passed   18.52 sec
+      Start 15: SpaceInfinitySoundCharacter
+ 7/14 Test #29: SpaceInfinityNoiseModes ............   Passed   46.84 sec
+      Start 31: SpaceInfinityRhythmWorkflow
+ 8/14 Test #15: SpaceInfinitySoundCharacter ........   Passed   28.60 sec
+      Start  9: SpaceInfinitySoundUsability
+ 9/14 Test #31: SpaceInfinityRhythmWorkflow ........   Passed   15.11 sec
+      Start 25: SpaceInfinityOscillatorWorkflow
+10/14 Test #25: SpaceInfinityOscillatorWorkflow ....   Passed    8.15 sec
+      Start  1: SpaceInfinityFourXVoiceCore
+11/14 Test  #1: SpaceInfinityFourXVoiceCore ........   Passed    0.15 sec
+      Start  5: SpaceInfinityCharacterFilterCore
+12/14 Test  #5: SpaceInfinityCharacterFilterCore ...   Passed    0.88 sec
+      Start 37: SpaceInfinityAnalogueProbe
+13/14 Test #37: SpaceInfinityAnalogueProbe .........   Passed    0.13 sec
+14/14 Test  #9: SpaceInfinitySoundUsability ........   Passed   16.76 sec
+
+100% tests passed out of 14
+
+Total Test time (real) = 219.47 sec

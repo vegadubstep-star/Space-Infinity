@@ -1,0 +1,1 @@
+Waveform/scan scenarios 149; alias comparisons 27; worst cleaned/raw alias-energy ratio 3.93897e-05; max low-fundamental shift dB 1.82935e-06; cold processor construction ms 744.148

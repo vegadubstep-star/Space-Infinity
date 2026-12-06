@@ -13,7 +13,7 @@ int main(){try{int cases=0;
   if(mode==4&&std::abs(logSum)>1e-10)throw std::runtime_error("random detune shifts pitch centre");
   if(mode==0&&std::abs(frequencySum/count-1)>1e-10)throw std::runtime_error("linear distribution not centred in frequency");++cases;
  }
- for(float cutoff:{20.f,80.f,400.f,2000.f,16000.f})for(int step=0;step<20;++step){float state[2]{};const float g=std::tan(3.141592653589793*cutoff/192000),damping=1.4142f-float(step)/19*.95f*1.34f;double early=0,late=0;
+ for(float cutoff:{20.f,80.f,400.f,2000.f,16000.f})for(int step=0;step<20;++step){double state[2]{};const float g=std::tan(3.141592653589793*cutoff/192000),damping=1.4142f-float(step)/19*.95f*1.34f;double early=0,late=0;
   for(int n=0;n<32768;++n){const auto y=analogueSvf(n==0?1.f:0.f,g,damping,state);for(auto x:y)if(!std::isfinite(x)||std::abs(x)>12)throw std::runtime_error("filter instability");if(n>=4096&&n<8192)early+=y[0]*y[0];if(n>=28672)late+=y[0]*y[0];}
   if(late>early+1e-12)throw std::runtime_error("filter tail gains energy");++cases;
  }for(double rate:{176400.,192000.,384000.,768000.}){infinity::CharacterFilter::Settings s;s.mode=12;s.cutoff=20;s.sampleRate=rate;if(std::abs(infinity::CharacterFilter::delay(s)-rate/20)>1e-8)throw std::runtime_error("comb pitch limited by ring size");}

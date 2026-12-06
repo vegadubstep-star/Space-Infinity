@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "19942fb",
+  "implemented_refinements_this_stage": 13,
+  "requested_500_changes_complete": false,
+  "instrument_processing_factor": 4,
+  "sound_scenarios_passed": 500,
+  "precision_cases_passed": 86,
+  "waveform_scan_scenarios_passed": 149,
+  "eligible_alias_comparisons": 27,
+  "worst_cleaned_raw_alias_energy_ratio": 3.93897e-05,
+  "maximum_low_fundamental_shift_db": 1.82935e-06,
+  "maximum_abs_factory_lufs_shift": 0.06330220643610573,
+  "freshness": "All 500 audio scenarios freshly rendered through the final sound-engine sources. No factory audio renders reused from previous passes.",
+  "maximum_measured_true_peak_4x": 0.932392418384552,
+  "maximum_measured_dbtp_4x": -0.6080253308099949,
+  "host_parameter_records_preserved": 10532,
+  "native_regressions": {
+    "Native-Regressions.txt": [
+      "SpaceInfinityBassVoicing",
+      "SpaceInfinityInstalledBank",
+      "SpaceInfinityAnalogueExpansion",
+      "SpaceInfinitySamplerHybrid",
+      "SpaceInfinityAcidDrive",
+      "SpaceInfinitySecondPass",
+      "SpaceInfinityNoiseModes",
+      "SpaceInfinitySoundCharacter",
+      "SpaceInfinityRhythmWorkflow",
+      "SpaceInfinityOscillatorWorkflow",
+      "SpaceInfinityFourXVoiceCore",
+      "SpaceInfinityCharacterFilterCore",
+      "SpaceInfinityAnalogueProbe",
+      "SpaceInfinitySoundUsability"
+    ],
+    "Final-Core-Checks.txt": [
+      "SpaceInfinityAnalogueProbe",
+      "SpaceInfinityFourXVoiceCore",
+      "SpaceInfinityAnaloguePrecisionCore",
+      "SpaceInfinityAnalogueWaveProbe"
+    ]
+  },
+  "original_spacestack_dsp_helpers_preserved": 16,
+  "limitations": [
+    "13 implemented refinements; test scenarios are not product changes.",
+    "No matched Serum, Diva or Spire reference audio or best-sounding claim.",
+    "Windows/FL Studio real-time CPU and host validation still pending.",
+    "Additional double precision and quality tables carry CPU/memory costs."
+  ],
+  "distribution": "Installer and public build remain held.",
+  "source_sha256": {
+    "Source/PluginProcessor.h": "ffe771c6be6d68a1c76d9ddfd4797a208072f2972f00a52c247a3d1e2f99ded4",
+    "Source/PluginProcessor.cpp": "12eea8618c580ae44f77d917af2c28ae9de76f40be731bbb960bcc98218ac382",
+    "Source/AnalogueCircuit.h": "9c9081be31e313502caeb418df49c6f79e860b69bb34fe6b651b165b1750e00d",
+    "Tests/AnaloguePrecisionCore.cpp": "b5a6bb03e9db4d569ec00ba5cef19146bf3801e161d9cf5d93bb6aa3b0320fd7",
+    "Tests/AnalogueWaveProbe.cpp": "f46538ebdfbd01c1e97e8f29f25e9c3008b05c47b29c19254688a645b064e48e",
+    "Tests/fixtures/LegacyAnalogueCircuit.h": "668cba4998854574846384cf0e10e37cc640925bd9c0d360edeae787516ae562",
+    "Tests/FourXVoiceCore.cpp": "eed6b9f47e23ec1553051361009a994fb64ec97b482332b8fadb0482aecc9673",
+    "Tests/SoundQualityAudit.cpp": "2611e509a9143b1a0e0cf172bd46549cf210c879e3dd7714fc3a07814756aa90",
+    "Tests/SoundAuditMeter.h": "c9633b50cd3c08873fddb994e4e6ae7b04955e66094afa1fca8db106f83f497c",
+    "CMakeLists.txt": "678173b8b96988213f6af6d6e1b0184b0ab595575fdf829c0cf10b28b3a71ca8"
+  },
+  "artifacts_sha256": {
+    "native-vst3/build-linux/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so": "4dd7c6bf0d17434ed52b606dc7fd681aa871b272c6977191732b24a8c18b6d87",
+    "native-vst3/build-linux/SpaceInfinity_artefacts/Release/Standalone/SPACE INFINITY": "867b01336df2c45091e34fadbe0c6b31734a8304399c57703b753b583f81d6a0"
+  },
+  "evidence_sha256": {
+    "SIMILARITY.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "SCENARIOS.json.gz": "ba12bbacf26449d8e5ac62e93d6d58f1a81bbf2db54b6bc03cd1dd242e9c4dd4",
+    "SCENARIOS.csv": "ffdfa46260af6234db3549638d1e99da0c30c4e0c98649e6caea8d026212045d",
+    "SUMMARY.json": "6a444654563041ce9c3abc2f1f8eddb0c1bd2c77119a394b76dde3030fb179d2",
+    "LEVEL-CHANGES.json": "98f03d7003094d98373f960e5a3dc45a3e669bab8c3f06824297bcedcf041e63",
+    "Waveform-Quality.txt": "745f6b5579c46befd1f2a82268308f2ba0d993d324e4c5139de68b71488c418a",
+    "README.md": "f6d35b528b2a712d53252f677ece9fc1aaacf01342dbe8888cc35d3360421272",
+    "Final-Core-Checks.txt": "7d3445e8d8e04a0484aa539985fb8560a253deae93240bd5b2d9d06a28be74a3",
+    "Precision-Core.txt": "04bde2cb46d683683bb24507ed2afecd24496fdb3f27f6b9213fc606d0feda39",
+    "Native-Regressions.txt": "4120f24a132b41dbc817cb0a23adb521bd056ee9aa06ea4153599164a0e80d78",
+    "Precision-Sanitizers.txt": "04bde2cb46d683683bb24507ed2afecd24496fdb3f27f6b9213fc606d0feda39",
+    "Products.txt": "d46e6380241bc60f7f9fca10d0305a949edb551d9ed6b48960b901701a8a942e"
+  }
+}

@@ -8,28 +8,28 @@
 // resonance loop. All state belongs to the voice; process() allocates nothing.
 class AnalogueLadder {
 public:
-    float process(float input,float coefficient,float resonance,float drive) noexcept {
-        const float g=std::clamp(coefficient,0.0f,0.9999f);
-        const float feedback=4.0f*std::clamp(resonance,0.0f,0.95f);
-        const float a=g*g*g*g;
-        const float history=(1.0f-g)*(state[3]+g*(state[2]+g*(state[1]+g*state[0])));
-        const float drivenInput=input*(1.0f+feedback*0.25f);
-        const float inverseDrive=1.0f/std::max(0.25f,drive);
-        float lower=-inverseDrive,upper=inverseDrive;
-        float estimate=std::clamp(previousInput,lower,upper);
+    float process(float input,double coefficient,float resonance,float drive) noexcept {
+        const double g=std::clamp(double(coefficient),0.0,0.9999);
+        const double feedback=4.0f*std::clamp(resonance,0.0f,0.95f);
+        const double a=g*g*g*g;
+        const double history=(1.0f-g)*(state[3]+g*(state[2]+g*(state[1]+g*state[0])));
+        const double drivenInput=input*(1.0f+feedback*0.25f);
+        const double inverseDrive=1.0f/std::max(0.25f,drive);
+        double lower=-inverseDrive,upper=inverseDrive;
+        double estimate=std::clamp(previousInput,lower,upper);
         for(int iteration=0;iteration<8;++iteration){
-            const float saturated=std::tanh((drivenInput-feedback*(a*estimate+history))/inverseDrive);
-            const float residual=estimate-saturated*inverseDrive;
-            if(std::abs(residual)<0.0000005f)break;
+            const double saturated=std::tanh((drivenInput-feedback*(a*estimate+history))/inverseDrive);
+            const double residual=estimate-saturated*inverseDrive;
+            if(std::abs(residual)<1.e-12)break;
             if(residual>0.0f)upper=estimate;else lower=estimate;
-            const float derivative=1.0f+feedback*a*(1.0f-saturated*saturated);
-            const float candidate=estimate-residual/derivative;
+            const double derivative=1.0f+feedback*a*(1.0f-saturated*saturated);
+            const double candidate=estimate-residual/derivative;
             estimate=candidate>lower&&candidate<upper?candidate:0.5f*(lower+upper);
         }
         previousInput=estimate;
-        float output=estimate;
+        double output=estimate;
         for(auto& memory:state){
-            const float stage=g*output+(1.0f-g)*memory;
+            const double stage=g*output+(1.0f-g)*memory;
             memory=2.0f*stage-memory;
             output=stage;
         }
@@ -37,8 +37,8 @@ public:
     }
     void reset() noexcept {state={};previousInput=0.0f;}
 private:
-    std::array<float,4> state{};
-    float previousInput=0.0f;
+    std::array<double,4> state{};
+    double previousInput=0.0;
 };
 
 // Acid-voiced four-stage TPT loop: a faster first pole and a third/fourth
@@ -47,31 +47,31 @@ private:
 // from disappearing when a full-scale oscillator enters the nonlinear loop.
 class AcidResonantFilter {
 public:
-    float process(float input,float g,float resonance,float drive) noexcept {
-        const float first=2*g/(1+2*g),other=g/(1+g);
-        const std::array<float,4> c{first,other,other,other};
-        float a=1,history=0;
+    float process(float input,double g,float resonance,float drive) noexcept {
+        const double first=2.0*g/(1+2.0*g),other=g/(1+g);
+        const std::array<double,4> c{first,other,other,other};
+        double a=1,history=0;
         for(size_t i=0;i<4;++i){a*=c[i];history=c[i]*history+(1-c[i])*state[i];}
-        const float feedback=4.2f*std::pow(std::clamp(resonance/0.95f,0.0f,1.0f),1.25f);
+        const double feedback=4.2f*std::pow(std::clamp(resonance/0.95f,0.0f,1.0f),1.25f);
         constexpr float headroom=.18f;
-        const float source=input*headroom*(1+.5f*feedback);
-        const float inverseDrive=1/(1+1.5f*std::clamp(drive,0.0f,1.0f));
-        float lower=-inverseDrive,upper=inverseDrive,estimate=std::clamp(previousInput,lower,upper);
+        const double source=input*headroom*(1+.5f*feedback);
+        const double inverseDrive=1/(1+1.5f*std::clamp(drive,0.0f,1.0f));
+        double lower=-inverseDrive,upper=inverseDrive,estimate=std::clamp(previousInput,lower,upper);
         for(int i=0;i<8;++i){
-            const float t=std::tanh((source-feedback*(a*estimate+history))/inverseDrive);
-            const float error=estimate-inverseDrive*t;
-            if(std::abs(error)<1e-7f)break;
+            const double t=std::tanh((source-feedback*(a*estimate+history))/inverseDrive);
+            const double error=estimate-inverseDrive*t;
+            if(std::abs(error)<1e-12)break;
             if(error>0)upper=estimate;else lower=estimate;
-            const float next=estimate-error/(1+feedback*a*(1-t*t));
+            const double next=estimate-error/(1+feedback*a*(1-t*t));
             estimate=next>lower&&next<upper?next:(lower+upper)*.5f;
         }
-        previousInput=estimate;float output=estimate,third=0;
-        for(size_t i=0;i<4;++i){const float y=c[i]*output+(1-c[i])*state[i];state[i]=2*y-state[i];output=y;if(i==2)third=y;}
+        previousInput=estimate;double output=estimate,third=0;
+        for(size_t i=0;i<4;++i){const double y=c[i]*output+(1-c[i])*state[i];state[i]=2*y-state[i];output=y;if(i==2)third=y;}
         return (.65f*output+.35f*third)/headroom;
     }
     void reset() noexcept {state={};previousInput=0;}
 private:
-    std::array<float,4> state{};float previousInput=0;
+    std::array<double,4> state{};double previousInput=0;
 };
 
 // Deterministic per-voice drift avoids a shared random generator on the audio thread.
@@ -132,7 +132,7 @@ inline void advanceTimedEnvelope(float& level,bool& decaying,float& releaseStart
 
 // Finite-duration capacitor-style curves, with exact endpoints even at short times.
 struct AnalogueEnvelope {
-    double phase=0;float level=0,releaseLevel=0,decayLevel=1;int stage=0;
+    double phase=0,sustainRate=0;float level=0,releaseLevel=0,decayLevel=1,sustainSlew=0;int stage=0;
     static float charge(double t,float curve=0) noexcept {const double k=4+8*curve;t=std::clamp(t,0.0,1.0);return std::abs(k)<.00001?float(t):float(-std::expm1(-k*t)/(-std::expm1(-k)));}
     float next(bool released,double sr,float attack,float decay,float sustain,float release,float hold=0,float attackCurve=0,float decayCurve=0,float releaseCurve=0) noexcept {
         if(released&&stage!=3){stage=3;phase=0;releaseLevel=level;}
@@ -140,7 +140,7 @@ struct AnalogueEnvelope {
         else if(stage==0){phase+=1/std::max(1.0,double(attack)*sr);level=charge(phase,attackCurve);if(phase>=1){level=1;stage=hold>0?4:1;phase=0;decayLevel=1;}}
         else if(stage==4){level=1;phase+=1/std::max(1.0,double(hold)*sr);if(phase>=1){stage=1;phase=0;}}
         else if(stage==1){phase+=1/std::max(1.0,double(decay)*sr);level=sustain+(decayLevel-sustain)*(1-charge(phase,decayCurve));if(phase>=1){stage=2;level=sustain;}}
-        else level+=.01f*(sustain-level);
+        else {if(sustainRate!=sr){sustainRate=sr;sustainSlew=float(-std::expm1(-1/(std::max(1.0,sr)*.001)));}level+=sustainSlew*(sustain-level);}
         return level;
     }
 };
@@ -179,7 +179,10 @@ struct AnalogueColour {
         return shaped+s.wet*(ac-shaped);
     }
 };
-inline std::array<float,3> analogueSvf(float input,float g,float damping,float* state) noexcept {
-    const float band=(state[0]+g*(input-state[1]))/(1+g*(g+damping)),low=state[1]+g*band;
-    state[0]=2*band-state[0];state[1]=2*low-state[1];return {low,input-damping*band-low,band};
+// Double integrator state preserves low-cutoff accuracy at 4x internal rates.
+inline std::array<float,3> analogueSvf(float input,double g,double damping,double* state) noexcept {
+    const double band=(state[0]+g*(double(input)-state[1]))/(1+g*(g+damping));
+    const double low=state[1]+g*band;
+    state[0]=2*band-state[0];state[1]=2*low-state[1];
+    return {float(low),float(double(input)-damping*band-low),float(band)};
 }

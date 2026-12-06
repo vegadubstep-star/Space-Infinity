@@ -1,0 +1,12 @@
+[ 14%] Built target SpaceInfinityFactoryBank
+[ 17%] Built target SpaceInfinityExtraBanks
+[ 26%] Built target SpaceInfinityArtwork
+[ 78%] Built target SpaceInfinitySamples
+[ 94%] Built target SpaceInfinity
+[100%] Built target SpaceInfinity_VST3
+[ 14%] Built target SpaceInfinityFactoryBank
+[ 17%] Built target SpaceInfinityExtraBanks
+[ 26%] Built target SpaceInfinityArtwork
+[ 78%] Built target SpaceInfinitySamples
+[ 94%] Built target SpaceInfinity
+[100%] Built target SpaceInfinity_Standalone

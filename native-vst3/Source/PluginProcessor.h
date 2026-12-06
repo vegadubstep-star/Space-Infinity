@@ -67,7 +67,7 @@ public:
     static juce::String eqId(int band,const char* field);
     static constexpr std::array<float,7> eqFrequencies{60,120,250,500,1000,3000,8000};
     static juce::StringArray oscillatorWaves(bool follow=false);
-    static float oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement=0);
+    static float oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement=0,bool bandlimited=false);
     static float oscillatorSample(double phase,int wave);
     static float warpedSample(double phase,int wave,int mode,float amount,float modulator);
     static juce::StringArray filterNames(bool originalOnly=false);
@@ -252,7 +252,7 @@ private:
         bool sampleLoop = false,sampleFinished=false;
         float stereoSide=0.0f, noiseMemory=0.0f;
         float releaseStart=-1.0f;
-        float dcInput[2]{},dcOutput[2]{};
+        double dcInput[2]{},dcOutput[2]{};
         AnalogueDrift drift;
         std::array<double,3> lfoPhase{},lfoAge{};
         std::array<float,3> lfoMemory{};
@@ -260,9 +260,9 @@ private:
         std::array<AcidResonantFilter,2> acidFilter;
 
         uint32_t noiseState=1;
-        AnalogueColour colour,voltageColour;float filterSideState[2]{},filterSideCascade[2]{};
+        AnalogueColour colour,voltageColour;double filterSideState[2]{},filterSideCascade[2]{};
         std::array<double,127> extraPhase1{}, extraPhase2{};
-        float filterState[2]{}, filterCascade[2]{};
+        double filterState[2]{}, filterCascade[2]{};
         unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
     std::array<Voice,24> voices{};
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();
