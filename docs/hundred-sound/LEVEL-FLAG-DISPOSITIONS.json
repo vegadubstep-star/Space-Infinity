@@ -1,0 +1,17 @@
+[
+  {
+    "key": "F1052",
+    "name": "Ion Wire",
+    "flag": "Third/first fresh-note level differs strongly in the fixed authoring phrase.",
+    "disposition": "Existing intentional trance-gated lead; the phrase samples different gate phases. No preset gain or gate-pattern edit was made in this pass.",
+    "gate_enabled": true,
+    "gate_depth": 0.85,
+    "lfo_1_2_3_enabled": false,
+    "previous_third_to_first_db": -14.653512374429207,
+    "current_flag": {
+      "key": "F1052",
+      "name": "Ion Wire",
+      "third_to_first_db": -19.81197450325254
+    }
+  }
+]

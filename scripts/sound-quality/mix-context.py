@@ -2,15 +2,16 @@
 import argparse,wave,json,math
 from pathlib import Path
 import numpy as np
-p=argparse.ArgumentParser();p.add_argument('audit',type=Path);p.add_argument('output',type=Path);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-rows=json.loads((a.audit/'Final/bank_201.json').read_text());byid={r['id']:r for r in rows};records=[];rng=np.random.default_rng(20261206)
+p=argparse.ArgumentParser();p.add_argument('audit',type=Path);p.add_argument('output',type=Path);p.add_argument('--renders',default='Final');p.add_argument('--all-roles',action='store_true');a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+render_folder=a.audit/a.renders
+rows=json.loads((render_folder/'bank_201.json').read_text());byid={r['id']:r for r in rows};records=[];rng=np.random.default_rng(20261206)
 def load(file):
  with wave.open(str(file),'rb') as w:
   sr=w.getframerate();assert w.getsampwidth()==3 and w.getnchannels()==2;raw=np.frombuffer(w.readframes(w.getnframes()),np.uint8).reshape(-1,3);q=raw[:,0].astype(np.int32)|(raw[:,1].astype(np.int32)<<8)|(raw[:,2].astype(np.int32)<<16);q=(q^0x800000)-0x800000
  return sr,q.reshape(-1,2)/8388608
-for file in sorted((a.audit/'Final').glob('Audition_*.wav')):
+for file in sorted(render_folder.glob('Audition_*.wav')):
  ordinal=int(file.stem.split('_')[-1]);r=byid[200+ordinal]
- if 'lead' not in r['metrics']['category'].lower():continue
+ if not a.all_roles and 'lead' not in r['metrics']['category'].lower():continue
  newer=a.audit/'Level-Final'/file.name;sr,lead=load(newer if newer.exists() else file);n=len(lead);back=np.zeros(n);time=np.arange(n)/sr
  for start in np.arange(0,n/sr,.5):
   t=time-start;active=(t>=0)&(t<.22);u=t[active];phase=2*np.pi*(48*u+75*.018*(1-np.exp(-u/.018)));back[active]+=.24*np.sin(phase)*np.exp(-u/.055)

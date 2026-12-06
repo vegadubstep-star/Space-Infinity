@@ -1,0 +1,14 @@
+{
+  "source_commit": "064ff0f62ddffb2509da24d801355f913e46e045",
+  "run_id": 47672373131,
+  "run_url": "https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47672373131",
+  "inputs": {
+    "validation_only": true,
+    "publish_release": false,
+    "installer_zip_only": false
+  },
+  "package_job": "skipped",
+  "installer_zip_job": "skipped",
+  "status": "in_progress",
+  "scope": "Native Windows compilation and regressions only. Actual FL Studio host validation remains separate."
+}

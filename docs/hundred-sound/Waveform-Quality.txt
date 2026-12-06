@@ -33,4 +33,4 @@ Warp checks passed: improved 25 / 26 eligible; geometric ratio 0.119442
 WT 2 flexible LFO mode 0 block64/257 maximum error 0; modulation RMS change 0.00742186
 WT 2 flexible LFO mode 1 block64/257 maximum error 0; modulation RMS change 0.00733597
 Inactive sub envelope difference 0; tight legacy release tail RMS 1.6487e-20
-Waveform/scan scenarios 150; alias comparisons 42; worst cleaned/raw alias-energy ratio 3.93897e-05; max low-fundamental shift dB 1.82935e-06; cold processor construction ms 1550.07
+Waveform/scan scenarios 150; alias comparisons 42; worst cleaned/raw alias-energy ratio 3.93897e-05; max low-fundamental shift dB 1.82935e-06; cold processor construction ms 2566.95

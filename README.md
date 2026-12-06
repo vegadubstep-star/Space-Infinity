@@ -7,6 +7,8 @@ silver, cyan and multicolour hardware design.
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
+[Physical waveform, FM and voice-modulation refinement](docs/hundred-sound/README.md)
+
 [Custom wavetable, sub and modulation-path refinement](docs/wave-paths/README.md)
 
 [Analogue precision and oscillator quality refinement](docs/analogue-refinement/README.md)

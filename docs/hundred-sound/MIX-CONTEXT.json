@@ -1,0 +1,114 @@
+[
+  {
+    "preset": "Tunnel Knock",
+    "key": "F1001",
+    "file": "201-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.9400000000000001,
+    "mix_bus_static_attenuation_db": -1.0422110413297392,
+    "lead_to_backing_band_ratio_db": {
+      "low": 0.7903667792802037,
+      "body": 23.351303684099662,
+      "presence": 4.2041825373408575
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Chapel Bass",
+    "key": "Uuser_heritage200_H023",
+    "file": "321-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.628208708689485,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -5.5035517674366865,
+      "body": 28.60697931011298,
+      "presence": -47.87301167779225
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Anthem Beacon",
+    "key": "Uuser_heritage200_H082",
+    "file": "361-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.5459246696478559,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -44.79794322404903,
+      "body": 27.50400838881616,
+      "presence": 26.443261900582268
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Neon Traverse",
+    "key": "Uuser_heritage200_H139",
+    "file": "401-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.7797184773861892,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -30.209500663290342,
+      "body": 18.491015991002772,
+      "presence": 12.41819969101206
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Sync Transit",
+    "key": "Uuser_heritage200_H187",
+    "file": "441-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.6542463061655743,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -49.10507664628117,
+      "body": 18.507486138615935,
+      "presence": 21.515637280677655
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Chromatic Orbit",
+    "key": "Uuser_orbitvoices093_O029",
+    "file": "481-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.6001063609577021,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -44.734747530552994,
+      "body": 28.149370898869385,
+      "presence": 9.005225822389619
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Yellow Cathode",
+    "key": "F1061",
+    "file": "241-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.40842458072783616,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -40.00136053468924,
+      "body": 23.283226037499123,
+      "presence": 31.725740891093743
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Solina Silver",
+    "key": "F1114",
+    "file": "281-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.49089327835110996,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -71.61402312117792,
+      "body": 30.61184607666496,
+      "presence": 19.537151942901904
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  }
+]

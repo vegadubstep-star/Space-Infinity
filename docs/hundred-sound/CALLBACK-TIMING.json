@@ -1,0 +1,149 @@
+{
+  "platform": "Linux shared cloud container; 2 CPU-equivalents quota, not an audio workstation",
+  "conditions": "No concurrent builds, native tests or audio audits. Shared, non-real-time Linux container; no DAW or audio driver.",
+  "processing_factor": 4,
+  "callback_budget_ms": 2.6666666666666665,
+  "cases": [
+    {
+      "voices": 1,
+      "unison_per_oscillator": 1,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 0.583999998867512,
+      "p99_callback_ms": 0.974999997764826,
+      "maximum_callback_ms": 1.350999999791384,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 1,
+      "unison_per_oscillator": 7,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 1.006999999284744,
+      "p99_callback_ms": 1.315999999642372,
+      "maximum_callback_ms": 1.776999998837709,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 4,
+      "unison_per_oscillator": 1,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 0.962999999523163,
+      "p99_callback_ms": 3.344999998807907,
+      "maximum_callback_ms": 13.071000002324581,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 4,
+      "unison_per_oscillator": 7,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 2.037999998778105,
+      "p99_callback_ms": 5.819000001996756,
+      "maximum_callback_ms": 8.484000001102686,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 8,
+      "unison_per_oscillator": 1,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 1.410999998450279,
+      "p99_callback_ms": 2.004999998956919,
+      "maximum_callback_ms": 4.849999997764826,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 8,
+      "unison_per_oscillator": 7,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 3.483000002801418,
+      "p99_callback_ms": 5.725000001490116,
+      "maximum_callback_ms": 9.102999996393919,
+      "block_budget_ms": 2.666666666666667
+    }
+  ],
+  "median_over_budget_cases": [
+    {
+      "voices": 8,
+      "unison_per_oscillator": 7
+    }
+  ],
+  "conclusion": "Diagnostic only. Heavy 8-note/7-voice unison exceeds the 128-sample callback budget on this machine. Do not certify low-latency real-time performance from native regression success.",
+  "previous_run_cases": [
+    {
+      "voices": 1,
+      "unison_per_oscillator": 1,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 0.598000001162291,
+      "p99_callback_ms": 1.276000000536442,
+      "maximum_callback_ms": 2.258000001311302,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 1,
+      "unison_per_oscillator": 7,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 1.041999999433756,
+      "p99_callback_ms": 1.712999999523163,
+      "maximum_callback_ms": 2.660999998450279,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 4,
+      "unison_per_oscillator": 1,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 0.987999998033047,
+      "p99_callback_ms": 1.879000000655651,
+      "maximum_callback_ms": 4.153000000864267,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 4,
+      "unison_per_oscillator": 7,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 2.03999999910593,
+      "p99_callback_ms": 3.730000000447035,
+      "maximum_callback_ms": 3.793999999761581,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 8,
+      "unison_per_oscillator": 1,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 1.656999997794628,
+      "p99_callback_ms": 2.582000002264977,
+      "maximum_callback_ms": 3.260999999940395,
+      "block_budget_ms": 2.666666666666667
+    },
+    {
+      "voices": 8,
+      "unison_per_oscillator": 7,
+      "sample_rate": 48000,
+      "block_size": 128,
+      "processing_factor": 4,
+      "median_callback_ms": 3.796000000089407,
+      "p99_callback_ms": 10.863000001758337,
+      "maximum_callback_ms": 15.514999996870756,
+      "block_budget_ms": 2.666666666666667
+    }
+  ]
+}

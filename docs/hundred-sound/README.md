@@ -15,7 +15,7 @@ The six Clean VCO families below now have **102 individually revised frames**, w
 | Double sine | Fundamental plus an independently shaped second harmonic. |
 | Rectified sine | Full-wave to partly half-wave rectification, with DC removed. |
 
-Cycles are authored at 4096 points, filtered before conversion to 512-point frames, then given nine bandwidth levels. Shared immutable caches are prepared before audio starts. The extra bank consumes approximately 2 MiB and adds cold preparation work; this is not a zero-cost quality change.
+Cycles are authored at 4096 points, filtered before conversion to 512-point frames, then given nine bandwidth levels. Shared immutable caches are prepared before audio starts. The extra bank consumes approximately 2.6 MiB including retained source cycles and adds cold preparation work; this is not a zero-cost quality change.
 
 Further implementation refinements:
 
@@ -35,10 +35,22 @@ Further implementation refinements:
 
 ## Verification and remaining work
 
-`Waveform-Quality.txt` includes 150 waveform/scan cases, 42 eligible generated-wave alias comparisons, nine custom-table comparisons and 27 rendered warp cases. In that warp fixture, 25 of 26 eligible comparisons improve; the geometric mean cleaned/raw unwanted-energy ratio is 0.119442. This is a fixture-specific improvement, not an alias-free claim or a matched comparison with Serum.
+`Waveform-Quality.txt` includes 150 waveform/scan cases, 42 eligible generated-wave alias comparisons, nine custom-table comparisons and 27 rendered warp cases. In that warp fixture, 25 of 26 eligible comparisons have lower measured unwanted energy; the geometric mean cleaned/raw ratio is 0.119442. Some reductions are negligible. Saw/Bend at 90% rises from 0.0000762701 to 0.000166019, so this remains a demanding case to refine. These are fixture-specific measurements, not an alias-free claim or a matched comparison with Serum.
 
 Both free and retriggered Oscillator 2 WT modulation render identically at buffer sizes 64 and 257 in the two-note fixture. Disabled-sub envelope difference is zero. Sanitized core checks cover nine cloud operating points, grain-density transitions and 30 Hz analogue coupling.
 
 The 500-scenario audit covers 300 installed factory presets plus 200 sampler, bass, envelope, automation and stress scenarios. Automated measurements and illustrative mix renders do not certify subjective musical quality. Actual producer audition and FL Studio host performance/automation/recall testing remain required. No claim of completing 500 separate implementation changes is made.
 
+Seven measured static preset trims bring those patches to approximately −19 LUFS in the authoring phrase. Their samples, other synthesis parameters and macro routes are unchanged; `SOURCE-PARITY.json` records the proof. Changed presets are re-rendered before merging the final 500-case ledger. The one repeated-note flag is the existing intentionally gated Ion Wire patch; `LEVEL-FLAG-DISPOSITIONS.json` records its previous result and gate settings. Similarity screening finds no candidates at the configured thresholds, which does not replace comparative listening.
+
+The final Linux ledger passes all 500 scenarios, with a highest measured reconstructed peak of **−0.608 dBTP**. All **38 native regressions** passed on sound-engine commit `064ff0f`; after the seven data-only gain changes, all four bank-installation/preset-management follow-up checks and all seven replacement audio renders also passed. Both final Linux VST3 and Standalone products build. `VALIDATION.json` freezes source, product and evidence hashes.
+
 Windows validation is configured as a reports-only workflow with packaging and publishing jobs explicitly skipped. Native Windows regression success would still not certify FL Studio compatibility.
+
+`CALLBACK-TIMING.json` records six 4× processing cases at 48 kHz/128 samples. The eight-note, seven-unison-voices-per-oscillator case exceeds the 2.667 ms callback budget on the shared Linux runner. Passing functional tests does not mean heavy patches are ready for low-latency real-time use. CPU profiling and actual Windows/FL Studio host checks remain open release work.
+
+## Reproduce
+
+Build with `SPACE_INFINITY_BUILD_TESTS=ON` on Linux (a desktop/X display is required for native editor tests), or use `scripts/build-windows.ps1` on Windows. Run CTest with `--output-on-failure`; the waveform probe also accepts an output filename for the 102-frame ledger. Its optional `--timing output.json` mode records callback timings for six combinations of polyphony and unison. Run timing separately from compilation and other audio audits; a shared CI runner is not a studio workstation.
+
+The sound audit takes `output-folder matrix 1 201` and `output-folder bank 201 501`. Merge with `scripts/sound-quality/review.py`. Apply only measured, headroom-safe static gain corrections; re-render changed keys before merging final evidence. `validate-hundred-sound.py` checks the final ledger, native results, host inventory, original Suite hashes and compiled product hashes.

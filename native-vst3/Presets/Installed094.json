@@ -6,11 +6,11 @@
   "banks": {
     "SPACE_INFINITY_Heritage_200.zip": {
       "count": 132,
-      "sha256": "368be759d388c9ca4e92e9881c484c17bc9d051f4359f04844b9dbff464c33a8"
+      "sha256": "764fe322b276404d0800cc2eaf60ec964db7e5863987323f5e35f6f26a25d921"
     },
     "SPACE_INFINITY_Lush_Trance_20.zip": {
       "count": 16,
-      "sha256": "52dc1c35d6ca20b46f6563509e83b714eb09f87d3e12cd083cfd360aa8d68fe3"
+      "sha256": "b34dfcefeca8a03fa542f5f77128d8b6cb53cf18be5a62c514dfcbe8cde514d4"
     },
     "SPACE_INFINITY_Orbit_Voices.zip": {
       "count": 38,
@@ -232,7 +232,7 @@
       "reverbWetLowGain": -6
     },
     "F1010": {
-      "presetReferenceGain": 4.232845,
+      "presetReferenceGain": 7.156364,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -419,7 +419,7 @@
       "reverbWetLowGain": -6
     },
     "F1025": {
-      "presetReferenceGain": 2.173526,
+      "presetReferenceGain": 4.391932,
       "labWarmth": 0.22,
       "labVariation": 0.06,
       "analogueLabRange": 1,
@@ -1336,7 +1336,7 @@
       "macroRoute2_2": 0
     },
     "F1076": {
-      "presetReferenceGain": 10.098151,
+      "presetReferenceGain": 8.3798,
       "reverbWetLowFreq": 250,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -2005,7 +2005,7 @@
       "macroRoute2_2": 0
     },
     "F1115": {
-      "presetReferenceGain": 13.192422,
+      "presetReferenceGain": 11.240697,
       "reverbWetLowFreq": 180,
       "reverbWetMidFreq": 650,
       "reverbWetMidGain": -0.8,
@@ -4628,7 +4628,7 @@
       "fxOutput1": 0
     },
     "Uuser_heritage200_H108": {
-      "presetReferenceGain": 10.865587,
+      "presetReferenceGain": 12.486449,
       "reverb": 0.29,
       "reverbWetLowFreq": 260,
       "reverbWetLowGain": -4.5,
@@ -6407,7 +6407,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT010": {
-      "presetReferenceGain": 8.029525,
+      "presetReferenceGain": 5.914073,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,
@@ -6498,7 +6498,7 @@
       "macroRoute2_2": 0
     },
     "Uuser_lushtrance20_LT014": {
-      "presetReferenceGain": 9.20706,
+      "presetReferenceGain": 7.248184,
       "reverbWetLowFreq": 220,
       "reverbWetMidFreq": 700,
       "reverbWetMidGain": -1.2,

@@ -2861,7 +2861,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 4.232845,
+        "presetReferenceGain": 7.156364,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -2948,7 +2948,7 @@
           "depth": -0.004663
         }
       ],
-      "design_hash": "7fae4442e6e45f07b5519e5a866406a06ecb2bbfba488bc2380a0029ebd38c4d",
+      "design_hash": "e8b2b57515cb8c5044a8eb5ac4e98b47d216119f45e461ff4d7b9197b8e3f386",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -7030,7 +7030,7 @@
         "eq5Gain": 0,
         "outputSafety": 1,
         "soundLife": 0,
-        "presetReferenceGain": 2.173526,
+        "presetReferenceGain": 4.391932,
         "labWarmth": 0.22,
         "labVariation": 0.06,
         "macroRoute1": 0,
@@ -7112,7 +7112,7 @@
           "depth": 0.045
         }
       ],
-      "design_hash": "018d2febabe60b0219f29f3e51a88bc95d285e5bc45998f1783f4665faf49844",
+      "design_hash": "19e26cace036fbcc60d8729c79bb944462c26c8f8f0b668c7d8d75cc4bbb4d9b",
       "review_revision": "studio-research-091",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,
@@ -20910,7 +20910,7 @@
         "presetTrim": 15.049,
         "outputSafety": 1,
         "soundLife": 0.1,
-        "presetReferenceGain": 10.098151,
+        "presetReferenceGain": 8.3798,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -21019,7 +21019,7 @@
           "depth": -0.043697
         }
       ],
-      "design_hash": "668e2570997e630a797dd7d61f30ee954e8dd3d64a23fafb0615021aeafd6bd1",
+      "design_hash": "3037b0a68300ba9ccf5e0cff4cb80672ede799ac8d7a2515be5000a4223d7c9a",
       "macro_labels": [
         "OPEN",
         "HOLD",
@@ -31588,7 +31588,7 @@
         "distMix": 0,
         "presetTrim": 10.08563,
         "outputSafety": 1,
-        "presetReferenceGain": 13.192422,
+        "presetReferenceGain": 11.240697,
         "reverbWetMidFreq": 650,
         "reverbWetMidGain": -0.8,
         "reverbWetMidQ": 0.65,
@@ -31660,7 +31660,7 @@
           "depth": 0.045
         }
       ],
-      "design_hash": "3312d45758a5fbe2530b1962d522de2eba72ea8eee3e075de30039f80fff3b6e",
+      "design_hash": "0a0add7610fab93bec2ebbdfcb79e0d261d011fdead1575123aaa4a98fb7c11e",
       "review_revision": "track-ready-080",
       "review_level_mode": "peak",
       "review_peak_ceiling_dbfs": -0.3,

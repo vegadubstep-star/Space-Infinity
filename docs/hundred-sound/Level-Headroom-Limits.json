@@ -1,0 +1,205 @@
+[
+  {
+    "key": "F1032",
+    "name": "Metal Pursuit",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.9505602077934192,
+    "safe_boost_db": 0.01922110467932782
+  },
+  {
+    "key": "F1070",
+    "name": "Mallet Moon",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.1554270868198273,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "F1071",
+    "name": "Balearic Nylon",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.07578246285431,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "F1073",
+    "name": "Pearl Clavicle",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.2673362404150055,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "F1081",
+    "name": "Copper Strings",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.5255956807872302,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "F1150",
+    "name": "Vocal Circuit",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.853031991816483,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H007",
+    "name": "Amber Upright",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.8031752603888656,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H030",
+    "name": "Pan Lantern",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.136782961543272,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H033",
+    "name": "Copper Kalimba",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.8048530738604462,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H059",
+    "name": "Pizzicato Steps",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.2684020914647682,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H063",
+    "name": "Digital Quartet",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.3309135155417664,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H064",
+    "name": "Staccato Hall",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.0224281515150153,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H070",
+    "name": "Digital Syllable",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.17098303585734,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H110",
+    "name": "Pulse Raindrop",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.0338283246207176,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H111",
+    "name": "Anthem Fragment",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.8397039688970658,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H113",
+    "name": "Seven Sparks",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.3496065251914935,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H117",
+    "name": "Neon Harp",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.390485278948507,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H135",
+    "name": "Triangle Compass",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.6662829921550149,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H137",
+    "name": "Velvet Motion",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.7962935847591908,
+    "safe_boost_db": 0.2573421308529277
+  },
+  {
+    "key": "Uuser_heritage200_H138",
+    "name": "Crystal Runway",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.3984361758432122,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H139",
+    "name": "Neon Traverse",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.760052410817938,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H153",
+    "name": "Red Attack",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.5333426436535156,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H185",
+    "name": "Scarlet Staircase",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.5684017308375218,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H188",
+    "name": "Pulse Steps",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.272786174050868,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_heritage200_H198",
+    "name": "Noise Hat",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.8518647935653156,
+    "safe_boost_db": 0.019321951936577153
+  },
+  {
+    "key": "Uuser_lushtrance20_LT002",
+    "name": "Opal Current",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 1.970439185200835,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_lushtrance20_LT012",
+    "name": "Prismatic Breath",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.0663214294932395,
+    "safe_boost_db": 0
+  },
+  {
+    "key": "Uuser_orbitvoices093_O035",
+    "name": "Sub Reactor",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 3.1070620758363,
+    "safe_boost_db": 0.010807138037106465
+  },
+  {
+    "key": "Uuser_orbitvoices093_O037",
+    "name": "Ion Impact",
+    "reason": "Preserve transient and macro/chord headroom instead of driving the limiter harder.",
+    "wanted_db": 2.2418068652882823,
+    "safe_boost_db": 0.001064693346826337
+  }
+]

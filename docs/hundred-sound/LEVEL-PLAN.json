@@ -1,0 +1,72 @@
+{
+  "F1010": {
+    "name": "Octane Kickback",
+    "id": 210,
+    "old_gain_db": 4.232845306396484,
+    "correction_db": 2.923519,
+    "new_gain_db": 7.156364,
+    "normal_lufs_before": -21.923518551892638,
+    "worst_peak_before": 0.481159269809723,
+    "predicted_worst_peak_after": 0.6736972657467921
+  },
+  "F1025": {
+    "name": "Rounded Momentum",
+    "id": 218,
+    "old_gain_db": 2.173526763916016,
+    "correction_db": 2.218405,
+    "new_gain_db": 4.391932,
+    "normal_lufs_before": -21.218405384341796,
+    "worst_peak_before": 0.497540980577469,
+    "predicted_worst_peak_after": 0.6423165717931155
+  },
+  "F1076": {
+    "name": "Twilight Meow",
+    "id": 254,
+    "old_gain_db": 10.098152160644531,
+    "correction_db": -1.718352,
+    "new_gain_db": 8.3798,
+    "normal_lufs_before": -17.281647969146402,
+    "worst_peak_before": 1.454294443130493,
+    "predicted_worst_peak_after": 1.1932590672545849
+  },
+  "F1115": {
+    "name": "Noir Ensemble",
+    "id": 282,
+    "old_gain_db": 13.192420959472656,
+    "correction_db": -1.951724,
+    "new_gain_db": 11.240697,
+    "normal_lufs_before": -17.04827597060237,
+    "worst_peak_before": 1.6213059425354,
+    "predicted_worst_peak_after": 1.2950268507043075
+  },
+  "Uuser_heritage200_H108": {
+    "name": "Airwave Terrace",
+    "id": 381,
+    "old_gain_db": 10.865585327148438,
+    "correction_db": 1.620864,
+    "new_gain_db": 12.486449,
+    "normal_lufs_before": -20.620864092119206,
+    "worst_peak_before": 0.605502307415009,
+    "predicted_worst_peak_after": 0.7297246334738182
+  },
+  "Uuser_lushtrance20_LT010": {
+    "name": "Iridescent Promise",
+    "id": 454,
+    "old_gain_db": 8.029525756835938,
+    "correction_db": -2.115453,
+    "new_gain_db": 5.914073,
+    "normal_lufs_before": -16.88454731323969,
+    "worst_peak_before": 1.111626625061035,
+    "predicted_worst_peak_after": 0.8713373005300593
+  },
+  "Uuser_lushtrance20_LT014": {
+    "name": "Ivory Radiance",
+    "id": 458,
+    "old_gain_db": 9.207061767578125,
+    "correction_db": -1.958878,
+    "new_gain_db": 7.248184,
+    "normal_lufs_before": -17.041122108897984,
+    "worst_peak_before": 1.237868428230286,
+    "predicted_worst_peak_after": 0.9879400505864172
+  }
+}
