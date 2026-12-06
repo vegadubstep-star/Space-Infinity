@@ -7,6 +7,11 @@ silver, cyan and multicolour hardware design.
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
+[6 December development sound audit](docs/sound-quality/README.md): 500 native
+sound scenarios, sampler-fidelity and periodic-loop corrections, and 35 measured
+level refinements. Windows/FL Studio verification is pending and the updated
+installer remains held. [Serum 2 sound-capability comparison](docs/sound-quality/SERUM-COMPARISON.md).
+
 [0.9.7 SpaceStack integration](docs/UPDATE_097.md) embeds the supplied standalone
 suite's native 16-slot rack and all 15 effect engines. Its original module controls,
 graph editors, chain presets, A/B and undo remain available inside Infinity.

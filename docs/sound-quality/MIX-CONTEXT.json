@@ -1,0 +1,44 @@
+[
+  {
+    "preset": "Anthem Beacon",
+    "key": "Uuser_heritage200_H082",
+    "file": "361-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.5460320708235245,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -44.81068282337921,
+      "body": 27.518797964321745,
+      "presence": 26.782053513805035
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Chromatic Orbit",
+    "key": "Uuser_orbitvoices093_O029",
+    "file": "481-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.5991430660670567,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -44.73544775964052,
+      "body": 28.12469707557387,
+      "presence": 9.110416628401904
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  },
+  {
+    "preset": "Yellow Cathode",
+    "key": "F1061",
+    "file": "241-Mix.wav",
+    "backing": "Authored 120 BPM kick, offbeat sine bass and high-passed noise hats.",
+    "mix_peak": 0.4091324046784129,
+    "mix_bus_static_attenuation_db": 0.0,
+    "lead_to_backing_band_ratio_db": {
+      "low": -39.99574052873575,
+      "body": 23.288652304292068,
+      "presence": 31.48518993772534
+    },
+    "scope": "Spectral context and audition material only. Musical suitability requires listening."
+  }
+]

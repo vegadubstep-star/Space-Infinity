@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-06",
+  "command": "g++ -std=c++17 -fsanitize=address,undefined -fno-omit-frame-pointer -O1 native-vst3/Tests/SampleReadCore.cpp -o /tmp/infinity-sample-read-asan && /tmp/infinity-sample-read-asan",
+  "exit_code": 0,
+  "result": "Cubic sample boundaries/constants, forward/reverse periodic pitch at five rates and unaligned loop seams passed",
+  "source_sha256": {
+    "native-vst3/Source/SampleRead.h": "4e6fcff22e1aacacf320e6f818e39892fc043624fb424dd66486ddd804f25bde",
+    "native-vst3/Tests/SampleReadCore.cpp": "9e672d4c723888b25b06ea9ed308e716aee38870a1efd484bfa18d44b9bea1f1"
+  }
+}

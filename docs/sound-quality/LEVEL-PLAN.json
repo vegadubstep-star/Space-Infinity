@@ -1,0 +1,352 @@
+{
+  "F1012": {
+    "name": "Foundry Bite",
+    "id": 211,
+    "old_gain_db": 9.141956329345703,
+    "correction_db": 0.652895,
+    "new_gain_db": 9.794851,
+    "normal_lufs_before": -20.514046924495272,
+    "worst_peak_before": 0.816103518009186,
+    "predicted_worst_peak_after": 0.8798122542446757
+  },
+  "F1014": {
+    "name": "Acid Anchor",
+    "id": 212,
+    "old_gain_db": 6.758895874023438,
+    "correction_db": 2.083445,
+    "new_gain_db": 8.842341,
+    "normal_lufs_before": -21.083445391582643,
+    "worst_peak_before": 0.574213862419128,
+    "predicted_worst_peak_after": 0.7298707214649903
+  },
+  "F1016": {
+    "name": "Sine Foundation",
+    "id": 213,
+    "old_gain_db": 3.547748565673828,
+    "correction_db": 2.92612,
+    "new_gain_db": 6.473869,
+    "normal_lufs_before": -21.926120135814323,
+    "worst_peak_before": 0.449050039052963,
+    "predicted_worst_peak_after": 0.6289277324520374
+  },
+  "F1018": {
+    "name": "Filtered Pulse Sub",
+    "id": 214,
+    "old_gain_db": 4.278289794921875,
+    "correction_db": 1.707335,
+    "new_gain_db": 5.985624,
+    "normal_lufs_before": -20.70733462101429,
+    "worst_peak_before": 0.604804873466492,
+    "predicted_worst_peak_after": 0.7361766070448271
+  },
+  "F1020": {
+    "name": "Octave Undertow",
+    "id": 215,
+    "old_gain_db": 4.679763793945312,
+    "correction_db": 2.715113,
+    "new_gain_db": 7.394877,
+    "normal_lufs_before": -21.71511332444099,
+    "worst_peak_before": 0.552370309829712,
+    "predicted_worst_peak_after": 0.7550678749696086
+  },
+  "F1032": {
+    "name": "Metal Pursuit",
+    "id": 222,
+    "old_gain_db": 14.988624572753906,
+    "correction_db": 1.084423,
+    "new_gain_db": 16.073048,
+    "normal_lufs_before": -22.021736206899188,
+    "worst_peak_before": 0.776548981666565,
+    "predicted_worst_peak_after": 0.8798122542446756
+  },
+  "F1034": {
+    "name": "Acid Tread",
+    "id": 224,
+    "old_gain_db": 9.485733032226562,
+    "correction_db": -1.980656,
+    "new_gain_db": 7.505077,
+    "normal_lufs_before": -17.01934352669762,
+    "worst_peak_before": 0.869381904602051,
+    "predicted_worst_peak_after": 0.6921142209598511
+  },
+  "F1074": {
+    "name": "Vowel Snow",
+    "id": 252,
+    "old_gain_db": 13.401290893554688,
+    "correction_db": -1.85178,
+    "new_gain_db": 11.549511,
+    "normal_lufs_before": -17.148219677355304,
+    "worst_peak_before": 2.423467636108398,
+    "predicted_worst_peak_after": 1.9581601505659263
+  },
+  "F1080": {
+    "name": "Ice Drops",
+    "id": 258,
+    "old_gain_db": 13.560707092285156,
+    "correction_db": -2.219484,
+    "new_gain_db": 11.341223,
+    "normal_lufs_before": -16.780516228392003,
+    "worst_peak_before": 2.704690933227539,
+    "predicted_worst_peak_after": 2.094804299430908
+  },
+  "F1114": {
+    "name": "Solina Silver",
+    "id": 281,
+    "old_gain_db": 11.334373474121094,
+    "correction_db": -1.885737,
+    "new_gain_db": 9.448636,
+    "normal_lufs_before": -17.114262540167235,
+    "worst_peak_before": 1.015968441963196,
+    "predicted_worst_peak_after": 0.817698771171728
+  },
+  "F1128": {
+    "name": "Choir Spiral",
+    "id": 290,
+    "old_gain_db": 7.249561309814453,
+    "correction_db": -1.5339,
+    "new_gain_db": 5.715661,
+    "normal_lufs_before": -17.466099855976857,
+    "worst_peak_before": 2.536300659179688,
+    "predicted_worst_peak_after": 2.125718378501546
+  },
+  "Uuser_heritage200_H014": {
+    "name": "Glass Suitcase",
+    "id": 319,
+    "old_gain_db": 9.597099304199219,
+    "correction_db": 2.440442,
+    "new_gain_db": 12.037541,
+    "normal_lufs_before": -21.440441856385004,
+    "worst_peak_before": 0.439353317022324,
+    "predicted_worst_peak_after": 0.5818834463631962
+  },
+  "Uuser_heritage200_H051": {
+    "name": "Amber Atmosphere",
+    "id": 337,
+    "old_gain_db": 13.656898498535156,
+    "correction_db": -2.76568,
+    "new_gain_db": 10.891218,
+    "normal_lufs_before": -16.234319874656077,
+    "worst_peak_before": 1.177970409393311,
+    "predicted_worst_peak_after": 0.8567426254279948
+  },
+  "Uuser_heritage200_H054": {
+    "name": "Glass Canopy",
+    "id": 339,
+    "old_gain_db": 8.394306182861328,
+    "correction_db": -2.074794,
+    "new_gain_db": 6.319512,
+    "normal_lufs_before": -16.925205915807886,
+    "worst_peak_before": 0.716444492340088,
+    "predicted_worst_peak_after": 0.5642126826079075
+  },
+  "Uuser_heritage200_H059": {
+    "name": "Pizzicato Steps",
+    "id": 343,
+    "old_gain_db": 6.39727783203125,
+    "correction_db": 0.731813,
+    "new_gain_db": 7.129091,
+    "normal_lufs_before": -21.998487162749598,
+    "worst_peak_before": 0.808722198009491,
+    "predicted_worst_peak_after": 0.8798122542446757
+  },
+  "Uuser_heritage200_H118": {
+    "name": "Velvet Sequence Key",
+    "id": 389,
+    "old_gain_db": 9.158016204833984,
+    "correction_db": 1.022142,
+    "new_gain_db": 10.180159,
+    "normal_lufs_before": -21.09566153169277,
+    "worst_peak_before": 0.782137095928192,
+    "predicted_worst_peak_after": 0.8798122542446755
+  },
+  "Uuser_heritage200_H127": {
+    "name": "Sub Terminal",
+    "id": 395,
+    "old_gain_db": 6.489841461181641,
+    "correction_db": 2.122366,
+    "new_gain_db": 8.612207,
+    "normal_lufs_before": -21.570222435936568,
+    "worst_peak_before": 0.689083278179169,
+    "predicted_worst_peak_after": 0.8798122542446756
+  },
+  "Uuser_heritage200_H137": {
+    "name": "Velvet Motion",
+    "id": 399,
+    "old_gain_db": 1.032791137695312,
+    "correction_db": 0.539949,
+    "new_gain_db": 1.57274,
+    "normal_lufs_before": -21.08648610689419,
+    "worst_peak_before": 0.82678496837616,
+    "predicted_worst_peak_after": 0.8798122542446755
+  },
+  "Uuser_heritage200_H138": {
+    "name": "Crystal Runway",
+    "id": 400,
+    "old_gain_db": 2.425518035888672,
+    "correction_db": 0.709851,
+    "new_gain_db": 3.135369,
+    "normal_lufs_before": -22.098178058017957,
+    "worst_peak_before": 0.810769557952881,
+    "predicted_worst_peak_after": 0.8798122542446756
+  },
+  "Uuser_heritage200_H181": {
+    "name": "Scarlet Strings",
+    "id": 435,
+    "old_gain_db": 8.581123352050781,
+    "correction_db": -1.644569,
+    "new_gain_db": 6.936554,
+    "normal_lufs_before": -17.355431056145374,
+    "worst_peak_before": 0.648750603199005,
+    "predicted_worst_peak_after": 0.5368455128439293
+  },
+  "Uuser_heritage200_H186": {
+    "name": "FM Clockwork",
+    "id": 440,
+    "old_gain_db": 1.328556060791016,
+    "correction_db": 1.005883,
+    "new_gain_db": 2.334439,
+    "normal_lufs_before": -20.806101157604783,
+    "worst_peak_before": 0.783602595329285,
+    "predicted_worst_peak_after": 0.8798122542446756
+  },
+  "Uuser_heritage200_H187": {
+    "name": "Sync Transit",
+    "id": 441,
+    "old_gain_db": 0.363136291503906,
+    "correction_db": 1.876928,
+    "new_gain_db": 2.240064,
+    "normal_lufs_before": -20.87692764754246,
+    "worst_peak_before": 0.385466903448105,
+    "predicted_worst_peak_after": 0.47844660522449417
+  },
+  "Uuser_heritage200_H194": {
+    "name": "Copper Tom",
+    "id": 444,
+    "old_gain_db": 1.5804443359375,
+    "correction_db": 2.167066,
+    "new_gain_db": 3.747511,
+    "normal_lufs_before": -21.167066371100265,
+    "worst_peak_before": 0.518714547157288,
+    "predicted_worst_peak_after": 0.6657048888219965
+  },
+  "Uuser_heritage200_H198": {
+    "name": "Noise Hat",
+    "id": 445,
+    "old_gain_db": 0.590663909912109,
+    "correction_db": 3.0,
+    "new_gain_db": 3.590664,
+    "normal_lufs_before": -25.784022576147883,
+    "worst_peak_before": 0.554819285869598,
+    "predicted_worst_peak_after": 0.7837030717715919
+  },
+  "Uuser_heritage200_H200": {
+    "name": "Glass Clonk",
+    "id": 446,
+    "old_gain_db": -3.634418487548828,
+    "correction_db": 3.0,
+    "new_gain_db": -0.634418,
+    "normal_lufs_before": -22.059726652032758,
+    "worst_peak_before": 0.282213985919952,
+    "predicted_worst_peak_after": 0.3986378507295696
+  },
+  "Uuser_orbitvoices093_O034": {
+    "name": "Dark Matter",
+    "id": 486,
+    "old_gain_db": -1.417564392089844,
+    "correction_db": 2.52436,
+    "new_gain_db": 1.106796,
+    "normal_lufs_before": -22.49671164451923,
+    "worst_peak_before": 0.657918334007263,
+    "predicted_worst_peak_after": 0.8798122542446755
+  },
+  "Uuser_orbitvoices093_O035": {
+    "name": "Sub Reactor",
+    "id": 487,
+    "old_gain_db": 0.512538909912109,
+    "correction_db": 0.896557,
+    "new_gain_db": 1.409096,
+    "normal_lufs_before": -23.003429019612735,
+    "worst_peak_before": 0.793527781963348,
+    "predicted_worst_peak_after": 0.8798122542446756
+  },
+  "Uuser_orbitvoices093_O037": {
+    "name": "Ion Impact",
+    "id": 489,
+    "old_gain_db": 1.369808197021484,
+    "correction_db": 1.373933,
+    "new_gain_db": 2.743741,
+    "normal_lufs_before": -22.617444403979857,
+    "worst_peak_before": 0.751092374324799,
+    "predicted_worst_peak_after": 0.8798122542446755
+  },
+  "Uuser_orbitvoices093_O038": {
+    "name": "Void Anchor",
+    "id": 490,
+    "old_gain_db": -1.275436401367188,
+    "correction_db": 2.494801,
+    "new_gain_db": 1.219365,
+    "normal_lufs_before": -21.494801253424082,
+    "worst_peak_before": 0.472275674343109,
+    "predicted_worst_peak_after": 0.6294128997346388
+  },
+  "Uuser_orbitvoices093_O040": {
+    "name": "Quantum Engine",
+    "id": 492,
+    "old_gain_db": -3.660018920898438,
+    "correction_db": 3.0,
+    "new_gain_db": -0.660019,
+    "normal_lufs_before": -22.189632031840272,
+    "worst_peak_before": 0.489397019147873,
+    "predicted_worst_peak_after": 0.6912916637728316
+  },
+  "Uuser_orbitvoices093_O041": {
+    "name": "Magnetic Knock",
+    "id": 493,
+    "old_gain_db": -2.632980346679688,
+    "correction_db": 3.0,
+    "new_gain_db": 0.36702,
+    "normal_lufs_before": -22.088487377709477,
+    "worst_peak_before": 0.524019062519073,
+    "predicted_worst_peak_after": 0.740196599906209
+  },
+  "Uuser_orbitvoices093_O043": {
+    "name": "Reactor Coil",
+    "id": 495,
+    "old_gain_db": -1.082374572753906,
+    "correction_db": 2.889383,
+    "new_gain_db": 1.807008,
+    "normal_lufs_before": -21.889382739598833,
+    "worst_peak_before": 0.52424818277359,
+    "predicted_worst_peak_after": 0.7311493036459911
+  },
+  "Uuser_orbitvoices093_O044": {
+    "name": "Proton Punch",
+    "id": 496,
+    "old_gain_db": -2.730899810791016,
+    "correction_db": 3.0,
+    "new_gain_db": 0.2691,
+    "normal_lufs_before": -23.291916193081992,
+    "worst_peak_before": 0.516389727592468,
+    "predicted_worst_peak_after": 0.7294198778818778
+  },
+  "Uuser_orbitvoices093_O046": {
+    "name": "Violet Pressure",
+    "id": 498,
+    "old_gain_db": -4.570644378662109,
+    "correction_db": 2.958505,
+    "new_gain_db": -1.612139,
+    "normal_lufs_before": -21.958505486315804,
+    "worst_peak_before": 0.424714684486389,
+    "predicted_worst_peak_after": 0.5970662891779593
+  },
+  "Uuser_orbitvoices093_O047": {
+    "name": "Blackstar Sub",
+    "id": 499,
+    "old_gain_db": -2.643184661865234,
+    "correction_db": 2.985335,
+    "new_gain_db": 0.34215,
+    "normal_lufs_before": -21.9853348983965,
+    "worst_peak_before": 0.481629610061646,
+    "predicted_worst_peak_after": 0.6791722359077813
+  }
+}

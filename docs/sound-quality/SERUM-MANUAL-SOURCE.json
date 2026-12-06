@@ -1,0 +1,9 @@
+{
+  "official_url": "https://xferrecords.com/manual/serum-2/docs",
+  "retrieved": "2026-12-06",
+  "pages": 354,
+  "sha256": "310af1f2e80f767bdf6d8765f71ff1f53bf6b80db5373300881593aa90c80765",
+  "uploaded_copy_located": false,
+  "comparison": "SERUM-COMPARISON.md",
+  "scope": "Documentation and current Infinity source; no Serum instance or matched reference audio was measured."
+}

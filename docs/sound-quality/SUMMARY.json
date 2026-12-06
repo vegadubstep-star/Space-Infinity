@@ -1,0 +1,2684 @@
+{
+  "date": "2026-12-06",
+  "native_render_scenarios": 500,
+  "passed": 500,
+  "require_investigation": 0,
+  "groups": {
+    "sampler fidelity": {
+      "cases": 80,
+      "passed": 80
+    },
+    "bass weight": {
+      "cases": 40,
+      "passed": 40
+    },
+    "acid sweep": {
+      "cases": 24,
+      "passed": 24
+    },
+    "lead body and width": {
+      "cases": 24,
+      "passed": 24
+    },
+    "sample performance": {
+      "cases": 8,
+      "passed": 8
+    },
+    "sample glide": {
+      "cases": 8,
+      "passed": 8
+    },
+    "analogue stability": {
+      "cases": 16,
+      "passed": 16
+    },
+    "factory preset": {
+      "cases": 300,
+      "passed": 300
+    }
+  },
+  "low_frequency_fidelity_max_abs_error_db": 4.20232690339968e-07,
+  "high_frequency_fidelity_max_abs_error_db": 0.164610816258426,
+  "roles": {
+    "Offbeat Bass Stabs": {
+      "count": 12,
+      "median_lufs": -19.5882861216517,
+      "minimum_lufs": -21.124240996665307,
+      "maximum_lufs": -18.9570981815007,
+      "presets": [
+        {
+          "key": "F1001",
+          "name": "Tunnel Knock",
+          "lufs": -20.005309329472148,
+          "stress_lufs": -20.655153291183783,
+          "true_peak_4x": 0.92277204990387,
+          "stress_peak_4x": 0.900828540325165
+        },
+        {
+          "key": "F1002",
+          "name": "Reptile Rubber",
+          "lufs": -19.088266336774748,
+          "stress_lufs": -21.388431093816294,
+          "true_peak_4x": 0.659588277339935,
+          "stress_peak_4x": 0.507650256156921
+        },
+        {
+          "key": "F1003",
+          "name": "Gate Impact",
+          "lufs": -18.9570981815007,
+          "stress_lufs": -22.331295814644715,
+          "true_peak_4x": 0.794412076473236,
+          "stress_peak_4x": 0.642044544219971
+        },
+        {
+          "key": "F1004",
+          "name": "Yellow Reactor",
+          "lufs": -21.124240996665307,
+          "stress_lufs": -20.918121940706037,
+          "true_peak_4x": 0.815620601177216,
+          "stress_peak_4x": 0.927523910999298
+        },
+        {
+          "key": "F1005",
+          "name": "Ocean Hammer",
+          "lufs": -19.442496048181212,
+          "stress_lufs": -19.333475488297626,
+          "true_peak_4x": 0.826609194278717,
+          "stress_peak_4x": 0.746127486228943
+        },
+        {
+          "key": "F1006",
+          "name": "District Vowel",
+          "lufs": -19.8583233680222,
+          "stress_lufs": -23.265634935383687,
+          "true_peak_4x": 0.879281461238861,
+          "stress_peak_4x": 0.699081897735596
+        },
+        {
+          "key": "F1007",
+          "name": "Razor Offbeat",
+          "lufs": -19.590799310588704,
+          "stress_lufs": -21.16279673154702,
+          "true_peak_4x": 0.467863500118256,
+          "stress_peak_4x": 0.328698843717575
+        },
+        {
+          "key": "F1008",
+          "name": "Steel Bounce",
+          "lufs": -19.585772932714693,
+          "stress_lufs": -20.588725270010528,
+          "true_peak_4x": 0.783607065677643,
+          "stress_peak_4x": 0.805763483047485
+        },
+        {
+          "key": "F1009",
+          "name": "Velvet Punch",
+          "lufs": -19.905059297179054,
+          "stress_lufs": -20.06144272888584,
+          "true_peak_4x": 0.323678225278854,
+          "stress_peak_4x": 0.333732843399048
+        },
+        {
+          "key": "F1010",
+          "name": "Octane Kickback",
+          "lufs": -19.235676332420667,
+          "stress_lufs": -19.374629728556137,
+          "true_peak_4x": 0.584175646305084,
+          "stress_peak_4x": 0.694893002510071
+        },
+        {
+          "key": "F1012",
+          "name": "Foundry Bite",
+          "lufs": -19.861148487623957,
+          "stress_lufs": -23.28716403413126,
+          "true_peak_4x": 0.879791498184204,
+          "stress_peak_4x": 0.592718839645386
+        },
+        {
+          "key": "F1014",
+          "name": "Acid Anchor",
+          "lufs": -18.999999348778633,
+          "stress_lufs": -21.282579226995896,
+          "true_peak_4x": 0.729870855808258,
+          "stress_peak_4x": 0.716471791267395
+        }
+      ]
+    },
+    "Sub Bass Stabs": {
+      "count": 3,
+      "median_lufs": -18.99999876317449,
+      "minimum_lufs": -19.00000199076931,
+      "maximum_lufs": -18.999997872545652,
+      "presets": [
+        {
+          "key": "F1016",
+          "name": "Sine Foundation",
+          "lufs": -18.99999876317449,
+          "stress_lufs": -16.300796616540403,
+          "true_peak_4x": 0.461601316928864,
+          "stress_peak_4x": 0.62892484664917
+        },
+        {
+          "key": "F1018",
+          "name": "Filtered Pulse Sub",
+          "lufs": -19.00000199076931,
+          "stress_lufs": -18.683154060135987,
+          "true_peak_4x": 0.736176431179047,
+          "stress_peak_4x": 0.73571366071701
+        },
+        {
+          "key": "F1020",
+          "name": "Octave Undertow",
+          "lufs": -18.999997872545652,
+          "stress_lufs": -16.146262781953357,
+          "true_peak_4x": 0.544006645679474,
+          "stress_peak_4x": 0.755067884922028
+        }
+      ]
+    },
+    "Rolling Bass": {
+      "count": 9,
+      "median_lufs": -19.495743404508747,
+      "minimum_lufs": -20.93731626207304,
+      "maximum_lufs": -18.952775440189278,
+      "presets": [
+        {
+          "key": "F1023",
+          "name": "FM Rail",
+          "lufs": -18.987249030188405,
+          "stress_lufs": -20.385598006310584,
+          "true_peak_4x": 0.728546500205994,
+          "stress_peak_4x": 0.679169893264771
+        },
+        {
+          "key": "F1024",
+          "name": "Reed Motor",
+          "lufs": -19.495743404508747,
+          "stress_lufs": -20.195825276172396,
+          "true_peak_4x": 0.607457995414734,
+          "stress_peak_4x": 0.565204679965973
+        },
+        {
+          "key": "F1025",
+          "name": "Rounded Momentum",
+          "lufs": -19.80011681184148,
+          "stress_lufs": -19.68700238426954,
+          "true_peak_4x": 0.459431856870651,
+          "stress_peak_4x": 0.479466915130615
+        },
+        {
+          "key": "F1027",
+          "name": "Needle Motion",
+          "lufs": -19.930836091318657,
+          "stress_lufs": -19.879469545838138,
+          "true_peak_4x": 0.709186494350433,
+          "stress_peak_4x": 0.717878520488739
+        },
+        {
+          "key": "F1028",
+          "name": "Sync Conveyor",
+          "lufs": -19.25697717199248,
+          "stress_lufs": -20.15846649600046,
+          "true_peak_4x": 0.779819130897522,
+          "stress_peak_4x": 0.712045192718506
+        },
+        {
+          "key": "F1031",
+          "name": "Fifth Locomotion",
+          "lufs": -19.611960156473774,
+          "stress_lufs": -21.39715077421468,
+          "true_peak_4x": 0.894488632678986,
+          "stress_peak_4x": 0.721275627613068
+        },
+        {
+          "key": "F1032",
+          "name": "Metal Pursuit",
+          "lufs": -20.93731626207304,
+          "stress_lufs": -19.83277322239684,
+          "true_peak_4x": 0.879811763763428,
+          "stress_peak_4x": 0.67546808719635
+        },
+        {
+          "key": "F1033",
+          "name": "Drawbar Roller",
+          "lufs": -18.952775440189278,
+          "stress_lufs": -20.08571018139119,
+          "true_peak_4x": 0.756618618965149,
+          "stress_peak_4x": 0.728601217269897
+        },
+        {
+          "key": "F1034",
+          "name": "Acid Tread",
+          "lufs": -19.000003359494105,
+          "stress_lufs": -24.78155473654089,
+          "true_peak_4x": 0.692113995552063,
+          "stress_peak_4x": 0.445460796356201
+        }
+      ]
+    },
+    "Uplifting Leads": {
+      "count": 6,
+      "median_lufs": -18.74132634123727,
+      "minimum_lufs": -19.451907483717797,
+      "maximum_lufs": -17.92941512230141,
+      "presets": [
+        {
+          "key": "F1037",
+          "name": "Gilded Flight",
+          "lufs": -18.71382693624711,
+          "stress_lufs": -6.052995409957934,
+          "true_peak_4x": 0.4371697306633,
+          "stress_peak_4x": 0.930836856365204
+        },
+        {
+          "key": "F1038",
+          "name": "Northern Horizon",
+          "lufs": -17.978671463107776,
+          "stress_lufs": -5.740842048997599,
+          "true_peak_4x": 0.330619364976883,
+          "stress_peak_4x": 0.929481685161591
+        },
+        {
+          "key": "F1039",
+          "name": "Universal Flame",
+          "lufs": -19.379182059941453,
+          "stress_lufs": -6.601543143638122,
+          "true_peak_4x": 0.354928314685822,
+          "stress_peak_4x": 0.929564952850342
+        },
+        {
+          "key": "F1041",
+          "name": "Solar Promise",
+          "lufs": -19.451907483717797,
+          "stress_lufs": -6.271348240098949,
+          "true_peak_4x": 0.383297145366669,
+          "stress_peak_4x": 0.930579721927643
+        },
+        {
+          "key": "F1042",
+          "name": "Frost Anthem",
+          "lufs": -18.768825746227424,
+          "stress_lufs": -5.894049277666429,
+          "true_peak_4x": 0.424517750740051,
+          "stress_peak_4x": 0.930856227874756
+        },
+        {
+          "key": "F1045",
+          "name": "Desert Blade",
+          "lufs": -17.92941512230141,
+          "stress_lufs": -14.384429643885985,
+          "true_peak_4x": 0.330867648124695,
+          "stress_peak_4x": 0.240570902824402
+        }
+      ]
+    },
+    "Hard Trance Leads": {
+      "count": 7,
+      "median_lufs": -19.3320270611995,
+      "minimum_lufs": -20.18193740336552,
+      "maximum_lufs": -18.596111539355583,
+      "presets": [
+        {
+          "key": "F1046",
+          "name": "Reptile Signal",
+          "lufs": -19.26171612036801,
+          "stress_lufs": -13.713560710089265,
+          "true_peak_4x": 0.387376517057419,
+          "stress_peak_4x": 0.335153609514236
+        },
+        {
+          "key": "F1047",
+          "name": "Iguana Chrome",
+          "lufs": -18.596111539355583,
+          "stress_lufs": -13.616485742621196,
+          "true_peak_4x": 0.268167763948441,
+          "stress_peak_4x": 0.32667076587677
+        },
+        {
+          "key": "F1049",
+          "name": "Proxima Horn",
+          "lufs": -19.822350396166875,
+          "stress_lufs": -12.617229503017725,
+          "true_peak_4x": 0.277349770069122,
+          "stress_peak_4x": 0.358250319957733
+        },
+        {
+          "key": "F1051",
+          "name": "Orbital Steel",
+          "lufs": -18.855555274161496,
+          "stress_lufs": -11.863416031053008,
+          "true_peak_4x": 0.296007186174393,
+          "stress_peak_4x": 0.35627144575119
+        },
+        {
+          "key": "F1052",
+          "name": "Ion Wire",
+          "lufs": -20.18193740336552,
+          "stress_lufs": -10.28410182462636,
+          "true_peak_4x": 0.292228758335114,
+          "stress_peak_4x": 0.80234307050705
+        },
+        {
+          "key": "F1053",
+          "name": "Ocean Descent",
+          "lufs": -19.3320270611995,
+          "stress_lufs": -13.325147058354862,
+          "true_peak_4x": 0.305204510688782,
+          "stress_peak_4x": 0.317980766296387
+        },
+        {
+          "key": "F1054",
+          "name": "Rainbow Pressure",
+          "lufs": -19.742847869125583,
+          "stress_lufs": -12.795954850850238,
+          "true_peak_4x": 0.258017480373383,
+          "stress_peak_4x": 0.344577610492706
+        }
+      ]
+    },
+    "90s German Leads": {
+      "count": 7,
+      "median_lufs": -18.936358656269352,
+      "minimum_lufs": -19.21457942778645,
+      "maximum_lufs": -18.820406438649805,
+      "presets": [
+        {
+          "key": "F1056",
+          "name": "Virtual Voltage",
+          "lufs": -18.820406438649805,
+          "stress_lufs": -11.916936798872955,
+          "true_peak_4x": 0.323437064886093,
+          "stress_peak_4x": 0.426863312721252
+        },
+        {
+          "key": "F1057",
+          "name": "Power District",
+          "lufs": -19.006172823114536,
+          "stress_lufs": -15.190846194361482,
+          "true_peak_4x": 0.224279671907425,
+          "stress_peak_4x": 0.214927911758423
+        },
+        {
+          "key": "F1059",
+          "name": "Saucer Alloy",
+          "lufs": -18.935072841755268,
+          "stress_lufs": -15.894695735680815,
+          "true_peak_4x": 0.269016772508621,
+          "stress_peak_4x": 0.248371124267578
+        },
+        {
+          "key": "F1061",
+          "name": "Yellow Cathode",
+          "lufs": -18.91021695288724,
+          "stress_lufs": -16.642278965509732,
+          "true_peak_4x": 0.235134616494179,
+          "stress_peak_4x": 0.230928808450699
+        },
+        {
+          "key": "F1062",
+          "name": "Energetic Fifth",
+          "lufs": -18.936358656269352,
+          "stress_lufs": -13.0634505343384,
+          "true_peak_4x": 0.31065171957016,
+          "stress_peak_4x": 0.355993270874023
+        },
+        {
+          "key": "F1063",
+          "name": "Metronomic Edge",
+          "lufs": -19.21457942778645,
+          "stress_lufs": -12.748365902695113,
+          "true_peak_4x": 0.308747202157974,
+          "stress_peak_4x": 0.364553689956665
+        },
+        {
+          "key": "F1065",
+          "name": "Never Over",
+          "lufs": -18.98529216253445,
+          "stress_lufs": -15.863610270198068,
+          "true_peak_4x": 0.286131620407104,
+          "stress_peak_4x": 0.266230642795563
+        }
+      ]
+    },
+    "Trance Plucks": {
+      "count": 18,
+      "median_lufs": -18.614181202963447,
+      "minimum_lufs": -22.085729534572994,
+      "maximum_lufs": -17.52341905297962,
+      "presets": [
+        {
+          "key": "F1066",
+          "name": "Glass Meridian",
+          "lufs": -17.785895605121883,
+          "stress_lufs": -6.168617631917258,
+          "true_peak_4x": 0.767439663410187,
+          "stress_peak_4x": 0.930446028709412
+        },
+        {
+          "key": "F1067",
+          "name": "Pearl Harbour",
+          "lufs": -18.114656107958997,
+          "stress_lufs": -6.151176208708015,
+          "true_peak_4x": 0.742675423622131,
+          "stress_peak_4x": 0.928788125514984
+        },
+        {
+          "key": "F1068",
+          "name": "Emerald Chime",
+          "lufs": -19.512204270734994,
+          "stress_lufs": -4.94327860879397,
+          "true_peak_4x": 0.473331660032272,
+          "stress_peak_4x": 0.93106347322464
+        },
+        {
+          "key": "F1070",
+          "name": "Mallet Moon",
+          "lufs": -22.085729534572994,
+          "stress_lufs": -8.023866018903806,
+          "true_peak_4x": 0.40730419754982,
+          "stress_peak_4x": 0.930437803268433
+        },
+        {
+          "key": "F1071",
+          "name": "Balearic Nylon",
+          "lufs": -21.0287583596659,
+          "stress_lufs": -13.683058313018135,
+          "true_peak_4x": 0.496268451213837,
+          "stress_peak_4x": 0.930820167064667
+        },
+        {
+          "key": "F1072",
+          "name": "Neon Compass",
+          "lufs": -19.08831425398232,
+          "stress_lufs": -7.442472445998932,
+          "true_peak_4x": 0.926752924919128,
+          "stress_peak_4x": 0.929288446903229
+        },
+        {
+          "key": "F1073",
+          "name": "Pearl Clavicle",
+          "lufs": -21.209611091468254,
+          "stress_lufs": -7.639047713443209,
+          "true_peak_4x": 0.611977458000183,
+          "stress_peak_4x": 0.929449379444122
+        },
+        {
+          "key": "F1074",
+          "name": "Vowel Snow",
+          "lufs": -18.99999983173575,
+          "stress_lufs": -5.466176576385862,
+          "true_peak_4x": 0.65142285823822,
+          "stress_peak_4x": 0.930084109306335
+        },
+        {
+          "key": "F1075",
+          "name": "Needle Arc",
+          "lufs": -17.97506420020536,
+          "stress_lufs": -5.555641211478194,
+          "true_peak_4x": 0.927822947502136,
+          "stress_peak_4x": 0.930353462696075
+        },
+        {
+          "key": "F1076",
+          "name": "Twilight Meow",
+          "lufs": -17.96945887278274,
+          "stress_lufs": -4.410006386761227,
+          "true_peak_4x": 0.8826824426651,
+          "stress_peak_4x": 0.931243121623993
+        },
+        {
+          "key": "F1077",
+          "name": "Nineties Drawbar",
+          "lufs": -18.216481002142096,
+          "stress_lufs": -7.325877610842472,
+          "true_peak_4x": 0.799646198749542,
+          "stress_peak_4x": 0.931359469890594
+        },
+        {
+          "key": "F1078",
+          "name": "Quartz Horizon",
+          "lufs": -17.52341905297962,
+          "stress_lufs": -7.824662281044801,
+          "true_peak_4x": 0.929458975791931,
+          "stress_peak_4x": 0.931527137756348
+        },
+        {
+          "key": "F1079",
+          "name": "Ribbon Pulse",
+          "lufs": -18.248440944475682,
+          "stress_lufs": -7.112466661286699,
+          "true_peak_4x": 0.86635959148407,
+          "stress_peak_4x": 0.930870950222015
+        },
+        {
+          "key": "F1080",
+          "name": "Ice Drops",
+          "lufs": -18.99684612078049,
+          "stress_lufs": -6.912763030680611,
+          "true_peak_4x": 0.723517298698425,
+          "stress_peak_4x": 0.931024074554443
+        },
+        {
+          "key": "F1081",
+          "name": "Copper Strings",
+          "lufs": -20.418337988929146,
+          "stress_lufs": -7.793422920854278,
+          "true_peak_4x": 0.352317243814468,
+          "stress_peak_4x": 0.930945098400116
+        },
+        {
+          "key": "F1082",
+          "name": "Prism Fold",
+          "lufs": -17.713462342124416,
+          "stress_lufs": -5.859160857919054,
+          "true_peak_4x": 0.700688362121582,
+          "stress_peak_4x": 0.93037360906601
+        },
+        {
+          "key": "F1084",
+          "name": "Cathedral Tear",
+          "lufs": -18.878006389858836,
+          "stress_lufs": -5.633257099797656,
+          "true_peak_4x": 0.374151885509491,
+          "stress_peak_4x": 0.929717659950256
+        },
+        {
+          "key": "F1085",
+          "name": "Crystal Relay",
+          "lufs": -18.35035601606806,
+          "stress_lufs": -6.934657237946504,
+          "true_peak_4x": 0.890982091426849,
+          "stress_peak_4x": 0.931020498275757
+        }
+      ]
+    },
+    "Airy Pads": {
+      "count": 6,
+      "median_lufs": -19.11716872667237,
+      "minimum_lufs": -19.658157984037476,
+      "maximum_lufs": -18.721327593007743,
+      "presets": [
+        {
+          "key": "F1087",
+          "name": "Polar Choir",
+          "lufs": -19.421165739318198,
+          "stress_lufs": -8.94269735288435,
+          "true_peak_4x": 0.413130015134811,
+          "stress_peak_4x": 0.930428802967072
+        },
+        {
+          "key": "F1088",
+          "name": "Granular Stardust",
+          "lufs": -19.658157984037476,
+          "stress_lufs": -8.353510612707366,
+          "true_peak_4x": 0.512699604034424,
+          "stress_peak_4x": 0.930416882038116
+        },
+        {
+          "key": "F1090",
+          "name": "Ooh Dawn",
+          "lufs": -19.27119172277254,
+          "stress_lufs": -8.228071619590603,
+          "true_peak_4x": 0.381348550319672,
+          "stress_peak_4x": 0.929889261722565
+        },
+        {
+          "key": "F1092",
+          "name": "Crystalline Heaven",
+          "lufs": -18.963145730572204,
+          "stress_lufs": -7.78389387695909,
+          "true_peak_4x": 0.26022669672966,
+          "stress_peak_4x": 0.928711175918579
+        },
+        {
+          "key": "F1093",
+          "name": "Fifth Heaven",
+          "lufs": -18.782092225309093,
+          "stress_lufs": -8.874875942238672,
+          "true_peak_4x": 0.34952700138092,
+          "stress_peak_4x": 0.929122090339661
+        },
+        {
+          "key": "F1094",
+          "name": "Aurora Silk",
+          "lufs": -18.721327593007743,
+          "stress_lufs": -8.64500120863877,
+          "true_peak_4x": 0.482101082801819,
+          "stress_peak_4x": 0.929695546627045
+        }
+      ]
+    },
+    "Dark Pads": {
+      "count": 9,
+      "median_lufs": -18.81647042470315,
+      "minimum_lufs": -20.06100517504537,
+      "maximum_lufs": -18.144824631236705,
+      "presets": [
+        {
+          "key": "F1096",
+          "name": "Obsidian Choir",
+          "lufs": -18.87086127982519,
+          "stress_lufs": -10.542945359871656,
+          "true_peak_4x": 0.342598140239716,
+          "stress_peak_4x": 0.927400946617126
+        },
+        {
+          "key": "F1097",
+          "name": "Midnight Formant",
+          "lufs": -18.686336009284418,
+          "stress_lufs": -26.40760126078626,
+          "true_peak_4x": 0.374260187149048,
+          "stress_peak_4x": 0.164319306612015
+        },
+        {
+          "key": "F1098",
+          "name": "Ghost Chamber",
+          "lufs": -18.144824631236705,
+          "stress_lufs": -6.453875804454484,
+          "true_peak_4x": 0.483220607042313,
+          "stress_peak_4x": 0.930092334747314
+        },
+        {
+          "key": "F1100",
+          "name": "Shadow Bow",
+          "lufs": -18.336187970969547,
+          "stress_lufs": -9.415861301491443,
+          "true_peak_4x": 0.321281969547272,
+          "stress_peak_4x": 0.929132699966431
+        },
+        {
+          "key": "F1101",
+          "name": "Iron Cathedral",
+          "lufs": -18.44106814398877,
+          "stress_lufs": -6.349176199034745,
+          "true_peak_4x": 0.342710435390472,
+          "stress_peak_4x": 0.929113328456879
+        },
+        {
+          "key": "F1102",
+          "name": "Submerged Halo",
+          "lufs": -19.07615965388405,
+          "stress_lufs": -10.052281737721765,
+          "true_peak_4x": 0.377418041229248,
+          "stress_peak_4x": 0.928779125213623
+        },
+        {
+          "key": "F1103",
+          "name": "Dusk Circuit",
+          "lufs": -18.81647042470315,
+          "stress_lufs": -9.835707003065606,
+          "true_peak_4x": 0.332503587007523,
+          "stress_peak_4x": 0.926603317260742
+        },
+        {
+          "key": "F1104",
+          "name": "Eclipse Air",
+          "lufs": -20.06100517504537,
+          "stress_lufs": -10.740149862079166,
+          "true_peak_4x": 0.468764066696167,
+          "stress_peak_4x": 0.929610729217529
+        },
+        {
+          "key": "F1105",
+          "name": "Nocturne Machine",
+          "lufs": -18.865796852277935,
+          "stress_lufs": -9.56972473533671,
+          "true_peak_4x": 0.359227508306503,
+          "stress_peak_4x": 0.928487777709961
+        }
+      ]
+    },
+    "Strings": {
+      "count": 12,
+      "median_lufs": -19.28978662214987,
+      "minimum_lufs": -22.32636901568614,
+      "maximum_lufs": -18.185889386650754,
+      "presets": [
+        {
+          "key": "F1109",
+          "name": "Cathedral Arco",
+          "lufs": -18.582883897394865,
+          "stress_lufs": -6.76734292419081,
+          "true_peak_4x": 0.36496838927269,
+          "stress_peak_4x": 0.930531144142151
+        },
+        {
+          "key": "F1110",
+          "name": "Staccato Voltage",
+          "lufs": -20.38092325027779,
+          "stress_lufs": -9.727348606314843,
+          "true_peak_4x": 0.389223515987396,
+          "stress_peak_4x": 0.930106461048126
+        },
+        {
+          "key": "F1112",
+          "name": "Trembling Skyline",
+          "lufs": -19.30706092752244,
+          "stress_lufs": -6.31858162840423,
+          "true_peak_4x": 0.416005104780197,
+          "stress_peak_4x": 0.930370986461639
+        },
+        {
+          "key": "F1114",
+          "name": "Solina Silver",
+          "lufs": -19.000001065069696,
+          "stress_lufs": -8.791382358586114,
+          "true_peak_4x": 0.31312569975853,
+          "stress_peak_4x": 0.828673124313354
+        },
+        {
+          "key": "F1115",
+          "name": "Noir Ensemble",
+          "lufs": -18.301129602696935,
+          "stress_lufs": -5.446072991448228,
+          "true_peak_4x": 0.302643805742264,
+          "stress_peak_4x": 0.92869234085083
+        },
+        {
+          "key": "Uuser_heritage200_H057",
+          "name": "Symphonic Avenue",
+          "lufs": -18.763665104743925,
+          "stress_lufs": -15.917203516587923,
+          "true_peak_4x": 0.335307985544205,
+          "stress_peak_4x": 0.401138544082642
+        },
+        {
+          "key": "Uuser_heritage200_H058",
+          "name": "Cello Gallery",
+          "lufs": -18.185889386650754,
+          "stress_lufs": -6.287444775007319,
+          "true_peak_4x": 0.502538442611694,
+          "stress_peak_4x": 0.930381894111633
+        },
+        {
+          "key": "Uuser_heritage200_H059",
+          "name": "Pizzicato Steps",
+          "lufs": -21.266676137592956,
+          "stress_lufs": -15.767096958456063,
+          "true_peak_4x": 0.377181380987167,
+          "stress_peak_4x": 0.879812121391296
+        },
+        {
+          "key": "Uuser_heritage200_H060",
+          "name": "Chamber Cinema",
+          "lufs": -20.460249429189314,
+          "stress_lufs": -14.646532161723227,
+          "true_peak_4x": 0.47757962346077,
+          "stress_peak_4x": 0.931301116943359
+        },
+        {
+          "key": "Uuser_heritage200_H062",
+          "name": "Velvet Orchestra",
+          "lufs": -19.2725123167773,
+          "stress_lufs": -6.290303856225672,
+          "true_peak_4x": 0.361818075180054,
+          "stress_peak_4x": 0.930157840251923
+        },
+        {
+          "key": "Uuser_heritage200_H063",
+          "name": "Digital Quartet",
+          "lufs": -22.32636901568614,
+          "stress_lufs": -20.52889619173877,
+          "true_peak_4x": 0.375821471214294,
+          "stress_peak_4x": 0.928762435913086
+        },
+        {
+          "key": "Uuser_heritage200_H064",
+          "name": "Staccato Hall",
+          "lufs": -21.9960402964258,
+          "stress_lufs": -19.59991588115506,
+          "true_peak_4x": 0.547542333602905,
+          "stress_peak_4x": 0.932361245155334
+        }
+      ]
+    },
+    "Trance Pianos": {
+      "count": 2,
+      "median_lufs": -19.581097171133077,
+      "minimum_lufs": -20.149361719393116,
+      "maximum_lufs": -19.012832622873038,
+      "presets": [
+        {
+          "key": "F1117",
+          "name": "Rave Hammer Piano",
+          "lufs": -19.012832622873038,
+          "stress_lufs": -10.750554180746837,
+          "true_peak_4x": 0.358871102333069,
+          "stress_peak_4x": 0.92987984418869
+        },
+        {
+          "key": "F1118",
+          "name": "Sunlit Grand",
+          "lufs": -20.149361719393116,
+          "stress_lufs": -13.703251520331262,
+          "true_peak_4x": 0.446612417697906,
+          "stress_peak_4x": 0.929560244083405
+        }
+      ]
+    },
+    "Rhythmic Plucks": {
+      "count": 25,
+      "median_lufs": -19.000001687619903,
+      "minimum_lufs": -22.027768780075643,
+      "maximum_lufs": -17.521565295849314,
+      "presets": [
+        {
+          "key": "F1122",
+          "name": "Polar Cascade",
+          "lufs": -19.085098326594423,
+          "stress_lufs": -6.066047569544801,
+          "true_peak_4x": 0.927553057670593,
+          "stress_peak_4x": 0.92990243434906
+        },
+        {
+          "key": "F1123",
+          "name": "Silk Pendulum",
+          "lufs": -18.81685684037042,
+          "stress_lufs": -10.812452563514354,
+          "true_peak_4x": 0.692436218261719,
+          "stress_peak_4x": 0.930867791175842
+        },
+        {
+          "key": "F1124",
+          "name": "Glass Triplets",
+          "lufs": -18.977267361498793,
+          "stress_lufs": -6.956505445291325,
+          "true_peak_4x": 0.789023578166962,
+          "stress_peak_4x": 0.929460167884827
+        },
+        {
+          "key": "F1125",
+          "name": "Ivory Orbit",
+          "lufs": -18.924381940573166,
+          "stress_lufs": -7.629720096654456,
+          "true_peak_4x": 0.816636085510254,
+          "stress_peak_4x": 0.930966377258301
+        },
+        {
+          "key": "F1127",
+          "name": "Marimba Constellation",
+          "lufs": -19.06063391996846,
+          "stress_lufs": -5.50423829505908,
+          "true_peak_4x": 0.52802312374115,
+          "stress_peak_4x": 0.930263578891754
+        },
+        {
+          "key": "F1128",
+          "name": "Choir Spiral",
+          "lufs": -19.000001687619903,
+          "stress_lufs": -6.749832471874323,
+          "true_peak_4x": 0.570548057556152,
+          "stress_peak_4x": 0.93021696805954
+        },
+        {
+          "key": "F1129",
+          "name": "Prism Random",
+          "lufs": -18.738435928848183,
+          "stress_lufs": -6.413031465585474,
+          "true_peak_4x": 0.748200654983521,
+          "stress_peak_4x": 0.930394232273102
+        },
+        {
+          "key": "F1130",
+          "name": "Pizzicato Conductor",
+          "lufs": -19.52309710959555,
+          "stress_lufs": -11.045363766572109,
+          "true_peak_4x": 0.515859127044678,
+          "stress_peak_4x": 0.930576086044312
+        },
+        {
+          "key": "F1132",
+          "name": "Reptile Circuit",
+          "lufs": -18.715221802171396,
+          "stress_lufs": -3.067352979934787,
+          "true_peak_4x": 0.888394176959991,
+          "stress_peak_4x": 0.929666817188263
+        },
+        {
+          "key": "F1133",
+          "name": "Yellow Sequence",
+          "lufs": -18.802856553652315,
+          "stress_lufs": -5.327059695813876,
+          "true_peak_4x": 0.744152009487152,
+          "stress_peak_4x": 0.899743676185608
+        },
+        {
+          "key": "F1134",
+          "name": "Lunar Pizzicato",
+          "lufs": -17.521565295849314,
+          "stress_lufs": -7.380242433927161,
+          "true_peak_4x": 0.928738534450531,
+          "stress_peak_4x": 0.931800484657288
+        },
+        {
+          "key": "F1135",
+          "name": "Liquid Voltage",
+          "lufs": -18.761609886901613,
+          "stress_lufs": -8.295797126405844,
+          "true_peak_4x": 0.850871801376343,
+          "stress_peak_4x": 0.682408392429352
+        },
+        {
+          "key": "F1136",
+          "name": "Foundry Pulse",
+          "lufs": -18.549744468290296,
+          "stress_lufs": -6.620607723894236,
+          "true_peak_4x": 0.773230195045471,
+          "stress_peak_4x": 0.779952466487885
+        },
+        {
+          "key": "F1137",
+          "name": "Emerald Relay",
+          "lufs": -18.723269223010444,
+          "stress_lufs": -7.552091435628825,
+          "true_peak_4x": 0.707067668437958,
+          "stress_peak_4x": 0.693877995014191
+        },
+        {
+          "key": "F1138",
+          "name": "Night Train",
+          "lufs": -18.498127727745775,
+          "stress_lufs": -5.948555166254528,
+          "true_peak_4x": 0.926818251609802,
+          "stress_peak_4x": 0.81136167049408
+        },
+        {
+          "key": "F1139",
+          "name": "Velvet Clockwork",
+          "lufs": -19.07657977798709,
+          "stress_lufs": -5.288793587349624,
+          "true_peak_4x": 0.910738348960876,
+          "stress_peak_4x": 0.918226182460785
+        },
+        {
+          "key": "Uuser_heritage200_H135",
+          "name": "Triangle Compass",
+          "lufs": -20.655740943091054,
+          "stress_lufs": -8.311410728474389,
+          "true_peak_4x": 0.490527093410492,
+          "stress_peak_4x": 0.930165708065033
+        },
+        {
+          "key": "Uuser_heritage200_H137",
+          "name": "Velvet Motion",
+          "lufs": -20.54653919600907,
+          "stress_lufs": -11.685896609955678,
+          "true_peak_4x": 0.42775958776474,
+          "stress_peak_4x": 0.879812002182007
+        },
+        {
+          "key": "Uuser_heritage200_H138",
+          "name": "Crystal Runway",
+          "lufs": -21.388328438884276,
+          "stress_lufs": -11.259171810525498,
+          "true_peak_4x": 0.380724608898163,
+          "stress_peak_4x": 0.879812002182007
+        },
+        {
+          "key": "Uuser_heritage200_H139",
+          "name": "Neon Traverse",
+          "lufs": -21.744420859249665,
+          "stress_lufs": -6.892561653120436,
+          "true_peak_4x": 0.668903470039368,
+          "stress_peak_4x": 0.930190682411194
+        },
+        {
+          "key": "Uuser_heritage200_H185",
+          "name": "Scarlet Staircase",
+          "lufs": -21.546045976762723,
+          "stress_lufs": -10.28908108826312,
+          "true_peak_4x": 0.583143413066864,
+          "stress_peak_4x": 0.92757111787796
+        },
+        {
+          "key": "Uuser_heritage200_H186",
+          "name": "FM Clockwork",
+          "lufs": -19.800218923019106,
+          "stress_lufs": -11.143573171833518,
+          "true_peak_4x": 0.393080651760101,
+          "stress_peak_4x": 0.879812180995941
+        },
+        {
+          "key": "Uuser_heritage200_H187",
+          "name": "Sync Transit",
+          "lufs": -19.00000084562568,
+          "stress_lufs": -12.013081419941207,
+          "true_peak_4x": 0.478446543216705,
+          "stress_peak_4x": 0.422410666942596
+        },
+        {
+          "key": "Uuser_heritage200_H188",
+          "name": "Pulse Steps",
+          "lufs": -22.027768780075643,
+          "stress_lufs": -11.957750528657133,
+          "true_peak_4x": 0.432715803384781,
+          "stress_peak_4x": 0.927322566509247
+        },
+        {
+          "key": "Uuser_heritage200_H189",
+          "name": "Ring Current",
+          "lufs": -19.711829213074175,
+          "stress_lufs": -9.265737075280246,
+          "true_peak_4x": 0.40261048078537,
+          "stress_peak_4x": 0.871540367603302
+        }
+      ]
+    },
+    "Choir Stabs": {
+      "count": 6,
+      "median_lufs": -19.371954837244438,
+      "minimum_lufs": -22.799127424504114,
+      "maximum_lufs": -17.911452704799107,
+      "presets": [
+        {
+          "key": "F1142",
+          "name": "Iron Tenor",
+          "lufs": -19.24138920566857,
+          "stress_lufs": -11.356517483689453,
+          "true_peak_4x": 0.590675532817841,
+          "stress_peak_4x": 0.92905730009079
+        },
+        {
+          "key": "F1144",
+          "name": "Soprano Blade",
+          "lufs": -17.911452704799107,
+          "stress_lufs": -7.142422230565481,
+          "true_peak_4x": 0.842658400535583,
+          "stress_peak_4x": 0.932395696640015
+        },
+        {
+          "key": "F1146",
+          "name": "Monastery Impact",
+          "lufs": -18.4731654466494,
+          "stress_lufs": -12.61499477925826,
+          "true_peak_4x": 0.900525987148285,
+          "stress_peak_4x": 0.928902149200439
+        },
+        {
+          "key": "F1147",
+          "name": "Silver Vowel",
+          "lufs": -20.443470698628598,
+          "stress_lufs": -14.754099699722156,
+          "true_peak_4x": 0.38349774479866,
+          "stress_peak_4x": 0.92934113740921
+        },
+        {
+          "key": "F1148",
+          "name": "Granitic Oh",
+          "lufs": -19.502520468820308,
+          "stress_lufs": -15.074541467456523,
+          "true_peak_4x": 0.897959411144257,
+          "stress_peak_4x": 0.929521918296814
+        },
+        {
+          "key": "F1150",
+          "name": "Vocal Circuit",
+          "lufs": -22.799127424504114,
+          "stress_lufs": -18.401039425147708,
+          "true_peak_4x": 0.546315371990204,
+          "stress_peak_4x": 0.92965441942215
+        }
+      ]
+    },
+    "Acid": {
+      "count": 8,
+      "median_lufs": -20.132018345633384,
+      "minimum_lufs": -20.24619215444558,
+      "maximum_lufs": -19.642618216251336,
+      "presets": [
+        {
+          "key": "F1151",
+          "name": "Liquid Chronicle",
+          "lufs": -20.230419003730123,
+          "stress_lufs": -20.334093319583566,
+          "true_peak_4x": 0.278555124998093,
+          "stress_peak_4x": 0.265764594078064
+        },
+        {
+          "key": "F1153",
+          "name": "Pulse Corrosion",
+          "lufs": -19.642618216251336,
+          "stress_lufs": -20.197641633069342,
+          "true_peak_4x": 0.28514900803566,
+          "stress_peak_4x": 0.233285427093506
+        },
+        {
+          "key": "F1154",
+          "name": "Resonant Wire",
+          "lufs": -20.24619215444558,
+          "stress_lufs": -21.33733206553185,
+          "true_peak_4x": 0.235653340816498,
+          "stress_peak_4x": 0.231140598654747
+        },
+        {
+          "key": "F1155",
+          "name": "Squelch Reactor",
+          "lufs": -20.136665839520532,
+          "stress_lufs": -20.436081359867465,
+          "true_peak_4x": 0.28341144323349,
+          "stress_peak_4x": 0.252297937870026
+        },
+        {
+          "key": "F1156",
+          "name": "Biting Cathode",
+          "lufs": -20.045744051340954,
+          "stress_lufs": -20.161121031977377,
+          "true_peak_4x": 0.316186279058456,
+          "stress_peak_4x": 0.265661597251892
+        },
+        {
+          "key": "F1157",
+          "name": "Deep Silver Acid",
+          "lufs": -20.12737085174624,
+          "stress_lufs": -20.15927760534187,
+          "true_peak_4x": 0.307899713516235,
+          "stress_peak_4x": 0.260744005441666
+        },
+        {
+          "key": "F1158",
+          "name": "Glass Acid",
+          "lufs": -20.138971659146137,
+          "stress_lufs": -19.917312302935066,
+          "true_peak_4x": 0.291624814271927,
+          "stress_peak_4x": 0.27765366435051
+        },
+        {
+          "key": "F1160",
+          "name": "Velvet Slide",
+          "lufs": -19.878916824665367,
+          "stress_lufs": -20.471263560606538,
+          "true_peak_4x": 0.306980907917023,
+          "stress_peak_4x": 0.239536166191101
+        }
+      ]
+    },
+    "Piano": {
+      "count": 2,
+      "median_lufs": -19.926453920255135,
+      "minimum_lufs": -20.799726913623154,
+      "maximum_lufs": -19.053180926887112,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H007",
+          "name": "Amber Upright",
+          "lufs": -20.799726913623154,
+          "stress_lufs": -15.169752813768454,
+          "true_peak_4x": 0.43711394071579,
+          "stress_peak_4x": 0.930264472961426
+        },
+        {
+          "key": "Uuser_heritage200_H008",
+          "name": "Dream Corridor",
+          "lufs": -19.053180926887112,
+          "stress_lufs": -13.308388849248926,
+          "true_peak_4x": 0.90021163225174,
+          "stress_peak_4x": 0.722647190093994
+        }
+      ]
+    },
+    "Electric Keys": {
+      "count": 4,
+      "median_lufs": -18.881597466710332,
+      "minimum_lufs": -20.170468799134575,
+      "maximum_lufs": -18.742221837811737,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H011",
+          "name": "Tine Nocturne",
+          "lufs": -20.170468799134575,
+          "stress_lufs": -18.245550038128716,
+          "true_peak_4x": 0.426252484321594,
+          "stress_peak_4x": 0.759134531021118
+        },
+        {
+          "key": "Uuser_heritage200_H013",
+          "name": "Silver Dyno",
+          "lufs": -18.742221837811737,
+          "stress_lufs": -15.088617299415601,
+          "true_peak_4x": 0.279069036245346,
+          "stress_peak_4x": 0.791232526302338
+        },
+        {
+          "key": "Uuser_heritage200_H014",
+          "name": "Glass Suitcase",
+          "lufs": -19.000001240922014,
+          "stress_lufs": -24.2359605183004,
+          "true_peak_4x": 0.581883311271667,
+          "stress_peak_4x": 0.5744948387146
+        },
+        {
+          "key": "Uuser_heritage200_H017",
+          "name": "Electric Velvet",
+          "lufs": -18.76319369249865,
+          "stress_lufs": -13.908084369500658,
+          "true_peak_4x": 0.288172990083694,
+          "stress_peak_4x": 0.928879380226135
+        }
+      ]
+    },
+    "Organ": {
+      "count": 4,
+      "median_lufs": -18.94281125837096,
+      "minimum_lufs": -19.141485112518374,
+      "maximum_lufs": -18.661143449315336,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H023",
+          "name": "Chapel Bass",
+          "lufs": -18.763368460867714,
+          "stress_lufs": -16.2383865847167,
+          "true_peak_4x": 0.486318171024323,
+          "stress_peak_4x": 0.503542006015778
+        },
+        {
+          "key": "Uuser_heritage200_H026",
+          "name": "Velvet Chapel",
+          "lufs": -19.141485112518374,
+          "stress_lufs": -10.520530574593014,
+          "true_peak_4x": 0.183145835995674,
+          "stress_peak_4x": 0.508339941501617
+        },
+        {
+          "key": "Uuser_heritage200_H027",
+          "name": "Digital Nave",
+          "lufs": -19.12225405587421,
+          "stress_lufs": -8.705099786333678,
+          "true_peak_4x": 0.263238847255707,
+          "stress_peak_4x": 0.782159805297852
+        },
+        {
+          "key": "Uuser_heritage200_H028",
+          "name": "Rave Congregation Keys",
+          "lufs": -18.661143449315336,
+          "stress_lufs": -16.47229677774542,
+          "true_peak_4x": 0.547511756420135,
+          "stress_peak_4x": 0.528957545757294
+        }
+      ]
+    },
+    "Mallets": {
+      "count": 5,
+      "median_lufs": -19.313194188315652,
+      "minimum_lufs": -21.13973671753203,
+      "maximum_lufs": -18.273862525725853,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H030",
+          "name": "Pan Lantern",
+          "lufs": -21.13973671753203,
+          "stress_lufs": -14.232361014866633,
+          "true_peak_4x": 0.292571097612381,
+          "stress_peak_4x": 0.929754257202148
+        },
+        {
+          "key": "Uuser_heritage200_H032",
+          "name": "Silverwood",
+          "lufs": -18.90851801389627,
+          "stress_lufs": -12.232452014893456,
+          "true_peak_4x": 0.231527999043465,
+          "stress_peak_4x": 0.786566138267517
+        },
+        {
+          "key": "Uuser_heritage200_H033",
+          "name": "Copper Kalimba",
+          "lufs": -20.803471036980255,
+          "stress_lufs": -16.26189062264544,
+          "true_peak_4x": 0.345580339431763,
+          "stress_peak_4x": 0.929735243320465
+        },
+        {
+          "key": "Uuser_heritage200_H034",
+          "name": "Wind Chimes",
+          "lufs": -18.273862525725853,
+          "stress_lufs": -13.139471364202917,
+          "true_peak_4x": 0.421333074569702,
+          "stress_peak_4x": 0.932312667369843
+        },
+        {
+          "key": "Uuser_heritage200_H037",
+          "name": "Wire Garden",
+          "lufs": -19.313194188315652,
+          "stress_lufs": -15.809423270527729,
+          "true_peak_4x": 0.366483509540558,
+          "stress_peak_4x": 0.928143441677094
+        }
+      ]
+    },
+    "Bass": {
+      "count": 34,
+      "median_lufs": -19.451070803685738,
+      "minimum_lufs": -22.106872716948708,
+      "maximum_lufs": -18.764602271210425,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H039",
+          "name": "Organ Avenue",
+          "lufs": -19.878628993371574,
+          "stress_lufs": -18.147409418247843,
+          "true_peak_4x": 0.466132313013077,
+          "stress_peak_4x": 0.585688292980194
+        },
+        {
+          "key": "Uuser_heritage200_H040",
+          "name": "Digital Pick",
+          "lufs": -19.782073864275407,
+          "stress_lufs": -21.064254187333276,
+          "true_peak_4x": 0.565724611282349,
+          "stress_peak_4x": 0.50124204158783
+        },
+        {
+          "key": "Uuser_heritage200_H042",
+          "name": "Fretless Lantern",
+          "lufs": -20.118256004421422,
+          "stress_lufs": -18.882235190364973,
+          "true_peak_4x": 0.296790421009064,
+          "stress_peak_4x": 0.341565996408463
+        },
+        {
+          "key": "Uuser_heritage200_H043",
+          "name": "House Foundation",
+          "lufs": -19.373120963693598,
+          "stress_lufs": -18.58391803969484,
+          "true_peak_4x": 0.659810245037079,
+          "stress_peak_4x": 0.750165283679962
+        },
+        {
+          "key": "Uuser_heritage200_H121",
+          "name": "Seven Engine",
+          "lufs": -18.919892286320806,
+          "stress_lufs": -17.828347931016847,
+          "true_peak_4x": 0.743407785892487,
+          "stress_peak_4x": 0.699310779571533
+        },
+        {
+          "key": "Uuser_heritage200_H124",
+          "name": "Rubber Airfoil",
+          "lufs": -19.45428325180465,
+          "stress_lufs": -21.272555432247568,
+          "true_peak_4x": 0.736135840415955,
+          "stress_peak_4x": 0.616143524646759
+        },
+        {
+          "key": "Uuser_heritage200_H126",
+          "name": "Octave Motor",
+          "lufs": -19.262456914979914,
+          "stress_lufs": -19.61560191386781,
+          "true_peak_4x": 0.851125538349152,
+          "stress_peak_4x": 0.706489205360413
+        },
+        {
+          "key": "Uuser_heritage200_H127",
+          "name": "Sub Terminal",
+          "lufs": -19.44785835556683,
+          "stress_lufs": -17.72987761660318,
+          "true_peak_4x": 0.637756109237671,
+          "stress_peak_4x": 0.879812121391296
+        },
+        {
+          "key": "Uuser_heritage200_H128",
+          "name": "Resonant Landing",
+          "lufs": -18.855581215757542,
+          "stress_lufs": -21.9529645421457,
+          "true_peak_4x": 0.704696416854858,
+          "stress_peak_4x": 0.61128294467926
+        },
+        {
+          "key": "Uuser_heritage200_H130",
+          "name": "Metal Wing",
+          "lufs": -19.793486355423997,
+          "stress_lufs": -19.75704450067164,
+          "true_peak_4x": 0.533138930797577,
+          "stress_peak_4x": 0.49763685464859
+        },
+        {
+          "key": "Uuser_heritage200_H153",
+          "name": "Red Attack",
+          "lufs": -20.512961470112916,
+          "stress_lufs": -22.093002049852945,
+          "true_peak_4x": 0.882366895675659,
+          "stress_peak_4x": 0.904589295387268
+        },
+        {
+          "key": "Uuser_heritage200_H154",
+          "name": "Rubber Glacier",
+          "lufs": -19.537475043599507,
+          "stress_lufs": -21.334731932579647,
+          "true_peak_4x": 0.713659763336182,
+          "stress_peak_4x": 0.592072427272797
+        },
+        {
+          "key": "Uuser_heritage200_H155",
+          "name": "FM Sledge",
+          "lufs": -19.591620565007478,
+          "stress_lufs": -18.996163772952332,
+          "true_peak_4x": 0.570963263511658,
+          "stress_peak_4x": 0.496569752693176
+        },
+        {
+          "key": "Uuser_heritage200_H157",
+          "name": "Sync Excavator",
+          "lufs": -18.982821305993003,
+          "stress_lufs": -17.54424798792791,
+          "true_peak_4x": 0.509176969528198,
+          "stress_peak_4x": 0.576100289821625
+        },
+        {
+          "key": "Uuser_heritage200_H158",
+          "name": "Ring Undertow",
+          "lufs": -18.799823037455656,
+          "stress_lufs": -17.597560530912638,
+          "true_peak_4x": 0.478578209877014,
+          "stress_peak_4x": 0.496613621711731
+        },
+        {
+          "key": "Uuser_heritage200_H159",
+          "name": "Sub Fjord",
+          "lufs": -20.276967353683297,
+          "stress_lufs": -18.986961007935616,
+          "true_peak_4x": 0.265259474515915,
+          "stress_peak_4x": 0.325025320053101
+        },
+        {
+          "key": "Uuser_heritage200_H160",
+          "name": "Acid Ember",
+          "lufs": -19.464628360945376,
+          "stress_lufs": -21.247153970258495,
+          "true_peak_4x": 0.389947474002838,
+          "stress_peak_4x": 0.291220098733902
+        },
+        {
+          "key": "Uuser_heritage200_H162",
+          "name": "Wooden Circuit",
+          "lufs": -19.22845673756388,
+          "stress_lufs": -20.773200880555496,
+          "true_peak_4x": 0.653569757938385,
+          "stress_peak_4x": 0.63580995798111
+        },
+        {
+          "key": "Uuser_heritage200_H164",
+          "name": "Deep Aurora",
+          "lufs": -19.238885953739114,
+          "stress_lufs": -18.132780702088187,
+          "true_peak_4x": 0.459826022386551,
+          "stress_peak_4x": 0.50602388381958
+        },
+        {
+          "key": "Uuser_orbitvoices093_O034",
+          "name": "Dark Matter",
+          "lufs": -19.972351297142403,
+          "stress_lufs": -25.525540581934724,
+          "true_peak_4x": 0.879812180995941,
+          "stress_peak_4x": 0.615085005760193
+        },
+        {
+          "key": "Uuser_orbitvoices093_O035",
+          "name": "Sub Reactor",
+          "lufs": -22.106872716948708,
+          "stress_lufs": -22.760129056994685,
+          "true_peak_4x": 0.878312826156616,
+          "stress_peak_4x": 0.879812359809875
+        },
+        {
+          "key": "Uuser_orbitvoices093_O036",
+          "name": "Gravity Well",
+          "lufs": -19.355616421063402,
+          "stress_lufs": -21.71534125355952,
+          "true_peak_4x": 0.221065923571587,
+          "stress_peak_4x": 0.149093329906464
+        },
+        {
+          "key": "Uuser_orbitvoices093_O037",
+          "name": "Ion Impact",
+          "lufs": -21.24351627711087,
+          "stress_lufs": -26.897319016245856,
+          "true_peak_4x": 0.879811644554138,
+          "stress_peak_4x": 0.767062544822693
+        },
+        {
+          "key": "Uuser_orbitvoices093_O038",
+          "name": "Void Anchor",
+          "lufs": -19.00000088819976,
+          "stress_lufs": -25.511688708593894,
+          "true_peak_4x": 0.629412770271301,
+          "stress_peak_4x": 0.467382222414017
+        },
+        {
+          "key": "Uuser_orbitvoices093_O039",
+          "name": "Plasma Roller",
+          "lufs": -19.535018548375202,
+          "stress_lufs": -21.92422363929742,
+          "true_peak_4x": 0.61730968952179,
+          "stress_peak_4x": 0.41539865732193
+        },
+        {
+          "key": "Uuser_orbitvoices093_O040",
+          "name": "Quantum Engine",
+          "lufs": -19.189632003796785,
+          "stress_lufs": -30.331420030794234,
+          "true_peak_4x": 0.691291689872742,
+          "stress_peak_4x": 0.516942143440247
+        },
+        {
+          "key": "Uuser_orbitvoices093_O041",
+          "name": "Magnetic Knock",
+          "lufs": -19.088487474201298,
+          "stress_lufs": -24.741602802815496,
+          "true_peak_4x": 0.739830255508423,
+          "stress_peak_4x": 0.515110313892365
+        },
+        {
+          "key": "Uuser_orbitvoices093_O042",
+          "name": "Low Orbit",
+          "lufs": -19.733229402888192,
+          "stress_lufs": -16.689802923311802,
+          "true_peak_4x": 0.624506652355194,
+          "stress_peak_4x": 0.508823812007904
+        },
+        {
+          "key": "Uuser_orbitvoices093_O043",
+          "name": "Reactor Coil",
+          "lufs": -19.00000261808872,
+          "stress_lufs": -23.723814042518228,
+          "true_peak_4x": 0.731149077415466,
+          "stress_peak_4x": 0.564464271068573
+        },
+        {
+          "key": "Uuser_orbitvoices093_O044",
+          "name": "Proton Punch",
+          "lufs": -20.291913067465533,
+          "stress_lufs": -26.2062840712663,
+          "true_peak_4x": 0.729420185089111,
+          "stress_peak_4x": 0.508547902107239
+        },
+        {
+          "key": "Uuser_orbitvoices093_O045",
+          "name": "Metallic Undertow",
+          "lufs": -18.764602271210425,
+          "stress_lufs": -21.320501910328687,
+          "true_peak_4x": 0.521608412265778,
+          "stress_peak_4x": 0.331224679946899
+        },
+        {
+          "key": "Uuser_orbitvoices093_O046",
+          "name": "Violet Pressure",
+          "lufs": -19.000001385636132,
+          "stress_lufs": -25.064384515289827,
+          "true_peak_4x": 0.597066223621368,
+          "stress_peak_4x": 0.422163903713226
+        },
+        {
+          "key": "Uuser_orbitvoices093_O047",
+          "name": "Blackstar Sub",
+          "lufs": -18.99999835987313,
+          "stress_lufs": -23.960342273477455,
+          "true_peak_4x": 0.679172396659851,
+          "stress_peak_4x": 0.50084924697876
+        },
+        {
+          "key": "Uuser_orbitvoices093_O048",
+          "name": "Deep Field",
+          "lufs": -19.886982576608933,
+          "stress_lufs": -22.059375692981778,
+          "true_peak_4x": 0.240415334701538,
+          "stress_peak_4x": 0.176993608474731
+        }
+      ]
+    },
+    "Pads": {
+      "count": 25,
+      "median_lufs": -18.663202665603936,
+      "minimum_lufs": -20.38814471567592,
+      "maximum_lufs": -17.527064531429293,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H047",
+          "name": "Cosmic Lobby",
+          "lufs": -18.53987511736475,
+          "stress_lufs": -10.626672424381411,
+          "true_peak_4x": 0.228533238172531,
+          "stress_peak_4x": 0.596028864383698
+        },
+        {
+          "key": "Uuser_heritage200_H048",
+          "name": "Lore Horizon",
+          "lufs": -18.544723693249637,
+          "stress_lufs": -9.449253861350494,
+          "true_peak_4x": 0.326158463954926,
+          "stress_peak_4x": 0.828227818012238
+        },
+        {
+          "key": "Uuser_heritage200_H050",
+          "name": "Magic Terrace",
+          "lufs": -18.672212082412926,
+          "stress_lufs": -9.198588615087196,
+          "true_peak_4x": 0.432592749595642,
+          "stress_peak_4x": 0.92832750082016
+        },
+        {
+          "key": "Uuser_heritage200_H051",
+          "name": "Amber Atmosphere",
+          "lufs": -18.999998596251363,
+          "stress_lufs": -10.183635982878096,
+          "true_peak_4x": 0.375059545040131,
+          "stress_peak_4x": 0.857160329818726
+        },
+        {
+          "key": "Uuser_heritage200_H052",
+          "name": "Polar Atrium",
+          "lufs": -18.40153702178417,
+          "stress_lufs": -7.267700630169836,
+          "true_peak_4x": 0.380657196044922,
+          "stress_peak_4x": 0.929779648780823
+        },
+        {
+          "key": "Uuser_heritage200_H054",
+          "name": "Glass Canopy",
+          "lufs": -19.00000066886662,
+          "stress_lufs": -11.91769562367916,
+          "true_peak_4x": 0.212553188204765,
+          "stress_peak_4x": 0.564212560653687
+        },
+        {
+          "key": "Uuser_heritage200_H055",
+          "name": "Night Exhibition",
+          "lufs": -18.78790630534176,
+          "stress_lufs": -7.170234422177744,
+          "true_peak_4x": 0.543034434318542,
+          "stress_peak_4x": 0.930197596549988
+        },
+        {
+          "key": "Uuser_heritage200_H098",
+          "name": "Amber Supersky",
+          "lufs": -19.260034220193127,
+          "stress_lufs": -8.44858699106933,
+          "true_peak_4x": 0.358507394790649,
+          "stress_peak_4x": 0.864887416362762
+        },
+        {
+          "key": "Uuser_heritage200_H099",
+          "name": "Triangle Aurora",
+          "lufs": -18.75700013960093,
+          "stress_lufs": -11.088291878427876,
+          "true_peak_4x": 0.21451199054718,
+          "stress_peak_4x": 0.579742550849915
+        },
+        {
+          "key": "Uuser_heritage200_H100",
+          "name": "Feedback Nebula",
+          "lufs": -18.564607935054035,
+          "stress_lufs": -11.205459125282179,
+          "true_peak_4x": 0.241482779383659,
+          "stress_peak_4x": 0.547972977161407
+        },
+        {
+          "key": "Uuser_heritage200_H101",
+          "name": "Pulse Constellation",
+          "lufs": -18.644817286374497,
+          "stress_lufs": -12.342002352057323,
+          "true_peak_4x": 0.292078852653503,
+          "stress_peak_4x": 0.67530345916748
+        },
+        {
+          "key": "Uuser_heritage200_H102",
+          "name": "Silver Canopy",
+          "lufs": -19.31330747728391,
+          "stress_lufs": -9.416308159935943,
+          "true_peak_4x": 0.359832316637039,
+          "stress_peak_4x": 0.724354863166809
+        },
+        {
+          "key": "Uuser_heritage200_H103",
+          "name": "Quiet Horizon",
+          "lufs": -20.070591632751345,
+          "stress_lufs": -11.212826274179422,
+          "true_peak_4x": 0.295238614082336,
+          "stress_peak_4x": 0.928335428237915
+        },
+        {
+          "key": "Uuser_heritage200_H104",
+          "name": "Fifth Atmosphere",
+          "lufs": -17.527064531429293,
+          "stress_lufs": -9.541951247923384,
+          "true_peak_4x": 0.335831642150879,
+          "stress_peak_4x": 0.757956862449646
+        },
+        {
+          "key": "Uuser_heritage200_H106",
+          "name": "Northern Assembly",
+          "lufs": -18.491655224276055,
+          "stress_lufs": -7.689549151735815,
+          "true_peak_4x": 0.32294163107872,
+          "stress_peak_4x": 0.791796028614044
+        },
+        {
+          "key": "Uuser_heritage200_H107",
+          "name": "Dusk Feedback",
+          "lufs": -18.663202665603936,
+          "stress_lufs": -11.475939626032797,
+          "true_peak_4x": 0.219813510775566,
+          "stress_peak_4x": 0.54557067155838
+        },
+        {
+          "key": "Uuser_heritage200_H108",
+          "name": "Airwave Terrace",
+          "lufs": -20.38814471567592,
+          "stress_lufs": -13.411710834936676,
+          "true_peak_4x": 0.261091560125351,
+          "stress_peak_4x": 0.595691084861755
+        },
+        {
+          "key": "Uuser_heritage200_H177",
+          "name": "FM Twilight",
+          "lufs": -18.47673901971899,
+          "stress_lufs": -12.363599922126886,
+          "true_peak_4x": 0.192732065916061,
+          "stress_peak_4x": 0.428408980369568
+        },
+        {
+          "key": "Uuser_heritage200_H178",
+          "name": "Sync Aurora",
+          "lufs": -18.79627338438495,
+          "stress_lufs": -11.869881960285863,
+          "true_peak_4x": 0.206665977835655,
+          "stress_peak_4x": 0.480490982532501
+        },
+        {
+          "key": "Uuser_heritage200_H179",
+          "name": "Ring Mist",
+          "lufs": -18.530288339352577,
+          "stress_lufs": -10.757953773928099,
+          "true_peak_4x": 0.211190298199654,
+          "stress_peak_4x": 0.548604428768158
+        },
+        {
+          "key": "Uuser_heritage200_H180",
+          "name": "Fifth Glacier",
+          "lufs": -18.596843922393532,
+          "stress_lufs": -12.721700235002169,
+          "true_peak_4x": 0.266087889671326,
+          "stress_peak_4x": 0.46847739815712
+        },
+        {
+          "key": "Uuser_heritage200_H181",
+          "name": "Scarlet Strings",
+          "lufs": -19.000000783310842,
+          "stress_lufs": -12.167914364071514,
+          "true_peak_4x": 0.298348039388657,
+          "stress_peak_4x": 0.536845445632935
+        },
+        {
+          "key": "Uuser_heritage200_H182",
+          "name": "Hollow Horizon",
+          "lufs": -18.591889909282955,
+          "stress_lufs": -11.748912872259229,
+          "true_peak_4x": 0.203422233462334,
+          "stress_peak_4x": 0.497285455465317
+        },
+        {
+          "key": "Uuser_heritage200_H183",
+          "name": "Velvet Ice",
+          "lufs": -18.602089898870993,
+          "stress_lufs": -11.16624950397705,
+          "true_peak_4x": 0.219520673155785,
+          "stress_peak_4x": 0.582962870597839
+        },
+        {
+          "key": "Uuser_heritage200_H184",
+          "name": "Metal Atmosphere",
+          "lufs": -18.713764536538587,
+          "stress_lufs": -10.318070749822432,
+          "true_peak_4x": 0.177664279937744,
+          "stress_peak_4x": 0.563010454177856
+        }
+      ]
+    },
+    "Voices": {
+      "count": 7,
+      "median_lufs": -18.70197725604791,
+      "minimum_lufs": -21.154629817524462,
+      "maximum_lufs": -17.802032915981734,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H065",
+          "name": "Ooh Observatory",
+          "lufs": -18.70197725604791,
+          "stress_lufs": -8.433964456675305,
+          "true_peak_4x": 0.321530550718307,
+          "stress_peak_4x": 0.929314076900482
+        },
+        {
+          "key": "Uuser_heritage200_H066",
+          "name": "Ah Glasshouse",
+          "lufs": -19.263862097948955,
+          "stress_lufs": -14.320162572131842,
+          "true_peak_4x": 0.899596035480499,
+          "stress_peak_4x": 0.931439638137817
+        },
+        {
+          "key": "Uuser_heritage200_H067",
+          "name": "Vocal Crystal",
+          "lufs": -18.60393369532059,
+          "stress_lufs": -9.610938229850055,
+          "true_peak_4x": 0.310363978147507,
+          "stress_peak_4x": 0.839202642440796
+        },
+        {
+          "key": "Uuser_heritage200_H068",
+          "name": "Choir Lantern",
+          "lufs": -18.882660388684634,
+          "stress_lufs": -7.895930482980347,
+          "true_peak_4x": 0.438250124454498,
+          "stress_peak_4x": 0.92925101518631
+        },
+        {
+          "key": "Uuser_heritage200_H069",
+          "name": "Air Chapel",
+          "lufs": -17.802032915981734,
+          "stress_lufs": -8.491936384721923,
+          "true_peak_4x": 0.408260405063629,
+          "stress_peak_4x": 0.929746568202972
+        },
+        {
+          "key": "Uuser_heritage200_H070",
+          "name": "Digital Syllable",
+          "lufs": -21.154629817524462,
+          "stress_lufs": -20.591802697510122,
+          "true_peak_4x": 0.527903914451599,
+          "stress_peak_4x": 0.931256115436554
+        },
+        {
+          "key": "Uuser_heritage200_H071",
+          "name": "Soft Congregation",
+          "lufs": -17.957514205048284,
+          "stress_lufs": -8.753647853578931,
+          "true_peak_4x": 0.417430371046066,
+          "stress_peak_4x": 0.927397191524506
+        }
+      ]
+    },
+    "Textures": {
+      "count": 5,
+      "median_lufs": -18.625442860586766,
+      "minimum_lufs": -20.10489269247381,
+      "maximum_lufs": -18.217409441195336,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H074",
+          "name": "Pole Reflection",
+          "lufs": -18.355377239384275,
+          "stress_lufs": -15.317963455421756,
+          "true_peak_4x": 0.261896759271622,
+          "stress_peak_4x": 0.618993163108826
+        },
+        {
+          "key": "Uuser_heritage200_H076",
+          "name": "Bottled Light",
+          "lufs": -20.10489269247381,
+          "stress_lufs": -13.704203293074247,
+          "true_peak_4x": 0.240318015217781,
+          "stress_peak_4x": 0.793326914310455
+        },
+        {
+          "key": "Uuser_heritage200_H077",
+          "name": "Metal Rainfall",
+          "lufs": -18.832139481130316,
+          "stress_lufs": -13.447989905053756,
+          "true_peak_4x": 0.392346531152725,
+          "stress_peak_4x": 0.929385662078857
+        },
+        {
+          "key": "Uuser_heritage200_H078",
+          "name": "Spectrum Pavilion",
+          "lufs": -18.625442860586766,
+          "stress_lufs": -8.76798444598442,
+          "true_peak_4x": 0.302165746688843,
+          "stress_peak_4x": 0.869308412075043
+        },
+        {
+          "key": "Uuser_heritage200_H079",
+          "name": "Bowed Planet",
+          "lufs": -18.217409441195336,
+          "stress_lufs": -11.625705249804671,
+          "true_peak_4x": 0.567927360534668,
+          "stress_peak_4x": 0.716200232505798
+        }
+      ]
+    },
+    "Leads": {
+      "count": 24,
+      "median_lufs": -18.823922785900137,
+      "minimum_lufs": -19.271469021575808,
+      "maximum_lufs": -17.83683696094218,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H081",
+          "name": "Skyline Seven",
+          "lufs": -18.477195578947537,
+          "stress_lufs": -5.958513727981914,
+          "true_peak_4x": 0.37472540140152,
+          "stress_peak_4x": 0.928954839706421
+        },
+        {
+          "key": "Uuser_heritage200_H082",
+          "name": "Anthem Beacon",
+          "lufs": -19.271469021575808,
+          "stress_lufs": -6.145937926198249,
+          "true_peak_4x": 0.414886802434921,
+          "stress_peak_4x": 0.930256903171539
+        },
+        {
+          "key": "Uuser_heritage200_H083",
+          "name": "Pulse Runway",
+          "lufs": -18.89473288154296,
+          "stress_lufs": -10.645127968618095,
+          "true_peak_4x": 0.266326785087585,
+          "stress_peak_4x": 0.625268280506134
+        },
+        {
+          "key": "Uuser_heritage200_H084",
+          "name": "Feedback Crown",
+          "lufs": -18.400761107943143,
+          "stress_lufs": -13.418038580668112,
+          "true_peak_4x": 0.36706954240799,
+          "stress_peak_4x": 0.353702932596207
+        },
+        {
+          "key": "Uuser_heritage200_H085",
+          "name": "Triangle Voltage",
+          "lufs": -18.749996694082732,
+          "stress_lufs": -13.210614896910501,
+          "true_peak_4x": 0.247863411903381,
+          "stress_peak_4x": 0.281294763088226
+        },
+        {
+          "key": "Uuser_heritage200_H086",
+          "name": "Fifth Horizon",
+          "lufs": -18.41702187011257,
+          "stress_lufs": -6.655951477289542,
+          "true_peak_4x": 0.410219997167587,
+          "stress_peak_4x": 0.927344083786011
+        },
+        {
+          "key": "Uuser_heritage200_H088",
+          "name": "Silver Ribbon",
+          "lufs": -18.928556020173527,
+          "stress_lufs": -7.167475216896559,
+          "true_peak_4x": 0.565545618534088,
+          "stress_peak_4x": 0.930491209030151
+        },
+        {
+          "key": "Uuser_heritage200_H090",
+          "name": "Copper Feedback",
+          "lufs": -18.652063940723043,
+          "stress_lufs": -17.255434756201925,
+          "true_peak_4x": 0.229791790246964,
+          "stress_peak_4x": 0.1754340082407
+        },
+        {
+          "key": "Uuser_heritage200_H091",
+          "name": "Narrow Laser",
+          "lufs": -18.977207239974597,
+          "stress_lufs": -10.985192721481432,
+          "true_peak_4x": 0.365166425704956,
+          "stress_peak_4x": 0.5810546875
+        },
+        {
+          "key": "Uuser_heritage200_H093",
+          "name": "Warm Airfoil",
+          "lufs": -18.73549412485246,
+          "stress_lufs": -13.842577987435172,
+          "true_peak_4x": 0.240517437458038,
+          "stress_peak_4x": 0.2700554728508
+        },
+        {
+          "key": "Uuser_heritage200_H094",
+          "name": "Resonant Launch",
+          "lufs": -18.825276029983204,
+          "stress_lufs": -13.8037383828868,
+          "true_peak_4x": 0.25822514295578,
+          "stress_peak_4x": 0.265274405479431
+        },
+        {
+          "key": "Uuser_heritage200_H096",
+          "name": "Dawn Driver",
+          "lufs": -18.73075218833243,
+          "stress_lufs": -13.915569353035512,
+          "true_peak_4x": 0.260312855243683,
+          "stress_peak_4x": 0.27037900686264
+        },
+        {
+          "key": "Uuser_heritage200_H141",
+          "name": "Scarlet Saw",
+          "lufs": -18.940760665352393,
+          "stress_lufs": -12.944490680034683,
+          "true_peak_4x": 0.248314559459686,
+          "stress_peak_4x": 0.317305982112885
+        },
+        {
+          "key": "Uuser_heritage200_H142",
+          "name": "Pulse Ice",
+          "lufs": -17.94093934388118,
+          "stress_lufs": -9.318779658317938,
+          "true_peak_4x": 0.354312121868134,
+          "stress_peak_4x": 0.642808437347412
+        },
+        {
+          "key": "Uuser_heritage200_H143",
+          "name": "Metal Fjord",
+          "lufs": -18.89672708609424,
+          "stress_lufs": -11.860052259203776,
+          "true_peak_4x": 0.439207255840302,
+          "stress_peak_4x": 0.538267612457275
+        },
+        {
+          "key": "Uuser_heritage200_H144",
+          "name": "Sync Needle",
+          "lufs": -18.847783501898313,
+          "stress_lufs": -11.80862052488399,
+          "true_peak_4x": 0.254747927188873,
+          "stress_peak_4x": 0.286208808422089
+        },
+        {
+          "key": "Uuser_heritage200_H145",
+          "name": "Ring Halo",
+          "lufs": -17.83683696094218,
+          "stress_lufs": -5.649132456941421,
+          "true_peak_4x": 0.464633494615555,
+          "stress_peak_4x": 0.928628385066986
+        },
+        {
+          "key": "Uuser_heritage200_H146",
+          "name": "Velvet Brass",
+          "lufs": -18.822569541817067,
+          "stress_lufs": -11.010299261372365,
+          "true_peak_4x": 0.222660049796104,
+          "stress_peak_4x": 0.541248023509979
+        },
+        {
+          "key": "Uuser_heritage200_H147",
+          "name": "Nordic Fifth",
+          "lufs": -19.010002254477318,
+          "stress_lufs": -6.908261013627202,
+          "true_peak_4x": 0.561711847782135,
+          "stress_peak_4x": 0.931506156921387
+        },
+        {
+          "key": "Uuser_heritage200_H148",
+          "name": "Hollow Signal",
+          "lufs": -18.960297337423984,
+          "stress_lufs": -12.025756390555522,
+          "true_peak_4x": 0.317605018615723,
+          "stress_peak_4x": 0.410849273204803
+        },
+        {
+          "key": "Uuser_heritage200_H149",
+          "name": "Bright Compass",
+          "lufs": -18.775381731082195,
+          "stress_lufs": -7.303416185830264,
+          "true_peak_4x": 0.854404807090759,
+          "stress_peak_4x": 0.931435227394104
+        },
+        {
+          "key": "Uuser_heritage200_H150",
+          "name": "Vocal Relay",
+          "lufs": -18.818814511911725,
+          "stress_lufs": -11.977541411609256,
+          "true_peak_4x": 0.30879420042038,
+          "stress_peak_4x": 0.332043886184692
+        },
+        {
+          "key": "Uuser_heritage200_H151",
+          "name": "Steel Ribbon",
+          "lufs": -19.00600399823633,
+          "stress_lufs": -11.789709929203303,
+          "true_peak_4x": 0.284536987543106,
+          "stress_peak_4x": 0.430096209049225
+        },
+        {
+          "key": "Uuser_heritage200_H152",
+          "name": "Resonant Ember",
+          "lufs": -19.26066711273199,
+          "stress_lufs": -12.610722710102586,
+          "true_peak_4x": 0.323883354663849,
+          "stress_peak_4x": 0.443521857261658
+        }
+      ]
+    },
+    "Plucks": {
+      "count": 10,
+      "median_lufs": -20.39349464230843,
+      "minimum_lufs": -22.022578456959163,
+      "maximum_lufs": -19.768692895777985,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H110",
+          "name": "Pulse Raindrop",
+          "lufs": -22.022578456959163,
+          "stress_lufs": -10.141024138413172,
+          "true_peak_4x": 0.480121523141861,
+          "stress_peak_4x": 0.928687989711761
+        },
+        {
+          "key": "Uuser_heritage200_H111",
+          "name": "Anthem Fragment",
+          "lufs": -20.81779088884097,
+          "stress_lufs": -10.462286443299186,
+          "true_peak_4x": 0.464410573244095,
+          "stress_peak_4x": 0.93100917339325
+        },
+        {
+          "key": "Uuser_heritage200_H112",
+          "name": "Glass Shortwave",
+          "lufs": -19.768692895777985,
+          "stress_lufs": -13.039148041282482,
+          "true_peak_4x": 0.304246932268143,
+          "stress_peak_4x": 0.689497828483582
+        },
+        {
+          "key": "Uuser_heritage200_H113",
+          "name": "Seven Sparks",
+          "lufs": -21.32923916987121,
+          "stress_lufs": -12.571742941957117,
+          "true_peak_4x": 0.555540800094604,
+          "stress_peak_4x": 0.930611431598663
+        },
+        {
+          "key": "Uuser_heritage200_H114",
+          "name": "Copper String",
+          "lufs": -20.201679739942538,
+          "stress_lufs": -13.570848819650996,
+          "true_peak_4x": 0.394957065582275,
+          "stress_peak_4x": 0.723837792873383
+        },
+        {
+          "key": "Uuser_heritage200_H116",
+          "name": "Digital Plectrum",
+          "lufs": -20.32126632594712,
+          "stress_lufs": -11.863407633898992,
+          "true_peak_4x": 0.465773522853851,
+          "stress_peak_4x": 0.929524958133698
+        },
+        {
+          "key": "Uuser_heritage200_H117",
+          "name": "Neon Harp",
+          "lufs": -21.376588349450728,
+          "stress_lufs": -11.579981833346963,
+          "true_peak_4x": 0.416856318712234,
+          "stress_peak_4x": 0.929987967014313
+        },
+        {
+          "key": "Uuser_heritage200_H118",
+          "name": "Velvet Sequence Key",
+          "lufs": -20.073517234321724,
+          "stress_lufs": -11.534542899556829,
+          "true_peak_4x": 0.434587329626083,
+          "stress_peak_4x": 0.879812240600586
+        },
+        {
+          "key": "Uuser_heritage200_H119",
+          "name": "Fifth Flicker",
+          "lufs": -20.465722958669737,
+          "stress_lufs": -11.416278908744301,
+          "true_peak_4x": 0.522356748580933,
+          "stress_peak_4x": 0.930837750434875
+        },
+        {
+          "key": "Uuser_heritage200_H120",
+          "name": "Silver Icicle",
+          "lufs": -19.886249325304018,
+          "stress_lufs": -11.971123200022383,
+          "true_peak_4x": 0.340801805257797,
+          "stress_peak_4x": 0.736960828304291
+        }
+      ]
+    },
+    "Keys": {
+      "count": 8,
+      "median_lufs": -18.715368976930353,
+      "minimum_lufs": -19.251759865110426,
+      "maximum_lufs": -17.73072756537641,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H166",
+          "name": "Ring Clav",
+          "lufs": -18.016348708173744,
+          "stress_lufs": -12.13461248254777,
+          "true_peak_4x": 0.486502975225449,
+          "stress_peak_4x": 0.926292419433594
+        },
+        {
+          "key": "Uuser_heritage200_H167",
+          "name": "Pulse Brass Key",
+          "lufs": -18.35662728952026,
+          "stress_lufs": -12.632666116888196,
+          "true_peak_4x": 0.459217369556427,
+          "stress_peak_4x": 0.929098844528198
+        },
+        {
+          "key": "Uuser_heritage200_H168",
+          "name": "Steel Petal",
+          "lufs": -19.251759865110426,
+          "stress_lufs": -19.049553487480576,
+          "true_peak_4x": 0.253337651491165,
+          "stress_peak_4x": 0.778026819229126
+        },
+        {
+          "key": "Uuser_heritage200_H169",
+          "name": "Hollow Mallet",
+          "lufs": -18.69726443993601,
+          "stress_lufs": -15.019146830443967,
+          "true_peak_4x": 0.286202430725098,
+          "stress_peak_4x": 0.826347589492798
+        },
+        {
+          "key": "Uuser_heritage200_H170",
+          "name": "Sync Harp",
+          "lufs": -18.733473513924697,
+          "stress_lufs": -14.96829988806219,
+          "true_peak_4x": 0.265644013881683,
+          "stress_peak_4x": 0.331276297569275
+        },
+        {
+          "key": "Uuser_heritage200_H171",
+          "name": "Violet Organ",
+          "lufs": -19.023706702387134,
+          "stress_lufs": -10.409616883947775,
+          "true_peak_4x": 0.244639694690704,
+          "stress_peak_4x": 0.728626906871796
+        },
+        {
+          "key": "Uuser_heritage200_H172",
+          "name": "Digital Nord Bell",
+          "lufs": -18.89701414919215,
+          "stress_lufs": -16.393633212873365,
+          "true_peak_4x": 0.268274784088135,
+          "stress_peak_4x": 0.78423136472702
+        },
+        {
+          "key": "Uuser_heritage200_H174",
+          "name": "Glass Hammer",
+          "lufs": -17.73072756537641,
+          "stress_lufs": -12.5444410480009,
+          "true_peak_4x": 0.356679141521454,
+          "stress_peak_4x": 0.92671811580658
+        }
+      ]
+    },
+    "Percussion": {
+      "count": 3,
+      "median_lufs": -19.059730505378,
+      "minimum_lufs": -22.78402406190165,
+      "maximum_lufs": -18.99999698003469,
+      "presets": [
+        {
+          "key": "Uuser_heritage200_H194",
+          "name": "Copper Tom",
+          "lufs": -18.99999698003469,
+          "stress_lufs": -20.247293796120328,
+          "true_peak_4x": 0.492222160100937,
+          "stress_peak_4x": 0.66570508480072
+        },
+        {
+          "key": "Uuser_heritage200_H198",
+          "name": "Noise Hat",
+          "lufs": -22.78402406190165,
+          "stress_lufs": -29.854787671123493,
+          "true_peak_4x": 0.727729022502899,
+          "stress_peak_4x": 0.381029069423676
+        },
+        {
+          "key": "Uuser_heritage200_H200",
+          "name": "Glass Clonk",
+          "lufs": -19.059730505378,
+          "stress_lufs": -22.03952655947858,
+          "true_peak_4x": 0.361185044050217,
+          "stress_peak_4x": 0.398637592792511
+        }
+      ]
+    },
+    "Lead": {
+      "count": 36,
+      "median_lufs": -18.800894078906435,
+      "minimum_lufs": -21.03740849731818,
+      "maximum_lufs": -17.897021933153773,
+      "presets": [
+        {
+          "key": "Uuser_lushtrance20_LT002",
+          "name": "Opal Current",
+          "lufs": -19.220844349815152,
+          "stress_lufs": -7.932264360786015,
+          "true_peak_4x": 0.324726462364197,
+          "stress_peak_4x": 0.923973917961121
+        },
+        {
+          "key": "Uuser_lushtrance20_LT003",
+          "name": "Silken Orbit",
+          "lufs": -18.31498485001214,
+          "stress_lufs": -7.671116888187174,
+          "true_peak_4x": 0.40130028128624,
+          "stress_peak_4x": 0.928873598575592
+        },
+        {
+          "key": "Uuser_lushtrance20_LT004",
+          "name": "Crystal Canopy",
+          "lufs": -18.599637527780292,
+          "stress_lufs": -9.22372687861727,
+          "true_peak_4x": 0.331389307975769,
+          "stress_peak_4x": 0.732927918434143
+        },
+        {
+          "key": "Uuser_lushtrance20_LT005",
+          "name": "Hollow Aurora",
+          "lufs": -18.734068484051857,
+          "stress_lufs": -10.619650193596238,
+          "true_peak_4x": 0.337033838033676,
+          "stress_peak_4x": 0.849847674369812
+        },
+        {
+          "key": "Uuser_lushtrance20_LT007",
+          "name": "Astral Silk",
+          "lufs": -18.86338544506605,
+          "stress_lufs": -9.09823982934331,
+          "true_peak_4x": 0.343093544244766,
+          "stress_peak_4x": 0.877205371856689
+        },
+        {
+          "key": "Uuser_lushtrance20_LT008",
+          "name": "Emerald Halo",
+          "lufs": -18.134945462359838,
+          "stress_lufs": -9.238837315306203,
+          "true_peak_4x": 0.297845780849457,
+          "stress_peak_4x": 0.787405610084534
+        },
+        {
+          "key": "Uuser_lushtrance20_LT009",
+          "name": "Celestial Ribbon",
+          "lufs": -18.958635625593775,
+          "stress_lufs": -7.48251337340237,
+          "true_peak_4x": 0.395655810832977,
+          "stress_peak_4x": 0.928670942783356
+        },
+        {
+          "key": "Uuser_lushtrance20_LT010",
+          "name": "Iridescent Promise",
+          "lufs": -17.977685785094,
+          "stress_lufs": -7.647784956519265,
+          "true_peak_4x": 0.471032291650772,
+          "stress_peak_4x": 0.92799186706543
+        },
+        {
+          "key": "Uuser_lushtrance20_LT011",
+          "name": "Luminous Reed",
+          "lufs": -19.129590761120728,
+          "stress_lufs": -7.398852608950829,
+          "true_peak_4x": 0.298374474048615,
+          "stress_peak_4x": 0.929572641849518
+        },
+        {
+          "key": "Uuser_lushtrance20_LT012",
+          "name": "Prismatic Breath",
+          "lufs": -21.03740849731818,
+          "stress_lufs": -7.132827512866235,
+          "true_peak_4x": 0.289118260145187,
+          "stress_peak_4x": 0.928365409374237
+        },
+        {
+          "key": "Uuser_lushtrance20_LT013",
+          "name": "Sapphire Aperture",
+          "lufs": -18.46286324776092,
+          "stress_lufs": -7.603007920174423,
+          "true_peak_4x": 0.420984834432602,
+          "stress_peak_4x": 0.92884624004364
+        },
+        {
+          "key": "Uuser_lushtrance20_LT014",
+          "name": "Ivory Radiance",
+          "lufs": -18.0079865264509,
+          "stress_lufs": -7.06980927732818,
+          "true_peak_4x": 0.306627720594406,
+          "stress_peak_4x": 0.928582429885864
+        },
+        {
+          "key": "Uuser_lushtrance20_LT015",
+          "name": "Violet Choirline",
+          "lufs": -18.95277684176189,
+          "stress_lufs": -13.051944528190491,
+          "true_peak_4x": 0.401488542556763,
+          "stress_peak_4x": 0.580035269260406
+        },
+        {
+          "key": "Uuser_lushtrance20_LT016",
+          "name": "Golden Airfoil",
+          "lufs": -19.476445808390746,
+          "stress_lufs": -8.424243364979583,
+          "true_peak_4x": 0.263625264167786,
+          "stress_peak_4x": 0.903264403343201
+        },
+        {
+          "key": "Uuser_lushtrance20_LT017",
+          "name": "Serene Hypersky",
+          "lufs": -18.689893697466232,
+          "stress_lufs": -7.029982497232718,
+          "true_peak_4x": 0.476212918758392,
+          "stress_peak_4x": 0.929803788661957
+        },
+        {
+          "key": "Uuser_lushtrance20_LT019",
+          "name": "Diamond Horizon",
+          "lufs": -19.1223431641235,
+          "stress_lufs": -7.795826795517308,
+          "true_peak_4x": 0.342039525508881,
+          "stress_peak_4x": 0.8221595287323
+        },
+        {
+          "key": "Uuser_orbitvoices093_O013",
+          "name": "Ion Lance",
+          "lufs": -19.096445270747257,
+          "stress_lufs": -13.617091126922043,
+          "true_peak_4x": 0.407066166400909,
+          "stress_peak_4x": 0.662007629871368
+        },
+        {
+          "key": "Uuser_orbitvoices093_O014",
+          "name": "Photon Crest",
+          "lufs": -18.715867593803164,
+          "stress_lufs": -11.273801453540912,
+          "true_peak_4x": 0.544620752334595,
+          "stress_peak_4x": 0.827163219451904
+        },
+        {
+          "key": "Uuser_orbitvoices093_O015",
+          "name": "Reactor Edge",
+          "lufs": -18.73710028297405,
+          "stress_lufs": -12.9357413493637,
+          "true_peak_4x": 0.466882646083832,
+          "stress_peak_4x": 0.731056869029999
+        },
+        {
+          "key": "Uuser_orbitvoices093_O016",
+          "name": "Quantum Blade",
+          "lufs": -18.810186843566708,
+          "stress_lufs": -10.678452081036093,
+          "true_peak_4x": 0.449936181306839,
+          "stress_peak_4x": 0.930292010307312
+        },
+        {
+          "key": "Uuser_orbitvoices093_O017",
+          "name": "Solar Needle",
+          "lufs": -18.570902294591374,
+          "stress_lufs": -13.919346345331473,
+          "true_peak_4x": 0.706627130508423,
+          "stress_peak_4x": 0.803187131881714
+        },
+        {
+          "key": "Uuser_orbitvoices093_O019",
+          "name": "Prism Engine",
+          "lufs": -17.897021933153773,
+          "stress_lufs": -13.597291022429568,
+          "true_peak_4x": 0.370546132326126,
+          "stress_peak_4x": 0.609496474266052
+        },
+        {
+          "key": "Uuser_orbitvoices093_O020",
+          "name": "Velocity Arc",
+          "lufs": -18.79160131424616,
+          "stress_lufs": -11.386825889207307,
+          "true_peak_4x": 0.383136749267578,
+          "stress_peak_4x": 0.80937796831131
+        },
+        {
+          "key": "Uuser_orbitvoices093_O021",
+          "name": "Gravity Pulse",
+          "lufs": -19.075720433330456,
+          "stress_lufs": -15.445536629369814,
+          "true_peak_4x": 0.111184880137444,
+          "stress_peak_4x": 0.236724987626076
+        },
+        {
+          "key": "Uuser_orbitvoices093_O022",
+          "name": "Event Horizon",
+          "lufs": -18.572063109638556,
+          "stress_lufs": -10.85181746303617,
+          "true_peak_4x": 0.575648307800293,
+          "stress_peak_4x": 0.78941535949707
+        },
+        {
+          "key": "Uuser_orbitvoices093_O023",
+          "name": "Aurora Beam",
+          "lufs": -19.221488394564272,
+          "stress_lufs": -13.301944942509733,
+          "true_peak_4x": 0.573979079723358,
+          "stress_peak_4x": 0.93012809753418
+        },
+        {
+          "key": "Uuser_orbitvoices093_O024",
+          "name": "Starlight Alloy",
+          "lufs": -18.8158053624913,
+          "stress_lufs": -8.599352866319839,
+          "true_peak_4x": 0.441394358873367,
+          "stress_peak_4x": 0.929528713226318
+        },
+        {
+          "key": "Uuser_orbitvoices093_O025",
+          "name": "Violet Core",
+          "lufs": -19.249026027140314,
+          "stress_lufs": -13.366950378275288,
+          "true_peak_4x": 0.375782012939453,
+          "stress_peak_4x": 0.553956031799316
+        },
+        {
+          "key": "Uuser_orbitvoices093_O026",
+          "name": "Infinity Signal",
+          "lufs": -18.55457735440247,
+          "stress_lufs": -12.709769876315972,
+          "true_peak_4x": 0.543805241584778,
+          "stress_peak_4x": 0.793189108371735
+        },
+        {
+          "key": "Uuser_orbitvoices093_O027",
+          "name": "Spectral Flare",
+          "lufs": -18.348923788676508,
+          "stress_lufs": -11.467532886501663,
+          "true_peak_4x": 0.423334121704102,
+          "stress_peak_4x": 0.818509757518768
+        },
+        {
+          "key": "Uuser_orbitvoices093_O028",
+          "name": "Orbital Vector",
+          "lufs": -19.357910955478633,
+          "stress_lufs": -11.038932269373907,
+          "true_peak_4x": 0.61565750837326,
+          "stress_peak_4x": 0.928715288639069
+        },
+        {
+          "key": "Uuser_orbitvoices093_O029",
+          "name": "Chromatic Orbit",
+          "lufs": -18.929135282121095,
+          "stress_lufs": -16.406848421445943,
+          "true_peak_4x": 0.487219601869583,
+          "stress_peak_4x": 0.588689506053925
+        },
+        {
+          "key": "Uuser_orbitvoices093_O030",
+          "name": "Eclipse Crown",
+          "lufs": -18.579269209049556,
+          "stress_lufs": -14.228612841200452,
+          "true_peak_4x": 0.671662449836731,
+          "stress_peak_4x": 0.830217242240906
+        },
+        {
+          "key": "Uuser_orbitvoices093_O031",
+          "name": "Deep Space Relay",
+          "lufs": -19.46411055947771,
+          "stress_lufs": -14.899782115920024,
+          "true_peak_4x": 0.367033988237381,
+          "stress_peak_4x": 0.618324100971222
+        },
+        {
+          "key": "Uuser_orbitvoices093_O032",
+          "name": "Pulse Meridian",
+          "lufs": -18.770199554596946,
+          "stress_lufs": -11.523803733011034,
+          "true_peak_4x": 0.446740925312042,
+          "stress_peak_4x": 0.92924976348877
+        },
+        {
+          "key": "Uuser_orbitvoices093_O033",
+          "name": "Radiant Flight",
+          "lufs": -19.05775674110267,
+          "stress_lufs": -13.16963167254236,
+          "true_peak_4x": 0.417557805776596,
+          "stress_peak_4x": 0.760463953018188
+        }
+      ]
+    },
+    "Choir": {
+      "count": 3,
+      "median_lufs": -18.79003743571134,
+      "minimum_lufs": -18.9267269075572,
+      "maximum_lufs": -18.505851626062018,
+      "presets": [
+        {
+          "key": "Uuser_orbitvoices093_O003",
+          "name": "Astral Chorus Hybrid",
+          "lufs": -18.505851626062018,
+          "stress_lufs": -14.305320176835336,
+          "true_peak_4x": 0.570457875728607,
+          "stress_peak_4x": 0.929507553577423
+        },
+        {
+          "key": "Uuser_orbitvoices093_O006",
+          "name": "Stellar Sanctum Hybrid",
+          "lufs": -18.79003743571134,
+          "stress_lufs": -11.948137079779714,
+          "true_peak_4x": 0.36074498295784,
+          "stress_peak_4x": 0.900370299816132
+        },
+        {
+          "key": "Uuser_orbitvoices093_O007",
+          "name": "Celestial Oath Stab",
+          "lufs": -18.9267269075572,
+          "stress_lufs": -18.069079283286403,
+          "true_peak_4x": 0.492699831724167,
+          "stress_peak_4x": 0.690049052238464
+        }
+      ]
+    }
+  },
+  "repeated_note_level_flags": [
+    {
+      "key": "F1052",
+      "name": "Ion Wire",
+      "third_to_first_db": -14.68469998534305
+    }
+  ],
+  "bass_mono_flags": [],
+  "similarity_candidates": [],
+  "failures": [],
+  "limitations": [
+    "Automated renders are not 500 human listening approvals.",
+    "LUFS comparisons apply to the fixed 48 kHz authoring phrase; they do not guarantee identical loudness in every performance.",
+    "4x reconstructed peaks are measured; all possible inter-sample peaks cannot be guaranteed.",
+    "Windows/FL Studio host testing requires that platform and is not certified by this Linux run."
+  ]
+}

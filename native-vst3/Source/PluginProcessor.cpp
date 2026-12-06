@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "SampleRead.h"
 #include "AnalogueLabMacros.h"
 #include "PluginEditor.h"
 #include "EffectControls.h"
@@ -1110,14 +1111,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const int loopStart=juce::jlimit(v.sampleStart,juce::jmax(v.sampleStart,v.sampleEnd-2*fade),v.sampleLoopStart);
                 if(sampleLoopFade>0&&v.sampleLoop){
                     const auto* l=sample.audio->getReadPointer(0);const auto* r=sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1));
-                    const auto blended=infinity::SampleCloud::loop(l,r,v.sampleStart,v.sampleEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,v.sampleStep<0);raw=(blended[0]+blended[1])*.5f;rawSide=(blended[0]-blended[1])*.5f;
+                    const auto blended=sampleFidelity?infinity::sampleread::loop(l,r,v.sampleStart,v.sampleEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,v.sampleStep<0):infinity::SampleCloud::loop(l,r,v.sampleStart,v.sampleEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,v.sampleStep<0);raw=(blended[0]+blended[1])*.5f;rawSide=(blended[0]-blended[1])*.5f;
                 }else{
                 if(v.samplePosition<v.sampleStart||v.samplePosition>v.sampleEnd){
                     if(!v.sampleLoop){if(!sampleLayer){retireVoice(v);out+=(v.lastL+v.lastR)*.5f;side+=(v.lastL-v.lastR)*.5f;continue;}v.sampleFinished=true;v.samplePosition=juce::jlimit(double(v.sampleStart),double(v.sampleEnd),v.samplePosition);}
                     const double start=smoothLoop?loopStart+fade:v.sampleStart,length=double(v.sampleEnd)-start;
                     const double offset=std::fmod(v.samplePosition-start,juce::jmax(1.0,length));v.samplePosition=start+(offset<0?offset+length:offset);
                 }
-                const auto read=[&](int channel,double position){const int index=juce::jlimit(v.sampleStart,v.sampleEnd-1,int(position));const auto* data=sample.audio->getReadPointer(juce::jmin(channel,sample.audio->getNumChannels()-1));return data[index]+float(position-index)*(data[index+1]-data[index]);};
+                const auto read=[&](int channel,double position){const auto* data=sample.audio->getReadPointer(juce::jmin(channel,sample.audio->getNumChannels()-1));if(sampleFidelity)return infinity::sampleread::cubic(data,v.sampleStart,v.sampleEnd,position);const int index=juce::jlimit(v.sampleStart,v.sampleEnd-1,int(position));return data[index]+float(position-index)*(data[index+1]-data[index]);};
                 float left=read(0,v.samplePosition),right=read(1,v.samplePosition);
                 if(smoothLoop&&v.samplePosition>v.sampleEnd-fade){const float t=float((v.samplePosition-v.sampleEnd+fade)/fade);const double head=loopStart+v.samplePosition-v.sampleEnd+fade;left+=(read(0,head)-left)*t;right+=(read(1,head)-right)*t;}
                 raw=v.sampleFinished?0:(left+right)*.5f;rawSide=v.sampleFinished?0:(left-right)*.5f;

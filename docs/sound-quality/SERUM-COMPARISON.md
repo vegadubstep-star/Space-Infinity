@@ -1,0 +1,25 @@
+# Serum 2 and Infinity — sound comparison limits
+
+6 December 2026, Infinity development source after the 500-scenario sound audit.
+
+The uploaded manual itself was not located among the accessible attachments, local files or connected search results. The earlier [manual audit](../SERUM2_FEATURE_AUDIT.md) points to [Xfer's official Serum 2 User Guide](https://xferrecords.com/manual/serum-2/docs). The current PDF served there was retrieved and read for this comparison. The older feature audit describes an earlier Infinity version and must not be treated as a current feature inventory.
+
+**The manual establishes capabilities, not which instrument sounds better. No level-matched Serum 2 reference renders were available for this pass.** Infinity's 500 measurements compare its own output with known signals and its previous implementation, not with Serum.
+
+| Area | Serum 2 documentation | Current Infinity and sound implication |
+|---|---|---|
+| Sound sources | Three main oscillators; wavetable, multisample, sample, granular and spectral engines (pp. 28–38). | Two main wavetable oscillators, sampler/granular source modes, a hybrid oscillator layer, sub and noise. No equivalent spectral resynthesis engine. The range of complex timbres is narrower. |
+| Wavetables | Up to 256 frames, 2048 samples per frame (p. 38). | Custom tables store up to 64 frames of 512 points. More source detail and more morph frames are available in Serum; this does not make a basic sine or saw automatically better. |
+| Quality | Describes alias suppression in oscillator playback (p. 37); Draft/High/Ultra use 1×/2×/4× oversampling (p. 319). | Core voice processing uses fixed 2× oversampling, base-wave edge correction and mipmaps for newer waveform families. Imported/warped paths need broader high-register and alias testing against reference audio. The audit's 4× peak meter is measurement, not 4× synthesis. |
+| Unison | Detune spreads extra voices; 75% Blend gives equal voice levels (p. 48). | Similar operating controls, independently written distributions and gain compensation. Matching knob positions cannot establish the same width, beating or transient. |
+| Sample and granular sounds | Separate sample, multisample and granular engines offer different sound-manipulation workflows (pp. 58–103). | The refined fidelity path preserves measured bass and reduces upper-frequency loss; smooth periodic loops keep their pitch. These are demonstrated improvements within Infinity, not evidence of superiority to Serum's playback. |
+
+## What that means musically
+
+Classic supersaws, plucks, offbeat basses and resonant acid tones are within Infinity's design scope. Their character depends on oscillator spectra, phase relationships, filter behaviour, envelopes, gain staging and effects. Infinity has dedicated nonlinear ladder/acid filters and coupled controls for warmth, drift and voice variation. Those are independent models; they are not evidence of a measured hardware clone or of warmer sound than Serum.
+
+The strongest current conclusion is that **Infinity's sampler has improved, its tested presets have useful peak headroom, and Serum remains the broader sound-design architecture**. A claim of equal or better audible quality needs direct reference recordings. It cannot follow from a similar interface, a longer control list or a passing internal test suite.
+
+For an honest A/B, use identical MIDI and source material, match perceived loudness, and begin dry. Compare single saw/sine, unison saw, filter sweeps, FM/warp at high pitches, imported bass samples, and wet patches separately. Match actual pitch spread, decay and filter response rather than knob percentages. Then compare in mono and in a track. This separates differences in the sound engines from preset choices and loudness bias.
+
+The immediate sound priorities remain anti-aliasing in demanding warp/custom-table cases, the musical response of filters and drive, and careful listening to factory-preset articulation and mix placement. This comparison adds no new synthesis feature and does not release an installer.

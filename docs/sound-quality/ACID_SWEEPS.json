@@ -1,0 +1,28 @@
+[
+  {
+    "file": "Acid_303_Saw.wav",
+    "low_cutoff": {
+      "rms": 0.493275763561994,
+      "centroid_hz": 133.8884718257004,
+      "high_energy_fraction": 0.00013504258885529998
+    },
+    "open_cutoff": {
+      "rms": 0.5072412402868218,
+      "centroid_hz": 131.457314857996,
+      "high_energy_fraction": 0.006101681111317307
+    }
+  },
+  {
+    "file": "Acid_303_Square.wav",
+    "low_cutoff": {
+      "rms": 0.5238807822927979,
+      "centroid_hz": 111.98285318287579,
+      "high_energy_fraction": 0.00023278619177342558
+    },
+    "open_cutoff": {
+      "rms": 0.5283504846099112,
+      "centroid_hz": 168.2495257910542,
+      "high_energy_fraction": 0.010616569867742613
+    }
+  }
+]

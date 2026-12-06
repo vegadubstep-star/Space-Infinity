@@ -1,0 +1,50 @@
+{
+  "resolved_product_issues": [
+    {
+      "issue": "Linear interpolation dulls sampled upper harmonics.",
+      "worst_8khz_error_db_before": 0.950758104664601,
+      "worst_8khz_error_db_after": 0.164610816258426,
+      "fix": "Four-point Hermite reads in the existing sample-fidelity path; legacy reads preserved."
+    },
+    {
+      "issue": "Overlap crossfade shortens an already-smooth periodic sample loop and shifts its repeated phase.",
+      "fix": "Keep full loop period at smooth seams; retain overlap blending for unaligned material.",
+      "measurements": [
+        {
+          "scenario": 174,
+          "fundamental_before": 0.089418838377741,
+          "fundamental_after": 0.120175532537548,
+          "source_amplitude": 0.12
+        },
+        {
+          "scenario": 176,
+          "fundamental_before": 0.027651449752221,
+          "fundamental_after": 0.120101752329095,
+          "source_amplitude": 0.12
+        }
+      ]
+    }
+  ],
+  "corrected_test_method": [
+    {
+      "scenario": 175,
+      "reason": "The +2 octave non-looped one-shot ends at 0.25 s. The original 0.15\u20130.55 s measurement included silence. Measure 0.04\u20130.20 s within the actual note; threshold unchanged."
+    }
+  ],
+  "reviewed_note_level_flag": {
+    "preset": "Ion Wire",
+    "classification": "Intended free-running rhythmic gate; not progressive gain fading.",
+    "gate_depth": 0.85,
+    "measured_first_hit_rms": 0.109521494641722,
+    "measured_third_hit_rms": 0.020195953529599,
+    "sustained_on_window_rms": [
+      0.103115162923877,
+      0.096856855829102,
+      0.098283727988483,
+      0.100406347067544
+    ]
+  },
+  "technical_sound_scenarios_passed": 500,
+  "preset_near_similarity_candidates": 0,
+  "scope": "A constrained numerical review and selected mix-context renders; musical character and final production suitability still require human listening."
+}

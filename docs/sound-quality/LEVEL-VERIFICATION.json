@@ -1,0 +1,288 @@
+{
+  "rerendered_presets": 35,
+  "all_safe_boosts_below_0_90_pre_limiter_and_4x_peak": true,
+  "mean_distance_from_minus19_lufs_before": 2.6835247009608962,
+  "mean_distance_from_minus19_lufs_after": 0.6588946028418512,
+  "checks": [
+    {
+      "key": "F1012",
+      "name": "Foundry Bite",
+      "correction_db": 0.652895,
+      "lufs_before": -20.514046924495272,
+      "lufs_after": -19.861148487623957,
+      "measured_gain_error_db": 3.4368713146548657e-06
+    },
+    {
+      "key": "F1014",
+      "name": "Acid Anchor",
+      "correction_db": 2.083445,
+      "lufs_before": -21.083445391582643,
+      "lufs_after": -18.999999348778633,
+      "measured_gain_error_db": 1.0428040093657387e-06
+    },
+    {
+      "key": "F1016",
+      "name": "Sine Foundation",
+      "correction_db": 2.92612,
+      "lufs_before": -21.926120135814323,
+      "lufs_after": -18.99999876317449,
+      "measured_gain_error_db": 1.3726398337965406e-06
+    },
+    {
+      "key": "F1018",
+      "name": "Filtered Pulse Sub",
+      "correction_db": 1.707335,
+      "lufs_before": -20.70733462101429,
+      "lufs_after": -19.00000199076931,
+      "measured_gain_error_db": 2.3697550193269024e-06
+    },
+    {
+      "key": "F1020",
+      "name": "Octave Undertow",
+      "correction_db": 2.715113,
+      "lufs_before": -21.71511332444099,
+      "lufs_after": -18.999997872545652,
+      "measured_gain_error_db": 2.451895336097465e-06
+    },
+    {
+      "key": "F1032",
+      "name": "Metal Pursuit",
+      "correction_db": 1.084423,
+      "lufs_before": -22.021736206899188,
+      "lufs_after": -20.93731626207304,
+      "measured_gain_error_db": 3.0551738514628113e-06
+    },
+    {
+      "key": "F1034",
+      "name": "Acid Tread",
+      "correction_db": -1.980656,
+      "lufs_before": -17.01934352669762,
+      "lufs_after": -19.000003359494105,
+      "measured_gain_error_db": 3.83279648352719e-06
+    },
+    {
+      "key": "F1074",
+      "name": "Vowel Snow",
+      "correction_db": -1.85178,
+      "lufs_before": -17.148219677355304,
+      "lufs_after": -18.99999983173575,
+      "measured_gain_error_db": 1.5438044598248268e-07
+    },
+    {
+      "key": "F1080",
+      "name": "Ice Drops",
+      "correction_db": -2.219484,
+      "lufs_before": -16.780516228392003,
+      "lufs_after": -18.99684612078049,
+      "measured_gain_error_db": 0.003154107611513357
+    },
+    {
+      "key": "F1114",
+      "name": "Solina Silver",
+      "correction_db": -1.885737,
+      "lufs_before": -17.114262540167235,
+      "lufs_after": -19.000001065069696,
+      "measured_gain_error_db": 1.5249024609698125e-06
+    },
+    {
+      "key": "F1128",
+      "name": "Choir Spiral",
+      "correction_db": -1.5339,
+      "lufs_before": -17.466099855976857,
+      "lufs_after": -19.000001687619903,
+      "measured_gain_error_db": 1.831643046124043e-06
+    },
+    {
+      "key": "Uuser_heritage200_H014",
+      "name": "Glass Suitcase",
+      "correction_db": 2.440442,
+      "lufs_before": -21.440441856385004,
+      "lufs_after": -19.000001240922014,
+      "measured_gain_error_db": 1.3845370103737764e-06
+    },
+    {
+      "key": "Uuser_heritage200_H051",
+      "name": "Amber Atmosphere",
+      "correction_db": -2.76568,
+      "lufs_before": -16.234319874656077,
+      "lufs_after": -18.999998596251363,
+      "measured_gain_error_db": 1.278404714089021e-06
+    },
+    {
+      "key": "Uuser_heritage200_H054",
+      "name": "Glass Canopy",
+      "correction_db": -2.074794,
+      "lufs_before": -16.925205915807886,
+      "lufs_after": -19.00000066886662,
+      "measured_gain_error_db": 7.530587327053695e-07
+    },
+    {
+      "key": "Uuser_heritage200_H059",
+      "name": "Pizzicato Steps",
+      "correction_db": 0.731813,
+      "lufs_before": -21.998487162749598,
+      "lufs_after": -21.266676137592956,
+      "measured_gain_error_db": 1.9748433583988145e-06
+    },
+    {
+      "key": "Uuser_heritage200_H118",
+      "name": "Velvet Sequence Key",
+      "correction_db": 1.022142,
+      "lufs_before": -21.09566153169277,
+      "lufs_after": -20.073517234321724,
+      "measured_gain_error_db": 2.2973710458451535e-06
+    },
+    {
+      "key": "Uuser_heritage200_H127",
+      "name": "Sub Terminal",
+      "correction_db": 2.122366,
+      "lufs_before": -21.570222435936568,
+      "lufs_after": -19.44785835556683,
+      "measured_gain_error_db": 1.919630261415506e-06
+    },
+    {
+      "key": "Uuser_heritage200_H137",
+      "name": "Velvet Motion",
+      "correction_db": 0.539949,
+      "lufs_before": -21.08648610689419,
+      "lufs_after": -20.54653919600907,
+      "measured_gain_error_db": 2.089114882863896e-06
+    },
+    {
+      "key": "Uuser_heritage200_H138",
+      "name": "Crystal Runway",
+      "correction_db": 0.709851,
+      "lufs_before": -22.098178058017957,
+      "lufs_after": -21.388328438884276,
+      "measured_gain_error_db": 1.3808663186232195e-06
+    },
+    {
+      "key": "Uuser_heritage200_H181",
+      "name": "Scarlet Strings",
+      "correction_db": -1.644569,
+      "lufs_before": -17.355431056145374,
+      "lufs_after": -19.000000783310842,
+      "measured_gain_error_db": 7.271654680618411e-07
+    },
+    {
+      "key": "Uuser_heritage200_H186",
+      "name": "FM Clockwork",
+      "correction_db": 1.005883,
+      "lufs_before": -20.806101157604783,
+      "lufs_after": -19.800218923019106,
+      "measured_gain_error_db": 7.654143232560529e-07
+    },
+    {
+      "key": "Uuser_heritage200_H187",
+      "name": "Sync Transit",
+      "correction_db": 1.876928,
+      "lufs_before": -20.87692764754246,
+      "lufs_after": -19.00000084562568,
+      "measured_gain_error_db": 1.1980832224089966e-06
+    },
+    {
+      "key": "Uuser_heritage200_H194",
+      "name": "Copper Tom",
+      "correction_db": 2.167066,
+      "lufs_before": -21.167066371100265,
+      "lufs_after": -18.99999698003469,
+      "measured_gain_error_db": 3.391065574120944e-06
+    },
+    {
+      "key": "Uuser_heritage200_H198",
+      "name": "Noise Hat",
+      "correction_db": 3.0,
+      "lufs_before": -25.784022576147883,
+      "lufs_after": -22.78402406190165,
+      "measured_gain_error_db": 1.4857537671275622e-06
+    },
+    {
+      "key": "Uuser_heritage200_H200",
+      "name": "Glass Clonk",
+      "correction_db": 3.0,
+      "lufs_before": -22.059726652032758,
+      "lufs_after": -19.059730505378,
+      "measured_gain_error_db": 3.853345241111583e-06
+    },
+    {
+      "key": "Uuser_orbitvoices093_O034",
+      "name": "Dark Matter",
+      "correction_db": 2.52436,
+      "lufs_before": -22.49671164451923,
+      "lufs_after": -19.972351297142403,
+      "measured_gain_error_db": 3.4737682730323627e-07
+    },
+    {
+      "key": "Uuser_orbitvoices093_O035",
+      "name": "Sub Reactor",
+      "correction_db": 0.896557,
+      "lufs_before": -23.003429019612735,
+      "lufs_after": -22.106872716948708,
+      "measured_gain_error_db": 6.973359725215289e-07
+    },
+    {
+      "key": "Uuser_orbitvoices093_O037",
+      "name": "Ion Impact",
+      "correction_db": 1.373933,
+      "lufs_before": -22.617444403979857,
+      "lufs_after": -21.24351627711087,
+      "measured_gain_error_db": 4.873131014271337e-06
+    },
+    {
+      "key": "Uuser_orbitvoices093_O038",
+      "name": "Void Anchor",
+      "correction_db": 2.494801,
+      "lufs_before": -21.494801253424082,
+      "lufs_after": -19.00000088819976,
+      "measured_gain_error_db": 6.347756782432157e-07
+    },
+    {
+      "key": "Uuser_orbitvoices093_O040",
+      "name": "Quantum Engine",
+      "correction_db": 3.0,
+      "lufs_before": -22.189632031840272,
+      "lufs_after": -19.189632003796785,
+      "measured_gain_error_db": 2.8043487532158906e-08
+    },
+    {
+      "key": "Uuser_orbitvoices093_O041",
+      "name": "Magnetic Knock",
+      "correction_db": 3.0,
+      "lufs_before": -22.088487377709477,
+      "lufs_after": -19.088487474201298,
+      "measured_gain_error_db": 9.6491820755773e-08
+    },
+    {
+      "key": "Uuser_orbitvoices093_O043",
+      "name": "Reactor Coil",
+      "correction_db": 2.889383,
+      "lufs_before": -21.889382739598833,
+      "lufs_after": -19.00000261808872,
+      "measured_gain_error_db": 2.8784898851164087e-06
+    },
+    {
+      "key": "Uuser_orbitvoices093_O044",
+      "name": "Proton Punch",
+      "correction_db": 3.0,
+      "lufs_before": -23.291916193081992,
+      "lufs_after": -20.291913067465533,
+      "measured_gain_error_db": 3.125616458987679e-06
+    },
+    {
+      "key": "Uuser_orbitvoices093_O046",
+      "name": "Violet Pressure",
+      "correction_db": 2.958505,
+      "lufs_before": -21.958505486315804,
+      "lufs_after": -19.000001385636132,
+      "measured_gain_error_db": 8.993203279850093e-07
+    },
+    {
+      "key": "Uuser_orbitvoices093_O047",
+      "name": "Blackstar Sub",
+      "correction_db": 2.985335,
+      "lufs_before": -21.9853348983965,
+      "lufs_after": -18.99999835987313,
+      "measured_gain_error_db": 1.538523370037126e-06
+    }
+  ]
+}
