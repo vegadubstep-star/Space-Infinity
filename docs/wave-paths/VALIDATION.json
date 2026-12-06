@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "758d14c",
+  "implemented_refinements_this_stage": 13,
+  "requested_500_changes_complete": false,
+  "instrument_processing_factor": 4,
+  "sound_scenarios_passed": 500,
+  "direct_wt_position_slew_ms": 10,
+  "import_relative_fft_floor": 1e-06,
+  "waveform_scan_scenarios_passed": 150,
+  "eligible_alias_comparisons": 28,
+  "custom_table_alias_comparisons": 9,
+  "worst_custom_cleaned_raw_alias_energy_ratio": 2.35245e-05,
+  "position_step_results": [
+    {
+      "oscillator": 1,
+      "hard_onset_rms": 0.0162157,
+      "softened_onset_rms": 0.00133449,
+      "settled_difference": 0.0
+    },
+    {
+      "oscillator": 2,
+      "hard_onset_rms": 0.0162157,
+      "softened_onset_rms": 0.00133449,
+      "settled_difference": 0.0
+    }
+  ],
+  "worst_cleaned_raw_alias_energy_ratio": 3.93897e-05,
+  "maximum_low_fundamental_shift_db": 1.82935e-06,
+  "maximum_abs_factory_lufs_shift": 0.07654836719028069,
+  "freshness": "All 500 audio scenarios freshly rendered through the final sound-engine sources. No factory audio renders reused from previous passes.",
+  "maximum_measured_true_peak_4x": 0.932392418384552,
+  "maximum_measured_dbtp_4x": -0.6080253308099949,
+  "host_parameter_records_preserved": 10532,
+  "native_regressions": {
+    "Native-Regressions.txt": [
+      "SpaceInfinityBassVoicing",
+      "SpaceInfinityInstalledBank",
+      "SpaceInfinityAnalogueExpansion",
+      "SpaceInfinitySamplerHybrid",
+      "SpaceInfinityAcidDrive",
+      "SpaceInfinitySecondPass",
+      "SpaceInfinityNoiseModes",
+      "SpaceInfinityRhythmWorkflow",
+      "SpaceInfinitySoundCharacter",
+      "SpaceInfinitySoundUsability",
+      "SpaceInfinityAnaloguePrecisionCore",
+      "SpaceInfinityDualLFO",
+      "SpaceInfinityOscillatorWorkflow",
+      "SpaceInfinityExtendedSmoke",
+      "SpaceInfinityModulationWorkflow",
+      "SpaceInfinityExtendedCore",
+      "SpaceInfinityFourXVoiceCore"
+    ]
+  },
+  "original_spacestack_dsp_helpers_preserved": 16,
+  "limitations": [
+    "13 implemented refinements; test scenarios are not product changes.",
+    "No matched Serum, Diva or Spire reference audio or best-sounding claim.",
+    "Windows/FL Studio real-time CPU and host validation still pending.",
+    "Custom playback caches add edit/load preparation work and heap memory; direct-position slew applies only with anti-click enabled."
+  ],
+  "distribution": "Installer and public build remain held.",
+  "source_sha256": {
+    "Source/PluginProcessor.h": "2d6136d183fb8e52e91b963d03b579e2d4e6165aecf4b8dacbfc6bc662a2897b",
+    "Source/PluginProcessor.cpp": "e92f39ef594f8e13f1cff788ab54a9c40475d36c8db68f888e9b828a7044b039",
+    "Source/CustomTableQuality.h": "01482f07c5abf321a8c31a1b809e0dfd930e459213dfc3723bd3e2b5438ccaa5",
+    "Source/ExtendedProcessor.cpp": "aca5429c5521e02081d7921cb6e17d16fee2a53942592cf6624e6fb9e0e558db",
+    "Source/ExtendedEngine.h": "255383e69b066201437aa41a5891649807e78a06832b4e81fa1c699cbafec718",
+    "Tests/AnalogueWaveProbe.cpp": "cb8dc4b1e16eb74f1a87322ab1b5c574e31af8d6ff175b6b0166b2e10594d27c",
+    "Tests/SoundQualityAudit.cpp": "2611e509a9143b1a0e0cf172bd46549cf210c879e3dd7714fc3a07814756aa90",
+    "Tests/SoundAuditMeter.h": "c9633b50cd3c08873fddb994e4e6ae7b04955e66094afa1fca8db106f83f497c",
+    "CMakeLists.txt": "678173b8b96988213f6af6d6e1b0184b0ab595575fdf829c0cf10b28b3a71ca8"
+  },
+  "artifacts_sha256": {
+    "native-vst3/build-linux/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so": "23ff60ee6c784a58db15fca0d868c8666a17c795ff15a040085291ecf7823899",
+    "native-vst3/build-linux/SpaceInfinity_artefacts/Release/Standalone/SPACE INFINITY": "4f9cb8f290ba4e0b42a9ae29b9bbc55794e3035e85e6acbe6a6034a2d8ac1925"
+  },
+  "evidence_sha256": {
+    "SIMILARITY.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "SCENARIOS.json.gz": "891d15eee2474bea14510c58a70b9caa5494fd5add3454f839aa377c2b0b449d",
+    "SCENARIOS.csv": "316854badead64d7d120c64f29ba962f87bb8adbb3787b15afd822f220cec016",
+    "SUMMARY.json": "d80ff01b97c3f0c0e054e9f5bd2d6b6a195d02028fb394d8716ce9290b1ba822",
+    "LEVEL-CHANGES.json": "e23c03d67bf8012c6d073c6a7b69d3e9e59ae178a671980f9aadd7a96aff9bfa",
+    "Waveform-Quality.txt": "c622df4e5904ac522797573b753a08cdabf1614e261619865a98955ca1be5975",
+    "README.md": "952619c3cdc216e491b3f9d5d5aa4c58b9f95a9e6d3d99e828a7b296a0df7ca4",
+    "Native-Regressions.txt": "8c75b4deecb8647f80757fd6194527d8b77277ad85854dfdd1fddb4e38074b10",
+    "Products.txt": "4b0714456e816d5641a68f1caf2a8c4960a45e1b186ee040809a4ca62763853b",
+    "Native-Probe-Result.json": "21c38cd3f9bdd01ca5da8153a8f065996e901b4535ac34aa6467fdfad995e7d9"
+  }
+}

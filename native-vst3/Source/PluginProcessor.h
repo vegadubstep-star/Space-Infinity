@@ -20,6 +20,7 @@
 #include "StudioEQ.h"
 #include "WorkflowDSP.h"
 #include "ManualUnison.h"
+namespace infinity {class CustomTableQuality;}
 class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
@@ -191,6 +192,9 @@ private:
     int maximumHostBlock=512;
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);
     infinity::Wavetable wavetable;
+    std::shared_ptr<const infinity::CustomTableQuality> wavetableQuality;
+    uint64_t tableRevision=0;
+    void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
     std::atomic<bool> studioSignalFlow{true};
     infinity::FilterLevelMatch filterLevelMatch;
     juce::SmoothedValue<float> coreDrive,inputDriveSmoothing;
@@ -268,6 +272,7 @@ private:
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();
     std::atomic<float> displayedFilterCutoff{8000},displayedFilterResonance{.12f},displayedFilterVowel{0},displayedFilterMorph{0};
     std::array<juce::SmoothedValue<float>,10> liveGains;
+    std::array<juce::SmoothedValue<float>,2> tableScanSmoothing;bool tableScanPrimed=false;
     std::array<juce::SmoothedValue<float>,10> analogueDetails;
     std::array<juce::SmoothedValue<float>,4> sourcePans;AnalogueDrift boardDrift;
     std::atomic<bool> resetVoicesRequested{false};

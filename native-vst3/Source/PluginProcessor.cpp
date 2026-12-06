@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "SampleRead.h"
+#include "CustomTableQuality.h"
 #include "AnalogueLabMacros.h"
 #include "PluginEditor.h"
 #include "EffectControls.h"
@@ -302,7 +303,7 @@ float SpaceInfinityProcessor::warpedSample(double position,int shape,int mode,fl
 }
 float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited){
     wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
-    if(position==0&&wave<30&&!(bandlimited&&wave>=4))return oscillatorSample(phase,wave);
+    if(position==0&&wave<30&&!(bandlimited&&wave>=3))return oscillatorSample(phase,wave);
     static const auto bank=[]{
         std::vector<float> data(size_t(51*17*512));
         for(int w=0;w<52;++w){if(w==30)continue;const int family=w>30?w-1:w;
@@ -342,7 +343,7 @@ float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float 
         }return data;
     }();
     const int family=wave>30?wave-1:wave;const float f=position*16;const int a=juce::jmin(15,int(f));const double x=(phase-std::floor(phase))*512;const int i=int(x)&511,j=(i+1)&511;
-    if(phaseIncrement!=0&&(wave>=37||(bandlimited&&(wave>=4||position>0)))){
+    if(phaseIncrement!=0&&(wave>=37||(bandlimited&&(wave>=3||position>0)))){
         if(std::abs(phaseIncrement)>=.5)return 0;
         // Existing Clean VCO quality also bandlimits scanned and harmonic-rich families.
         // Raw/legacy reads remain exact when quality is disabled.
@@ -403,6 +404,7 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
             eqParameters[band][field]=state.getRawParameterValue(eqId(int(band),fields[field]));
     }
     resetGateShapes();
+    wavetableQuality=infinity::CustomTableQuality::build(wavetable);
     state.getParameter("analogueUpgrade")->setValueNotifyingHost(1.0f);
     state.getParameter("ampTimed")->setValueNotifyingHost(1.0f);
     oscillatorFrameSample(0.0,31,0);
@@ -586,6 +588,7 @@ juce::Result SpaceInfinityProcessor::importSample(const juce::File& file,bool cl
 }
 void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     levelMatchActive=false;levelMatchEnergy=levelMatchReference=0;levelMatchGain=1;levelMatchSamples=0;
+    tableScanPrimed=false;for(auto& smoother:tableScanSmoothing)smoother.reset(sampleRate*processingOversampling,.01);
     filterLevelMatch.prepare(sampleRate*processingOversampling);coreDrive.reset(sampleRate*processingOversampling,.01);coreDrive.setCurrentAndTargetValue(param("drive"));inputDriveSmoothing.reset(sampleRate*processingOversampling,.01);inputDriveSmoothing.setCurrentAndTargetValue(state.getRawParameterValue("filterInputDrive")->load());
     maximumHostBlock=std::max(1,maxSamples);
     suiteSidechain.setSize(2,maximumHostBlock);suiteMidi.ensureSize(262144);spaceStack->prepare(sampleRate,maximumHostBlock);
@@ -761,7 +764,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float noiseBandwidthGain=std::sqrt(float(processingOversampling)/2);
     juce::ScopedNoDenormals noDenormals;
     b.clear(); if(b.getNumChannels()<2)return;
-    if(resetVoicesRequested.exchange(false)){monoGlideValid=false;levelMatchActive=false;filterLevelMatch.reset();for(auto& v:voices)if(v.active)retireVoice(v);heldNotes={};sustainPedal={};pedalHeld={};noteOrder=0;}
+    if(resetVoicesRequested.exchange(false)){tableScanPrimed=false;monoGlideValid=false;levelMatchActive=false;filterLevelMatch.reset();for(auto& v:voices)if(v.active)retireVoice(v);heldNotes={};sustainPedal={};pedalHeld={};noteOrder=0;}
     inputMidi.clear();inputMidi.addEvents(midi,0,b.getNumSamples(),0); // Notes always come from the player / DAW.
     for(const auto event:midi)if(event.samplePosition==0&&event.getMessage().isNoteOn())for(int i=0;i<3;++i)if(designerControls[size_t(i)][3]->load()>.5f){designerPhase[size_t(i)]=0;designerAge[size_t(i)]=0;}
     updateFlexibleRoutes();
@@ -885,6 +888,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float filterA=param("filterAttack"),filterD=param("filterDecay"),filterS=param("filterSustain"),filterR=param("filterRelease");
     const bool independentWTPos=param("independentWTPos")>.5f;const float tableScanB=param("osc2WTPos");
     const float filterAmount=param("filterEnvAmount"),tableScan=juce::jlimit(0.0f,1.0f,param("wavetableScan")+modulation[23]);
+    const std::array<float,2> scanTargets{state.getRawParameterValue("wavetableScan")->load(),state.getRawParameterValue("osc2WTPos")->load()};
+    for(int i=0;i<2;++i){if(!tableScanPrimed)tableScanSmoothing[size_t(i)].setCurrentAndTargetValue(scanTargets[size_t(i)]);else tableScanSmoothing[size_t(i)].setTargetValue(scanTargets[size_t(i)]);}
+    tableScanPrimed=true;
+
     const float inputDriveTarget=param("filterInputDrive"),inputDriveBase=state.getRawParameterValue("filterInputDrive")->load();
     inputDriveSmoothing.setTargetValue(inputDriveBase);const float inputDriveModulation=inputDriveTarget-inputDriveBase;
     const float filterVelocity=param("filterVelocity"),ampVelocity=param("ampVelocity"),subLevel=param("subEnabled")>.5f?param("subLevel"):0;
@@ -1007,6 +1014,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float preFilterDrive=studioFlow&&!sampleOriginal.load(std::memory_order_relaxed)?juce::jlimit(0.f,1.f,smoothedInputDrive+inputDriveModulation):inputDriveTarget;
         float out=0, side=0;const float lfo=std::sin(float(juce::MathConstants<double>::twoPi*lfoPhase));
         std::array<float,10> live{};for(int i=0;i<10;++i){const float next=liveGains[size_t(i)].getNextValue();live[size_t(i)]=declick?next:gainTargets[i];}
+        std::array<float,2> scanned{};for(int i=0;i<2;++i){auto& smoother=tableScanSmoothing[size_t(i)];const float next=smoother.getNextValue(),target=i==0?tableScan:tableScanB;scanned[size_t(i)]=declick&&smoother.isSmoothing()?next+(target-scanTargets[size_t(i)]):target;}
         const float character=analogueAmount.getNextValue(),labLevel=labMakeup.getNextValue();
         std::array<float,10> detail{};for(int i=0;i<10;++i)detail[size_t(i)]=analogueDetails[size_t(i)].getNextValue();
         std::array<float,4> pan{};for(int i=0;i<4;++i)pan[size_t(i)]=sourcePans[size_t(i)].getNextValue();
@@ -1148,8 +1156,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const double driftB=std::exp2(soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200);
             const float pitchOffset=pitchAmount!=0?pitchAmount*(1-pitchVelocity+pitchVelocity*v.velocity)*v.pitchEnvelope.next(v.released,sr,pitchAttack,pitchDecay,0,.03f):0;
             const double freq=concertPitch*bendRatio*std::pow(2.0,(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0);
-            const auto readWave=[&](double phase,int shape,float scan,double increment=0){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(sampleGuard.isLocked()?wavetable.sample(phase,scan):0.0f):oscillatorFrameSample(phase,shape,scan,increment,cleanVco);};
-            const float scanA=juce::jlimit(0.0f,1.0f,tableScan+movingModulation[23]),scanB=independentWTPos?tableScanB:scanA;
+            const auto readWave=[&](double phase,int shape,float scan,double increment=0){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(sampleGuard.isLocked()?(cleanVco&&wavetableQuality?wavetableQuality->sample(phase,scan,increment):wavetable.sample(phase,scan)):0.0f):oscillatorFrameSample(phase,shape,scan,increment,cleanVco);};
+            const float scanA=juce::jlimit(0.0f,1.0f,scanned[0]+movingModulation[23]),scanB=independentWTPos?juce::jlimit(0.f,1.f,scanned[1]):scanA;
             const auto readWarp=[&](double phase,int shape,int mode,float amount,float mod,float scan,double increment=0){
                 if(mode==1||mode==4)phase+=mod*amount*1.5;
                 else if(mode==2){const double t=phase-std::floor(phase);phase=t+((1-std::abs(t*2-1))-t)*amount;}
@@ -1157,10 +1165,19 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 return readWave(phase,shape,scan,increment);
             };
             float subModulator=0;
-            if(live[4]>0||warp1==4||warp2==4){v.subPhase+=freq*subRatio/sr;v.subPhase-=std::floor(v.subPhase);subModulator=oscillatorSample(v.subPhase,subShape);if(cleanVco){const double increment=freq*subRatio/sr;if(subShape==0)subModulator-=analoguePolyBlep(v.subPhase,increment);if(subShape==1)subModulator+=analoguePolyBlep(v.subPhase,increment)-analoguePolyBlep(v.subPhase-.48,increment);if(std::abs(increment)>=.5)subModulator=0;}v.subEnvelope+=(declick?cutoffSmoothing:1)*((v.released?0.0f:1.0f)-v.subEnvelope);rawSub=live[4]*subModulator*v.subEnvelope;}
+            if(live[4]>0||warp1==4||warp2==4){v.subPhase+=freq*subRatio/sr;v.subPhase-=std::floor(v.subPhase);const double subIncrement=freq*subRatio/sr;subModulator=cleanVco&&subShape>=3?oscillatorFrameSample(v.subPhase,subShape,0,subIncrement,true):oscillatorSample(v.subPhase,subShape);if(cleanVco){const double increment=subIncrement;if(subShape==0)subModulator-=analoguePolyBlep(v.subPhase,increment);if(subShape==1)subModulator+=analoguePolyBlep(v.subPhase,increment)-analoguePolyBlep(v.subPhase-.48,increment);if(std::abs(increment)>=.5)subModulator=0;}v.subEnvelope+=(declick?cutoffSmoothing:1)*((v.released?0.0f:1.0f)-v.subEnvelope);rawSub=live[4]*subModulator*v.subEnvelope;}
             v.idleRateA=freq*tune1*driftA/sr;v.idleRateB=freq*tune2*driftB/sr;
-            const float sourceA=warp2==4?subModulator:warp2==1?readWave(v.phase,wave,scanA):0.0f;
-            const float sourceB=warp1==4?subModulator:warp1==1?readWave(v.phase2,secondWave,scanB):0.0f;
+            const auto readModulator=[&](double phase,int shape,float scan,double increment){
+                if(cleanVco&&std::abs(increment)>=.5)return 0.f;
+                float value=readWave(phase,shape,scan,increment);
+                if(cleanVco&&scan==0){
+                    if(shape==0)value-=analoguePolyBlep(phase,increment);
+                    if(shape==1)value+=analoguePolyBlep(phase,increment)-analoguePolyBlep(phase-(.48+detail[5]*drift[1]*pulseDriftScale),increment);
+                }
+                return value;
+            };
+            const float sourceA=warp2==4?subModulator:warp2==1?readModulator(v.phase,wave,scanA,v.idleRateA*unisonRates1[0]):0.0f;
+            const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phase2,secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
             const auto stack=[&](double& phase,auto& extras,double rate,const auto& rates,
                                   int count,int shape,float width,float gain,float blend,float detuneScale,double offset,int warp,float amount,float modulator,float scan,int oscillator){
                 if(gain==0.0f){
@@ -1549,6 +1566,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
         nextTable.count=juce::jlimit(1,infinity::Wavetable::maxFrames,xml->getIntAttribute("tableFrames",1));
         for(auto& frame:nextTable.frames)for(auto& value:frame)value=std::isfinite(value)?juce::jlimit(-1.0f,1.0f,value):0.0f;
     }
+    auto nextQuality=infinity::CustomTableQuality::build(nextTable);
     juce::MemoryBlock ir;const auto encodedIr=xml->getStringAttribute("impulseWav");
     if(encodedIr.length()<6000000)ir.fromBase64Encoding(encodedIr);
     Sample decodedIr;if(ir.getSize()&&decodeSample(ir,decodedIr).failed())ir.reset();
@@ -1558,6 +1576,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
         std::swap(importedSample,next);
         std::swap(importedBytes,bytes);
         wavetable=nextTable;
+        wavetableQuality.swap(nextQuality);++tableRevision;
         ++sampleRevision;
     }
     queueImpulse(ir);

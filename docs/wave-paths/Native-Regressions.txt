@@ -1,0 +1,39 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+      Start 10: SpaceInfinityInstalledBank
+      Start 16: SpaceInfinityBassVoicing
+ 1/17 Test #16: SpaceInfinityBassVoicing .............   Passed   91.88 sec
+      Start 24: SpaceInfinityAnalogueExpansion
+ 2/17 Test #10: SpaceInfinityInstalledBank ...........   Passed  113.30 sec
+      Start 11: SpaceInfinitySamplerHybrid
+ 3/17 Test #24: SpaceInfinityAnalogueExpansion .......   Passed   66.68 sec
+      Start 17: SpaceInfinityAcidDrive
+ 4/17 Test #11: SpaceInfinitySamplerHybrid ...........   Passed   66.06 sec
+      Start 29: SpaceInfinityNoiseModes
+ 5/17 Test #17: SpaceInfinityAcidDrive ...............   Passed   42.72 sec
+      Start  7: SpaceInfinitySecondPass
+ 6/17 Test  #7: SpaceInfinitySecondPass ..............   Passed   16.72 sec
+      Start 15: SpaceInfinitySoundCharacter
+ 7/17 Test #29: SpaceInfinityNoiseModes ..............   Passed   41.30 sec
+      Start 31: SpaceInfinityRhythmWorkflow
+ 8/17 Test #31: SpaceInfinityRhythmWorkflow ..........   Passed   16.70 sec
+      Start  9: SpaceInfinitySoundUsability
+ 9/17 Test #15: SpaceInfinitySoundCharacter ..........   Passed   29.05 sec
+      Start 30: SpaceInfinityDualLFO
+10/17 Test  #9: SpaceInfinitySoundUsability ..........   Passed   14.73 sec
+      Start  2: SpaceInfinityAnaloguePrecisionCore
+11/17 Test  #2: SpaceInfinityAnaloguePrecisionCore ...   Passed    2.35 sec
+      Start 25: SpaceInfinityOscillatorWorkflow
+12/17 Test #30: SpaceInfinityDualLFO .................   Passed   12.00 sec
+      Start 28: SpaceInfinityModulationWorkflow
+13/17 Test #25: SpaceInfinityOscillatorWorkflow ......   Passed    7.19 sec
+      Start 23: SpaceInfinityExtendedSmoke
+14/17 Test #23: SpaceInfinityExtendedSmoke ...........   Passed    9.12 sec
+      Start  1: SpaceInfinityFourXVoiceCore
+15/17 Test #28: SpaceInfinityModulationWorkflow ......   Passed   11.86 sec
+      Start 13: SpaceInfinityExtendedCore
+16/17 Test #13: SpaceInfinityExtendedCore ............   Passed    0.05 sec
+17/17 Test  #1: SpaceInfinityFourXVoiceCore ..........   Passed    0.20 sec
+
+100% tests passed out of 17
+
+Total Test time (real) = 270.99 sec

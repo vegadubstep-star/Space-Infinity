@@ -7,6 +7,8 @@ silver, cyan and multicolour hardware design.
 
 Current refinement branch: **codex/sound-usability-20261203**.
 
+[Custom wavetable, sub and modulation-path refinement](docs/wave-paths/README.md)
+
 [Analogue precision and oscillator quality refinement](docs/analogue-refinement/README.md)
 
 [4× processing and filter/unison development pass](docs/fourx-sound/README.md)

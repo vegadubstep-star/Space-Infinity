@@ -1,0 +1,30 @@
+[ 13%] Built target SpaceInfinityFactoryBank
+[ 16%] Built target SpaceInfinityExtraBanks
+[ 25%] Built target SpaceInfinityArtwork
+[ 73%] Built target SpaceInfinitySamples
+[ 88%] Built target SpaceInfinity
+[100%] Built target SpaceInfinityAnalogueWaveProbe
+[ 11%] Built target SpaceInfinityFactoryBank
+[ 14%] Built target SpaceInfinityExtraBanks
+[ 22%] Built target SpaceInfinityArtwork
+[ 64%] Built target SpaceInfinitySamples
+[ 77%] Built target SpaceInfinity
+[100%] Built target SpaceInfinitySmoke
+[ 13%] Built target SpaceInfinityFactoryBank
+[ 16%] Built target SpaceInfinityExtraBanks
+[ 25%] Built target SpaceInfinityArtwork
+[ 73%] Built target SpaceInfinitySamples
+[ 88%] Built target SpaceInfinity
+[100%] Built target SpaceInfinitySoundAudit
+[ 14%] Built target SpaceInfinityFactoryBank
+[ 17%] Built target SpaceInfinityExtraBanks
+[ 26%] Built target SpaceInfinityArtwork
+[ 78%] Built target SpaceInfinitySamples
+[ 94%] Built target SpaceInfinity
+[100%] Built target SpaceInfinity_VST3
+[ 14%] Built target SpaceInfinityFactoryBank
+[ 17%] Built target SpaceInfinityExtraBanks
+[ 26%] Built target SpaceInfinityArtwork
+[ 78%] Built target SpaceInfinitySamples
+[ 94%] Built target SpaceInfinity
+[100%] Built target SpaceInfinity_Standalone

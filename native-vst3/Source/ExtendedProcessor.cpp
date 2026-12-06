@@ -1,26 +1,37 @@
 #include "PluginProcessor.h"
+#include "CustomTableQuality.h"
 #include <cstring>
 std::array<float,infinity::Wavetable::points> SpaceInfinityProcessor::tableFrame(int index){
     const juce::SpinLock::ScopedLockType lock(sampleLock);
     return wavetable.frames[size_t(juce::jlimit(0,wavetable.count-1,index))];
 }
 int SpaceInfinityProcessor::tableFrameCount(){const juce::SpinLock::ScopedLockType lock(sampleLock);return wavetable.count;}
+void SpaceInfinityProcessor::modifyTable(const std::function<bool(infinity::Wavetable&)>& edit){
+    uint64_t revision=0;
+    auto next=[&]{const juce::SpinLock::ScopedLockType lock(sampleLock);revision=tableRevision;return wavetable;}();
+    if(!edit(next))return;
+    auto quality=infinity::CustomTableQuality::build(next);
+    {const juce::SpinLock::ScopedLockType lock(sampleLock);
+        if(revision!=tableRevision)return; // A newer load/edit owns the published bank.
+        wavetable=next;wavetableQuality.swap(quality);++tableRevision;
+    } // Old quality storage is released here, outside the audio-visible lock.
+}
 void SpaceInfinityProcessor::editTableFrame(int index,const std::array<float,infinity::Wavetable::points>& frame){
-    const juce::SpinLock::ScopedLockType lock(sampleLock);
-    if(index<0||index>=wavetable.count)return;
-    auto& target=wavetable.frames[size_t(index)];float mean=0;
-    for(size_t i=0;i<target.size();++i){target[i]=std::isfinite(frame[i])?juce::jlimit(-1.0f,1.0f,frame[i]):0;mean+=target[i]/float(target.size());}
-    for(auto& value:target)value=juce::jlimit(-1.0f,1.0f,value-mean);
+    modifyTable([&](infinity::Wavetable& next){
+        if(index<0||index>=next.count)return false;
+        auto& target=next.frames[size_t(index)];float mean=0;
+        for(size_t i=0;i<target.size();++i){target[i]=std::isfinite(frame[i])?juce::jlimit(-1.0f,1.0f,frame[i]):0;mean+=target[i]/float(target.size());}
+        for(auto& value:target)value=juce::jlimit(-1.0f,1.0f,value-mean);
+        return true;
+    });
 }
 void SpaceInfinityProcessor::addTableFrame(int copyFrom){
-    const juce::SpinLock::ScopedLockType lock(sampleLock);
-    if(wavetable.count>=infinity::Wavetable::maxFrames)return;
-    wavetable.frames[size_t(wavetable.count)]=wavetable.frames[size_t(juce::jlimit(0,wavetable.count-1,copyFrom))];++wavetable.count;
+    modifyTable([&](infinity::Wavetable& next){if(next.count>=infinity::Wavetable::maxFrames)return false;
+        next.frames[size_t(next.count)]=next.frames[size_t(juce::jlimit(0,next.count-1,copyFrom))];++next.count;return true;});
 }
 void SpaceInfinityProcessor::removeTableFrame(int index){
-    const juce::SpinLock::ScopedLockType lock(sampleLock);
-    if(wavetable.count<=1||index<0||index>=wavetable.count)return;
-    for(int i=index;i<wavetable.count-1;++i)wavetable.frames[size_t(i)]=wavetable.frames[size_t(i+1)];--wavetable.count;
+    modifyTable([&](infinity::Wavetable& next){if(next.count<=1||index<0||index>=next.count)return false;
+        for(int i=index;i<next.count-1;++i)next.frames[size_t(i)]=next.frames[size_t(i+1)];--next.count;return true;});
 }
 juce::Result SpaceInfinityProcessor::importWavetable(const juce::File& file,int frameSize){
     if(frameSize!=512&&frameSize!=1024&&frameSize!=2048)return juce::Result::fail("Select 512, 1024 or 2048 samples per frame.");
@@ -31,19 +42,28 @@ juce::Result SpaceInfinityProcessor::importWavetable(const juce::File& file,int 
     juce::AudioBuffer<float> audio(1,int(reader->lengthInSamples));
     if(!reader->read(&audio,0,audio.getNumSamples(),0,true,false))return juce::Result::fail("Cannot decode wavetable.");
     infinity::Wavetable next;next.count=audio.getNumSamples()/frameSize;
+    std::unique_ptr<juce::dsp::FFT> resampler;
+    std::vector<float> spectrum(size_t(frameSize*2));
+    if(frameSize>infinity::Wavetable::points)resampler=std::make_unique<juce::dsp::FFT>(frameSize==1024?10:11);
     for(int frame=0;frame<next.count;++frame){
-        float mean=0,peak=0;auto& table=next.frames[size_t(frame)];
-        for(int i=0;i<infinity::Wavetable::points;++i){
-            const float x=float(i)*frameSize/infinity::Wavetable::points;const int a=int(x),b=(a+1)%frameSize;
-            const float v=audio.getSample(0,frame*frameSize+a)+(x-a)*(audio.getSample(0,frame*frameSize+b)-audio.getSample(0,frame*frameSize+a));
-            if(!std::isfinite(v))return juce::Result::fail("Wavetable contains invalid samples.");
-            table[size_t(i)]=v;mean+=v/infinity::Wavetable::points;
+        float mean=0,peak=0,sourcePeak=0;auto& table=next.frames[size_t(frame)];
+        std::fill(spectrum.begin(),spectrum.end(),0);
+        for(int i=0;i<frameSize;++i){const float x=audio.getSample(0,frame*frameSize+i);
+            if(!std::isfinite(x))return juce::Result::fail("Wavetable contains invalid samples.");sourcePeak=std::max(sourcePeak,std::abs(x));spectrum[size_t(i)]=x;}
+        if(resampler){
+            resampler->performRealOnlyForwardTransform(spectrum.data());
+            for(int bin=infinity::Wavetable::points/2;bin<=frameSize/2;++bin){spectrum[size_t(bin*2)]=0;spectrum[size_t(bin*2+1)]=0;}
+            resampler->performRealOnlyInverseTransform(spectrum.data());
         }
+        for(int i=0;i<infinity::Wavetable::points;++i){const float v=spectrum[size_t(i*frameSize/infinity::Wavetable::points)];table[size_t(i)]=v;mean+=v/infinity::Wavetable::points;}
         for(auto& v:table){v-=mean;peak=std::max(peak,std::abs(v));}
-        if(peak>0)for(auto& v:table)v/=peak;
+        if(resampler&&double(peak)<=double(sourcePeak)*1.e-6)table.fill(0); // Do not amplify FFT residue from a rejected frame.
+        else if(peak>0)for(auto& v:table)v/=peak;
     }
-    {const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;}
+    auto quality=infinity::CustomTableQuality::build(next);
+    {const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;wavetableQuality.swap(quality);++tableRevision;}
     auto* wave=state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));
+    state.getParameter("cleanVCO")->setValueNotifyingHost(1); // New imports use the existing quality path.
     state.getParameter("source")->setValueNotifyingHost(0);return juce::Result::ok();
 }
 juce::Result SpaceInfinityProcessor::exportWavetable(const juce::File& file){

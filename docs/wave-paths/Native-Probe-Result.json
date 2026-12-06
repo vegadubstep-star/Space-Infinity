@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "command": [
+    "python",
+    "/tmp/run-infinity-hundred-checks.py",
+    "native-vst3/build-linux/SpaceInfinityAnalogueWaveProbe_artefacts/Release/SpaceInfinityAnalogueWaveProbe"
+  ],
+  "source_stage": "final frozen wave-path sources"
+}

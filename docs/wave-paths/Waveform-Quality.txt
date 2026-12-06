@@ -1,0 +1,4 @@
+Custom table alias comparisons 9; worst cleaned/raw ratio 2.35245e-05; imports 512/1024/2048, immutable cache, 64-frame endpoints, edit/add/remove/restore audio passed
+Osc 1 WT position onset RMS 0.0162157 -> 0.00133449; settled difference 0
+Osc 2 WT position onset RMS 0.0162157 -> 0.00133449; settled difference 0
+Waveform/scan scenarios 150; alias comparisons 28; worst cleaned/raw alias-energy ratio 3.93897e-05; max low-fundamental shift dB 1.82935e-06; cold processor construction ms 1077.38
