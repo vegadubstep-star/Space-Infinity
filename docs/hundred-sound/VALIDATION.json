@@ -92,9 +92,9 @@
     "Tests/AnalogueWaveProbe.cpp": "1307f093fc0493f0cfe0a2b39dd960d10bb957aaa84d00a410c6637553da65e1",
     "Tests/SoundRefinementCore.cpp": "565e320c595f4a606ddb81dc0fc68efcf4a8892184928f22ed6a390c63f15b81",
     "Tests/SoundQualityAudit.cpp": "2611e509a9143b1a0e0cf172bd46549cf210c879e3dd7714fc3a07814756aa90",
-    "Tests/Smoke.cpp": "5871f33f9254cf976f96fe9e04a515654b14ec485caadb947e81b33e925ed39a",
+    "Tests/Smoke.cpp": "c825432c17bfd5284bf71dbe264373d5ac91579231fe97e67541dc3115d96db7",
     "Tests/RefinementChecks.h": "c79029d6c91c94eb9975f8ae1c2b07330923f327d71f4a2b21cdbd5d9c9ed33e",
-    "Tests/LogoCaptureChecks.h": "c4e4a37ff001b14781f53e932b6e880b3d3cdedfd4bdbf02bb4f4fc0f9fd98fc",
+    "Tests/LogoCaptureChecks.h": "c47ab7f11d92b03b057ea726007e26c92f969e905d15bb8f9c244a38fd2fa88b",
     "CMakeLists.txt": "2b2ef1969f7dd34d4dbd5728efd2f81f9e89ea57fe86750f71093eaeb5245234"
   },
   "artifacts_sha256": {
@@ -106,16 +106,18 @@
     "Gain-Regressions.txt": "22d36e37def93e477df4419b7571a42797cf45704084341d76b4b26244c883de",
     "SIMILARITY.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "FRAME-REVISIONS.json": "e4ccdfd1d597a518b9e9764bc11553d35d8a911251a7a8ab65e5bfc0f49cea3c",
+    "Windows-Native-Observed.png": "bd3dd75268fc351246a83a43b401e0ac55a2c0c6440a0292cdff9770f71ed5b1",
     "SCENARIOS.json.gz": "0c7c34555f6efc442323920b2d8c768fd7d73d753f00ad6189dbb9a8dcd34097",
     "Sanitized-Core.txt": "b89e624f008206e3cb68fb9e95b864b22769cc904bed02127f75b977b9c7f129",
     "WINDOWS-FRAME-REVISIONS.json.gz": "e029397b605e7907c8e8bf68d946b297ded83e46f6910184316f869f859d202c",
     "SCENARIOS.csv": "7466eacf9fe6e482e0d7fe96b9ec1302326c971587cc177bc385659a165e776b",
     "WINDOWS-PARAMETER-INVENTORY.json.gz": "f15c3ad98fa595349f2fceb9550265e1fd250191a3313c0b352d761db850aa11",
+    "Logo-Contrast-Regressions.txt": "bd340117368d2f430e0753718e62d310ff810806ccffb0c13294090624e6ad87",
     "SUMMARY.json": "6d8555d6aa33857f3318061e6453224bfcb5503be71f1aad4ba5b468d1367e26",
     "LEVEL-CHANGES.json": "b2bf68ed26ebc8c6e0bde407dee97f5d5efc30702872754b692f5053f5599bd7",
     "Waveform-Quality.txt": "88e400f587e09dce278284323520ed845b52d5d49450139097809a5585daaf1a",
     "CALLBACK-TIMING.json": "e11ba649b98a00ca75e0acf5193601661180bbff661cf4796b1d0add47b8787e",
-    "README.md": "5c31a91ce9ba0d5934689996526ba3d6cbc0ef76f13406c32ae5b1ea019b770f",
+    "README.md": "5cc0eb9cc3d876fa081764a8ceeeea9bdc11304036561139fa44bc0411cdf960",
     "Native-Windows-Initial.txt": "c5ad73ddac1a28268b6c22a7eab122c7cbffccf6b2e767a712811a76e89ba20b",
     "LEVEL-FLAG-DISPOSITIONS.json": "76f18a278bd6daf60cec98c7a076d3dbf487a2fd366d0ccdaee2c1e9fdeec55b",
     "Level-Headroom-Limits.json": "e4d3e8361bc8033466ec211f729e024657c614399e86e377468159b22e728ddf",
@@ -127,6 +129,7 @@
     "QA-Regressions.txt": "78ede5e92cdd84d44e43fb8c79a53c51b13e4c496097f31c940bcd2dbd88a2d0",
     "Small-Stack-Workflow.txt": "ae4b3215a0f6ab34b6ecea80b72fe39129f04d6efed9659157bfee51f80a15e6",
     "SOURCE-PARITY.json": "6a24c7e9dd33c7362a19d1cc07c656fec13e38bcedcd242a443b798d58e9e553",
-    "WINDOWS-VALIDATION.json": "730883a414e77d3524f3cba4d789c76da478568ce7eb0721c2b8396090aaf1b8"
+    "Native-Windows-Visual-Retry.txt": "3d41c646d2ae61af51b1f43415f5c1abf880164054b6597c2f66693fd6ca1bdc",
+    "WINDOWS-VALIDATION.json": "2ff893c4da04970888983287675739227b5a4c6475e5196b3b7e2c77bb168be1"
   }
 }

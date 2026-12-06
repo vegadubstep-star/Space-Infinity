@@ -61,6 +61,7 @@ int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder
         if(!actual.isValid()){std::cout<<"Native logo capture unavailable: "<<engines[engine]<<"\n";continue;}
         const auto image=actual.rescaled(editor.getWidth(),editor.getHeight(),juce::Graphics::highResamplingQuality);
         const auto reference=editor.createComponentSnapshot(editor.getLocalBounds());
+        {const auto file=folder.getChildFile("Logo-Reference-"+juce::String(engine)+"-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(reference,*stream))return 106;}
         // Native Windows and component snapshots use different antialias blending.
         // Measured complete strokes differ by up to 54 RGB units at their edges;
         // retain the 90% coverage check so missing/cropped logo strokes still fail.

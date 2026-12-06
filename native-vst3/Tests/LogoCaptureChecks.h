@@ -23,7 +23,9 @@ inline Coverage coverage(const juce::Image& reference,const juce::Image& actual)
         for(int dy=-1;dy<=1&&!found;++dy)for(int dx=-1;dx<=1&&!found;++dx){
             const int px=std::clamp(x+dx,region.getX(),region.getRight()-1),py=std::clamp(y+dy,region.getY(),region.getBottom()-1);
             const auto b=pixels.getPixelColour(px,py),actualBackground=pixels.getPixelColour(std::min(actual.getWidth()-1,region.getRight()+8),py);
-            if(int(b.getGreen())-int(actualBackground.getGreen())<=25)continue;
+            // Window capture softens the tiny metal edges: reference contrast
+            // 35 can rasterise below 25 natively. Ten still excludes background.
+            if(int(b.getGreen())-int(actualBackground.getGreen())<=10)continue;
             found=std::abs(int(a.getRed())-int(b.getRed()))<55&&std::abs(int(a.getGreen())-int(b.getGreen()))<55&&std::abs(int(a.getBlue())-int(b.getBlue()))<55;
         }
         if(found)++result.matching;

@@ -80,6 +80,7 @@ jobs:
           path: |
             validation/
             native-vst3/build/audition/Logo-Native-*.png
+            native-vst3/build/audition/Logo-Reference-*.png
           if-no-files-found: warn
       - name: Cache compiled validation inputs
         if: ${{ !cancelled() && steps.sound-build.outcome == 'success' && steps.sound-cache.outputs.cache-hit != 'true' }}

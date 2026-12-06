@@ -65,6 +65,8 @@ qa_tests = re.findall(r'Test\s+#\d+:\s+(SpaceInfinity\w+)\s+\.+\s+Passed', qa_lo
 assert set(qa_tests) == {'SpaceInfinityStudioWorkflow', 'SpaceInfinityHardwareUI'}
 grid_log = (out / 'Logo-Grid-Regressions.txt').read_text()
 assert '100% tests passed' in grid_log and 'out of 1' in grid_log
+contrast_log = (out / 'Logo-Contrast-Regressions.txt').read_text()
+assert '100% tests passed' in contrast_log and 'out of 1' in contrast_log
 win = json.loads(gzip.decompress((out / 'WINDOWS-PARAMETER-INVENTORY.json.gz').read_bytes()))['parameters']
 assert len(win) == len(base)
 for x, y in zip(base, win):

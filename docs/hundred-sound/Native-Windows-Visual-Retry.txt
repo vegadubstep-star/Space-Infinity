@@ -1,0 +1,24 @@
+Test project D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+    Start 22: SpaceInfinityHardwareUI
+1/6 Test #22: SpaceInfinityHardwareUI ..........***Failed    8.79 sec
+Central logo coverage fixture: 622 strokes; erased match 0; lower-half-clipped match 376
+Native logo Software Renderer scale 1 logical 1000x760 native 1000x760: 508/622 lower-stroke pixels match
+
+    Start 11: SpaceInfinityInstalledBank
+    Start 13: SpaceInfinityHeritageBank
+2/6 Test #13: SpaceInfinityHeritageBank ........   Passed   24.30 sec
+    Start 23: SpaceInfinityPresetManagement
+3/6 Test #23: SpaceInfinityPresetManagement ....   Passed   26.94 sec
+    Start  9: SpaceInfinityStudioWorkflow
+4/6 Test #11: SpaceInfinityInstalledBank .......   Passed   51.46 sec
+    Start 15: SpaceInfinityLushBank
+5/6 Test #15: SpaceInfinityLushBank ............   Passed    3.80 sec
+6/6 Test  #9: SpaceInfinityStudioWorkflow ......   Passed    9.33 sec
+
+83% tests passed, 1 tests failed out of 6
+
+Total Test time (real) =  69.41 sec
+
+The following tests FAILED:
+	 22 - SpaceInfinityHardwareUI (Failed)
+[31;1mErrors while running CTest[0m
