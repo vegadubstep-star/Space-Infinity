@@ -60,7 +60,13 @@ int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder
         const auto actual=juce::createSnapshotOfNativeWindow(peer->getNativeHandle());
         if(!actual.isValid()){std::cout<<"Native logo capture unavailable: "<<engines[engine]<<"\n";continue;}
         const auto image=actual.rescaled(editor.getWidth(),editor.getHeight(),juce::Graphics::highResamplingQuality);
-        const auto reference=editor.createComponentSnapshot(editor.getLocalBounds());
+        // A default Windows offscreen Image can use Direct2D even while this
+        // native peer uses software rendering. Compare like rendering paths.
+        juce::Image reference;
+        if(engines[engine].containsIgnoreCase("software")){
+            reference=juce::Image(juce::Image::ARGB,editor.getWidth(),editor.getHeight(),true,juce::SoftwareImageType{});
+            juce::Graphics graphics(reference);editor.paintEntireComponent(graphics,true);
+        }else reference=editor.createComponentSnapshot(editor.getLocalBounds());
         {const auto file=folder.getChildFile("Logo-Reference-"+juce::String(engine)+"-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(reference,*stream))return 106;}
         // Native Windows and component snapshots use different antialias blending.
         // Measured complete strokes differ by up to 54 RGB units at their edges;

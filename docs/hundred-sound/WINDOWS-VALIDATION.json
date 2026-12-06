@@ -37,5 +37,14 @@
     "only_failure": "Native image comparison:508/622 foreground samples; actual Windows PNG visually complete.",
     "waveform_probe": "passed",
     "artifact_sha256": "11aefb97330d713ff03bf2b5e6478d3b8493ebab49383fccc3304a8ea728fa0b"
+  },
+  "renderer_diagnosis": {
+    "run_id": 47679354065,
+    "source_commit": "350f71d483c8d2985e51094697b4503fcb74b447",
+    "native_checks_passed": 5,
+    "native_checks_total": 6,
+    "comparison": "Software native window was being compared with the default Direct2D offscreen image. Reference is now explicitly software for the software peer.",
+    "artifact_sha256": "a894249062cec7b1ddd05cfaa6b3e6a7ea35e7729873455e9817520f7ee42cb3",
+    "observed_match": "546/622"
   }
 }
