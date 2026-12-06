@@ -63,6 +63,10 @@
     "SpaceInfinityLushBank",
     "SpaceInfinityPresetManagement"
   ],
+  "test_harness_follow_up_regressions": [
+    "SpaceInfinityStudioWorkflow",
+    "SpaceInfinityHardwareUI"
+  ],
   "original_suite_dsp_hashes_preserved": 16,
   "maximum_measured_true_peak_4x": 0.932396948337555,
   "maximum_measured_dbtp_4x": -0.6079831312216101,
@@ -87,6 +91,9 @@
     "Tests/AnalogueWaveProbe.cpp": "1307f093fc0493f0cfe0a2b39dd960d10bb957aaa84d00a410c6637553da65e1",
     "Tests/SoundRefinementCore.cpp": "565e320c595f4a606ddb81dc0fc68efcf4a8892184928f22ed6a390c63f15b81",
     "Tests/SoundQualityAudit.cpp": "2611e509a9143b1a0e0cf172bd46549cf210c879e3dd7714fc3a07814756aa90",
+    "Tests/Smoke.cpp": "2d307071a771f11217c0e52e8b8b12e777a7aa0db489a6fcd96c724e4119e742",
+    "Tests/RefinementChecks.h": "c79029d6c91c94eb9975f8ae1c2b07330923f327d71f4a2b21cdbd5d9c9ed33e",
+    "Tests/LogoCaptureChecks.h": "8a2881701ba627bd11f2058191e3c821ee287b5480c963979d067fad97fd634e",
     "CMakeLists.txt": "2b2ef1969f7dd34d4dbd5728efd2f81f9e89ea57fe86750f71093eaeb5245234"
   },
   "artifacts_sha256": {
@@ -104,13 +111,15 @@
     "LEVEL-CHANGES.json": "b2bf68ed26ebc8c6e0bde407dee97f5d5efc30702872754b692f5053f5599bd7",
     "Waveform-Quality.txt": "88e400f587e09dce278284323520ed845b52d5d49450139097809a5585daaf1a",
     "CALLBACK-TIMING.json": "e11ba649b98a00ca75e0acf5193601661180bbff661cf4796b1d0add47b8787e",
-    "README.md": "d7d49f766ffde55148555f69f3a924a12bf30e11b94fcc02dda37af1d57dd54f",
+    "README.md": "84299926d2b79339ef64904b1a0bfc4a41d18a0b31134334001430ddb84e2f07",
+    "Native-Windows-Initial.txt": "c5ad73ddac1a28268b6c22a7eab122c7cbffccf6b2e767a712811a76e89ba20b",
     "LEVEL-FLAG-DISPOSITIONS.json": "76f18a278bd6daf60cec98c7a076d3dbf487a2fd366d0ccdaee2c1e9fdeec55b",
     "Level-Headroom-Limits.json": "e4d3e8361bc8033466ec211f729e024657c614399e86e377468159b22e728ddf",
     "MIX-CONTEXT.json": "de9dfdd4181db0b463efa66ee135f9aa509f1da442d5ac64b2bc3ea92afc165d",
     "LEVEL-PLAN.json": "e171675cdd74b7c273450e52a8853483555a02cc3b861b546e192cdef8e60d29",
     "Native-Regressions.txt": "088e17ecfb9ff0536ff575e327cbe286735ecbc924af3f5b6df09394b4141e41",
+    "QA-Regressions.txt": "78ede5e92cdd84d44e43fb8c79a53c51b13e4c496097f31c940bcd2dbd88a2d0",
     "SOURCE-PARITY.json": "6a24c7e9dd33c7362a19d1cc07c656fec13e38bcedcd242a443b798d58e9e553",
-    "WINDOWS-VALIDATION.json": "b57c01b696c04217cfdeac2372d65ffbcad3cb58f48577b5308c04a508cce7bd"
+    "WINDOWS-VALIDATION.json": "4890a6c77ca9b88383b455ce6e368c3d4ab43485bd3b2f39e589cd51e564d3d0"
   }
 }

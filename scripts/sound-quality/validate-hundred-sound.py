@@ -59,6 +59,10 @@ assert '100% tests passed' in gain_log and 'out of 4' in gain_log
 gain_tests = re.findall(r'Test\s+#\d+:\s+(SpaceInfinity\w+)\s+\.+\s+Passed', gain_log)
 assert set(gain_tests) == {'SpaceInfinityInstalledBank', 'SpaceInfinityHeritageBank',
                            'SpaceInfinityLushBank', 'SpaceInfinityPresetManagement'}
+qa_log = (out / 'QA-Regressions.txt').read_text()
+assert '100% tests passed' in qa_log and 'out of 2' in qa_log
+qa_tests = re.findall(r'Test\s+#\d+:\s+(SpaceInfinity\w+)\s+\.+\s+Passed', qa_log)
+assert set(qa_tests) == {'SpaceInfinityStudioWorkflow', 'SpaceInfinityHardwareUI'}
 probe = (out / 'Waveform-Quality.txt').read_text()
 assert 'Warp checks passed: improved 25 / 26 eligible' in probe
 assert 'Waveform/scan scenarios 150; alias comparisons 42;' in probe
@@ -76,7 +80,8 @@ for name, digest in fx.items():
 sources = ['Source/PluginProcessor.h', 'Source/PluginProcessor.cpp', 'Source/PluginEditor.cpp',
            'Source/PhysicalWaveBank.h', 'Source/AnalogueCircuit.h', 'Source/ExtendedEngine.h',
            'Source/SampleRead.h', 'Source/SampleBlend.h', 'Tests/AnalogueWaveProbe.cpp',
-           'Tests/SoundRefinementCore.cpp', 'Tests/SoundQualityAudit.cpp', 'CMakeLists.txt']
+           'Tests/SoundRefinementCore.cpp', 'Tests/SoundQualityAudit.cpp', 'Tests/Smoke.cpp',
+           'Tests/RefinementChecks.h', 'Tests/LogoCaptureChecks.h', 'CMakeLists.txt']
 products = [root / 'native-vst3/build-linux/SpaceInfinity_artefacts/Release' / path for path in
             ('VST3/SPACE INFINITY.vst3/Contents/x86_64-linux/SPACE INFINITY.so', 'Standalone/SPACE INFINITY')]
 peak = max(m['true_peak_4x'] for m in metrics)
@@ -93,6 +98,7 @@ report = {
     'native_regressions_passed': tests, 'host_parameter_records_preserved': 10532,
     'native_engine_suite_commit': '064ff0f62ddffb2509da24d801355f913e46e045',
     'static_preset_level_corrections': len(plan), 'gain_follow_up_regressions': gain_tests,
+    'test_harness_follow_up_regressions': qa_tests,
     'original_suite_dsp_hashes_preserved': len(fx),
     'maximum_measured_true_peak_4x': peak, 'maximum_measured_dbtp_4x': 20 * math.log10(peak),
     'freshness': 'All 500 scenarios rendered using this pass; changed preset gains require replacement renders.',

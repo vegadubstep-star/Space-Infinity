@@ -9,6 +9,14 @@
   },
   "package_job": "skipped",
   "installer_zip_job": "skipped",
-  "status": "in_progress",
-  "scope": "Native Windows compilation and regressions only. Actual FL Studio host validation remains separate."
+  "status": "initial_native_check_failed_follow_up_pending",
+  "scope": "Native Windows compilation and regressions only. Actual FL Studio host validation remains separate.",
+  "initial_passed": 36,
+  "initial_total": 38,
+  "initial_failures": {
+    "SpaceInfinityStudioWorkflow": "Fixture kept a large processor object on the default Windows stack. Moved fixture to heap for host-like allocation; follow-up pending.",
+    "SpaceInfinityHardwareUI": "Coverage region still targeted the old left logo and ignored interface letterboxing (zero expected pixels). Updated central-logo coverage, retaining the pixel-count and 90% match requirements; follow-up pending."
+  },
+  "engine_sources_unchanged_since_initial_run": true,
+  "follow_up_scope": "Six workflow/editor and bank tests, waveform probe and host inventory. Not a fresh full-suite run."
 }

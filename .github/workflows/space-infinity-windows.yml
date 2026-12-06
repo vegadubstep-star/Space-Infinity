@@ -6,6 +6,10 @@ on:
         description: Run native Windows sound checks without packaging or publishing a build
         type: boolean
         default: false
+      validation_follow_up:
+        description: In validation mode, recheck workflow/editor and bank tests after test-only or level-data fixes
+        type: boolean
+        default: false
       installer_zip_only:
         description: Package the already verified release installer into a ZIP
         type: boolean
@@ -30,17 +34,42 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        id: sound-cache
+        with:
+          path: native-vst3/build
+          key: windows-juce807-v2-${{ hashFiles('native-vst3/**', 'scripts/**') }}
+          restore-keys: windows-juce807-v2-
+      - name: Preserve unchanged native compiler inputs
+        run: python scripts/restore-native-cache-times.py
       - name: Build native Windows test targets
-        run: .\scripts\build-windows.ps1
+        id: sound-build
+        env:
+          VALIDATION_FOLLOW_UP: ${{ inputs.validation_follow_up }}
+        run: |
+          if ($env:VALIDATION_FOLLOW_UP -eq 'true') {
+            & cmake -S native-vst3 -B native-vst3/build -G 'Visual Studio 17 2022' -A x64
+            if ($LASTEXITCODE -ne 0) { throw 'Follow-up configure failed.' }
+            & cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityAnalogueWaveProbe --parallel 2
+            if ($LASTEXITCODE -ne 0) { throw 'Follow-up native build failed.' }
+          } else { .\scripts\build-windows.ps1 }
       - name: Run Windows regressions and sound probes
+        env:
+          VALIDATION_FOLLOW_UP: ${{ inputs.validation_follow_up }}
         run: |
           New-Item -ItemType Directory -Force validation | Out-Null
-          & ctest --test-dir native-vst3/build -C Release --output-on-failure -j 2 2>&1 | Tee-Object validation/WINDOWS_NATIVE_TESTS.txt
-          if ($LASTEXITCODE -ne 0) { throw 'Windows native regression failed.' }
+          $testArgs = @('--test-dir', 'native-vst3/build', '-C', 'Release', '--output-on-failure', '-j', '2')
+          if ($env:VALIDATION_FOLLOW_UP -eq 'true') {
+            $testArgs += @('-R', 'SpaceInfinity(StudioWorkflow|HardwareUI|InstalledBank|HeritageBank|LushBank|PresetManagement)$')
+            'Six affected workflow/editor and bank checks; not a full-suite rerun.' | Set-Content validation/SCOPE.txt
+          } else { 'Full native regression suite.' | Set-Content validation/SCOPE.txt }
+          & ctest @testArgs 2>&1 | Tee-Object validation/WINDOWS_NATIVE_TESTS.txt
+          $nativeCode = $LASTEXITCODE
           & native-vst3/build/SpaceInfinityAnalogueWaveProbe_artefacts/Release/SpaceInfinityAnalogueWaveProbe.exe "$pwd/validation/FRAME-REVISIONS.json" 2>&1 | Tee-Object validation/WAVEFORM_QUALITY.txt
-          if ($LASTEXITCODE -ne 0) { throw 'Windows waveform quality probe failed.' }
+          $waveCode = $LASTEXITCODE
           & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --parameter-inventory "$pwd/validation/PARAMETER_INVENTORY.json"
-          if ($LASTEXITCODE -ne 0) { throw 'Windows parameter inventory failed.' }
+          $inventoryCode = $LASTEXITCODE
+          if ($nativeCode -ne 0 -or $waveCode -ne 0 -or $inventoryCode -ne 0) { throw "Windows validation failed: native=$nativeCode waveform=$waveCode inventory=$inventoryCode" }
       - name: Save validation evidence only
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,6 +77,12 @@ jobs:
           name: infinity-windows-sound-validation
           path: validation/
           if-no-files-found: warn
+      - name: Cache compiled validation inputs
+        if: ${{ !cancelled() && steps.sound-build.outcome == 'success' && steps.sound-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: native-vst3/build
+          key: ${{ steps.sound-cache.outputs.cache-primary-key }}
   package:
     if: ${{ !inputs.installer_zip_only && !inputs.validation_only }}
     runs-on: windows-2022

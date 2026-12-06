@@ -1,0 +1,100 @@
+Test project D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+      Start  1: SpaceInfinityFourXVoiceCore
+      Start  2: SpaceInfinitySoundRefinementCore
+ 1/38 Test  #1: SpaceInfinityFourXVoiceCore ..........   Passed    0.11 sec
+      Start  3: SpaceInfinityAnaloguePrecisionCore
+ 2/38 Test  #2: SpaceInfinitySoundRefinementCore .....   Passed    0.45 sec
+      Start  4: SpaceInfinityAnalogueWaveProbe
+ 3/38 Test  #3: SpaceInfinityAnaloguePrecisionCore ...   Passed    0.63 sec
+      Start  5: SpaceInfinitySampleReadCore
+ 4/38 Test  #5: SpaceInfinitySampleReadCore ..........   Passed    0.04 sec
+      Start  6: SpaceInfinityCharacterFilterCore
+ 5/38 Test  #6: SpaceInfinityCharacterFilterCore .....   Passed    0.29 sec
+      Start  7: SpaceInfinitySpaceStack
+ 6/38 Test  #7: SpaceInfinitySpaceStack ..............   Passed    5.55 sec
+      Start  8: SpaceInfinitySecondPass
+ 7/38 Test  #8: SpaceInfinitySecondPass ..............   Passed    5.67 sec
+      Start  9: SpaceInfinityStudioWorkflow
+ 8/38 Test  #4: SpaceInfinityAnalogueWaveProbe .......   Passed   13.41 sec
+      Start 10: SpaceInfinitySoundUsability
+ 9/38 Test  #9: SpaceInfinityStudioWorkflow ..........***Exception: SegFault  2.88 sec
+Scale 1 normal 0.1 fine 0.00999999 horizontal 0
+Scale 1.25 normal 0.1 fine 0.00999999 horizontal 0
+Scale 1.5 normal 0.1 fine 0.00999999 horizontal 0
+Scale 1.75 normal 0.1 fine 0.00999999 horizontal 0
+Scale 2 normal 0.1 fine 0.00999999 horizontal 0
+
+      Start 11: SpaceInfinityInstalledBank
+10/38 Test #10: SpaceInfinitySoundUsability ..........   Passed    7.35 sec
+      Start 12: SpaceInfinitySamplerHybrid
+11/38 Test #12: SpaceInfinitySamplerHybrid ...........   Passed   23.35 sec
+      Start 13: SpaceInfinityHeritageBank
+12/38 Test #11: SpaceInfinityInstalledBank ...........   Passed   49.11 sec
+      Start 14: SpaceInfinityExtendedCore
+13/38 Test #14: SpaceInfinityExtendedCore ............   Passed    0.01 sec
+      Start 15: SpaceInfinityLushBank
+14/38 Test #13: SpaceInfinityHeritageBank ............   Passed   22.52 sec
+      Start 16: SpaceInfinitySoundCharacter
+15/38 Test #15: SpaceInfinityLushBank ................   Passed    3.16 sec
+      Start 17: SpaceInfinityBassVoicing
+16/38 Test #16: SpaceInfinitySoundCharacter ..........   Passed   15.65 sec
+      Start 18: SpaceInfinityAcidDrive
+17/38 Test #18: SpaceInfinityAcidDrive ...............   Passed   28.69 sec
+      Start 19: SpaceInfinityCreativeWorkflow
+18/38 Test #19: SpaceInfinityCreativeWorkflow ........   Passed   10.60 sec
+      Start 20: SpaceInfinityUsability
+19/38 Test #20: SpaceInfinityUsability ...............   Passed   11.94 sec
+      Start 23: SpaceInfinityPresetManagement
+20/38 Test #17: SpaceInfinityBassVoicing .............   Passed   68.74 sec
+      Start 24: SpaceInfinityExtendedSmoke
+21/38 Test #24: SpaceInfinityExtendedSmoke ...........   Passed    4.70 sec
+      Start 25: SpaceInfinityAnalogueExpansion
+22/38 Test #23: SpaceInfinityPresetManagement ........   Passed   24.13 sec
+      Start 26: SpaceInfinityOscillatorWorkflow
+23/38 Test #26: SpaceInfinityOscillatorWorkflow ......   Passed    4.81 sec
+      Start 27: SpaceInfinityPitchTravel
+24/38 Test #27: SpaceInfinityPitchTravel .............   Passed   11.67 sec
+      Start 28: SpaceInfinityChorusMelt
+25/38 Test #25: SpaceInfinityAnalogueExpansion .......   Passed   51.80 sec
+      Start 29: SpaceInfinityModulationWorkflow
+26/38 Test #29: SpaceInfinityModulationWorkflow ......   Passed    6.13 sec
+      Start 30: SpaceInfinityNoiseModes
+27/38 Test #28: SpaceInfinityChorusMelt ..............   Passed   25.94 sec
+      Start 31: SpaceInfinityDualLFO
+28/38 Test #31: SpaceInfinityDualLFO .................   Passed    7.14 sec
+      Start 32: SpaceInfinityRhythmWorkflow
+29/38 Test #32: SpaceInfinityRhythmWorkflow ..........   Passed   11.46 sec
+      Start 33: SpaceInfinityWorkflow
+30/38 Test #30: SpaceInfinityNoiseModes ..............   Passed   27.66 sec
+      Start 34: SpaceInfinityStudioSmoke
+31/38 Test #33: SpaceInfinityWorkflow ................   Passed   12.40 sec
+      Start 35: SpaceInfinityGrooveBank
+32/38 Test #34: SpaceInfinityStudioSmoke .............   Passed    7.04 sec
+      Start 36: SpaceInfinityLeads
+33/38 Test #36: SpaceInfinityLeads ...................   Passed   38.23 sec
+      Start 37: SpaceInfinityAirwavePad
+34/38 Test #35: SpaceInfinityGrooveBank ..............   Passed   65.33 sec
+      Start 38: SpaceInfinityAnalogueProbe
+35/38 Test #38: SpaceInfinityAnalogueProbe ...........   Passed    0.07 sec
+36/38 Test #37: SpaceInfinityAirwavePad ..............   Passed  468.06 sec
+      Start 21: SpaceInfinitySmoke
+37/38 Test #21: SpaceInfinitySmoke ...................   Passed   86.88 sec
+      Start 22: SpaceInfinityHardwareUI
+38/38 Test #22: SpaceInfinityHardwareUI ..............***Failed    7.27 sec
+Native logo Software Renderer scale 1 logical 1000x760 native 1000x760: 0/0 lower-stroke pixels match
+
+
+95% tests passed, 2 tests failed out of 38
+
+Total Test time (real) = 834.03 sec
+
+The following tests FAILED:
+	  9 - SpaceInfinityStudioWorkflow (SEGFAULT)
+	 22 - SpaceInfinityHardwareUI (Failed)
+[31;1mErrors while running CTest[0m
+[31;1mException: [0mD:\a\_temp\580bcc40-9193-4d6a-b32d-53d96fc7387d.ps1:4[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m   4 | [0m … f ($LASTEXITCODE -ne 0) { [36;1mthrow 'Windows native regression failed.'[0m }[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mWindows native regression failed.[0m
+##[error]Process completed with exit code 1.

@@ -5,6 +5,7 @@
 namespace refinementchecks {
 inline void run(){
     using controlchecks::require;using controlchecks::event;
+    std::cout<<"Refinement fixture processor size "<<sizeof(SpaceInfinityProcessor)<<" bytes; allocated on heap\n";
     PrecisionSlider frequency;frequency.setRange(80,16000);frequency.setControlProfile("cutoff","Filter cutoff");frequency.setValue(1000);
     for(const auto& input:juce::StringArray{"nonsense","12frogs","NaN","1e309","1.2.3 Hz","2,5,0 Hz","250 ms"})require(frequency.getValueFromText(input)==1000,"invalid frequency input changes sound");
     for(const auto& input:juce::StringArray{"2.5 kHz","2,5k","2.5e3 Hz","2.5 KHZ"})require(std::abs(frequency.getValueFromText(input)-2500)<.0001,"musical frequency entry failed");
@@ -49,7 +50,8 @@ inline void run(){
     discrete.setControlProfile("testVoices");wheel.deltaY=.04f;discrete.mouseWheelMove(event(discrete,at,at),wheel);wheel.deltaY=-.1f;discrete.mouseWheelMove(event(discrete,at,at),wheel);require(discrete.getValue()==discreteStart,"wheel reversal retains opposite carry");
     for(const auto& test:std::array<std::pair<juce::String,bool>,6>{{{"name:\"Dark Pad\"",true},{"type:bass",false},{"tag:airy -bright",true},{"creator:orbital",true},{"bright | dark",true},{"unknown:value",false}}})require(presetsearch::Query(test.first).matchesEntry("Dark Pad","Pads","Orbital","airy,warm")==test.second,"compiled search semantics changed");
     const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-Fifty-Checks","");
-    {SpaceInfinityProcessor p(folder,true);p.loadPreset(0);
+    // Match host allocation and avoid exhausting Windows' default 1 MiB stack.
+    {auto instance=std::make_unique<SpaceInfinityProcessor>(folder,true);auto& p=*instance;p.loadPreset(0);
         {ModSlider mod;mod.initialiseModulation(p,"drive");mod.setSliderStyle(juce::Slider::RotaryVerticalDrag);mod.setTextBoxStyle(juce::Slider::NoTextBox,false,0,0);mod.setBounds(0,0,100,100);juce::AudioProcessorValueTreeState::SliderAttachment binding(p.state,"drive",mod);
             require(p.dropModulation("INFINITY:LFO:0","drive"),"cancel fixture has no modulation route");const auto depth=p.modulationDepthFor("INFINITY:LFO:0","drive");auto* parameter=p.state.getParameter(depth);parameter->setValueNotifyingHost(parameter->convertTo0to1(.2f));mod.getProperties().set("selectedModSource","INFINITY:LFO:0");
             const auto plot=mod.getLookAndFeel().getSliderLayout(mod).sliderBounds.toFloat();const auto point=plot.getCentre()+juce::Point<float>(instrument::knobRadius(mod,plot.getWidth(),plot.getHeight())*1.13f,0),to=point.translated(0,-35);const auto base=p.state.getRawParameterValue("drive")->load();

@@ -1,5 +1,6 @@
 #include "../Source/PluginProcessor.h"
 #include "SectionPreviews.h"
+#include "LogoCaptureChecks.h"
 #include <cmath>
 #include <iostream>
 #include <fstream>
@@ -59,12 +60,11 @@ int verifyNativeLogo(juce::AudioProcessorEditor& editor,const juce::File& folder
         const auto actual=juce::createSnapshotOfNativeWindow(peer->getNativeHandle());
         if(!actual.isValid()){std::cout<<"Native logo capture unavailable: "<<engines[engine]<<"\n";continue;}
         const auto image=actual.rescaled(editor.getWidth(),editor.getHeight(),juce::Graphics::highResamplingQuality);
-        const auto reference=editor.createComponentSnapshot(editor.getLocalBounds());juce::Image::BitmapData expectedPixels(reference,juce::Image::BitmapData::readOnly),actualPixels(image,juce::Image::BitmapData::readOnly);int count=0,matching=0;
+        const auto reference=editor.createComponentSnapshot(editor.getLocalBounds());
         // Native Windows and component snapshots use different antialias blending.
         // Measured complete strokes differ by up to 54 RGB units at their edges;
         // retain the 90% coverage check so missing/cropped logo strokes still fail.
-        // Infinity lower strokes now end at y=44; the brand sits below.
-        for(int y=32;y<44;++y)for(int x=38;x<262;++x){const auto expected=expectedPixels.getPixelColour(x,y),background=expectedPixels.getPixelColour(266,y);if(int(expected.getGreen())-int(background.getGreen())>35){++count;const auto pixel=actualPixels.getPixelColour(x,y);if(std::abs(int(pixel.getRed())-int(expected.getRed()))<55&&std::abs(int(pixel.getGreen())-int(expected.getGreen()))<55&&std::abs(int(pixel.getBlue())-int(expected.getBlue()))<55)++matching;}}
+        const auto measured=logochecks::coverage(reference,image);const int count=measured.expected,matching=measured.matching;
         std::cout<<"Native logo "<<engines[engine]<<" scale "<<scale<<" logical "<<editor.getWidth()<<"x"<<editor.getHeight()<<" native "<<actual.getWidth()<<"x"<<actual.getHeight()<<": "<<matching<<"/"<<count<<" lower-stroke pixels match\n";
         auto file=folder.getChildFile("Logo-Native-"+juce::String(engine)+"-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(actual,*stream))return 106;
         if(editor.getWidth()!=1000||editor.getHeight()!=760||count<150||matching<count*.9)return 107;++captures;
@@ -114,7 +114,11 @@ int renderHardwarePreview()
         const auto file=folder.getChildFile("Hardware-SAMPLER-"+juce::String(size.x)+".png");file.deleteFile();auto stream=file.createOutputStream();
         if(!stream||!juce::PNGImageFormat{}.writeImageToStream(editor->createComponentSnapshot(editor->getLocalBounds()),*stream))return 111;
     }
-    for(float scale:{1.0f,1.25f,1.5f,2.0f,3.0f,4.0f}){const auto image=editor->createComponentSnapshot({30,8,240,60},true,scale);const auto file=folder.getChildFile("Logo-DPI-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(image,*stream))return 105;}
+    editor->setSize(1000,760);const auto reference=editor->createComponentSnapshot(editor->getLocalBounds());
+    const auto positive=logochecks::coverage(reference,reference);auto cropped=reference.createCopy();{juce::Graphics g(cropped);g.setColour(juce::Colours::black);g.fillRect(logochecks::lowerStrokes(reference.getWidth(),reference.getHeight()));}
+    const auto negative=logochecks::coverage(reference,cropped);if(positive.expected<150||positive.matching!=positive.expected||negative.matching>=negative.expected*.1)return 115;
+    std::cout<<"Central logo coverage fixture: "<<positive.expected<<" strokes; deliberately cropped match "<<negative.matching<<'\n';
+    for(float scale:{1.0f,1.25f,1.5f,2.0f,3.0f,4.0f}){const auto image=editor->createComponentSnapshot(logochecks::lowerStrokes(editor->getWidth(),editor->getHeight()).expanded(8),true,scale);const auto file=folder.getChildFile("Logo-DPI-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(image,*stream))return 105;}
    #if JUCE_WINDOWS
     if(const int result=verifyNativeLogo(*editor,folder))return result;
    #endif
