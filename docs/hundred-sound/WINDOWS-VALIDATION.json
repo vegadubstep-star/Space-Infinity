@@ -18,5 +18,15 @@
     "SpaceInfinityHardwareUI": "Coverage region still targeted the old left logo and ignored interface letterboxing (zero expected pixels). Updated central-logo coverage, retaining the pixel-count and 90% match requirements; follow-up pending."
   },
   "engine_sources_unchanged_since_initial_run": true,
-  "follow_up_scope": "Six workflow/editor and bank tests, waveform probe and host inventory. Not a fresh full-suite run."
+  "follow_up_scope": "Six workflow/editor and bank tests, waveform probe and host inventory. Not a fresh full-suite run.",
+  "follow_up_run_id": 47676618992,
+  "follow_up_source_commit": "f3c170f85dddf9973f63f10c294d7d08506f43cc",
+  "follow_up_run_url": "https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47676618992",
+  "follow_up_status": "five_of_six_passed_native_logo_pixel_alignment_under_revision",
+  "local_qa_recheck": "Two affected tests passed; central logo fixture 494 pixels with erased match0; processor fixture sizeof2176200bytes now on heap.",
+  "follow_up_passed": 5,
+  "follow_up_total": 6,
+  "windows_waveform_probe": "passed",
+  "windows_host_records_match_baseline": 10532,
+  "follow_up_artifact_sha256": "2202f9568700e7a5c0f680600f3db7f6ffc1b2d276a2de6af3e5f3211e000545"
 }

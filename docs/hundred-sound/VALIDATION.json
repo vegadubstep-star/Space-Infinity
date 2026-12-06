@@ -67,6 +67,7 @@
     "SpaceInfinityStudioWorkflow",
     "SpaceInfinityHardwareUI"
   ],
+  "windows_host_parameter_records_preserved": 10532,
   "original_suite_dsp_hashes_preserved": 16,
   "maximum_measured_true_peak_4x": 0.932396948337555,
   "maximum_measured_dbtp_4x": -0.6079831312216101,
@@ -91,9 +92,9 @@
     "Tests/AnalogueWaveProbe.cpp": "1307f093fc0493f0cfe0a2b39dd960d10bb957aaa84d00a410c6637553da65e1",
     "Tests/SoundRefinementCore.cpp": "565e320c595f4a606ddb81dc0fc68efcf4a8892184928f22ed6a390c63f15b81",
     "Tests/SoundQualityAudit.cpp": "2611e509a9143b1a0e0cf172bd46549cf210c879e3dd7714fc3a07814756aa90",
-    "Tests/Smoke.cpp": "2d307071a771f11217c0e52e8b8b12e777a7aa0db489a6fcd96c724e4119e742",
+    "Tests/Smoke.cpp": "5871f33f9254cf976f96fe9e04a515654b14ec485caadb947e81b33e925ed39a",
     "Tests/RefinementChecks.h": "c79029d6c91c94eb9975f8ae1c2b07330923f327d71f4a2b21cdbd5d9c9ed33e",
-    "Tests/LogoCaptureChecks.h": "8a2881701ba627bd11f2058191e3c821ee287b5480c963979d067fad97fd634e",
+    "Tests/LogoCaptureChecks.h": "c4e4a37ff001b14781f53e932b6e880b3d3cdedfd4bdbf02bb4f4fc0f9fd98fc",
     "CMakeLists.txt": "2b2ef1969f7dd34d4dbd5728efd2f81f9e89ea57fe86750f71093eaeb5245234"
   },
   "artifacts_sha256": {
@@ -101,25 +102,31 @@
     "native-vst3/build-linux/SpaceInfinity_artefacts/Release/Standalone/SPACE INFINITY": "4b5ab971606a2fea042cce3fcff4d643e8316652639c22ab86e8203a44fddaa1"
   },
   "evidence_sha256": {
+    "Logo-Grid-Regressions.txt": "5fdbd5db177272c28adad6b170f86c0ec1a84d45040941914d5894718b260ad5",
     "Gain-Regressions.txt": "22d36e37def93e477df4419b7571a42797cf45704084341d76b4b26244c883de",
     "SIMILARITY.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "FRAME-REVISIONS.json": "e4ccdfd1d597a518b9e9764bc11553d35d8a911251a7a8ab65e5bfc0f49cea3c",
     "SCENARIOS.json.gz": "0c7c34555f6efc442323920b2d8c768fd7d73d753f00ad6189dbb9a8dcd34097",
     "Sanitized-Core.txt": "b89e624f008206e3cb68fb9e95b864b22769cc904bed02127f75b977b9c7f129",
+    "WINDOWS-FRAME-REVISIONS.json.gz": "e029397b605e7907c8e8bf68d946b297ded83e46f6910184316f869f859d202c",
     "SCENARIOS.csv": "7466eacf9fe6e482e0d7fe96b9ec1302326c971587cc177bc385659a165e776b",
+    "WINDOWS-PARAMETER-INVENTORY.json.gz": "f15c3ad98fa595349f2fceb9550265e1fd250191a3313c0b352d761db850aa11",
     "SUMMARY.json": "6d8555d6aa33857f3318061e6453224bfcb5503be71f1aad4ba5b468d1367e26",
     "LEVEL-CHANGES.json": "b2bf68ed26ebc8c6e0bde407dee97f5d5efc30702872754b692f5053f5599bd7",
     "Waveform-Quality.txt": "88e400f587e09dce278284323520ed845b52d5d49450139097809a5585daaf1a",
     "CALLBACK-TIMING.json": "e11ba649b98a00ca75e0acf5193601661180bbff661cf4796b1d0add47b8787e",
-    "README.md": "84299926d2b79339ef64904b1a0bfc4a41d18a0b31134334001430ddb84e2f07",
+    "README.md": "5c31a91ce9ba0d5934689996526ba3d6cbc0ef76f13406c32ae5b1ea019b770f",
     "Native-Windows-Initial.txt": "c5ad73ddac1a28268b6c22a7eab122c7cbffccf6b2e767a712811a76e89ba20b",
     "LEVEL-FLAG-DISPOSITIONS.json": "76f18a278bd6daf60cec98c7a076d3dbf487a2fd366d0ccdaee2c1e9fdeec55b",
     "Level-Headroom-Limits.json": "e4d3e8361bc8033466ec211f729e024657c614399e86e377468159b22e728ddf",
     "MIX-CONTEXT.json": "de9dfdd4181db0b463efa66ee135f9aa509f1da442d5ac64b2bc3ea92afc165d",
     "LEVEL-PLAN.json": "e171675cdd74b7c273450e52a8853483555a02cc3b861b546e192cdef8e60d29",
+    "Windows-Waveform-Quality.txt": "08d7c550e76b068d1de4b1c417317d8e6d641aa3ba7063459e1013514d5b0238",
     "Native-Regressions.txt": "088e17ecfb9ff0536ff575e327cbe286735ecbc924af3f5b6df09394b4141e41",
+    "Native-Windows-Follow-Up.txt": "74315815b5fec9054c7d24282ab1d0f6372ed02751269b37c607b4625ef2cc87",
     "QA-Regressions.txt": "78ede5e92cdd84d44e43fb8c79a53c51b13e4c496097f31c940bcd2dbd88a2d0",
+    "Small-Stack-Workflow.txt": "ae4b3215a0f6ab34b6ecea80b72fe39129f04d6efed9659157bfee51f80a15e6",
     "SOURCE-PARITY.json": "6a24c7e9dd33c7362a19d1cc07c656fec13e38bcedcd242a443b798d58e9e553",
-    "WINDOWS-VALIDATION.json": "4890a6c77ca9b88383b455ce6e368c3d4ab43485bd3b2f39e589cd51e564d3d0"
+    "WINDOWS-VALIDATION.json": "730883a414e77d3524f3cba4d789c76da478568ce7eb0721c2b8396090aaf1b8"
   }
 }

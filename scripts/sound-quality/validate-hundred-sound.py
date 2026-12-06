@@ -63,6 +63,13 @@ qa_log = (out / 'QA-Regressions.txt').read_text()
 assert '100% tests passed' in qa_log and 'out of 2' in qa_log
 qa_tests = re.findall(r'Test\s+#\d+:\s+(SpaceInfinity\w+)\s+\.+\s+Passed', qa_log)
 assert set(qa_tests) == {'SpaceInfinityStudioWorkflow', 'SpaceInfinityHardwareUI'}
+grid_log = (out / 'Logo-Grid-Regressions.txt').read_text()
+assert '100% tests passed' in grid_log and 'out of 1' in grid_log
+win = json.loads(gzip.decompress((out / 'WINDOWS-PARAMETER-INVENTORY.json.gz').read_bytes()))['parameters']
+assert len(win) == len(base)
+for x, y in zip(base, win):
+    for key in ('id', 'name', 'type', 'minimum', 'maximum', 'host_default', 'init_value', 'choices'):
+        assert x.get(key) == y.get(key), ('Windows', y['id'], key)
 probe = (out / 'Waveform-Quality.txt').read_text()
 assert 'Warp checks passed: improved 25 / 26 eligible' in probe
 assert 'Waveform/scan scenarios 150; alias comparisons 42;' in probe
@@ -99,6 +106,7 @@ report = {
     'native_engine_suite_commit': '064ff0f62ddffb2509da24d801355f913e46e045',
     'static_preset_level_corrections': len(plan), 'gain_follow_up_regressions': gain_tests,
     'test_harness_follow_up_regressions': qa_tests,
+    'windows_host_parameter_records_preserved': len(win),
     'original_suite_dsp_hashes_preserved': len(fx),
     'maximum_measured_true_peak_4x': peak, 'maximum_measured_dbtp_4x': 20 * math.log10(peak),
     'freshness': 'All 500 scenarios rendered using this pass; changed preset gains require replacement renders.',

@@ -117,7 +117,9 @@ int renderHardwarePreview()
     editor->setSize(1000,760);const auto reference=editor->createComponentSnapshot(editor->getLocalBounds());
     const auto positive=logochecks::coverage(reference,reference);auto cropped=reference.createCopy();{juce::Graphics g(cropped);g.setColour(juce::Colours::black);g.fillRect(logochecks::lowerStrokes(reference.getWidth(),reference.getHeight()));}
     const auto negative=logochecks::coverage(reference,cropped);if(positive.expected<150||positive.matching!=positive.expected||negative.matching>=negative.expected*.1)return 115;
-    std::cout<<"Central logo coverage fixture: "<<positive.expected<<" strokes; deliberately cropped match "<<negative.matching<<'\n';
+    auto partial=reference.createCopy();{juce::Graphics g(partial);g.setColour(juce::Colours::black);g.fillRect(positive.ink.withTrimmedTop(positive.ink.getHeight()/2));}
+    const auto lowerClipped=logochecks::coverage(reference,partial);if(lowerClipped.matching>=lowerClipped.expected*.9)return 116;
+    std::cout<<"Central logo coverage fixture: "<<positive.expected<<" strokes; erased match "<<negative.matching<<"; lower-half-clipped match "<<lowerClipped.matching<<'\n';
     for(float scale:{1.0f,1.25f,1.5f,2.0f,3.0f,4.0f}){const auto image=editor->createComponentSnapshot(logochecks::lowerStrokes(editor->getWidth(),editor->getHeight()).expanded(8),true,scale);const auto file=folder.getChildFile("Logo-DPI-"+juce::String(int(scale*100))+".png");file.deleteFile();auto stream=file.createOutputStream();if(!stream||!juce::PNGImageFormat{}.writeImageToStream(image,*stream))return 105;}
    #if JUCE_WINDOWS
     if(const int result=verifyNativeLogo(*editor,folder))return result;

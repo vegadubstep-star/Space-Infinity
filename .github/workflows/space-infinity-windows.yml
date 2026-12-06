@@ -34,6 +34,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/cache/restore@v4
         id: sound-cache
         with:
@@ -75,7 +77,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: infinity-windows-sound-validation
-          path: validation/
+          path: |
+            validation/
+            native-vst3/build/audition/Logo-Native-*.png
           if-no-files-found: warn
       - name: Cache compiled validation inputs
         if: ${{ !cancelled() && steps.sound-build.outcome == 'success' && steps.sound-cache.outputs.cache-hit != 'true' }}
