@@ -23,7 +23,7 @@ on:
         type: string
         default: ''
   push:
-    branches: [codex/windows-build]
+    branches: [codex/windows-build, codex/flagship-sound-20261207]
 permissions:
   contents: write
 jobs:
@@ -178,7 +178,7 @@ jobs:
           python scripts/tests/test_installer_contents.py "release/SPACE_INFINITY_${version}_Windows_x64_Installer.zip"
           if ($LASTEXITCODE -ne 0) { throw 'Installer bank/content verification failed.' }
       - name: Publish verified Windows release
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_release }}
+        if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/codex/windows-build') || (github.event_name == 'workflow_dispatch' && inputs.publish_release) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: .\scripts\publish-current-windows.ps1
