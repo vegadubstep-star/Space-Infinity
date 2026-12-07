@@ -95,7 +95,14 @@ def verify_factory400(archive,version,prefix,folder):
             for name in ('PLAYER_GUIDE.md','TEST_IN_FL_STUDIO.md'):
                 assert name in m['files'] and len(read(name))>500,name
             sound=doc('audit/SOUND_REFINEMENT_VALIDATION.json')
-            assert sound['native_version']==version and sound['host_parameters_preserved']==10541 and sound['core_oversampling']==4
+            # Preserve the provenance of the frozen 0.9.10 sound audit. An FX/UI
+            # release must prove its own Windows build without relabelling old
+            # render evidence as a fresh sound-engine measurement.
+            audit_version='0.9.10' if tuple(map(int,version.split('.'))) >= (0,9,11) else version
+            assert sound['native_version']==audit_version and sound['host_parameters_preserved']==10541 and sound['core_oversampling']==4
+            if tuple(map(int,version.split('.'))) >= (0,9,11):
+                assert 'SpaceInfinityPresetFxRack' in native
+                assert f'UPDATE_{version.replace(".","")}.md' in m['files']
             assert catalog['sound_quality_revision']==1 and catalog['minimum_version']=='0.9.10'
             assert 'SpaceInfinitySampleFidelityCore' in native and 'SpaceInfinityAnalogueResponseCore' in native
             assert doc('audit/SOUND_REFINEMENT_WINDOWS_VALIDATION.json')['status']=='passed'
