@@ -3,7 +3,7 @@
 This does not manufacture Windows or DAW approval. Those remain separate
 checks, and the Windows packaging workflow adds its own actual test result.
 """
-import argparse, collections, gzip, hashlib, json, math, zipfile
+import argparse, collections, gzip, hashlib, importlib.util, json, math, zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -22,7 +22,8 @@ def main():
             i=x['id'];assert i not in rows and x['name']==entries[i]['name']
             assert x['metrics']['key'].endswith(f'_A{i:03d}') and x['metrics']['reference_velocity']==127
             assert x['passed'] and not x['failures'],(i,x['failures'])
-            x['metrics']['native_input_sha256']=entries[i]['sha256'];rows[i]=x
+            assert x['metrics']['native_input_sha256']==entries[i]['sha256'],'Shipping state changed after native render'
+            rows[i]=x
     assert set(rows)==set(entries)==set(range(1,401)),'Incomplete final maximum-velocity run'
     extra=w/'final-open/collection_1.json';sweeps=0
     assert extra.exists(),'Final OPEN sweep checks are missing'
@@ -38,6 +39,10 @@ def main():
     peak=max(x['pre_safety_peak'] for x in scenes);tp=max(x['true_peak_4x'] for x in scenes)
     assert peak<1 and tp<1,'Final measurements need more headroom'
     raw=json.loads((w/'V4_LEVEL_REVIEW.json').read_text());assert not raw['native_failures'] and not raw['similarity_candidates']
+    spec=importlib.util.spec_from_file_location('bank_review',ROOT/'scripts/anthem-bank/review.py');review=importlib.util.module_from_spec(spec);spec.loader.exec_module(review)
+    final_review=review.review(json.loads((ROOT/'native-vst3/Presets/Factory400/Recipes.json').read_text()),{r['id']:r for r in rows},review.RELEASE_TARGETS)
+    (w/'FINAL_LEVEL_AND_SIMILARITY_REVIEW.json').write_text(json.dumps(final_review,indent=2)+'\n')
+    assert not final_review['native_failures'] and not final_review['similarity_candidates'],final_review['similarity_candidates']
     folder=ROOT/'native-vst3/Presets/Factory400';(folder/'Infinity_Factory_400.zip').write_bytes(archive.read_bytes())
     digest=hashlib.sha256(archive.read_bytes()).hexdigest();catalog=json.loads((folder/'Catalogue.json').read_text())
     catalog.update(minimum_version='0.9.12',bank_sha256=digest,presets=[{k:x[k] for k in ('id','name','category','sha256')} for x in manifest['presets']])
@@ -50,7 +55,7 @@ def main():
         exact_shipping_states_with_native_payload_hashes=400,direct_native_rendered_state_payloads=400,
         shipping_render_scenarios=len(scenes),native_render_failures=0,
         spectral_and_envelope_similarity_candidates=0,similarity_thresholds=dict(spectral_cosine=.995,envelope_cosine=.995),
-        similarity_reference='Repeated/sustained notes at velocity 110, before scalar post-FX calibration; flagged pairs re-authored and re-rendered.',
+        similarity_reference='Final shipping repeated/sustained notes at velocity 127; cosine thresholds screen candidates, not individual human listening approval.',
         exact_audio_duplicates=0,reference_performance_lufs=dict(minimum=min(x['metrics']['normal']['lufs'] for x in rows),maximum=max(x['metrics']['normal']['lufs'] for x in rows)),
         reference_velocity=127,maximum_pre_safety_peak=peak,maximum_reconstructed_true_peak_4x=tp,
         maximum_reconstructed_true_peak_dbtp=20*math.log10(tp),continuous_open_sweeps=sweeps,

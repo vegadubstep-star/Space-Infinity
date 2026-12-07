@@ -54,7 +54,7 @@ foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY
 Copy-Item "$root/native-vst3/Presets/Factory400/Catalogue.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
 $files += 'audit/INSTALLED_CATALOGUE.json'
 if ([version]$Version -ge [version]'0.9.12') {
-    foreach ($name in @('README.md','ASSET_VALIDATION.json','SATURATION_CORE_CHECKS.txt')) {
+    foreach ($name in @('README.md','ASSET_VALIDATION.json','SATURATION_CORE_CHECKS.txt','PERFORMANCE_CONTROLS.json','PERFORMANCE_CONTROL_AUDIT.json.gz','IDLE_PHASE_COMPARISON.json','PAD_PERFORMANCE_COMPARISON.json')) {
         Copy-Item "$root/docs/preset-refresh/$name" "$ReleaseDir/audit/PRESET_REFRESH_$name"
         $files += "audit/PRESET_REFRESH_$name"
     }

@@ -1,0 +1,70 @@
+{
+  "scope": "Idle machine, same 20 overlapping four-note chord phrase at 48 kHz/128 frames, 4x core and requested voices retained. Wall-clock DSP ratios, not FL Studio percentages.",
+  "optimization": "Skip phase wrapping until a silent oscillator crosses its unit interval. No signal path change.",
+  "presets": [
+    {
+      "id": 286,
+      "name": "German Glass",
+      "before_cpu_ratio": 0.242028200186798,
+      "after_cpu_ratio": 0.227083011792022,
+      "reduction": 0.06174978115459795,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 18,
+      "name": "Night Train Haze",
+      "before_cpu_ratio": 0.926560485726236,
+      "after_cpu_ratio": 0.947968934399269,
+      "reduction": -0.02310528994364902,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 20,
+      "name": "Skywave Embrace",
+      "before_cpu_ratio": 0.9593086416355,
+      "after_cpu_ratio": 0.90403639922858,
+      "reduction": 0.05761674606901046,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 42,
+      "name": "Millennium Sky",
+      "before_cpu_ratio": 0.844008312514118,
+      "after_cpu_ratio": 0.778863339757616,
+      "reduction": 0.07718522648485437,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 61,
+      "name": "Skycastle Air",
+      "before_cpu_ratio": 0.86518432248952,
+      "after_cpu_ratio": 0.835351821403366,
+      "reduction": 0.03448109300029012,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 81,
+      "name": "Universal Atmosphere",
+      "before_cpu_ratio": 0.70177394464651,
+      "after_cpu_ratio": 0.69515901610054,
+      "reduction": 0.009426010464526402,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 315,
+      "name": "Amber Theme",
+      "before_cpu_ratio": 1.020939712853585,
+      "after_cpu_ratio": 0.977492566999171,
+      "reduction": 0.04255603470745284,
+      "bit_identical_stereo_audio": true
+    },
+    {
+      "id": 342,
+      "name": "Sky Current II",
+      "before_cpu_ratio": 0.906212863144964,
+      "after_cpu_ratio": 0.86300258170027,
+      "reduction": 0.04768226451204294,
+      "bit_identical_stereo_audio": true
+    }
+  ]
+}

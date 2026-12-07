@@ -108,6 +108,15 @@ def verify_factory400(archive,version,prefix,folder):
             assert catalog['sound_quality_revision']==1 and catalog['minimum_version']==required_bank_version
             assert 'SpaceInfinitySampleFidelityCore' in native and 'SpaceInfinityAnalogueResponseCore' in native
             assert doc('audit/SOUND_REFINEMENT_WINDOWS_VALIDATION.json')['status']=='passed'
+        if tuple(map(int,version.split('.'))) >= (0,9,12):
+            controls=doc('audit/PRESET_REFRESH_PERFORMANCE_CONTROLS.json')
+            assert controls['presets']==400 and controls['controls_per_preset']==6 and controls['independent_control_renders']==2400
+            assert controls['all_controls_produce_measured_audio_changes'] and controls['repeatable_baselines']
+            assert controls['calibration_only_changes_post_fx_gain_and_descriptive_text'] and controls['shipping_bank_sha256']==catalog['bank_sha256']
+            control_rows=json.loads(gzip.decompress(read('audit/PRESET_REFRESH_PERFORMANCE_CONTROL_AUDIT.json.gz')))
+            targets={int(p['id'][1:]):p for p in catalog['presets']}
+            assert len(control_rows)==400 and {r['id'] for r in control_rows}==set(range(1,401))
+            assert all(r['passed'] and r['post_fx_scalar_calibration_proven'] and r['shipping_payload_sha256']==targets[r['id']]['sha256'] for r in control_rows)
         assert catalog['makina_arps']==10 and catalog['trance_arps']==5
         assert audit['exact_shipping_states_with_native_payload_hashes']==400 and audit['native_render_failures']==0
         assert audit['maximum_pre_safety_peak']<1 and audit['maximum_reconstructed_true_peak_4x']<1

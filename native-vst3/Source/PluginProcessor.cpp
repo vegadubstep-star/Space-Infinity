@@ -1121,7 +1121,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*std::exp2(lfo*lfoDepth*2+movement*motionDepth*3));
         double filterInputPower=0,filterOutputPower=0;
         for(auto& v:voices){if(v.retireRemaining>0){const float t=float(v.retireRemaining)/v.retireLength;const float fade=.5f-.5f*std::cos(juce::MathConstants<float>::pi*t);v.lastL=v.tailL*fade;v.lastR=v.tailR*fade;out+=(v.lastL+v.lastR)*.5f;side+=(v.lastL-v.lastR)*.5f;--v.retireRemaining;continue;}if(!v.active){
-            if(upgraded){const auto advance=[](double& phase,double rate){phase+=rate;phase-=std::floor(phase);};
+            if(upgraded){const auto advance=[](double& phase,double rate){phase+=rate;if(phase<0||phase>=1)phase-=std::floor(phase);};
                 advance(v.phase,v.idleRateA);advance(v.phase2,v.idleRateB);
                 for(int i=0;i<(manualUnison?unison1*unisonSettings[0].groups()-1:15);++i)advance(v.extraPhase1[size_t(i)],v.idleRateA);
                 for(int i=0;i<(manualUnison?unison2*unisonSettings[1].groups()-1:15);++i)advance(v.extraPhase2[size_t(i)],v.idleRateB);}

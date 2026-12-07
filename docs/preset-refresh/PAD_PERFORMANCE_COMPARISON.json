@@ -1,0 +1,61 @@
+{
+  "scope": "Same machine idle, 20 overlapping four-note chords, 48 kHz/128 frames. Combined factory redesign and engine changes; 4x retained. Not FL Studio percentages.",
+  "presets": [
+    {
+      "id": 286,
+      "name": "German Glass",
+      "before_cpu_ratio": 0.512032626007346,
+      "after_cpu_ratio": 0.227083011792022,
+      "reduction": 0.5565067531677872
+    },
+    {
+      "id": 18,
+      "name": "Night Train Haze",
+      "before_cpu_ratio": 2.427907966400311,
+      "after_cpu_ratio": 0.947968934399269,
+      "reduction": 0.6095531842565037
+    },
+    {
+      "id": 20,
+      "name": "Skywave Embrace",
+      "before_cpu_ratio": 2.463044428028149,
+      "after_cpu_ratio": 0.90403639922858,
+      "reduction": 0.6329597676188372
+    },
+    {
+      "id": 42,
+      "name": "Millennium Sky",
+      "before_cpu_ratio": 2.254297435311561,
+      "after_cpu_ratio": 0.778863339757616,
+      "reduction": 0.6544984137596859
+    },
+    {
+      "id": 61,
+      "name": "Skycastle Air",
+      "before_cpu_ratio": 2.527769717403913,
+      "after_cpu_ratio": 0.835351821403366,
+      "reduction": 0.6695300938009121
+    },
+    {
+      "id": 81,
+      "name": "Universal Atmosphere",
+      "before_cpu_ratio": 1.937976254003994,
+      "after_cpu_ratio": 0.69515901610054,
+      "reduction": 0.641296422149501
+    },
+    {
+      "id": 315,
+      "name": "Amber Theme",
+      "before_cpu_ratio": 2.476737971032059,
+      "after_cpu_ratio": 0.977492566999171,
+      "reduction": 0.6053306492523919
+    },
+    {
+      "id": 342,
+      "name": "Sky Current II",
+      "before_cpu_ratio": 2.985339593695228,
+      "after_cpu_ratio": 0.86300258170027,
+      "reduction": 0.7109197950133195
+    }
+  ]
+}

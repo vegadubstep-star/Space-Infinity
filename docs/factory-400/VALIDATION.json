@@ -12,7 +12,7 @@
     "Instruments": 35,
     "Arps": 15
   },
-  "bank_sha256": "bd7fd20c81d1ee111eeeac594f17554bd32d6eafb501238529b4f83d3618225b",
+  "bank_sha256": "53c239e407bad404fba1b5d311c597ae9f638581f5bd7b99effd17205796fa39",
   "exact_shipping_states_with_native_payload_hashes": 400,
   "direct_native_rendered_state_payloads": 400,
   "shipping_render_scenarios": 848,
@@ -22,16 +22,16 @@
     "spectral_cosine": 0.995,
     "envelope_cosine": 0.995
   },
-  "similarity_reference": "Repeated/sustained notes at velocity 110, before scalar post-FX calibration; flagged pairs re-authored and re-rendered.",
+  "similarity_reference": "Final shipping repeated/sustained notes at velocity 127; cosine thresholds screen candidates, not individual human listening approval.",
   "exact_audio_duplicates": 0,
   "reference_performance_lufs": {
-    "minimum": -30.763635853461576,
-    "maximum": -18.704334448778848
+    "minimum": -29.10604984899572,
+    "maximum": -18.999994301679
   },
   "reference_velocity": 127,
-  "maximum_pre_safety_peak": 0.953727245330811,
-  "maximum_reconstructed_true_peak_4x": 0.929160296916962,
-  "maximum_reconstructed_true_peak_dbtp": -0.6381871181649788,
+  "maximum_pre_safety_peak": 0.889828264713287,
+  "maximum_reconstructed_true_peak_4x": 0.922906816005707,
+  "maximum_reconstructed_true_peak_dbtp": -0.6968429315403702,
   "continuous_open_sweeps": 12,
   "human_listening_approval": "pending owner and independent producer listening",
   "audio_identical_recreation_verified": false,

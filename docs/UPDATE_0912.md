@@ -75,3 +75,22 @@ Loudness calibration retains headroom for the different crest factors.
 The installer is distributed only after native Windows and installer
 install/upgrade/uninstall checks pass. Owner testing in FL Studio remains a
 separate listening and host check.
+
+## Performance and articulation
+
+- Energy, Width and Space have role-specific assignments on every factory
+  sound. Sampled and mono sounds get an audible stereo path; simple subs
+  retain a centred fundamental as Width introduces a quiet upper layer.
+- LFO Advanced starts with Pluck Attack, Pluck Decay and Amount. Noise Pluck
+  and Sub Pluck make per-note level assignments. TIMING reveals the remaining
+  phase, delay, rise and smoothing controls. Custom graph editing remains.
+- Classic Trance Gate adds two short openings followed by one long opening
+  across a bar. It is placed first in the pattern menu.
+- Delay REPEAT LENGTH optionally gates, fades or swells the echoes. Left and
+  right lengths can be linked or separate, in milliseconds or musical note
+  values. Softness rounds the ends. This acts on the wet return; Off preserves
+  the original delay behaviour, and loading an older preset resets it Off.
+- Compressor Threshold displays dB and Ratio displays :1, with exact ratio
+  entry and direction explanations. Their original host ranges are preserved.
+- Seven delay-articulation parameters are appended after the existing 10,541
+  parameters; existing parameter IDs and indices remain intact.

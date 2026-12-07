@@ -48,7 +48,7 @@ independent real-DAW tests remain necessary.
 Native regressions check fresh/repeated installation, the released 0.9.9
 fingerprint upgrade, owner edit/rename preservation, portable guitar exports,
 mapped roots/velocity/loops, stereo bass fidelity, hybrid oscillators, glide
-and editable arps. All 10,541 host parameter definitions/order are preserved.
+and editable arps. All 10,541 existing host parameter IDs, indices, ranges and defaults are preserved; seven new delay-articulation parameters are appended.
 See the delivered `WINDOWS_NATIVE_TESTS.txt` and the Windows validation section
 of `VALIDATION.json` for this build's platform status. The earlier
 `flagship-sound` audit retains its original 0.9.10 provenance.

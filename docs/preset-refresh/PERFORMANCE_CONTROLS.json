@@ -1,0 +1,13 @@
+{
+  "presets": 400,
+  "controls_per_preset": 6,
+  "independent_control_renders": 2400,
+  "baseline_and_repeat_renders": 800,
+  "reference_velocity": 110,
+  "repeatable_baselines": true,
+  "all_controls_produce_measured_audio_changes": true,
+  "calibration_only_changes_post_fx_gain_and_descriptive_text": true,
+  "authored_bank_sha256": "9325ca1e51a4008335cd39190201b223afa3d5e7dd4ac83a04b5e06619b7c3bc",
+  "shipping_bank_sha256": "53c239e407bad404fba1b5d311c597ae9f638581f5bd7b99effd17205796fa39",
+  "scope": "Objective audio differences after excluding baseline variation; not individual human listening approval."
+}
