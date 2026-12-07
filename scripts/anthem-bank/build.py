@@ -11,7 +11,7 @@ BASE.update({k:0 for k in INVENTORY if k.startswith('macroRoute')})
 def route_prefix(source):return 'ampFlex' if source==9 else ('freeMacro' if source<3 else 'lfoFlex' if source<6 else 'performanceFlex')
 def route_index(source):return '' if source==9 else str(source if source<3 else source-3 if source<6 else source-6)
 def patch(row,factory_resources=False):
- values={**BASE,**row['settings']};x=ET.Element('PARAMETERS',signalFlowRevision='1',presetDisplayName=row['name'],creator='Orbital Trance',tags=row['tags'],factoryDescription=row.get('description',''))
+ values={**BASE,**row['settings']};x=ET.Element('PARAMETERS',signalFlowRevision='1',soundQualityRevision=str(row.get('sound_quality_revision',0)),presetDisplayName=row['name'],creator='Orbital Trance',tags=row['tags'],factoryDescription=row.get('description',''))
  if row.get('factory_map'):
   assert factory_resources and row['factory_map']=='Nylon','Factory map requires --factory-resources'
   x.set('factorySampleMap',row['factory_map']);x.set('sampleName','Infinity Nylon Guitar')
@@ -38,8 +38,13 @@ def patch(row,factory_resources=False):
   if spec['type'] in ('boolean','choice','integer'):assert abs(v-round(v))<1e-6,(row['name'],k,v)
   ET.SubElement(x,'PARAM',id=k,value=format(v,'.9g'))
  raw=ET.tostring(x,encoding='utf-8');return struct.pack('<II',0x21324356,len(raw))+raw+b'\0'
-def build(rows,out,factory_resources=False):
+def build(rows,out,factory_resources=False,previous_bank=None):
  names=set();fingerprints=set();manifest=[];out.parent.mkdir(parents=True,exist_ok=True)
+ previous={}
+ if previous_bank:
+  with zipfile.ZipFile(previous_bank) as source:
+   for entry in json.loads(source.read('Bank.json'))['presets']:
+    previous[entry['id']]=list(dict.fromkeys([entry['sha256']]+entry.get('previous_sha256s',[])+([entry['previous_sha256']] if entry.get('previous_sha256') else [])))
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
   for index,row in enumerate(rows,1):
    assert row['name'] not in names;names.add(row['name']);data=patch(row,factory_resources)
@@ -47,10 +52,12 @@ def build(rows,out,factory_resources=False):
    fingerprint=hashlib.sha256(json.dumps([row['settings'],row['routes'],sample_hash],sort_keys=True).encode()).hexdigest();assert fingerprint not in fingerprints,('Identical authored recipe',row['name']);fingerprints.add(fingerprint)
    name=f"Presets/{row['category']}/A{index:03d}.sipreset";z.writestr(name,data)
    manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator='Orbital Trance',tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
+   if f'A{index:03d}' in previous:manifest[-1]['previous_sha256s']=previous[f'A{index:03d}']
   if factory_resources:
    order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Instruments','Arps'))}
    manifest.sort(key=lambda row:order[row['category']])
-  z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version='0.9.9' if factory_resources else '0.9.8',id='anthem400',name='INFINITY Factory 400',presets=manifest),indent=2)+'\n')
+  minimum='0.9.10' if any(row.get('sound_quality_revision',0)>0 for row in rows) else '0.9.9' if factory_resources else '0.9.8'
+  z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version=minimum,id='anthem400',name='INFINITY Factory 400',presets=manifest),indent=2)+'\n')
  print(f'Wrote {len(rows)} distinct authored recipes to {out} ({out.stat().st_size} bytes)')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('output',type=Path);p.add_argument('--factory-resources',action='store_true');a=p.parse_args();build(json.loads(a.recipes.read_text()),a.output,a.factory_resources)
+ p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('output',type=Path);p.add_argument('--factory-resources',action='store_true');p.add_argument('--previous-bank',type=Path);a=p.parse_args();build(json.loads(a.recipes.read_text()),a.output,a.factory_resources,a.previous_bank)

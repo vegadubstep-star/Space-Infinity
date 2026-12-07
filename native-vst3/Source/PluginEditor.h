@@ -62,7 +62,7 @@ private:
     std::unique_ptr<filterui::FilterDisplay> filterDisplay;
     std::unique_ptr<filterui::ToneControl> filterToneControl;
     std::array<std::unique_ptr<samplerui::Controls>,2> samplerControls;
-    juce::TextButton lifeButton{"LIFE"},transitionButton{"A > B"};
+    juce::TextButton lifeButton{"VOICE LIFE"},transitionButton{"NOTE MORPH"};
     bool sampledOctaveBindings=false,layerOctaveBindings=false;
     void updateSamplerOctaves();
     void updateSourceControls();

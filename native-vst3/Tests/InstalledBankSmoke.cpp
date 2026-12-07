@@ -50,5 +50,22 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  upgraded.reset();upgraded=std::make_unique<SpaceInfinityProcessor>(previous,true);require(upgraded->presetBank().entries().size()==405,"Reopening restores retired sounds");
  auto project=juce::AudioProcessor::getXmlFromBinary(saved.getData(),int(saved.getSize()));project->setAttribute("presetKey","F1110");juce::MemoryBlock oldProject;juce::AudioProcessor::copyXmlToBinary(*project,oldProject);upgraded->setStateInformation(oldProject.getData(),int(oldProject.getSize()));require(std::abs(upgraded->state.getRawParameterValue("cutoff")->load()-1234)<.01f,"Saved project state with retired key no longer recalls");
  require(upgraded->presetBank().restoreFactory().wasOk()&&upgraded->presetBank().entries().size()==405,"Restore factory loses retained user changes");
- upgraded.reset();p.reset();directory.deleteRecursively();std::cout<<"Factory 400 bank: fresh/repeated startup, old-bank retirement, personal saves/edits, factory-replacement migration and project recall passed\n";return 0;
+ // Real 0.9.9 sound bytes must upgrade by fingerprint, while personal edits
+ // retain their exact state and the original sound algorithm.
+ const auto revisionDirectory=directory.getChildFile("099 sound revision");
+ auto revision=std::make_unique<SpaceInfinityProcessor>(revisionDirectory,false);int imported=0;
+ const auto oldArchive=catalogue.getParentDirectory().getSiblingFile("Tests").getChildFile("fixtures/Factory400_099.zip");
+ require(revision->presetBank().importBank(oldArchive,imported).wasOk()&&imported==400,"Cannot load released 099 fixture");
+ const juce::String soundKey="Uuser_anthem400_A001",metadataKey="Uuser_anthem400_A002",untouchedKey="Uuser_anthem400_A003";
+ require(revision->loadBankPreset(revision->presetBank().indexForKey(soundKey)).wasOk()&&!revision->refinedSoundEnabled(),"099 fixture no longer selects its original algorithm");
+ auto* editedCutoff=revision->state.getParameter("cutoff");editedCutoff->setValueNotifyingHost(editedCutoff->convertTo0to1(432));
+ require(revision->replaceBankPreset(revision->presetBank().indexForKey(soundKey)).wasOk(),"Cannot edit 099 fixture");
+ require(revision->presetBank().updateDetails(revision->presetBank().indexForKey(metadataKey),"Owner title","Owner","Personal").wasOk(),"Cannot rename 099 fixture");
+ revision.reset();revision=std::make_unique<SpaceInfinityProcessor>(revisionDirectory,true);
+ require(revision->presetBank().entries().size()==401,"Sound revision duplicates factory entries");
+ require(revision->loadBankPreset(revision->presetBank().indexForKey(untouchedKey)).wasOk()&&revision->refinedSoundEnabled(),"Untouched 099 sound did not receive the refined engine");
+ require(revision->loadBankPreset(revision->presetBank().indexForKey(soundKey)).wasOk()&&!revision->refinedSoundEnabled()&&std::abs(revision->state.getRawParameterValue("cutoff")->load()-432)<.01f,"Sound revision overwrote an owner edit");
+ const int renamedIndex=revision->presetBank().indexForKey(metadataKey);require(revision->presetBank().entries()[size_t(renamedIndex)].name=="Owner title"&&revision->loadBankPreset(renamedIndex).wasOk()&&!revision->refinedSoundEnabled(),"Sound revision overwrote an owner rename");
+ require(revision->ensureBundledPresets().wasOk()&&revision->presetBank().entries().size()==401,"Sound revision is not idempotent");
+ revision.reset();upgraded.reset();p.reset();directory.deleteRecursively();std::cout<<"Factory 400 bank: startup, migration, 099 fingerprint update, personal edit preservation and project recall passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Installed bank: "<<e.what()<<'\n';return 94;}}

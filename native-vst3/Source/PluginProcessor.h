@@ -5,6 +5,8 @@
 #include "DimensionChorus.h"
 #include "CharacterFilters.h"
 #include "SampleBlend.h"
+#include "SampleFidelity.h"
+#include "AnalogueResponse.h"
 #include "SampleAssist.h"
 #include "SampleMap.h"
 #include "TranceArp.h"
@@ -27,6 +29,7 @@ class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
     static constexpr int processingOversampling=4;
+    bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     explicit SpaceInfinityProcessor(const juce::File& presetDirectory={},bool installIncludedBanks=false);
     ~SpaceInfinityProcessor() override;
@@ -206,6 +209,7 @@ private:
     uint64_t tableRevision=0;
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
     std::atomic<bool> studioSignalFlow{true};
+    std::atomic<bool> refinedSound{true};
     infinity::FilterLevelMatch filterLevelMatch;
     juce::SmoothedValue<float> coreDrive,inputDriveSmoothing;
     std::array<std::atomic<bool>,9> fxCompare{};
@@ -267,10 +271,13 @@ private:
     struct Voice {
         infinity::Granulator granular,granularRight;
         infinity::SampleCloud cloud;infinity::SamplePolish samplePolish;
+        infinity::sampleread::FidelityLoop fidelityLoop;
+        infinity::VoiceFilterCoefficients filterCoefficients;
         infinity::Envelope filterEnvelope;
         AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
         VoiceCalibration calibration;
         double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,lifePhase=0,noteSeconds=0;
+        double cachedPitchExponent=1.e99,cachedPitchRatio=1;
         std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};
         float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
         int source = 0,sampleZone=-1,sampleLoopStart=0;

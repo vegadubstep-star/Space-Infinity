@@ -8,12 +8,12 @@
 // resonance loop. All state belongs to the voice; process() allocates nothing.
 class AnalogueLadder {
 public:
-    float process(float input,double coefficient,float resonance,float drive) noexcept {
+    float process(float input,double coefficient,float resonance,float drive,float bassRetention=.25f) noexcept {
         const double g=std::clamp(double(coefficient),0.0,0.9999);
         const double feedback=4.0f*std::clamp(resonance,0.0f,0.95f);
         const double a=g*g*g*g;
         const double history=(1.0f-g)*(state[3]+g*(state[2]+g*(state[1]+g*state[0])));
-        const double drivenInput=input*(1.0f+feedback*0.25f);
+        const double drivenInput=input*(1.0f+feedback*bassRetention);
         const double inverseDrive=1.0f/std::max(0.25f,drive);
         double lower=-inverseDrive,upper=inverseDrive;
         double estimate=std::clamp(previousInput,lower,upper);
@@ -48,14 +48,14 @@ private:
 class AcidResonantFilter {
 public:
     float process(float input,double g,float resonance,float drive) noexcept {
-        const double first=2.0*g/(1+2.0*g),other=g/(1+g);
-        const std::array<double,4> c{first,other,other,other};
+        if(g!=previousG){previousG=g;const double first=2.0*g/(1+2.0*g),other=g/(1+g);coefficients={first,other,other,other};}
+        if(resonance!=previousResonance){previousResonance=resonance;feedback=4.2f*std::pow(std::clamp(resonance/0.95f,0.0f,1.0f),1.25f);}
+        if(drive!=previousDrive){previousDrive=drive;inverseDrive=1/(1+1.5f*std::clamp(drive,0.0f,1.0f));}
+        const auto& c=coefficients;
         double a=1,history=0;
         for(size_t i=0;i<4;++i){a*=c[i];history=c[i]*history+(1-c[i])*state[i];}
-        const double feedback=4.2f*std::pow(std::clamp(resonance/0.95f,0.0f,1.0f),1.25f);
         constexpr float headroom=.18f;
         const double source=input*headroom*(1+.5f*feedback);
-        const double inverseDrive=1/(1+1.5f*std::clamp(drive,0.0f,1.0f));
         double lower=-inverseDrive,upper=inverseDrive,estimate=std::clamp(previousInput,lower,upper);
         for(int i=0;i<8;++i){
             const double t=std::tanh((source-feedback*(a*estimate+history))/inverseDrive);
@@ -70,8 +70,11 @@ public:
         return (.65f*output+.35f*third)/headroom;
     }
     void reset() noexcept {state={};previousInput=0;}
+    void invalidateCoefficients() noexcept {previousG=-1;previousResonance=previousDrive=-1;}
 private:
     std::array<double,4> state{};double previousInput=0;
+    std::array<double,4> coefficients{};double previousG=-1,feedback=0,inverseDrive=1;
+    float previousResonance=-1,previousDrive=-1;
 };
 
 // Deterministic per-voice drift avoids a shared random generator on the audio thread.

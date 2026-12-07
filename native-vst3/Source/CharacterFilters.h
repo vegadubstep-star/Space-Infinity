@@ -19,7 +19,7 @@ struct CharacterFilter {
         }
     };
     struct Settings {
-        int mode=7;double cutoff=1000,resonance=.2,vowel=0,morph=0,sampleRate=96000;
+        int mode=7;double cutoff=1000,resonance=.2,vowel=0,morph=0,sampleRate=96000,bassRetention=.25;
     };
     // A, E, I, O, U: three broad vocal resonances, continuously interpolated.
     static constexpr double vowels[5][3]={{800,1150,2800},{400,1600,2700},{350,1700,2700},{450,800,2830},{325,700,2530}};
@@ -34,19 +34,29 @@ struct CharacterFilter {
     static double delay(const Settings& s) noexcept {return std::clamp(s.sampleRate/std::max(20.0,s.cutoff),2.0,65534.0);}
     std::array<SVF,3> stages{};
     std::array<float,65536> comb{};unsigned write=0,filled=0;
-    void reset() noexcept {stages={};write=filled=0;}
+    Settings coefficientKey{};bool coefficientsValid=false;
+    double cachedG=0,cachedK=0,cachedFormantK=0,cachedDelay=0,cachedFeedback=0;std::array<double,3> cachedFormants{};
+    void invalidateCoefficients() noexcept {coefficientsValid=false;}
+    void reset() noexcept {stages={};write=filled=0;invalidateCoefficients();}
+    void prepareCoefficients(const Settings& s) noexcept {
+        if(coefficientsValid&&s.mode==coefficientKey.mode&&s.cutoff==coefficientKey.cutoff&&s.resonance==coefficientKey.resonance&&s.vowel==coefficientKey.vowel&&s.morph==coefficientKey.morph&&s.sampleRate==coefficientKey.sampleRate)return;
+        coefficientKey=s;coefficientsValid=true;
+        if(s.mode==11){cachedFormantK=formantDamping(s);for(int i=0;i<3;++i)cachedFormants[size_t(i)]=gFor(formantFrequency(s,i),s);}
+        else if(s.mode==12||s.mode==13){cachedDelay=delay(s);cachedFeedback=combFeedback(s);}
+        else{cachedG=gFor(s.cutoff,s);cachedK=damping(s);}
+    }
     float process(float input,const Settings& s) noexcept {
-        const double g=gFor(s.cutoff,s),k=damping(s);
+        prepareCoefficients(s);const double g=cachedG,k=cachedK;
         if(s.mode==11){
-            const double fk=formantDamping(s);double out=0;constexpr double weight[]{1,.7,.35};
-            for(int i=0;i<3;++i)out+=weight[i]*fk*stages[size_t(i)].next(input,gFor(formantFrequency(s,i),s),fk)[1];
+            const double fk=cachedFormantK;double out=0;constexpr double weight[]{1,.7,.35};
+            for(int i=0;i<3;++i)out+=weight[i]*fk*stages[size_t(i)].next(input,cachedFormants[size_t(i)],fk)[1];
             return float(out/1.35);
         }
         if(s.mode==12||s.mode==13){
-            double read=double(write)-delay(s);if(read<0)read+=65536;
+            double read=double(write)-cachedDelay;if(read<0)read+=65536;
             const auto a=unsigned(read),b=(a+1)&65535u;
             const auto tap=[&](unsigned index){const auto distance=(write+65536-index)&65535u;return distance>0&&distance<=filled?comb[index]:0.f;};
-            const double first=tap(a),wet=first+(tap(b)-first)*(read-a),feedback=combFeedback(s);
+            const double first=tap(a),wet=first+(tap(b)-first)*(read-a),feedback=cachedFeedback;
             const float out=float((1-feedback)*input+(s.mode==12?feedback:-feedback)*wet);
             comb[write]=std::abs(out)<1.e-20f?0:out;write=(write+1)&65535u;filled=std::min(65536u,filled+1);return out;
         }
@@ -70,7 +80,18 @@ struct CharacterFilter {
         switch(s.mode){
             case 0:{const double a=1-std::exp(-2*pi*s.cutoff/s.sampleRate);return (1+.7*s.resonance)*a/(1.0-(1-a)*std::exp(-j*2.0*pi*frequency/s.sampleRate));}
             case 1:return v[0];case 2:return v[2];case 3:return v[1];case 4:return v[0]*svf(s.cutoff,1.41421356237)[0];
-            case 5:case 6:return std::pow(v[0],2); // nonlinear circuit approximation, labelled in UI
+            case 5:case 6:{
+                // Linearise the actual trapezoidal poles and feedback loop at
+                // zero signal; drive remains amplitude-dependent in the audio.
+                const C z=std::exp(-j*2.0*pi*frequency/s.sampleRate);
+                const auto pole=[&](double c){return c*(1.0+z)/(1.0+(2*c-1.0)*z);};
+                const double g=std::tan(pi*s.cutoff/(s.sampleRate*(s.mode==6?1.15:1.0)));
+                const C h=pole(g/(1+g));
+                if(s.mode==5){const double feedback=4.0f*float(std::clamp(s.resonance,0.0,.95));const C h4=h*h*h*h;return h4*(1+feedback*s.bassRetention)/(1.0+feedback*h4);}
+                const double feedback=4.2f*std::pow(std::clamp(float(s.resonance)/.95f,0.f,1.f),1.25f);
+                const C h3=pole(2*g/(1+2*g))*h*h,h4=h3*h;
+                return (double(.65f)*h4+double(.35f)*h3)*(1+.5f*feedback)/(1.0+feedback*h4);
+            }
             case 7:return v[0]+v[2];case 8:return v[0]+v[2]-k*v[1];
             case 9:return v[2]*svf(s.cutoff,1.41421356237)[2];case 10:return k*1.41421356237*v[1]*svf(s.cutoff,1.41421356237)[1];
             case 14:{const double m=std::clamp(s.morph,0.0,1.0)*2;return m<1?v[0]*(1-m)+k*v[1]*m:k*v[1]*(2-m)+v[2]*(m-1);}

@@ -17,13 +17,14 @@ public:
         for(double hz:{100.,1000.,10000.}){g.setColour(juce::Colour(0x25607d8c));g.drawVerticalLine(int(xFor(hz)),plot.getY(),plot.getBottom());if(labelled){g.setFont(instrument::digital(9));g.setColour(instrument::colour(instrument::secondary));g.drawText(hz==100?"100":hz==1000?"1k":"10k",int(xFor(hz))+(large?3:-30),large?int(plot.getBottom())-13:getHeight()-16,large?30:27,12,juce::Justification::centredLeft);}}
         g.reduceClipRegion(plot.toNearestInt());
         infinity::CharacterFilter::Settings settings;settings.mode=processor.filterSelection();settings.cutoff=value("cutoff");settings.resonance=value("res");settings.vowel=value("filterVowel");settings.morph=value("filterMorph");settings.sampleRate=std::max(44100.0,processor.getSampleRate())*SpaceInfinityProcessor::processingOversampling;
+        settings.bassRetention=processor.refinedSoundEnabled()?.4:.25;
         const auto draw=[&](bool live){
             auto s=settings;if(live){s.cutoff=processor.filterDisplayCutoff();s.resonance=processor.filterDisplayResonance();s.vowel=processor.filterDisplayVowel();s.morph=processor.filterDisplayMorph();}
             juce::Path curve;for(int i=0;i<=256;++i){const double hz=20*std::pow(1000.0,i/256.0),m=std::abs(infinity::CharacterFilter::response(hz,s));const float db=float(20*std::log10(std::max(1.e-6,m)));const float x=plot.getX()+plot.getWidth()*i/256.f,y=plot.getY()+(12-std::clamp(db,-48.f,12.f))/60*plot.getHeight();if(!i)curve.startNewSubPath(x,y);else curve.lineTo(x,y);}
             if(live){g.setGradientFill(juce::ColourGradient(juce::Colour(0xff76ceff),plot.getX(),0,juce::Colour(0xffceeeff),plot.getRight(),0,false));g.strokePath(curve,juce::PathStrokeType(1.7f));}
             else{g.setColour(juce::Colour(0x669ac0d4));g.strokePath(curve,juce::PathStrokeType(1));}
         };draw(false);draw(true);
-        if(large){g.setColour(juce::Colour(0xffb5d5da));g.setFont(instrument::body(11));g.drawText(juce::String(processor.filterDisplayCutoff(),0)+" Hz   "+(settings.mode==5||settings.mode==6?"Circuit response (approx.)":"Filter response"),plot.toNearestInt().removeFromTop(17),juce::Justification::centredLeft);}
+        if(large){g.setColour(juce::Colour(0xffb5d5da));g.setFont(instrument::body(11));g.drawText(juce::String(processor.filterDisplayCutoff(),0)+" Hz   "+(settings.mode==5||settings.mode==6?"Small-signal circuit response":"Filter response"),plot.toNearestInt().removeFromTop(17),juce::Justification::centredLeft);}
         g.restoreState();
         if(hasKeyboardFocus(false)){g.setColour(juce::Colour(0xff76ceff).withAlpha(.65f));g.drawRoundedRectangle(bounds.reduced(1),3,1);}
     }

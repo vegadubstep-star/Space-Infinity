@@ -5,6 +5,11 @@
 using Filter=infinity::CharacterFilter;
 void need(bool ok,const char* message){if(!ok)throw std::runtime_error(message);}
 int main(){
+    // Held coefficients are bit-identical to recalculating every sample;
+    // automation still invalidates at every distinct value and sample rate.
+    for(int mode=7;mode<=14;++mode){Filter cached,uncached;Filter::Settings s{mode,937,.65,1.35,.32,192000};
+        for(int n=0;n<24000;++n){if(n%257==0){s.cutoff=100+double(n%17000);s.vowel=(n%400)/100.;s.morph=(n%100)/100.;s.resonance=(n%95)/100.;s.sampleRate=n%2?48000:192000;}uncached.invalidateCoefficients();const float x=.2f*std::sin(n*.07f);need(cached.process(x,s)==uncached.process(x,s),"coefficient reuse changes audio");}
+    }
     // Compare the displayed response to an independently measured impulse DFT.
     for(double sr:{44100.,96000.,192000.})for(int mode=7;mode<=14;++mode){
         Filter filter;Filter::Settings s{mode,937,.65,1.35,.32,sr};

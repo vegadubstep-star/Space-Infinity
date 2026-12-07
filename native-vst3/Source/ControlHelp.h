@@ -47,8 +47,8 @@ inline juce::String forParameter(const juce::String& id){
     if(id=="levelMatch")return "Compensates filter-related loudness changes while opening a pluck into a lead. Leaves the master output control available for final level setting.";
 
     if(id=="res")return "Emphasise the filter cutoff. High settings add a resonant peak; reduce oscillator gain if it gets too loud.";
-    if(id=="drive")return "Add saturation to the filtered sound for extra harmonics. Compare at the same output level.";
-    if(id=="filterInputDrive")return "Add saturation before the filter. Raise this for stronger acid sweeps; compare at the same output level.";
+    if(id=="drive")return "Saturation after the voices and filter. Start low for warmth, raise for stronger harmonics; compare at the same master level. Shift-drag for fine adjustment.";
+    if(id=="filterInputDrive")return "Drive into the filter before resonance. Start low for body, raise for more bite. Acid Resonant uses drive inside its feedback circuit. Shift-drag for fine adjustment.";
     if(id=="analogueCharacter")return "Blend analogue colour into the sound. Use the Analogue engine mode to hear its full effect.";
     if(id=="glideTime")return "Time to glide between notes in Mono or Legato mode. Zero is instant. Works with oscillators and samples.";
     if(id=="oscMelt")return "Blend oscillator interaction and colour. Enable both oscillators, then compare low and high amounts.";
