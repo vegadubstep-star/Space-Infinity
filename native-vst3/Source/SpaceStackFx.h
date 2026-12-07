@@ -23,7 +23,7 @@ public:
     void reset();
     void save(juce::MemoryBlock&);
     bool restore(const juce::MemoryBlock&);
-    std::unique_ptr<juce::Component> createView();
+    std::unique_ptr<juce::Component> createView(juce::Component* existingEffects=nullptr, std::function<void()> addMultiband={}, std::function<bool()> foldExisting={}, std::function<void(bool)> setFoldExisting={});
     void setModulationHost(SpaceInfinityProcessor*);
     std::atomic<float>* modulationOffset(const juce::String&);
     bool modulationTargetAvailable(const juce::String&) const;

@@ -1,0 +1,2 @@
+Saturation level matching: 100 stereo rate/amplitude/drive cases, exact bypass and retained harmonics passed
+Musical drive: exact bypass, bounded odd transfer, useful low/full range; exact filter coefficient cache across rates/modes passed

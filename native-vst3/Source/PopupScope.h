@@ -1,7 +1,29 @@
 #pragma once
 #include <JuceHeader.h>
+#include "InstrumentFonts.h"
 struct PopupHost {
     virtual ~PopupHost()=default;
     virtual void dismissPopupsFor(juce::Component*)=0;
 };
 inline PopupHost* popupHostFor(juce::Component* c){for(;c;c=c->getParentComponent())if(auto* host=dynamic_cast<PopupHost*>(c))return host;return nullptr;}
+
+// An opaque, bounded surface prevents parent-page controls showing through a
+// callout, and keeps large editors scrollable inside small host windows.
+class PopupSurface final : public juce::Component {
+    std::unique_ptr<juce::Component> body;juce::Viewport view;
+    juce::Label title;juce::TextButton close{"CLOSE"};
+public:
+    PopupSurface(std::unique_ptr<juce::Component> content,int maxWidth,int maxHeight,std::function<void()> dismiss):body(std::move(content)){
+        setName("Control panel surface");setOpaque(true);
+        title.setText(body->getName().isNotEmpty()?body->getName():"CONTROLS",juce::dontSendNotification);
+        title.setFont(instrumentfonts::font(12,.065f,true));title.setColour(juce::Label::textColourId,juce::Colour(0xffe8edf1));addAndMakeVisible(title);addAndMakeVisible(close);close.setName("Close control panel");close.onClick=std::move(dismiss);
+        addAndMakeVisible(view);view.setViewedComponent(body.get(),false);view.setScrollBarsShown(true,true);view.setScrollBarThickness(10);
+        // Account for the full header/margins and a possible vertical bar.
+        // A four-pixel height deficit previously forced both scrollbars even
+        // when the content otherwise fitted inside the host window.
+        setSize(juce::jmin(body->getWidth()+28,juce::jmax(240,maxWidth)),juce::jmin(body->getHeight()+50,juce::jmax(180,maxHeight)));
+    }
+    ~PopupSurface()override{view.setViewedComponent(nullptr,false);}
+    void resized()override{auto area=getLocalBounds().reduced(8);auto heading=area.removeFromTop(28);close.setBounds(heading.removeFromRight(68));title.setBounds(heading);area.removeFromTop(6);view.setBounds(area);}
+    void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff202429));g.setColour(juce::Colour(0xff4a525c));g.drawRect(getLocalBounds(),1);g.setColour(juce::Colour(0xff38414a));g.drawHorizontalLine(37,8,float(getWidth()-8));}
+};

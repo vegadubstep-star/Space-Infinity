@@ -8,8 +8,10 @@
 #include "SamplerControls.h"
 #include "StereoOutputMeter.h"
 #include "TranceArpPanel.h"
+#include "HelpTooltipWindow.h"
 class ModulationBadge;
 class StudioRack;
+class KeyboardFocusPolicy;
 class SamplerDisplay;
 class PresetSelector final : public juce::ComboBox {
 public:
@@ -29,6 +31,7 @@ public:
     void itemDragMove(const juce::DragAndDropTarget::SourceDetails&) override;
     void itemDropped(const juce::DragAndDropTarget::SourceDetails&) override {}
 private:
+    std::unique_ptr<KeyboardFocusPolicy> keyboardFocusPolicy;
     float interfaceScale=1;
     juce::Point<float> interfaceOffset;
     juce::AffineTransform interfaceTransform()const{return juce::AffineTransform::scale(interfaceScale).translated(interfaceOffset.x,interfaceOffset.y);}
@@ -36,9 +39,9 @@ private:
     int layoutWidth()const{return 1280;}
     int layoutHeight()const{return 868;}
     juce::Rectangle<int> layoutBounds()const{return {0,0,layoutWidth(),layoutHeight()};}
-    juce::TextButton fitButton{"FIT"},inspectButton{"MOD"},compareButton{"COMPARE"},keepCompareButton{"KEEP"},sampleAssistButton{"ASSIST"};
+    juce::TextButton fitButton{"FIT"},inspectButton{"MOD"},helpButton{"HELP ON"},compareButton{"COMPARE"},keepCompareButton{"KEEP"},sampleAssistButton{"ASSIST"};
     void timerCallback() override;
-    juce::TooltipWindow controlTips{this,650};
+    HelpTooltipWindow controlTips{this,650};
     void mouseDown(const juce::MouseEvent&) override;
     void mouseDrag(const juce::MouseEvent&) override;
     void mouseUp(const juce::MouseEvent&) override;

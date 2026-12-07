@@ -6,6 +6,7 @@ or published by this tool. Native audio must be re-rendered after calibration.
 import argparse,collections,json,math
 from pathlib import Path
 TARGETS={'Bass':-22.5,'Leads':-21,'Pads':-22.5,'Plucks':-22,'Stabs':-22.5,'Instruments':-22,'Arps':-22}
+RELEASE_TARGETS={'Bass':-19.5,'Leads':-19,'Pads':-20,'Plucks':-19.5,'Stabs':-20,'Instruments':-20,'Arps':-19.5}
 def read_reports(paths):
  rows={}
  for path in paths:
@@ -15,7 +16,7 @@ def read_reports(paths):
  return rows
 def cosine(a,b):
  d=sum(x*y for x,y in zip(a,b));return d/max(1.e-30,math.sqrt(sum(x*x for x in a)*sum(y*y for y in b)))
-def review(recipes,rows):
+def review(recipes,rows,targets=TARGETS):
  assert set(rows)==set(range(1,len(recipes)+1)),('Incomplete native audit',len(rows),len(recipes))
  result=[];pairs=[]
  for i,recipe in enumerate(recipes,1):
@@ -23,7 +24,7 @@ def review(recipes,rows):
   metrics=row['metrics'];scenes=[v for v in metrics.values() if isinstance(v,dict) and 'peak' in v]
   peak=max(s['pre_safety_peak'] for s in scenes);tp=max(s['true_peak_4x'] for s in scenes)
   overshoot=max(max(1,s['true_peak_4x']/max(1.e-10,s['peak'])) for s in scenes)
-  normal=metrics['normal'];target=TARGETS[recipe['category']]
+  normal=metrics['normal'];target=targets[recipe['category']]
   # The simple-sub LEVEL assignment was added after the first survey. Reserve
   # its documented +3 dB maximum before the final native macro renders.
   macro_reserve=10**(3/20) if recipe['macro_labels'][0]=='LEVEL' and 'open_0' not in metrics and not metrics.get('level_macro_tested',False) else 1
@@ -49,7 +50,7 @@ def calibrate(recipes,report):
   if extra:recipe['settings']['presetTrim']=round(recipe['settings'].get('presetTrim',0)+extra,5)
  return recipes
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('reports',nargs='+',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--calibrated',type=Path);a=p.parse_args()
- recipes=json.loads(a.recipes.read_text());report=review(recipes,read_reports(a.reports));a.output.write_text(json.dumps(report,indent=2)+'\n')
+ p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('reports',nargs='+',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--calibrated',type=Path);p.add_argument('--release-levels',action='store_true',help='Use the refreshed, louder factory reference performances; retain the existing peak-headroom guard.');a=p.parse_args()
+ recipes=json.loads(a.recipes.read_text());report=review(recipes,read_reports(a.reports),RELEASE_TARGETS if a.release_levels else TARGETS);a.output.write_text(json.dumps(report,indent=2)+'\n')
  if a.calibrated:a.calibrated.write_text(json.dumps(calibrate(recipes,report),indent=2)+'\n')
  print(report['preset_count'],'presets;',report['render_scenarios'],'renders;',len(report['native_failures']),'failures;',len(report['similarity_candidates']),'similarity candidates')

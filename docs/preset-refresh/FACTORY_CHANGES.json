@@ -1,0 +1,1919 @@
+{
+  "changes": [
+    {
+      "id": "A001",
+      "before": "Flashline",
+      "after": "Prism Detuned",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A002",
+      "before": "Orbital Expedition",
+      "after": "Signal Four",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A003",
+      "before": "Exit Velocity",
+      "after": "Saw Meridian",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A004",
+      "before": "Virtual Horizon",
+      "after": "Silken Circuit",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A005",
+      "before": "Revolt Engine",
+      "after": "Pulse Strike",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A006",
+      "before": "Desert Voltage",
+      "after": "Copper Throat",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A007",
+      "before": "Twilight Strings",
+      "after": "Topline Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A009",
+      "before": "Adagio Ascension",
+      "after": "Star Chime",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A010",
+      "before": "Halo Messenger",
+      "after": "Wax Current",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A011",
+      "before": "Silent Radiance",
+      "after": "Hex Motion",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A012",
+      "before": "Signal Communion",
+      "after": "Alarm Reactor",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A013",
+      "before": "Lethal Circuit",
+      "after": "Driftline",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A014",
+      "before": "Aegean Horizon",
+      "after": "Liquid Signal",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A015",
+      "before": "Sunset Terrace",
+      "after": "Acid Current",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A016",
+      "before": "Fiesta Voltage",
+      "after": "Celestial Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A017",
+      "before": "Neon Harbour",
+      "after": "Water Reactor",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A019",
+      "before": "Night Train Signal",
+      "after": "Atmospheric Forge",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A021",
+      "before": "Strong Arrival",
+      "after": "Rebel Stack",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A022",
+      "before": "Fourth Signal",
+      "after": "Boxcar Saw",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A023",
+      "before": "Daylight Promise",
+      "after": "Heritage Stack",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A024",
+      "before": "Azure Emergence",
+      "after": "Longwave Signal",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A026",
+      "before": "Heavenward Spark",
+      "after": "Charcoal Edge",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A029",
+      "before": "Freeflight Anthem",
+      "after": "Cosmic Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A032",
+      "before": "Triple Nine Transmission",
+      "after": "Deliverance Arc",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A033",
+      "before": "Stormbeast",
+      "after": "Aether Bloom",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A034",
+      "before": "Escape Vector",
+      "after": "Azure Fuzz",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A036",
+      "before": "Tearwave Cry",
+      "after": "Hardlight Opening",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A038",
+      "before": "Blank Canvas Anthem",
+      "after": "Hybrid Orbit",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A040",
+      "before": "Millennium Nine",
+      "after": "Fuzzy Lantern",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A043",
+      "before": "Solo Horizon",
+      "after": "Jigsaw Current",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A045",
+      "before": "Joy Manifest",
+      "after": "Giant Keys",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A046",
+      "before": "Diamond Bore",
+      "after": "Velvet Stacks",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A048",
+      "before": "Sleepless Bells",
+      "after": "Colossal Saw",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A050",
+      "before": "Silverline Bells",
+      "after": "Melodic Current",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A052",
+      "before": "Reptile Signal",
+      "after": "Rake Circuit",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A053",
+      "before": "Mind Guardian",
+      "after": "Polyhedral",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A054",
+      "before": "Seventh Sunrise",
+      "after": "Willpower",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A056",
+      "before": "Aura Anthem",
+      "after": "Orbital Expansion",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A059",
+      "before": "Faraway Strings",
+      "after": "Hex Return",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A060",
+      "before": "Skycastle Anthem",
+      "after": "Welcome Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A062",
+      "before": "Miracle Keys",
+      "after": "Iron Fist",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A064",
+      "before": "Runlight Anthem",
+      "after": "Millennial Signal",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A069",
+      "before": "Atlantean Beacon",
+      "after": "Angel Circuit",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A071",
+      "before": "First Dawn Edge",
+      "after": "Solo Afterglow",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A074",
+      "before": "Voodoo Wire",
+      "after": "Binary Arc",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A075",
+      "before": "Forbidden Motion",
+      "after": "Blank Canvas II",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A079",
+      "before": "Followlight Anthem",
+      "after": "Azure Tension",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A080",
+      "before": "Stranger Horizon",
+      "after": "Living Boards",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A082",
+      "before": "Universal Signal",
+      "after": "Cocoon Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A083",
+      "before": "Tearful Transmission",
+      "after": "Strong Arrival",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A084",
+      "before": "Outer Orbit Rave",
+      "after": "Longwave Answer",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A090",
+      "before": "Chrome Tone",
+      "after": "Rally Horn",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A091",
+      "before": "Sunset Cabinet",
+      "after": "District Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A096",
+      "before": "Listenlight",
+      "after": "Mainstage Flash",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A097",
+      "before": "Jump Current",
+      "after": "Coastal Glass",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A098",
+      "before": "Third System",
+      "after": "Grandmaster Arc",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A099",
+      "before": "Krypton Light",
+      "after": "Aegean Prism",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A100",
+      "before": "Dahlia Signal",
+      "after": "Headstrong",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A101",
+      "before": "Spiral Millennium",
+      "after": "Party Current",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A102",
+      "before": "Sailing Voltage",
+      "after": "Love Voltage",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A103",
+      "before": "Sleepwalker Circuit",
+      "after": "Metro Signal",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A104",
+      "before": "Vibration Arc",
+      "after": "Pulsewidth Authority",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A105",
+      "before": "Eastern Circuit",
+      "after": "Polar Light",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A106",
+      "before": "Wizard Heartbeat",
+      "after": "Hong Kong Signal",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A107",
+      "before": "Broken Dreamlight",
+      "after": "Desert Static",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A108",
+      "before": "Droid Anthem",
+      "after": "Electric Bliss",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A109",
+      "before": "High Pressure",
+      "after": "Atlas Saw",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A110",
+      "before": "Twinworld Melody",
+      "after": "Skyline Supersaw",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A111",
+      "before": "Cathedral Cat",
+      "after": "Velvet Supersaw",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A112",
+      "before": "Tearwave Glass",
+      "after": "Iron Saw Stack",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A113",
+      "before": "Fiesta Chrome",
+      "after": "Solar Saw Choir",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A114",
+      "before": "Harbour Lasers",
+      "after": "Prism Pulse Saw",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A115",
+      "before": "Atlantis Dawn",
+      "after": "Chrome Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A145",
+      "before": "Aurora Flight Lead",
+      "after": "Aurora Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A146",
+      "before": "Angel Current Lead",
+      "after": "Lunar Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A147",
+      "before": "Legacy Circuit Lead",
+      "after": "Vertex Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A148",
+      "before": "Floating Lines Lead",
+      "after": "Sapphire Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A149",
+      "before": "Runway Glow Lead",
+      "after": "Voltage Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A150",
+      "before": "Beauty Arc Lead",
+      "after": "Orbit Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A151",
+      "before": "Dream Engine Lead",
+      "after": "Prism Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A152",
+      "before": "Amber Theme Lead",
+      "after": "Ember Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A153",
+      "before": "Reality Gate Lead",
+      "after": "Stellar Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A154",
+      "before": "Mystic Terrain Lead",
+      "after": "Glacier Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A155",
+      "before": "Ultrawave Lead",
+      "after": "Sapphire Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A156",
+      "before": "Pulsar Engine Lead",
+      "after": "Spectrum Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A157",
+      "before": "Encore Glass Lead",
+      "after": "Spectrum Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A158",
+      "before": "Core Voltage Lead",
+      "after": "Neon Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A159",
+      "before": "Vain Voltage Lead",
+      "after": "Voltage Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A160",
+      "before": "Nocturnal Rhythm Lead",
+      "after": "Chrome Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A161",
+      "before": "Friendship Voltage Lead",
+      "after": "Polar Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A162",
+      "before": "Mental Voltage Lead",
+      "after": "Vertex Edge Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A163",
+      "before": "Toxic Foundation Lead",
+      "after": "Mirage Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A164",
+      "before": "Fable Ivory Lead",
+      "after": "Cobalt Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A165",
+      "before": "Opaline Rise Lead",
+      "after": "Meridian Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A166",
+      "before": "Golden Heart Lead",
+      "after": "Gravity Stack Lead",
+      "reason": "Distinct owner design / saw architecture / measured recorded colour"
+    },
+    {
+      "id": "A340",
+      "before": "Veldt Signal",
+      "after": "Dreamway",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A341",
+      "before": "Niton Glass",
+      "after": "Everyday Haze",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A342",
+      "before": "Brotherhood Keys",
+      "after": "Sky Current II",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A343",
+      "before": "Emerald Eyes",
+      "after": "Launchlight",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A344",
+      "before": "Elysian Voltage",
+      "after": "Silent Cathedral",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A285",
+      "before": "Niton Glass Pluck",
+      "after": "Heritage Pluck",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A286",
+      "before": "Brotherhood Keys Pluck",
+      "after": "German Glass",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A287",
+      "before": "Unified Engine Pluck",
+      "after": "Resurgent Pluck",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A288",
+      "before": "Golden Heart Pluck",
+      "after": "Retro Current",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A289",
+      "before": "Emerald Eyes Pluck",
+      "after": "Skyline Pluck",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A290",
+      "before": "Toybox Signal Pluck",
+      "after": "Tocatta Prism",
+      "reason": "Owner-designed envelope and oscillator structure"
+    },
+    {
+      "id": "A374",
+      "before": "Luminous Joy Keys",
+      "after": "Prism Keys Instrument",
+      "reason": "New piano keyboard zones"
+    },
+    {
+      "id": "A377",
+      "before": "Sunlit Shore Keys",
+      "after": "Arclight Keys Instrument",
+      "reason": "New piano keyboard zones"
+    },
+    {
+      "id": "A382",
+      "before": "Encore Glass Keys",
+      "after": "Solar Keys Instrument",
+      "reason": "New piano keyboard zones"
+    },
+    {
+      "id": "A400",
+      "before": "Golden Heart Keys",
+      "after": "Cobalt Keys Instrument",
+      "reason": "New piano keyboard zones"
+    },
+    {
+      "id": "A273",
+      "before": "Toxic Foundation Pluck",
+      "after": "Prism Stack Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A274",
+      "before": "Unity Pulse Pluck",
+      "after": "Radiant Stack Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A275",
+      "before": "Coastal Motion Pluck",
+      "after": "Mirage Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A276",
+      "before": "Fable Ivory Pluck",
+      "after": "Radiant Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A277",
+      "before": "Oneiric Keys Pluck",
+      "after": "Vortex Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A278",
+      "before": "Orbital Funk Pluck",
+      "after": "Nova Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A279",
+      "before": "Aeroglass Pluck",
+      "after": "Lucent Stack Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A280",
+      "before": "Strobelight Pluck",
+      "after": "Solar Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A281",
+      "before": "Berlin Fax Pluck",
+      "after": "Meteor Stack Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A282",
+      "before": "Memory Glow Pluck",
+      "after": "Cobalt Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A283",
+      "before": "Veldt Signal Pluck",
+      "after": "Gravity Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A284",
+      "before": "Opaline Rise Pluck",
+      "after": "Meteor Edge Pluck",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A364",
+      "before": "Friendship Voltage Strike",
+      "after": "Vortex Stack Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A365",
+      "before": "Dominion Hoover Strike",
+      "after": "Arclight Edge Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A366",
+      "before": "Flash Foundation Strike",
+      "after": "Nova Stack Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A367",
+      "before": "Sweet Glass Strike",
+      "after": "Photon Stack Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A368",
+      "before": "Oceanic Ivory Strike",
+      "after": "Ember Edge Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A369",
+      "before": "Anastatic Stab Strike",
+      "after": "Crystal Stack Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A370",
+      "before": "Place Circuit Strike",
+      "after": "Horizon Stack Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A371",
+      "before": "Toxic Foundation Strike",
+      "after": "Halo Stack Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A372",
+      "before": "Piano Voltage Strike",
+      "after": "Ion Edge Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A373",
+      "before": "Greyline Bass Strike",
+      "after": "Photon Edge Stab",
+      "reason": "Distinct sampled articulation"
+    },
+    {
+      "id": "A028",
+      "before": "Freeflight Atmosphere",
+      "after": "Freeflight Atmosphere",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A037",
+      "before": "Tearwave",
+      "after": "Tearwave",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A065",
+      "before": "Runlight Atmosphere",
+      "after": "Runlight Atmosphere",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A070",
+      "before": "First Dawn Choir",
+      "after": "First Dawn Choir",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A073",
+      "before": "First Dawn Mist",
+      "after": "First Dawn Mist",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A116",
+      "before": "Cathedral Strike",
+      "after": "Cathedral Strike",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A117",
+      "before": "Oohm Cathedral",
+      "after": "Oohm Cathedral",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A118",
+      "before": "Iron Chapel",
+      "after": "Iron Chapel",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A119",
+      "before": "Midnight Vowel",
+      "after": "Midnight Vowel",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A120",
+      "before": "Crystal Congregation",
+      "after": "Crystal Congregation",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A133",
+      "before": "Sailing Choir",
+      "after": "Sailing Choir",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A243",
+      "before": "Oceanic Love Pluck",
+      "after": "Oceanic Love Pluck",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A335",
+      "before": "Oneiric Atmosphere",
+      "after": "Oneiric Atmosphere",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A337",
+      "before": "Strobelight",
+      "after": "Strobelight",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A338",
+      "before": "Berlin Fax",
+      "after": "Berlin Fax",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A339",
+      "before": "Memory Glow",
+      "after": "Memory Glow",
+      "reason": "Replace previous choir recording; no amplitude/pitch LFO"
+    },
+    {
+      "id": "A360",
+      "before": "Dreamer Ivory Strike",
+      "after": "Northern Choir Stab",
+      "reason": "New straight choir stab recording"
+    },
+    {
+      "id": "A361",
+      "before": "Nocturnal Rhythm Strike",
+      "after": "Gravity Choir Stab",
+      "reason": "New straight choir stab recording"
+    },
+    {
+      "id": "A362",
+      "before": "Limit Breaker Strike",
+      "after": "Aurora Choir Stab",
+      "reason": "New straight choir stab recording"
+    },
+    {
+      "id": "A363",
+      "before": "Rave Momentum Strike",
+      "after": "Mirage Choir Stab",
+      "reason": "New straight choir stab recording"
+    },
+    {
+      "id": "A333",
+      "before": "Coastal Motion",
+      "after": "Ocean Prism",
+      "reason": "Near-duplicate string pad replaced after the complete native similarity survey"
+    },
+    {
+      "id": "A338",
+      "before": "Berlin Fax",
+      "after": "Northern Choir Halo",
+      "reason": "Near-duplicate choir pad rebuilt as a contrasting choir/synth hybrid"
+    },
+    {
+      "id": 338,
+      "before": "Northern Choir Halo",
+      "after": "Solar Reed Aurora",
+      "reason": "Second native similarity survey: correlated choir replaced by reed/bell architecture"
+    },
+    {
+      "id": 379,
+      "before": "Stellar Echo Keys",
+      "after": "Astral Celesta",
+      "reason": "Native near-duplicate review: independent instrument architecture"
+    },
+    {
+      "id": 385,
+      "before": "Music Liberator Keys",
+      "after": "Circuit Clavinet",
+      "reason": "Native near-duplicate review: independent instrument architecture"
+    },
+    {
+      "id": 398,
+      "before": "Digital Romance Keys",
+      "after": "Neon Tines",
+      "reason": "Native near-duplicate review: independent instrument architecture"
+    }
+  ],
+  "pads": [
+    {
+      "id": 18,
+      "before": [
+        0.44,
+        0.85,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 20,
+      "before": [
+        0.44,
+        0.85,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 28,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 37,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 42,
+      "before": [
+        0.32,
+        0.85,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 57,
+      "before": [
+        0.44,
+        0.85,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 61,
+      "before": [
+        0.44,
+        0.85,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 65,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 73,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 77,
+      "before": [
+        0.44,
+        0.85,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 81,
+      "before": [
+        0.32,
+        0.85,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 291,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 292,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 293,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 294,
+      "before": [
+        0.16,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 295,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 296,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 297,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 298,
+      "before": [
+        0.16,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 299,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 300,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 301,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 302,
+      "before": [
+        0.16,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 303,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 304,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 305,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 306,
+      "before": [
+        0.16,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 307,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 308,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 309,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 310,
+      "before": [
+        0.16,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 311,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 312,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 313,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 314,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 315,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 316,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 317,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 318,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 319,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 320,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 321,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 322,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 323,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 324,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 325,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 326,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 327,
+      "before": [
+        0.27,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 328,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.84,
+        0.68,
+        0
+      ]
+    },
+    {
+      "id": 329,
+      "before": [
+        0.68,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 330,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.66,
+        0.72,
+        0
+      ]
+    },
+    {
+      "id": 331,
+      "before": [
+        0.32,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 332,
+      "before": [
+        0.44,
+        0.83,
+        1
+      ],
+      "after": [
+        0.72,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": 333,
+      "before": [
+        0.48,
+        0.62,
+        0
+      ],
+      "after": [
+        0.48,
+        0.62,
+        0
+      ]
+    },
+    {
+      "id": 334,
+      "before": [
+        0.16,
+        0.83,
+        1
+      ],
+      "after": [
+        0.38,
+        0.58,
+        0
+      ]
+    },
+    {
+      "id": 335,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 336,
+      "before": [
+        0.46,
+        0.83,
+        1
+      ],
+      "after": [
+        0.55,
+        0.52,
+        0
+      ]
+    },
+    {
+      "id": 337,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 338,
+      "before": [
+        0.38,
+        0.5,
+        0
+      ],
+      "after": [
+        0.38,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 339,
+      "before": [
+        0.08,
+        0.5,
+        0
+      ],
+      "after": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": 340,
+      "before": [
+        0.001,
+        0.01448539840059184,
+        0
+      ],
+      "after": [
+        0.001,
+        0.01448539840059184,
+        0
+      ]
+    },
+    {
+      "id": 341,
+      "before": [
+        0.7391833206254413,
+        0.95,
+        0
+      ],
+      "after": [
+        0.7391833206254413,
+        0.75,
+        0
+      ]
+    },
+    {
+      "id": 342,
+      "before": [
+        0.95,
+        0.95,
+        0
+      ],
+      "after": [
+        0.95,
+        0.75,
+        0
+      ]
+    },
+    {
+      "id": 343,
+      "before": [
+        0.016610888972966687,
+        0.5364397281863387,
+        0
+      ],
+      "after": [
+        0.016610888972966687,
+        0.5364397281863387,
+        0
+      ]
+    },
+    {
+      "id": 344,
+      "before": [
+        0.037817939258585884,
+        0.3769969257221965,
+        0
+      ],
+      "after": [
+        0.037817939258585884,
+        0.3769969257221965,
+        0
+      ]
+    }
+  ],
+  "string_starts": [
+    {
+      "id": 61,
+      "source": 23,
+      "before": 0,
+      "after": 0.12
+    },
+    {
+      "id": 81,
+      "source": 24,
+      "before": 0,
+      "after": 0.09
+    },
+    {
+      "id": 218,
+      "source": 23,
+      "before": 0,
+      "after": 0.12
+    },
+    {
+      "id": 246,
+      "source": 23,
+      "before": 0,
+      "after": 0.12
+    },
+    {
+      "id": 394,
+      "source": 23,
+      "before": 0,
+      "after": 0.12
+    },
+    {
+      "id": 396,
+      "source": 25,
+      "before": 0,
+      "after": 0.015
+    }
+  ],
+  "translated_near_duplicates": [
+    {
+      "keep": 4,
+      "omit": 32,
+      "minimum_similarity": 0.9939362286225686
+    },
+    {
+      "keep": 6,
+      "omit": 71,
+      "minimum_similarity": 0.997936820360592
+    },
+    {
+      "keep": 27,
+      "omit": 80,
+      "minimum_similarity": 0.9923940207003248
+    }
+  ],
+  "owner_designs_kept": 77,
+  "fresh_saw_leads": 6,
+  "new_choir_stabs": 10,
+  "previous_choir_sources_remaining": 0,
+  "selected_recorded_instruments": [
+    "Refresh_Choir_01",
+    "Refresh_Choir_02",
+    "Refresh_Choir_03",
+    "Refresh_Choir_04",
+    "Refresh_Choir_05",
+    "Refresh_Choir_06",
+    "Refresh_Choir_07",
+    "Refresh_Choir_08",
+    "Refresh_Choir_09",
+    "Refresh_Choir_10",
+    "Refresh_Edge_01",
+    "Refresh_Edge_02",
+    "Refresh_Edge_03",
+    "Refresh_Edge_04",
+    "Refresh_Edge_05",
+    "Refresh_Edge_06",
+    "Refresh_Edge_08",
+    "Refresh_Edge_09",
+    "Refresh_Edge_10",
+    "Refresh_Edge_11",
+    "Refresh_Edge_14",
+    "Refresh_Edge_15",
+    "Refresh_Edge_17",
+    "Refresh_Edge_20",
+    "Refresh_Edge_22",
+    "Refresh_Edge_24",
+    "Refresh_Edge_25",
+    "Refresh_Edge_26",
+    "Refresh_Edge_27",
+    "Refresh_Edge_28",
+    "Refresh_Keys_01",
+    "Refresh_Keys_02",
+    "Refresh_Keys_03",
+    "Refresh_Keys_04",
+    "Refresh_Stack_01",
+    "Refresh_Stack_04",
+    "Refresh_Stack_05",
+    "Refresh_Stack_06",
+    "Refresh_Stack_08",
+    "Refresh_Stack_10",
+    "Refresh_Stack_11",
+    "Refresh_Stack_12",
+    "Refresh_Stack_13",
+    "Refresh_Stack_15",
+    "Refresh_Stack_16",
+    "Refresh_Stack_17",
+    "Refresh_Stack_18",
+    "Refresh_Stack_19",
+    "Refresh_Stack_20",
+    "Refresh_Stack_21",
+    "Refresh_Stack_23",
+    "Refresh_Stack_24",
+    "Refresh_Stack_25",
+    "Refresh_Stack_26",
+    "Refresh_Stack_27",
+    "Refresh_Stack_28",
+    "Refresh_Stack_29",
+    "Refresh_Stack_30",
+    "Refresh_Stack_31"
+  ]
+}

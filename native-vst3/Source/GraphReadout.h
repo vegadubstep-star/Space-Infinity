@@ -12,12 +12,12 @@ inline void levels(juce::Graphics& g,juce::Rectangle<float> r){
         g.drawText(juce::String(100-n*50)+"%",juce::Rectangle<float>(0,y-5,r.getX()-4,10),juce::Justification::centredRight);
         g.setColour(juce::Colour(0xff4c5a61));g.drawLine(r.getX()-3,y,r.getX(),y,.7f);g.setColour(juce::Colour(0xff909caa));}
 }
-inline void times(juce::Graphics& g,juce::Rectangle<float> r,double seconds){
+inline void times(juce::Graphics& g,juce::Rectangle<float> r,double seconds,double start=0){
     g.setFont(instrument::body(9));g.setColour(juce::Colour(0xff9ca8b7));const int divisions=r.getWidth()<210?2:4;
     const float width=r.getWidth()/divisions;
     for(int i=0;i<=divisions;++i){const float x=r.getX()+r.getWidth()*i/divisions;g.drawLine(x,r.getBottom(),x,r.getBottom()+2,.7f);
         auto label=juce::Rectangle<float>(x-width*.5f,r.getBottom()+3,width,10);if(i==0)label.setX(r.getX());if(i==divisions)label.setX(r.getRight()-width);
-        g.drawText(time(seconds*i/divisions,seconds),label,i==0?juce::Justification::centredLeft:i==divisions?juce::Justification::centredRight:juce::Justification::centred);}
+        g.drawText(time(start+seconds*i/divisions,seconds+start),label,i==0?juce::Justification::centredLeft:i==divisions?juce::Justification::centredRight:juce::Justification::centred);}
 }
 inline void badge(juce::Graphics& g,juce::Rectangle<float> plot,const juce::String& text){
     const float w=juce::jmin(plot.getWidth(),float(text.length())*5.1f+10);auto r=juce::Rectangle<float>(plot.getRight()-w,plot.getY()+2,w,14);

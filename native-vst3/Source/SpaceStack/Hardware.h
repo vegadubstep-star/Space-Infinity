@@ -87,6 +87,7 @@ struct Hardware:juce::LookAndFeel_V4{
  if(clipped){g.setColour(C(0x99ffbba9));g.fillRect(lamp.reduced(.7f,.9f));}
  }
  Hardware(){
+ setColour(juce::TooltipWindow::backgroundColourId,C(0xff151b22));setColour(juce::TooltipWindow::textColourId,C(0xffedf5ff));setColour(juce::TooltipWindow::outlineColourId,C(0xff73899c));
  for(int id:std::array<int,6>{int(juce::ComboBox::backgroundColourId),int(juce::TextButton::buttonColourId),int(juce::Slider::textBoxBackgroundColourId),int(juce::PopupMenu::backgroundColourId),int(juce::ComboBox::outlineColourId),int(juce::Slider::backgroundColourId)})setColour(id,C(0xff262529));
  setColour(juce::TextButton::buttonOnColourId,C(0xff983f32));setColour(juce::Slider::thumbColourId,C(0xffe6eef5));
  }

@@ -20,11 +20,15 @@ for row in recipes:
  if row['category']=='Arps':
   assert values['tranceArpEnabled']==1 and values.get('tranceArpCustom')==1
   phrase=tuple((values[f'stepPitch{i}'],values[f'stepOn{i}'],values[f'stepVelocity{i}']) for i in range(16));assert phrase not in phrases;phrases.add(phrase)
- if row.get('factory_map'):sample_maps+=1;assert row['factory_map']=='Nylon' and values['source']==3
+ if row.get('factory_map'):
+  sample_maps+=1;assert values['source']==3
+  if row['factory_map']!='Nylon':
+   assert row['factory_map'].startswith('Refresh_')
+   assert row['factory_map'] in {x['id'] for x in json.loads((root/'docs/preset-refresh/INSTRUMENTS.json').read_text())}
  for route in row['routes']:
   assert 0<=route['source']<=9 and route['target'] in INVENTORY
   if 3<=route['source']<=5:assert route['target'] not in ('gain','presetTrim','presetReferenceGain','ampSustain','osc1Gain','osc2Gain','sampleGain'),'Unintended amplitude LFO'
-assert sample_maps==4 and len(phrases)==15
+assert sum(r.get('factory_map')=='Nylon' for r in recipes)==4 and sample_maps>=4 and len(phrases)==15
 assert sum(r['category']=='Arps' and 'Makina' in r['tags'] for r in recipes)==10
 with zipfile.ZipFile(folder/'Infinity_Factory_400.zip') as bank:
  manifest=json.loads(bank.read('Bank.json'));assert len(manifest['presets'])==400
@@ -39,6 +43,6 @@ with zipfile.ZipFile(folder/'Infinity_Factory_400.zip') as bank:
   raw=bank.read(r['file']);assert hashlib.sha256(raw).hexdigest()==r['sha256'];magic,length=struct.unpack('<II',raw[:8]);assert magic==0x21324356
   assert raw==patch(recipes[int(r['id'][1:])-1],True),'Shipping state differs from its authored recipe'
   xml=ET.fromstring(raw[8:8+length]);assert xml.tag=='PARAMETERS' and xml.get('presetDisplayName')==r['name']
-  assert manifest['minimum_version']=='0.9.10' and xml.get('soundQualityRevision')=='1'
+  assert manifest['minimum_version']=='0.9.12' and xml.get('soundQualityRevision')=='1'
   assert history[r['id']] in r.get('previous_sha256s',[]),'Released factory fingerprint missing'
 print('Factory 400: counts, categories, names, parameter ranges, unique states/phrases, automatic assets, LFO amplitude safeguards and ZIP hashes passed.')

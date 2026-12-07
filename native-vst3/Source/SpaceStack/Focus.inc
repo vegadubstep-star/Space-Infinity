@@ -64,10 +64,10 @@ void paintTime(Graphics& g){
  g.setColour(Colours::white);g.drawText(d< -90?"--":String(d,1)+" dB",x+281,y-10,78,20,Justification::centredRight);}return;}
  g.setColour(Colour(0xff24282d));for(int i=0;i<=6;i++)g.drawVerticalLine(41+39*i,62,194);
  if(k==9){
- double ms[2];for(int c=0;c<2;c++)ms[c]=v[4+c]?60000*beats(int(v[4+c]))/std::max(1.f,m.tempo.load()):v[2+c];
- double span=4.2*std::max(ms[0],ms[1]);
+ double ms[2]{echoMs(0),echoMs(1)};
+ double span=echoSpan();
  for(int c=0;c<2;c++){int y=113+c*74;g.setColour(c?teal:accent);g.drawText(String(c?"R   ":"L   ")+String(ms[c],1)+" ms",39,y-62,220,20,Justification::centredLeft);
- double t=0,a=1;for(int i=0;i<32&&a>.012;i++){t+=ms[v[7]?(c+i)%2:c];if(t>span)break;float px=41+234*t/span;g.fillRoundedRectangle(px-1,y-36*a,2,36*a,1);g.fillEllipse(px-3,y-36*a-3,6,6);a*=v[6]*.01;}}
+ double a=1;for(int i=0;i<32&&a>.012;i++){auto point=echoPoint(c,i+1);if(point.x>275)break;g.fillRoundedRectangle(point.x-1,point.y,2,float(y)-point.y,1);float radius=i?3.f:4.f;g.fillEllipse(point.x-radius,point.y-radius,2*radius,2*radius);a*=std::pow(v[6]*.01,v[7]?2:1);}}
  g.setColour(Colours::lightgrey);g.drawText(String(v[7]?"Ping pong":"Stereo")+"     /     "+String(span*.001,2)+" s",39,201,240,22,Justification::centredLeft);
  }else{
  double pre=v[3]*.001,decay=v[4];Path curve;curve.startNewSubPath(41,192);

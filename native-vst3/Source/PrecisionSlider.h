@@ -1,5 +1,6 @@
 #pragma once
 #include "ControlResponse.h"
+#include "ModulationPrecision.h"
 
 // UI-only precision: physical host values and automation ranges stay intact.
 class PrecisionSlider:public juce::Slider {
@@ -18,17 +19,18 @@ class PrecisionSlider:public juce::Slider {
     }
     void finishGesture(){if(relative&&startEvent){const auto event=*startEvent;event.source.enableUnboundedMouseMovement(false);mouseUp(event);}}
 public:
-    PrecisionSlider(){setWantsKeyboardFocus(true);setScrollWheelEnabled(true);setSliderSnapsToMousePosition(false);setRotaryParameters(juce::MathConstants<float>::pi*1.25f,juce::MathConstants<float>::pi*2.75f,true);}
+    PrecisionSlider(){setWantsKeyboardFocus(true);setMouseClickGrabsKeyboardFocus(false);setScrollWheelEnabled(true);setSliderSnapsToMousePosition(false);setRotaryParameters(juce::MathConstants<float>::pi*1.25f,juce::MathConstants<float>::pi*2.75f,true);}
     void setControlProfile(const juce::String& id,const juce::String& label={}) {
         controlId=id;controlLabel=label;cached=false;wheelCarry=0;setTitle(label);setDescription("Enter: exact value. Arrows: adjust. Shift: fine adjustment. Ctrl/Cmd-C/V: copy/paste. Delete: reset. Escape: cancel drag.");
         getProperties().set("controlProfileId",id);getProperties().set("controlProfileLabel",label);
     }
+    void setModulationAmountPrecision(const juce::String& destination){getProperties().set("modulationAmountTarget",destination);}
     controlresponse::Profile responseProfile()const {
         if(!cached||cachedMin!=getMinimum()||cachedMax!=getMaximum()||cachedInterval!=getInterval()){
             cachedMin=getMinimum();cachedMax=getMaximum();cachedInterval=getInterval();
             cachedProfile=controlresponse::profile(controlId,controlLabel,cachedMin,cachedMax,cachedInterval>=1);cached=true;
         }
-        return cachedProfile;
+        auto result=cachedProfile;if(getProperties().contains("modulationAmountTarget")){result.curve=controlresponse::Curve::bipolar;result.pixels=modulationui::pixels(getProperties()["modulationAmountTarget"].toString());}return result;
     }
     void setSliderStyle(SliderStyle style){juce::Slider::setSliderStyle(style==RotaryHorizontalVerticalDrag?RotaryVerticalDrag:style);}
     double valueToProportionOfLength(double value)override {if(controlId.isEmpty()||controlId=="pitchBend")return juce::Slider::valueToProportionOfLength(value);return controlresponse::toPosition(responseProfile(),value,getMinimum(),interactionMaximum());}
@@ -91,7 +93,7 @@ public:
         if(getValue()!=lastApplied)position=valueToProportionOfLength(getValue()); // rebase a host edit during a gesture
         const auto current=e.eventComponent->localPointToGlobal(e.position);const bool horizontal=!isRotary()&&getSliderStyle()==LinearHorizontal;
         const double delta=horizontal?current.x-lastScreen.x:lastScreen.y-current.y;lastScreen=current;
-        const auto p=responseProfile();position=juce::jlimit(0.0,1.0,position+delta/(p.pixels*(e.mods.isShiftDown()?10:1)));
+        const auto p=responseProfile();position=juce::jlimit(0.0,1.0,position+delta*(getProperties().contains("modulationAmountTarget")?modulationui::lowAmountScale(getProperties()["modulationAmountTarget"].toString(),float(getValue())):1.f)/(p.pixels*(e.mods.isShiftDown()?10:1)));
         double value=proportionOfLengthToValue(position);
         if(p.pan&&!e.mods.isShiftDown()&&std::abs(value-(getMinimum()+getMaximum())*.5)<.0075*(getMaximum()-getMinimum()))value=(getMinimum()+getMaximum())*.5;
         setValue(value,juce::sendNotificationSync);lastApplied=getValue();

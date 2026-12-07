@@ -8,6 +8,7 @@
 #include "LogoArtwork.h"
 #include "SampleAssistPanel.h"
 #include "ModulationInspector.h"
+#include "KeyboardFocusPolicy.h"
 #include <array>
 #include <cmath>
 #include <complex>
@@ -60,10 +61,9 @@ public:
     }
     void mouseDrag(const juce::MouseEvent& event) override {
         if(!dragging)return;
-        const float sensitivity=event.mods.isShiftDown()?450.0f:140.0f;
-        const float value=juce::jlimit(-1.0f,1.0f,initial-float(event.getDistanceFromDragStartY())/sensitivity);
+        const float value=juce::jlimit(-1.0f,1.0f,initial+modulationui::delta(-float(event.getDistanceFromDragStartY()),getName(),event.mods.isShiftDown(),initial));
         dragging->setValueNotifyingHost(dragging->convertTo0to1(value));
-        setTooltip("Modulation depth "+juce::String(value*100.0f,0)+"%");
+        setTooltip("Modulation depth "+juce::String(value*100.0f,2)+"%");
         changed();
     }
     void mouseUp(const juce::MouseEvent&) override {
@@ -128,12 +128,13 @@ public:
             bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(processor.state,"eqMode"+juce::String(band),modes[size_t(band)]));
             bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(processor.state,"eqSlope"+juce::String(band),slopes[size_t(band)]));
         }
+        for(int side=0;side<2;++side){auto& button=cuts[size_t(side)];addAndMakeVisible(button);button.setButtonText(side?"HIGH CUT":"BASS CUT");button.setName(side?"EQ high cut":"EQ bass cut");button.setTooltip("Steep 48 dB/oct cut. Click to enable, then adjust its outer-band cutoff frequency. Click again to return the band to flat.");button.onClick=[this,side]{const int band=side?6:0,mode=side?3:4;const bool was=int(processor.state.getRawParameterValue("eqMode"+juce::String(band))->load())==mode;const auto change=[&](const juce::String& id,float v){auto* p=processor.state.getParameter(id);p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(v));p->endChangeGesture();};change("eqMode"+juce::String(band),was?0.f:float(mode));for(auto entry:{std::pair<const char*,float>{"Gain",0},{"Q",.70710678f}}){auto* p=parameter(band,entry.first);p->beginChangeGesture();set(band,entry.first,entry.second);p->endChangeGesture();}if(!was){change("eqSlope"+juce::String(band),3);auto* p=parameter(band,"Frequency");p->beginChangeGesture();set(band,"Frequency",side?16000.f:80.f);p->endChangeGesture();change("eqEnabled",1);}bandPicker.setSelectedId(band+1,juce::sendNotificationSync);refreshCuts();repaint();};}
         bandPicker.addItemList({"Band 1","Band 2","Band 3","Band 4","Band 5","Band 6","Band 7"},1);bandPicker.setSelectedId(1);bandPicker.onChange=[this]{bindBand(bandPicker.getSelectedId()-1);};addAndMakeVisible(bandPicker);
         for(auto& slider:bandValues){slider.setSliderStyle(juce::Slider::LinearHorizontal);slider.setTextBoxStyle(juce::Slider::TextBoxRight,false,66,22);addAndMakeVisible(slider);}bindBand(0);
         setSize(760,440);
         startTimerHz(24);
     }
-    void resized() override {power.setBounds(12,4,120,24);bandPicker.setBounds(12,getHeight()-30,85,24);const int controlWidth=(getWidth()-112)/3;for(int i=0;i<3;++i)bandValues[size_t(i)].setBounds(105+i*controlWidth,getHeight()-30,controlWidth-5,24);const int width=(getWidth()-24)/7;
+    void resized() override {power.setBounds(12,4,120,24);cuts[0].setBounds(150,4,105,24);cuts[1].setBounds(263,4,105,24);bandPicker.setBounds(12,getHeight()-30,85,24);const int controlWidth=(getWidth()-112)/3;for(int i=0;i<3;++i)bandValues[size_t(i)].setBounds(105+i*controlWidth,getHeight()-30,controlWidth-5,24);const int width=(getWidth()-24)/7;
         for(int i=0;i<7;++i){modes[size_t(i)].setBounds(12+i*width,getHeight()-91,width-4,23);slopes[size_t(i)].setBounds(12+i*width,getHeight()-63,width-4,23);}}
 
     void paint(juce::Graphics& g) override{
@@ -207,14 +208,15 @@ public:
     }
 private:
     SpaceInfinityProcessor& processor;
-    juce::ToggleButton power{"EQ enabled"};
+    juce::ToggleButton power{"EQ enabled"};std::array<juce::TextButton,2> cuts;
+    void refreshCuts(){for(int side=0;side<2;++side)cuts[size_t(side)].setToggleState(int(processor.state.getRawParameterValue("eqMode"+juce::String(side?6:0))->load())==(side?3:4),juce::dontSendNotification);}
     juce::AudioProcessorValueTreeState::ButtonAttachment enabled;
     std::array<juce::ComboBox,7> modes,slopes;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment>> bindings;
     juce::ComboBox bandPicker;std::array<ModSlider,3> bandValues;std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,3> bandBindings;
     void bindBand(int band){if(band<0||band>6)return;const char* fields[]{"Frequency","Gain","Q"};for(int i=0;i<3;++i){auto& slider=bandValues[size_t(i)];bandBindings[size_t(i)].reset();const auto id=processor.eqId(band,fields[i]);slider.initialiseModulation(processor,id);slider.setName("EQ "+juce::String(band+1)+" "+fields[i]);bandBindings[size_t(i)]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,slider);slider.setDoubleClickReturnValue(true,processor.state.getParameter(id)->convertFrom0to1(processor.state.getParameter(id)->getDefaultValue()));slider.textFromValueFunction=[i](double v){return juce::String(v,i==0?0:2)+(i==0?" Hz":i==1?" dB":" Q");};slider.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue();};slider.updateText();}}
     int selected=-1;
-    void timerCallback() override {repaint();}
+    void timerCallback() override {refreshCuts();repaint();}
     juce::Rectangle<float> graph() const {return getLocalBounds().toFloat().reduced(12).withTrimmedTop(23).withTrimmedBottom(107);}
     juce::RangedAudioParameter* parameter(int band,const char* field) const {return processor.state.getParameter(processor.eqId(band,field));}
     float value(int band,const char* field) const {auto* p=parameter(band,field);return p->convertFrom0to1(p->getValue());}
@@ -613,7 +615,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         rackPower[row]=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(
             processor.state,effectEnableIds[row],rackEnabled[row]);
     }
-    eqButton.setButtonText("PRESET 7-BAND EQ");
+    eqButton.setButtonText("7-BAND EQ");
     for(auto* child:getChildren())
         if(child->isVisible()&&child!=&title&&child!=&subtitle&&child!=&presets
            &&child!=&previousPreset&&child!=&nextPreset&&child!=&bankButton&&child!=&noiseType&&child!=&noiseMode&&child!=&noiseLevel&&child!=&noiseHeader&&child!=&noiseLevelLabel)mainControls.push_back(child);
@@ -654,7 +656,11 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     sampleDisplay=std::make_unique<SamplerDisplay>(processor,false);addAndMakeVisible(*sampleDisplay);
     liveDisplay=std::make_unique<SamplerDisplay>(processor,true);addAndMakeVisible(*liveDisplay);
     title.setVisible(false);subtitle.setVisible(false);
-    for(auto* button:{&fitButton,&inspectButton,&compareButton,&keepCompareButton,&sampleAssistButton})addAndMakeVisible(*button);
+    for(auto* button:{&fitButton,&inspectButton,&helpButton,&compareButton,&keepCompareButton,&sampleAssistButton})addAndMakeVisible(*button);
+    const auto preference=processor.presetBank().folder().getChildFile("interface-preferences.xml");
+    const auto preferences=juce::XmlDocument::parse(preference);const bool hints=preferences?preferences->getBoolAttribute("helpHints",true):true;
+    getProperties().set("infinityHelpHintsEnabled",hints);helpButton.setName("Show help hints");helpButton.setClickingTogglesState(true);helpButton.setToggleState(hints,juce::dontSendNotification);helpButton.setButtonText(hints?"HELP ON":"HELP OFF");helpButton.setTooltip("Show or hide help hints throughout the synth and effects rack.");
+    helpButton.onClick=[this,preference]{const bool enabled=helpButton.getToggleState();getProperties().set("infinityHelpHintsEnabled",enabled);helpButton.setButtonText(enabled?"HELP ON":"HELP OFF");controlTips.hideTip();auto xml=juce::XmlDocument::parse(preference);if(!xml||!xml->hasTagName("INFINITY_INTERFACE_PREFERENCES"))xml=std::make_unique<juce::XmlElement>("INFINITY_INTERFACE_PREFERENCES");xml->setAttribute("helpHints",enabled);if(preference.getParentDirectory().createDirectory().wasOk())xml->writeTo(preference);};
     fitButton.setName("Fit interface to screen");fitButton.setTooltip("Fit the complete interface to this display's usable area.");fitButton.onClick=[this]{fitToScreen();};
     inspectButton.setName("Inspect selected parameter modulation");inspectButton.setTooltip("Click a knob, then MOD to inspect its sources, signed amounts and bypass controls.");inspectButton.onClick=[this]{auto id=getTopLevelComponent()->getProperties()["inspectedParameter"].toString();if(!processor.state.getParameter(id))id="cutoff";openPopup(std::make_unique<ModulationInspector>(processor,id),inspectButton.getBounds());};
     sampleAssistButton.setName("Open Sampler Assist");sampleAssistButton.onClick=[this]{openPopup(std::make_unique<SampleAssistPanel>(processor),sampleAssistButton.getBounds());};
@@ -674,10 +680,13 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     // Text boxes are constructed before their sliders acquire this parent.
     // Refresh cached child artwork once the complete control tree is attached.
     sendLookAndFeelChange();
+    setWantsKeyboardFocus(false);
+    keyboardFocusPolicy=std::make_unique<KeyboardFocusPolicy>(*this);
     startTimerHz(30);
 }
 SpaceInfinityEditor::~SpaceInfinityEditor(){
     stopTimer();
+    keyboardFocusPolicy.reset();
     for(auto& binding:octaveBindings)binding.reset();
     closePopup();
     for(size_t point=0;point<motionGestures.size();++point)
@@ -692,9 +701,10 @@ SpaceInfinityEditor::~SpaceInfinityEditor(){
 }
 void SpaceInfinityEditor::openPopup(std::unique_ptr<juce::Component> content,juce::Rectangle<int> target,bool physical){
     closePopup();
-    popupContent=std::move(content);
+    const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
+    popupContent=std::make_unique<PopupSurface>(std::move(content),getWidth()-64,getHeight()-64,[safe]{if(safe)safe->closePopup();});
     popup=std::make_unique<juce::CallOutBox>(*popupContent,physical?target:target.toFloat().transformedBy(interfaceTransform()).toNearestInt(),this);
-    popup->enterModalState(true,nullptr,false);
+    popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);
     refreshModulationIndicators();
 }
 void SpaceInfinityEditor::dismissPopupsFor(juce::Component* keep){
@@ -1436,6 +1446,7 @@ void SpaceInfinityEditor::resized(){
     stereoOutputMeter.setBounds(w-276,85,246,30);
     if(workbench)updateSourceControls();
     fitButton.setBounds(408,86,48,25);inspectButton.setBounds(355,86,48,25);
+    helpButton.setBounds(461,86,78,25);
     compareButton.setBounds(w-264,52,100,23);keepCompareButton.setBounds(w-158,52,55,23);
     sampleAssistButton.setBounds(layout.oscillators[0].getX()+8,layout.oscillators[0].getY()+8,54,20);sampleAssistButton.setVisible(!fxPage&&processor.state.getRawParameterValue("source")->load()>0);
     refreshModulationIndicators();

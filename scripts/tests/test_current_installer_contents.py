@@ -103,7 +103,8 @@ def verify_factory400(archive,version,prefix,folder):
             if tuple(map(int,version.split('.'))) >= (0,9,11):
                 assert 'SpaceInfinityPresetFxRack' in native
                 assert f'UPDATE_{version.replace(".","")}.md' in m['files']
-            assert catalog['sound_quality_revision']==1 and catalog['minimum_version']=='0.9.10'
+            required_bank_version='0.9.12' if tuple(map(int,version.split('.'))) >= (0,9,12) else '0.9.10'
+            assert catalog['sound_quality_revision']==1 and catalog['minimum_version']==required_bank_version
             assert 'SpaceInfinitySampleFidelityCore' in native and 'SpaceInfinityAnalogueResponseCore' in native
             assert doc('audit/SOUND_REFINEMENT_WINDOWS_VALIDATION.json')['status']=='passed'
         assert catalog['makina_arps']==10 and catalog['trance_arps']==5

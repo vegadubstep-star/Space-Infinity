@@ -185,7 +185,7 @@ struct Face:Component,Timer,SettableTooltipClient{
  double y=100*clip(double(graph.getBottom()-6-e.y)/(graph.getHeight()-12));
  if(last>=0&&last!=j)for(int i=std::min(j,last)+1;i<std::max(j,last);i++)one(10+i,lastY+(y-lastY)*(i-last)/(j-last));
  one(10+j,y);last=j;lastY=y;}
- void mouseDown(const MouseEvent& e)override{if(beginPlot(e.getPosition(),e.mods.isPopupMenu()))return;
+ void mouseDown(const MouseEvent& e)override{if(beginTimeTap(e))return;if(beginPlot(e.getPosition(),e.mods.isPopupMenu()))return;
  if(e.mods.isPopupMenu()){
   if(k==3&&shaper.contains(e.getPosition())){
    if(edit<0)resetMenu(*this,{param(7)});
@@ -215,7 +215,7 @@ struct Face:Component,Timer,SettableTooltipClient{
  int n=10+edit*33,j=(v[2]==11?16:0)+roundToInt((v[2]==11?16:32)*clip((e.x-shaper.getX())/172.));double y=clip((shaper.getCentreY()-e.y)/60.,-1,1);if(v[2]==11)y=(y+1)*.5;
  if(last>=0&&j!=last)for(int i=std::min(j,last)+1;i<std::max(j,last);i++)one(n+i,lastY+(y-lastY)*(i-last)/(j-last));
  one(n+j,y);lastY=y;last=j;}
- void mouseDrag(const MouseEvent& e)override{if(plotGesture){adjustPlot(e.getDistanceFromDragStartX(),e.getDistanceFromDragStartY(),e.mods.isShiftDown());return;}if(k==14&&last>=0){gateDraw(e);return;}
+ void mouseDrag(const MouseEvent& e)override{if(timeChannel>=0){dragTimeTap(e);return;}if(plotGesture){adjustPlot(e.getDistanceFromDragStartX(),e.getDistanceFromDragStartY(),e.mods.isShiftDown());return;}if(k==14&&last>=0){gateDraw(e);return;}
  if(k==3&&edit>=0&&last>=0){drawPoint(e);return;}if(drag<0)return;
  if(k==3&&drag==7){set(7,clip(param(7)->getValue()-float(e.y-lastY)*.006)*100);lastY=e.y;return;}
  if(k==6&&second==drag+4){

@@ -1,10 +1,11 @@
 #pragma once
 #include <JuceHeader.h>
+#include <limits>
 #include "TranceArpPatterns.h"
 
 namespace infinity::trancearp {
-struct Phrase {std::array<int,16> notes{};std::array<float,16> velocity{};};
-inline Phrase original(int preset){const auto& p=patterns[size_t(juce::jlimit(0,99,preset))];return {p.notes,p.velocity};}
+struct Phrase {std::array<int,16> notes{};std::array<float,16> velocity{},gates{};};
+inline Phrase original(int preset){const auto& p=patterns[size_t(juce::jlimit(0,99,preset))];return {p.notes,p.velocity,p.gates};}
 inline uint32_t hash(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^(x>>16);}
 // Anchors remain stable; other notes move within the source phrase's scale.
 inline Phrase variation(Phrase input,int preset,uint32_t seed,float amount){
@@ -23,7 +24,7 @@ struct Clock {bool known=false,playing=false;double ppq=0,bpm=120;};
 class Engine {
 public:
     std::atomic<int> displayStep{-1},displayRoot{60};
-    void reset(){displayStep.store(-1,std::memory_order_relaxed);displayRoot.store(60,std::memory_order_relaxed);held={};physical={};pedal={};dirty=true;activeNote=-1;running=false;previousEnabled=false;previousLatch=false;timeline=0;counter=0;previousClock={};haveClock=false;expectedPpq=0;lastOctaves=0;priorRate=-1;priorHost=false;priorSwing=-1;}
+    void reset(){displayStep.store(-1,std::memory_order_relaxed);displayRoot.store(60,std::memory_order_relaxed);held={};physical={};pedal={};dirty=true;pending={};nextOff=std::numeric_limits<int64_t>::max();running=false;previousEnabled=false;previousLatch=false;timeline=0;counter=0;previousClock={};haveClock=false;expectedPpq=0;lastOctaves=0;priorRate=-1;priorHost=false;priorSwing=-1;}
     void process(const juce::MidiBuffer& input,juce::MidiBuffer& output,int samples,double sr,const Settings& incoming,Clock clock){
         output.clear();if(samples<=0)return;Settings cfg=incoming;cfg.length=juce::jlimit(1,16,cfg.length);cfg.octaves=juce::jlimit(1,4,cfg.octaves);cfg.preset=juce::jlimit(0,99,cfg.preset);cfg.swing=juce::jlimit(0.f,.5f,cfg.swing);cfg.gate=juce::jlimit(.05f,.95f,cfg.gate);
         if(!cfg.custom)cfg.phrase=original(cfg.preset);
@@ -45,7 +46,7 @@ public:
         for(int sample=0;sample<samples;++sample){const int64_t now=timeline+sample;
             while(next!=input.end()&&(*next).samplePosition<=sample){const auto message=(*next).getMessage();++next;
                 if(message.isNoteOnOrOff()||message.isSustainPedalOn()||message.isSustainPedalOff())track(message,cfg.latch);
-                else if(message.isAllNotesOff()||message.isAllSoundOff()||(message.isController()&&message.getControllerNumber()==121)){clearChannel(message.getChannel());if(activeChannel==message.getChannel())stop(output,sample);output.addEvent(message,sample);}
+                else if(message.isAllNotesOff()||message.isAllSoundOff()||(message.isController()&&message.getControllerNumber()==121)){clearChannel(message.getChannel());stop(output,sample,message.getChannel());output.addEvent(message,sample);}
                 else output.addEvent(message,sample);
             }
             if(dirty)rebuild(cfg.octaves);
@@ -53,17 +54,25 @@ public:
             displayRoot.store(tones[0].note,std::memory_order_relaxed);
             const double beat=clock.ppq+sample*beatsPerSample;
             if(!running){counter=0;running=true;nextSample=double(now);if(host)align(beat,division,cfg.swing);}
-            if(activeNote>=0&&now>=offAt)stop(output,sample);
+            if(now>=nextOff){for(auto& note:pending)if(note.note>=0&&now>=note.off){output.addEvent(juce::MidiMessage::noteOff(note.channel,note.note),sample);note.note=-1;}updateNextOff();}
             const bool due=host?beat+1.e-11>=nextBeat:double(now)+1.e-9>=nextSample;
             if(!due)continue;
             const int64_t tick=counter++;const int baseStep=int(tick%cfg.length);const int cycle=int(tick/cfg.length);
             int step=baseStep;if(cfg.order==1)step=cfg.length-1-step;else if(cfg.order==2&&(cycle&1))step=cfg.length-1-step;else if(cfg.order==3)step=int(hash(cfg.seed+uint32_t(tick))%uint32_t(cfg.length));
             const double interval=division*((tick&1)?1-cfg.swing:1+cfg.swing),duration=interval/beatsPerSample;
             displayStep.store(step,std::memory_order_relaxed);
-            if(cfg.phrase.velocity[size_t(step)]>0){stop(output,sample);const auto& root=tones[0];int note=juce::jlimit(0,127,root.note+cfg.phrase.notes[size_t(step)]+12*(cycle%cfg.octaves));Tone chosen=root;
+            if(cfg.phrase.velocity[size_t(step)]>0){const auto& root=tones[0];int note=juce::jlimit(0,127,root.note+cfg.phrase.notes[size_t(step)]+12*(cycle%cfg.octaves));Tone chosen=root;
                 if(cfg.chord){int best=0,distance=1000;for(int n=0;n<count;++n){const int d=std::abs(tones[size_t(n)].note-note);if(d<distance){best=n;distance=d;}}chosen=tones[size_t(best)];note=chosen.note;}
-                const float velocity=juce::jlimit(1.f/127,1.f,chosen.velocity*cfg.phrase.velocity[size_t(step)]);activeNote=note;activeChannel=chosen.channel;output.addEvent(juce::MidiMessage::noteOn(activeChannel,note,velocity),sample);
-                offAt=now+juce::jmax<int64_t>(1,int64_t(std::llround(duration*cfg.gate*patterns[size_t(cfg.preset)].gates[size_t(step)])));
+                const float velocity=juce::jlimit(1.f/127,1.f,chosen.velocity*cfg.phrase.velocity[size_t(step)]);
+                // Lengths can overlap different pitches for legato. Retrigger
+                // an identical pitch cleanly so no later off kills its new note.
+                for(auto& old:pending)if(old.note==note&&old.channel==chosen.channel){output.addEvent(juce::MidiMessage::noteOff(old.channel,old.note),sample);old.note=-1;}
+                auto* slot=&pending[0];for(auto& candidate:pending)if(candidate.note<0){slot=&candidate;break;}else if(candidate.off<slot->off)slot=&candidate;
+                if(slot->note>=0)output.addEvent(juce::MidiMessage::noteOff(slot->channel,slot->note),sample);
+                const float factor=cfg.phrase.gates[size_t(step)]>0?cfg.phrase.gates[size_t(step)]:patterns[size_t(cfg.preset)].gates[size_t(step)];
+                const float bounded=std::isfinite(factor)?juce::jlimit(.01f,32.f,factor):1.f;
+                *slot={note,chosen.channel,now+juce::jmax<int64_t>(1,int64_t(std::llround(duration*cfg.gate*bounded)))};updateNextOff();
+                output.addEvent(juce::MidiMessage::noteOn(chosen.channel,note,velocity),sample);
             }
             if(host){nextBeat+=interval;}else nextSample+=duration;
         }
@@ -73,9 +82,11 @@ private:
     struct Tone {int note=0,channel=1;float velocity=0;};
     std::array<float,2048> held{};std::array<bool,2048> physical{};std::array<bool,16> pedal{};std::array<Tone,8192> tones{};int count=0,lastOctaves=0;
     int priorRate=-1;bool priorHost=false;float priorSwing=-1;
-    bool dirty=true,running=false,previousEnabled=false,previousLatch=false,haveClock=false;int activeNote=-1,activeChannel=1;
-    int64_t timeline=0,counter=0,offAt=0;double nextSample=0,nextBeat=0,expectedPpq=0;Clock previousClock;
-    void stop(juce::MidiBuffer& output,int sample){if(activeNote>=0)output.addEvent(juce::MidiMessage::noteOff(activeChannel,activeNote),sample);activeNote=-1;}
+    bool dirty=true,running=false,previousEnabled=false,previousLatch=false,haveClock=false;
+    struct Pending {int note=-1,channel=1;int64_t off=0;};std::array<Pending,64> pending{};
+    int64_t timeline=0,counter=0,nextOff=std::numeric_limits<int64_t>::max();double nextSample=0,nextBeat=0,expectedPpq=0;Clock previousClock;
+    void updateNextOff(){nextOff=std::numeric_limits<int64_t>::max();for(const auto& note:pending)if(note.note>=0)nextOff=std::min(nextOff,note.off);}
+    void stop(juce::MidiBuffer& output,int sample,int channel=0){if(nextOff==std::numeric_limits<int64_t>::max())return;for(auto& note:pending)if(note.note>=0&&(channel==0||note.channel==channel)){output.addEvent(juce::MidiMessage::noteOff(note.channel,note.note),sample);note.note=-1;}updateNextOff();}
     void finishClock(Clock c,double step,int samples,const Settings& s){previousClock=c;expectedPpq=c.ppq+step*samples;haveClock=true;previousEnabled=s.enabled;previousLatch=s.latch;}
     void align(double beat,double division,float swing){const double pair=std::floor(beat/(2*division)),even=pair*2*division,odd=even+division*(1+swing);
         if(beat<=even+1.e-11){nextBeat=even;counter=int64_t(pair)*2;}else if(beat<=odd+1.e-11){nextBeat=odd;counter=int64_t(pair)*2+1;}else{nextBeat=even+division*2;counter=int64_t(pair)*2+2;}

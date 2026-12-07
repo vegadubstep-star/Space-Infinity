@@ -1,10 +1,20 @@
 #include "../Source/AnalogueResponse.h"
+#include "../Source/SaturationLevelMatch.h"
 #include "../Source/AnalogueCircuit.h"
 #include "../Source/CharacterFilters.h"
 #include <iostream>
 #include <stdexcept>
 namespace {void need(bool yes,const char* message){if(!yes)throw std::runtime_error(message);}}
 int main(){try{
+ // Compare the cached envelope shape against the independent analytic formula
+ // while automating curves, including the linear zero-denominator crossing.
+ for(float start:{-1.f,-.500001f,-.5f,-.499999f,0.f,.8f,1.f}){
+  AnalogueEnvelope envelope;
+  for(int n=0;n<10000;++n){const float curve=n%137==0?start+float(n%11)*.003f:start;const double t=double(n%1001)/1000;
+   const double k=4+8*curve;const float reference=std::abs(k)<.00001?float(t):float(-std::expm1(-k*t)/(-std::expm1(-k)));
+   need(envelope.cachedCharge(t,curve)==reference,"cached envelope curve changes the sound or misses automation");
+  }
+ }
  infinity::MusicalDrive drive;
  for(float value:{-2.f,-.9f,-.1f,0.f,.1f,.9f,2.f})need(drive.process(value)==value,"drive bypass is not exact");
  for(int step=0;step<=1000;++step){drive.configure(step/1000.f);float previous=-2;
@@ -12,6 +22,14 @@ int main(){try{
  }
  drive.configure(.1f);const float low=drive.process(.001f)/.001f;need(low>1&&low<1.3,"low drive travel is too strong");drive.configure(1);need(drive.process(.001f)/.001f>9.9,"full drive lost its useful range");
  drive.configure(.5f,18);const auto lowerRange=drive.process(.1f);drive.configure(.5f,24);need(drive.process(.1f)>lowerRange,"drive range cache is stale");
+ // Main saturation adds harmonics while measured settled loudness remains
+ // close to its dry reference, across signal levels and sample rates.
+ for(double rate:{44100.,48000.,96000.,192000.})for(float amplitude:{.005f,.03f,.12f,.4f,.8f})for(float amount:{0.f,.1f,.35f,.7f,1.f}){
+  infinity::MusicalDrive colour;colour.configure(amount);infinity::SaturationLevelMatch match;match.prepare(rate);double dryPower=0,wetPower=0,thirdReal=0,thirdImag=0;
+  for(int n=0;n<int(rate*.5);++n){float x=amplitude*std::sin(float(n*2*3.141592653589793*220/rate));const float lower=1/(1-colour.wet+colour.wet*colour.gain*colour.normalisation);auto y=match.process(x,-.7f*x,colour.process(x),colour.process(-.7f*x),lower,amount>0);need(std::isfinite(y[0])&&std::abs(y[0])<=1.00001,"saturation matcher clips");if(amount==0)need(y[0]==x&&y[1]==-.7f*x,"matched saturation bypass differs");if(n>int(rate*.2)){dryPower+=.745*double(x)*x;wetPower+=.5*(double(y[0])*y[0]+double(y[1])*y[1]);thirdReal+=y[0]*std::cos(n*2*3.141592653589793*660/rate);thirdImag+=y[0]*std::sin(n*2*3.141592653589793*660/rate);}}
+  double ratio=std::sqrt(wetPower/dryPower);need(ratio>.88&&ratio<1.12,"saturation changes settled loudness by more than 1 dB");if(amount==1&&amplitude==.4f)need(std::hypot(thirdReal,thirdImag)/(rate*.3)>.008,"matching removed saturation harmonics");
+ }
+ std::cout<<"Saturation level matching: 100 stereo rate/amplitude/drive cases, exact bypass and retained harmonics passed\n";
  // Independently measure the nonlinear circuits at a small-signal input.
  for(double sr:{48000.,192000.})for(int mode:{5,6})for(float resonance:{0.f,.5f,.9f})for(float retention:{.25f,.4f}){
   AnalogueLadder ladder;AcidResonantFilter acid;infinity::CharacterFilter::Settings s{mode,1000,resonance,0,0,sr,retention};

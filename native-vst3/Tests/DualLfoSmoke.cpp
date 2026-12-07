@@ -13,6 +13,19 @@ double sound(float level){auto p=std::make_unique<SpaceInfinityProcessor>();p->l
 }
 struct LfoTestPlayhead:juce::AudioPlayHead {double bpm=120;juce::Optional<PositionInfo> getPosition()const override {PositionInfo info;info.setTimeInSeconds(.25);info.setPpqPosition(.5);info.setBpm(bpm);info.setIsPlaying(true);return info;}};
 int runDualLfoSmoke(){try {
+    // With simultaneous notes, mono and per-voice retrigger oscillators have
+    // the same trajectory. Compare every output float to exercise the shared
+    // routing fast path against the per-voice path, including summation order.
+    const auto routed=[](bool mono){
+        auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(0);
+        for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","gateEnabled","pumpEnabled","eqEnabled","convolverEnabled","analogueLabEnabled","analogueUpgrade","analogueCharacter","soundLife","noiseLevel","subEnabled","osc2Enabled","osc1Rand"})set(*p,id,0);
+        set(*p,"gain",.12f);set(*p,"cutoff",1300);set(*p,"osc1Unison",1);
+        for(int lfo=0;lfo<3;++lfo){set(*p,p->lfoParameterId(lfo,"Enabled"),1);set(*p,p->lfoParameterId(lfo,"Mode"),1);set(*p,p->lfoParameterId(lfo,"Mono"),mono?1.f:0.f);set(*p,p->lfoParameterId(lfo,"Sync"),0);set(*p,p->lfoParameterId(lfo,"Speed"),.7f+lfo*.4f);const auto source="INFINITY:LFO:"+juce::String(lfo);need(p->dropModulation(source,"cutoff"),"routing parity assignment");set(*p,p->modulationDepthFor(source,"cutoff"),.12f+lfo*.03f);}
+        p->prepareToPlay(48000,128);std::vector<float> result;result.reserve(8192);
+        for(int block=0;block<32;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(block==0)for(int note:{48,55,60})midi.addEvent(juce::MidiMessage::noteOn(1,note,.8f),0);p->processBlock(audio,midi);for(int ch=0;ch<2;++ch)result.insert(result.end(),audio.getReadPointer(ch),audio.getReadPointer(ch)+128);}
+        return result;
+    };
+    need(routed(true)==routed(false),"shared LFO routing changes simultaneous-note audio");
     need(std::abs(timingui::cycleSeconds(true,1,2,120,false,false,0)-8)<1e-6,"four bars at 120 BPM");
     need(std::abs(timingui::cycleSeconds(true,1,2,150,false,false,0)-6.4)<1e-6,"time follows tempo");
     need(std::abs(timingui::cycleSeconds(true,1,2,120,true,false,0)-8/1.5)<1e-6,"triplet time");

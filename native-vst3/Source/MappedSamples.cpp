@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "AcousticData.h"
+#include "FactoryMappedResources.h"
 
 namespace {
 constexpr size_t mapByteLimit=64*1024*1024;
@@ -12,11 +13,15 @@ juce::Result validateRegion(infinity::samplemap::Region& r,int count){
 }
 }
 juce::Result SpaceInfinityProcessor::readFactorySampleMap(const juce::String& name,std::vector<MappedAsset>& assets,std::vector<infinity::samplemap::Region>& regions){
-    if(name!="Nylon")return juce::Result::fail("Unknown factory instrument map.");
-    int size=0;const auto* data=AcousticData::getNamedResource("Infinity_Nylon_Guitar_zip",size);
-    if(!data||size<1)return juce::Result::fail("Factory guitar recordings are missing.");
+    const bool nylon=name=="Nylon";
+    if(!nylon&&(!name.startsWith("Refresh_")||name.length()>80||name.containsAnyOf("./\\")))return juce::Result::fail("Unknown factory instrument map.");
+    const char* resource=nylon?"Infinity_Nylon_Guitar_zip":nullptr;
+    if(!nylon)for(const auto& entry:factoryMappedResources)if(name==entry.name){resource=entry.resource;break;}
+    if(!resource)return juce::Result::fail("Unknown factory instrument map.");
+    int size=0;const auto* data=AcousticData::getNamedResource(resource,size);
+    if(!data||size<1)return juce::Result::fail("Factory instrument recordings are missing.");
     juce::MemoryInputStream input(data,size_t(size),false);juce::ZipFile zip(input);
-    const int mapIndex=zip.getIndexOfFileName("Infinity_Nylon_Guitar.sfz");if(mapIndex<0)return juce::Result::fail("Factory guitar map is missing.");
+    const int mapIndex=zip.getIndexOfFileName((nylon?juce::String("Infinity_Nylon_Guitar"):name)+".sfz");if(mapIndex<0)return juce::Result::fail("Factory instrument map is missing.");
     std::unique_ptr<juce::InputStream> mapStream(zip.createStreamForEntry(mapIndex));if(!mapStream)return juce::Result::fail("Cannot read factory map.");
     auto result=infinity::samplemap::parse(mapStream->readEntireStreamAsString(),regions);if(result.failed())return result;
     std::map<juce::String,int> files;

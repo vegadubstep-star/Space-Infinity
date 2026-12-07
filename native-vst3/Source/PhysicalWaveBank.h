@@ -36,9 +36,9 @@ public:
         }
         return result;
     }
-    float sample(double phase,int wave,float scan,double increment) const noexcept {
+    float sample(double phase,int wave,float scan,double increment,float lodHint=-1) const noexcept {
         if(wave<first||wave>=first+families)return 0;
-        return quality[size_t(wave-first)]->sample(phase,scan,increment);
+        return quality[size_t(wave-first)]->sample(phase,scan,increment,lodHint);
     }
 private:
     std::array<Wavetable,families> raw{};

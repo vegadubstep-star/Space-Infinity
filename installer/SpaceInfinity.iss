@@ -10,6 +10,7 @@
 
 [Setup]
 AppId=OrbitalAudio.SpaceInfinity.VST3
+; Keep this identity stable: upgrades update the same installed application.
 AppName=SPACE INFINITY
 AppVersion={#InfinityVersion}
 AppPublisher=Orbital Trance
@@ -41,12 +42,18 @@ DisableWelcomePage=no
 DisableFinishedPage=no
 InfoBeforeFile=Assets\BeforeInstall.txt
 CloseApplications=no
+RestartApplications=no
 
 [Messages]
 WelcomeLabel1=SPACE INFINITY
-WelcomeLabel2=The Orbital Trance synthesiser.%n%n400 factory sounds for trance, hard trance and Makina, ready inside the instrument.%n%nClose FL Studio and any other audio applications before continuing.
+WelcomeLabel2=The Orbital Trance synthesiser.%n%n400 factory sounds for trance, hard trance and Makina, ready inside the instrument.%n%nSetup replaces the previous installed version and removes its obsolete plug-in files. Your saved presets, samples and projects are kept.%n%nClose FL Studio and any other audio applications before continuing.
 FinishedHeadingLabel=Your next idea starts here.
 FinishedLabel=SPACE INFINITY is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load SPACE INFINITY. The 400-sound library is available automatically; no preset import is needed.
+
+[InstallDelete]
+; Delete only the managed plug-in bundle, never its parent VST3 directory or
+; any user data. This removes resources and binaries dropped by a newer build.
+Type: filesandordirs; Name: "{app}\SPACE INFINITY.vst3"
 
 [Files]
 Source: "Assets\InfinitySetup.ico"; DestDir: "{commonappdata}\Orbital Audio\SPACE INFINITY\Uninstall"; Flags: ignoreversion
@@ -56,3 +63,48 @@ Source: "..\native-vst3\Assets\Fonts\OFL.txt"; DestDir: "{app}\Licenses"; DestNa
 Source: "..\native-vst3\Assets\Fonts\BarlowCondensed-OFL.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "..\native-vst3\Assets\Fonts\IBMPlexMono-OFL.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "{#Vst3Bundle}\*"; DestDir: "{app}\SPACE INFINITY.vst3"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Code]
+function OpenPluginForReplacement(FileName: String; DesiredAccess, ShareMode,
+  SecurityAttributes, CreationDisposition, Flags, TemplateFile: LongWord): LongWord;
+  external 'CreateFileW@kernel32.dll stdcall';
+function ClosePluginHandle(Handle: LongWord): Boolean;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+function CheckExistingPlugin(Path: String): String;
+var
+  Handle: LongWord;
+  Entry: TFindRec;
+begin
+  Result := '';
+  if FileExists(Path) then
+  begin
+    { Check before InstallDelete can remove anything. Never force-close a DAW
+      with an unsaved project, and never leave half an old bundle installed. }
+    Handle := OpenPluginForReplacement(Path, $C0000000, 0, 0, 3, $80, 0);
+    if Handle = $FFFFFFFF then
+    begin
+      Log('Cannot exclusively open previous plug-in file: ' + Path);
+      Result := 'SPACE INFINITY cannot replace a previous plug-in file. ' +
+        'Close FL Studio and other audio applications, then retry Setup. ' +
+        'If it is still blocked, check that the plug-in folder is writable.';
+    end
+    else ClosePluginHandle(Handle);
+  end
+  else if DirExists(Path) and FindFirst(AddBackslash(Path) + '*', Entry) then
+  begin
+    try
+      repeat
+        if (Entry.Name <> '.') and (Entry.Name <> '..') then
+          Result := CheckExistingPlugin(AddBackslash(Path) + Entry.Name);
+      until (Result <> '') or not FindNext(Entry);
+    finally
+      FindClose(Entry);
+    end;
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := CheckExistingPlugin(ExpandConstant('{app}\SPACE INFINITY.vst3'));
+end;

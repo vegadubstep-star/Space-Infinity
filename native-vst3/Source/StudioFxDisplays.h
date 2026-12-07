@@ -45,21 +45,50 @@ private:
 };
 class DelayDisplay final : public Display {
 public:
-    explicit DelayDisplay(SpaceInfinityProcessor& p):Display(p){gestureIds.add("delayFeedback");setName("Repeat timing display");setTooltip("Stereo repeat timing — drag vertically for Feedback. Shift: fine. Times follow BPM sync, offsets and Link.");}
-    void paint(juce::Graphics& g) override {
-        const auto r=frame(g,"REPEAT TIMING");const bool legacy=value("echoMode")<.5f,linked=value("echoLink")>.5f;
-        const bool ping=legacy?value("delayMode")>=1:value("echoMode")>1.5f;
-        constexpr double beats[]{0,.0625,.125,.25,.5,1,2,4},oldBeats[]{0,.25,.5,.75,1};
-        double ms[2]{};
-        if(legacy){const int sync=juce::jlimit(0,4,int(value("delaySync")));ms[0]=1000*(sync?60/processor.hostBpm()*oldBeats[sync]:value("delayTime"));ms[1]=ms[0]*(ping?1:.75);}
-        else for(int ch=0;ch<2;++ch){const bool right=ch&&!linked;const int sync=juce::jlimit(0,7,int(value(right?"echoSyncR":"echoSyncL")));ms[ch]=1000*(sync?60/processor.hostBpm()*beats[sync]:value(right?"echoTimeR":"echoTimeL"))*value(right?"echoOffsetR":"echoOffsetL");ms[ch]=juce::jlimit(1.,4000.,ms[ch]);}
-        const double span=4.2*juce::jmax(ms[0],ms[1]);
-        for(int ch=0;ch<2;++ch){const auto c=ch?teal:blue;g.setColour(c);g.setFont(instrument::digital(10));const float baseline=r.getY()+r.getHeight()*(ch?.95f:.46f),height=r.getHeight()*.26f;
-            g.drawText(juce::String(ch?"R  ":"L  ")+juce::String(ms[ch],1)+" ms",int(r.getX()),int(baseline-height-19),int(r.getWidth()),17,juce::Justification::centredLeft);
-            double t=0,a=1;for(int i=0;i<32&&a>.012;++i){t+=ms[ping?(ch+i)%2:ch];if(t>span)break;const float x=r.getX()+float(t/span)*r.getWidth(),y=baseline-height*float(a);g.fillRoundedRectangle(x-1,y,2,baseline-y,1);g.fillEllipse(x-2.5f,y-2.5f,5,5);a*=value("delayFeedback");}
-        }
-        footer(g,juce::String(ping?"Ping pong":"Stereo")+"  /  "+juce::String(span*.001,2)+" s");
+    explicit DelayDisplay(SpaceInfinityProcessor& p):Display(p){gestureIds.add("delayFeedback");setName("Repeat timing display");setTooltip("Drag an L or R repeat dot left/right for its channel time. Synced times snap to straight, dotted and triplet values. Alt: free milliseconds. Shift: fine. Drag empty space vertically for Feedback.");}
+    ~DelayDisplay()override{endTiming();}
+    juce::Point<float> tapPosition(int channel,int repeat=1)const{
+        const auto ms=times();const auto r=plot();const double span=displaySpan(ms);double time=pingPong()?ms[0]+(repeat-1)*(ms[0]+ms[1])+(channel?ms[1]:0):repeat*ms[size_t(channel)];const float amplitude=std::pow(value("delayFeedback"),float((pingPong()?2:1)*(repeat-1)));return {r.getX()+float(time/span)*r.getWidth(),r.getY()+r.getHeight()*(channel?.95f:.46f)-r.getHeight()*.26f*amplitude};
     }
+    void mouseDown(const juce::MouseEvent& e)override{
+        endTiming();if(e.mods.isPopupMenu())return;channel=-1;repeatNumber=1;float distance=100;
+        for(int ch=0;ch<2;++ch)for(int n=1;n<=8;++n){const auto at=tapPosition(ch,n);if(!plot().contains(at))continue;const float d=at.getDistanceFrom(e.position);if(d<distance&&d<=10){distance=d;channel=ch;repeatNumber=n;}}
+        if(channel<0){Display::mouseDown(e);return;}
+        initialTimes=times();frozenSpan=displaySpan(initialTimes);startX=e.x;initialTapX=tapPosition(channel,repeatNumber).x;const bool legacy=value("echoMode")<.5f;const bool wasPingPong=pingPong();timing=true;syncDrag=legacy?value("delaySync")>0:value(channel&&value("echoLink")<.5f?"echoSyncR":"echoSyncL")>0;
+        for(const auto* id:timingIds)processor.state.getParameter(id)->beginChangeGesture();
+        // Capture effective R time before breaking Link; neither channel jumps
+        // when a legacy or linked preset is edited independently.
+        if(legacy||value("echoLink")>.5f){for(int ch=0;ch<2;++ch){put(ch?"echoTimeR":"echoTimeL",float(initialTimes[size_t(ch)]*.001));put(ch?"echoSyncR":"echoSyncL",0);put(ch?"echoOffsetR":"echoOffsetL",1);}}
+        if(legacy)put("echoMode",wasPingPong?2.f:1.f);put("echoLink",0);setMouseCursor(juce::MouseCursor::LeftRightResizeCursor);repaint();
+    }
+    void mouseDrag(const juce::MouseEvent& e)override{
+        if(!timing){Display::mouseDrag(e);return;}const auto r=plot();const double x=initialTapX+(e.x-startX)*(e.mods.isShiftDown()?.1:1.);const double total=(x-r.getX())/r.getWidth()*frozenSpan;const int own=repeatNumber,other=pingPong()?repeatNumber-1+channel:0;
+        const double wanted=juce::jlimit(1.,4000.,(total-other*initialTimes[size_t(1-channel)])/own);const char* timeId=channel?"echoTimeR":"echoTimeL";const char* syncId=channel?"echoSyncR":"echoSyncL";const char* offsetId=channel?"echoOffsetR":"echoOffsetL";
+        if(syncDrag&&!e.mods.isAltDown()){
+            double error=1.e99;int selected=1;float offset=1;for(int division=1;division<8;++division)for(float multiplier:{1.f,1.5f,2.f/3}){const double ms=60000./processor.hostBpm()*beats[size_t(division)]*multiplier;const double d=std::abs(ms-wanted);if(d<error){error=d;selected=division;offset=multiplier;}}
+            put(syncId,float(selected));put(offsetId,offset);
+        }else{put(syncId,0);put(offsetId,1);put(timeId,float(wanted*.001));}
+        setTooltip(juce::String(channel?"R: ":"L: ")+juce::String(times()[size_t(channel)],1)+" ms");repaint();
+    }
+    void mouseUp(const juce::MouseEvent& e)override{if(timing)endTiming();else Display::mouseUp(e);}
+    void paint(juce::Graphics& g) override {
+        const auto r=frame(g,"REPEAT TIMING / DRAG L + R DOTS");const auto ms=times();const double span=displaySpan(ms);
+        for(int ch=0;ch<2;++ch){const auto c=ch?teal:blue;g.setColour(c);g.setFont(instrument::digital(10));const float baseline=r.getY()+r.getHeight()*(ch?.95f:.46f),height=r.getHeight()*.26f;
+            g.drawText(juce::String(ch?"R  ":"L  ")+juce::String(ms[size_t(ch)],1)+" ms",int(r.getX()),int(baseline-height-19),int(r.getWidth()),17,juce::Justification::centredLeft);
+            double t=pingPong()&&ch?ms[1]:0,a=1;for(int i=0;i<32&&a>.012;++i){t+=pingPong()?(i?ms[0]+ms[1]:ms[0]):ms[size_t(ch)];if(t>span)break;const float x=r.getX()+float(t/span)*r.getWidth(),y=baseline-height*float(a);g.fillRoundedRectangle(x-1,y,2,baseline-y,1);const float radius=i==0?4.f:2.5f;g.fillEllipse(x-radius,y-radius,2*radius,2*radius);a*=std::pow(value("delayFeedback"),pingPong()?2.f:1.f);}
+        }
+        footer(g,juce::String(pingPong()?"Ping pong":"Stereo")+" / "+juce::String(span*.001,2)+" s / Shift fine / Alt ms");
+    }
+private:
+    inline static constexpr std::array<double,8> beats{0,.0625,.125,.25,.5,1,2,4};
+    inline static constexpr std::array<const char*,8> timingIds{"echoMode","echoLink","echoSyncL","echoSyncR","echoTimeL","echoTimeR","echoOffsetL","echoOffsetR"};
+    bool timing=false,syncDrag=false;int channel=-1,repeatNumber=1;double frozenSpan=4000,startX=0,initialTapX=0;std::array<double,2> initialTimes{};
+    juce::Rectangle<float> plot()const{return getLocalBounds().toFloat().reduced(1).reduced(12,30).withTrimmedBottom(1);}
+    bool pingPong()const{return value("echoMode")<.5f?value("delayMode")>=1:value("echoMode")>1.5f;}
+    std::array<double,2> times()const{std::array<double,2> ms{};const bool legacy=value("echoMode")<.5f,linked=value("echoLink")>.5f;if(legacy){constexpr double oldBeats[]{0,.25,.5,.75,1};const int sync=juce::jlimit(0,4,int(value("delaySync")));ms[0]=1000*(sync?60/processor.hostBpm()*oldBeats[sync]:value("delayTime"));ms[1]=ms[0]*(pingPong()?1:.75);}else for(int ch=0;ch<2;++ch){const bool right=ch&&!linked;const int sync=juce::jlimit(0,7,int(value(right?"echoSyncR":"echoSyncL")));ms[size_t(ch)]=juce::jlimit(1.,4000.,1000*(sync?60/processor.hostBpm()*beats[size_t(sync)]:value(right?"echoTimeR":"echoTimeL"))*value(right?"echoOffsetR":"echoOffsetL"));}return ms;}
+    double displaySpan(const std::array<double,2>& ms)const{if(timing)return frozenSpan;const double bar=240000./processor.hostBpm();return juce::jmax(2*bar,std::ceil(4.2*juce::jmax(ms[0],ms[1])/bar)*bar);}
+    void put(const char* id,float v){auto* p=processor.state.getParameter(id);p->setValueNotifyingHost(p->convertTo0to1(v));}
+    void endTiming(){if(timing)for(const auto* id:timingIds)processor.state.getParameter(id)->endChangeGesture();timing=false;setMouseCursor(juce::MouseCursor::NormalCursor);}
 };
 class ReverbDisplay final : public Display {
 public:

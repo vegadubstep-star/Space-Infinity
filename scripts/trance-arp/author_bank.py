@@ -46,6 +46,13 @@ for family,(name,influence,group,phrases) in enumerate(families):
   velocity=[round(int(c,16)/11,5) if mask[i]=='1' else 0 for i,c in enumerate(accents[(family+variant)%5])]
   rows.append(dict(name=f'{name} - {suffixes[variant]}',family=name,group=group,influence=influence,notes=notes,velocity=velocity,gates=gates,rate=1 if group=='Dream' and variant==2 else 4 if group=='Balearic' and variant==3 else 2,gate=.48 if group in ('Balearic','Dream') else .38 if group=='Hard Trance' else .72 if group=='Progressive' else .86 if variant==3 else .56,scale=scale))
 assert len(rows)==100
+# User-requested selective replacements. Keep stable preset indices and the
+# remaining authored phrases; saved custom notes are stored separately.
+overrides=ROOT/'scripts/trance-arp/USER_REFERENCE_PATTERNS.json'
+if overrides.exists():
+ for override in json.loads(overrides.read_text()):
+  slot=override['slot'];assert 0<=slot<100
+  rows[slot]={key:value for key,value in override.items() if key!='slot'}
 # Transposition-normalised contours plus rhythm must be unique.
 keys=[(tuple(n-r['notes'][0] for n in r['notes']),tuple(v>0 for v in r['velocity'])) for r in rows]
 assert len(set(keys))==100

@@ -11,6 +11,7 @@
   auto& h=r.histories[r.bank];undo.setEnabled(!h.past.empty()||sig!=r.lastSignature);redo.setEnabled(!h.future.empty());
  }
  bool keyPressed(const KeyPress& key)override{
+  if(infinityModules)return false;
   if(key.getModifiers().isCommandDown()){
    auto c=key.getKeyCode();
    if(c=='Z'||c=='Y'){r.travel(c=='Y'||key.getModifiers().isShiftDown());displayChain(File{});return true;}

@@ -100,7 +100,9 @@ public:
         std::array<float,2> wet{read(0,left.getNextValue()),read(1,right.getNextValue())};
         for(size_t ch=0;ch<2;++ch){hp[ch]+=hc*(wet[ch]-hp[ch]);lp[ch]+=lc*(wet[ch]-hp[ch]-lp[ch]);wet[ch]=lp[ch];}
         const float fb=feedback.getNextValue();
-        if(s.mode==2){buffer[0][position]=(l+r)*.5f+wet[1]*fb;buffer[1][position]=wet[0]*fb;}
+        // A stereo ping-pong pair is one feedback cycle. The first right
+        // repeat has unity send, so reducing Feedback does not erase it.
+        if(s.mode==2){buffer[0][position]=(l+r)*.5f+wet[1]*fb*fb;buffer[1][position]=wet[0];}
         else if(s.mode==3){buffer[0][position]=(l+r)*.5f;buffer[1][position]=wet[0]+wet[1]*fb;}
         else{buffer[0][position]=l+wet[0]*fb;buffer[1][position]=r+wet[1]*fb;}
         position=(position+1)%buffer[0].size();const float gain=output.getNextValue();

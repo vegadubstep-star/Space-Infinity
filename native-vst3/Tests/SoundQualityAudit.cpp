@@ -6,7 +6,7 @@
 #include "SoundAuditMeter.h"
 namespace {
 constexpr double pi=juce::MathConstants<double>::pi;
-bool forceLegacySound=false,measureCallback=false;
+bool forceLegacySound=false,measureCallback=false,maximumVelocity=false;
 void selectLegacy(SpaceInfinityProcessor& p){if(!forceLegacySound||!p.refinedSoundEnabled())return;juce::MemoryBlock state;p.getStateInformation(state);auto xml=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));xml->setAttribute("soundQualityRevision",0);juce::AudioProcessor::copyXmlToBinary(*xml,state);p.setStateInformation(state.getData(),int(state.getSize()));}
 void put(SpaceInfinityProcessor& p,const juce::String& id,float value){auto* a=p.state.getParameter(id);if(!a)throw std::runtime_error("Missing parameter "+id.toStdString());a->setValueNotifyingHost(a->convertTo0to1(value));}
 float get(SpaceInfinityProcessor& p,const char* id){return p.state.getRawParameterValue(id)->load();}
@@ -14,9 +14,9 @@ struct Audio {double sr;std::array<std::vector<float>,2> ch;double preSafetyPeak
 Audio render(SpaceInfinityProcessor& p,double sr,int block,double seconds,const std::vector<int>& notes,double off=-1,std::function<void(double)> automation={},std::vector<std::pair<double,juce::MidiMessage>> extra={}){
  selectLegacy(p);p.prepareToPlay(sr,block);p.takeOutputPeak();Audio a{sr,{}};const int frames=int(sr*seconds);for(auto& c:a.ch)c.reserve(size_t(frames));
  for(int pos=0;pos<frames;pos+=block){const int size=std::min(block,frames-pos);juce::AudioBuffer<float> b(2,size);juce::MidiBuffer midi;
-  if(!pos)for(int n:notes)midi.addEvent(juce::MidiMessage::noteOn(1,n,juce::uint8(110)),0);
+  if(!pos)for(int n:notes)midi.addEvent(juce::MidiMessage::noteOn(1,n,juce::uint8(maximumVelocity?127:110)),0);
   if(off>=0&&int(off*sr)>=pos&&int(off*sr)<pos+size)for(int n:notes)midi.addEvent(juce::MidiMessage::noteOff(1,n),int(off*sr)-pos);
-  for(const auto& event:extra)if(int(event.first*sr)>=pos&&int(event.first*sr)<pos+size)midi.addEvent(event.second,int(event.first*sr)-pos);
+  for(const auto& event:extra)if(int(event.first*sr)>=pos&&int(event.first*sr)<pos+size){auto message=event.second;if(maximumVelocity&&message.isNoteOn())message.setVelocity(1.f);midi.addEvent(message,int(event.first*sr)-pos);}
   if(automation)automation(pos/sr);const double began=measureCallback?juce::Time::getMillisecondCounterHiRes():0;p.processBlock(b,midi);if(measureCallback&&pos>=int(sr*.25)){const double elapsed=(juce::Time::getMillisecondCounterHiRes()-began)*.001;a.dspSeconds+=elapsed;a.maxCallback=std::max(a.maxCallback,elapsed);a.measuredFrames+=size;}a.preSafetyPeak=std::max(a.preSafetyPeak,double(p.takeOutputPeak()));for(int n=0;n<size;++n)for(int c=0;c<2;++c)a.ch[size_t(c)].push_back(b.getSample(c,n));
  }return a;
 }
@@ -43,11 +43,30 @@ struct Report{juce::File out;juce::Array<juce::var> rows;int failed=0;void add(i
 juce::StringArray safety(const juce::var& m,bool audible=true){juce::StringArray errors;if(!bool(m["finite"]))errors.add("Non-finite output");if(double(m["peak"])>1.00001)errors.add("Sample peak clipping");if(double(m["true_peak_4x"])>1.002)errors.add("Reconstructed peak above 0 dBTP");if(audible&&double(m["rms"])<1.e-6)errors.add("Silent output");return errors;}
 }
 int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3)return 2;const juce::File out(argv[1]);out.createDirectory();const juce::String requestedGroup(argv[2]);forceLegacySound=requestedGroup.endsWith("-legacy");const juce::String group=forceLegacySound?requestedGroup.dropLastCharacters(7):requestedGroup;const int first=argc>3?juce::String(argv[3]).getIntValue():1,last=argc>4?juce::String(argv[4]).getIntValue():501;const bool authored=group.startsWith("collection"),shared=authored&&argc>5&&juce::File(argv[5]).isDirectory(),keep=shared||(argc>6&&juce::String(argv[6])=="keep");const auto runtime=shared?juce::File(argv[5]):out.getChildFile("Runtime_"+group+"_"+juce::String(first));struct Cleanup{juce::File path;bool keep;~Cleanup(){if(!keep)path.deleteRecursively();}} cleanup{runtime,keep};auto p=std::make_unique<SpaceInfinityProcessor>(runtime,group=="bank");Report report{out.getChildFile(requestedGroup+"_"+juce::String(first)+".json")};
+ maximumVelocity=group=="collection-max";
  if(authored){
   if(argc<6)throw std::runtime_error("Collection mode needs a preset-bank ZIP or prepared runtime directory");if(!shared){int imported=0;const auto loaded=p->presetBank().importBank(juce::File(argv[5]),imported);if(loaded.failed())throw std::runtime_error(loaded.getErrorMessage().toStdString());}
   const auto focus=argc>7?juce::JSON::parse(juce::File(argv[7])):juce::var{};
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
    if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
+   if(group=="collection-performance"){
+    measureCallback=true;
+    std::vector<std::pair<double,juce::MidiMessage>> events;
+    // Real pad workload: four-note chords every beat, held for 0.40 s. The
+    // remaining note tails overlap instead of benchmarking one isolated note.
+    for(int chord=0;chord<20;++chord)for(int interval:{0,3,7,12}){
+     const int note=48+(chord%4)*2+interval;const double time=chord*.5;
+     events.push_back({time,juce::MidiMessage::noteOn(1,note,juce::uint8(100))});
+     events.push_back({time+.40,juce::MidiMessage::noteOff(1,note)});
+    }
+    std::stable_sort(events.begin(),events.end(),[](const auto& a,const auto& b){return a.first<b.first;});
+    const auto audio=render(*p,48000,128,12.,{},-1,{},events);auto m=metrics(audio);
+    m.getDynamicObject()->setProperty("callback_seconds",audio.dspSeconds);
+    m.getDynamicObject()->setProperty("cpu_ratio",audio.dspSeconds/(audio.measuredFrames/audio.sr));
+    m.getDynamicObject()->setProperty("max_callback_seconds",audio.maxCallback);
+    m.getDynamicObject()->setProperty("release",get(*p,"release"));m.getDynamicObject()->setProperty("amp_long",get(*p,"ampLong"));
+    report.add(id,"overlapping pad chords",entry.name,m,safety(m));continue;
+   }
    if(group=="collection-stability"){
     const double interval=pad?5.:.75,hold=pad?3.5:.30;std::vector<std::pair<double,juce::MidiMessage>> notes;
     for(double t=interval;t<44.5;t+=interval){notes.push_back({t,juce::MidiMessage::noteOn(1,root,juce::uint8(110))});notes.push_back({t+hold,juce::MidiMessage::noteOff(1,root)});}
@@ -61,7 +80,8 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    if(!pad){for(double t:{.55,1.1,1.65}){events.push_back({t,juce::MidiMessage::noteOn(1,root,juce::uint8(110))});events.push_back({t+.24,juce::MidiMessage::noteOff(1,root)});}events.push_back({2.2,juce::MidiMessage::noteOn(1,root,juce::uint8(110))});events.push_back({3.5,juce::MidiMessage::noteOff(1,root)});}
    auto normalAudio=render(*p,48000,256,pad?5.:4.2,{root},pad?3.8:.24,{},events);auto normal=metrics(normalAudio);normal.getDynamicObject()->setProperty("first_hit_rms",rms(normalAudio,.02,.22));normal.getDynamicObject()->setProperty("fourth_hit_rms",rms(normalAudio,1.67,1.87));
    auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("normal",normal);data->setProperty("source",get(*p,"source"));data->setProperty("sample_start",get(*p,"sampleStart"));data->setProperty("reference_gain_db",get(*p,"presetReferenceGain"));auto errors=safety(normal);
-   if(group!="collection-survey"&&(p->state.state.getProperty("macroLabel0").toString()=="OPEN"||bass)){
+   data->setProperty("reference_velocity",maximumVelocity?127:110);
+   if(group!="collection-survey"&&group!="collection-max"&&(p->state.state.getProperty("macroLabel0").toString()=="OPEN"||bass)){
     for(float open:{0.f,.5f,1.f}){restore();put(*p,"freeMacro0",open);const auto m=metrics(render(*p,48000,256,pad?3.8:2.2,{root},pad?3.2:1.7));data->setProperty("open_"+juce::String(int(open*100)),m);for(const auto& error:safety(m))errors.add("OPEN "+juce::String(open)+": "+error);}
     restore();auto sweep=metrics(render(*p,48000,257,3.2,{root},2.7,[&](double time){put(*p,"freeMacro0",float(juce::jlimit(0.,1.,time/2.5)));}));data->setProperty("sweep",sweep);for(const auto& error:safety(sweep))errors.add("Sweep: "+error);
    }

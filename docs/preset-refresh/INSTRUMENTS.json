@@ -1,0 +1,2432 @@
+[
+  {
+    "id": "Refresh_Choir_01",
+    "name": "Infinity Prism Choir",
+    "kind": "choir",
+    "number": 1,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_01_60.wav",
+        "frames": 136823,
+        "sample_rate": 44100,
+        "loop_start": 3528,
+        "loop_end": 32193,
+        "trim_seconds": 0.0,
+        "source": "01",
+        "sha256": "7181a207ae9827cd02368618ccdfe8af91cd07285b47ee28e5fab496707c8998",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_02",
+    "name": "Infinity Arclight Choir",
+    "kind": "choir",
+    "number": 2,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_02_60.wav",
+        "frames": 168844,
+        "sample_rate": 44100,
+        "loop_start": 74088,
+        "loop_end": 102753,
+        "trim_seconds": 0.0,
+        "source": "02",
+        "sha256": "4a8a5609dd066d4773836238016326a9f1f7a8951a6746c37224d81f0026c506",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_03",
+    "name": "Infinity Solar Choir",
+    "kind": "choir",
+    "number": 3,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_03_60.wav",
+        "frames": 159989,
+        "sample_rate": 44100,
+        "loop_start": 123480,
+        "loop_end": 152145,
+        "trim_seconds": 0.0,
+        "source": "03",
+        "sha256": "f39f75cdfd5a25a383938fb0d4129cdb127efebfdd296adf4714198be32ba8d5",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_04",
+    "name": "Infinity Cobalt Choir",
+    "kind": "choir",
+    "number": 4,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Choir_04_72.wav",
+        "frames": 139566,
+        "sample_rate": 44100,
+        "loop_start": 3528,
+        "loop_end": 32193,
+        "trim_seconds": 0.0,
+        "source": "04",
+        "sha256": "764172559df68ee21f31a9ef383c39397a62e195e4a8681d7066b4606df7f83b",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_05",
+    "name": "Infinity Radiant Choir",
+    "kind": "choir",
+    "number": 5,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_05_60.wav",
+        "frames": 151275,
+        "sample_rate": 44100,
+        "loop_start": 82908,
+        "loop_end": 111573,
+        "trim_seconds": 0.0,
+        "source": "05",
+        "sha256": "b2fb806716fbdeff2ceec81b398e54b8c3bc0f30c6942a371c3f43e88e8d49cd",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_06",
+    "name": "Infinity Chrome Choir",
+    "kind": "choir",
+    "number": 6,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_06_60.wav",
+        "frames": 125059,
+        "sample_rate": 44100,
+        "loop_start": 37044,
+        "loop_end": 65709,
+        "trim_seconds": 0.0,
+        "source": "06",
+        "sha256": "1cd164a0a37a611bdcaa80ba6587e295685241eee6379b1f5954dba546aa6d40",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_07",
+    "name": "Infinity Northern Choir",
+    "kind": "choir",
+    "number": 7,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_07_60.wav",
+        "frames": 140771,
+        "sample_rate": 44100,
+        "loop_start": 86436,
+        "loop_end": 115101,
+        "trim_seconds": 0.0,
+        "source": "07",
+        "sha256": "3e681989c6d2ba3d0f47d8d2beb2389590c9012c79746ba948509df875ecba52",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_08",
+    "name": "Infinity Gravity Choir",
+    "kind": "choir",
+    "number": 8,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_08_60.wav",
+        "frames": 162995,
+        "sample_rate": 44100,
+        "loop_start": 102312,
+        "loop_end": 130977,
+        "trim_seconds": 0.0,
+        "source": "08",
+        "sha256": "d33d79fb3564cec1598a4d3ae11deb8fe32ac0a2c56fb32a770d0ecf66faeb82",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_09",
+    "name": "Infinity Aurora Choir",
+    "kind": "choir",
+    "number": 9,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Choir_09_60.wav",
+        "frames": 151382,
+        "sample_rate": 44100,
+        "loop_start": 67032,
+        "loop_end": 95697,
+        "trim_seconds": 0.0,
+        "source": "09",
+        "sha256": "e7d6dab23b06573a2a6e150d9d7ef41a28b92f90b1511c0251979e3343b1dcb2",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Choir_10",
+    "name": "Infinity Mirage Choir",
+    "kind": "choir",
+    "number": 10,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Choir_10_72.wav",
+        "frames": 154240,
+        "sample_rate": 44100,
+        "loop_start": 77616,
+        "loop_end": 106281,
+        "trim_seconds": 0.0,
+        "source": "10",
+        "sha256": "a7bb6d7ac5fad5af93e6ec668b9c38291e6ff0b2a314c253ffe28da4b4e468b9",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_01",
+    "name": "Infinity Prism Stack",
+    "kind": "jp-lead",
+    "number": 1,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_01_48.wav",
+        "frames": 8638,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 6910,
+        "trim_seconds": 0.0,
+        "source": "1 C2",
+        "sha256": "dfacbd2568ffa9c29612bdc3284e6008850ce6bd45af2919af72b24f474c6a57",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_01_60.wav",
+        "frames": 9061,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 7248,
+        "trim_seconds": 0.0,
+        "source": "1 C3",
+        "sha256": "d49091be58245072d7a64d28bbb735f7cf6e0d6963194c6ec92e864677070e4e",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_01_72.wav",
+        "frames": 8804,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 7043,
+        "trim_seconds": 0.0,
+        "source": "1 C4",
+        "sha256": "a127b7b0eedeae0f92d4d70152e9dd586a910a4182577d6925436b6495bca1a4",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_10",
+    "name": "Infinity Mirage Stack",
+    "kind": "jp-lead",
+    "number": 10,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_10_48.wav",
+        "frames": 188715,
+        "sample_rate": 48000,
+        "loop_start": 61440,
+        "loop_end": 92640,
+        "trim_seconds": 0.0014791666666666666,
+        "source": "10 C2",
+        "sha256": "777e383c044d5f124374f5aae297ba51e019396eae6a599804caa27f96a92fe7",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_10_60.wav",
+        "frames": 185999,
+        "sample_rate": 48000,
+        "loop_start": 19200,
+        "loop_end": 50400,
+        "trim_seconds": 0.0028541666666666667,
+        "source": "10 C3",
+        "sha256": "ea12a0543a96e89d63c25605bd240de49a9295923c114cc33faef2cee7a34ce8",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_10_72.wav",
+        "frames": 181545,
+        "sample_rate": 48000,
+        "loop_start": 40320,
+        "loop_end": 71520,
+        "trim_seconds": 0.028458333333333332,
+        "source": "10 C4",
+        "sha256": "f89f35d7f7962bed909130613847a9f8183da17b8c42bddc00625f63f96c5038",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_11",
+    "name": "Infinity Voltage Stack",
+    "kind": "jp-lead",
+    "number": 11,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_11_48.wav",
+        "frames": 127100,
+        "sample_rate": 48000,
+        "loop_start": 15252,
+        "loop_end": 101680,
+        "trim_seconds": 0.0,
+        "source": "11 C2",
+        "sha256": "16b16be3f72842ec2d19798c63f5950323632d2e9bcabe32b08e922ecf640dbc",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_11_60.wav",
+        "frames": 126840,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "11 C3",
+        "sha256": "9275cfe85653f04ef8499a2d10fdaf74df4cef52eb40f0a48bff6e7999288e70",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_11_72.wav",
+        "frames": 142066,
+        "sample_rate": 48000,
+        "loop_start": 17047,
+        "loop_end": 113652,
+        "trim_seconds": 0.0,
+        "source": "11 C4",
+        "sha256": "216ae6ea33cecd9fbdbef1b6cbe81de5db7c72003e13c1db5084fc2fdb26c797",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_12",
+    "name": "Infinity Halo Stack",
+    "kind": "jp-lead",
+    "number": 12,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_12_48.wav",
+        "frames": 136583,
+        "sample_rate": 48000,
+        "loop_start": 71040,
+        "loop_end": 102240,
+        "trim_seconds": 0.0,
+        "source": "12 C2",
+        "sha256": "7444a9209a48050ce51269154a3f5a175c7a9890eabf60618ba4e37dc91f9799",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_12_60.wav",
+        "frames": 144640,
+        "sample_rate": 48000,
+        "loop_start": 72960,
+        "loop_end": 104160,
+        "trim_seconds": 0.0,
+        "source": "12 C3",
+        "sha256": "20de9280a14a71bc1628a3548fb03175a506f7d1d5f9b264af0943a364b60ad6",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_12_72.wav",
+        "frames": 156718,
+        "sample_rate": 48000,
+        "loop_start": 46080,
+        "loop_end": 77280,
+        "trim_seconds": 0.0,
+        "source": "12 C4",
+        "sha256": "8ee18644d52b8036ce5821081bd3dc2e62fb952fa283b663b6e0cce446c9664c",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_13",
+    "name": "Infinity Stellar Stack",
+    "kind": "jp-lead",
+    "number": 13,
+    "zones": [
+      {
+        "root": 24,
+        "file": "Refresh_Stack_13_24.wav",
+        "frames": 141816,
+        "sample_rate": 48000,
+        "loop_start": 53760,
+        "loop_end": 84960,
+        "trim_seconds": 0.0,
+        "source": "13 C2",
+        "sha256": "75b043b41b8aead2e8daa9f9246ee40d86d5ec587ab648de825916cff3de1665",
+        "low": 0,
+        "high": 30
+      },
+      {
+        "root": 36,
+        "file": "Refresh_Stack_13_36.wav",
+        "frames": 141125,
+        "sample_rate": 48000,
+        "loop_start": 101760,
+        "loop_end": 132960,
+        "trim_seconds": 0.0,
+        "source": "13 C3",
+        "sha256": "57ceff56c0b4d79f791fbaf41e75c0f941d20cff8ad5af0e884c940c181e4ade",
+        "low": 31,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_13_48.wav",
+        "frames": 147727,
+        "sample_rate": 48000,
+        "loop_start": 24960,
+        "loop_end": 56160,
+        "trim_seconds": 0.0,
+        "source": "13 C4",
+        "sha256": "1578fbf3af69c23e777529795b41f16185c7a4e157b173a75b6485b8786546ca",
+        "low": 43,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_14",
+    "name": "Infinity Ion Stack",
+    "kind": "jp-lead",
+    "number": 14,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_14_48.wav",
+        "frames": 167984,
+        "sample_rate": 48000,
+        "loop_start": 128640,
+        "loop_end": 159840,
+        "trim_seconds": 0.002,
+        "source": "14 C2",
+        "sha256": "5560df531f04ffd852cc6fba592bf9b1760a4b6902751a9f278258f81627f3f1",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_14_60.wav",
+        "frames": 166275,
+        "sample_rate": 48000,
+        "loop_start": 36480,
+        "loop_end": 67680,
+        "trim_seconds": 0.0,
+        "source": "14 C3",
+        "sha256": "1f0c078463b587939e334619870a3d28f94f673ac81bba9d67cbcd34f968e832",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_14_72.wav",
+        "frames": 163619,
+        "sample_rate": 48000,
+        "loop_start": 38400,
+        "loop_end": 69600,
+        "trim_seconds": 0.0016666666666666668,
+        "source": "14 C4",
+        "sha256": "56a7565ee6ea179631ff957ae89a0d22f5f8def07bf36cba030b0d96914e0150",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_15",
+    "name": "Infinity Nova Stack",
+    "kind": "jp-lead",
+    "number": 15,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Stack_15_36.wav",
+        "frames": 219910,
+        "sample_rate": 48000,
+        "loop_start": 172800,
+        "loop_end": 204000,
+        "trim_seconds": 0.0,
+        "source": "15 C2",
+        "sha256": "22ff89ce9031b84912333ae231a929eaa4c0a13e3b8b9f8dc6bfbb848412567d",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_15_48.wav",
+        "frames": 224100,
+        "sample_rate": 48000,
+        "loop_start": 167040,
+        "loop_end": 198240,
+        "trim_seconds": 0.0,
+        "source": "15 C3",
+        "sha256": "2564d61a59d07fdfc06a8db3a2a75c27641e4423c8159517c3940bc063ee6348",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_15_60.wav",
+        "frames": 213240,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "15 C4",
+        "sha256": "2a7fe2b7c17020b9ba1fab878dd445e440fa31a3bc52de227ea54c47eff45e82",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_16",
+    "name": "Infinity Polar Stack",
+    "kind": "jp-lead",
+    "number": 16,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Stack_16_36.wav",
+        "frames": 229661,
+        "sample_rate": 48000,
+        "loop_start": 7680,
+        "loop_end": 38880,
+        "trim_seconds": 0.0,
+        "source": "16 C2",
+        "sha256": "7e27e205020439f1de8187810af2a59628950e8ff874fd0f6656f6af3c9ea143",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_16_48.wav",
+        "frames": 227863,
+        "sample_rate": 48000,
+        "loop_start": 76800,
+        "loop_end": 108000,
+        "trim_seconds": 0.0,
+        "source": "16 C3",
+        "sha256": "36ee52161dba5c97cdd61e0c13f23d5b1b17b28867cc470ead41aa9acbca09e2",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_16_60.wav",
+        "frames": 224011,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "16 C4",
+        "sha256": "6c62f084801a443c87edd0fc114ed4631a09373dcf27b28bae0049d8a3a6f487",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_17",
+    "name": "Infinity Ember Stack",
+    "kind": "jp-lead",
+    "number": 17,
+    "zones": [
+      {
+        "root": 24,
+        "file": "Refresh_Stack_17_24.wav",
+        "frames": 156797,
+        "sample_rate": 48000,
+        "loop_start": 44160,
+        "loop_end": 75360,
+        "trim_seconds": 0.0,
+        "source": "17 C2",
+        "sha256": "98cdba6724d2f11905d9954d3c39cc4ae2f6847132c9a3231e557d6c12dd3020",
+        "low": 0,
+        "high": 30
+      },
+      {
+        "root": 36,
+        "file": "Refresh_Stack_17_36.wav",
+        "frames": 154793,
+        "sample_rate": 48000,
+        "loop_start": 23040,
+        "loop_end": 54240,
+        "trim_seconds": 0.0,
+        "source": "17 C3",
+        "sha256": "8ac38be190224aff0c78e5306a1d1b7b8f7ddb4f137251a7822c7a5e16b81fd9",
+        "low": 31,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_17_48.wav",
+        "frames": 158885,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "17 C4",
+        "sha256": "18561e2308a6e4267484e94579dac9fb10c67cd56c34f58e61189bcc36162da0",
+        "low": 43,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_18",
+    "name": "Infinity Crystal Stack",
+    "kind": "jp-lead",
+    "number": 18,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_18_48.wav",
+        "frames": 209711,
+        "sample_rate": 48000,
+        "loop_start": 101760,
+        "loop_end": 132960,
+        "trim_seconds": 0.0,
+        "source": "18 C3",
+        "sha256": "b1534c8135eed1af45ca2000e35f5f49501a0e9a8fc7d54dfcb649f2e69a066f",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_18_60.wav",
+        "frames": 198763,
+        "sample_rate": 48000,
+        "loop_start": 11520,
+        "loop_end": 42720,
+        "trim_seconds": 0.0,
+        "source": "18 C4",
+        "sha256": "73c9ed8e7b42927110fa229c5c6d0851aa1dddea89373907d35181834ff3e0e4",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_18_72.wav",
+        "frames": 202761,
+        "sample_rate": 48000,
+        "loop_start": 86400,
+        "loop_end": 117600,
+        "trim_seconds": 0.0,
+        "source": "18 C5",
+        "sha256": "b679af9b5823f849274a206514746e7e5afffc09b5450a9f2f47621ee0353fef",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_19",
+    "name": "Infinity Horizon Stack",
+    "kind": "jp-lead",
+    "number": 19,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_19_48.wav",
+        "frames": 148802,
+        "sample_rate": 48000,
+        "loop_start": 88320,
+        "loop_end": 119520,
+        "trim_seconds": 0.0,
+        "source": "19 C2",
+        "sha256": "59e726eda621124a6b8286dfc3c97a357fafbffbc36b63e8e7dcd59500bcb80a",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_19_60.wav",
+        "frames": 136388,
+        "sample_rate": 48000,
+        "loop_start": 78720,
+        "loop_end": 109920,
+        "trim_seconds": 0.0,
+        "source": "19 C3",
+        "sha256": "d0449fb023e65c91d54e301a38497fd334f90505768f27a6a2947d79c7d9e7bd",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_19_72.wav",
+        "frames": 129368,
+        "sample_rate": 48000,
+        "loop_start": 28800,
+        "loop_end": 60000,
+        "trim_seconds": 0.0,
+        "source": "19 C4",
+        "sha256": "f1adb0c3062e2a6b02cbed45b4a8f9ea21ed7a7f65c0065630c4047fc3f1d8aa",
+        "low": 67,
+        "high": 78
+      },
+      {
+        "root": 84,
+        "file": "Refresh_Stack_19_84.wav",
+        "frames": 129390,
+        "sample_rate": 48000,
+        "loop_start": 17280,
+        "loop_end": 48480,
+        "trim_seconds": 0.0,
+        "source": "19 C5",
+        "sha256": "d15aacecc5ffe6335cc0ec824b516dd654f719756a00d34ba9678e432b93f993",
+        "low": 79,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_02",
+    "name": "Infinity Arclight Stack",
+    "kind": "jp-lead",
+    "number": 2,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Stack_02_36.wav",
+        "frames": 137399,
+        "sample_rate": 48000,
+        "loop_start": 97920,
+        "loop_end": 129120,
+        "trim_seconds": 0.0,
+        "source": "2 C2",
+        "sha256": "43a4979162fed83a49858244f6ee456c11954e00576666c05e68ac2286011aa6",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_02_48.wav",
+        "frames": 137343,
+        "sample_rate": 48000,
+        "loop_start": 17280,
+        "loop_end": 48480,
+        "trim_seconds": 0.0,
+        "source": "2 C3",
+        "sha256": "1cb1be01302d8e14446bc4c2b2629cb1f4ea1a6e827e97114f35889e61f17c6f",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_02_60.wav",
+        "frames": 132974,
+        "sample_rate": 48000,
+        "loop_start": 82560,
+        "loop_end": 113760,
+        "trim_seconds": 0.0,
+        "source": "2 C4",
+        "sha256": "ec97c4188f3b8f9d85f6ffcf13661648082b8587d53595b5efad6f92f8fa32b0",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_20",
+    "name": "Infinity Vortex Stack",
+    "kind": "jp-lead",
+    "number": 20,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_20_48.wav",
+        "frames": 185436,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.006395833333333333,
+        "source": "20 C2",
+        "sha256": "1e7c02011f939d449ec6eed2e63e6691ac19397af212c4acda96594a77677a56",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_20_60.wav",
+        "frames": 179623,
+        "sample_rate": 48000,
+        "loop_start": 13440,
+        "loop_end": 44640,
+        "trim_seconds": 0.011708333333333333,
+        "source": "20 C3",
+        "sha256": "692b04668f6b9a24669c3c3106d764a787fbbb92febf8d8259401279994a460c",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_20_72.wav",
+        "frames": 183980,
+        "sample_rate": 48000,
+        "loop_start": 38400,
+        "loop_end": 69600,
+        "trim_seconds": 0.015270833333333334,
+        "source": "20 C4",
+        "sha256": "6ec6d9d4bad3628c406f25dd75c241eb2218024de9b843eb5d2f9590e9a83ea9",
+        "low": 67,
+        "high": 78
+      },
+      {
+        "root": 84,
+        "file": "Refresh_Stack_20_84.wav",
+        "frames": 184360,
+        "sample_rate": 48000,
+        "loop_start": 19200,
+        "loop_end": 50400,
+        "trim_seconds": 0.019270833333333334,
+        "source": "20 C5",
+        "sha256": "77bc46bb89c3cb73cf12912807104f02160a22a018fbe254d1de402213960118",
+        "low": 79,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_21",
+    "name": "Infinity Lucent Stack",
+    "kind": "jp-lead",
+    "number": 21,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Stack_21_36.wav",
+        "frames": 152540,
+        "sample_rate": 48000,
+        "loop_start": 36480,
+        "loop_end": 67680,
+        "trim_seconds": 0.0,
+        "source": "21 C2",
+        "sha256": "01d7a3ae143cb28102a337a7ee6ff442135381e225175f60d0f736ab95eacbb9",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_21_48.wav",
+        "frames": 154885,
+        "sample_rate": 48000,
+        "loop_start": 109440,
+        "loop_end": 140640,
+        "trim_seconds": 0.0,
+        "source": "21 C3",
+        "sha256": "1460699fc9db880ed573a191f700ed86d5bdf2b12a7f2efb38ccd12402aefa73",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_21_60.wav",
+        "frames": 137899,
+        "sample_rate": 48000,
+        "loop_start": 32640,
+        "loop_end": 63840,
+        "trim_seconds": 0.0,
+        "source": "21 C4",
+        "sha256": "fb26ae03b948a3d874b06987a869da3a32a43149c8c12e6792d0cd7bc548f189",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_21_72.wav",
+        "frames": 148590,
+        "sample_rate": 48000,
+        "loop_start": 44160,
+        "loop_end": 75360,
+        "trim_seconds": 0.0,
+        "source": "21 C5",
+        "sha256": "e979eb8ae84416ac99d1ca88940fbebe63fab9bcebad88a06b42b48be9cf8cf0",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_22",
+    "name": "Infinity Neon Stack",
+    "kind": "jp-lead",
+    "number": 22,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_22_48.wav",
+        "frames": 149688,
+        "sample_rate": 48000,
+        "loop_start": 38400,
+        "loop_end": 69600,
+        "trim_seconds": 0.0,
+        "source": "22 C2",
+        "sha256": "cd9dd1d0ee92ce9b1ce877592fe879a8eebdcfdac424ccf9e88c6cd9b2424a9f",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_22_60.wav",
+        "frames": 143327,
+        "sample_rate": 48000,
+        "loop_start": 101760,
+        "loop_end": 132960,
+        "trim_seconds": 0.0,
+        "source": "22 C3",
+        "sha256": "faba6848fad5f8a5798a03542ed171012d014dac0ca0c7f5d7527de5ae80fff1",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_22_72.wav",
+        "frames": 148368,
+        "sample_rate": 48000,
+        "loop_start": 96000,
+        "loop_end": 127200,
+        "trim_seconds": 0.0,
+        "source": "22 C4",
+        "sha256": "e2a3902e69d67ef2ee2a7ebf6aa4ee9e60e0aae056df56aa17a526a9ed31d8e5",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_23",
+    "name": "Infinity Lunar Stack",
+    "kind": "jp-lead",
+    "number": 23,
+    "zones": [
+      {
+        "root": 24,
+        "file": "Refresh_Stack_23_24.wav",
+        "frames": 193000,
+        "sample_rate": 48000,
+        "loop_start": 86400,
+        "loop_end": 117600,
+        "trim_seconds": 0.0,
+        "source": "23 C2",
+        "sha256": "18c366efad69c2b66167cff74f0836582068a617f3496b1176b09385c27ba7cb",
+        "low": 0,
+        "high": 30
+      },
+      {
+        "root": 36,
+        "file": "Refresh_Stack_23_36.wav",
+        "frames": 134293,
+        "sample_rate": 48000,
+        "loop_start": 11520,
+        "loop_end": 42720,
+        "trim_seconds": 0.0,
+        "source": "23 C3",
+        "sha256": "a3bb782ccade0c814da0d24bf389364edb4b9c53fee2a246feb4060ede07ad3b",
+        "low": 31,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_23_48.wav",
+        "frames": 191577,
+        "sample_rate": 48000,
+        "loop_start": 130560,
+        "loop_end": 161760,
+        "trim_seconds": 0.0,
+        "source": "23 C4",
+        "sha256": "03b76b5867a5596875de8ee3c38e823f8b362547b10a5f2335819f3bfa481775",
+        "low": 43,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_24",
+    "name": "Infinity Meteor Stack",
+    "kind": "jp-lead",
+    "number": 24,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_24_48.wav",
+        "frames": 36879,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 16133,
+        "trim_seconds": 0.0,
+        "source": "24 C2",
+        "sha256": "07da2b364a6a5429984e538688a85f69bf5598cad4d3dbe3e41fe6fd928c84f0",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_24_60.wav",
+        "frames": 38928,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 16816,
+        "trim_seconds": 0.0,
+        "source": "24 C3",
+        "sha256": "62561fe3b887cf91969099d7f0817a408b4fe7d8c679e5f850b30f01560c236a",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_24_72.wav",
+        "frames": 36706,
+        "sample_rate": 48000,
+        "loop_start": 7680,
+        "loop_end": 19915,
+        "trim_seconds": 0.0,
+        "source": "24 C4",
+        "sha256": "8b566798ad4f1090c8fc29d9d6bc1c13693de794f2227bfd824b762110db0bb1",
+        "low": 67,
+        "high": 78
+      },
+      {
+        "root": 84,
+        "file": "Refresh_Stack_24_84.wav",
+        "frames": 25653,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 12391,
+        "trim_seconds": 0.0,
+        "source": "24 C5",
+        "sha256": "fecef861c4fee7f66398f87bf0ec63ac137e9bf6e570d15b107a7e6f8f2a6b07",
+        "low": 79,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_25",
+    "name": "Infinity Spectrum Stack",
+    "kind": "jp-lead",
+    "number": 25,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Stack_25_36.wav",
+        "frames": 161718,
+        "sample_rate": 48000,
+        "loop_start": 101760,
+        "loop_end": 132960,
+        "trim_seconds": 0.0,
+        "source": "25 C2",
+        "sha256": "d669120b2f82a5edbb4fa473ae8efcd7fb10a7ba81fece5edeaff97d16fce5e9",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_25_48.wav",
+        "frames": 147957,
+        "sample_rate": 48000,
+        "loop_start": 74880,
+        "loop_end": 106080,
+        "trim_seconds": 0.0,
+        "source": "25 C3",
+        "sha256": "666cc287fc68a3d812ef3617c92382bcee8ffa9d1b73c0201c5a3dc0fe09cfa4",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_25_60.wav",
+        "frames": 150832,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "25 C4",
+        "sha256": "82eb4d766ccf4603b65e64a0f6f2ed4b983ad55f2e0cb8651c8c6389a0a51a9e",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_26",
+    "name": "Infinity Sapphire Stack",
+    "kind": "jp-lead",
+    "number": 26,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_26_48.wav",
+        "frames": 165506,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 36960,
+        "trim_seconds": 0.0,
+        "source": "26 C3",
+        "sha256": "be153873b4d16b2d9c0ef3bb6c4f5564bbda8e8bd04c94e41e53d78d8a2edbc0",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_26_60.wav",
+        "frames": 145345,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 36960,
+        "trim_seconds": 0.0,
+        "source": "26 C4",
+        "sha256": "c137179e4054eb630580d69152c9d4bf8f429b3e8b48749959f5e061e9dc05f8",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_27",
+    "name": "Infinity Photon Stack",
+    "kind": "jp-lead",
+    "number": 27,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Stack_27_60.wav",
+        "frames": 111015,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "27 C3",
+        "sha256": "f562456ccf0e46bcd3b2315a0c481da1a18008d9b996191a77f14f35b0fc31e3",
+        "low": 0,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_27_72.wav",
+        "frames": 111158,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 36960,
+        "trim_seconds": 0.0,
+        "source": "27 C4",
+        "sha256": "6c9457a911541d8c9fd67411496bdfd9c8b06a6b719c46ba41dbecd5bd85c52a",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_28",
+    "name": "Infinity Vertex Stack",
+    "kind": "jp-lead",
+    "number": 28,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_28_48.wav",
+        "frames": 188536,
+        "sample_rate": 48000,
+        "loop_start": 28800,
+        "loop_end": 60000,
+        "trim_seconds": 0.0,
+        "source": "28 C2",
+        "sha256": "facae7947530e180e907dbbb5208be1d3fc19ba3812ed76cf36bdae84c9ce9ee",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_28_60.wav",
+        "frames": 185135,
+        "sample_rate": 48000,
+        "loop_start": 9600,
+        "loop_end": 40800,
+        "trim_seconds": 0.0,
+        "source": "28 C3",
+        "sha256": "3b750a4674abb925f1e706518789c1a47ccb40ebe201ec18fb1efd76b7443c5d",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_29",
+    "name": "Infinity Glacier Stack",
+    "kind": "jp-lead",
+    "number": 29,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_29_48.wav",
+        "frames": 159950,
+        "sample_rate": 48000,
+        "loop_start": 103680,
+        "loop_end": 134880,
+        "trim_seconds": 0.0,
+        "source": "29 C3",
+        "sha256": "ed18137461f4d47c64b0e909b7b580de5ea72f6a18e0af18bc6cd93591eda997",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_29_60.wav",
+        "frames": 155016,
+        "sample_rate": 48000,
+        "loop_start": 94080,
+        "loop_end": 125280,
+        "trim_seconds": 0.0,
+        "source": "29 C4",
+        "sha256": "e7e98207bbf0b23623fe8c0fb03b781b6679b50cc1ba80f8fba5c299d6688dda",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_29_72.wav",
+        "frames": 160004,
+        "sample_rate": 48000,
+        "loop_start": 80640,
+        "loop_end": 111840,
+        "trim_seconds": 0.0,
+        "source": "29 C5",
+        "sha256": "9b1bb8eb94d7a9c1ee55ef18bedd71c689464a1ce8ee3e7a571e244aa7777fe3",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_03",
+    "name": "Infinity Solar Stack",
+    "kind": "jp-lead",
+    "number": 3,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_03_48.wav",
+        "frames": 147498,
+        "sample_rate": 48000,
+        "loop_start": 71040,
+        "loop_end": 102240,
+        "trim_seconds": 0.0001875,
+        "source": "3 C2",
+        "sha256": "1c85a60395e657d1433661f55fb694e94d6b932478a2805787eb62717a1cbfc8",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_03_60.wav",
+        "frames": 137015,
+        "sample_rate": 48000,
+        "loop_start": 84480,
+        "loop_end": 115680,
+        "trim_seconds": 0.0,
+        "source": "3 C3",
+        "sha256": "0f4e9e2e0a8c4ed73d9ccc214cdb49347583bdb568328a1ae0a5c04a11c66586",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_03_72.wav",
+        "frames": 162737,
+        "sample_rate": 48000,
+        "loop_start": 107520,
+        "loop_end": 138720,
+        "trim_seconds": 0.0004375,
+        "source": "3 C4",
+        "sha256": "ce6f4e01405421f52c8ccd097ab465dc8f784f3819c127f19cb1c325c4d22bd8",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_30",
+    "name": "Infinity Orbit Stack",
+    "kind": "jp-lead",
+    "number": 30,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_30_48.wav",
+        "frames": 133374,
+        "sample_rate": 48000,
+        "loop_start": 44160,
+        "loop_end": 75360,
+        "trim_seconds": 0.0,
+        "source": "30 C2",
+        "sha256": "7cec59a877d144c14a58fdd4fbd87be5468faab00437aed16bd228be9ec6d569",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_30_60.wav",
+        "frames": 140838,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "30 C3",
+        "sha256": "6ea8445074af01b01f93e20b005176092930207520076fc5b61794b9abdec956",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_30_72.wav",
+        "frames": 124260,
+        "sample_rate": 48000,
+        "loop_start": 9600,
+        "loop_end": 40800,
+        "trim_seconds": 0.0,
+        "source": "30 C4",
+        "sha256": "6b476d496d4f24790f6a92b18215afcc96b2f1471523cbf0315e32a76665acb2",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_31",
+    "name": "Infinity Meridian Stack",
+    "kind": "jp-lead",
+    "number": 31,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_31_48.wav",
+        "frames": 126075,
+        "sample_rate": 48000,
+        "loop_start": 15360,
+        "loop_end": 46560,
+        "trim_seconds": 0.0,
+        "source": "31 C2",
+        "sha256": "476c164426642f669058c2b2736c9e35ef6150978374d6b3bdc5ff41799b6ec5",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_31_60.wav",
+        "frames": 132550,
+        "sample_rate": 48000,
+        "loop_start": 44160,
+        "loop_end": 75360,
+        "trim_seconds": 0.0,
+        "source": "31 C3",
+        "sha256": "1de14e7dacf81ddb695b078298fb9119f76b6f0e40e472187840cc05d972fb31",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_04",
+    "name": "Infinity Cobalt Stack",
+    "kind": "jp-lead",
+    "number": 4,
+    "zones": [
+      {
+        "root": 24,
+        "file": "Refresh_Stack_04_24.wav",
+        "frames": 145744,
+        "sample_rate": 48000,
+        "loop_start": 23040,
+        "loop_end": 54240,
+        "trim_seconds": 0.0,
+        "source": "4 C2",
+        "sha256": "8f62fb0bc4dcffa966c468a19ec5f95fb7ad17b9cb8a2b82d995df09c5238800",
+        "low": 0,
+        "high": 30
+      },
+      {
+        "root": 36,
+        "file": "Refresh_Stack_04_36.wav",
+        "frames": 138707,
+        "sample_rate": 48000,
+        "loop_start": 48000,
+        "loop_end": 79200,
+        "trim_seconds": 0.0,
+        "source": "4 C3",
+        "sha256": "3b53a66a902949aae93cf3df815e81dbbdc307f851c9792d4bc0564155c8804c",
+        "low": 31,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_04_48.wav",
+        "frames": 152200,
+        "sample_rate": 48000,
+        "loop_start": 72960,
+        "loop_end": 104160,
+        "trim_seconds": 0.0,
+        "source": "4 C4",
+        "sha256": "9d6dab24a4aa4afa393282b695844fdc8ad33e8bc98b63e1fbd5ae855a32cb3d",
+        "low": 43,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_05",
+    "name": "Infinity Radiant Stack",
+    "kind": "jp-lead",
+    "number": 5,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_05_48.wav",
+        "frames": 155765,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 35040,
+        "trim_seconds": 0.0,
+        "source": "5 C2",
+        "sha256": "9765ca4653c545a76e1b0d510856627236ac25c2e852aad58bac800a281db5fd",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_05_60.wav",
+        "frames": 54976,
+        "sample_rate": 48000,
+        "loop_start": 9600,
+        "loop_end": 27925,
+        "trim_seconds": 0.0,
+        "source": "5 C3",
+        "sha256": "c32e0a8c3ca73a899528da0b90885911b4b173bc24fccbf4cd45d4139660251e",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_05_72.wav",
+        "frames": 32158,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 16479,
+        "trim_seconds": 0.0,
+        "source": "5 C4",
+        "sha256": "b7a98a27fbc1805d5020b7f0d9be48aeac061b19c3a233a30b3f0024d296109f",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_06",
+    "name": "Infinity Chrome Stack",
+    "kind": "jp-lead",
+    "number": 6,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Stack_06_36.wav",
+        "frames": 128318,
+        "sample_rate": 48000,
+        "loop_start": 44160,
+        "loop_end": 75360,
+        "trim_seconds": 0.0,
+        "source": "6 C2",
+        "sha256": "0265b1fd0f6b7e7fb0403aa7f962eb8933c3074a269f86c7b74b43ddd2c357d9",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Stack_06_48.wav",
+        "frames": 116011,
+        "sample_rate": 48000,
+        "loop_start": 36480,
+        "loop_end": 67680,
+        "trim_seconds": 0.0,
+        "source": "6 C3",
+        "sha256": "ddb590abd3e09a8761265a37e38a30ae3c7f0912352ae16f3bb5b2a2840d369c",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_06_60.wav",
+        "frames": 130407,
+        "sample_rate": 48000,
+        "loop_start": 72960,
+        "loop_end": 104160,
+        "trim_seconds": 0.0,
+        "source": "6 C4",
+        "sha256": "cbe21f578d22e8fc2fd0a525fb9f35b85a27685c0f34d5835fe6253595299bca",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_07",
+    "name": "Infinity Northern Stack",
+    "kind": "jp-lead",
+    "number": 7,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_07_48.wav",
+        "frames": 157285,
+        "sample_rate": 48000,
+        "loop_start": 38400,
+        "loop_end": 69600,
+        "trim_seconds": 0.0,
+        "source": "7 C2",
+        "sha256": "0a76d159886efd4fa9a201aa9e84784e09ec9740063f92b41aff42cdc92d39ad",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_07_60.wav",
+        "frames": 174983,
+        "sample_rate": 48000,
+        "loop_start": 122880,
+        "loop_end": 154080,
+        "trim_seconds": 0.0,
+        "source": "7 C3",
+        "sha256": "12b65db91722f6a77f1aedf1bd3a1af1cd7d1737d618bf86b083f19c5542bb9d",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_07_72.wav",
+        "frames": 166246,
+        "sample_rate": 48000,
+        "loop_start": 71040,
+        "loop_end": 102240,
+        "trim_seconds": 0.0,
+        "source": "7 C4",
+        "sha256": "26cb684e00f8f7f478c000da6fc610ecb41411d646acddfed291725c45069850",
+        "low": 67,
+        "high": 78
+      },
+      {
+        "root": 84,
+        "file": "Refresh_Stack_07_84.wav",
+        "frames": 151582,
+        "sample_rate": 48000,
+        "loop_start": 67200,
+        "loop_end": 98400,
+        "trim_seconds": 0.0011041666666666667,
+        "source": "7 C5",
+        "sha256": "8ce78e8717e4de0d3aa101817167061d356ca75fc4cb1578006c59a779944e11",
+        "low": 79,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_08",
+    "name": "Infinity Gravity Stack",
+    "kind": "jp-lead",
+    "number": 8,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_08_48.wav",
+        "frames": 83879,
+        "sample_rate": 48000,
+        "loop_start": 46080,
+        "loop_end": 74039,
+        "trim_seconds": 0.0,
+        "source": "8 C2",
+        "sha256": "b138aa03069eb339a2db5e8dcd5e5a17baf5fc288c69f8d67ec84e30cb937e26",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_08_60.wav",
+        "frames": 78425,
+        "sample_rate": 48000,
+        "loop_start": 44160,
+        "loop_end": 70301,
+        "trim_seconds": 0.0,
+        "source": "8 C3",
+        "sha256": "22ce5f007a02dc56568eac82fa4ce4f7189fb909214199cd80a8c5757563fe15",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_08_72.wav",
+        "frames": 84596,
+        "sample_rate": 48000,
+        "loop_start": 26880,
+        "loop_end": 55078,
+        "trim_seconds": 0.0,
+        "source": "8 C4",
+        "sha256": "bbcd31a22810472140209dabed0c3b5e7d4d7464ac8e38d11e79ebcb27f541ef",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Stack_09",
+    "name": "Infinity Aurora Stack",
+    "kind": "jp-lead",
+    "number": 9,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Stack_09_48.wav",
+        "frames": 224280,
+        "sample_rate": 48000,
+        "loop_start": 170880,
+        "loop_end": 202080,
+        "trim_seconds": 0.044770833333333336,
+        "source": "9 C2",
+        "sha256": "17aad7617777b534f7711900a748203476e57a3b618aa64dcf9413ddc7a738c8",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Stack_09_60.wav",
+        "frames": 216260,
+        "sample_rate": 48000,
+        "loop_start": 170880,
+        "loop_end": 202080,
+        "trim_seconds": 0.04820833333333333,
+        "source": "9 C3",
+        "sha256": "b77af8c41dd6d83e814250c22e6a26affd53cfbfe44a9ec10118aac53a56f945",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Stack_09_72.wav",
+        "frames": 219323,
+        "sample_rate": 48000,
+        "loop_start": 99840,
+        "loop_end": 131040,
+        "trim_seconds": 0.05577083333333333,
+        "source": "9 C4",
+        "sha256": "2c4aaaf5b58a75594789b7b197dd1441b0faa0c7f63ac98cc33f8251c8369897",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_01",
+    "name": "Infinity Prism Edge",
+    "kind": "lead",
+    "number": 1,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Edge_01_72.wav",
+        "frames": 72375,
+        "sample_rate": 48000,
+        "loop_start": 38400,
+        "loop_end": 62525,
+        "trim_seconds": 0.0,
+        "source": "01",
+        "sha256": "d8df55d59da3c886296f4b0ecf1c113119c75572e055baa3d472763da6caf1a7",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_02",
+    "name": "Infinity Arclight Edge",
+    "kind": "lead",
+    "number": 2,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_02_60.wav",
+        "frames": 72502,
+        "sample_rate": 48000,
+        "loop_start": 34560,
+        "loop_end": 58727,
+        "trim_seconds": 0.0,
+        "source": "02",
+        "sha256": "0be3bd2e85e41f78da0e411aefce25857b6d50e76f4b3091c59b5d91da599c8d",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_03",
+    "name": "Infinity Solar Edge",
+    "kind": "lead",
+    "number": 3,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Edge_03_72.wav",
+        "frames": 72488,
+        "sample_rate": 48000,
+        "loop_start": 24960,
+        "loop_end": 49122,
+        "trim_seconds": 0.0,
+        "source": "03",
+        "sha256": "4ab51a1b96d542669bedf28f5ad1f0ff0efc24d79d48a84f43807c66f5cb1c89",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_04",
+    "name": "Infinity Cobalt Edge",
+    "kind": "lead",
+    "number": 4,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_04_60.wav",
+        "frames": 72503,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 28007,
+        "trim_seconds": 0.0,
+        "source": "04",
+        "sha256": "22f01e3f999e000f91df253c48744b8396ec33acec71752067f5f72b1634e19b",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_05",
+    "name": "Infinity Radiant Edge",
+    "kind": "lead",
+    "number": 5,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Edge_05_72.wav",
+        "frames": 72527,
+        "sample_rate": 48000,
+        "loop_start": 38400,
+        "loop_end": 62575,
+        "trim_seconds": 0.0,
+        "source": "05",
+        "sha256": "154e22d9f975078d5b4675aa7640e56268e0f02fb03373ad622b710cc1680101",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_06",
+    "name": "Infinity Chrome Edge",
+    "kind": "lead",
+    "number": 6,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_06_60.wav",
+        "frames": 72550,
+        "sample_rate": 48000,
+        "loop_start": 11520,
+        "loop_end": 35703,
+        "trim_seconds": 0.0,
+        "source": "06",
+        "sha256": "535a04478a16ddeb1fb4bc6e97d44f6528de8189eb8f9da2ec957e1f67e99b6c",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_07",
+    "name": "Infinity Northern Edge",
+    "kind": "lead",
+    "number": 7,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_07_60.wav",
+        "frames": 72503,
+        "sample_rate": 48000,
+        "loop_start": 26880,
+        "loop_end": 51047,
+        "trim_seconds": 0.0,
+        "source": "07",
+        "sha256": "c0e21e9538682cfd9d2dbdb40cb85bbe40a434acfd223bd6db20ed39489f7430",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_08",
+    "name": "Infinity Gravity Edge",
+    "kind": "lead",
+    "number": 8,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Edge_08_48.wav",
+        "frames": 72529,
+        "sample_rate": 48000,
+        "loop_start": 40320,
+        "loop_end": 64496,
+        "trim_seconds": 0.0,
+        "source": "08",
+        "sha256": "2aad9417ecb5e844ced4522f85fccd06e28aae1634f277d748e0f75b99cd9293",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_09",
+    "name": "Infinity Aurora Edge",
+    "kind": "lead",
+    "number": 9,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_09_60.wav",
+        "frames": 72503,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 28007,
+        "trim_seconds": 0.0,
+        "source": "09",
+        "sha256": "b408cb1ebc4883b3d9c5a6d1ee8f24316f9cee7a81fcd8f962891eaa748f95f6",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_10",
+    "name": "Infinity Mirage Edge",
+    "kind": "lead",
+    "number": 10,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_10_60.wav",
+        "frames": 72503,
+        "sample_rate": 48000,
+        "loop_start": 34560,
+        "loop_end": 58727,
+        "trim_seconds": 0.0,
+        "source": "10",
+        "sha256": "a8481cce4805b947224e19b060a94cc0fbd69e4691f5e6799918fbfabf08d661",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_11",
+    "name": "Infinity Voltage Edge",
+    "kind": "lead",
+    "number": 11,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_11_60.wav",
+        "frames": 72503,
+        "sample_rate": 48000,
+        "loop_start": 7680,
+        "loop_end": 31847,
+        "trim_seconds": 0.0,
+        "source": "11",
+        "sha256": "f76957b0f33442a30e36703066cb9c9750d8de9ca0de8356cbd71299f9217d9f",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_12",
+    "name": "Infinity Halo Edge",
+    "kind": "lead",
+    "number": 12,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_12_60.wav",
+        "frames": 72504,
+        "sample_rate": 48000,
+        "loop_start": 26880,
+        "loop_end": 51048,
+        "trim_seconds": 0.0,
+        "source": "12",
+        "sha256": "a9205f3515ee8a31233eeaace794dbf8e050f0bef07b6eeca4a53810ce20da1a",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_13",
+    "name": "Infinity Stellar Edge",
+    "kind": "lead",
+    "number": 13,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_13_60.wav",
+        "frames": 72517,
+        "sample_rate": 48000,
+        "loop_start": 23040,
+        "loop_end": 47212,
+        "trim_seconds": 0.0,
+        "source": "13",
+        "sha256": "42701b5dde7db8b5ce9a57bb99d2afde5589cb29291478ad4fd7be642d8097d9",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_14",
+    "name": "Infinity Ion Edge",
+    "kind": "lead",
+    "number": 14,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Edge_14_72.wav",
+        "frames": 72503,
+        "sample_rate": 48000,
+        "loop_start": 3840,
+        "loop_end": 28007,
+        "trim_seconds": 0.0,
+        "source": "14",
+        "sha256": "fc4409953ed921ab0246f06cf211692c2a5bea9467cbd72cc2bf69cea35d6f85",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_15",
+    "name": "Infinity Nova Edge",
+    "kind": "lead",
+    "number": 15,
+    "zones": [
+      {
+        "root": 72,
+        "file": "Refresh_Edge_15_72.wav",
+        "frames": 72518,
+        "sample_rate": 48000,
+        "loop_start": 5760,
+        "loop_end": 29932,
+        "trim_seconds": 0.0,
+        "source": "15",
+        "sha256": "164ffe0ccb574623fb8e16ffc8f578290f2fe06fabbd7ab294b3f81ef04200e5",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_16",
+    "name": "Infinity Polar Edge",
+    "kind": "lead",
+    "number": 16,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_16_60.wav",
+        "frames": 82320,
+        "sample_rate": 44100,
+        "loop_start": 45864,
+        "loop_end": 73304,
+        "trim_seconds": 0.0,
+        "source": "16",
+        "sha256": "eb9702358582079478d62d7a158c04ec915b92fd7d470cefc73a45129b3565af",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_17",
+    "name": "Infinity Ember Edge",
+    "kind": "lead",
+    "number": 17,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_17_60.wav",
+        "frames": 134646,
+        "sample_rate": 44100,
+        "loop_start": 93492,
+        "loop_end": 122157,
+        "trim_seconds": 0.0,
+        "source": "17",
+        "sha256": "7c211998c8be6e26b2ae920633fcb51738b29b6a37f79910539a59bd69c0da81",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_18",
+    "name": "Infinity Crystal Edge",
+    "kind": "lead",
+    "number": 18,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_18_60.wav",
+        "frames": 107096,
+        "sample_rate": 44100,
+        "loop_start": 65268,
+        "loop_end": 93933,
+        "trim_seconds": 0.0,
+        "source": "18",
+        "sha256": "c983f1d00e566a6b64d26a949e323a0ecc5db7a8f2a06ba00a74387afd90eb45",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_19",
+    "name": "Infinity Horizon Edge",
+    "kind": "lead",
+    "number": 19,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_19_60.wav",
+        "frames": 157148,
+        "sample_rate": 44100,
+        "loop_start": 81144,
+        "loop_end": 109809,
+        "trim_seconds": 0.0,
+        "source": "19",
+        "sha256": "4348d146647dc6ddcd2e4017d3a8418f5c03ba9f86b99235882abb95a31d888f",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_20",
+    "name": "Infinity Vortex Edge",
+    "kind": "lead",
+    "number": 20,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_20_60.wav",
+        "frames": 107027,
+        "sample_rate": 44100,
+        "loop_start": 35280,
+        "loop_end": 63945,
+        "trim_seconds": 0.0,
+        "source": "20",
+        "sha256": "d43e0d1c06cdb4e88d5db8e3ab6feb409914d78c0ac13bcc0ae1a30e451cdd62",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_21",
+    "name": "Infinity Lucent Edge",
+    "kind": "lead",
+    "number": 21,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_21_60.wav",
+        "frames": 156121,
+        "sample_rate": 44100,
+        "loop_start": 14112,
+        "loop_end": 42777,
+        "trim_seconds": 0.0,
+        "source": "21",
+        "sha256": "5a9ecc5a6e53e779d341177ca71e628fc68943fd3de2ed468947752947783727",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_22",
+    "name": "Infinity Neon Edge",
+    "kind": "lead",
+    "number": 22,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_22_60.wav",
+        "frames": 111327,
+        "sample_rate": 44100,
+        "loop_start": 17640,
+        "loop_end": 46305,
+        "trim_seconds": 0.0,
+        "source": "22",
+        "sha256": "b169afa3a653aabaa55fb6ce5dd4ce905689ee65f6b15f840b06766346d32392",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_23",
+    "name": "Infinity Lunar Edge",
+    "kind": "lead",
+    "number": 23,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_23_60.wav",
+        "frames": 162458,
+        "sample_rate": 44100,
+        "loop_start": 97020,
+        "loop_end": 125685,
+        "trim_seconds": 0.0,
+        "source": "23",
+        "sha256": "4d6bc816e8da10d9612de7fd54f806eb197327696e682da4fb74b2fab0efd638",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_24",
+    "name": "Infinity Meteor Edge",
+    "kind": "lead",
+    "number": 24,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_24_60.wav",
+        "frames": 165485,
+        "sample_rate": 44100,
+        "loop_start": 104076,
+        "loop_end": 132741,
+        "trim_seconds": 0.0,
+        "source": "24",
+        "sha256": "aada2b203c6e2b646d5a153030dff2f9415a51a7a62d8024895d8bec86861cf3",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_25",
+    "name": "Infinity Spectrum Edge",
+    "kind": "lead",
+    "number": 25,
+    "zones": [
+      {
+        "root": 60,
+        "file": "Refresh_Edge_25_60.wav",
+        "frames": 243308,
+        "sample_rate": 44100,
+        "loop_start": 7056,
+        "loop_end": 35721,
+        "trim_seconds": 0.0,
+        "source": "25",
+        "sha256": "a4388267af373cb903d162d0168ba21e6d7a47aeabce764cd43f4d1078759534",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_26",
+    "name": "Infinity Sapphire Edge",
+    "kind": "lead",
+    "number": 26,
+    "zones": [
+      {
+        "root": 47,
+        "file": "Refresh_Edge_26_47.wav",
+        "frames": 161215,
+        "sample_rate": 44100,
+        "loop_start": 97020,
+        "loop_end": 125685,
+        "trim_seconds": 0.0,
+        "source": "26",
+        "sha256": "e74bf4996ea8df14f5aad2c86523447c45f2acfb12ca28fcc67441d2a6869a40",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_27",
+    "name": "Infinity Photon Edge",
+    "kind": "lead",
+    "number": 27,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Edge_27_48.wav",
+        "frames": 175981,
+        "sample_rate": 44100,
+        "loop_start": 40572,
+        "loop_end": 69237,
+        "trim_seconds": 0.0,
+        "source": "27",
+        "sha256": "3c9eea8ff5a16d362e01234fae46b02d59c9847d6f6fda1e74d11b67acf4bc9a",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Edge_28",
+    "name": "Infinity Vertex Edge",
+    "kind": "lead",
+    "number": 28,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Edge_28_48.wav",
+        "frames": 178737,
+        "sample_rate": 44100,
+        "loop_start": 12348,
+        "loop_end": 41013,
+        "trim_seconds": 0.0,
+        "source": "28",
+        "sha256": "2b1c6e4b879d126e25e8de52802ad14e860c90221acb362ac94ff72ea6dc1d84",
+        "low": 0,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Keys_01",
+    "name": "Infinity Prism Keys",
+    "kind": "piano",
+    "number": 1,
+    "zones": [
+      {
+        "root": 36,
+        "file": "Refresh_Keys_01_36.wav",
+        "frames": 169844,
+        "sample_rate": 48000,
+        "loop_start": 20381,
+        "loop_end": 135875,
+        "trim_seconds": 0.0,
+        "source": "1 C2",
+        "sha256": "7d519517580973ce294650603d3c90a3633af3b3570984cc9843b8805cb4154c",
+        "low": 0,
+        "high": 42
+      },
+      {
+        "root": 48,
+        "file": "Refresh_Keys_01_48.wav",
+        "frames": 170526,
+        "sample_rate": 48000,
+        "loop_start": 20463,
+        "loop_end": 136420,
+        "trim_seconds": 0.0,
+        "source": "1 C3",
+        "sha256": "5883f04a3c5292d1527d836f1def0a62f667b5748235301ee2c14acde8eaa350",
+        "low": 43,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Keys_01_60.wav",
+        "frames": 170387,
+        "sample_rate": 48000,
+        "loop_start": 20446,
+        "loop_end": 136309,
+        "trim_seconds": 0.0,
+        "source": "1 C4",
+        "sha256": "ed77a0ed1c1dee57f48548da51e86ee4b0ee428bc1ef523661721805e547015a",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Keys_02",
+    "name": "Infinity Arclight Keys",
+    "kind": "piano",
+    "number": 2,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Keys_02_48.wav",
+        "frames": 262564,
+        "sample_rate": 48000,
+        "loop_start": 31507,
+        "loop_end": 210051,
+        "trim_seconds": 0.0,
+        "source": "2 C2",
+        "sha256": "ec419f401521aa0be6f9d15b345b7565a7457e6485dc38fa78d2461ddae33944",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Keys_02_60.wav",
+        "frames": 264813,
+        "sample_rate": 48000,
+        "loop_start": 31777,
+        "loop_end": 211850,
+        "trim_seconds": 0.0,
+        "source": "2 C3",
+        "sha256": "2e4640da017ffff02338391f8cedad7c58cd2e8657cb070a13338ab3cd9cbfd2",
+        "low": 55,
+        "high": 66
+      },
+      {
+        "root": 72,
+        "file": "Refresh_Keys_02_72.wav",
+        "frames": 264010,
+        "sample_rate": 48000,
+        "loop_start": 31681,
+        "loop_end": 211208,
+        "trim_seconds": 0.0,
+        "source": "2 C4",
+        "sha256": "efe1adc32fbc3435da9adca12632ca4b452fe60e756ac447cc898bc0b6f49c3e",
+        "low": 67,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Keys_03",
+    "name": "Infinity Solar Keys",
+    "kind": "piano",
+    "number": 3,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Keys_03_48.wav",
+        "frames": 271428,
+        "sample_rate": 48000,
+        "loop_start": 32571,
+        "loop_end": 217142,
+        "trim_seconds": 0.0,
+        "source": "3 C2",
+        "sha256": "61633bc3d069075bcf1ec67e3744409774b82388277c32b84484edd01cb8f9c9",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Keys_03_60.wav",
+        "frames": 273869,
+        "sample_rate": 48000,
+        "loop_start": 32864,
+        "loop_end": 219095,
+        "trim_seconds": 0.0,
+        "source": "3 C3",
+        "sha256": "52f0f3a120226956766a2884b5ed639e3ad8405cc211391c875e737671604e5d",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  },
+  {
+    "id": "Refresh_Keys_04",
+    "name": "Infinity Cobalt Keys",
+    "kind": "piano",
+    "number": 4,
+    "zones": [
+      {
+        "root": 48,
+        "file": "Refresh_Keys_04_48.wav",
+        "frames": 202986,
+        "sample_rate": 48000,
+        "loop_start": 24358,
+        "loop_end": 162388,
+        "trim_seconds": 0.0,
+        "source": "4 C2",
+        "sha256": "4833fd5d77bcc675a091d4911223a477e18348256cf05b6467771807903cb3a9",
+        "low": 0,
+        "high": 54
+      },
+      {
+        "root": 60,
+        "file": "Refresh_Keys_04_60.wav",
+        "frames": 202087,
+        "sample_rate": 48000,
+        "loop_start": 24250,
+        "loop_end": 161669,
+        "trim_seconds": 0.0,
+        "source": "4 C3",
+        "sha256": "b5be043e4372b18ac86a7371cffb1d7d4bf74b097bf986f9c8d8b506c1354a58",
+        "low": 55,
+        "high": 127
+      }
+    ]
+  }
+]

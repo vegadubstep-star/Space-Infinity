@@ -51,3 +51,13 @@ created by roberto@zenvoid.org and dedicated under CC0-1.0. Its 48 WAV
 recordings are unchanged and renamed for Infinity. Original key mappings are
 retained. Source: https://freepats.zenvoid.org/Guitar/acoustic-guitar.html .
 Hashes and the dedication are in `Mapped/Nylon/PROVENANCE.json` and `CC0.txt`.
+
+## Owner-supplied reference instruments — 0.9.12
+
+`Mapped/Infinity_Reference_Pack01.zip` through `Pack32.zip` contain 142
+owner-supplied recordings arranged as 73 keyboard-mapped instruments. The owner
+provided these files for Infinity preset production. They are not represented
+as CC0 or as recordings made by this project. Instrument display names and
+packaged filenames use Infinity names; source provenance is retained in the
+owner's separate working records. The existing CC0 notice applies only to the
+assets explicitly identified as CC0 above.

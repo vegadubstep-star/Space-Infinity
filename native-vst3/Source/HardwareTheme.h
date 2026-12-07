@@ -19,6 +19,7 @@ public:
         setColour(juce::CaretComponent::caretColourId,activeLight());
         setColour(juce::TextButton::textColourOnId,activeLight());setColour(juce::TextEditor::backgroundColourId,dark);setColour(juce::TextEditor::outlineColourId,instrument::colour(instrument::edge));setColour(juce::TextEditor::focusedOutlineColourId,activeLight());
         setColour(juce::ListBox::backgroundColourId,dark);setColour(juce::ListBox::outlineColourId,instrument::colour(instrument::edge));
+        setColour(juce::TooltipWindow::backgroundColourId,juce::Colour(0xff151b22));setColour(juce::TooltipWindow::textColourId,juce::Colour(0xffedf5ff));setColour(juce::TooltipWindow::outlineColourId,juce::Colour(0xff73899c));
     }
     static juce::Colour activeLight(){return instrument::colour(instrument::pink);}
     static void signalGradient(juce::Graphics& g,juce::Rectangle<float> r,float alpha=1){
@@ -139,7 +140,7 @@ public:
     }
     void drawTooltip(juce::Graphics& g,const juce::String& text,int width,int height) override {
         const auto r=juce::Rectangle<float>(0,0,float(width),float(height)).reduced(.5f);g.setColour(instrument::colour(instrument::well));g.fillRoundedRectangle(r,2);g.setColour(instrument::colour(instrument::edge));g.drawRoundedRectangle(r,2,.8f);
-        juce::AttributedString copy;copy.setColour(instrument::colour(instrument::text));copy.setFont(instrument::body(13));copy.append(text);juce::TextLayout layout;layout.createLayout(copy,float(width-16));layout.draw(g,r.reduced(8,5));
+        juce::AttributedString copy;copy.append(text,instrument::body(13),juce::Colour(0xffedf5ff));juce::TextLayout layout;layout.createLayout(copy,float(width-16));layout.draw(g,r.reduced(8,5));
     }
     void drawScrollbar(juce::Graphics& g,juce::ScrollBar&,int x,int y,int width,int height,bool vertical,int thumbStart,int thumbSize,bool hover,bool dragging) override {
         g.setColour(instrument::colour(instrument::well));g.fillRect(x,y,width,height);auto thumb=vertical?juce::Rectangle<float>(float(x+2),float(thumbStart),float(width-4),float(thumbSize)):juce::Rectangle<float>(float(thumbStart),float(y+2),float(thumbSize),float(height-4));g.setColour(hover||dragging?activeLight():juce::Colour(0xff596069));g.fillRoundedRectangle(thumb,1);

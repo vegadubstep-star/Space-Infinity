@@ -2,6 +2,7 @@
 #include <SpaceStackIR.h>
 #include "InstrumentFonts.h"
 #include "PrecisionSlider.h"
+#include "HelpTooltipWindow.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -75,7 +76,7 @@ public:
     void selectModulationTarget(juce::RangedAudioParameter& p)override{getTopLevelComponent()->getProperties().set("inspectedParameter","SS_"+p.paramID);}
     juce::RangedAudioParameter* activeModulationAmount(juce::RangedAudioParameter& p)override{if(!native)return nullptr;const auto id="SS_"+p.paramID;const auto chosen=getTopLevelComponent()->getProperties()["selectedModSource"].toString();auto depth=native->modulationDepthFor(chosen,id);if(depth.isEmpty()){const int t=native->flexibleTargetIndex(id);for(int s=0;s<10&&depth.isEmpty();++s)for(int k=0;k<16&&depth.isEmpty();++k)if(t>=0&&native->flexibleSourceTarget(s,k)==t)depth=native->flexibleDepthId(s,k);}return depth.isEmpty()?nullptr:native->state.getParameter(depth);}
     bool dropModulation(const juce::String& source,juce::RangedAudioParameter& p,juce::Component& control)override{if(!native||!native->dropModulation(source,"SS_"+p.paramID))return false;getTopLevelComponent()->getProperties().set("selectedModSource",source);selectModulationTarget(p);inspectModulation(p,control);return true;}
-    void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);callout=std::make_unique<juce::CallOutBox>(*inspector,getLocalArea(&control,control.getLocalBounds()),this);callout->enterModalState(true,nullptr,false);}
+    void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);callout=std::make_unique<juce::CallOutBox>(*inspector,getLocalArea(&control,control.getLocalBounds()),this);callout->setAlwaysOnTop(true);callout->toFront(false);callout->enterModalState(false,nullptr,false);}
     void visibilityChanged()override{if(!isShowing()){dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();}}
 };
 }
@@ -114,7 +115,12 @@ int SpaceStackFx::parameterCount()const{return impl->rack.getParameters().size()
 void SpaceStackFx::reset(){impl->clearOffsets();impl->rack.restore(impl->blank.getData(),int(impl->blank.getSize()),false,true);impl->count.store(0);impl->content.store(false);impl->contentChanged();}
 void SpaceStackFx::save(juce::MemoryBlock& b){juce::MemoryBlock raw;impl->rack.getStateInformation(raw);b.reset();juce::MemoryOutputStream out(b,false);{juce::GZIPCompressorOutputStream zip(out,6);zip.write(raw.getData(),raw.getSize());}}
 bool SpaceStackFx::restore(const juce::MemoryBlock& b){if(!b.getSize()){reset();return true;}juce::MemoryInputStream in(b,false);juce::GZIPDecompressorInputStream zip(in);juce::MemoryOutputStream raw;const auto bytes=raw.writeFromInputStream(zip,512*1024*1024+1);if(bytes<=0||bytes>512*1024*1024){reset();return false;}impl->clearOffsets();const auto before=impl->rack.revision.load();impl->rack.setStateInformation(raw.getData(),int(raw.getDataSize()));impl->count.store(impl->rack.snapshot().count);impl->content.store(false);impl->contentChanged();if(before==impl->rack.revision.load()){reset();return false;}return true;}
-std::unique_ptr<juce::Component> SpaceStackFx::createView(){return std::make_unique<EmbeddedSuiteView>(impl->rack,impl->native);}
+std::unique_ptr<juce::Component> SpaceStackFx::createView(juce::Component* existingEffects,std::function<void()> addMultiband,std::function<bool()> foldExisting,std::function<void(bool)> setFoldExisting){
+    auto view=std::make_unique<EmbeddedSuiteView>(impl->rack,impl->native);
+    auto& editor=view->sourceEditor();editor.infinityModules=existingEffects;editor.infinityAddMultiband=std::move(addMultiband);editor.infinityFolded=std::move(foldExisting);editor.infinityFold=std::move(setFoldExisting);
+    if(existingEffects){editor.stack.addAndMakeVisible(*existingEffects);editor.arrange();editor.hint.setVisible(false);}
+    return view;
+}
 void SpaceStackFx::addEffect(int type,int duplicateSlot){impl->rack.add(type,duplicateSlot);}
 void SpaceStackFx::moveEffect(int slot,int position){impl->rack.move(slot,position);}
 void SpaceStackFx::removeEffect(int slot){impl->rack.remove(slot);}

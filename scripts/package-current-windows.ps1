@@ -53,7 +53,15 @@ foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY
 }
 Copy-Item "$root/native-vst3/Presets/Factory400/Catalogue.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
 $files += 'audit/INSTALLED_CATALOGUE.json'
-foreach ($name in @('METHOD.md','VALIDATION.json','PARAMETER_COMPATIBILITY.json','NATIVE_RENDER_AUDIT.json.gz','STABILITY_AUDIT.json.gz','NATIVE_REGRESSIONS.txt','PAD_RENAMES.json')) {
+if ([version]$Version -ge [version]'0.9.12') {
+    foreach ($name in @('README.md','ASSET_VALIDATION.json','SATURATION_CORE_CHECKS.txt')) {
+        Copy-Item "$root/docs/preset-refresh/$name" "$ReleaseDir/audit/PRESET_REFRESH_$name"
+        $files += "audit/PRESET_REFRESH_$name"
+    }
+}
+$factoryEvidence = @('METHOD.md','VALIDATION.json','PARAMETER_COMPATIBILITY.json','NATIVE_RENDER_AUDIT.json.gz','NATIVE_REGRESSIONS.txt')
+if ([version]$Version -lt [version]'0.9.12') { $factoryEvidence += @('STABILITY_AUDIT.json.gz','PAD_RENAMES.json') }
+foreach ($name in $factoryEvidence) {
     Copy-Item "$root/docs/factory-400/$name" "$ReleaseDir/audit/FACTORY_400_$name"
     $files += "audit/FACTORY_400_$name"
 }

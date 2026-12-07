@@ -3,6 +3,7 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 
 // Four trapezoidal one-pole stages with an implicitly solved nonlinear
 // resonance loop. All state belongs to the voice; process() allocates nothing.
@@ -136,13 +137,21 @@ inline void advanceTimedEnvelope(float& level,bool& decaying,float& releaseStart
 // Finite-duration capacitor-style curves, with exact endpoints even at short times.
 struct AnalogueEnvelope {
     double phase=0,sustainRate=0;float level=0,releaseLevel=0,decayLevel=1,sustainSlew=0;int stage=0;
+    float cachedCurve=std::numeric_limits<float>::infinity();double cachedK=0,cachedDenominator=1;
     static float charge(double t,float curve=0) noexcept {const double k=4+8*curve;t=std::clamp(t,0.0,1.0);return std::abs(k)<.00001?float(t):float(-std::expm1(-k*t)/(-std::expm1(-k)));}
+    // The denominator depends on the curve, not on the sample. Keep precisely
+    // the same arithmetic for the moving numerator; automation invalidates the
+    // cache immediately and the envelope shape/timing remains unchanged.
+    float cachedCharge(double t,float curve) noexcept {
+        if(curve!=cachedCurve){cachedCurve=curve;cachedK=4+8*curve;cachedDenominator=-std::expm1(-cachedK);}
+        t=std::clamp(t,0.0,1.0);return std::abs(cachedK)<.00001?float(t):float(-std::expm1(-cachedK*t)/cachedDenominator);
+    }
     float next(bool released,double sr,float attack,float decay,float sustain,float release,float hold=0,float attackCurve=0,float decayCurve=0,float releaseCurve=0) noexcept {
         if(released&&stage!=3){stage=3;phase=0;releaseLevel=level;}
-        if(stage==3){phase+=1/std::max(1.0,double(release)*sr);level=releaseLevel*(1-charge(phase,releaseCurve));if(phase>=1)level=0;}
-        else if(stage==0){phase+=1/std::max(1.0,double(attack)*sr);level=charge(phase,attackCurve);if(phase>=1){level=1;stage=hold>0?4:1;phase=0;decayLevel=1;}}
+        if(stage==3){phase+=1/std::max(1.0,double(release)*sr);level=releaseLevel*(1-cachedCharge(phase,releaseCurve));if(phase>=1)level=0;}
+        else if(stage==0){phase+=1/std::max(1.0,double(attack)*sr);level=cachedCharge(phase,attackCurve);if(phase>=1){level=1;stage=hold>0?4:1;phase=0;decayLevel=1;}}
         else if(stage==4){level=1;phase+=1/std::max(1.0,double(hold)*sr);if(phase>=1){stage=1;phase=0;}}
-        else if(stage==1){phase+=1/std::max(1.0,double(decay)*sr);level=sustain+(decayLevel-sustain)*(1-charge(phase,decayCurve));if(phase>=1){stage=2;level=sustain;}}
+        else if(stage==1){phase+=1/std::max(1.0,double(decay)*sr);level=sustain+(decayLevel-sustain)*(1-cachedCharge(phase,decayCurve));if(phase>=1){stage=2;level=sustain;}}
         else {if(sustainRate!=sr){sustainRate=sr;sustainSlew=float(-std::expm1(-1/(std::max(1.0,sr)*.001)));}level+=sustainSlew*(sustain-level);}
         return level;
     }

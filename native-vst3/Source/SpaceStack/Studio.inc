@@ -1,3 +1,27 @@
+// Drag either channel's echo marker without changing the other channel.
+int timeChannel=-1,timeRepeat=1;double timeOriginX=0,timeSpan=0,timeStart[2]{};bool timeSync=false;
+double echoMs(int c)const{return v[4+c]?60000*beats(int(v[4+c]))/std::max(1.f,m.tempo.load()):v[2+c];}
+double echoSpan()const{if(timeChannel>=0)return timeSpan;double bar=240000./std::max(1.f,m.tempo.load());return std::max(2*bar,std::ceil(4.2*std::max(echoMs(0),echoMs(1))/bar)*bar);}
+Point<float> echoPoint(int c,int repeat=1)const{
+ double a=echoMs(0),b=echoMs(1),ms=v[7]?a+(repeat-1)*(a+b)+(c?b:0):repeat*echoMs(c);
+ double amplitude=std::pow(v[6]*.01,(v[7]?2:1)*(repeat-1));
+ return {float(41+234*ms/echoSpan()),float(113+c*74-36*amplitude)};
+}
+bool beginTimeTap(const MouseEvent& e){
+ if(k!=9||e.mods.isPopupMenu())return false;values();int channel=-1,repeat=1;float nearest=10;
+ for(int c=0;c<2;c++)for(int n=1;n<=8;n++){auto point=echoPoint(c,n);if(point.x>280)continue;float d=point.getDistanceFrom(e.position);if(d<nearest){nearest=d;channel=c;repeat=n;}}
+ if(channel<0)return false;
+ timeSpan=echoSpan();timeOriginX=echoPoint(channel,repeat).x;timeStart[0]=echoMs(0);timeStart[1]=echoMs(1);timeSync=v[4+channel]>0;timeChannel=channel;timeRepeat=repeat;
+ for(int i=2;i<=5;i++)param(i)->beginChangeGesture();setMouseCursor(MouseCursor::LeftRightResizeCursor);return true;
+}
+void dragTimeTap(const MouseEvent& e){
+ double px=timeOriginX+e.getDistanceFromDragStartX()*(e.mods.isShiftDown()?.1:1.);
+ double target=clip(((px-41)/234*timeSpan-(v[7]?(timeRepeat-1+timeChannel)*timeStart[1-timeChannel]:0))/timeRepeat,1.,3000.);
+ if(timeSync&&!e.mods.isAltDown()){int pick=1;double distance=1e30;for(int i=1;i<=12;i++){double delta=std::abs(60000*beats(i)/std::max(1.f,m.tempo.load())-target);if(delta<distance){distance=delta;pick=i;}}set(4+timeChannel,pick);}
+ else {set(4+timeChannel,0);set(2+timeChannel,target);}
+ values();repaint();
+}
+void finishTimeTap(){if(timeChannel<0)return;for(int i=2;i<=5;i++)param(i)->endChangeGesture();timeChannel=-1;setMouseCursor(MouseCursor::NormalCursor);}
 TextButton primary{"Main"},detail{"Tone & motion"};
 WetGraph wetGraph;TextButton wetTab{"Wet EQ"};
 bool fine=false;
@@ -18,7 +42,7 @@ void timePage(bool more){
  repaint();
 }
 void studioLayout(){
- if(k==9)setTooltip("Drag vertically on the repeat display to adjust feedback. Hold Shift for fine changes.");
+ if(k==9)setTooltip("Drag the L/R repeat dots horizontally to set each time. Synced dots snap to straight, dotted and triplet beats; Alt uses milliseconds. Shift: fine. Empty space adjusts feedback.");
  if(k==10)setTooltip("Drag horizontally for pre-delay and vertically for decay. Hold Shift for fine changes.");
  if(k==11||k==12)setTooltip("Drag vertically for depth and horizontally for stereo phase. Hold Shift for fine changes.");
 
@@ -92,6 +116,7 @@ void adjustPlot(float dx,float dy,bool fineAdjust){
  if(second>=0)param(second)->setValueNotifyingHost(jlimit(0.f,1.f,initialX+dx*speed));
 }
 void finishGesture(){
+ finishTimeTap();
  if(drag>=0)param(drag)->endChangeGesture();
  if(second>=0)param(second)->endChangeGesture();
  drag=second=last=-1;plotGesture=false;

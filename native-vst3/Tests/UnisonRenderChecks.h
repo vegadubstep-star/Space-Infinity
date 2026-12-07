@@ -1,0 +1,24 @@
+#pragma once
+#include "../Source/PluginProcessor.h"
+#include <chrono>
+#include <stdexcept>
+namespace unisonchecks {
+inline int run(){try{
+ const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-Unison-CPU",{});
+ struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
+ auto p=std::make_unique<SpaceInfinityProcessor>(folder);p->loadPreset(0);
+ const auto set=[&](const char* id,float value){auto* q=p->state.getParameter(id);if(!q)throw std::runtime_error(id);q->setValueNotifyingHost(q->convertTo0to1(value));};
+ for(auto id:{"compEnabled","delayEnabled","chorusEnabled","reverbEnabled","convolverEnabled","eqEnabled","gateEnabled","pumpEnabled","distEnabled","flangerEnabled","phaserEnabled","analogueLabEnabled","soundLife","noiseLevel","subEnabled"})set(id,0);
+ set("engineMode",1);set("cleanVCO",1);set("manualUnison",1);set("modernUnison",1);set("osc1Rand",0);set("osc2Rand",0);set("osc1PhaseReset",1);set("osc2PhaseReset",1);set("osc2Enabled",1);set("mix",.42f);set("gain",.05f);set("ampTimed",1);set("ampSustain",1);set("attack",.001f);set("cutoff",12000);set("filterEnvAmount",0);set("filterVelocity",0);set("ampVelocity",0);
+ for(int wave:{0,6,30,37})for(int count:{1,4,8,16}){
+  set("wave",float(wave));set("osc2Wave",float(wave+1));set("wavetableScan",.42f);set("osc2WTPos",.23f);set("independentWTPos",1);set("osc1Unison",float(count));set("osc2Unison",float(count));set("osc1Warp",0);set("osc2Warp",0);juce::MemoryBlock state;p->getStateInformation(state);
+  std::array<std::vector<float>,2> outputs;std::array<double,2> seconds{};
+  for(int cached=0;cached<2;++cached){p->setStateInformation(state.getData(),int(state.getSize()));p->useSharedUnisonReadsForTesting(cached!=0);p->prepareToPlay(48000,128);outputs[size_t(cached)].reserve(32768);
+   for(int block=0;block<128;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(!block)for(int note:{48,55,60,64})midi.addEvent(juce::MidiMessage::noteOn(1,note,.8f),0);auto before=std::chrono::steady_clock::now();p->processBlock(audio,midi);seconds[size_t(cached)]+=std::chrono::duration<double>(std::chrono::steady_clock::now()-before).count();for(int ch=0;ch<2;++ch)for(int n=0;n<128;++n)outputs[size_t(cached)].push_back(audio.getSample(ch,n));}}
+  float error=0;double difference=0,energy=0;for(size_t i=0;i<outputs[0].size();++i){error=std::max(error,std::abs(outputs[0][i]-outputs[1][i]));difference+=std::pow(double(outputs[0][i])-outputs[1][i],2);energy+=std::pow(double(outputs[0][i]),2);}
+  if(error>4e-6f||difference/std::max(1e-20,energy)>1e-8)throw std::runtime_error("shared unison bandwidth changes audible output");
+  std::cout<<"wave="<<wave<<" voices="<<count<<" original_seconds="<<seconds[0]<<" cached_seconds="<<seconds[1]<<" max_sample_delta="<<error<<std::endl;
+ }
+ std::cout<<"Unison cache: 1/4/8/16 voices, two oscillators and four-note chords retain 4x quality; scanned/basic/physical/custom tables verified\n";return 0;
+ }catch(const std::exception& e){std::cerr<<"Unison cache: "<<e.what()<<'\n';return 141;}}
+}

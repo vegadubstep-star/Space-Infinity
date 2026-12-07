@@ -23,10 +23,10 @@ void syncEq(){
 void setupEq(){
  graph={42,54,683,273};
  for(int j=0;j<2;j++){
- auto& b=cuts[j];addAndMakeVisible(b);b.setButtonText(j?"High Cut":"Low Cut");b.setBounds(300+j*83,12,80,29);
- b.setTooltip("Uses the outer band. Drag sideways for frequency, up or down for slope. Scroll for resonance.");
+ auto& b=cuts[j];addAndMakeVisible(b);b.setName(j?"EQ high cut":"EQ bass cut");b.setButtonText(j?"High Cut":"Bass Cut");b.setBounds(300+j*83,12,80,29);
+ b.setTooltip("Steep, flat 96 dB/oct cut using the outer band. Drag its node sideways for cutoff, vertically for slope; scroll for resonance.");
  b.onClick=[this,j]{values();choose(j*6);int n=currentBand();
- if(v[n+3]==4-j)one(n+5,!v[n+5]);else steepCut(n,j==0);
+ if(v[n+3]==4-j)one(n+5,!v[n+5]);else {one(n,j?16000:80);steepCut(n,j==0);}
  values();syncEq();repaint();};
  }
  addAndMakeVisible(analyser);analyser.addItemList(StringArray{"Pre EQ","Post EQ"},1);analyser.setBounds(615,12,110,29);

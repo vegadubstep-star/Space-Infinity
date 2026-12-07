@@ -24,11 +24,14 @@
 #include "StudioEQ.h"
 #include "WorkflowDSP.h"
 #include "ManualUnison.h"
+#include "SaturationLevelMatch.h"
 namespace infinity {class CustomTableQuality;}
 class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
     static constexpr int processingOversampling=4;
+    // Native regression harness: not a plug-in parameter or saved setting.
+    void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     explicit SpaceInfinityProcessor(const juce::File& presetDirectory={},bool installIncludedBanks=false);
@@ -73,7 +76,7 @@ public:
     static juce::String eqId(int band,const char* field);
     static constexpr std::array<float,7> eqFrequencies{60,120,250,500,1000,3000,8000};
     static juce::StringArray oscillatorWaves(bool follow=false);
-    static float oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement=0,bool bandlimited=false,bool forceTable=false);
+    static float oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement=0,bool bandlimited=false,bool forceTable=false,float lodHint=-1);
     static float oscillatorSample(double phase,int wave);
     static float warpedSample(double phase,int wave,int mode,float amount,float modulator);
     static juce::StringArray filterNames(bool originalOnly=false);
@@ -88,6 +91,8 @@ public:
     infinity::trancearp::Settings arpSettings()const;
     void loadArpPattern(int index);
     void writeArpPhrase(const infinity::trancearp::Phrase& phrase);
+    float arpNoteGate(int step)const;
+    void setArpNoteGate(int step,float factor);
     void generateArpVariation();
     int arpPlayingStep()const{return tranceArp.displayStep.load(std::memory_order_relaxed);}
     int arpPlayingRoot()const{return tranceArp.displayRoot.load(std::memory_order_relaxed);}
@@ -196,7 +201,7 @@ private:
     std::array<std::atomic<float>,512> displayedImpulse{};
     std::atomic<double> displayedBpm{120};
     studio::Compressor studioCompressor;
-    studio::Delay studioDelay;
+    studio::Delay studioDelay;infinity::SaturationLevelMatch saturationLevelMatch;
     studio::Rhythm rhythm;
     mutable juce::SpinLock gateShapeLock;std::array<studio::EditableCurve,12> storedGateShapes{},audioGateShapes{};std::atomic<int> gateEditingSlot{0};std::atomic<bool> gateShapeTransfer{false};
     std::atomic<int> displayedGateStep{0};
@@ -288,6 +293,7 @@ private:
         VoiceCalibration calibration;
         double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,lifePhase=0,noteSeconds=0;
         double cachedPitchExponent=1.e99,cachedPitchRatio=1;
+        float cachedTimingExponent=std::numeric_limits<float>::infinity(),cachedTimingRatio=1;
         std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};
         float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
         int source = 0,sampleZone=-1,sampleLoopStart=0;
@@ -310,7 +316,7 @@ private:
         std::array<double,127> extraPhase1{}, extraPhase2{};
         double filterState[2]{}, filterCascade[2]{};
         unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
-    std::array<Voice,24> voices{};
+    std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true};
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();
     std::atomic<float> displayedFilterCutoff{8000},displayedFilterResonance{.12f},displayedFilterVowel{0},displayedFilterMorph{0};
     std::array<juce::SmoothedValue<float>,10> liveGains;
@@ -318,6 +324,7 @@ private:
     std::array<juce::SmoothedValue<float>,10> analogueDetails;
     std::array<juce::SmoothedValue<float>,4> sourcePans;AnalogueDrift boardDrift;
     std::atomic<bool> resetVoicesRequested{false};
+    std::array<std::atomic<float>,16> arpNoteGates{};
     void retireVoice(Voice&);
     std::array<std::atomic<float>*,4> macroValues{};
     std::array<std::array<std::atomic<float>*,3>,8> macroRoutes{}, macroDepths{};

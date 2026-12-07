@@ -28,6 +28,8 @@ int runStudioSmoke(){
         require(firstL>=477&&firstL<=482,"left delay timing");require(total>0,"delay impulse response");
         if(mode==1)require(firstR<0,"normal delay channel independence");else require(firstR>=1435&&firstR<=1445,"ping-pong / tap routing");
     }
+    // The first L/R pair must not become one-sided as Feedback is reduced.
+    for(float feedback:{0.f,.1f,.5f,.8f}){auto delay=std::make_unique<studio::Delay>();delay->prepare(48000);studio::Delay::Settings settings;settings.mode=2;settings.left=.01f;settings.right=.02f;settings.feedback=feedback;settings.bandwidth=1;delay->configure(settings,true);double leftEnergy=0,rightEnergy=0;for(int i=0;i<2000;++i){auto sample=delay->process(i==0?1.f:0,0);if(i>=470&&i<700)leftEnergy+=sample[0]*sample[0];if(i>=1430&&i<1660)rightEnergy+=sample[1]*sample[1];}require(leftEnergy>1e-6&&rightEnergy/leftEnergy>.7&&rightEnergy/leftEnergy<1.05,"first ping-pong pair is unbalanced / right depends on feedback");}
     // Bass-only processing must preserve the high-frequency part of a signal.
     auto bassEnergy=[](float frequency){studio::Rhythm fx;fx.prepare(48000);studio::Rhythm::Settings s;s.gate=true;s.depth=1;s.split=1;s.low=180;s.high=2600;s.steps.fill(0);fx.configure(s,120);double e=0;
         for(int i=0;i<48000;++i){const float v=.2f*std::sin(juce::MathConstants<float>::twoPi*frequency*i/48000);auto out=fx.process(v,v,0);if(i>24000)e+=out[0]*out[0];}return e;};

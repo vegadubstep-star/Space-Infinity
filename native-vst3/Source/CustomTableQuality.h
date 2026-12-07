@@ -30,13 +30,13 @@ public:
         }
         return result;
     }
-    float sample(double phase,float scan,double increment) const noexcept {
+    float sample(double phase,float scan,double increment,float lodHint=-1) const noexcept {
         if(!std::isfinite(phase)||!std::isfinite(scan)||!std::isfinite(increment)||std::abs(increment)>=.5)return 0;
-        phase-=std::floor(phase);const double x=phase*Wavetable::points;
+        if(lodHint<0||phase<0||phase>=1)phase-=std::floor(phase);const double x=phase*Wavetable::points;
         const int i=int(x),j=(i+1)&511;const float fraction=float(x-i);
         const float frame=std::clamp(scan,0.f,1.f)*(count-1);const int a=int(frame),b=std::min(count-1,a+1);
         const double bandwidth=std::abs(increment)*1024;
-        const float lod=bandwidth<=1?0.f:std::clamp(float(std::log2(bandwidth)),0.f,8.f);
+        const float lod=lodHint>=0?std::clamp(lodHint,0.f,8.f):bandwidth<=1?0.f:std::clamp(float(std::log2(bandwidth)),0.f,8.f);
         const int low=int(lod),high=std::min(8,low+1);
         const auto read=[&](int f,int level){const auto* table=tables.data()+(f*levels+level)*Wavetable::points;return table[i]+fraction*(table[j]-table[i]);};
         const auto at=[&](int f){const float first=read(f,low);return lod==low?first:first+(read(f,high)-first)*(lod-low);};
