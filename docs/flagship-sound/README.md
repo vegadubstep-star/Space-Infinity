@@ -1,7 +1,7 @@
 # Sound refinement for 0.9.10
 
 This pass improves existing signal paths rather than adding more synthesis
-features. The public 0.9.9 installer is unchanged while validation continues.
+features. The public 0.9.9 installer is unchanged; this pass has native validation and awaits owner DAW listening.
 
 - **Sample fidelity:** a fixed 16-tap polyphase reader improves fractional-pitch
   interpolation and suppresses pitched-up aliases. Shared stereo kernels keep
@@ -35,6 +35,8 @@ IDs, names, ranges, defaults, choices and ordering are unchanged.
 ## Evidence and limits
 
 The local suite passes 37 regressions, with refreshed core/cache checks.
+[Windows validation](WINDOWS_VALIDATION.json) passes all 38 native regressions,
+the waveform probe and the host-parameter inventory comparison.
 The final engine audit passes 445 cases, including 200 original-state cases
 whose left/right audio hashes match the baseline. The factory audit covers
 1,824 performances, including OPEN endpoints, continuous sweeps and macro/
@@ -57,7 +59,7 @@ does not establish perceptual uniqueness. A [matched-level listening tool](../..
 prepares owner comparisons; musical approval and independent real-DAW testing
 remain separate steps. Follow the [beta checklist](BETA_CHECKLIST.md).
 
-`VALIDATION.json` tracks Windows CI separately from owner DAW listening.
+`VALIDATION.json` records native Windows CI separately from owner DAW listening.
 Files named `WINDOWS_099_*` elsewhere describe the previous release and are
 not evidence of a new installer. No hardware-identical or artist-identical
 sound claim is established by these tests.

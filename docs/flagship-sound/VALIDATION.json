@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "native_version": "0.9.10",
-  "status": "local_validation_passed_windows_pending",
+  "status": "native_validation_passed_owner_daw_pending",
   "engine_source_commit": "7161316",
   "engine_file_sha256": {
     "SampleFidelity.h": "cfda8da6862c5251498b85987188928e061b451c1d06942ecabc8fd20f8c30e6",
@@ -35,7 +35,7 @@
   "exact_cache_native_hash_matches": 18,
   "sanitizers": "SampleFidelityCore passed AddressSanitizer and UndefinedBehaviorSanitizer",
   "human_listening_approval": "pending",
-  "windows_native_validation": "pending",
+  "windows_native_validation": "passed: 38 tests, waveform probe and 10541-parameter inventory",
   "windows_daw_validation": "pending",
   "independent_hardware_comparison": "not performed",
   "distribution": "No installer or release published; existing 0.9.9 remains available.",
@@ -43,5 +43,7 @@
   "python_regressions": {
     "atomic_factory_bank_and_history": 2,
     "factory_edit_import": 2
-  }
+  },
+  "windows_validation_source_commit": "68657746110a69e72c884644b9e0afbd76906183",
+  "windows_workflow_run_id": 47746509070
 }
