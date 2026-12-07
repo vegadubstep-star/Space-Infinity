@@ -8,12 +8,23 @@ $files = @("SPACE_INFINITY_${Version}_Windows_x64_Setup.exe", 'READ_ME_FIRST.md'
     'THIRD_PARTY_SAMPLES.md', 'SAMPLE_PROVENANCE.json', 'CC0-1.0.txt', 'Barlow-OFL.txt', 'BarlowCondensed-OFL.txt', 'IBMPlexMono-OFL.txt')
 Copy-Item "$root/docs/$installName" "$ReleaseDir/READ_ME_FIRST.md"
 Copy-Item "$root/docs/$updateName" "$ReleaseDir/$updateName"
+if ([version]$Version -ge [version]'0.9.10') {
+    Copy-Item "$root/docs/flagship-sound/PLAYER_GUIDE.md" "$ReleaseDir/PLAYER_GUIDE.md"
+    Copy-Item "$root/docs/TEST_IN_FL_STUDIO.md" "$ReleaseDir/TEST_IN_FL_STUDIO.md"
+    $files += @('PLAYER_GUIDE.md','TEST_IN_FL_STUDIO.md')
+}
 foreach ($name in @('THIRD_PARTY_SAMPLES.md','SAMPLE_PROVENANCE.json','CC0-1.0.txt')) { Copy-Item "$root/native-vst3/Samples/$name" "$ReleaseDir/$name" }
 Copy-Item "$root/native-vst3/Samples/Mapped/Nylon/PROVENANCE.json" "$ReleaseDir/NYLON_GUITAR_PROVENANCE.json"
 $files += 'NYLON_GUITAR_PROVENANCE.json'
 Copy-Item "$root/native-vst3/Assets/Fonts/OFL.txt" "$ReleaseDir/Barlow-OFL.txt"
 foreach ($fontNotice in @('BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt')) { Copy-Item "$root/native-vst3/Assets/Fonts/$fontNotice" "$ReleaseDir/$fontNotice" }
 New-Item -ItemType Directory "$ReleaseDir/audit" -Force | Out-Null
+if ([version]$Version -ge [version]'0.9.10') {
+    foreach ($name in @('VALIDATION.json','WINDOWS_VALIDATION.json','PERFORMANCE_COMPARISON.json','DSP_AUDIT.json.gz','LEGACY_AUDIO_HASHES.json.gz')) {
+        Copy-Item "$root/docs/flagship-sound/$name" "$ReleaseDir/audit/SOUND_REFINEMENT_$name"
+        $files += "audit/SOUND_REFINEMENT_$name"
+    }
+}
 foreach ($name in @('STUDIO_OVERHAUL_20261202_VERIFICATION.json','STUDIO_OVERHAUL_20261202_TESTS.json','STUDIO_OVERHAUL_20261202_COMPLETED.md','NOISE_SUB_FILTER_LAYOUT_20261202.md')) {
     Copy-Item "$root/docs/audit/$name" "$ReleaseDir/audit/$name"
     $files += "audit/$name"

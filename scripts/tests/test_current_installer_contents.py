@@ -91,6 +91,14 @@ def verify_factory400(archive,version,prefix,folder):
         expected={'Bass':75,'Leads':95,'Plucks':80,'Pads':65,'Stabs':35,'Instruments':35,'Arps':15}
         assert catalog['active_presets']==audit['presets']==400 and catalog['categories']==audit['categories']==expected
         assert catalog['bank_sha256']==audit['bank_sha256']
+        if tuple(map(int,version.split('.'))) >= (0,9,10):
+            for name in ('PLAYER_GUIDE.md','TEST_IN_FL_STUDIO.md'):
+                assert name in m['files'] and len(read(name))>500,name
+            sound=doc('audit/SOUND_REFINEMENT_VALIDATION.json')
+            assert sound['native_version']==version and sound['host_parameters_preserved']==10541 and sound['core_oversampling']==4
+            assert catalog['sound_quality_revision']==1 and catalog['minimum_version']=='0.9.10'
+            assert 'SpaceInfinitySampleFidelityCore' in native and 'SpaceInfinityAnalogueResponseCore' in native
+            assert doc('audit/SOUND_REFINEMENT_WINDOWS_VALIDATION.json')['status']=='passed'
         assert catalog['makina_arps']==10 and catalog['trance_arps']==5
         assert audit['exact_shipping_states_with_native_payload_hashes']==400 and audit['native_render_failures']==0
         assert audit['maximum_pre_safety_peak']<1 and audit['maximum_reconstructed_true_peak_4x']<1
