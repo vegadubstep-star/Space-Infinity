@@ -2,6 +2,47 @@
 #include <complex>
 
 namespace {
+constexpr const char* presetFxEnableIds[]{"compEnabled","delayEnabled","convolverEnabled","gateEnabled","chorusEnabled","flangerEnabled","phaserEnabled","reverbEnabled","distEnabled"};
+}
+std::array<int,9> SpaceInfinityProcessor::presetFxOrder() const {
+    std::array<int,9> result{};const auto bits=presetFxOrderBits.load();
+    for(int i=0;i<9;++i)result[size_t(i)]=int((bits>>(i*4))&15);return result;
+}
+void SpaceInfinityProcessor::movePresetEffect(int stage,int direction){
+    if(comparingOriginalPreset())compareOriginalPreset(false);
+    auto order=presetFxOrder();const int present=presetFxPresence();
+    for(int i=0;i<9;++i)if(order[size_t(i)]==stage){
+        int next=i+(direction<0?-1:1);while(next>=0&&next<9&&!(present&(1<<order[size_t(next)])))next+=direction<0?-1:1;
+        if(next<0||next>=9)return;std::swap(order[size_t(i)],order[size_t(next)]);
+        uint64_t bits=0;for(int j=0;j<9;++j)bits|=uint64_t(order[size_t(j)])<<(4*j);presetFxOrderBits.store(bits);updateHostDisplay();return;
+    }
+}
+int SpaceInfinityProcessor::presetFxPresence() const {
+    int enabled=0;for(int i=0;i<9;++i)if(state.getRawParameterValue(presetFxEnableIds[i])->load()>.5f||(i==3&&state.getRawParameterValue("pumpEnabled")->load()>.5f))enabled|=1<<i;
+    const int mask=presetFxMask.load();return mask<0?enabled:mask|enabled;
+}
+void SpaceInfinityProcessor::setPresetEffectPresent(int stage,bool present){
+    if(stage<0||stage>=9)return;
+    if(comparingOriginalPreset())compareOriginalPreset(false);
+    const int mask=presetFxPresence();presetFxMask.store(present?mask|(1<<stage):mask&~(1<<stage));
+    auto* p=state.getParameter(presetFxEnableIds[stage]);p->beginChangeGesture();p->setValueNotifyingHost(present?1.f:0.f);p->endChangeGesture();
+    if(stage==3&&!present){auto* pump=state.getParameter("pumpEnabled");pump->beginChangeGesture();pump->setValueNotifyingHost(0);pump->endChangeGesture();}
+    if(present)collapsePresetEffect(stage,false);updateHostDisplay();
+}
+void SpaceInfinityProcessor::collapsePresetEffect(int stage,bool collapsed){
+    if(stage<0||stage>=9)return;const int mask=1<<stage;if(collapsed)presetFxCollapsed.fetch_or(mask);else presetFxCollapsed.fetch_and(~mask);updateHostDisplay();
+}
+void SpaceInfinityProcessor::restorePresetFxLayout(const juce::XmlElement& xml){
+    uint64_t bits=0;int seen=0;const auto list=juce::StringArray::fromTokens(xml.getStringAttribute("presetFxOrder"),",","");
+    if(list.size()==9)for(int i=0;i<9;++i){const auto text=list[i].trim();const int n=text.getIntValue();if(text!=juce::String(n)||n<0||n>8||(seen&(1<<n))){seen=0;break;}seen|=1<<n;bits|=uint64_t(n)<<(4*i);}
+    presetFxOrderBits.store(seen==511?bits:defaultFxOrderBits);presetFxMask.store(juce::jlimit(-1,511,xml.getIntAttribute("presetFxPresence",-1)));presetFxCollapsed.store(xml.getIntAttribute("presetFxCollapsed",0)&511);
+}
+std::array<std::array<float,512>,2> SpaceInfinityProcessor::effectStereoScope(int stage) const {
+    std::array<std::array<float,512>,2> result{};if(stage<0||stage>=9)return result;const auto s=size_t(stage);const unsigned end=effectScopeHead[s].load(std::memory_order_acquire);
+    for(int ch=0;ch<2;++ch)for(unsigned i=0;i<512;++i)result[size_t(ch)][i]=effectScopeRing[s][size_t(ch)][(end+i)&511].load(std::memory_order_relaxed);return result;
+}
+
+namespace {
 constexpr const char* impulseIds[]{"irPreset","irSize","irTone","irPredelay","irSync","irAttack","irDecay","irDamp","irGain","irReverse","irMinimumPhase"};
 }
 class ImpulseWorker final : public juce::Thread,private juce::AudioProcessorValueTreeState::Listener {
@@ -85,6 +126,7 @@ void SpaceInfinityProcessor::rebuildImpulse(){
     juce::AudioBuffer<float> delayed(prepared.getNumChannels(),length+pre);delayed.clear();
     for(int ch=0;ch<prepared.getNumChannels();++ch)delayed.copyFrom(ch,pre,prepared,ch,0,length);
     if(request==impulseRequest.load(std::memory_order_relaxed)){
+        displayedImpulseSeconds.store(float(delayed.getNumSamples()/rate));
         for(int bin=0;bin<512;++bin){const int begin=bin*delayed.getNumSamples()/512,end=juce::jmax(begin+1,(bin+1)*delayed.getNumSamples()/512);float high=0;
             for(int ch=0;ch<delayed.getNumChannels();++ch)for(int i=begin;i<juce::jmin(end,delayed.getNumSamples());++i)high=juce::jmax(high,std::abs(delayed.getSample(ch,i)));
             displayedImpulse[size_t(bin)].store(high,std::memory_order_relaxed);}
@@ -200,6 +242,7 @@ juce::String SpaceInfinityProcessor::modulationDepthFor(const juce::String& desc
     const int source=amp?9:n+(performance?6:lfo?3:0),target=flexibleTargetIndex(parameter);if(target<0)return {};for(int slot=0;slot<16;++slot)if(flexibleSourceTarget(source,slot)==target)return flexibleDepthId(source,slot);return {};
 }
 void SpaceInfinityProcessor::prepareWorkflow(double rate){const char* detailIds[]{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"};for(int i=0;i<10;++i){analogueDetails[size_t(i)].reset(rate,.025);analogueDetails[size_t(i)].setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f?param(detailIds[i]):0);}const char* panIds[]{"osc1Pan","osc2Pan","subPan","noisePan"};for(int i=0;i<4;++i){sourcePans[size_t(i)].reset(rate,.012);sourcePans[size_t(i)].setCurrentAndTargetValue(param(panIds[i]));}boardDrift.reset(0x8ab75du);
+appliedPresetFxOrder=presetFxOrderBits.load();presetFxTransition.reset(rate,.005);presetFxTransition.setCurrentAndTargetValue(1);for(auto& head:effectScopeHead)head.store(0);for(auto& stage:effectScopeRing)for(auto& channel:stage)for(auto& sample:channel)sample.store(0);
 for(auto& comparison:fxComparisons)comparison.prepare(rate);delayWetEQ.prepare(rate);reverbWetEQ.prepare(rate);smoothFlanger.prepare(rate);workflowDry.setSize(2,juce::jmax(1,maximumHostBlock*processingOversampling));const bool enabled[]{param("compEnabled")>.5f,param("delayEnabled")>.5f,param("convolverEnabled")>.5f,param("gateEnabled")>.5f||param("pumpEnabled")>.5f,param("chorusEnabled")>.5f,param("flangerEnabled")>.5f&&param("flanger")>0,param("phaserEnabled")>.5f&&param("phaser")>0,param("reverbEnabled")>.5f,param("distEnabled")>.5f};
 for(size_t i=0;i<fxGain.size();++i){auto& g=fxGain[i];g.reset(rate,.025);const float db=param(("fxOutput"+juce::String(int(i))).toRawUTF8());g.setCurrentAndTargetValue(studioSignalFlow.load()&&enabled[i]?(db<=-24?0:juce::Decibels::decibelsToGain(db)):1);}for(auto& p:fxPeak)p.store(0);for(auto& p:fxClip)p.store(false);
     const float values[]{juce::Decibels::decibelsToGain(param("osc1Gain"))*(param("osc1Enabled")>.5f?1:0),juce::Decibels::decibelsToGain(param("osc2Gain"))*(param("osc2Enabled")>.5f?1:0),param("mix"),param("noiseLevel"),param("subLevel")*(param("subEnabled")>.5f?1:0),param("routeA"),param("routeB"),param("routeSub"),param("routeNoise"),param("res")};for(int i=0;i<10;++i){liveGains[size_t(i)].reset(rate,.005);liveGains[size_t(i)].setCurrentAndTargetValue(values[i]);}}
@@ -217,6 +260,7 @@ void SpaceInfinityProcessor::finishEffect(int index,juce::AudioBuffer<float>& au
     auto& match=fxComparisons[size_t(index)];match.learn(enabled&&db>-24&&fxCompare[size_t(index)].load(),fxInputEnergy[size_t(index)],energy/juce::jmax(1,audio.getNumSamples()*2),audio.getNumSamples());
     float peak=0;for(int i=0;i<audio.getNumSamples();++i){const float gain=g.getNextValue()*match.next();for(int ch=0;ch<2;++ch){const float v=audio.getSample(ch,i)*gain;audio.setSample(ch,i,v);peak=std::max(peak,std::abs(v));}}
     auto old=fxPeak[size_t(index)].load();while(peak>old&&!fxPeak[size_t(index)].compare_exchange_weak(old,peak)){}if(peak>=1)fxClip[size_t(index)].store(true);
+    if(effectScopeViewers[size_t(index)].load(std::memory_order_relaxed)>0){auto& ring=effectScopeRing[size_t(index)];unsigned head=effectScopeHead[size_t(index)].load(std::memory_order_relaxed);for(int n=0;n<audio.getNumSamples();n+=juce::jmax(1,processingOversampling),++head)for(int ch=0;ch<2;++ch)ring[size_t(ch)][head&511].store(audio.getSample(ch,n),std::memory_order_relaxed);effectScopeHead[size_t(index)].store(head,std::memory_order_release);}
 }
 
 sampleassist::Suggestion SpaceInfinityProcessor::analyseSample(){

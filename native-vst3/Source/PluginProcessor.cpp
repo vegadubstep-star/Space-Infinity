@@ -1422,11 +1422,25 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     }
     const auto oldTempo=displayedBpm.exchange(delayBpm,std::memory_order_relaxed);
     if(std::abs(oldTempo-delayBpm)>.001&&param("irSync")>0)impulseRequest.fetch_add(1,std::memory_order_relaxed);
+    // Publish routing at a block boundary under a short fade. No audio-thread
+    // allocation, locks or state-tree reads are needed for a rack edit.
+    const auto requestedOrder=presetFxOrderBits.load(std::memory_order_relaxed);
+    if(requestedOrder!=appliedPresetFxOrder){
+        presetFxTransition.setTargetValue(0);
+        if(!presetFxTransition.isSmoothing()&&presetFxTransition.getCurrentValue()==0){appliedPresetFxOrder=requestedOrder;presetFxTransition.setTargetValue(1);}
+    }else presetFxTransition.setTargetValue(1);
+    juce::dsp::AudioBlock<float> block(b);
+    juce::dsp::ProcessContextReplacing<float> context(block);
+    configureWetEQ();
+    for(int position=0;position<9;++position)switch(int((appliedPresetFxOrder>>(position*4))&15)){
+    case 8: {
     beginEffect(8,b);
     const bool distort=param("distEnabled")>.5f;
     distortion.beginBlock();
     if(distort){studio::Distortion::Settings settings;settings.type=int(param("distType"));settings.inputDb=param("distInput");settings.tone=param("distTone");settings.hq=param("distHQ")>.5f;settings.hot=param("distHot")>.5f;settings.drive=param("distDrive");settings.mix=param("distMix");settings.filterPosition=int(param("distFilterPosition"));settings.frequency=param("distFrequency");if(param("distFollowCutoff")>.5f){settings.frequency=juce::jlimit(20.0f,20000.0f,visualCutoff*4);settings.filterPosition=2;settings.filterMorph=0;}settings.q=param("distQ");settings.filterMorph=param("distFollowCutoff")>.5f?0:param("distFilterMorph");for(int i=0;i<9;++i){settings.a[size_t(i)]=param(("distShape0_"+juce::String(i)).toRawUTF8());settings.b[size_t(i)]=param(("distShape1_"+juce::String(i)).toRawUTF8());}distortion.configure(settings);for(int i=0;i<b.getNumSamples();++i){const auto value=distortion.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}
     distortion.endBlock();finishEffect(8,b,distort);
+    break; }
+    case 3: {
     beginEffect(3,b);
     studio::Rhythm::Settings rhythmSettings;
     rhythmSettings.gate=param("gateEnabled")>.5f;rhythmSettings.pump=param("pumpEnabled")>.5f;
@@ -1447,6 +1461,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     gateViewPhase.store(rhythm.displayPhase);
     displayedGateStep.store(rhythm.displayStep,std::memory_order_relaxed);
     finishEffect(3,b,rhythmSettings.gate||rhythmSettings.pump);
+    break; }
+    case 0: {
     beginEffect(0,b);
     const int compressorMode=int(param("compMode"));
     if(compressorMode==0){
@@ -1484,16 +1500,18 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         for(size_t i=0;i<3;++i){compLevels[i].store(studioCompressor.input[i],std::memory_order_relaxed);compReduction[i].store(studioCompressor.reduction[i],std::memory_order_relaxed);}
     }
     finishEffect(0,b,param("compEnabled")>.5f);
+    break; }
+    case 4: {
     beginEffect(4,b);
     chorus.setRate(param("chorusRate"));
     chorus.setDepth(param("chorusDepth"));
     chorus.setCentreDelay(param("chorusDelay"));
     chorus.setFeedback(param("chorusFeedback"));
     chorus.setMix(juce::jlimit(0.0f,1.0f,param("chorus")+0.4f*fxModulation[7]));
-    juce::dsp::AudioBlock<float> block(b);
-    juce::dsp::ProcessContextReplacing<float> context(block);
     if(param("chorusEnabled")>0.5f){if(param("chorusEngine")>.5f){dimensionChorus.configure(int(param("dimensionMode")),param("dimensionWidth"),param("dimensionTone"),juce::jlimit(0.0f,1.0f,param("chorus")+.4f*fxModulation[7]));for(int i=0;i<b.getNumSamples();++i){const auto value=dimensionChorus.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}else chorus.process(context);}
     finishEffect(4,b,param("chorusEnabled")>.5f);
+    break; }
+    case 5: {
     beginEffect(5,b);
     const float flangeMix=param("flangerEnabled")>0.5f?param("flanger"):0.0f;
     flanger.setRate(param("flangerRate"));
@@ -1508,6 +1526,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     }
     flangerActive=flangeMix>0.0f;
     finishEffect(5,b,flangeMix>0);
+    break; }
+    case 6: {
     beginEffect(6,b);
     const float phaseMix=param("phaserEnabled")>0.5f?param("phaser"):0.0f;
     phaser.setRate(param("phaserRate"));
@@ -1523,8 +1543,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
 
 
     finishEffect(6,b,phaseMix>0);
+    break; }
+    case 1: {
     beginEffect(1,b);
-    configureWetEQ();
     if(int(param("echoMode"))==0){
     static constexpr double divisions[]{0,.25,.5,.75,1};
     const int division=int(param("delaySync"));
@@ -1552,6 +1573,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         for(int i=0;i<b.getNumSamples();++i){const auto unshaped=studioDelay.process(left[i],right[i]);const auto wet=delayWetEQ.process(unshaped[0],unshaped[1]);const float mix=echoWet.getNextValue();left[i]=(1-mix)*left[i]+mix*wet[0];right[i]=(1-mix)*right[i]+mix*wet[1];}
     }
     finishEffect(1,b,param("delayEnabled")>.5f);
+    break; }
+    case 7: {
     beginEffect(7,b);
     for(int ch=0;ch<2;++ch)workflowDry.copyFrom(ch,0,b,ch,0,b.getNumSamples());
     auto params=reverb.getParameters();
@@ -1566,6 +1589,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     reverb.setParameters(params);reverb.processStereo(left,right,b.getNumSamples());
     for(int i=0;i<b.getNumSamples();++i){const auto wet=reverbWetEQ.process(left[i],right[i]);const float reverbDry=reverbDryGain.getNextValue();left[i]=workflowDry.getSample(0,i)*reverbDry+wet[0];right[i]=workflowDry.getSample(1,i)*reverbDry+wet[1];}
     finishEffect(7,b,param("reverbEnabled")>.5f);
+    break; }
+    case 2: {
     beginEffect(2,b);
     if(sampleGuard.isLocked()&&impulsePending){
         convolver.loadImpulseResponse(std::move(pendingImpulse),pendingImpulseRate,juce::dsp::Convolution::Stereo::yes,juce::dsp::Convolution::Trim::no,juce::dsp::Convolution::Normalise::no);
@@ -1583,6 +1608,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         offset+=n;
     }
     finishEffect(2,b,param("convolverEnabled")>.5f);
+    break; }
+    }
+    if(presetFxTransition.isSmoothing()||presetFxTransition.getCurrentValue()!=1)for(int n=0;n<b.getNumSamples();++n){const float fade=presetFxTransition.getNextValue();left[n]*=fade;right[n]*=fade;}
     if(param("eqEnabled")>0.5f){
         for(size_t band=0;band<eqParameters.size();++band){
             const auto& values=eqParameters[band];
@@ -1646,7 +1674,7 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
     bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
-void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
+void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();juce::StringArray order;for(int stage:presetFxOrder())order.add(juce::String(stage));t.setProperty("presetFxOrder",order.joinIntoString(","),nullptr);t.setProperty("presetFxPresence",presetFxPresence(),nullptr);t.setProperty("presetFxCollapsed",presetFxCollapsed.load(),nullptr);t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
     const juce::SpinLock::ScopedLockType lock(sampleLock);
     if(importedBytes.getSize()!=0)xml->setAttribute("sampleWav",importedBytes.toBase64Encoding());
     saveSampleMap(*xml);
@@ -1708,6 +1736,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
             if(presentParameters.find(ranged->paramID.toStdString())==presentParameters.end())
                 ranged->setValueNotifyingHost(ranged->getDefaultValue());
     }
+    restorePresetFxLayout(*xml);
     refinedSound.store(xml->getIntAttribute("soundQualityRevision",0)>0);state.replaceState(juce::ValueTree::fromXml(*xml));spaceStack->restore(suite);syncSuiteLatency();restoreGateShapes();restoreFlexibleRoutes();resetVoicesRequested.store(true);if(!comparisonSwitching)captureComparisonBaseline();}
 namespace {
 const juce::var& tranceFactoryBank(){
@@ -1725,6 +1754,7 @@ juce::String SpaceInfinityProcessor::presetCategory(int index){
 juce::String SpaceInfinityProcessor::presetCreator(int index){return index>0?tranceFactoryBank()["presets"][index-1].getProperty("creator","Orbital Audio").toString():juce::String{};}
 juce::String SpaceInfinityProcessor::presetTags(int index){return index>0?tranceFactoryBank()["presets"][index-1].getProperty("tags",presetCategory(index)).toString():juce::String("Init");}
 void SpaceInfinityProcessor::loadPreset(int index){
+    presetFxOrderBits.store(defaultFxOrderBits);presetFxMask.store(-1);presetFxCollapsed.store(0);
     if(spaceStack)spaceStack->reset();
     if(index<0||index>=presetNames().size())return;
     for(auto& comparison:fxCompare)comparison.store(false);

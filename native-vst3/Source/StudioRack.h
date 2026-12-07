@@ -1,7 +1,7 @@
 #pragma once
 #include "PluginProcessor.h"
 #include "HardwareTheme.h"
-class StudioRack final : public juce::Component,private juce::Timer {
+class StudioRack final : public juce::Component,public juce::DragAndDropContainer,private juce::Timer {
 public:
     explicit StudioRack(SpaceInfinityProcessor&);
     ~StudioRack() override;

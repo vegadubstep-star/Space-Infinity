@@ -4,6 +4,7 @@
 #include "WorkflowControls.h"
 #include "TimingReadout.h"
 #include "FrequencySplitter.h"
+#include "StudioFxDisplays.h"
 #include <complex>
 namespace {
 using SliderBinding=juce::AudioProcessorValueTreeState::SliderAttachment;
@@ -108,34 +109,6 @@ public:
     void resized()override{choices[0]->setBounds(getWidth()-290,4,135,22);const int mode=int(processor.state.getRawParameterValue("compMode")->load());switches[0]->setVisible(mode!=0);switches[0]->setBounds(getWidth()-150,4,145,22);for(auto& k:knobs)k->setVisible(false);const auto place=[&](std::initializer_list<int> indices,int y,int width){int i=0;const int cell=width/int(indices.size());for(int index:indices){knobs[size_t(index)]->setVisible(true);knobs[size_t(index)]->setBounds(8+i++*cell,y,cell,77);}};if(mode==0)place({0,1,2,3,13},45,getWidth()-16);else{place({0,1,2,3,4,5},38,getWidth()-250);if(mode==2)place({6,7,8,9,10,11},126,getWidth()-16);}graph.setVisible(mode!=0);graph.setEnabled(mode==2);graph.setBounds(getWidth()-235,40,222,73);}
     CompGraph graph;
 };
-class DelayGraph final : public juce::Component {
-public:
-    explicit DelayGraph(SpaceInfinityProcessor& p):processor(p){}
-    void paint(juce::Graphics& g)override{
-        const auto r=getLocalBounds().toFloat().reduced(3);HardwareTheme::display(g,r);
-        const float centre=value("echoFrequency"),span=std::exp2(.15f+value("echoBandwidth")*6);juce::Path curve;
-        for(int i=0;i<=int(r.getWidth());++i){const float hz=20*std::pow(1000.0f,float(i)/r.getWidth());const float hp=hz/std::sqrt(hz*hz+(centre/span)*(centre/span));const float lp=centre*span/std::sqrt(hz*hz+centre*span*centre*span);
-            const float yy=r.getBottom()-juce::jlimit(0.0f,1.0f,hp*lp)*(r.getHeight()-12);if(i==0)curve.startNewSubPath(r.getX(),yy);else curve.lineTo(r.getX()+i,yy);}
-        auto fill=curve;fill.lineTo(r.getBottomRight());fill.lineTo(r.getBottomLeft());fill.closeSubPath();
-        g.setGradientFill(juce::ColourGradient(juce::Colour(0x7776ceff),0,r.getY(),juce::Colour(0x1076ceff),0,r.getBottom(),false));g.fillPath(fill);
-        g.setColour(juce::Colour(0xffceeeff));g.strokePath(curve,juce::PathStrokeType(1.5f));
-        if(spectrum){const auto scope=processor.outputScope(true);std::array<float,1024> bins{};for(int i=0;i<512;++i)bins[size_t(i)]=scope[size_t(i)]*(.5f-.5f*std::cos(juce::MathConstants<float>::twoPi*i/511));fft.performFrequencyOnlyForwardTransform(bins.data());
-            juce::Path trace;for(int x=0;x<int(r.getWidth());++x){const float hz=20*std::pow(1000.0f,x/r.getWidth());const int bin=juce::jlimit(1,255,int(hz*512/(processor.getSampleRate()>0?processor.getSampleRate():48000.0)));
-                const float db=juce::Decibels::gainToDecibels(bins[size_t(bin)]/128,-90.0f);const float y=r.getBottom()-juce::jlimit(0.0f,1.0f,(db+90)/90)*r.getHeight();if(x==0)trace.startNewSubPath(r.getX(),y);else trace.lineTo(r.getX()+x,y);}
-            g.setColour(juce::Colour(0x99eecba0));g.strokePath(trace,juce::PathStrokeType(.8f));}
-        g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffc6d6e8));g.drawText(spectrum?"FILTER / OUTPUT SPECTRUM":"DRAG: FILTER FREQ / WIDTH",getLocalBounds().reduced(7).withHeight(12),juce::Justification::centredLeft);
-    }
-    void mouseDown(const juce::MouseEvent& e)override{for(const char* id:{"echoFrequency","echoBandwidth"})processor.state.getParameter(id)->beginChangeGesture();dragging=true;mouseDrag(e);}
-    void mouseDrag(const juce::MouseEvent& e)override{if(!dragging)return;set("echoFrequency",20*std::pow(800.0f,juce::jlimit(0.0f,1.0f,float(e.x)/getWidth())));set("echoBandwidth",1-juce::jlimit(0.0f,1.0f,float(e.y)/getHeight()));repaint();}
-    void mouseUp(const juce::MouseEvent&)override{finish();}
-    void mouseDoubleClick(const juce::MouseEvent&)override{spectrum=!spectrum;repaint();}
-    ~DelayGraph()override{finish();}
-private:
-    SpaceInfinityProcessor& processor;juce::dsp::FFT fft{9};bool spectrum=false,dragging=false;
-    float value(const char* id){return processor.state.getRawParameterValue(id)->load();}
-    void set(const char* id,float v){auto* p=processor.state.getParameter(id);p->setValueNotifyingHost(p->convertTo0to1(v));}
-    void finish(){if(dragging)for(const char* id:{"echoFrequency","echoBandwidth"})processor.state.getParameter(id)->endChangeGesture();dragging=false;}
-};
 class DelayModule final : public Module {
 public:
     explicit DelayModule(SpaceInfinityProcessor& p):Module(p,"STEREO DELAY","delayEnabled"),graph(p){
@@ -144,12 +117,21 @@ public:
         const char* names[]{"TIME L","TIME R","OFFSET L","OFFSET R","FEEDBACK","FREQ","Q / WIDTH","MIX","LEVEL","LEGACY TIME","LEGACY TONE","LEGACY MIX"};
         for(int i=0;i<12;++i)knob(ids[i],names[i]);addAndMakeVisible(graph);
     }
-    void resized()override{choices[0]->setBounds(200,4,145,22);const bool legacy=processor.state.getRawParameterValue("echoMode")->load()<.5f,linked=processor.state.getRawParameterValue("echoLink")->load()>.5f;for(int i=0;i<12;++i)knobs[size_t(i)]->setVisible(legacy?(i==4||i>=9):i<9);for(auto& t:switches)t->setVisible(!legacy);choices[1]->setVisible(!legacy);choices[2]->setVisible(!legacy);graph.setVisible(!legacy);if(legacy){const int order[]{9,4,10,11},width=(getWidth()-16)/4;for(int i=0;i<4;++i)knobs[size_t(order[i])]->setBounds(8+i*width,45,width,78);return;}switches[0]->setBounds(getWidth()-155,4,75,22);switches[1]->setBounds(getWidth()-80,4,70,22);row({8,39,getWidth()-275,78},0,4);graph.setBounds(getWidth()-257,40,245,94);knobs[0]->setEnabled(processor.state.getRawParameterValue("echoSyncL")->load()<.5f);knobs[1]->setEnabled(!linked&&processor.state.getRawParameterValue("echoSyncR")->load()<.5f);knobs[3]->setEnabled(!linked);choices[2]->setEnabled(!linked);choices[1]->setBounds(12,121,110,22);choices[2]->setBounds(128,121,110,22);row({8,151,getWidth()-16,76},4,5);}
-    DelayGraph graph;
+    void resized()override{
+        choices[0]->setBounds(200,4,145,22);const bool legacy=processor.state.getRawParameterValue("echoMode")->load()<.5f,linked=processor.state.getRawParameterValue("echoLink")->load()>.5f;
+        for(int i=0;i<12;++i)knobs[size_t(i)]->setVisible(legacy?(i==4||i>=9):i<9);for(auto& t:switches)t->setVisible(!legacy);choices[1]->setVisible(!legacy);choices[2]->setVisible(!legacy);
+        graph.setVisible(true);graph.setBounds(12,40,juce::jmin(285,getWidth()/3),170);const int x=graph.getRight()+10,w=getWidth()-x-10;
+        if(legacy){const int order[]{9,4,10,11};for(int i=0;i<4;++i)knobs[size_t(order[i])]->setBounds(x+i*w/4,62,w/4,85);return;}
+        switches[0]->setBounds(getWidth()-155,4,75,22);switches[1]->setBounds(getWidth()-80,4,70,22);row({x,39,w,78},0,4);
+        knobs[0]->setEnabled(processor.state.getRawParameterValue("echoSyncL")->load()<.5f);knobs[1]->setEnabled(!linked&&processor.state.getRawParameterValue("echoSyncR")->load()<.5f);knobs[3]->setEnabled(!linked);choices[2]->setEnabled(!linked);
+        choices[1]->setBounds(x,120,110,22);choices[2]->setBounds(x+116,120,110,22);row({x,151,w,76},4,5);
+    }
+    studiofx::DelayDisplay graph;
 };
 class ConvolverModule final : public Module,public juce::FileDragAndDropTarget {
 public:
-    explicit ConvolverModule(SpaceInfinityProcessor& p):Module(p,"CONVOLVER","convolverEnabled"){
+    explicit ConvolverModule(SpaceInfinityProcessor& p):Module(p,"CONVOLVER","convolverEnabled"),graph(p){
+        addAndMakeVisible(graph);
         choice("irPreset","Impulse library");choice("irSync","Pre-delay BPM / milliseconds");toggle("irMinimumPhase","MIN PHASE");toggle("irReverse","REVERSE");
         const char* ids[]{"irSize","irTone","irPredelay","irAttack","irDecay","irDamp","irGain","convolverMix","irOutput"};
         const char* names[]{"SIZE","TONE","PRE-DELAY","ATTACK","DECAY","DAMP","IR DRIVE","DRY / WET","WET LEVEL"};for(int i=0;i<9;++i)knob(ids[i],names[i]);
@@ -159,22 +141,16 @@ public:
     }
     bool isInterestedInFileDrag(const juce::StringArray& files)override{return files.size()==1&&files[0].endsWithIgnoreCase(".wav");}
     void filesDropped(const juce::StringArray& files,int,int)override{if(files.size())import(juce::File(files[0]));}
-    void paint(juce::Graphics& g)override{Module::paint(g);const auto r=impulseArea().toFloat();HardwareTheme::display(g,r);
-        const auto data=processor.impulseView();const bool loaded=processor.impulseName()!="DROP OR LOAD AN IMPULSE";juce::Path trace;trace.startNewSubPath(r.getX(),r.getBottom());
-        for(int i=0;i<512;++i)trace.lineTo(r.getX()+r.getWidth()*i/511,r.getBottom()-juce::jlimit(0.0f,1.0f,(juce::Decibels::gainToDecibels(data[size_t(i)],-72.0f)+72)/72)*(r.getHeight()-18));
-        if(loaded){auto fill=trace;fill.lineTo(r.getBottomRight());fill.closeSubPath();g.setGradientFill(juce::ColourGradient(juce::Colour(0x5576ceff),0,r.getY(),juce::Colour(0x1076ceff),0,r.getBottom(),false));g.fillPath(fill);g.setColour(HardwareTheme::activeLight());g.strokePath(trace,juce::PathStrokeType(1.1f));}else{g.setColour(instrument::colour(instrument::grid));g.drawHorizontalLine(int(r.getBottom()-3),r.getX()+3,r.getRight()-3);}
-        g.setColour(instrument::colour(instrument::text));g.setFont(instrument::body(10));g.drawText(processor.impulseBuilding()?"PREPARING IMPULSE...":processor.impulseName(),impulseArea().reduced(5).withHeight(13),juce::Justification::centredLeft);
-        g.drawText("IR saved inside your preset",12,150,getWidth()/3,17,juce::Justification::centredLeft);if(!advanced.getToggleState()){g.setColour(instrument::colour(instrument::secondary));g.drawText("Choose a space, set its size and decay, then blend with DRY / WET.",getWidth()/3+20,145,getWidth()*2/3-30,40,juce::Justification::centred);}
-    }
-    void resized()override{choices[0]->setBounds(150,4,175,22);previous.setBounds(330,4,24,22);next.setBounds(357,4,24,22);load.setBounds(386,4,77,22);
+    void paint(juce::Graphics& g)override{Module::paint(g);g.setColour(instrument::colour(instrument::secondary));g.setFont(instrument::body(10));g.drawText("IR saved inside your preset",12,advanced.getToggleState()?155:185,getWidth()/3,14,juce::Justification::centredLeft);}
+    void resized()override{graph.setBounds(12,42,getWidth()/3-5,advanced.getToggleState()?111:142);choices[0]->setBounds(150,4,175,22);previous.setBounds(330,4,24,22);next.setBounds(357,4,24,22);load.setBounds(386,4,77,22);
         const bool full=advanced.getToggleState();for(auto& k:knobs)k->setVisible(full);for(auto& t:switches)t->setVisible(full);choices[1]->setVisible(full);
         advanced.setBounds(12,202,juce::jmin(150,getWidth()/3-10),22);
-        if(full){switches[0]->setBounds(getWidth()-230,4,115,22);switches[1]->setBounds(getWidth()-115,4,110,22);row({getWidth()/3+20,42,getWidth()*2/3-30,82},0,6);row({getWidth()/3+20,137,getWidth()*2/3-30,79},6,3);choices[1]->setBounds(12,176,getWidth()/3-10,24);}
+        if(full){switches[0]->setBounds(getWidth()-230,4,115,22);switches[1]->setBounds(getWidth()-115,4,110,22);row({getWidth()/3+20,42,getWidth()*2/3-30,82},0,6);row({getWidth()/3+20,137,getWidth()*2/3-30,79},6,3);choices[1]->setBounds(12,174,getWidth()/3-10,22);}
         else{const int ids[]{0,1,2,4,7};const int x=getWidth()/3+20,width=getWidth()*2/3-30;for(int i=0;i<5;++i){auto& k=knobs[size_t(ids[i])];k->setVisible(true);k->setBounds(x+i*width/5,50,width/5,84);}}
     }
 private:
+    studiofx::ImpulseDisplay graph;
     juce::TextButton previous{"<"},next{">"},load{"LOAD IR"},advanced{"ADVANCED"};std::unique_ptr<juce::FileChooser> chooser;
-    juce::Rectangle<int> impulseArea()const{return {12,42,getWidth()/3-5,99};}
     void step(int direction){auto& box=choices[0]->box;box.setSelectedItemIndex((box.getSelectedItemIndex()+direction+5)%5,juce::sendNotificationSync);}
     void import(const juce::File& file){const auto r=processor.importImpulse(file);if(r.failed())juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Impulse response",r.getErrorMessage());repaint();}
     void open(){chooser=std::make_unique<juce::FileChooser>("Load impulse response",juce::File{},"*.wav");juce::Component::SafePointer<ConvolverModule> safe(this);
@@ -191,12 +167,14 @@ public:
 };
 class FlangerModule final:public Module {
 public:
-    explicit FlangerModule(SpaceInfinityProcessor& p):Module(p,"STEREO FLANGER","flangerEnabled"){
+    explicit FlangerModule(SpaceInfinityProcessor& p):Module(p,"STEREO FLANGER","flangerEnabled"),graph(p,5){
+        addAndMakeVisible(graph);
         choice("flangerMode","Legacy / smooth stereo flanger");
         const char* ids[]{"flangerRate","flangerDepth","flangerDelay","flangerFeedback","flangerStereo","flanger"};
         const char* names[]{"RATE","DEPTH","DELAY","FEEDBACK","STEREO","MIX"};for(int i=0;i<6;++i)knob(ids[i],names[i]);
     }
-    void resized()override{choices[0]->setBounds(getWidth()-180,4,170,22);row({8,37,getWidth()-16,78},0,6);knobs[4]->setEnabled(processor.state.getRawParameterValue("flangerMode")->load()>.5f);}
+    void resized()override{choices[0]->setBounds(getWidth()-180,4,170,22);graph.setBounds(12,40,juce::jmin(285,getWidth()/3),170);row({graph.getRight()+8,62,getWidth()-graph.getRight()-16,85},0,6);knobs[4]->setEnabled(processor.state.getRawParameterValue("flangerMode")->load()>.5f);}
+    studiofx::StereoDisplay graph;
 };
 class WetEQPanel final:public juce::Component {
     std::vector<std::unique_ptr<Knob>> controls;
@@ -205,21 +183,37 @@ public:
     void resized()override{const int bandWidth=getWidth()/3;for(int i=0;i<9;++i)controls[size_t(i)]->setBounds((i/3)*bandWidth+(i%3)*bandWidth/3,28,bandWidth/3,76);}
     void paint(juce::Graphics& g)override{g.setColour(juce::Colour(0xff232629));g.fillRect(getLocalBounds());g.setColour(juce::Colour(0xff9aa0a8));g.setFont(instrument::heading(10));const int w=getWidth()/3;for(int b=0;b<3;++b){g.drawText(b==0?"WET EQ / LOW SHELF":b==1?"WET EQ / MID BELL":"WET EQ / HIGH SHELF",b*w+8,3,w-16,20,juce::Justification::centred);if(b)g.drawVerticalLine(b*w,7,float(getHeight()-6));}}
 };
-class EffectSlot final:public juce::Component {
+class EffectSlot final:public juce::Component,public juce::DragAndDropTarget {
     SpaceInfinityProcessor& p;int index,bodyHeight;juce::TextButton detail{"DETAIL"};juce::ToggleButton compare{"MATCH"};std::unique_ptr<WetEQPanel> eq;Knob output;float peak=0,heldPeak=0;int clip=0,peakHold=0;
 public:
+    juce::TextButton fold{"-"},earlier{"UP"},later{"DN"},remove{"x"};
+    std::function<void()> onLayoutChanged;
+    std::function<void(int,int)> onDrop;
     std::unique_ptr<Module> module;
     EffectSlot(SpaceInfinityProcessor& processor,int stage,std::unique_ptr<Module> body,int height):p(processor),index(stage),bodyHeight(height),output(p,"fxOutput"+juce::String(stage),"OUTPUT GAIN"),module(std::move(body)){
         detail.setClickingTogglesState(true);if(stage==0)detail.setButtonText("ADVANCED");detail.setName("FX detail view");detail.setTooltip("Show all controls and the wet EQ for this effect.");detail.onClick=[this]{resized();for(auto* parent=getParentComponent();parent;parent=parent->getParentComponent())if(auto* rack=dynamic_cast<StudioRack*>(parent)){rack->resized();break;}repaint();};compare.setName("FX comparison level match");compare.setToggleState(p.comparingEffectLevel(index),juce::dontSendNotification);compare.setTooltip("Temporary loudness comparison. Learns half a second of active input, then holds its trim. Not stored in presets; switch off before final level setting.");compare.onClick=[this]{p.compareEffectLevel(index,compare.getToggleState());};addAndMakeVisible(detail);addAndMakeVisible(compare);module->getProperties().set("materialVariant",stage%3);addAndMakeVisible(*module);addAndMakeVisible(output);if(stage==1||stage==7){eq=std::make_unique<WetEQPanel>(p,stage==1?"delayWet":"reverbWet");addAndMakeVisible(*eq);}setName(module->getName());}
-    int height()const{return detail.getToggleState()?juce::jmax(176,bodyHeight+(eq?110:0)):index==2?226:176;}
+    void configureHeader(){
+        for(auto* button:{&fold,&earlier,&later,&remove})addAndMakeVisible(*button);
+        fold.setName("Minimise effect");fold.setTooltip("Fold or expand this module. Audio keeps playing.");fold.onClick=[this]{p.collapsePresetEffect(index,!p.presetEffectCollapsed(index));if(onLayoutChanged)onLayoutChanged();};
+        earlier.setName("Move effect earlier");later.setName("Move effect later");remove.setName("Remove effect");
+        earlier.setTooltip("Move earlier in the audio chain");later.setTooltip("Move later in the audio chain");remove.setTooltip("Remove from the rack and bypass this effect. Settings are kept for re-adding.");
+        earlier.onClick=[this]{p.movePresetEffect(index,-1);if(onLayoutChanged)onLayoutChanged();};later.onClick=[this]{p.movePresetEffect(index,1);if(onLayoutChanged)onLayoutChanged();};remove.onClick=[this]{p.setPresetEffectPresent(index,false);if(onLayoutChanged)onLayoutChanged();};
+    }
+    int bodySize()const{return detail.getToggleState()?juce::jmax(176,bodyHeight+(eq?110:0)):(index==1||index==2||index==4||index==5||index==7)?226:176;}
+    int height()const{return p.presetEffectCollapsed(index)?30:bodySize()+30;}
+    bool isInterestedInDragSource(const SourceDetails& d)override{return d.description.toString().startsWith("INFINITY:PRESET-FX:");}
+    void itemDropped(const SourceDetails& d)override{if(onDrop)onDrop(d.description.toString().fromLastOccurrenceOf(":",false,false).getIntValue(),index);}
+    void mouseDrag(const juce::MouseEvent& e)override{if(e.getMouseDownY()<30&&e.getDistanceFromDragStart()>5)if(auto* container=juce::DragAndDropContainer::findParentDragContainerFor(this))if(!container->isDragAndDropActive())container->startDragging("INFINITY:PRESET-FX:"+juce::String(index),this);}
     void resized()override{
+        fold.setButtonText(p.presetEffectCollapsed(index)?"+":"-");fold.setBounds(getWidth()-128,3,28,24);earlier.setBounds(getWidth()-96,3,28,24);later.setBounds(getWidth()-64,3,28,24);remove.setBounds(getWidth()-32,3,28,24);
+        const bool open=!p.presetEffectCollapsed(index);module->setVisible(open);output.setVisible(open);compare.setVisible(open);if(!open){detail.setVisible(false);if(eq)eq->setVisible(false);return;}
         const int bodyWidth=getWidth()-100;
         for(auto* child:module->getChildren())child->setVisible(true);
-        module->setBounds(0,0,bodyWidth,detail.getToggleState()&&eq?bodyHeight:getHeight());module->resized();
-        if(eq){eq->setVisible(detail.getToggleState());eq->setBounds(5,bodyHeight,bodyWidth-10,110);}
-        detail.setVisible(index!=2&&index!=3);detail.setBounds(bodyWidth+10,3,80,23);compare.setBounds(bodyWidth+9,148,85,23);
+        module->setBounds(0,30,bodyWidth,detail.getToggleState()&&eq?bodyHeight:bodySize());module->resized();
+        if(eq){eq->setVisible(detail.getToggleState());eq->setBounds(5,bodyHeight+30,bodyWidth-10,110);}
+        detail.setVisible(index!=2&&index!=3);detail.setBounds(bodyWidth+10,33,80,23);compare.setBounds(bodyWidth+9,178,85,23);
         applyView();
-        output.setBounds(bodyWidth+5,30,90,78);
+        output.setBounds(bodyWidth+5,60,90,78);
     }
     void applyView(){
         module->getProperties().set("quickView",!detail.getToggleState());
@@ -236,28 +230,32 @@ public:
             case 8:selected={0,1,2,3};break;
         }
         const bool showReduction=index==0&&p.state.getRawParameterValue("compMode")->load()>.5f;
-        const int width=(getWidth()-100-16-(showReduction?240:0))/juce::jmax(1,int(selected.size()));
-        for(size_t i=0;i<selected.size();++i){const auto at=size_t(selected[i]);if(at>=module->knobs.size())continue;auto& knob=*module->knobs[at];knob.setVisible(true);knob.setBounds(8+int(i)*width,58,width,86);}
+        const bool hasDisplay=index==1||index==4||index==5||index==7;const int start=hasDisplay?juce::jmin(285,module->getWidth()/3)+30:8;
+        const int width=(getWidth()-100-start-8-(showReduction?240:0))/juce::jmax(1,int(selected.size()));
+        for(size_t i=0;i<selected.size();++i){const auto at=size_t(selected[i]);if(at>=module->knobs.size())continue;auto& knob=*module->knobs[at];knob.setVisible(true);knob.setBounds(start+int(i)*width,58,width,86);}
+        if(hasDisplay)for(auto* child:module->getChildren())if(dynamic_cast<studiofx::Display*>(child)||dynamic_cast<studiofx::StereoDisplay*>(child)){child->setVisible(true);child->setBounds(12,40,juce::jmin(285,module->getWidth()/3),170);}
         if(!module->choices.empty()){module->choices[0]->setVisible(true);module->choices[0]->setBounds(module->getWidth()-185,4,175,22);}
-        if(index==1&&p.state.getRawParameterValue("echoMode")->load()>.5f){module->choices[1]->setVisible(true);module->choices[1]->setBounds(14,148,130,23);}
+        if(index==1&&p.state.getRawParameterValue("echoMode")->load()>.5f){module->choices[1]->setVisible(true);module->choices[1]->setBounds(start,160,130,23);}
         if(showReduction)if(auto* compressor=dynamic_cast<CompressorModule*>(module.get())){compressor->graph.setVisible(true);compressor->graph.setBounds(module->getWidth()-235,58,222,82);}
         int preset=0;for(auto* child:module->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child)){
             const auto text=button->getButtonText();if(index==8&&(text=="WARM"||text=="ACID"||text=="FUZZ")){button->setVisible(true);button->setBounds(12+preset++*87,148,80,23);}
-            if(index==4&&p.state.getRawParameterValue("chorusEngine")->load()>.5f&&text.startsWith("I")){button->setVisible(true);const int width=(module->getWidth()-16)/4;button->setBounds(8+preset++*width,148,width-4,23);}
+            if(index==4&&p.state.getRawParameterValue("chorusEngine")->load()>.5f&&text.startsWith("I")){button->setVisible(true);const int modeWidth=(module->getWidth()-start-8)/4;button->setBounds(start+preset++*modeWidth,174,modeWidth-4,23);}
         }
     }
     void tick(bool visible=true){compare.setToggleState(p.comparingEffectLevel(index),juce::dontSendNotification);const float live=p.effectPeak(index);const bool clipped=p.effectClipping(index);peak=std::max(live,peak*.84f);if(live>=heldPeak){heldPeak=live;peakHold=16;}else if(peakHold>0)--peakHold;else heldPeak*=.94f;clip=clipped?40:std::max(0,clip-1);if(output.slider.getValue()<=-24&&live<.00001f){peak=0;heldPeak=0;peakHold=0;clip=0;}if(!visible)return;const float opacity=module->power.button.getToggleState()?1.f:.52f;for(auto* child:module->getChildren())if(child!=&module->power)child->setAlpha(opacity);module->resized();applyView();if(index==1)for(int i:{0,1})if(!module->knobs[size_t(i)]->isEnabled())module->knobs[size_t(i)]->slider.updateText();module->repaint();repaint();}
     void paint(juce::Graphics& g)override{
-        HardwareTheme::module(g,getLocalBounds().toFloat());const int x=getWidth()-100;
-        g.setColour(juce::Colour(0xff1b1d20));g.fillRoundedRectangle(float(x+2),2,96.f,float(getHeight()-4),3);
-        g.setColour(juce::Colour(0xff3c4147));g.drawVerticalLine(x,7,float(getHeight()-7));
-        g.setColour(juce::Colour(0xff9aa0a8));g.setFont(instrument::heading(9));if(!detail.isVisible())g.drawText("OUTPUT",x+6,5,88,20,juce::Justification::centred);
-        const auto meter=juce::Rectangle<int>(x+14,114,72,7);HardwareTheme::display(g,meter.toFloat());
+        HardwareTheme::module(g,getLocalBounds().toFloat());HardwareTheme::panelMetal(g,{1,1,float(getWidth()-2),28},3);
+        g.setColour(instrument::colour(instrument::text));g.setFont(instrument::heading(10));g.drawText(module->title,30,2,getWidth()-175,26,juce::Justification::centredLeft);g.setColour(instrument::colour(instrument::secondary));for(int row=0;row<3;++row)for(int column=0;column<2;++column)g.fillEllipse(10.f+column*5,8.f+row*5,2.f,2.f);
+        if(p.presetEffectCollapsed(index))return;const int x=getWidth()-100;
+        g.setColour(juce::Colour(0xff1b1d20));g.fillRoundedRectangle(float(x+2),32,96.f,float(getHeight()-34),3);
+        g.setColour(juce::Colour(0xff3c4147));g.drawVerticalLine(x,37,float(getHeight()-7));
+        g.setColour(juce::Colour(0xff9aa0a8));g.setFont(instrument::heading(9));if(!detail.isVisible())g.drawText("OUTPUT",x+6,35,88,20,juce::Justification::centred);
+        const auto meter=juce::Rectangle<int>(x+14,144,72,7);HardwareTheme::display(g,meter.toFloat());
         const float db=juce::Decibels::gainToDecibels(peak,-60.0f);const float fill=juce::jlimit(0.0f,1.0f,(db+60)/60);
         for(int segment=0;segment<18;++segment){const bool lit=fill>float(segment)/18;g.setColour(juce::Colour(clip&&segment>15?0xffe67b64:segment>15?0xffc6a044:0xff76ceff).withAlpha(lit?.9f:.10f));g.fillRect(float(meter.getX()+segment*4),float(meter.getY()),3.f,7.f);}
         if(heldPeak>.00001f){const float held=juce::jlimit(0.f,1.f,(juce::Decibels::gainToDecibels(heldPeak,-60.f)+60)/60);g.setColour(instrument::colour(instrument::text));g.drawVerticalLine(meter.getX()+juce::jmin(71,int(held*72)),float(meter.getY()-1),float(meter.getBottom()+1));}
 
-        g.setColour(juce::Colour(clip?0xffe67b64:0xff9aa0a8));g.setFont(instrument::digital(9));g.drawText(clip?"CLIP":(peak>.00001f?juce::String(db,1):juce::String("-inf"))+" dBFS",x+4,126,92,16,juce::Justification::centred);
+        g.setColour(juce::Colour(clip?0xffe67b64:0xff9aa0a8));g.setFont(instrument::digital(9));g.drawText(clip?"CLIP":(peak>.00001f?juce::String(db,1):juce::String("-inf"))+" dBFS",x+4,156,92,16,juce::Justification::centred);
     }
 };
 class DistortionGraph final:public juce::Component {
@@ -285,7 +283,8 @@ class ChorusModule final:public Module,private juce::Timer {
     void timerCallback()override{if(isShowing())sync();}
     void sync(){if(bool(getProperties()["quickView"]))return;const bool modern=processor.state.getRawParameterValue("chorusEngine")->load()>.5f;for(int i=0;i<4;++i)modes[size_t(i)].setToggleState(modern&&int(processor.state.getRawParameterValue("dimensionMode")->load())==i,juce::dontSendNotification);for(int i=0;i<int(knobs.size());++i)knobs[size_t(i)]->setVisible(i==2||(modern?i<2:i>=3));}
 public:
-    explicit ChorusModule(SpaceInfinityProcessor& p):Module(p,"CHORUS","chorusEnabled"){
+    explicit ChorusModule(SpaceInfinityProcessor& p):Module(p,"CHORUS","chorusEnabled"),graph(p,4){
+        addAndMakeVisible(graph);
         choice("chorusEngine","Classic recalls the original chorus settings. Dimension offers four simple stereo voicings.").box.onChange=[this]{sync();resized();};
         knob("dimensionWidth","WIDTH");knob("dimensionTone","TONE");knob("chorus","DRY / WET");knob("chorusRate","RATE");knob("chorusDepth","DEPTH");knob("chorusDelay","DELAY");knob("chorusFeedback","FEEDBACK");
         for(int i:{0,1}){knobs[size_t(i)]->slider.textFromValueFunction=[](double value){return juce::String(value*100,0)+"%";};knobs[size_t(i)]->slider.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};knobs[size_t(i)]->slider.updateText();}
@@ -293,7 +292,19 @@ public:
         sync();startTimerHz(15);
     }
     ~ChorusModule()override{stopTimer();}
-    void resized()override{choices[0]->setBounds(getWidth()-156,3,148,23);auto buttons=juce::Rectangle<int>(8,36,getWidth()-16,25);for(int i=0;i<4;++i)modes[size_t(i)].setBounds(buttons.removeFromLeft(buttons.getWidth()/(4-i)).reduced(2,0));const bool modern=processor.state.getRawParameterValue("chorusEngine")->load()>.5f;if(modern)row({8,67,getWidth()-16,78},0,3);else{const int order[]{3,4,5,6,2},width=(getWidth()-16)/5;for(int i=0;i<5;++i)knobs[size_t(order[i])]->setBounds(8+i*width,67,width,78);}}
+    void resized()override{choices[0]->setBounds(getWidth()-180,3,172,23);graph.setBounds(12,40,juce::jmin(285,getWidth()/3),165);const int x=graph.getRight()+8,w=getWidth()-x-10;const bool modern=processor.state.getRawParameterValue("chorusEngine")->load()>.5f;
+        if(modern)row({x,60,w,85},0,3);else{const int order[]{3,4,5,6,2};for(int i=0;i<5;++i)knobs[size_t(order[i])]->setBounds(x+i*w/5,60,w/5,85);}
+        for(int i=0;i<4;++i)modes[size_t(i)].setBounds(x+i*w/4,174,w/4-4,25);
+    }
+    studiofx::StereoDisplay graph;
+};
+class ReverbModule final : public Module {
+public:
+    explicit ReverbModule(SpaceInfinityProcessor& p):Module(p,"REVERB","reverbEnabled"),graph(p){
+        choice("reverbSpace","Room, hall or plate");knob("reverbSize","SIZE / DECAY");knob("reverbDamping","DARKEN");knob("reverbWidth","WIDTH");knob("reverb","DRY / WET");addAndMakeVisible(graph);
+    }
+    void resized()override{choices[0]->setBounds(getWidth()-180,4,170,22);graph.setBounds(12,40,juce::jmin(285,getWidth()/3),170);row({graph.getRight()+10,62,getWidth()-graph.getRight()-20,85},0,4);}
+    studiofx::ReverbDisplay graph;
 };
 class BasicModule final : public Module {
 public:
@@ -305,18 +316,35 @@ public:
 };
 }
 struct StudioRack::Impl {
-    explicit Impl(SpaceInfinityProcessor& p,std::function<void()> openGate):suite(p.suiteFx().createView()){
+    explicit Impl(SpaceInfinityProcessor& p,std::function<void()> openGate):processor(p),suite(p.suiteFx().createView()){
         add(std::make_unique<CompressorModule>(p),215);add(std::make_unique<DelayModule>(p),238);add(std::make_unique<ConvolverModule>(p),226);add(std::make_unique<RhythmModule>(p,std::move(openGate)),145);
-        add(std::make_unique<ChorusModule>(p),151);add(std::make_unique<FlangerModule>(p),122);add(std::make_unique<BasicModule>(p,3),119);add(std::make_unique<BasicModule>(p,5),119);add(std::make_unique<DistortionModule>(p),252);
+        add(std::make_unique<ChorusModule>(p),226);add(std::make_unique<FlangerModule>(p),226);add(std::make_unique<BasicModule>(p,3),119);add(std::make_unique<ReverbModule>(p),226);add(std::make_unique<DistortionModule>(p),252);
         viewport.setViewedComponent(&content,false);viewport.setScrollBarsShown(true,false);viewport.setScrollBarThickness(10);
+        content.addChildComponent(empty);empty.setText("Choose + ADD FX to start your chain.",juce::dontSendNotification);empty.setFont(instrument::body(14));empty.setJustificationType(juce::Justification::centred);
     }
-    void add(std::unique_ptr<Module> m,int height){auto& processor=m->processor;auto slot=std::make_unique<EffectSlot>(processor,int(modules.size()),std::move(m),height);content.addAndMakeVisible(*slot);heights.push_back(slot->height());modules.push_back(std::move(slot));}
-    std::unique_ptr<juce::Component> suite;juce::TextButton suiteTab{"FX RACK"},presetTab{"PRESET FX"};juce::Label routing;bool showSuite=true;
-    juce::Component content;juce::Viewport viewport;std::vector<std::unique_ptr<EffectSlot>> modules;std::vector<int> heights;
+    void add(std::unique_ptr<Module> m,int height){auto& processor=m->processor;auto slot=std::make_unique<EffectSlot>(processor,int(modules.size()),std::move(m),height);slot->configureHeader();content.addAndMakeVisible(*slot);heights.push_back(slot->height());modules.push_back(std::move(slot));}
+    SpaceInfinityProcessor& processor;std::unique_ptr<juce::Component> suite;juce::TextButton suiteTab{"EXTRA FX"},presetTab{"PRESET FX"},addFx{"+ ADD FX"},foldAll{"FOLD ALL"};juce::Label routing;bool showSuite=false;int lastMask=-1,lastCollapsed=-1;std::array<int,9> lastOrder{};
+    juce::Component content;juce::Label empty;juce::Viewport viewport;std::vector<std::unique_ptr<EffectSlot>> modules;std::vector<int> heights;
 };
-StudioRack::StudioRack(SpaceInfinityProcessor& p):impl(std::make_unique<Impl>(p,[this]{if(onOpenGate)onOpenGate();})){addAndMakeVisible(impl->viewport);addAndMakeVisible(*impl->suite);for(auto* b:{&impl->suiteTab,&impl->presetTab}){addAndMakeVisible(*b);b->setClickingTogglesState(false);}addAndMakeVisible(impl->routing);impl->suiteTab.setName("SpaceStack FX view");impl->presetTab.setName("Preset FX view");impl->suiteTab.onClick=[this]{impl->showSuite=true;resized();};impl->presetTab.onClick=[this]{impl->showSuite=false;resized();};impl->routing.setText("SIGNAL FLOW: PRESET FX  >  FX RACK  >  MASTER",juce::dontSendNotification);impl->routing.setFont(instrument::body(10));impl->routing.setJustificationType(juce::Justification::centredRight);setName("Studio FX rack");startTimerHz(20);}
+StudioRack::StudioRack(SpaceInfinityProcessor& p):impl(std::make_unique<Impl>(p,[this]{if(onOpenGate)onOpenGate();})){
+    addAndMakeVisible(impl->viewport);addAndMakeVisible(*impl->suite);for(auto* b:{&impl->suiteTab,&impl->presetTab,&impl->addFx,&impl->foldAll})addAndMakeVisible(*b);addAndMakeVisible(impl->routing);
+    impl->suiteTab.setName("SpaceStack FX view");impl->presetTab.setName("Preset FX view");impl->addFx.setName("Add preset effect");impl->foldAll.setName("Fold all preset effects");
+    impl->suiteTab.onClick=[this]{impl->showSuite=true;resized();};impl->presetTab.onClick=[this]{impl->showSuite=false;resized();};
+    impl->routing.setText("SIGNAL FLOW: PRESET FX  >  EXTRA FX  >  MASTER",juce::dontSendNotification);impl->routing.setFont(instrument::body(10));impl->routing.setJustificationType(juce::Justification::centredRight);
+    for(auto& slot:impl->modules){slot->onLayoutChanged=[this]{resized();};slot->onDrop=[this](int from,int to){if(from<0||from>8||to<0||to>8||from==to)return;const auto order=impl->processor.presetFxOrder();const int target=int(std::find(order.begin(),order.end(),to)-order.begin());const int origin=int(std::find(order.begin(),order.end(),from)-order.begin());const int direction=target<origin?-1:1;for(int i=0;i<9;++i){const auto next=impl->processor.presetFxOrder();const int position=int(std::find(next.begin(),next.end(),from)-next.begin());if(direction>0?position>=target:position<=target)break;impl->processor.movePresetEffect(from,direction);}resized();};}
+    impl->addFx.onClick=[this]{juce::PopupMenu menu;const int mask=impl->processor.presetFxPresence();for(int i=0;i<9;++i)menu.addItem(i+1,impl->modules[size_t(i)]->module->title,(mask&(1<<i))==0);juce::Component::SafePointer<StudioRack> safe(this);menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(impl->addFx),[safe](int id){if(safe&&id>0&&id<=9){safe->impl->processor.setPresetEffectPresent(id-1,true);safe->resized();}});};
+    impl->foldAll.onClick=[this]{const int mask=impl->processor.presetFxPresence();bool all=true;for(int i=0;i<9;++i)if((mask&(1<<i))&&!impl->processor.presetEffectCollapsed(i))all=false;for(int i=0;i<9;++i)if(mask&(1<<i))impl->processor.collapsePresetEffect(i,!all);resized();};
+    setName("Studio FX rack");startTimerHz(20);
+}
 StudioRack::~StudioRack(){stopTimer();}
-void StudioRack::resized(){auto area=getLocalBounds();auto top=area.removeFromTop(30);impl->suiteTab.setBounds(top.removeFromLeft(125).reduced(2));impl->presetTab.setBounds(top.removeFromLeft(105).reduced(2));impl->routing.setBounds(top.reduced(8,0));impl->suiteTab.setToggleState(impl->showSuite,juce::dontSendNotification);impl->presetTab.setToggleState(!impl->showSuite,juce::dontSendNotification);impl->suite->setBounds(area);impl->suite->setVisible(impl->showSuite);impl->viewport.setBounds(area);impl->viewport.setVisible(!impl->showSuite);int y=0,focusOrder=1;const int available=juce::jmax(1,getWidth()-13),width=juce::jmin(1040,available),left=(available-width)/2;
-    for(const int stage:{8,3,0,4,5,6,1,7,2}){const auto i=size_t(stage);const int height=impl->modules[i]->height();impl->modules[i]->setBounds(left,y,width,height);impl->modules[i]->setExplicitFocusOrder(focusOrder++);y+=height+8;}impl->content.setSize(available,y);}
-void StudioRack::timerCallback(){if(!isShowing())return;for(auto& m:impl->modules)m->tick(m->getBounds().intersects(impl->viewport.getViewArea()));}
+void StudioRack::resized(){
+    auto area=getLocalBounds();auto top=area.removeFromTop(30);impl->presetTab.setBounds(top.removeFromLeft(110).reduced(2));impl->suiteTab.setBounds(top.removeFromLeft(110).reduced(2));impl->routing.setBounds(top.reduced(8,0));
+    impl->suiteTab.setToggleState(impl->showSuite,juce::dontSendNotification);impl->presetTab.setToggleState(!impl->showSuite,juce::dontSendNotification);impl->addFx.setVisible(!impl->showSuite);impl->foldAll.setVisible(!impl->showSuite);
+    if(!impl->showSuite){auto tools=area.removeFromTop(36);impl->addFx.setBounds(tools.removeFromLeft(135).reduced(3));impl->foldAll.setBounds(tools.removeFromLeft(110).reduced(3));}
+    impl->suite->setBounds(area);impl->suite->setVisible(impl->showSuite);impl->viewport.setBounds(area);impl->viewport.setVisible(!impl->showSuite);
+    const int mask=impl->processor.presetFxPresence();const auto order=impl->processor.presetFxOrder();int y=0,focusOrder=1;const int available=juce::jmax(1,getWidth()-13),width=juce::jmin(1040,available),left=(available-width)/2;
+    for(int stage:order){auto& slot=*impl->modules[size_t(stage)];const bool present=(mask&(1<<stage))!=0;slot.setVisible(present);slot.setBounds(left,y,width,slot.height());slot.resized();if(!present)continue;slot.setExplicitFocusOrder(focusOrder++);y+=slot.height()+8;}
+    impl->empty.setVisible(mask==0);impl->empty.setBounds(0,0,available,200);impl->content.setSize(available,juce::jmax(y,mask==0?200:1));impl->lastMask=mask;impl->lastOrder=order;impl->lastCollapsed=0;for(int i=0;i<9;++i)if(impl->processor.presetEffectCollapsed(i))impl->lastCollapsed|=1<<i;impl->foldAll.setButtonText(mask!=0&&(impl->lastCollapsed&mask)==mask?"EXPAND ALL":"FOLD ALL");
+}
+void StudioRack::timerCallback(){if(!isShowing())return;int collapsed=0;for(int i=0;i<9;++i)if(impl->processor.presetEffectCollapsed(i))collapsed|=1<<i;if(impl->lastMask!=impl->processor.presetFxPresence()||impl->lastOrder!=impl->processor.presetFxOrder()||impl->lastCollapsed!=collapsed)resized();for(auto& m:impl->modules)m->tick(!impl->showSuite&&m->isVisible()&&m->getBounds().intersects(impl->viewport.getViewArea()));}
 juce::Component* StudioRack::module(int index)const{return index>=0&&index<int(impl->modules.size())?impl->modules[size_t(index)].get():nullptr;}

@@ -148,6 +148,16 @@ public:
     bool comparingEffectLevel(int stage)const{return fxCompare[size_t(stage)].load();}
     float effectPeak(int stage) {return fxPeak[size_t(stage)].exchange(0); }
     bool effectClipping(int stage) {return fxClip[size_t(stage)].exchange(false);}
+    static constexpr std::array<int,9> defaultPresetFxOrder{8,3,0,4,5,6,1,7,2};
+    std::array<int,9> presetFxOrder() const;
+    void movePresetEffect(int stage,int direction);
+    int presetFxPresence() const;
+    void setPresetEffectPresent(int stage,bool present);
+    bool presetEffectCollapsed(int stage) const {return stage>=0&&stage<9&&(presetFxCollapsed.load()&(1<<stage))!=0;}
+    void collapsePresetEffect(int stage,bool collapsed);
+    void watchEffectScope(int stage,bool on){if(stage>=0&&stage<9)effectScopeViewers[size_t(stage)].fetch_add(on?1:-1);}
+    std::array<std::array<float,512>,2> effectStereoScope(int stage) const;
+    float impulseSeconds() const {return displayedImpulseSeconds.load();}
     juce::StringArray flexibleTargets() const;
     std::vector<std::pair<int,juce::String>> availableFlexibleTargets() const;
     void assignFlexibleMacro(int macro,int slot,int target);
@@ -354,6 +364,12 @@ private:
     std::atomic<float> gateViewPhase{0};std::array<std::array<std::atomic<float>*,33>,3> gateCurveParameters{};
     studio::WetEQ delayWetEQ,reverbWetEQ;studio::SmoothFlanger smoothFlanger;juce::AudioBuffer<float> workflowDry;
     std::array<juce::SmoothedValue<float>,9> fxGain;std::array<std::atomic<float>,9> fxPeak;std::array<std::atomic<bool>,9> fxClip;
+    static constexpr uint64_t defaultFxOrderBits=0x271654038ULL;
+    std::atomic<uint64_t> presetFxOrderBits{defaultFxOrderBits};uint64_t appliedPresetFxOrder=defaultFxOrderBits;
+    std::atomic<int> presetFxMask{-1},presetFxCollapsed{0};juce::SmoothedValue<float> presetFxTransition;
+    std::array<std::array<std::array<std::atomic<float>,512>,2>,9> effectScopeRing{};
+    std::array<std::atomic<unsigned>,9> effectScopeHead{};std::array<std::atomic<int>,9> effectScopeViewers{};std::atomic<float> displayedImpulseSeconds{0};
+    void restorePresetFxLayout(const juce::XmlElement&);
     void initialiseWorkflow();void prepareWorkflow(double);void updateFlexibleRoutes();void restoreFlexibleRoutes();void clearFlexibleRoutes();void configureWetEQ();void finishEffect(int,juce::AudioBuffer<float>&,bool);
     float param(const char* id) const {return readParameter(state.getRawParameterValue(id));}
     float readParameter(const std::atomic<float>* raw) const {if(sampleOriginal.load(std::memory_order_relaxed)){const auto found=originalSampleOverrides.find(raw);return found!=originalSampleOverrides.end()?found->second:raw->load();}float value=raw->load();if(!flexibleActive.load(std::memory_order_relaxed))return value;for(const auto& v:flexibleValue){const int index=v.target.load(std::memory_order_relaxed);if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){if(t.suiteOffset)return t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+t.suiteOffset->load(std::memory_order_relaxed)));const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0)value=t.parameter->convertFrom0to1(juce::jlimit(0.0f,1.0f,t.parameter->convertTo0to1(value)+offset));}}}return value;}
