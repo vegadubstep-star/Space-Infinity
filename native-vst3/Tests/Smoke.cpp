@@ -250,8 +250,8 @@ int main(int argc,char* argv[])
     if(factoryMenu->getSelectedId()!=lastDisplayedId) return 24;
     auto* cutoff=synth.state.getParameter("cutoff");
 
-    const auto audition=juce::File::getCurrentWorkingDirectory().getChildFile("audition");
-    if(audition.exists()&&!audition.deleteRecursively()) return 17;
+    // Keep this test's output separate; never clear other audition captures.
+    const auto audition=juce::File::getCurrentWorkingDirectory().getChildFile("audition").getChildFile("Smoke");
     if(audition.createDirectory().failed()) return 17;
     std::ofstream levels(audition.getChildFile("levels.tsv").getFullPathName().toStdString());
     if(!levels) return 18;
@@ -483,7 +483,9 @@ int main(int argc,char* argv[])
     auto* macroDepth=synth.state.getParameter(depthId);macroDepth->setValueNotifyingHost(macroDepth->convertTo0to1(.25f));const float initialDepth=macroDepth->convertFrom0to1(macroDepth->getValue());
     const float unchangedCutoff=cutoff->getValue();
     const auto event=[](juce::Component* component,juce::Point<float> position,juce::Point<float> start,bool dragged){return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),position,juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier|juce::ModifierKeys::altModifier),1,0,0,0,0,component,component,juce::Time::getCurrentTime(),start,juce::Time::getCurrentTime(),1,dragged);};
-    const juce::Point<float> grab{8,8},increase{8,-120},decrease{8,280};
+    // Cutoff amount now has deliberately finer travel. Use a longer captured
+    // drag to cross zero; the base cutoff must remain unchanged throughout.
+    const juce::Point<float> grab{8,8},increase{8,-120},decrease{8,760};
     cutoffControl->mouseDown(event(cutoffControl,grab,grab,false));
     cutoffControl->mouseDrag(event(cutoffControl,increase,grab,true));
     if(macroDepth->convertFrom0to1(macroDepth->getValue())<=initialDepth)return 39;

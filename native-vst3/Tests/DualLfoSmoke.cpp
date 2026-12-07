@@ -26,6 +26,23 @@ int runDualLfoSmoke(){try {
         return result;
     };
     need(routed(true)==routed(false),"shared LFO routing changes simultaneous-note audio");
+    // Simple noise/sub plucks must modulate each voice, including a held note.
+    for(const auto* target:{"noiseLevel","subLevel"}){
+        auto pluck=std::make_unique<SpaceInfinityProcessor>();pluck->loadPreset(0);
+        for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","gateEnabled","pumpEnabled","eqEnabled","convolverEnabled","distEnabled","analogueLabEnabled","analogueUpgrade","analogueCharacter","soundLife","osc1Enabled","osc2Enabled","noiseLevel","subLevel","subEnabled","routeNoise","routeSub"})set(*pluck,id,0);
+        set(*pluck,"gain",.3f);set(*pluck,"ampSustain",1);set(*pluck,"ampVelocity",0);set(*pluck,"attack",.001f);set(*pluck,"subOctave",0);
+        need(lfopluck::assign(*pluck,0,target,.002f,.08f).isNotEmpty(),"simple pluck assignment failed");
+        float a=0,d=0;need(lfopluck::times(*pluck,0,a,d)&&std::abs(a-.002f)<1e-5&&std::abs(d-.08f)<1e-5,"simple pluck timing fails to follow graph");
+        pluck->prepareToPlay(48000,128);double first=0,late=0,second=0;
+        for(int pos=0;pos<24000;pos+=128){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(pos==0)midi.addEvent(juce::MidiMessage::noteOn(1,60,.8f),0);if(pos<=14400&&pos+128>14400)midi.addEvent(juce::MidiMessage::noteOn(1,67,.8f),14400-pos);pluck->processBlock(audio,midi);for(int n=0;n<128;++n){double e=audio.getSample(0,n)*audio.getSample(0,n);const double t=(pos+n)/48000.;if(t>.005&&t<.065)first+=e;if(t>.2&&t<.28)late+=e;if(t>.305&&t<.365)second+=e;}}
+        std::cout<<target<<" pluck first "<<first<<" held "<<late<<" second "<<second<<std::endl;
+        need(first>1e-6&&second>1e-6&&late<first*.001,"noise/sub one-shot pluck is silent, fails to close, or fails to retrigger");
+        juce::MemoryBlock state;pluck->getStateInformation(state);auto recalled=std::make_unique<SpaceInfinityProcessor>();recalled->setStateInformation(state.getData(),int(state.getSize()));need(lfopluck::times(*recalled,0,a,d)&&recalled->modulationDepthFor("INFINITY:LFO:0",target).isNotEmpty(),"simple pluck recall failed");
+    }
+    {
+        auto legacy=std::make_unique<SpaceInfinityProcessor>();legacy->loadPreset(0);juce::MemoryBlock old;legacy->getStateInformation(old);auto xml=juce::AudioProcessor::getXmlFromBinary(old.getData(),int(old.getSize()));for(const auto* id:{"echoShapeMode","echoLengthL","echoLengthR","echoLengthSyncL","echoLengthSyncR","echoLengthLink","echoSoftness"})if(auto* child=xml->getChildByAttribute("id",id))xml->removeChildElement(child,true);juce::AudioProcessor::copyXmlToBinary(*xml,old);set(*legacy,"echoShapeMode",3);legacy->setStateInformation(old.getData(),int(old.getSize()));need(legacy->state.getRawParameterValue("echoShapeMode")->load()==0,"loading an old preset retains delay shaping from the last preset");
+        set(*legacy,"echoShapeMode",2);set(*legacy,"echoLengthL",.045f);set(*legacy,"echoLengthR",.13f);set(*legacy,"echoLengthLink",0);legacy->getStateInformation(old);auto recalled=std::make_unique<SpaceInfinityProcessor>();recalled->setStateInformation(old.getData(),int(old.getSize()));need(recalled->state.getRawParameterValue("echoShapeMode")->load()==2&&std::abs(recalled->state.getRawParameterValue("echoLengthR")->load()-.13f)<1e-6,"repeat shaping does not save/recall");
+    }
     need(std::abs(timingui::cycleSeconds(true,1,2,120,false,false,0)-8)<1e-6,"four bars at 120 BPM");
     need(std::abs(timingui::cycleSeconds(true,1,2,150,false,false,0)-6.4)<1e-6,"time follows tempo");
     need(std::abs(timingui::cycleSeconds(true,1,2,120,true,false,0)-8/1.5)<1e-6,"triplet time");

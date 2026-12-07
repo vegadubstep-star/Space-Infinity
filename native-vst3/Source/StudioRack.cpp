@@ -19,6 +19,8 @@ public:
         juce::String unit;
         for(const auto& c:studioControls)if(id==c.id)unit=c.unit;
         for(const auto& c:effectControls)if(id==c.id)unit=c.unit;
+        if(id=="compThreshold")unit="dB";
+        if(id=="compRatio")unit=":1";
         if(id.containsIgnoreCase("attack")||id.containsIgnoreCase("release"))unit="ms";
         if(id=="gateLow"||id=="gateHigh")unit="Hz";
         if(id.contains("Depth")||id=="convolverMix"||id=="gateDepth"||id=="gateSwing")unit="%";
@@ -36,6 +38,8 @@ public:
             return s.getDoubleValue()/(unit=="%"?100:1);};
         auto* parameter=p.state.getParameter(id);slider.setDoubleClickReturnValue(true,parameter->convertFrom0to1(parameter->getDefaultValue()));
         slider.setTooltip(text+((id=="chorusRate"||id=="flangerRate"||id=="phaserRate")?" — enter Hz or cycle time, e.g. 2 s":"")+(id.startsWith("fxOutput")?" — full stage output; fully left = MUTE":"")+" — drag to adjust; Shift for fine adjustment; double-click resets.");
+        if(id=="compThreshold")slider.setTooltip("Threshold in dB: lower values make compression start earlier. Turning clockwise raises the threshold and reduces compression. Shift-drag for fine adjustment.");
+        if(id=="compRatio")slider.setTooltip("Ratio: 4:1 means 4 dB above the threshold becomes 1 dB at the output. Turning clockwise increases compression. Shift-drag for fine adjustment.");
         slider.updateText();
         addAndMakeVisible(label);addAndMakeVisible(slider);
     }
@@ -109,16 +113,28 @@ public:
     void resized()override{choices[0]->setBounds(getWidth()-290,4,135,22);const int mode=int(processor.state.getRawParameterValue("compMode")->load());switches[0]->setVisible(mode!=0);switches[0]->setBounds(getWidth()-150,4,145,22);for(auto& k:knobs)k->setVisible(false);const auto place=[&](std::initializer_list<int> indices,int y,int width){int i=0;const int cell=width/int(indices.size());for(int index:indices){knobs[size_t(index)]->setVisible(true);knobs[size_t(index)]->setBounds(8+i++*cell,y,cell,77);}};if(mode==0)place({0,1,2,3,13},45,getWidth()-16);else{place({0,1,2,3,4,5},38,getWidth()-250);if(mode==2)place({6,7,8,9,10,11},126,getWidth()-16);}graph.setVisible(mode!=0);graph.setEnabled(mode==2);graph.setBounds(getWidth()-235,40,222,73);}
     CompGraph graph;
 };
-class DelayModule final : public Module {
+class DelayRepeatPanel final : public juce::Component,private juce::Timer {
+    SpaceInfinityProcessor& p;Choice mode,leftSync,rightSync;Knob left,right,softness;juce::ToggleButton link{"LINK L / R"};ButtonBinding linkBinding;juce::Label help,times;
+    void timerCallback()override{const auto get=[this](const char* id){return p.state.getRawParameterValue(id)->load();};const bool active=get("echoShapeMode")>0,linked=get("echoLengthLink")>.5f;leftSync.setEnabled(active);rightSync.setEnabled(active&&!linked);link.setEnabled(active);left.setEnabled(active&&get("echoLengthSyncL")==0);right.setEnabled(active&&!linked&&get("echoLengthSyncR")==0);softness.setEnabled(active);static constexpr double beats[]{0,.0625,.125,.25,.5,1,2,4};const auto duration=[&](bool r){const int sync=int(get(r?"echoLengthSyncR":"echoLengthSyncL"));return sync?60/p.hostBpm()*beats[sync]:double(get(r?"echoLengthR":"echoLengthL"));};times.setText("L "+timingui::duration(duration(false))+"   |   R "+timingui::duration(duration(!linked)),juce::dontSendNotification);}
+public:
+    explicit DelayRepeatPanel(SpaceInfinityProcessor& processor):p(processor),mode(p,"echoShapeMode","Repeat shape"),leftSync(p,"echoLengthSyncL","Left length sync"),rightSync(p,"echoLengthSyncR","Right length sync"),left(p,"echoLengthL","LENGTH L"),right(p,"echoLengthR","LENGTH R"),softness(p,"echoSoftness","SOFTNESS"),linkBinding(p.state,"echoLengthLink",link){setName("Delay repeat length");setSize(600,270);for(auto* c:std::array<juce::Component*,9>{&mode,&leftSync,&rightSync,&left,&right,&softness,&link,&help,&times})addAndMakeVisible(*c);help.setText("Gate, fade or swell each echo. Choose milliseconds or a musical note length.",juce::dontSendNotification);help.setFont(instrument::body(12));times.setFont(instrument::digital(12));for(auto* k:{&left,&right}){k->slider.textFromValueFunction=timingui::duration;k->slider.valueFromTextFunction=timingui::secondsFromText;k->slider.updateText();}softness.slider.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};softness.slider.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};softness.slider.updateText();link.setTooltip("Give the left and right echoes the same length. Turn off for independent stereo articulation.");startTimerHz(10);timerCallback();}
+    ~DelayRepeatPanel()override{stopTimer();}
+    void resized()override{mode.setBounds(12,8,225,28);link.setBounds(260,8,150,28);help.setBounds(12,43,getWidth()-24,32);left.setBounds(30,86,160,90);right.setBounds(220,86,160,90);softness.setBounds(410,86,160,90);leftSync.setBounds(20,190,180,26);rightSync.setBounds(210,190,180,26);times.setBounds(20,230,getWidth()-40,26);}
+};
+class DelayModule final : public Module,public PopupHost {
+    juce::TextButton repeats{"REPEAT LENGTH"};std::unique_ptr<PopupSurface> repeatPanel;std::unique_ptr<juce::CallOutBox> repeatBox;
 public:
     explicit DelayModule(SpaceInfinityProcessor& p):Module(p,"STEREO DELAY","delayEnabled"),graph(p){
         choice("echoMode","Delay routing");choice("echoSyncL","Left BPM / milliseconds");choice("echoSyncR","Right BPM / milliseconds");toggle("echoLink","LINK");toggle("echoHQ","HQ");
         const char* ids[]{"echoTimeL","echoTimeR","echoOffsetL","echoOffsetR","delayFeedback","echoFrequency","echoBandwidth","echoMix","echoOutput","delayTime","delayTone","delay"};
         const char* names[]{"TIME L","TIME R","OFFSET L","OFFSET R","FEEDBACK","FREQ","Q / WIDTH","MIX","LEVEL","LEGACY TIME","LEGACY TONE","LEGACY MIX"};
-        for(int i=0;i<12;++i)knob(ids[i],names[i]);addAndMakeVisible(graph);
+        for(int i=0;i<12;++i)knob(ids[i],names[i]);addAndMakeVisible(graph);addAndMakeVisible(repeats);repeats.setName("Edit delay repeat length");repeats.setTooltip("Optionally shorten each echo, with a gate, fading tail or swell. Edit L/R lengths independently or use beat sync.");repeats.onClick=[this]{auto* root=getTopLevelComponent();if(auto* host=dynamic_cast<PopupHost*>(root))host->dismissPopupsFor(this);dismissPopupsFor(nullptr);const juce::Component::SafePointer<DelayModule> safe(this);repeatPanel=std::make_unique<PopupSurface>(std::make_unique<DelayRepeatPanel>(processor),root->getWidth()-64,root->getHeight()-64,[safe]{if(safe)safe->dismissPopupsFor(nullptr);});repeatBox=std::make_unique<juce::CallOutBox>(*repeatPanel,root->getLocalArea(&repeats,repeats.getLocalBounds()),root);repeatBox->setAlwaysOnTop(true);repeatBox->toFront(false);repeatBox->enterModalState(false,nullptr,false);};
     }
+    ~DelayModule()override{dismissPopupsFor(nullptr);}
+    void dismissPopupsFor(juce::Component* keep)override{if(keep&&repeatPanel&&(keep==repeatPanel.get()||repeatPanel->isParentOf(keep)))return;repeatBox.reset();repeatPanel.reset();}
+    void visibilityChanged()override{if(!isShowing())dismissPopupsFor(nullptr);}
     void resized()override{
-        choices[0]->setBounds(200,4,145,22);const bool legacy=processor.state.getRawParameterValue("echoMode")->load()<.5f,linked=processor.state.getRawParameterValue("echoLink")->load()>.5f;
+        choices[0]->setBounds(200,4,145,22);repeats.setBounds(355,4,135,22);const bool legacy=processor.state.getRawParameterValue("echoMode")->load()<.5f,linked=processor.state.getRawParameterValue("echoLink")->load()>.5f;
         for(int i=0;i<12;++i)knobs[size_t(i)]->setVisible(legacy?(i==4||i>=9):i<9);for(auto& t:switches)t->setVisible(!legacy);choices[1]->setVisible(!legacy);choices[2]->setVisible(!legacy);
         graph.setVisible(true);graph.setBounds(12,40,juce::jmin(285,getWidth()/3),170);const int x=graph.getRight()+10,w=getWidth()-x-10;
         if(legacy){const int order[]{9,4,10,11};for(int i=0;i<4;++i)knobs[size_t(order[i])]->setBounds(x+i*w/4,62,w/4,85);return;}

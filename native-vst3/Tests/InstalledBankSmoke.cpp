@@ -11,20 +11,28 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  require(p->bundledPresetError.isEmpty()&&p->presetNames().size()==1&&bank.entries().size()==401&&bank.entries()[0].name=="Init","Fresh install must contain Init plus 400 new sounds");
  require(p->ensureBundledPresets().wasOk()&&bank.entries().size()==401,"Repeated startup reinstalls retired sounds");
  require(directory.findChildFiles(juce::File::findFiles,false,"bundled_anthem400.sha256").size()==1,"Factory installation marker is missing");
- std::map<juce::String,int> categories;juce::String previousCategory;std::set<juce::String> blocks;int mappedGuitars=0,arps=0,makinaArps=0;
+ const auto recipes=juce::JSON::parse(catalogue.getSiblingFile("Factory400").getChildFile("Recipes.json"));require(recipes.isArray()&&recipes.size()==400,"Missing shipping recipes");
+ const auto instruments=juce::JSON::parse(catalogue.getParentDirectory().getParentDirectory().getParentDirectory().getChildFile("docs/preset-refresh/INSTRUMENTS.json"));require(instruments.isArray()&&instruments.size()==73,"Missing refreshed instrument maps");
+ std::map<juce::String,int> regionCounts{{"Nylon",48}};for(const auto& instrument:*instruments.getArray())regionCounts[instrument["id"].toString()]=instrument["zones"].size();
+ const auto shipping=juce::JSON::parse(catalogue.getSiblingFile("Factory400").getChildFile("Catalogue.json"));require(shipping["presets"].size()==400,"Missing shipping catalogue");std::map<juce::String,juce::var> expectedEntries;for(const auto& row:*shipping["presets"].getArray())expectedEntries[row["id"].toString()]=row;
+ int expectedReferences=0;for(const auto& row:*recipes.getArray())if(row["factory_map"].toString().startsWith("Refresh_"))++expectedReferences;
+ std::map<juce::String,int> categories;juce::String previousCategory;std::set<juce::String> blocks;int mappedGuitars=0,mappedReferences=0,arps=0,makinaArps=0;
  const auto initial=bank.entries();
  for(size_t index=1;index<initial.size();++index){const auto& entry=initial[index];++categories[entry.category];
   if(entry.category!=previousCategory){require(blocks.insert(entry.category).second,"Factory sections are scattered or repeated");previousCategory=entry.category;}
   require(entry.key.startsWith("Uuser_anthem400_A")&&directory.getChildFile(entry.file).existsAsFile(),"A factory preset needs manual importing");
+  const auto id=entry.key.fromLastOccurrenceOf("_",false,false);const auto expected=expectedEntries.find(id);require(expected!=expectedEntries.end()&&entry.name==expected->second["name"].toString()&&juce::SHA256(directory.getChildFile(entry.file)).toHexString()==expected->second["sha256"].toString(),"Installed factory payload differs from shipping catalogue");
   require(p->loadBankPreset(int(index)).wasOk()&&p->selectedPresetKey()==entry.key,"Factory preset recall/key failure");
   require(p->refinedSoundEnabled(),"New factory sound does not select the refined engine");
-  if(p->importedSampleRegions()){++mappedGuitars;require(p->importedSampleRegions()==48,"Factory guitar map incomplete");juce::MemoryBlock portable;p->getStateInformation(portable);auto xml=juce::AudioProcessor::getXmlFromBinary(portable.getData(),int(portable.getSize()));require(xml&&xml->getChildByName("SAMPLE_MAP")&&!xml->hasAttribute("factorySampleMap"),"User export relies on a factory resource reference");}
+  const auto program=recipes[id.getTrailingIntValue()-1]["factory_map"].toString();
+  if(program.isNotEmpty()){const auto regions=regionCounts.find(program);require(regions!=regionCounts.end()&&p->importedSampleRegions()==regions->second,"Factory instrument map incomplete");if(program=="Nylon")++mappedGuitars;else ++mappedReferences;juce::MemoryBlock portable;p->getStateInformation(portable);auto xml=juce::AudioProcessor::getXmlFromBinary(portable.getData(),int(portable.getSize()));require(xml&&xml->getChildByName("SAMPLE_MAP")&&!xml->hasAttribute("factorySampleMap"),"User export relies on a factory resource reference");}
+  else require(p->importedSampleRegions()==0,"A previous instrument map leaked into another preset");
   if(entry.category=="Arps"){++arps;if(entry.tags.contains("Makina"))++makinaArps;require(p->state.getRawParameterValue("tranceArpCustom")->load()>.5f,"Arp phrase is not editable");}
   if(entry.category=="Bass")require(p->state.getRawParameterValue("tranceArpEnabled")->load()<.5f,"Bass plays an unwanted automatic pattern");
  }
  require(categories==std::map<juce::String,int>{{"Bass",75},{"Leads",95},{"Plucks",80},{"Pads",65},{"Stabs",35},{"Instruments",35},{"Arps",15}},"Factory category quotas incorrect");
- require(mappedGuitars==4&&arps==15&&makinaArps==10,"Factory guitar/arp selection missing");
- require(p->getParameters().size()==10541,"Host parameter count changed");
+ require(mappedGuitars==4&&mappedReferences==expectedReferences&&mappedReferences>0&&arps==15&&makinaArps==10,"Factory instrument/arp selection missing");
+ require(p->getParameters().size()==10548,"Host parameter count changed");
  const auto replacementKey=initial[1].key;require(p->loadBankPreset(1).wasOk(),"Factory replacement fixture");auto* cutoff=p->state.getParameter("cutoff");cutoff->setValueNotifyingHost(cutoff->convertTo0to1(777));require(p->replaceBankPreset(1).wasOk(),"Cannot replace a new factory sound");
  require(bank.updateDetails(1,"My polished factory bass","Local producer","Personal Bass").wasOk(),"Cannot retag factory replacement");
  directory.getChildFile("bundled_anthem400.sha256").deleteFile();require(p->ensureBundledPresets().wasOk(),"Forced bundle revision check failed");

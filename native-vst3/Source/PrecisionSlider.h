@@ -36,6 +36,7 @@ public:
     double valueToProportionOfLength(double value)override {if(controlId.isEmpty()||controlId=="pitchBend")return juce::Slider::valueToProportionOfLength(value);return controlresponse::toPosition(responseProfile(),value,getMinimum(),interactionMaximum());}
     double proportionOfLengthToValue(double t)override {if(controlId.isEmpty()||controlId=="pitchBend")return juce::Slider::proportionOfLengthToValue(t);return controlresponse::fromPosition(responseProfile(),t,getMinimum(),interactionMaximum());}
     juce::String getTextFromValue(double value)override {
+        if(controlId=="compRatio"||controlId=="compBelow"||controlId.endsWith("Ratio"))return juce::String(value,2)+":1";
         const auto p=responseProfile();
         if(!controlId.isEmpty()&&p.curve==controlresponse::Curve::time){if(bool(getProperties()["derivedTimeReadout"])&&textFromValueFunction)return textFromValueFunction(value);const double scale=double(getProperties().getWithDefault("timeDisplayScale",1.0));return controlresponse::timeText(value*scale/(p.milliseconds?1000:1));}
         if(p.curve==controlresponse::Curve::amplitude)return controlresponse::amplitudeText(value);
@@ -46,6 +47,11 @@ public:
     double getValueFromText(const juce::String& text)override {
         if(controlId.isEmpty())return juce::Slider::getValueFromText(text);
         const auto p=responseProfile();const auto clean=controltext::normalise(text);
+        if(controlId=="compRatio"||controlId=="compBelow"||controlId.endsWith("Ratio")){
+            const int colon=clean.indexOfChar(':');
+            if(colon>=0){const auto a=controltext::parse(clean.substring(0,colon)),b=controltext::parse(clean.substring(colon+1));if(!a||!b||a->unit.isNotEmpty()||b->unit.isNotEmpty()||a->value<=0||b->value<=0)return getValue();return clampEditedValue(a->value/b->value);}
+            const auto n=controltext::parse(clean);return n&&n->unit.isEmpty()?clampEditedValue(n->value):getValue();
+        }
         if(p.pan&&getMinimum()<0&&getMaximum()>0){
             if(clean.equalsIgnoreCase("C")||clean.equalsIgnoreCase("centre")||clean.equalsIgnoreCase("center"))return 0;
             auto pan=clean.toLowerCase();const bool left=pan.endsWithChar('l'),right=pan.endsWithChar('r');

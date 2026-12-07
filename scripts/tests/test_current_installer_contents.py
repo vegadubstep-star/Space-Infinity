@@ -69,12 +69,13 @@ def verify_factory400(archive,version,prefix,folder):
         assert hashlib.sha256(setup).hexdigest()==read('INSTALLER_SHA256.txt').decode('utf-8-sig').split()[0]
         pe=struct.unpack_from('<I',setup,0x3c)[0];assert setup[pe:pe+4]==b'PE\0\0'
         inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');parameters=inventory['parameters']
-        assert inventory['native_version']==version and inventory['parameter_count']==len(parameters)==10541
-        assert len({p['id'] for p in parameters})==10541
+        expected_parameters=10548 if tuple(map(int,version.split('.'))) >= (0,9,12) else 10541
+        assert inventory['native_version']==version and inventory['parameter_count']==len(parameters)==expected_parameters
+        assert len({p['id'] for p in parameters})==expected_parameters
         assert all(p['id'].startswith('SS_') for p in parameters[1248:10532])
         assert not any(p['id'].startswith('SS_') for p in parameters[:1248]+parameters[10532:])
         compatible=doc('audit/FACTORY_400_PARAMETER_COMPATIBILITY.json')
-        assert compatible['parameter_count']==10541 and compatible['order_preserved'] and compatible['differences']==[]
+        assert compatible['parameter_count']==expected_parameters and compatible['order_preserved'] and compatible['differences']==[]
         native=read('audit/WINDOWS_NATIVE_TESTS.txt').decode('utf-8-sig')
         count=re.search(r'100% tests passed, 0 tests failed out of (\d+)',native)
         assert count and int(count[1])>=33

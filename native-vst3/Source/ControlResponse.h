@@ -67,7 +67,7 @@ inline bool milliseconds(const juce::String& id,const juce::String& label={}) {
     return ids.contains(id)||label.containsIgnoreCase(" ms")||id.endsWith("Smooth")||(id.startsWith("S")&&id.endsWith("_attack"))||(id.startsWith("S")&&id.endsWith("_predelay"));
 }
 inline bool seconds(const juce::String& id,const juce::String& label={}) {
-    const juce::StringArray ids{"attack","release","ampHold","ampDecay","filterAttack","filterHold","filterDecay","filterRelease","pitchEnvAttack","pitchEnvDecay","glideTime","oscTransitionTime","irDecay"};
+    const juce::StringArray ids{"attack","release","echoLengthL","echoLengthR","ampHold","ampDecay","filterAttack","filterHold","filterDecay","filterRelease","pitchEnvAttack","pitchEnvDecay","glideTime","oscTransitionTime","irDecay"};
     return ids.contains(id)||label.endsWithIgnoreCase(" secs")||label.endsWithIgnoreCase(" seconds")||label.endsWith(" s")
         ||(id.startsWith("lfo")&&(id.endsWith("Delay")||id.endsWith("Rise")));
 }

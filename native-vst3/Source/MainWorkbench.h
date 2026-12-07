@@ -4,6 +4,7 @@
 #include "WorkflowControls.h"
 #include "EnvelopeControls.h"
 #include "HardwareTheme.h"
+#include "LfoPluckTools.h"
 class RoutePanel:public juce::Component {
     SpaceInfinityProcessor& p;juce::Viewport view;juce::Component content;std::vector<std::unique_ptr<juce::Component>> controls;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> sliders;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment>> choices;
 public:
@@ -174,7 +175,7 @@ public:
 };
 class LfoPane:public juce::Component,private juce::Timer {
     SpaceInfinityProcessor& p;std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> open;
-    int selected=0;ModSourceButton source;juce::ComboBox selector,shape,sync,rate,mode,grid;juce::ToggleButton enabled{"ON"},snap{"Snap"},draw{"Draw"};ModSlider speed;juce::Label timing;juce::TextButton routes{"ROUTES"},expand{"ADVANCED"};CurveEditor graph;
+    int selected=0;ModSourceButton source;juce::ComboBox selector,shape,sync,rate,mode,grid;juce::ToggleButton enabled{"ON"},snap{"Snap"},draw{"Draw"};ModSlider speed;juce::Label timing;juce::TextButton routes{"ROUTES"},expand{"ADVANCED"},timingMore{"TIMING"};CurveEditor graph;LfoPluckShaper pluck;bool timingExtras=false;
     std::array<ModSlider,4> advanced;std::array<juce::Label,4> advancedLabels;juce::ComboBox direction;std::array<juce::ToggleButton,4> advancedButtons;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> advancedBindings;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> advancedButtonBindings;std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> directionBind;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> syncBind,rateBind,modeBind;
@@ -191,17 +192,17 @@ class LfoPane:public juce::Component,private juce::Timer {
     void updateShape(){
         shape.setName("LFO "+juce::String(selected+1)+" shape");
         shape.setTextWhenNothingSelected("Custom");
-        shape.setSelectedId(curveui::shapeIndex(p.lfoCurve(selected))+1,juce::dontSendNotification);
+        float a=0,d=0;shape.setSelectedId(lfopluck::times(p,selected,a,d)?8:curveui::shapeIndex(p.lfoCurve(selected))+1,juce::dontSendNotification);
     }
-    void timerCallback()override{if(isShowing()){updateTiming();updateShape();graph.repaint();}}
+    void timerCallback()override{if(isShowing()){updateTiming();updateShape();pluck.refresh();graph.repaint();}}
 public:
-    LfoPane(SpaceInfinityProcessor& processor,int initial,decltype(open) opener):p(processor),open(std::move(opener)),graph(p,false){
+    LfoPane(SpaceInfinityProcessor& processor,int initial,decltype(open) opener):p(processor),open(std::move(opener)),graph(p,false),pluck(p){
         const char* titles[]{"PHASE","DELAY","RISE","SMOOTH"};for(int i=0;i<4;++i){auto& knob=advanced[size_t(i)];knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,72,18);knob.setMouseDragSensitivity(300);advancedLabels[size_t(i)].setText(titles[i],juce::dontSendNotification);advancedLabels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(knob);addAndMakeVisible(advancedLabels[size_t(i)]);}
         direction.addItemList({"Forward","Reverse","Ping Pong"},1);addAndMakeVisible(direction);const char* switches[]{"MONO","TRIP","DOT","HOST"};for(int i=0;i<4;++i){advancedButtons[size_t(i)].setButtonText(switches[i]);addAndMakeVisible(advancedButtons[size_t(i)]);}
         selector.addItemList({"LFO 1","LFO 2","LFO 3"},1);selector.onChange=[this]{select(selector.getSelectedId()-1);};
         source.onClick=[this]{juce::PopupMenu menu;for(int n=0;n<3;++n)menu.addItem(n+1,"LFO "+juce::String(n+1));const juce::Component::SafePointer<LfoPane> safe(this);menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&source),[safe](int id){if(safe&&id>0)safe->select(id-1);});};
         source.setTooltip("Drag this LFO onto a synth or FX control. Edit its signed amount at the destination.");
-        shape.addItemList({"Sine","Triangle","Ramp up","Ramp down","Square","Sidechain","Random steps"},1);shape.setTextWhenNothingSelected("Custom");shape.onChange=[this]{if(shape.getSelectedId())graph.shape(shape.getSelectedId()-1);};
+        shape.addItemList({"Sine","Triangle","Ramp up","Ramp down","Square","Sidechain","Random steps","Pluck"},1);shape.setTextWhenNothingSelected("Custom");shape.onChange=[this]{if(shape.getSelectedId()==8)pluck.use();else if(shape.getSelectedId())graph.shape(shape.getSelectedId()-1);};
         sync.addItemList({"Hz","BPM"},1);sync.onChange=[this]{resized();updateTiming();};rate.addItemList({"1 bar","2 bars","4 bars","8 bars","1/2 bar","1/4 bar","1/8 bar","1/16 bar"},1);mode.addItemList({"Free","Retrigger","Envelope"},1);
         grid.addItemList({"4","8","16","32"},1);grid.setSelectedId(3);grid.onChange=[this]{graph.setSnap(grid.getText().getIntValue());};snap.onClick=[this]{graph.setSnapEnabled(snap.getToggleState());};draw.onClick=[this]{graph.setPaintMode(draw.getToggleState());};
         speed.setSliderStyle(juce::Slider::LinearHorizontal);speed.setTextBoxStyle(juce::Slider::TextBoxRight,false,67,20);speed.setMouseDragSensitivity(350);speed.setPopupDisplayEnabled(true,true,this);
@@ -210,13 +211,14 @@ public:
         for(juce::Component* c:std::array<juce::Component*,15>{&source,&selector,&shape,&sync,&rate,&mode,&grid,&enabled,&snap,&draw,&speed,&routes,&expand,&graph,&hint})addAndMakeVisible(c);
         hint.setText("Drag points to move / drag between points to bend",juce::dontSendNotification);hint.setFont(instrument::body(9));hint.setJustificationType(juce::Justification::centredLeft);
         graph.edited=[this]{updateShape();};routes.onClick=[this]{open(std::make_unique<RoutePanel>(p,selected+3,true),*this,getLocalBounds());};
-        expand.onClick=[this]{auto pane=std::make_unique<LfoPane>(p,selected,open);pane->setSize(760,410);pane->expand.setVisible(false);open(std::move(pane),*this,getLocalBounds());};select(initial);startTimerHz(20);
+        addAndMakeVisible(pluck);addAndMakeVisible(timingMore);timingMore.onClick=[this]{timingExtras=!timingExtras;timingMore.setButtonText(timingExtras?"HIDE TIMING":"TIMING");resized();};pluck.changed=[this]{graph.timeZoom(1);graph.repaint();resized();updateTiming();updateShape();};
+        expand.onClick=[this]{auto pane=std::make_unique<LfoPane>(p,selected,open);pane->setSize(760,500);pane->expand.setVisible(false);open(std::move(pane),*this,getLocalBounds());};select(initial);startTimerHz(20);
     }
     ~LfoPane()override{stopTimer();}
     juce::Label hint;
     int referenceGraphHeight=0;
     void matchGraphHeight(int height){if(referenceGraphHeight==height)return;referenceGraphHeight=height;resized();}
-    void select(int i){selected=juce::jlimit(0,2,i);setName("LFO "+juce::String(selected+1)+" editor");selector.setSelectedId(selected+1,juce::dontSendNotification);source.setButtonText("LFO "+juce::String(selected+1)+" +");source.description="INFINITY:LFO:"+juce::String(selected);source.setTooltip("Drag onto a knob or anywhere on SUB to modulate bass level. Ctrl-drag the graph also assigns this LFO. Adjust amount on the destination.");graph.selectLfo(selected);
+    void select(int i){selected=juce::jlimit(0,2,i);pluck.select(selected);setName("LFO "+juce::String(selected+1)+" editor");selector.setSelectedId(selected+1,juce::dontSendNotification);source.setButtonText("LFO "+juce::String(selected+1)+" +");source.description="INFINITY:LFO:"+juce::String(selected);source.setTooltip("Drag onto a knob or anywhere on SUB to modulate bass level. Ctrl-drag the graph also assigns this LFO. Adjust amount on the destination.");graph.selectLfo(selected);
         advancedBindings.clear();advancedButtonBindings.clear();directionBind.reset();const char* fields[]{"Phase","Delay","Rise","Smooth"};const char* toggles[]{"Mono","Triplet","Dotted","Host"};for(int n=0;n<4;++n){auto& knob=advanced[size_t(n)];const auto id=p.lfoParameterId(selected,fields[n]);knob.initialiseModulation(p,id);knob.setName("LFO "+juce::String(selected+1)+" "+fields[n]);advancedBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,knob));advancedButtonBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,p.lfoParameterId(selected,toggles[n]),advancedButtons[size_t(n)]));knob.textFromValueFunction=[n](double v){return n==0?juce::String(v*360,1)+" deg":n==3?juce::String(v,1)+" ms":timingui::duration(v);};knob.valueFromTextFunction=[n](const juce::String& text){return n==0?text.getDoubleValue()/360:n==3?text.getDoubleValue()*(text.containsIgnoreCase("ms")?1:text.trim().endsWithIgnoreCase("s")?1000:1):timingui::secondsFromText(text);};knob.updateText();}directionBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Direction"),direction);
         syncBind.reset();rateBind.reset();modeBind.reset();speedBind.reset();enabledBind.reset();
         syncBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Sync"),sync);rateBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Bars"),rate);modeBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Mode"),mode);speedBind=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,p.lfoParameterId(selected,"Speed"),speed);enabledBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,p.lfoParameterId(selected,"Enabled"),enabled);speed.initialiseModulation(p,p.lfoParameterId(selected,"Speed"));speed.setName("LFO "+juce::String(selected+1)+" rate");speed.textFromValueFunction=[](double v){return juce::String(v,3)+" Hz";};speed.valueFromTextFunction=timingui::frequencyFromText;speed.updateText();resized();updateTiming();updateShape();repaint();
@@ -226,9 +228,9 @@ public:
         auto foot=r.removeFromBottom(23);sync.setBounds(foot.removeFromLeft(57));rate.setBounds(foot);speed.setBounds(foot);rate.setVisible(sync.getSelectedId()==2);speed.setVisible(sync.getSelectedId()==1);
         timing.setBounds(r.removeFromBottom(19).reduced(1,0));
         const bool full=getHeight()>320;grid.setVisible(full);snap.setVisible(full);draw.setVisible(full);
-        auto tools=r.removeFromBottom(23);if(full){const int w=tools.getWidth()/5;grid.setBounds(tools.removeFromLeft(w));snap.setBounds(tools.removeFromLeft(w));draw.setBounds(tools.removeFromLeft(w));routes.setBounds(tools.removeFromLeft(w));expand.setBounds(tools);}else{routes.setBounds(tools.removeFromLeft(tools.getWidth()/2).reduced(1));expand.setBounds(tools.reduced(1));}
-        direction.setVisible(full);for(auto& button:advancedButtons)button.setVisible(full);for(int i=0;i<4;++i){advanced[size_t(i)].setVisible(full);advancedLabels[size_t(i)].setVisible(full);}
-        if(full){auto knobs=r.removeFromBottom(75);for(int i=0;i<4;++i){auto cell=knobs.removeFromLeft(knobs.getWidth()/(4-i));advancedLabels[size_t(i)].setBounds(cell.removeFromTop(17));advanced[size_t(i)].setBounds(cell);}auto switches=r.removeFromBottom(24);direction.setBounds(switches.removeFromLeft(switches.getWidth()/3));for(int i=0;i<4;++i)advancedButtons[size_t(i)].setBounds(switches.removeFromLeft(switches.getWidth()/(4-i)));}
+        auto tools=r.removeFromBottom(23);if(full){const int w=tools.getWidth()/5;grid.setBounds(tools.removeFromLeft(w));snap.setBounds(tools.removeFromLeft(w));draw.setBounds(tools.removeFromLeft(w));routes.setBounds(tools.removeFromLeft(w));timingMore.setBounds(tools);}else{routes.setBounds(tools.removeFromLeft(tools.getWidth()/2).reduced(1));expand.setBounds(tools.reduced(1));}
+        pluck.setVisible(full);timingMore.setVisible(full);expand.setVisible(!full);if(full)pluck.setBounds(r.removeFromBottom(83));const bool extra=full&&timingExtras;direction.setVisible(extra);for(auto& button:advancedButtons)button.setVisible(extra);for(int i=0;i<4;++i){advanced[size_t(i)].setVisible(extra);advancedLabels[size_t(i)].setVisible(extra);}
+        if(extra){auto knobs=r.removeFromBottom(75);for(int i=0;i<4;++i){auto cell=knobs.removeFromLeft(knobs.getWidth()/(4-i));advancedLabels[size_t(i)].setBounds(cell.removeFromTop(17));advanced[size_t(i)].setBounds(cell);}auto switches=r.removeFromBottom(24);direction.setBounds(switches.removeFromLeft(switches.getWidth()/3));for(int i=0;i<4;++i)advancedButtons[size_t(i)].setBounds(switches.removeFromLeft(switches.getWidth()/(4-i)));}
         hint.setVisible(full);if(full)hint.setBounds(r.removeFromBottom(15));int graphHeight=juce::jmin(r.getHeight(),juce::jmax(32,juce::roundToInt(r.getWidth()/1.5f)));if(!full&&referenceGraphHeight>0)graphHeight=juce::jmin(graphHeight,referenceGraphHeight);graph.setBounds(r.withSizeKeepingCentre(r.getWidth(),graphHeight));
 
     }

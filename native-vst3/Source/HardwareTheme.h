@@ -140,7 +140,9 @@ public:
     }
     void drawTooltip(juce::Graphics& g,const juce::String& text,int width,int height) override {
         const auto r=juce::Rectangle<float>(0,0,float(width),float(height)).reduced(.5f);g.setColour(instrument::colour(instrument::well));g.fillRoundedRectangle(r,2);g.setColour(instrument::colour(instrument::edge));g.drawRoundedRectangle(r,2,.8f);
-        juce::AttributedString copy;copy.append(text,instrument::body(13),juce::Colour(0xffedf5ff));juce::TextLayout layout;layout.createLayout(copy,float(width-16));layout.draw(g,r.reduced(8,5));
+        // Explicit Graphics text colour also works on Windows' native text
+        // renderer, which can ignore a TextLayout run's colour in tooltips.
+        g.setColour(juce::Colour(0xffedf5ff));g.setFont(instrument::body(13));g.drawFittedText(text,r.reduced(8,5).toNearestInt(),juce::Justification::centredLeft,juce::jmax(1,(height-10)/16),.95f);
     }
     void drawScrollbar(juce::Graphics& g,juce::ScrollBar&,int x,int y,int width,int height,bool vertical,int thumbStart,int thumbSize,bool hover,bool dragging) override {
         g.setColour(instrument::colour(instrument::well));g.fillRect(x,y,width,height);auto thumb=vertical?juce::Rectangle<float>(float(x+2),float(thumbStart),float(width-4),float(thumbSize)):juce::Rectangle<float>(float(thumbStart),float(y+2),float(thumbSize),float(height-4));g.setColour(hover||dragging?activeLight():juce::Colour(0xff596069));g.fillRoundedRectangle(thumb,1);

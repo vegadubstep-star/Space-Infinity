@@ -25,6 +25,7 @@
 #include "WorkflowDSP.h"
 #include "ManualUnison.h"
 #include "SaturationLevelMatch.h"
+#include "DelayRepeatShaper.h"
 namespace infinity {class CustomTableQuality;}
 class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
@@ -201,7 +202,7 @@ private:
     std::array<std::atomic<float>,512> displayedImpulse{};
     std::atomic<double> displayedBpm{120};
     studio::Compressor studioCompressor;
-    studio::Delay studioDelay;infinity::SaturationLevelMatch saturationLevelMatch;
+    studio::Delay studioDelay;studio::DelayRepeatShaper repeatShaper;infinity::SaturationLevelMatch saturationLevelMatch;
     studio::Rhythm rhythm;
     mutable juce::SpinLock gateShapeLock;std::array<studio::EditableCurve,12> storedGateShapes{},audioGateShapes{};std::atomic<int> gateEditingSlot{0};std::atomic<bool> gateShapeTransfer{false};
     std::atomic<int> displayedGateStep{0};

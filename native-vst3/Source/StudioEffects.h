@@ -108,6 +108,8 @@ public:
         position=(position+1)%buffer[0].size();const float gain=output.getNextValue();
         return {wet[0]*gain,wet[1]*gain};
     }
+    std::array<float,2> timeSamples()const{return {left.getCurrentValue(),right.getCurrentValue()};}
+
 private:
     float read(size_t ch,float delay)const{
         const auto& b=buffer[ch];double at=double(position)-delay;while(at<0)at+=double(b.size());

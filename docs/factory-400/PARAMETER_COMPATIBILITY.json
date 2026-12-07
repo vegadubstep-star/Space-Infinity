@@ -1,16 +1,191 @@
 {
-  "parameter_count": 10541,
+  "version": "0.9.12",
+  "parameter_count": 10548,
+  "released_parameter_count": 10541,
   "compared_fields": [
     "id",
     "name",
     "type",
     "minimum",
     "maximum",
-    "host_default",
-    "choices"
+    "host_default"
   ],
   "order_preserved": true,
   "differences": [],
+  "appended_parameters": [
+    "echoShapeMode",
+    "echoLengthL",
+    "echoLengthR",
+    "echoLengthSyncL",
+    "echoLengthSyncR",
+    "echoLengthLink",
+    "echoSoftness"
+  ],
+  "appended_default_mode": "Off",
+  "updated_arp_choice_labels": [
+    {
+      "index": 2,
+      "before": "Sky Current - Afterglow",
+      "after": "Prism Relay"
+    },
+    {
+      "index": 4,
+      "before": "Sky Current - Resolve",
+      "after": "Glass Transit"
+    },
+    {
+      "index": 7,
+      "before": "Celestial Arc - Afterglow",
+      "after": "Nightline"
+    },
+    {
+      "index": 9,
+      "before": "Celestial Arc - Resolve",
+      "after": "Pulse Terrace"
+    },
+    {
+      "index": 12,
+      "before": "Northern Fire - Afterglow",
+      "after": "Chrome Horizon"
+    },
+    {
+      "index": 14,
+      "before": "Northern Fire - Resolve",
+      "after": "Signal Bloom"
+    },
+    {
+      "index": 17,
+      "before": "White Horizon - Afterglow",
+      "after": "Orbit Tension"
+    },
+    {
+      "index": 19,
+      "before": "White Horizon - Resolve",
+      "after": "Arctic Run"
+    },
+    {
+      "index": 22,
+      "before": "Azure Return - Afterglow",
+      "after": "Radiant Circuit"
+    },
+    {
+      "index": 24,
+      "before": "Azure Return - Resolve",
+      "after": "Afterlight"
+    },
+    {
+      "index": 27,
+      "before": "Signal Dominion - Afterglow",
+      "after": "Neon Crest"
+    },
+    {
+      "index": 29,
+      "before": "Signal Dominion - Resolve",
+      "after": "Velvet Motion"
+    },
+    {
+      "index": 32,
+      "before": "Distant Signal - Afterglow",
+      "after": "Amber Trace"
+    },
+    {
+      "index": 34,
+      "before": "Distant Signal - Resolve",
+      "after": "Solar Drift"
+    },
+    {
+      "index": 37,
+      "before": "Orbital Cascade - Afterglow",
+      "after": "Future Memory"
+    },
+    {
+      "index": 39,
+      "before": "Orbital Cascade - Resolve",
+      "after": "Crystal Route"
+    },
+    {
+      "index": 42,
+      "before": "Sunset Glass - Afterglow",
+      "after": "Lunar Answer"
+    },
+    {
+      "index": 44,
+      "before": "Sunset Glass - Resolve",
+      "after": "Skyline Thread"
+    },
+    {
+      "index": 47,
+      "before": "Aegean Circuit - Afterglow",
+      "after": "Cobalt Echo"
+    },
+    {
+      "index": 49,
+      "before": "Aegean Circuit - Resolve",
+      "after": "Halo Crossing"
+    },
+    {
+      "index": 52,
+      "before": "Silver Filament - Afterglow",
+      "after": "Ember Flight"
+    },
+    {
+      "index": 54,
+      "before": "Silver Filament - Resolve",
+      "after": "Polar Thread"
+    },
+    {
+      "index": 57,
+      "before": "Amber Orbit - Afterglow",
+      "after": "Midnight Voltage"
+    },
+    {
+      "index": 59,
+      "before": "Amber Orbit - Resolve",
+      "after": "Mirror Path"
+    },
+    {
+      "index": 62,
+      "before": "First Light - Afterglow",
+      "after": "Dawn Relay"
+    },
+    {
+      "index": 64,
+      "before": "First Light - Resolve",
+      "after": "Silver Orbit"
+    },
+    {
+      "index": 67,
+      "before": "Millennium Lift - Afterglow",
+      "after": "Electric Haze"
+    },
+    {
+      "index": 69,
+      "before": "Millennium Lift - Resolve",
+      "after": "Prismatic Turn"
+    },
+    {
+      "index": 72,
+      "before": "Halo Runner - Afterglow",
+      "after": "Northbound"
+    },
+    {
+      "index": 74,
+      "before": "Halo Runner - Resolve",
+      "after": "Open Skies"
+    },
+    {
+      "index": 77,
+      "before": "Coastal Memory - Afterglow",
+      "after": "Static Mirage"
+    },
+    {
+      "index": 79,
+      "before": "Coastal Memory - Resolve",
+      "after": "Gravity Line"
+    }
+  ],
+  "choice_label_scope": "32 owner-requested replacement arp patterns keep their indices; other choice labels are unchanged.",
   "core_oversampling": 4,
-  "version": "0.9.10"
+  "baseline_sha256": "2149ab46caa1a2e8694f5a6247dcd6ddec39daeaaf7e4c98c253484b23d93560",
+  "inventory_sha256": "d64be369206210cf4c6c18291c2c778671eb70da278510343080a83b008ff783"
 }

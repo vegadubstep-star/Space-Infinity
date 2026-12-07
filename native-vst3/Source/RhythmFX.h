@@ -4,7 +4,7 @@
 #include <array>
 #include <cmath>
 namespace studio {
-inline constexpr std::array<const char*,28> gateNames{{"Classic 16ths","Classic 8ths","Offbeat Trance","Offbeat Stabs","Trance Gallop","Double Gallop","Anthem Hold and Chop","Syncopated Anthem","Hard Trance Chopper","Dotted Trance","Triplet Trance","Half-Bar Hold","Alternating Accents","Breakdown to Stutter","Quarter Pump","Euro Offbeat Lift","Doublet Drive","Rave Answer","Makina Chops","Anthem Lift","SC Smooth Quarter","SC Tight Quarter","SC Long Kick","SC Fast Recovery","SC Dotted Bounce","SC Half Time","SC Soft Pad","SC Offbeat Bass"}};
+inline constexpr std::array<const char*,29> gateNames{{"Classic 16ths","Classic 8ths","Offbeat Trance","Offbeat Stabs","Trance Gallop","Double Gallop","Anthem Hold and Chop","Syncopated Anthem","Hard Trance Chopper","Dotted Trance","Triplet Trance","Half-Bar Hold","Alternating Accents","Breakdown to Stutter","Quarter Pump","Euro Offbeat Lift","Doublet Drive","Rave Answer","Makina Chops","Anthem Lift","SC Smooth Quarter","SC Tight Quarter","SC Long Kick","SC Fast Recovery","SC Dotted Bounce","SC Half Time","SC Soft Pad","SC Offbeat Bass","Classic Trance Gate"}};
 inline constexpr std::array<int,20> gatePresetRates{{1,2,2,2,2,2,2,2,1,2,2,2,1,2,2,2,2,2,1,2}};
 inline constexpr std::array<std::array<float,16>,20> gatePatterns{{
     {{1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0}},
@@ -28,6 +28,7 @@ inline constexpr std::array<std::array<float,16>,20> gatePatterns{{
     {{1,0,1,1,0,0,1,0,1,0,1,1,0,0,1,0}},
     {{1,1,1,0,1,0,0,1,1,1,0,1,1,0,1,0}},
 }};
+inline constexpr std::array<float,16> classicTranceGate{{1,1,0,0,1,1,0,0,1,1,1,1,1,1,0,0}};
 class Rhythm {
 public:
     struct Settings {bool gate=false,pump=false,curveMode=false,retrigger=false,noteGate=false;float phase=0,pwm=.5f,smooth=2;

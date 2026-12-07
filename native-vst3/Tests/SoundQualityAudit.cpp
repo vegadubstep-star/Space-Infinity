@@ -49,6 +49,15 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
   const auto focus=argc>7?juce::JSON::parse(juce::File(argv[7])):juce::var{};
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
    if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
+   if(group=="collection-controls"){
+    const auto restore=[&]{p->setStateInformation(state.getData(),int(state.getSize()));};
+    std::vector<std::pair<double,juce::MidiMessage>> notes{{.25,juce::MidiMessage::noteOn(1,root+7,juce::uint8(110))},{.65,juce::MidiMessage::noteOff(1,root)},{pad?1.6:.85,juce::MidiMessage::noteOff(1,root+7)}};
+    const double duration=pad?2.6:1.8;auto base=render(*p,48000,256,duration,{root},-1,{},notes);restore();auto repeat=render(*p,48000,256,duration,{root},-1,{},notes);
+    const auto difference=[](const Audio& a,const Audio& b){double delta=0,energy=0;for(int ch=0;ch<2;++ch)for(size_t n=0;n<a.ch[size_t(ch)].size();++n){const double x=a.ch[size_t(ch)][n],y=b.ch[size_t(ch)][n];delta+=(x-y)*(x-y);energy+=x*x+y*y;}return std::sqrt(delta/std::max(1.e-20,energy));};
+    const double variation=difference(base,repeat);auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("normal",metrics(base));data->setProperty("repeat_variation",variation);auto errors=safety(data->getProperty("normal"));
+    for(int knob=0;knob<6;++knob){restore();const auto id=knob<3?"freeMacro"+juce::String(knob):"macro"+juce::String(knob-3);put(*p,id,1);auto audio=render(*p,48000,256,duration,{root},-1,{},notes);auto m=metrics(audio);const double change=difference(base,audio);m.getDynamicObject()->setProperty("relative_audio_change",change);const bool audible=change>std::max(.0005,variation*3);m.getDynamicObject()->setProperty("audible_change",audible);data->setProperty(id,m);for(const auto& error:safety(m))errors.add(id+": "+error);if(!audible)errors.add(id+": no reliable audible change");}
+    report.add(id,"six performance controls",entry.name,juce::var(data),errors);continue;
+   }
    if(group=="collection-performance"){
     measureCallback=true;
     std::vector<std::pair<double,juce::MidiMessage>> events;
