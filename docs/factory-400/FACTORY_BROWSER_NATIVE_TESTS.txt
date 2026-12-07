@@ -1,0 +1,17 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 13: SpaceInfinityInstalledBank
+    Start 24: SpaceInfinityPresetManagement
+1/6 Test #24: SpaceInfinityPresetManagement ....   Passed    7.12 sec
+    Start 20: SpaceInfinityCreativeWorkflow
+2/6 Test #20: SpaceInfinityCreativeWorkflow ....   Passed    9.17 sec
+    Start  8: SpaceInfinitySpaceStack
+3/6 Test  #8: SpaceInfinitySpaceStack ..........   Passed    5.50 sec
+    Start  9: SpaceInfinitySecondPass
+4/6 Test  #9: SpaceInfinitySecondPass ..........   Passed    4.37 sec
+    Start 12: SpaceInfinitySoundUsability
+5/6 Test #12: SpaceInfinitySoundUsability ......   Passed    4.93 sec
+6/6 Test #13: SpaceInfinityInstalledBank .......   Passed   37.56 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  37.59 sec

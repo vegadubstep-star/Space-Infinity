@@ -84,6 +84,10 @@ def verify_factory400(archive,version,prefix,folder):
         assert suite['host_parameters_appended']==10532-1248 and len(suite['impulses'])==18
         assert 'largest sample delta 0.0000000000' in read('audit/SPACESTACK_NATIVE_TESTS.txt').decode()
         audit=doc('audit/FACTORY_400_VALIDATION.json');catalog=doc('audit/INSTALLED_CATALOGUE.json')
+        windows=audit['windows_validation']
+        assert windows['status']=='passed' and windows['source_commit']==m['source_commit']
+        assert windows['native_regressions']==int(count[1]) and windows['installer_install_uninstall']=='passed'
+        assert windows['test_log_sha256']==hashlib.sha256(read('audit/WINDOWS_NATIVE_TESTS.txt')).hexdigest()
         expected={'Bass':75,'Leads':95,'Plucks':80,'Pads':65,'Stabs':35,'Instruments':35,'Arps':15}
         assert catalog['active_presets']==audit['presets']==400 and catalog['categories']==audit['categories']==expected
         assert catalog['bank_sha256']==audit['bank_sha256']

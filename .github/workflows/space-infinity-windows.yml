@@ -153,6 +153,24 @@ jobs:
             }
             $audit | ConvertTo-Json -Depth 24 | Set-Content $studioAudit -Encoding utf8
           }
+          $factoryAudit = 'release/audit/FACTORY_400_VALIDATION.json'
+          if (Test-Path -LiteralPath $factoryAudit) {
+            $nativeChecks = Get-Content release/audit/WINDOWS_NATIVE_TESTS.txt -Raw
+            $testManifest = & ctest --test-dir native-vst3/build -C Release --show-only=json-v1 | ConvertFrom-Json
+            $testCount = @($testManifest.tests).Count
+            if ($testCount -lt 1 -or $nativeChecks -notmatch "(?:0 tests failed|tests passed) out of $testCount\b") { throw 'Factory delivery requires every configured Windows check.' }
+            $audit = Get-Content $factoryAudit -Raw | ConvertFrom-Json
+            $audit.windows_daw_validation = 'Windows native checks and installer install/uninstall passed; owner DAW listening remains pending.'
+            $audit | Add-Member -Force -NotePropertyName windows_validation -NotePropertyValue ([pscustomobject]@{
+              status = 'passed'
+              source_commit = $env:GITHUB_SHA
+              workflow_run_id = $env:GITHUB_RUN_ID
+              native_regressions = $testCount
+              installer_install_uninstall = 'passed'
+              test_log_sha256 = (Get-FileHash release/audit/WINDOWS_NATIVE_TESTS.txt -Algorithm SHA256).Hash.ToLowerInvariant()
+            })
+            $audit | ConvertTo-Json -Depth 24 | Set-Content $factoryAudit -Encoding utf8
+          }
           python scripts/package-installer-zip.py release $version
           if ($LASTEXITCODE -ne 0) { throw 'Installer ZIP verification failed.' }
           python scripts/tests/test_installer_contents.py "release/SPACE_INFINITY_${version}_Windows_x64_Installer.zip"
@@ -163,6 +181,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: .\scripts\publish-current-windows.ps1
       - name: Optional installer artifact
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         continue-on-error: true
         timeout-minutes: 2

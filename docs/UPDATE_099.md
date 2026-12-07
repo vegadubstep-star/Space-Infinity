@@ -22,3 +22,7 @@ cyan-and-charcoal artwork and a matching Windows icon. Installation and finish
 pages explain DAW rescanning and automatic factory-library availability.
 The repetitive Veil suffix has been removed from 55 pad names; their sounds
 and stable preset IDs remain unchanged.
+
+Factory/User browser filters recognise the new core bank. Replaced factory
+sounds are marked as edited and can be exported under their stable keys for
+the owner's preset-polishing workflow.

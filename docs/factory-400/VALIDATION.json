@@ -107,5 +107,6 @@
   "cosmetic_pad_renames": 55,
   "rename_verification": "Only presetDisplayName changed; all sound parameters, source assets and modulation routes match the native-rendered states.",
   "direct_native_rendered_state_payloads": 345,
-  "native_rendered_sound_states_with_verified_name_change": 55
+  "native_rendered_sound_states_with_verified_name_change": 55,
+  "factory_browser_and_edit_export": "Six affected native checks passed after aligning core-bank origin/export handling, current IDs and refined knob travel."
 }

@@ -15,7 +15,9 @@ def import_edits(archive, destination):
         seen=set()
         for source in manifest['presets']:
             key=source.get('factory_key','')
-            if not re.fullmatch(r'F\d{4}',key) or not 1001<=int(key[1:])<=1160 or key in seen:raise ValueError('Invalid/duplicate factory key')
+            legacy=bool(re.fullmatch(r'F\d{4}',key)) and 1001<=int(key[1:])<=1160
+            core=bool(re.fullmatch(r'Uuser_anthem400_A\d{3}',key)) and 1<=int(key[-3:])<=400
+            if not (legacy or core) or key in seen:raise ValueError('Invalid/duplicate factory key')
             seen.add(key);row={'factory_key':key}
             for field,maxlen in [('name',64),('creator',64),('tags',512)]:
                 value=source.get(field,'')

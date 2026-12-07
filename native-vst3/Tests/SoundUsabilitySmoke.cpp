@@ -79,7 +79,7 @@ int runSoundUsabilitySmoke(){try{
  const auto movement=[&](bool fineMode){knob.setValue(knob.proportionOfLengthToValue(.5),juce::sendNotificationSync);const double before=knob.valueToProportionOfLength(knob.getValue());
  const auto event=[&](juce::Point<float> at,bool moved){return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),at,juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier|(fineMode?juce::ModifierKeys::shiftModifier:0)),1,0,0,0,0,&knob,&knob,time,{40,35},time,1,moved);};
  knob.mouseDown(event({40,35},false));knob.mouseDrag(event({40,0},true));const double delta=knob.valueToProportionOfLength(knob.getValue())-before;knob.mouseUp(event({40,0},true));return delta;};
- const auto normal=movement(false),fineMovement=movement(true);require(std::abs(normal-.1)<.00001&&std::abs(fineMovement-.01)<.00001,"Shift does not produce ten times finer actual movement");}
+ const auto normal=movement(false),fineMovement=movement(true);const double pixels=juce::String(id)=="cutoff"?450:juce::String(id)=="osc1Detune"?520:420;require(std::abs(normal-35/pixels)<.00001&&std::abs(fineMovement-normal/10)<.00001,"Shift does not produce ten times finer actual movement at the refined control travel");}
 
  set(*p,"source",3);editor->resized();auto* balance=find(*editor,"A/B BALANCE");require(balance&&!balance->isEnabled(),"sample mode exposes an inactive synth balance control");set(*p,"source",0);editor->resized();require(balance->isEnabled(),"synth balance fails to return on oscillator source");
  // State recall must clear a previous sound's cached modulation offsets.
