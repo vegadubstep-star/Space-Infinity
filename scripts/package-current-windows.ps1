@@ -9,6 +9,8 @@ $files = @("SPACE_INFINITY_${Version}_Windows_x64_Setup.exe", 'READ_ME_FIRST.md'
 Copy-Item "$root/docs/$installName" "$ReleaseDir/READ_ME_FIRST.md"
 Copy-Item "$root/docs/$updateName" "$ReleaseDir/$updateName"
 foreach ($name in @('THIRD_PARTY_SAMPLES.md','SAMPLE_PROVENANCE.json','CC0-1.0.txt')) { Copy-Item "$root/native-vst3/Samples/$name" "$ReleaseDir/$name" }
+Copy-Item "$root/native-vst3/Samples/Mapped/Nylon/PROVENANCE.json" "$ReleaseDir/NYLON_GUITAR_PROVENANCE.json"
+$files += 'NYLON_GUITAR_PROVENANCE.json'
 Copy-Item "$root/native-vst3/Assets/Fonts/OFL.txt" "$ReleaseDir/Barlow-OFL.txt"
 foreach ($fontNotice in @('BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt')) { Copy-Item "$root/native-vst3/Assets/Fonts/$fontNotice" "$ReleaseDir/$fontNotice" }
 New-Item -ItemType Directory "$ReleaseDir/audit" -Force | Out-Null
@@ -16,8 +18,10 @@ foreach ($name in @('STUDIO_OVERHAUL_20261202_VERIFICATION.json','STUDIO_OVERHAU
     Copy-Item "$root/docs/audit/$name" "$ReleaseDir/audit/$name"
     $files += "audit/$name"
 }
-Copy-Item "$root/docs/sound-usability/BANK_REPORT.json" "$ReleaseDir/audit/SOUND_USABILITY_BANK_REPORT.json"
-$files += 'audit/SOUND_USABILITY_BANK_REPORT.json'
+if ([version]$Version -lt [version]'0.9.9') {
+    Copy-Item "$root/docs/sound-usability/BANK_REPORT.json" "$ReleaseDir/audit/SOUND_USABILITY_BANK_REPORT.json"
+    $files += 'audit/SOUND_USABILITY_BANK_REPORT.json'
+}
 if ([version]$Version -ge [version]'0.9.7') {
     foreach ($name in @('SPACESTACK_SOURCE.json','SPACESTACK_UPSTREAM_TESTS.txt','SPACESTACK_NATIVE_TESTS.txt','SPACESTACK_GUI_RECONSTRUCTION.md','SPACESTACK_REFERENCE_GEOMETRY.json','SPACESTACK_VISUAL_COMPARISON.json')) {
         Copy-Item "$root/docs/appearance/$name" "$ReleaseDir/audit/$name"
@@ -36,15 +40,19 @@ foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY
     Copy-Item "$root/docs/sound-usability/$name" "$ReleaseDir/audit/SOUND_USABILITY_$name"
     $files += "audit/SOUND_USABILITY_$name"
 }
-Copy-Item "$root/native-vst3/Presets/FactoryRetirement.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
+Copy-Item "$root/native-vst3/Presets/Factory400/Catalogue.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
 $files += 'audit/INSTALLED_CATALOGUE.json'
+foreach ($name in @('METHOD.md','VALIDATION.json','PARAMETER_COMPATIBILITY.json','NATIVE_RENDER_AUDIT.json.gz','STABILITY_AUDIT.json.gz','NATIVE_REGRESSIONS.txt')) {
+    Copy-Item "$root/docs/factory-400/$name" "$ReleaseDir/audit/FACTORY_400_$name"
+    $files += "audit/FACTORY_400_$name"
+}
 $smoke = "$root/native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe"
 & $smoke --parameter-inventory "$ReleaseDir/audit/NATIVE_PARAMETER_INVENTORY.json"
 if ($LASTEXITCODE -ne 0) { throw 'Native parameter inventory export failed.' }
 $files += 'audit/NATIVE_PARAMETER_INVENTORY.json'
-# Factory sound banks were retired. Keep historical archives out of new deliveries.
+# The new 400-sound core bank is embedded; historical banks stay out of delivery.
 $files += 'audit/WINDOWS_NATIVE_TESTS.txt'
 $sourceCommit=$env:GITHUB_SHA
 if (-not $sourceCommit) { $sourceCommit=(& git -C $root rev-parse HEAD).Trim(); if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source revision.' } }
-@{ version=$Version; source_commit=$sourceCommit; active_presets=0; files=$files } | ConvertTo-Json -Depth 4 | Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8
+@{ version=$Version; source_commit=$sourceCommit; active_presets=400; files=$files } | ConvertTo-Json -Depth 4 | Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8
 Write-Host "Prepared current $Version delivery; Windows test evidence is added by the workflow."

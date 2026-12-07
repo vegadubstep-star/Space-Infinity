@@ -1,0 +1,107 @@
+{
+  "status": "passed_native",
+  "presets": 400,
+  "initial_entries_including_init": 401,
+  "categories": {
+    "Leads": 95,
+    "Instruments": 35,
+    "Pads": 65,
+    "Bass": 75,
+    "Plucks": 80,
+    "Stabs": 35,
+    "Arps": 15
+  },
+  "bank_sha256": "3a832ffd11e68e09de02b1c2ed8781d25191dc1c9f09639e83b566d836f62ec2",
+  "exact_shipping_states_with_native_payload_hashes": 400,
+  "shipping_render_scenarios": 1824,
+  "total_development_render_scenarios": 3234,
+  "development_stages": [
+    {
+      "stage": "Survey",
+      "preset_cases": 400,
+      "render_scenarios": 800
+    },
+    {
+      "stage": "Revision",
+      "preset_cases": 118,
+      "render_scenarios": 236
+    },
+    {
+      "stage": "Final-Tone",
+      "preset_cases": 23,
+      "render_scenarios": 46
+    },
+    {
+      "stage": "Final-0",
+      "preset_cases": 133,
+      "render_scenarios": 610
+    },
+    {
+      "stage": "Final-1",
+      "preset_cases": 133,
+      "render_scenarios": 606
+    },
+    {
+      "stage": "Final-2",
+      "preset_cases": 134,
+      "render_scenarios": 608
+    },
+    {
+      "stage": "Macro-0",
+      "preset_cases": 26,
+      "render_scenarios": 156
+    },
+    {
+      "stage": "Macro-1",
+      "preset_cases": 26,
+      "render_scenarios": 156
+    },
+    {
+      "stage": "Stability",
+      "preset_cases": 8,
+      "render_scenarios": 8
+    },
+    {
+      "stage": "Distinction-Pilot",
+      "preset_cases": 2,
+      "render_scenarios": 4
+    },
+    {
+      "stage": "Distinction-Final",
+      "preset_cases": 2,
+      "render_scenarios": 4
+    }
+  ],
+  "native_render_failures": 0,
+  "spectral_and_envelope_similarity_candidates": 0,
+  "similarity_thresholds": {
+    "spectrum_cosine_above": 0.995,
+    "envelope_cosine_above": 0.995
+  },
+  "exact_audio_duplicates": 0,
+  "reference_performance_lufs": {
+    "minimum": -25.99901412331934,
+    "maximum": -20.855630321076607
+  },
+  "maximum_pre_safety_peak": 0.890003561973572,
+  "maximum_reconstructed_true_peak_4x": 0.903237640857697,
+  "maximum_reconstructed_true_peak_dbtp": -0.8839594447758929,
+  "continuous_open_sweeps": 256,
+  "maximum_continuous_open_trend_db": 3.784068143754541,
+  "long_repeated_note_cases": 8,
+  "long_repeated_note_seconds": 45.5,
+  "lowest_late_to_early_rms_ratio": 0.906729756923984,
+  "human_listening_approval": false,
+  "audio_identical_recreation_verified": false,
+  "windows_daw_validation": "Pending owner test; no installer packaged or published",
+  "embedded_installation": "Latest embedded 400-state bank rebuilt; all 400 loaded; repeated startup, replacements, migration and exports passed",
+  "native_regressions": {
+    "Automatic factory installation and preservation": "passed",
+    "Sampler stereo, hybrid, glide and bank concurrency": "passed",
+    "Mapped sample instruments": "passed",
+    "Editable arps": "passed",
+    "4x core processing and sample interpolation": "passed"
+  },
+  "regression_log_sha256": "73ab5497309d22a6d757922e97a219d1e7d33b128b2185b4fa93a4cf3848b2a6",
+  "installer_wrapper": "Updated for 400-bank catalogue and evidence; real Windows installer validation deferred"
+}

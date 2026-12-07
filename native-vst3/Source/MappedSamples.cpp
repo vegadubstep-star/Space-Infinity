@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "AcousticData.h"
 
 namespace {
 constexpr size_t mapByteLimit=64*1024*1024;
@@ -9,6 +10,26 @@ juce::Result validateRegion(infinity::samplemap::Region& r,int count){
         return juce::Result::fail("SFZ start, end or loop points exceed the sample bounds.");
     return juce::Result::ok();
 }
+}
+juce::Result SpaceInfinityProcessor::readFactorySampleMap(const juce::String& name,std::vector<MappedAsset>& assets,std::vector<infinity::samplemap::Region>& regions){
+    if(name!="Nylon")return juce::Result::fail("Unknown factory instrument map.");
+    int size=0;const auto* data=AcousticData::getNamedResource("Infinity_Nylon_Guitar_zip",size);
+    if(!data||size<1)return juce::Result::fail("Factory guitar recordings are missing.");
+    juce::MemoryInputStream input(data,size_t(size),false);juce::ZipFile zip(input);
+    const int mapIndex=zip.getIndexOfFileName("Infinity_Nylon_Guitar.sfz");if(mapIndex<0)return juce::Result::fail("Factory guitar map is missing.");
+    std::unique_ptr<juce::InputStream> mapStream(zip.createStreamForEntry(mapIndex));if(!mapStream)return juce::Result::fail("Cannot read factory map.");
+    auto result=infinity::samplemap::parse(mapStream->readEntireStreamAsString(),regions);if(result.failed())return result;
+    std::map<juce::String,int> files;
+    for(auto& region:regions){auto found=files.find(region.sample);
+        if(found==files.end()){
+            const int index=zip.getIndexOfFileName(region.sample);if(index<0)return juce::Result::fail("Factory guitar sample missing.");
+            std::unique_ptr<juce::InputStream> stream(zip.createStreamForEntry(index));if(!stream)return juce::Result::fail("Cannot read factory guitar sample.");
+            MappedAsset asset;stream->readIntoMemoryBlock(asset.bytes);result=decodeSample(asset.bytes,asset.sample,true);if(result.failed())return result;
+            region.asset=int(assets.size());files[region.sample]=region.asset;assets.push_back(std::move(asset));
+        }else region.asset=found->second;
+        result=validateRegion(region,assets[size_t(region.asset)].sample.audio->getNumSamples());if(result.failed())return result;
+    }
+    return juce::Result::ok();
 }
 juce::Result SpaceInfinityProcessor::readSampleMap(const juce::File& file,std::vector<MappedAsset>& assets,std::vector<infinity::samplemap::Region>& regions){
     if(!file.existsAsFile()||file.getSize()>1024*1024)return juce::Result::fail("Choose a readable SFZ up to 1 MB.");

@@ -1,0 +1,15 @@
+{
+  "parameter_count": 10541,
+  "compared_fields": [
+    "id",
+    "name",
+    "type",
+    "minimum",
+    "maximum",
+    "host_default",
+    "choices"
+  ],
+  "order_preserved": true,
+  "differences": [],
+  "core_oversampling": 4
+}

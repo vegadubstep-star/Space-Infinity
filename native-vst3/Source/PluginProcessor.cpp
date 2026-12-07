@@ -457,7 +457,7 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     for(int i=0;i<7;++i){eqTypes[size_t(i)]=state.getRawParameterValue("eqMode"+juce::String(i));eqSlopes[size_t(i)]=state.getRawParameterValue("eqSlope"+juce::String(i));}
     for(int i=0;i<16;++i)gateParameters[size_t(i)]=state.getRawParameterValue("gateStep"+juce::String(i));
     library=std::make_unique<PresetLibrary>(presetNames(),categories,presetDirectory,-1,1000,creators,tags,true);
-    (void)installIncludedBanks;{auto r=ensureBundledPresets();if(r.failed())bundledPresetError=r.getErrorMessage();}
+    {juce::Result r=juce::Result::ok();if(installIncludedBanks||presetDirectory==juce::File{})r=ensureBundledPresets();else{int bytes=0;const auto* data=ExtraBankData::getNamedResource("FactoryRetirement_json",bytes);if(data&&bytes>0)r=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));}if(r.failed())bundledPresetError=r.getErrorMessage();}
     spaceStack=std::make_unique<SpaceStackFx>(state);spaceStack->onStructureChange=[this]{syncSuiteLatency();updateHostDisplay(juce::AudioProcessor::ChangeDetails().withNonParameterStateChanged(true));};
     spaceStack->setModulationHost(this);
     initialiseWorkflow();
@@ -1619,13 +1619,18 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
     // Retire untouched sounds from older automatic installs; never reinstall them.
     int bytes=0;const auto* data=ExtraBankData::getNamedResource("FactoryRetirement_json",bytes);
     if(!data||bytes<=0)return juce::Result::fail("Factory retirement metadata is missing.");
-    const auto result=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
+    auto result=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));
+    if(result.wasOk()){int size=0;const auto* bank=ExtraBankData::getNamedResource("Infinity_Factory_400_zip",size);result=bank&&size>0?library->ensureBundled("anthem400",bank,size_t(size)):juce::Result::fail("Factory 400 bank is missing.");}
+    bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
 void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
     const juce::SpinLock::ScopedLockType lock(sampleLock);
     if(importedBytes.getSize()!=0)xml->setAttribute("sampleWav",importedBytes.toBase64Encoding());
     saveSampleMap(*xml);
+    // User exports embed the actual recordings; only shipped thin states use a
+    // built-in resource reference, so saved projects remain self-contained.
+    xml->removeAttribute("factorySampleMap");
     xml->setAttribute("tableFrames",wavetable.count);
     xml->setAttribute("tableData",juce::MemoryBlock(wavetable.frames.data(),sizeof(wavetable.frames)).toBase64Encoding());
 
@@ -1643,6 +1648,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
         if(restoreSampleMap(*map,assets,regions).failed())return;
         xml->removeChildElement(map,true);
     }
+    else if(xml->hasAttribute("factorySampleMap")&&readFactorySampleMap(xml->getStringAttribute("factorySampleMap"),assets,regions).failed())return;
     const auto encoded=xml->getStringAttribute("sampleWav");
     if(encoded.isNotEmpty()&&encoded.length()<=23*1024*1024){
         if(!bytes.fromBase64Encoding(encoded)||bytes.getSize()>16*1024*1024||decodeSample(bytes,next,xml->getChildByAttribute("id","sampleStereo")&&xml->getChildByAttribute("id","sampleStereo")->getDoubleAttribute("value")>.5).failed())
@@ -1707,7 +1713,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
     if(index>0){int size=0;const auto resource=library->keyForFactory(index)+"_sipreset";if(const auto* data=FactoryBankData::getNamedResource(resource.toRawUTF8(),size)){if(size>0){{const juce::ScopedValueSetter<bool> loading(comparisonSwitching,true);setStateInformation(data,size);}state.getParameter("engineMode")->setValueNotifyingHost(retainedMode);state.state.setProperty("presetKey",library->keyForFactory(index),nullptr);state.state.setProperty("creator",presetCreator(index),nullptr);state.state.setProperty("tags",presetTags(index),nullptr);state.state.setProperty("presetDisplayName",presetNames()[index],nullptr);return;}}}
     state.state.setProperty("creator",presetCreator(index),nullptr);state.state.setProperty("tags",presetTags(index),nullptr);state.state.setProperty("presetDisplayName",presetNames()[index],nullptr);
     clearFlexibleRoutes();
-    for(const auto* property:{"gatePresetName","factoryReference","factoryDescription","macroLabel0","macroLabel1","macroLabel2"})state.state.removeProperty(property,nullptr);
+    for(const auto* property:{"gatePresetName","factoryReference","factoryDescription","macroLabel0","macroLabel1","macroLabel2","factorySampleMap"})state.state.removeProperty(property,nullptr);
     for(auto* parameter:getParameters())if(auto* ranged=dynamic_cast<juce::RangedAudioParameter*>(parameter))ranged->setValueNotifyingHost(ranged->getDefaultValue());
     const auto set=[this](const juce::String& id,float value){if(auto* p=state.getParameter(id))p->setValueNotifyingHost(p->convertTo0to1(value));};
     const auto apply=[&](const juce::var& settings){if(const auto* obj=settings.getDynamicObject())for(const auto& property:obj->getProperties())set(property.name.toString(),float(property.value));};

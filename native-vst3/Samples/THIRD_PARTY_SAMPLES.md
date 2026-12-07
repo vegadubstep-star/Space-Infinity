@@ -44,3 +44,10 @@ Nine Ah/Ooh/Ee stereo zones at MIDI roots 48, 60 and 72 derive from the CC0 Spec
 ## Project-owner choir recordings (0.6.1)
 
 Nine recordings were uploaded by the project owner for the choir-stab presets: Ambient Sweeps C3/C4 and ORBITAL CHOIR 1, 3, 5, 8, 9, 10 and 19. Their originals are retained in UserChoirOriginals; preparation, root-note metadata and source/output hashes are in Trance/USER_CHOIR_PROVENANCE.json. These owner-supplied recordings are separate from the CC0 third-party collection.
+# Acoustic guitar in Factory 400
+
+The nylon guitar uses the FreePats Spanish classical guitar (2019-06-18),
+created by roberto@zenvoid.org and dedicated under CC0-1.0. Its 48 WAV
+recordings are unchanged and renamed for Infinity. Original key mappings are
+retained. Source: https://freepats.zenvoid.org/Guitar/acoustic-guitar.html .
+Hashes and the dedication are in `Mapped/Nylon/PROVENANCE.json` and `CC0.txt`.

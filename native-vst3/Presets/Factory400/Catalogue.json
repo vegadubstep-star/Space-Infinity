@@ -1,0 +1,2423 @@
+{
+  "active_presets": 400,
+  "categories": {
+    "Leads": 95,
+    "Instruments": 35,
+    "Pads": 65,
+    "Bass": 75,
+    "Plucks": 80,
+    "Stabs": 35,
+    "Arps": 15
+  },
+  "arp_sounds": 15,
+  "makina_arps": 10,
+  "trance_arps": 5,
+  "original_requested_tracks": 56,
+  "original_requested_roles": 84,
+  "bank_id": "anthem400",
+  "minimum_version": "0.9.9",
+  "private_references_distributed": false,
+  "bank_sha256": "3a832ffd11e68e09de02b1c2ed8781d25191dc1c9f09639e83b566d836f62ec2",
+  "presets": [
+    {
+      "id": "A025",
+      "name": "Azure Foundation",
+      "category": "Bass",
+      "sha256": "ebbb745a605b5ae68dc3d6ceec1a8147747b93c3aea3897eca4f4be157a38cd1"
+    },
+    {
+      "id": "A035",
+      "name": "Tearwave Bass",
+      "category": "Bass",
+      "sha256": "01ae157d6f9676acf8c3f43e6fe6a650bbe46a21a404bb05f8fc27b4646c61ec"
+    },
+    {
+      "id": "A039",
+      "name": "Blank Canvas Pulse",
+      "category": "Bass",
+      "sha256": "5cccb5f6f3e2ccb4b4fe84b178200210022c9b93c0db8864354d9110f0d55e9a"
+    },
+    {
+      "id": "A041",
+      "name": "Millennium Engine",
+      "category": "Bass",
+      "sha256": "ad0b1aae98991ddd189834ddbd8feeafe50c013f4bfc058075e9c7c05a91c020"
+    },
+    {
+      "id": "A044",
+      "name": "Solo Foundation",
+      "category": "Bass",
+      "sha256": "e32a32d9b70cf4c7b102e8e87362b045789a02f8a3d1f318ea8b666ac0d31e1d"
+    },
+    {
+      "id": "A047",
+      "name": "Diamond Torque",
+      "category": "Bass",
+      "sha256": "d5c704a5617d27b2143553a94f7bbdd4af53291060ef79edb57bdc8ec36d15f7"
+    },
+    {
+      "id": "A049",
+      "name": "Silverline Pulse",
+      "category": "Bass",
+      "sha256": "696f73299f530ac48f9384b35f6ad2f267aeae085a39a3cc0b72e24b6ce3a647"
+    },
+    {
+      "id": "A051",
+      "name": "Reptile Torque",
+      "category": "Bass",
+      "sha256": "efa65e66dde51e6e296551d731c0685496b37cd4abbe3b094baa94d3b1ce439b"
+    },
+    {
+      "id": "A055",
+      "name": "Aura Foundation",
+      "category": "Bass",
+      "sha256": "cb78690c12871632dd9d8bd6e525ded5c0265c2377dfa57034276b0982655e7a"
+    },
+    {
+      "id": "A063",
+      "name": "Miracle Foundation",
+      "category": "Bass",
+      "sha256": "18000226c45a3f58c13fb105755d18222ed9f809bfc9a191232c5c6a91ded630"
+    },
+    {
+      "id": "A072",
+      "name": "First Dawn Foundation",
+      "category": "Bass",
+      "sha256": "dc58a26ddb3828e581d547573974e153ee95f376a9d142fb9be32bd6228cab51"
+    },
+    {
+      "id": "A076",
+      "name": "Solar Eclipse Bass",
+      "category": "Bass",
+      "sha256": "fee75b20b242db74e46f5761d77783ec2ae96ce27339ee2227063e8afc805d3b"
+    },
+    {
+      "id": "A085",
+      "name": "Acid Foundry",
+      "category": "Bass",
+      "sha256": "5ef118da0f029a1efa308aa9daacb2834963bc94ab5e8b7e758fadbe1514e298"
+    },
+    {
+      "id": "A086",
+      "name": "Silver Squelch",
+      "category": "Bass",
+      "sha256": "2a54f74f62bf76194613ee9bc19783d97ece0caaa43f1377ac16241a31d3fb36"
+    },
+    {
+      "id": "A087",
+      "name": "Rivet 303",
+      "category": "Bass",
+      "sha256": "e01a38a2deb698837034c88a0aa94eed397e36849885acaa4edef55e202d7e59"
+    },
+    {
+      "id": "A088",
+      "name": "Velvet Drawbar",
+      "category": "Bass",
+      "sha256": "ad2cfc7d7123c4624a371e6694e5766d46680f13298399c7184d1381092f519f"
+    },
+    {
+      "id": "A089",
+      "name": "Borough Knock",
+      "category": "Bass",
+      "sha256": "8ebe6631237a8c09eeb2b6585b186aab13d108aa0690d9c633594893105e5723"
+    },
+    {
+      "id": "A121",
+      "name": "Pure Foundation",
+      "category": "Bass",
+      "sha256": "b353770b938087c005025d04accfa6efc08fa69649c6e38ad94c7e3b756eb944"
+    },
+    {
+      "id": "A122",
+      "name": "German Floor",
+      "category": "Bass",
+      "sha256": "b9657079a3360e78f3fcf1c34f67ee533debba65aa7bc68c7edc1081a26c1a88"
+    },
+    {
+      "id": "A123",
+      "name": "Basement Current",
+      "category": "Bass",
+      "sha256": "7af89061361258c948df4035706822f934c654904069ec3eb73a7c9894452c1a"
+    },
+    {
+      "id": "A124",
+      "name": "Deep Rebirth",
+      "category": "Bass",
+      "sha256": "7d1758778ac4ad840b4577c77ead62aad96f93b45ba1dac025f4f30943b257fd"
+    },
+    {
+      "id": "A125",
+      "name": "Shadow Cellar",
+      "category": "Bass",
+      "sha256": "1fd4e7156a47c39b4d01ddfeb874d7344fcdcb1cdbd9deb58a61edd4f67cb3f5"
+    },
+    {
+      "id": "A126",
+      "name": "Makina Anchor",
+      "category": "Bass",
+      "sha256": "3e823326a01ae5dd724eba5e546a1ba66488628c5aaba6595d794b7297eedaa3"
+    },
+    {
+      "id": "A127",
+      "name": "Catalan Basement",
+      "category": "Bass",
+      "sha256": "201c3955db0c8da9666de7fe8e81d5c9c9e1e91609d4125a2e74b1ad8d355c96"
+    },
+    {
+      "id": "A128",
+      "name": "Nightclub Pillar",
+      "category": "Bass",
+      "sha256": "51ca5cdb938ae08727214650b59a5f4dd729fc6063fb71f1d9f1c0366e4d09e6"
+    },
+    {
+      "id": "A129",
+      "name": "Spiral Sub",
+      "category": "Bass",
+      "sha256": "8e6f5eccec8643a8053521031c1a8ab6808598f2b854e11195dbdd000efc2535"
+    },
+    {
+      "id": "A167",
+      "name": "Aurora Flight Bass",
+      "category": "Bass",
+      "sha256": "5a2518f1a0694453df57c5ad08217d86e8db776a2dbf482b147d406a2cd3203a"
+    },
+    {
+      "id": "A168",
+      "name": "Sky Spirit Bass",
+      "category": "Bass",
+      "sha256": "1da6734388281cd459859009a2732f7578fa597c11c5b3432fdfdb99c33c6807"
+    },
+    {
+      "id": "A169",
+      "name": "Silver Filament Bass",
+      "category": "Bass",
+      "sha256": "8d35ae9ef907122cfb3d7b10a64208d54b206c0e90c5b5ccccd16519c99cf48e"
+    },
+    {
+      "id": "A170",
+      "name": "Punk Voltage Bass",
+      "category": "Bass",
+      "sha256": "8dcb56e8e910cc353ab4cb2aa0a8f1653cf007d5c3a3ab9182440573b37c9257"
+    },
+    {
+      "id": "A171",
+      "name": "Midnight Deadline Bass",
+      "category": "Bass",
+      "sha256": "cf09ff3d440f6c8e3c9c5a04b0a4fa0761a656803da2aa51634c92b71f3cd904"
+    },
+    {
+      "id": "A172",
+      "name": "Forward Vision Bass",
+      "category": "Bass",
+      "sha256": "7228fc117ebdef99684ec3f374ad0ab8574e29b99efc37106ea92299da5b277b"
+    },
+    {
+      "id": "A173",
+      "name": "Liberation Light Bass",
+      "category": "Bass",
+      "sha256": "54815a506ed747048155af95ce0530bfaa85ad17338d449810526155fce40b6c"
+    },
+    {
+      "id": "A174",
+      "name": "Offshore Glass Bass",
+      "category": "Bass",
+      "sha256": "59f2906e8bdee688a89a2bd37e8aa3d222a41dfa719d5149a58d136fa434e744"
+    },
+    {
+      "id": "A175",
+      "name": "June Ember Bass",
+      "category": "Bass",
+      "sha256": "b4f91480c375307403692c249af5382eb1ebac378d7c72bc92621c9049a251de"
+    },
+    {
+      "id": "A176",
+      "name": "Expansion Chamber Bass",
+      "category": "Bass",
+      "sha256": "9e2ddaf6f03fbfce28135fd42a62fa4e07e3bfd197b3694aa599cfea6d175a2d"
+    },
+    {
+      "id": "A177",
+      "name": "Amber Island Bass",
+      "category": "Bass",
+      "sha256": "21261af5a744e3d1deb4babfd24994be712d57550c1103b77180164b5691da77"
+    },
+    {
+      "id": "A178",
+      "name": "Silent Beauty Bass",
+      "category": "Bass",
+      "sha256": "4e67af7568f984272d73a845bbc0dbe9caffb7b65ff9e17320bc49d0d5c1836d"
+    },
+    {
+      "id": "A179",
+      "name": "Reality Gate Bass",
+      "category": "Bass",
+      "sha256": "5694705d27912bac87b202a3eaec84535e5eafcccb13479ec1c65b3d90d13454"
+    },
+    {
+      "id": "A180",
+      "name": "Tracid Voltage Bass",
+      "category": "Bass",
+      "sha256": "0468c726c186f1452dc17a2709c2151bebed2261ffacc5f7e105fc7aaf4452c1"
+    },
+    {
+      "id": "A181",
+      "name": "Shortlife Glow Bass",
+      "category": "Bass",
+      "sha256": "82a18b3bd3dd02aa2b0d2ad644a72ebc8b6f7f297e16f85afbf50e0edadbc04a"
+    },
+    {
+      "id": "A182",
+      "name": "Ultrawave Bass",
+      "category": "Bass",
+      "sha256": "ebf2f7bf86c3ce94a22224184621a70d17405d28a44c4a81b48b424c86603860"
+    },
+    {
+      "id": "A183",
+      "name": "Disco Mechanism Bass",
+      "category": "Bass",
+      "sha256": "21a853cbf99bc3ba72f350d50006c83a0804647713af77c3cde443195ef7ac44"
+    },
+    {
+      "id": "A184",
+      "name": "Scaled Voltage Bass",
+      "category": "Bass",
+      "sha256": "79667f19c00d6d72f9966490082ac4321e31527993b15a683622980b8b516703"
+    },
+    {
+      "id": "A185",
+      "name": "Incoming Call Bass",
+      "category": "Bass",
+      "sha256": "612b01d397bc64d6af50b71271ddfa97fbfd4732f8efb6046351af4a28e825fa"
+    },
+    {
+      "id": "A186",
+      "name": "Planetary Glow Bass",
+      "category": "Bass",
+      "sha256": "55e9faf3b52939c913bc1f0225cc2f5f318f8862ba59ab769dc596405c2d0f1c"
+    },
+    {
+      "id": "A187",
+      "name": "Equator Pulse Bass",
+      "category": "Bass",
+      "sha256": "29f0713df572918cb56661b9329d5a40636ad9162707c78e58f01fbe2881e984"
+    },
+    {
+      "id": "A188",
+      "name": "Launch Control Bass",
+      "category": "Bass",
+      "sha256": "9cf5e1d52e098b8365a34447e3c1f9edf6b04718e9147ba693e97f204e532ed2"
+    },
+    {
+      "id": "A189",
+      "name": "Babel Pulse Bass",
+      "category": "Bass",
+      "sha256": "90ececda1af145919e256b99695106000dc657110714e501f55b299291838265"
+    },
+    {
+      "id": "A190",
+      "name": "Riddle Circuit Bass",
+      "category": "Bass",
+      "sha256": "e2bd8c768751ea2d1d26a18b3e222eab44a55818506efe17dc194a9d29796e0e"
+    },
+    {
+      "id": "A191",
+      "name": "Vain Voltage Bass",
+      "category": "Bass",
+      "sha256": "8092734e3169e009e77c67c26f82a8a7c0097e44dedbc13f21d848bba28d886c"
+    },
+    {
+      "id": "A192",
+      "name": "Love Mechanism Bass",
+      "category": "Bass",
+      "sha256": "37bc0f50434d394ffe1117bbd8d1739012596937736eccb7a94fd5293df5b2a6"
+    },
+    {
+      "id": "A193",
+      "name": "Love Drawbars Bass",
+      "category": "Bass",
+      "sha256": "aa235a7de246f8ec9247949addc916bea355c54b7845c731c4510cde81375d78"
+    },
+    {
+      "id": "A194",
+      "name": "Crystal Drawbars Bass",
+      "category": "Bass",
+      "sha256": "32a02153bc5b8c1b3e8d3ea1687cfe17717690039c2f1cc7e9c048ca28aab98d"
+    },
+    {
+      "id": "A195",
+      "name": "Surefire Keys Bass",
+      "category": "Bass",
+      "sha256": "43f242e8a5201db10d99a4b8ae94f2c4b1751dc9ce61d14084d18448dd38cda7"
+    },
+    {
+      "id": "A196",
+      "name": "Nocturnal Rhythm Bass",
+      "category": "Bass",
+      "sha256": "d02cb12a2d4908bbb183914f1e99fcc38c97014a4500f00afc75b1c479abd7a3"
+    },
+    {
+      "id": "A197",
+      "name": "Limit Breaker Bass",
+      "category": "Bass",
+      "sha256": "fd21e097e259756b9bf8c6a0849952de3965635ef0a23945f876eddf2016facd"
+    },
+    {
+      "id": "A198",
+      "name": "Rave Momentum Bass",
+      "category": "Bass",
+      "sha256": "374adff6542185f9b7abbc2bd698e581ae76458db1b0d47ee0401c1f8df0404d"
+    },
+    {
+      "id": "A199",
+      "name": "Friendship Voltage Bass",
+      "category": "Bass",
+      "sha256": "fc4d114b18d82e3a0335dbdaf796deefdc24e528822966f1709504f58faf590b"
+    },
+    {
+      "id": "A200",
+      "name": "Johnny Stab Bass",
+      "category": "Bass",
+      "sha256": "a8a5721e57ff344fafe2392dce68394aca994e40af13b2e35cef6f5b50005ec0"
+    },
+    {
+      "id": "A201",
+      "name": "Mental Voltage Bass",
+      "category": "Bass",
+      "sha256": "efb6ff1855bc39443a2ea14ea8f85802605060d9c6ab6f220fc1a32d35fd9b37"
+    },
+    {
+      "id": "A202",
+      "name": "Knife Edge Keys Bass",
+      "category": "Bass",
+      "sha256": "4cd94dbb27a356fa65744de242c0973fa4ed3ab1076f16241f290d19e2f25ff2"
+    },
+    {
+      "id": "A203",
+      "name": "Anastatic Stab Bass",
+      "category": "Bass",
+      "sha256": "878725c6cbc0403728ab268d48150dc0b89dd1d8885d94dc9b2436f0eea1f4eb"
+    },
+    {
+      "id": "A204",
+      "name": "Place Circuit Bass",
+      "category": "Bass",
+      "sha256": "eecf90ad0f6ce8bb9034ef0515b418db2d7c97622ac33d11be54d85f677f59bf"
+    },
+    {
+      "id": "A205",
+      "name": "Toxic Foundation Bass",
+      "category": "Bass",
+      "sha256": "8ff9dbe3fc5b16aad717fccd3b8d175b44e9e880656504ce6f62415918d266c4"
+    },
+    {
+      "id": "A206",
+      "name": "Fable Ivory Bass",
+      "category": "Bass",
+      "sha256": "0ce98209455d03a63c43056b7d706f5fa9d7fff2c46945b2d4808d041d8193b6"
+    },
+    {
+      "id": "A207",
+      "name": "Orbital Funk Bass",
+      "category": "Bass",
+      "sha256": "8fb1460b50091d5cd373fc5432fe61270629f45616436008b3d9c999559cb036"
+    },
+    {
+      "id": "A208",
+      "name": "Strobelight Bass",
+      "category": "Bass",
+      "sha256": "d28ca10c39f10685a00c86ed30585cd36fc02e2323f25816c8fc8c489dd007e6"
+    },
+    {
+      "id": "A209",
+      "name": "Exact Horizon Bass",
+      "category": "Bass",
+      "sha256": "c6f3d37e9280853893db33a53ee8d6c8fed6585162915a6f09b6237133e0013e"
+    },
+    {
+      "id": "A210",
+      "name": "Veldt Signal Bass",
+      "category": "Bass",
+      "sha256": "464e525e94b299bb7f32aec11f677ce1171ba7c97d4b4b51654873097b1a39fc"
+    },
+    {
+      "id": "A211",
+      "name": "Opaline Rise Bass",
+      "category": "Bass",
+      "sha256": "fd76814552ca97a45d4e89b03e0ebb2375a6b3ef22349dcbee2b979de6245020"
+    },
+    {
+      "id": "A212",
+      "name": "Elevated Keys Bass",
+      "category": "Bass",
+      "sha256": "1ded84c5a2d0de3a37e600e0d8073754a809a809457683d1f021e5eda937718d"
+    },
+    {
+      "id": "A213",
+      "name": "Unified Engine Bass",
+      "category": "Bass",
+      "sha256": "d1d8e06f14fd56288918be917ab2dafdffa52056c20bb26188962697dbe8bb62"
+    },
+    {
+      "id": "A214",
+      "name": "Golden Heart Bass",
+      "category": "Bass",
+      "sha256": "b4481a6230954bbf450d18145803042f0d302dd80a7fbaa03d3a409954090602"
+    },
+    {
+      "id": "A215",
+      "name": "Elysian Voltage Bass",
+      "category": "Bass",
+      "sha256": "277d83bf6c2117ba8e755d852d8e5b25d49dfd8a0d662653e88499478493201c"
+    },
+    {
+      "id": "A001",
+      "name": "Flashline",
+      "category": "Leads",
+      "sha256": "338bc7c1d3e64f5659f7a13fc60e999d3f77d250b7ac24095af8cabebacd0343"
+    },
+    {
+      "id": "A002",
+      "name": "Orbital Expedition",
+      "category": "Leads",
+      "sha256": "069bc6a34e36eea7c2ce9f0dcf989bc42c32bde66434ee48e773b033225f563d"
+    },
+    {
+      "id": "A003",
+      "name": "Exit Velocity",
+      "category": "Leads",
+      "sha256": "d2488f4fa5237ccd619e3dacdf8c31cdc756fb90745c3b33da9656a889f2da60"
+    },
+    {
+      "id": "A004",
+      "name": "Virtual Horizon",
+      "category": "Leads",
+      "sha256": "73d726decc222a90c63041484dd423ba21bc4f0595eb9ee219e24e5fca226ef6"
+    },
+    {
+      "id": "A005",
+      "name": "Revolt Engine",
+      "category": "Leads",
+      "sha256": "89a309c27cd156d68b3a6ae1f1cd1eb32e68a30652d0745039662cb6b6999c19"
+    },
+    {
+      "id": "A006",
+      "name": "Desert Voltage",
+      "category": "Leads",
+      "sha256": "85e99f26f30d42f83243a97beb98de2542ca201a95672e938868f4cd3c97064a"
+    },
+    {
+      "id": "A007",
+      "name": "Twilight Strings",
+      "category": "Leads",
+      "sha256": "4454a59d524f589c51e0b1dd3a6ea18318a8e89ae998898254732fa74efd4788"
+    },
+    {
+      "id": "A009",
+      "name": "Adagio Ascension",
+      "category": "Leads",
+      "sha256": "e12eb839a66db50fd39bdfe5d98a60a39ff364f6403bc9e633492a11293dce3e"
+    },
+    {
+      "id": "A010",
+      "name": "Halo Messenger",
+      "category": "Leads",
+      "sha256": "3d2c5b5949ab13728592d7f2e6332f8636016ce0c1e1f7ceea998c53f886e043"
+    },
+    {
+      "id": "A011",
+      "name": "Silent Radiance",
+      "category": "Leads",
+      "sha256": "dd1040ab052fa265cefccc78835e473e0c24a5dfbfaaec778fdb5220a35d08cf"
+    },
+    {
+      "id": "A012",
+      "name": "Signal Communion",
+      "category": "Leads",
+      "sha256": "8d828c5ba16b89a013b5a2b3ffde3750a2405b629f3aee31a465d69c16f1ecec"
+    },
+    {
+      "id": "A013",
+      "name": "Lethal Circuit",
+      "category": "Leads",
+      "sha256": "249c59e9c73a76572f7c36973ab8b58170ceca279b8f3bbc55ede200e9e32feb"
+    },
+    {
+      "id": "A014",
+      "name": "Aegean Horizon",
+      "category": "Leads",
+      "sha256": "d4c42288a18d29bae5bfd8450c51400048b0bb0a6f25c2d1516a8ba21d3bdb7f"
+    },
+    {
+      "id": "A015",
+      "name": "Sunset Terrace",
+      "category": "Leads",
+      "sha256": "c47f06ea16ac12e882e2c47a2a4baebf12d458317c6768ae52f2da6aefdeda30"
+    },
+    {
+      "id": "A016",
+      "name": "Fiesta Voltage",
+      "category": "Leads",
+      "sha256": "e1e1dbaa8723bb9b9fa4827a28e530ca55a2fea59feca9f727b4a541bf8f9b83"
+    },
+    {
+      "id": "A017",
+      "name": "Neon Harbour",
+      "category": "Leads",
+      "sha256": "25b5ce72e86de19bf48fba23a696941dbee392bcd719b7533bbcdba7a4ea82fb"
+    },
+    {
+      "id": "A019",
+      "name": "Night Train Signal",
+      "category": "Leads",
+      "sha256": "178d14fc33b1ed4885e0405b300d196b9d78ba5ae0bef29cbb22cf397b112875"
+    },
+    {
+      "id": "A021",
+      "name": "Strong Arrival",
+      "category": "Leads",
+      "sha256": "38a1ec7fe10a6e5e096a739b9daa4637f5a388a304b30c07bdeb886a51306ba2"
+    },
+    {
+      "id": "A022",
+      "name": "Fourth Signal",
+      "category": "Leads",
+      "sha256": "5e58af238b2309e0387475dd7fe244ea2f3547e0f2b8fbd5dbcb239aa1c7e0c8"
+    },
+    {
+      "id": "A023",
+      "name": "Daylight Promise",
+      "category": "Leads",
+      "sha256": "a6a88d9db39476b0de419942c0519e84ef1922b9fe82a3b963566315ee1a0bef"
+    },
+    {
+      "id": "A024",
+      "name": "Azure Emergence",
+      "category": "Leads",
+      "sha256": "06f7f3027d3416845798e914cf359840d9812134c8e5cf41c8ae7fe555d0dad2"
+    },
+    {
+      "id": "A026",
+      "name": "Heavenward Spark",
+      "category": "Leads",
+      "sha256": "29e7e09b48d02c637989640c084d76f68f99b7d2922ce597f680efcf9127343b"
+    },
+    {
+      "id": "A029",
+      "name": "Freeflight Anthem",
+      "category": "Leads",
+      "sha256": "64ca2e61bd5c51de0118b303239313ad536dfa24a9134032bd5a9626aef31211"
+    },
+    {
+      "id": "A032",
+      "name": "Triple Nine Transmission",
+      "category": "Leads",
+      "sha256": "ba71467df2b0f33831300e064402122e93fbd3357025232fd439c2d38c6203fe"
+    },
+    {
+      "id": "A033",
+      "name": "Stormbeast",
+      "category": "Leads",
+      "sha256": "6dd3536e9e7e6a4e1ca26a632d39b09ae18c2b4bf1c02b3e13d538b90361363f"
+    },
+    {
+      "id": "A034",
+      "name": "Escape Vector",
+      "category": "Leads",
+      "sha256": "3e046b1639dbfec5ba5a4b11172f60ab8aab24ae89fd1b461446e1e9f79598b9"
+    },
+    {
+      "id": "A036",
+      "name": "Tearwave Cry",
+      "category": "Leads",
+      "sha256": "cbe38b860a4e5dc6680907ccd5ef9e38c74c26bf555a70900501fa351e9121ce"
+    },
+    {
+      "id": "A038",
+      "name": "Blank Canvas Anthem",
+      "category": "Leads",
+      "sha256": "12e9c7a6dede83ac32c8d8f8c459668bb38df165c8272a2f6a6c0c61c22a5be2"
+    },
+    {
+      "id": "A040",
+      "name": "Millennium Nine",
+      "category": "Leads",
+      "sha256": "99b5a38b6abce97364a7e705ff9fe246ae5006ce39897f3eca2078e57d79b0ec"
+    },
+    {
+      "id": "A043",
+      "name": "Solo Horizon",
+      "category": "Leads",
+      "sha256": "7ac98e762fb2960461423186be98f5a9a5a3d659f350805c55fc8d213494d119"
+    },
+    {
+      "id": "A045",
+      "name": "Joy Manifest",
+      "category": "Leads",
+      "sha256": "3ebadb7c169ca655cb6586277a4cbf6ad9f6af092e87ad51238b339e06d74a01"
+    },
+    {
+      "id": "A046",
+      "name": "Diamond Bore",
+      "category": "Leads",
+      "sha256": "ec5dae5b06cbeaf0bf91fb621d6de5a31da635146cc949b3b7d38131bbe06752"
+    },
+    {
+      "id": "A048",
+      "name": "Sleepless Bells",
+      "category": "Leads",
+      "sha256": "b70ba404d110d3c9596c266fc0e566424961c006ca4f582fe17692bcb6254649"
+    },
+    {
+      "id": "A050",
+      "name": "Silverline Bells",
+      "category": "Leads",
+      "sha256": "56798ba0623705c135d509143bf9d7023ba7ba32a431d2ddce98ed2c957120ef"
+    },
+    {
+      "id": "A052",
+      "name": "Reptile Signal",
+      "category": "Leads",
+      "sha256": "51aa97d2f6c0a3dec4b3564bc6df9f8b77c6ea7a63b4b2de428f8c1210f27d6c"
+    },
+    {
+      "id": "A053",
+      "name": "Mind Guardian",
+      "category": "Leads",
+      "sha256": "07e4b2e61d9da2de383ee6a55fa4f56c62e73b3f3c3c2124fe74faa85ed8a86a"
+    },
+    {
+      "id": "A054",
+      "name": "Seventh Sunrise",
+      "category": "Leads",
+      "sha256": "5a26ec8e05cb372abcfd61debfc70e3e56e3b7d75cc3fbd32ccf63a653365bda"
+    },
+    {
+      "id": "A056",
+      "name": "Aura Anthem",
+      "category": "Leads",
+      "sha256": "049c842fa5276cdb88870f8ed4ea6f8b35c36900783bd7e56788ca943760086d"
+    },
+    {
+      "id": "A059",
+      "name": "Faraway Strings",
+      "category": "Leads",
+      "sha256": "c74460d7c1d392dc5c4e4627cdc61c54ddf2dd4dfe057a3d73412fc39f816beb"
+    },
+    {
+      "id": "A060",
+      "name": "Skycastle Anthem",
+      "category": "Leads",
+      "sha256": "a8df8d60ed1aa708eb6b7e9c57033d699471ff4ff778bce4b9f20930176e9735"
+    },
+    {
+      "id": "A062",
+      "name": "Miracle Keys",
+      "category": "Leads",
+      "sha256": "4e4851619830ef05e69d246dc206afdc771c5cb93a498a4f0788f7441152ef1f"
+    },
+    {
+      "id": "A064",
+      "name": "Runlight Anthem",
+      "category": "Leads",
+      "sha256": "14df35c9f3263998abd6b78da462f7b1682f7ebfe6221d7a0564d06b72165c33"
+    },
+    {
+      "id": "A069",
+      "name": "Atlantean Beacon",
+      "category": "Leads",
+      "sha256": "deaffbd6a3acc9a03827c4de57cb1b3ce7d318b993af63055aa6f955f8efe64a"
+    },
+    {
+      "id": "A071",
+      "name": "First Dawn Edge",
+      "category": "Leads",
+      "sha256": "4d7a8cbd79447e147cc087ce2d8dfb6fb9fc164ee9a169d67e165d67b92c439f"
+    },
+    {
+      "id": "A074",
+      "name": "Voodoo Wire",
+      "category": "Leads",
+      "sha256": "33b5f4187a0666eb42704f663323ff73fd72d47dfde0b12e8e24fe9a3478d6d5"
+    },
+    {
+      "id": "A075",
+      "name": "Forbidden Motion",
+      "category": "Leads",
+      "sha256": "083418cbeca3c0fe42722c09b042b5672626725a4e3e6e68a44f8868c980cc5d"
+    },
+    {
+      "id": "A079",
+      "name": "Followlight Anthem",
+      "category": "Leads",
+      "sha256": "d200e9312800b17fd896efc81cbb4e55fec405c6b70e55cc054404d1df15509f"
+    },
+    {
+      "id": "A080",
+      "name": "Stranger Horizon",
+      "category": "Leads",
+      "sha256": "8dbee313ae233af5b993ecc8bd7c175a1a274bcbe6e5a77ca4cd3aeab8b93203"
+    },
+    {
+      "id": "A082",
+      "name": "Universal Signal",
+      "category": "Leads",
+      "sha256": "5a1ec0ff73011ec069e13f5071de4afb466930b9a97e46065c087d88f7909bce"
+    },
+    {
+      "id": "A083",
+      "name": "Tearful Transmission",
+      "category": "Leads",
+      "sha256": "dc33ceb5e98e650a5d4dff8d9f5da773165494e0d6b6b5d0f825af1a0fbef98d"
+    },
+    {
+      "id": "A084",
+      "name": "Outer Orbit Rave",
+      "category": "Leads",
+      "sha256": "082d24d86edaa042bc90fa6e50da0270f4fac00afe9c323dd6bdc4d8df9f59c7"
+    },
+    {
+      "id": "A090",
+      "name": "Chrome Tone",
+      "category": "Leads",
+      "sha256": "8a0ff2cd7be440b9d63381ef85a3360d49db99ad9a38a3ca20736deb8e7c3f94"
+    },
+    {
+      "id": "A091",
+      "name": "Sunset Cabinet",
+      "category": "Leads",
+      "sha256": "c8a5f89aa700a258aa0f533659e2d4b7228e78d56ee417051e125eaf6b5c9ccc"
+    },
+    {
+      "id": "A096",
+      "name": "Listenlight",
+      "category": "Leads",
+      "sha256": "618eaaea4c024d5cc64982ef65d2027cd34e87d7a1f5e76b6c2b4b23bc45c00c"
+    },
+    {
+      "id": "A097",
+      "name": "Jump Current",
+      "category": "Leads",
+      "sha256": "02273f1cb5560ec875cec7b52a73cd4bde36f8ac78ae8021ad50d1f0e477e936"
+    },
+    {
+      "id": "A098",
+      "name": "Third System",
+      "category": "Leads",
+      "sha256": "f571cfbcae5a97565342f862ecfe8f07f5d1f416480d646d1ce85e66e0e0a83e"
+    },
+    {
+      "id": "A099",
+      "name": "Krypton Light",
+      "category": "Leads",
+      "sha256": "871ba8791d4fe90cbf6f00fca9e179c954770f4ea77edcc5281fbfe80c982fd5"
+    },
+    {
+      "id": "A100",
+      "name": "Dahlia Signal",
+      "category": "Leads",
+      "sha256": "551e1e994b685c880588dd663bcb9234d172e01156d99752ed0d444106a58a2a"
+    },
+    {
+      "id": "A101",
+      "name": "Spiral Millennium",
+      "category": "Leads",
+      "sha256": "a207a44c45fb9862a6abbcab94890dfa1b2878e993f8829101a8718d48bd2168"
+    },
+    {
+      "id": "A102",
+      "name": "Sailing Voltage",
+      "category": "Leads",
+      "sha256": "c476768f646423751edc6376772e799e4b1a34a3dfccffd7494b15987542f283"
+    },
+    {
+      "id": "A103",
+      "name": "Sleepwalker Circuit",
+      "category": "Leads",
+      "sha256": "55369ba3ba875a198fe94425fe2dcf4a2b872a4f16f2e868f658819c5c7dadc3"
+    },
+    {
+      "id": "A104",
+      "name": "Vibration Arc",
+      "category": "Leads",
+      "sha256": "eab93f88f72ca49fb48c4e55bc8b04e355478d3dd69253e7a75c2445ef3053da"
+    },
+    {
+      "id": "A105",
+      "name": "Eastern Circuit",
+      "category": "Leads",
+      "sha256": "c50876281dc06cc67597030fe476c7276b70b850c47b6dfe8a86d6b9f5ffed41"
+    },
+    {
+      "id": "A106",
+      "name": "Wizard Heartbeat",
+      "category": "Leads",
+      "sha256": "9e04a0fe475f6bd695fcb8a4f462f38862f31681b5b55516fd5ead068b58aa1e"
+    },
+    {
+      "id": "A107",
+      "name": "Broken Dreamlight",
+      "category": "Leads",
+      "sha256": "2205b0fe2bdae03915bfcc262baa2863d5a74d3de411b065180d7055ff900175"
+    },
+    {
+      "id": "A108",
+      "name": "Droid Anthem",
+      "category": "Leads",
+      "sha256": "7396adfe1ac6e895ed63bef71a2665e429989c735d8b34a34f16ee5c738813c4"
+    },
+    {
+      "id": "A109",
+      "name": "High Pressure",
+      "category": "Leads",
+      "sha256": "136a38137c81ed9114f207261dbb7e2f921f558ed50625c563fde90895df4b49"
+    },
+    {
+      "id": "A110",
+      "name": "Twinworld Melody",
+      "category": "Leads",
+      "sha256": "84378edbd61b4c10079c02cfda0d43b77662ce70bcc19755bfc4fb7de85740c6"
+    },
+    {
+      "id": "A111",
+      "name": "Cathedral Cat",
+      "category": "Leads",
+      "sha256": "8d47ad1db5a27ae67365874085178e295b8b084859d7790a16ac648e307df72e"
+    },
+    {
+      "id": "A112",
+      "name": "Tearwave Glass",
+      "category": "Leads",
+      "sha256": "6b5e3af59b9247f9cf9e775e62ea0330aeded9bfdc3c15752be466df8163dbf7"
+    },
+    {
+      "id": "A113",
+      "name": "Fiesta Chrome",
+      "category": "Leads",
+      "sha256": "68ae071e5827049d692df948bc99f4c48359196e23644c5a192aa6e51fe8b8c3"
+    },
+    {
+      "id": "A114",
+      "name": "Harbour Lasers",
+      "category": "Leads",
+      "sha256": "9fdb77537d1af7ec2651b2707b7a9fa088f05385ae02bbc46457d62498b5b6f4"
+    },
+    {
+      "id": "A115",
+      "name": "Atlantis Dawn",
+      "category": "Leads",
+      "sha256": "edf560a78d9d4445d38dad35cb0fd8d2c4c17076f6a8ea219d0f38b3220a96f5"
+    },
+    {
+      "id": "A145",
+      "name": "Aurora Flight Lead",
+      "category": "Leads",
+      "sha256": "f08d521ea029862e17e687b9cb87ab15a680d4cc9133e1c635964a24f72797f9"
+    },
+    {
+      "id": "A146",
+      "name": "Angel Current Lead",
+      "category": "Leads",
+      "sha256": "3ba8c64cc01a0a6a06c10a5705380acffafac839b9af2b503244428b6678edd6"
+    },
+    {
+      "id": "A147",
+      "name": "Legacy Circuit Lead",
+      "category": "Leads",
+      "sha256": "d8b8c77fa2d0ed98e5f82dc80219d45540268c543d1670cfa43f546c3ea073ee"
+    },
+    {
+      "id": "A148",
+      "name": "Floating Lines Lead",
+      "category": "Leads",
+      "sha256": "55a9759d8d8b930dd9cdf483d0078db85e87ebe12002bb7304ad3b29d9caa806"
+    },
+    {
+      "id": "A149",
+      "name": "Runway Glow Lead",
+      "category": "Leads",
+      "sha256": "5c6f8cb5a60eb127da189f70cbc94ceff077f8fafba7d0e4172160c99edba090"
+    },
+    {
+      "id": "A150",
+      "name": "Beauty Arc Lead",
+      "category": "Leads",
+      "sha256": "5b4ae9e3d1be63c8d3e373a4cedd21326eecde26e8b0ae3b7f1dd481e0989370"
+    },
+    {
+      "id": "A151",
+      "name": "Dream Engine Lead",
+      "category": "Leads",
+      "sha256": "7ee2735e207d1efa9cd49fa1a94faf2db88235432acc6674ff7084082f540268"
+    },
+    {
+      "id": "A152",
+      "name": "Amber Theme Lead",
+      "category": "Leads",
+      "sha256": "91cf86f0a719ddefd5b5a031a15c7b6b06403e8c9ba2394c5cdab1362741d9b2"
+    },
+    {
+      "id": "A153",
+      "name": "Reality Gate Lead",
+      "category": "Leads",
+      "sha256": "bb78549bddcff42bb9746f1662485c95002cbbcaa44b99f49bd33273f60a6f87"
+    },
+    {
+      "id": "A154",
+      "name": "Mystic Terrain Lead",
+      "category": "Leads",
+      "sha256": "72b8a59205264b216a370b9616aefee53b09ff9b127d1c36070246377df729c1"
+    },
+    {
+      "id": "A155",
+      "name": "Ultrawave Lead",
+      "category": "Leads",
+      "sha256": "b9ac9c980f548064b6b7578678836a97e814ce1da9bd5de1716e04fb1b02b3a2"
+    },
+    {
+      "id": "A156",
+      "name": "Pulsar Engine Lead",
+      "category": "Leads",
+      "sha256": "159e1a5f19364367439c66ba17d15754d6384a76e65726f22d25bb80c53067fc"
+    },
+    {
+      "id": "A157",
+      "name": "Encore Glass Lead",
+      "category": "Leads",
+      "sha256": "6d20f78439761fc99e0e313c632b861d503a77ed246fd8877f272107712463eb"
+    },
+    {
+      "id": "A158",
+      "name": "Core Voltage Lead",
+      "category": "Leads",
+      "sha256": "e517ef4687c8ac6937e4f8cd4960005a40a76323986f1659ac6d47396285d5cd"
+    },
+    {
+      "id": "A159",
+      "name": "Vain Voltage Lead",
+      "category": "Leads",
+      "sha256": "0022d61f69e75711bb7968eac0259bf7516127402530a5cc9491e89d770b4665"
+    },
+    {
+      "id": "A160",
+      "name": "Nocturnal Rhythm Lead",
+      "category": "Leads",
+      "sha256": "74e7135d3c56a914dd3419feac66d00774cca6e1f7ef1467fa5170d431ed9055"
+    },
+    {
+      "id": "A161",
+      "name": "Friendship Voltage Lead",
+      "category": "Leads",
+      "sha256": "d8013529f3704c5c419423861b7deb9856f708cd4577392351a5e51c9fe7eb53"
+    },
+    {
+      "id": "A162",
+      "name": "Mental Voltage Lead",
+      "category": "Leads",
+      "sha256": "2ae72a92ec1c1fb86b06b86522b34bc10887b521e53131396e79ec5b2b3e4177"
+    },
+    {
+      "id": "A163",
+      "name": "Toxic Foundation Lead",
+      "category": "Leads",
+      "sha256": "05f060c1c2b3c0194f13c309fa47be7628432638d7522d66334f4ae42295d0f9"
+    },
+    {
+      "id": "A164",
+      "name": "Fable Ivory Lead",
+      "category": "Leads",
+      "sha256": "5a18320b32a288feb916b0a738430ff7c485e143b216109a1e9767a285a4290a"
+    },
+    {
+      "id": "A165",
+      "name": "Opaline Rise Lead",
+      "category": "Leads",
+      "sha256": "0a8223926ff5f24f59397c88e45653b11ea8ab0fada1938ebe031938b626462b"
+    },
+    {
+      "id": "A166",
+      "name": "Golden Heart Lead",
+      "category": "Leads",
+      "sha256": "071fed98ef87e581d13b2b25c51def286f4c3f167bbd5804a9daeaa2a53e8254"
+    },
+    {
+      "id": "A067",
+      "name": "Ecstatic Spark",
+      "category": "Plucks",
+      "sha256": "63d8e4cbd74280cce0d29501eefe6ae50f7b91af3bf79fe16f7fb2a606957cc4"
+    },
+    {
+      "id": "A068",
+      "name": "Saltglass",
+      "category": "Plucks",
+      "sha256": "2f5ba417383f89bbb7865c9ae5c3d3ff3f7081e3286e56bcfb8fd2a450f5533a"
+    },
+    {
+      "id": "A078",
+      "name": "Followlight Pluck",
+      "category": "Plucks",
+      "sha256": "fed824966fbc02db69a8072e46ce1b953289ee55469860391ed362e80e7cb3d1"
+    },
+    {
+      "id": "A094",
+      "name": "Coastal Strings",
+      "category": "Plucks",
+      "sha256": "323a7d14259c08e7995d2c526f7f2320b1fdf94fe81e9cc4bb3833fa1898ad42"
+    },
+    {
+      "id": "A095",
+      "name": "Moonlit Filaments",
+      "category": "Plucks",
+      "sha256": "c9e3bff98046130575e8ae7d8c80ede62992c1be6d01b5fd573fc54a5d83be84"
+    },
+    {
+      "id": "A216",
+      "name": "Aurora Flight Pluck",
+      "category": "Plucks",
+      "sha256": "c23388c21e69d8bc4097e2fdd2e5465393f29cc1e0f1526fc2fed346aa1492e4"
+    },
+    {
+      "id": "A217",
+      "name": "Northern Palace Pluck",
+      "category": "Plucks",
+      "sha256": "b990a59b6dcc84433180316ae76cca6f8f1dff19d1fabbc34273307ffa1a042a"
+    },
+    {
+      "id": "A218",
+      "name": "Luminous Joy Pluck",
+      "category": "Plucks",
+      "sha256": "8de3bcdf16553dcb398379cf1dbf257823be33fca45423bb5004472982754d27"
+    },
+    {
+      "id": "A219",
+      "name": "Angel Current Pluck",
+      "category": "Plucks",
+      "sha256": "bdaa1bf57ae3a877c3679263f7ad1771690eb51e271fa255857de89fc9e3f38e"
+    },
+    {
+      "id": "A220",
+      "name": "Life Sequence Pluck",
+      "category": "Plucks",
+      "sha256": "88ac83c437dbbf75816fb0b57faa71f72ead875b9554c3d98ee4b8451c6f6961"
+    },
+    {
+      "id": "A221",
+      "name": "Silver Filament Pluck",
+      "category": "Plucks",
+      "sha256": "96148739e47d1171e0043a35a7b918ce5bb303cf695a6f88e72dc2c1b6927bf9"
+    },
+    {
+      "id": "A222",
+      "name": "Anthem Voltage Pluck",
+      "category": "Plucks",
+      "sha256": "168175a9deed157540fbaf0a22ea9f8396aa30a5aeebe58e7d6ecea016dc0f09"
+    },
+    {
+      "id": "A223",
+      "name": "Beautiful Circuit Pluck",
+      "category": "Plucks",
+      "sha256": "2bbdeea32a871065e3675fa376aff4d2eac66461f2de4c00d6d23833de6ebe4e"
+    },
+    {
+      "id": "A224",
+      "name": "Floating Lines Pluck",
+      "category": "Plucks",
+      "sha256": "0bb79e47b9e38c681c683ff9b9f9a225cd89883b2b0a98fd3e0a5e508ccd5dba"
+    },
+    {
+      "id": "A225",
+      "name": "Midnight Deadline Pluck",
+      "category": "Plucks",
+      "sha256": "9ebd771b277bec53199b61fa3a9e219d18839e944ccd7188e2b15e65aa0b0bb7"
+    },
+    {
+      "id": "A226",
+      "name": "Forward Vision Pluck",
+      "category": "Plucks",
+      "sha256": "36caf14e63bc27e223a3a1ec6895b96ebb811767f7b481ffa984463517f1cb9e"
+    },
+    {
+      "id": "A227",
+      "name": "Runway Glow Pluck",
+      "category": "Plucks",
+      "sha256": "ae1159bb5f928deb5c5a6788fe6e9b9218c85a10f428e4643a1698b26e96250c"
+    },
+    {
+      "id": "A228",
+      "name": "Resurgent Orbit Pluck",
+      "category": "Plucks",
+      "sha256": "89449bb59a3dbcdc4bc14e6c38ade149edf058c8a8a456107ce924928c5a0294"
+    },
+    {
+      "id": "A229",
+      "name": "Island Avatar Pluck",
+      "category": "Plucks",
+      "sha256": "80ab327fc222bc4de9d6e253b494305689cb0bcb74c3e8b04bc7ed79b3220966"
+    },
+    {
+      "id": "A230",
+      "name": "Beauty Arc Pluck",
+      "category": "Plucks",
+      "sha256": "df18b6085a6fab0f821542e684556c069d34a263051b71c42919c61a1dcc6e89"
+    },
+    {
+      "id": "A231",
+      "name": "Seventh City Pluck",
+      "category": "Plucks",
+      "sha256": "9088661b331a0cbebd0d3e63493b171b43e5193965707a97fe6a05b434085c27"
+    },
+    {
+      "id": "A232",
+      "name": "Offshore Glass Pluck",
+      "category": "Plucks",
+      "sha256": "651cb4903760d0b946b933d64dd964802e726ae56f47e4b1eca9644254180500"
+    },
+    {
+      "id": "A233",
+      "name": "Sunlit Shore Pluck",
+      "category": "Plucks",
+      "sha256": "da77b9be408ad09c00e8aecb8726b2a6c654179f226172426a0106525339c912"
+    },
+    {
+      "id": "A234",
+      "name": "June Ember Pluck",
+      "category": "Plucks",
+      "sha256": "f92c8481b7e626f52e6607fb72194bd0b701d7f5c0376f8c2d899cf6110b51bd"
+    },
+    {
+      "id": "A235",
+      "name": "Mercury Halo Pluck",
+      "category": "Plucks",
+      "sha256": "f01549ee6c37b4a82242c8cf077ec3aec7cd2184f3a82c6c2eed8edd26d2997c"
+    },
+    {
+      "id": "A236",
+      "name": "Expansion Chamber Pluck",
+      "category": "Plucks",
+      "sha256": "d57cdbbcbbd4e8ad031cd39ccdfc76f21b9c38b06744389f8ce129a201bfd1e8"
+    },
+    {
+      "id": "A237",
+      "name": "Bell Funk Circuit Pluck",
+      "category": "Plucks",
+      "sha256": "662ed1d5b742f0e8bc05e9f25c82f530bc425f853fc8ee8ab7e8ec6c6c8a32fb"
+    },
+    {
+      "id": "A238",
+      "name": "Stellar Echo Pluck",
+      "category": "Plucks",
+      "sha256": "3f4a5c9ec1d3f89d45046f6bc5c3433f32d618cba5cdfbf0a401a425e0e1b15d"
+    },
+    {
+      "id": "A239",
+      "name": "Amber Island Pluck",
+      "category": "Plucks",
+      "sha256": "15042cdc5d7005d2eca63ab7009c26a69bf62a3547e8f4832a9fc320a97474d5"
+    },
+    {
+      "id": "A240",
+      "name": "Amber Theme Pluck",
+      "category": "Plucks",
+      "sha256": "53a80b793694907a0c9ac06168b53a1627cea993bce9f1f6b8b7acc422df3097"
+    },
+    {
+      "id": "A241",
+      "name": "Twist Engine Pluck",
+      "category": "Plucks",
+      "sha256": "d042c016e415a54fe6b8a123e127550d0dcfd7bd77e0f6e53f8dffb85ac21bea"
+    },
+    {
+      "id": "A242",
+      "name": "Spring Voltage Pluck",
+      "category": "Plucks",
+      "sha256": "c08bc208212e278b0e1910de48d211916c5fa9e66e6cb5384561ce135a2f26b5"
+    },
+    {
+      "id": "A243",
+      "name": "Oceanic Love Pluck",
+      "category": "Plucks",
+      "sha256": "8be85b046d05e30b83512e1f7e2eabd4b8a0507226510a837405e700a651243a"
+    },
+    {
+      "id": "A244",
+      "name": "Outer World Pluck",
+      "category": "Plucks",
+      "sha256": "5bf0118561588dd39dea4dab3a8bbf47829f0353c323fb4b876710bc52bcd02b"
+    },
+    {
+      "id": "A245",
+      "name": "Quench the Night Pluck",
+      "category": "Plucks",
+      "sha256": "01f39f037bd3b2d86db946a0df4f7b49c7cd82b2d610453ead8972a281362060"
+    },
+    {
+      "id": "A246",
+      "name": "Mystic Terrain Pluck",
+      "category": "Plucks",
+      "sha256": "68ec3d766bee88afef33b0ecbcf732ed44a0cc5596e543c56feb4ee24de62650"
+    },
+    {
+      "id": "A247",
+      "name": "Timefracture Pluck",
+      "category": "Plucks",
+      "sha256": "ec12e3738984635d3927f9d9dd907afff3dc53d5f75bb568ee4debe72d23cbb6"
+    },
+    {
+      "id": "A248",
+      "name": "Shortlife Glow Pluck",
+      "category": "Plucks",
+      "sha256": "e8228ccccf13af0cad236fb78d4dacbecfa01b6d833eb2c1baf18b6e1f00d885"
+    },
+    {
+      "id": "A249",
+      "name": "Scaled Voltage Pluck",
+      "category": "Plucks",
+      "sha256": "27318235c0c7bec3646c80cac04aad3fa50b1fcfdaae8027a3af5c438edad752"
+    },
+    {
+      "id": "A250",
+      "name": "Pulsar Engine Pluck",
+      "category": "Plucks",
+      "sha256": "d960f6721c2ff6ce368ba78731f2d7be075c08f5d0c51a9a20a3b3bc35e74665"
+    },
+    {
+      "id": "A251",
+      "name": "Planetary Glow Pluck",
+      "category": "Plucks",
+      "sha256": "ab6b3e781f395af5e8abdb91493064178ab579877ac25d8cd73ed4f2b6a9958c"
+    },
+    {
+      "id": "A252",
+      "name": "Encore Glass Pluck",
+      "category": "Plucks",
+      "sha256": "9aea0fb1f90e814d7a4752393c33ed074b5df8238e013bee4fca7a1ee1bde40a"
+    },
+    {
+      "id": "A253",
+      "name": "Forward Sun Pluck",
+      "category": "Plucks",
+      "sha256": "ab04de3c6112682dc1a52269299fdb3fd0bf26a41d313ba9588a623c06b4ba6a"
+    },
+    {
+      "id": "A254",
+      "name": "Babel Pulse Pluck",
+      "category": "Plucks",
+      "sha256": "609a3a5164ff00de77b2df90a510380c1a47f4fb66ae66001dbb2eae039ccb5d"
+    },
+    {
+      "id": "A255",
+      "name": "Riddle Circuit Pluck",
+      "category": "Plucks",
+      "sha256": "d1044a3d7d94801bfde88dc6f58710096e9ec747d845cb27aec71178975e76ec"
+    },
+    {
+      "id": "A256",
+      "name": "Music Liberator Pluck",
+      "category": "Plucks",
+      "sha256": "c8b88562483a06f94c18f6851f076969416e5a9a7450e20b9cc6da8b111091d0"
+    },
+    {
+      "id": "A257",
+      "name": "Rhythmic Light Pluck",
+      "category": "Plucks",
+      "sha256": "420a8771597b1cead829f51e2c026a1baa040a23f18597b58c8e52781348f077"
+    },
+    {
+      "id": "A258",
+      "name": "Love Mechanism Pluck",
+      "category": "Plucks",
+      "sha256": "aa789222b3b56abe86156deb9ce014c8002b8f0b836ad97f9027f3049b114aa9"
+    },
+    {
+      "id": "A259",
+      "name": "Love Drawbars Pluck",
+      "category": "Plucks",
+      "sha256": "f5a3a9f04695911232210579657533a9f85c06214f4cd9a261c7ae3e177965f7"
+    },
+    {
+      "id": "A260",
+      "name": "Night Pressure Pluck",
+      "category": "Plucks",
+      "sha256": "dcd6923df0e2d0706ec79d7863c11349051d527e76a45fb71b06289262da003a"
+    },
+    {
+      "id": "A261",
+      "name": "Dreamer Ivory Pluck",
+      "category": "Plucks",
+      "sha256": "663c781d454e529692ba254353009a03b75ba2518c13fe704e7e98b92300cb77"
+    },
+    {
+      "id": "A262",
+      "name": "Surefire Keys Pluck",
+      "category": "Plucks",
+      "sha256": "52524bdf422b2843cb5d963583e2b3499d30d68e3f5e0a4127665c730e438a24"
+    },
+    {
+      "id": "A263",
+      "name": "Nocturnal Rhythm Pluck",
+      "category": "Plucks",
+      "sha256": "a2ce997092be0c34bf51b0f9fe0d250ee64036812e580e60715f2f76f4e55060"
+    },
+    {
+      "id": "A264",
+      "name": "Pump Circuit Pluck",
+      "category": "Plucks",
+      "sha256": "76a6aa5777f7229f30d16208303f5b53a3c7fb2acaffce41937cc7312605f80e"
+    },
+    {
+      "id": "A265",
+      "name": "Rave Momentum Pluck",
+      "category": "Plucks",
+      "sha256": "0ce835814d9e5dc27976ecda4cd1b07f92d031d20e81cf388442d5cefd54c5b7"
+    },
+    {
+      "id": "A266",
+      "name": "Friendship Voltage Pluck",
+      "category": "Plucks",
+      "sha256": "3e1069af903ae333deda8139232f0a847b0c9f4d2db86599c7d0463304fc7e01"
+    },
+    {
+      "id": "A267",
+      "name": "Neverland Pulse Pluck",
+      "category": "Plucks",
+      "sha256": "4175ff66b61b18f40f71e4bf6821eca7ab0da285e54f5467562b1e3e99c5142c"
+    },
+    {
+      "id": "A268",
+      "name": "Knife Edge Keys Pluck",
+      "category": "Plucks",
+      "sha256": "6bf29632a575370b682937b7f8becd80ec87834e4f2a8a344cb5edbb524cc756"
+    },
+    {
+      "id": "A269",
+      "name": "Sweet Glass Pluck",
+      "category": "Plucks",
+      "sha256": "9eec44931394c036a38274d1142b786d6be6bbdd32aacada4dac4625277f3427"
+    },
+    {
+      "id": "A270",
+      "name": "Oceanic Ivory Pluck",
+      "category": "Plucks",
+      "sha256": "a69e9a196f709a9dbd16091308f0bc7d1a1c7b95bd6e71ab2a093b38cac71bee"
+    },
+    {
+      "id": "A271",
+      "name": "Mystery Chords Pluck",
+      "category": "Plucks",
+      "sha256": "403fdc9551bb80c5dfaf05dbe6c9afd9c785ae979ae28355324203ffb98b97f5"
+    },
+    {
+      "id": "A272",
+      "name": "Alleycat Lead Pluck",
+      "category": "Plucks",
+      "sha256": "d349507095145e74a74da4173d7831ee2535f57ddbd14ad1a6a819531ae7af9f"
+    },
+    {
+      "id": "A273",
+      "name": "Toxic Foundation Pluck",
+      "category": "Plucks",
+      "sha256": "faee17430778e183fae4641aaddca0196e93b9ce2101ebd3abc1017b289f99f5"
+    },
+    {
+      "id": "A274",
+      "name": "Unity Pulse Pluck",
+      "category": "Plucks",
+      "sha256": "46ff96d06332c1fd716c36f8e2a8456b02f915c779888529e4f3aa48c6c33be2"
+    },
+    {
+      "id": "A275",
+      "name": "Coastal Motion Pluck",
+      "category": "Plucks",
+      "sha256": "5ada4d63cfc421cc14a983ae734c9863dc18ae56f4cbf6249710252e13bdf94d"
+    },
+    {
+      "id": "A276",
+      "name": "Fable Ivory Pluck",
+      "category": "Plucks",
+      "sha256": "3fc362e4fb3edc9ccaffc3ab1e467bdffdc848ea76db3f5ad9ebbedf49796be0"
+    },
+    {
+      "id": "A277",
+      "name": "Oneiric Keys Pluck",
+      "category": "Plucks",
+      "sha256": "7ea109929f5f0251aebd776ce0d33bb5e23648391b45fea33fdbfa4af83f5136"
+    },
+    {
+      "id": "A278",
+      "name": "Orbital Funk Pluck",
+      "category": "Plucks",
+      "sha256": "bfa16f45ac83923cd51d22c0b5e8ebc2e14ca75dbf960ccd818b3aa0aaeb7e74"
+    },
+    {
+      "id": "A279",
+      "name": "Aeroglass Pluck",
+      "category": "Plucks",
+      "sha256": "f8b76e38fe2499168549b71cbc8044709858915e05d38833f6c2b8f965e60682"
+    },
+    {
+      "id": "A280",
+      "name": "Strobelight Pluck",
+      "category": "Plucks",
+      "sha256": "d801a1185f116219084e7ff109c477927b534c294d57ba5a6abc39d1fe6a3b50"
+    },
+    {
+      "id": "A281",
+      "name": "Berlin Fax Pluck",
+      "category": "Plucks",
+      "sha256": "c5a78c37c8a7e301995247c8911dc447aad62258df42ff2ebe48f362ae5bfe33"
+    },
+    {
+      "id": "A282",
+      "name": "Memory Glow Pluck",
+      "category": "Plucks",
+      "sha256": "c28a9043bf9f54a4b3a03729171e1dd1ec3fae69c3efb8e7aac83ad40d78c14d"
+    },
+    {
+      "id": "A283",
+      "name": "Veldt Signal Pluck",
+      "category": "Plucks",
+      "sha256": "83c5befa6002cfe881726a4ce65fb9802c9cb1f12d41fe28c941b496cc30a167"
+    },
+    {
+      "id": "A284",
+      "name": "Opaline Rise Pluck",
+      "category": "Plucks",
+      "sha256": "c64c99fb5231a1c09e646444cd98f4962e2c8c91863d80d063bcb7c4856d9ff5"
+    },
+    {
+      "id": "A285",
+      "name": "Niton Glass Pluck",
+      "category": "Plucks",
+      "sha256": "1a2e29ceb4db02c4f287cd28ac19ba85537d9a9fd04607ea235c48cacffee7c9"
+    },
+    {
+      "id": "A286",
+      "name": "Brotherhood Keys Pluck",
+      "category": "Plucks",
+      "sha256": "68d54c0dc3315747352ec6cb16f389abfffe4ea23032bd1ccd842b4759f7e686"
+    },
+    {
+      "id": "A287",
+      "name": "Unified Engine Pluck",
+      "category": "Plucks",
+      "sha256": "54838a6513e78853915fb90f68150cb7c9c125c58937cf18f6cc63aabbfe2daa"
+    },
+    {
+      "id": "A288",
+      "name": "Golden Heart Pluck",
+      "category": "Plucks",
+      "sha256": "052b8dc9c64b030b76c13899463f48444bbf5847593a43c23aee12fdf2c186e5"
+    },
+    {
+      "id": "A289",
+      "name": "Emerald Eyes Pluck",
+      "category": "Plucks",
+      "sha256": "aa8829d65f8cf5f0e52bbe831bd0ed75f9f7055bdbb7cc8622547b7769e0b62a"
+    },
+    {
+      "id": "A290",
+      "name": "Toybox Signal Pluck",
+      "category": "Plucks",
+      "sha256": "7433d04c3c5b0dbbe991ec74281bf880c96183e400da2dc175d0908bd10c012a"
+    },
+    {
+      "id": "A018",
+      "name": "Night Train Haze",
+      "category": "Pads",
+      "sha256": "8bbfa888d6e5c36ab21fa1663066c319f7898f5f9acc2a0f736b8feb0d5ebc3d"
+    },
+    {
+      "id": "A020",
+      "name": "Skywave Embrace",
+      "category": "Pads",
+      "sha256": "a467a15dd8c90b3ecea3d11fb89fb8f0abcf56e9a98324af51d6f64fb6c87f54"
+    },
+    {
+      "id": "A028",
+      "name": "Freeflight Atmosphere",
+      "category": "Pads",
+      "sha256": "02e5e56e222d6ccacd21f821da09409aff592fb175549ea052de6467a9d5da0d"
+    },
+    {
+      "id": "A037",
+      "name": "Tearwave Veil",
+      "category": "Pads",
+      "sha256": "d0e01d7d34a21dcbb2be197d6a76e6b1e14ad7d90b8f7b9d0c2ffdd4b4462085"
+    },
+    {
+      "id": "A042",
+      "name": "Millennium Sky",
+      "category": "Pads",
+      "sha256": "e24d14406a2e001fb8449fdf130913bf0a3eebd66bbc30257fe128783df41ea7"
+    },
+    {
+      "id": "A057",
+      "name": "Aura Cloud",
+      "category": "Pads",
+      "sha256": "dd9226bf2af9c38ba6d0399d34335bfe58ea8cf14095ca241e154b58c8c98ca1"
+    },
+    {
+      "id": "A061",
+      "name": "Skycastle Air",
+      "category": "Pads",
+      "sha256": "71fcb3dd3174aab0ea34cb92e1e482a180cb9cc2a4006ad7e5b13447fe50c36c"
+    },
+    {
+      "id": "A065",
+      "name": "Runlight Atmosphere",
+      "category": "Pads",
+      "sha256": "1b3cbc0b9fafecdd42812b4272fa5af59c6b44df48a3dd55e2f277bccc0a5e00"
+    },
+    {
+      "id": "A073",
+      "name": "First Dawn Mist",
+      "category": "Pads",
+      "sha256": "071018e08d2b72551dfd7a227c145b81794552d0fcf24fed131c1a7cb0f13c08"
+    },
+    {
+      "id": "A077",
+      "name": "Solar Eclipse Air",
+      "category": "Pads",
+      "sha256": "b6fb2c79164cf489870a51827ca169e869de20b8e16f1e3673f12bf27e09d676"
+    },
+    {
+      "id": "A081",
+      "name": "Universal Atmosphere",
+      "category": "Pads",
+      "sha256": "e2f549c2633686e53e7b7e63ff459e959eb41eac737745634349180d6ad484a9"
+    },
+    {
+      "id": "A291",
+      "name": "Aurora Flight Veil",
+      "category": "Pads",
+      "sha256": "23bc64e3c4eb2a71d52a80432c97d18dc7c8945523756314a808475ceb5af00b"
+    },
+    {
+      "id": "A292",
+      "name": "Northern Palace Veil",
+      "category": "Pads",
+      "sha256": "72d8feb1db1cf5d3c2ca11d5898f05dc903f935c0d6c3f8aa7b675bc85db0c2a"
+    },
+    {
+      "id": "A293",
+      "name": "Luminous Joy Veil",
+      "category": "Pads",
+      "sha256": "7d4611991caa49ceae74ff3f9268cae77e5acba29ea0a0a33ee3964bd632318c"
+    },
+    {
+      "id": "A294",
+      "name": "Angel Current Veil",
+      "category": "Pads",
+      "sha256": "d137537b6970726cbe122fddb24a2b5c3cc3202f55ea6b3bd623123f53854836"
+    },
+    {
+      "id": "A295",
+      "name": "Life Sequence Veil",
+      "category": "Pads",
+      "sha256": "4f8c12c919452638ab3bc15e97734ce4e643d403a3a7bc2574508b895cd2bfaf"
+    },
+    {
+      "id": "A296",
+      "name": "Silver Filament Veil",
+      "category": "Pads",
+      "sha256": "c2cbcb567ac31d57875712e10839a5e72834955f33ab2aec276e5944ed36dae5"
+    },
+    {
+      "id": "A297",
+      "name": "Anthem Voltage Veil",
+      "category": "Pads",
+      "sha256": "ae716c5597b05d6ad5b8d8d7c55d86a9ffaee2f66dc4498aacd30d30caaeaa1b"
+    },
+    {
+      "id": "A298",
+      "name": "Beautiful Circuit Veil",
+      "category": "Pads",
+      "sha256": "966c3a2d9011b96a5cde93557e2f1c7c30548db55f1a70fe364bd035eb91ffcc"
+    },
+    {
+      "id": "A299",
+      "name": "Floating Lines Veil",
+      "category": "Pads",
+      "sha256": "de0742760f1b46cff7c0db64524e21aa8e4b8109f5a9b21ee1ba47b7e05ac563"
+    },
+    {
+      "id": "A300",
+      "name": "Midnight Deadline Veil",
+      "category": "Pads",
+      "sha256": "334df99961fcf459aa633b73464eb97d8786bd30719961fb8e66c9c8690a4d74"
+    },
+    {
+      "id": "A301",
+      "name": "Forward Vision Veil",
+      "category": "Pads",
+      "sha256": "008b3acfafac6937ca2fe6b34089a06fe3621a7d20ef609dfccdef93b4e8ce99"
+    },
+    {
+      "id": "A302",
+      "name": "Runway Glow Veil",
+      "category": "Pads",
+      "sha256": "a2c793851741a6e76cec16247219d885d527b827429f76dfa94ca89b5dc56a2a"
+    },
+    {
+      "id": "A303",
+      "name": "Resurgent Orbit Veil",
+      "category": "Pads",
+      "sha256": "807b66ca994af476880e1b4069c07b14f3c9cd19c452cf6c68c4e3d72618dfce"
+    },
+    {
+      "id": "A304",
+      "name": "Island Avatar Veil",
+      "category": "Pads",
+      "sha256": "36bf24eeca13108618ecaccf2795fcffdcf6ff6fd9fa43d4e41568554763378f"
+    },
+    {
+      "id": "A305",
+      "name": "Beauty Arc Veil",
+      "category": "Pads",
+      "sha256": "a7e000fb71fb2a8e504bba8511aa0da49cad7fd07ede8d833c66e64f770058c5"
+    },
+    {
+      "id": "A306",
+      "name": "Seventh City Veil",
+      "category": "Pads",
+      "sha256": "bd700fa44d542ead09b4e6afb965b738c4e45a300fad7c3a64e253c62a5cb671"
+    },
+    {
+      "id": "A307",
+      "name": "Offshore Glass Veil",
+      "category": "Pads",
+      "sha256": "c16ecbf2eb09c22276112c64e8107487df3fb6e05029384353817a599a87305d"
+    },
+    {
+      "id": "A308",
+      "name": "Sunlit Shore Veil",
+      "category": "Pads",
+      "sha256": "30fb05ce555314e123e4d368b699ea4c6d7ef242d7d30352a0e2b8e0c01bfc82"
+    },
+    {
+      "id": "A309",
+      "name": "June Ember Veil",
+      "category": "Pads",
+      "sha256": "5f2850d2ba672d51f67602dd5e2e2f3bbd02102a8dde63c408a1433069f22b18"
+    },
+    {
+      "id": "A310",
+      "name": "Mercury Halo Veil",
+      "category": "Pads",
+      "sha256": "e599153810477c1437b73602642b11ff59b1e8d0822addea1d0f10c55fd069a6"
+    },
+    {
+      "id": "A311",
+      "name": "Expansion Chamber Veil",
+      "category": "Pads",
+      "sha256": "1a61c416bf284094b17c44b814621b74691a092a4d1fe400241c58ca459d9a35"
+    },
+    {
+      "id": "A312",
+      "name": "Bell Funk Circuit Veil",
+      "category": "Pads",
+      "sha256": "1c2dbea42176898b2b8dc77370dd0b25a73ee1cfc9d9747407a79368a65e2cdc"
+    },
+    {
+      "id": "A313",
+      "name": "Stellar Echo Veil",
+      "category": "Pads",
+      "sha256": "4bae761cc876e64fd0d54ca736d668fbf37e52d7be1b39395f98b8f4491f2172"
+    },
+    {
+      "id": "A314",
+      "name": "Amber Island Veil",
+      "category": "Pads",
+      "sha256": "7e81d60c356a020778e2bec7bfe8a4fb95e03247f81fc21e3c4da84df421f0d3"
+    },
+    {
+      "id": "A315",
+      "name": "Amber Theme Veil",
+      "category": "Pads",
+      "sha256": "6324a9fd3f85500aab8ddcff6a58aeb53ea48ba195598e5f55e7439fc0860592"
+    },
+    {
+      "id": "A316",
+      "name": "Silent Beauty Veil",
+      "category": "Pads",
+      "sha256": "0dfb2aa93ba0d8407b959e5d05c131b36bbaa4e7b023361dad226a55c9f23712"
+    },
+    {
+      "id": "A317",
+      "name": "Reality Gate Veil",
+      "category": "Pads",
+      "sha256": "a61434ec3a467f8eb904cb03c921545ff963fa45048588ae117e21bee3cb6737"
+    },
+    {
+      "id": "A318",
+      "name": "Oceanic Love Veil",
+      "category": "Pads",
+      "sha256": "9671f1de176ac3214e50560e7c91ae2490cbb7e568a83472ad78274419db952a"
+    },
+    {
+      "id": "A319",
+      "name": "Quench the Night Veil",
+      "category": "Pads",
+      "sha256": "a7eb068f9be12e82e556bb9abc5e1c0abf547bf8edcbdd544946ff2e1daf8f82"
+    },
+    {
+      "id": "A320",
+      "name": "Mystic Terrain Veil",
+      "category": "Pads",
+      "sha256": "628ee4ec83f758aafbd2b7904d0693de31900b33ab3541a737da789bec3b33b6"
+    },
+    {
+      "id": "A321",
+      "name": "Shortlife Glow Veil",
+      "category": "Pads",
+      "sha256": "1ed12ac468b511c76699e726bda6015c5038a2d19cbf437f8330154315de35c1"
+    },
+    {
+      "id": "A322",
+      "name": "Silver Freedom Veil",
+      "category": "Pads",
+      "sha256": "b434ab16cf50ddf0ffed37aebe25187349349b0ea7b0d7605946c8f37d61519d"
+    },
+    {
+      "id": "A323",
+      "name": "Forever Ivory Veil",
+      "category": "Pads",
+      "sha256": "93c48eeda6090d17a682773b91e42cd26315295e6df528b3d812f8abdc2bbc7d"
+    },
+    {
+      "id": "A324",
+      "name": "Rhythmic Light Veil",
+      "category": "Pads",
+      "sha256": "b69e8dae5a107c6816381fab6147ab9edc7ef19d0d1157aa67e0d97795226cd2"
+    },
+    {
+      "id": "A325",
+      "name": "Dreamer Ivory Veil",
+      "category": "Pads",
+      "sha256": "ed1e16023d24d4d0a8bc320f0b2c06d3497d8dff686c4bba31818b83a5e3a7a1"
+    },
+    {
+      "id": "A326",
+      "name": "Setfire Keys Veil",
+      "category": "Pads",
+      "sha256": "802e393452c9fd177731b316200d2412aee7ba87d1c92f3249e534857b3317f0"
+    },
+    {
+      "id": "A327",
+      "name": "Rave Momentum Veil",
+      "category": "Pads",
+      "sha256": "da28e760fb6ee2dc93591e7508cfe38b054a292fb7ea81a5e3e8c8892c9595a6"
+    },
+    {
+      "id": "A328",
+      "name": "Hyper Engine Veil",
+      "category": "Pads",
+      "sha256": "04422bd4787feb50d4103f9f38631bfaba2aea3bcbeee9ca1ad2c1a9aa454c6d"
+    },
+    {
+      "id": "A329",
+      "name": "Neverland Pulse Veil",
+      "category": "Pads",
+      "sha256": "4ea5d0ed177ab1ce8eaef28e54d102cd005f9235a989cc7883e6bd2ebea89f9f"
+    },
+    {
+      "id": "A330",
+      "name": "Sweet Glass Veil",
+      "category": "Pads",
+      "sha256": "72a27aa3dcadf1dd91ac3290a9fcb7f352001484be965cc992932e236fed0280"
+    },
+    {
+      "id": "A331",
+      "name": "Oceanic Ivory Veil",
+      "category": "Pads",
+      "sha256": "9e1aad43517231dab86426fc0b62cb36a4a2bf7ccd681cb86bd6d72b8fdc1b96"
+    },
+    {
+      "id": "A332",
+      "name": "Temple Sequence Veil",
+      "category": "Pads",
+      "sha256": "25d6622f16f6584e10b63de9e3ab2f5674fbf39362a5606ba9a1e7803b2cbd6b"
+    },
+    {
+      "id": "A333",
+      "name": "Coastal Motion Veil",
+      "category": "Pads",
+      "sha256": "b30fa5169d267f6d5d4674198e267279e47f1913604ac37aeaa160995e6705f4"
+    },
+    {
+      "id": "A334",
+      "name": "Holding Glass Veil",
+      "category": "Pads",
+      "sha256": "0291cf2f2d63a1586180814f2c711c08df7ca8cc211bb877e2a78cb2d569be36"
+    },
+    {
+      "id": "A335",
+      "name": "Oneiric Keys Veil",
+      "category": "Pads",
+      "sha256": "ab44bc350926b6fd87eca1ed6f5e1f0155201c40c547ff02eed584bf0d00094b"
+    },
+    {
+      "id": "A336",
+      "name": "Flash Dream Veil",
+      "category": "Pads",
+      "sha256": "edc5d089353e77e3970b44ea76ea63f569acfccf7b9cf0dadd9f5d47beadfcd5"
+    },
+    {
+      "id": "A337",
+      "name": "Strobelight Veil",
+      "category": "Pads",
+      "sha256": "2c53f7898427e4cd7e44be7c721721f2728bed98fb8a9c0ef0cc26cc16df7cb3"
+    },
+    {
+      "id": "A338",
+      "name": "Berlin Fax Veil",
+      "category": "Pads",
+      "sha256": "86f88480fc4306531eb964c980bea9d8b74921d43297e0f1c61181bc61b1f537"
+    },
+    {
+      "id": "A339",
+      "name": "Memory Glow Veil",
+      "category": "Pads",
+      "sha256": "faccd9ee3598b94f00ffeed51c4a146d1dd89a1ed2bee1c1fe23b9459bc8cf14"
+    },
+    {
+      "id": "A340",
+      "name": "Veldt Signal Veil",
+      "category": "Pads",
+      "sha256": "e71e427b811f100fb39e91a977d74cf591ab568106837b5298251760321f00c9"
+    },
+    {
+      "id": "A341",
+      "name": "Niton Glass Veil",
+      "category": "Pads",
+      "sha256": "abb8afcf70cadf68fbdc11116c4306cb7a8441a348d703f2403886ce369de164"
+    },
+    {
+      "id": "A342",
+      "name": "Brotherhood Keys Veil",
+      "category": "Pads",
+      "sha256": "3da368199e026cdc04010f9865f5c81d38c2c20dc1a7885155266eb14c640c66"
+    },
+    {
+      "id": "A343",
+      "name": "Emerald Eyes Veil",
+      "category": "Pads",
+      "sha256": "24e410a35c22e69bc29ccb85ffa211ed2f2d67ef6cc2595803574047caa16b92"
+    },
+    {
+      "id": "A344",
+      "name": "Elysian Voltage Veil",
+      "category": "Pads",
+      "sha256": "adb46b18472c0f6f11c98477032b9333acba8471c9ca7107ce7612531b05cd92"
+    },
+    {
+      "id": "A070",
+      "name": "First Dawn Choir",
+      "category": "Stabs",
+      "sha256": "064c2412cf98bd7ab7046416aeb1a07ca9d3d334fe2be0157874620e1619c50b"
+    },
+    {
+      "id": "A116",
+      "name": "Cathedral Strike",
+      "category": "Stabs",
+      "sha256": "88f27e28af24e48acc3ef9533f09f418e1ffe8fd625fcc7f000c482cde49d06d"
+    },
+    {
+      "id": "A117",
+      "name": "Oohm Cathedral",
+      "category": "Stabs",
+      "sha256": "fbf0fe0f9670b178b7e3d4906e4ffbc6a3306d4c987e51e1adef80407cb15563"
+    },
+    {
+      "id": "A118",
+      "name": "Iron Chapel",
+      "category": "Stabs",
+      "sha256": "2c31e943ed2e006ba6164e8a47679cd106af8abcf84a900d0780fc24158cdbe5"
+    },
+    {
+      "id": "A119",
+      "name": "Midnight Vowel",
+      "category": "Stabs",
+      "sha256": "51392b041adbedf76fdece541aa144e579fedd4aee0cb27e5c951f4f27c94eed"
+    },
+    {
+      "id": "A120",
+      "name": "Crystal Congregation",
+      "category": "Stabs",
+      "sha256": "fd8240decaf2d2ba66547dcf370b53ad57a16f9464d14f4ed85754c74bacf0c9"
+    },
+    {
+      "id": "A345",
+      "name": "Punk Voltage Strike",
+      "category": "Stabs",
+      "sha256": "1e80d01112c6f42559dbe18c5d296cdb0a7ebd146d7764e899c15749a45f8590"
+    },
+    {
+      "id": "A346",
+      "name": "Age of Dawn Strike",
+      "category": "Stabs",
+      "sha256": "f4e521a1e26e3e3cf667978dca26f216a1416be82ed422e57408985a7adecc9c"
+    },
+    {
+      "id": "A347",
+      "name": "Spring Voltage Strike",
+      "category": "Stabs",
+      "sha256": "976f4dcad26dde797871d419c976862dc4b045a131271e1281f8479d1c6ce8d6"
+    },
+    {
+      "id": "A348",
+      "name": "Outer World Strike",
+      "category": "Stabs",
+      "sha256": "49c640a87da14fa0f494c1ae6fc02df50ad42fc6626909e66882ebebadb30124"
+    },
+    {
+      "id": "A349",
+      "name": "Quench the Night Strike",
+      "category": "Stabs",
+      "sha256": "6afa637af05e6950525915e6770c25c21058965aa7f665e6e83cd8f6f3202ab2"
+    },
+    {
+      "id": "A350",
+      "name": "Overload Circuit Strike",
+      "category": "Stabs",
+      "sha256": "674779498b7e2beb711b949f7c9319b6a4775a82660663a3671a5bb54c815c65"
+    },
+    {
+      "id": "A351",
+      "name": "Second Passage Strike",
+      "category": "Stabs",
+      "sha256": "03a78fad33afad65b6389d907907e8d940795ca8a524b71f277848d1da80ecb7"
+    },
+    {
+      "id": "A352",
+      "name": "Scaled Voltage Strike",
+      "category": "Stabs",
+      "sha256": "23b8ec3ce412d304fa2be3726628dedbcf840e022c85516b980b408bee041b7d"
+    },
+    {
+      "id": "A353",
+      "name": "Incoming Call Strike",
+      "category": "Stabs",
+      "sha256": "e1549d86ebb1da9d73b1d737453608f17be33921ed900a7f5da75685269c5dcf"
+    },
+    {
+      "id": "A354",
+      "name": "Equator Pulse Strike",
+      "category": "Stabs",
+      "sha256": "b87c2298fa2640dfb5070b301c6d68201c19324d5a68f8cc2ace0ad13c0a9c62"
+    },
+    {
+      "id": "A355",
+      "name": "Launch Control Strike",
+      "category": "Stabs",
+      "sha256": "7096f5c0f8b795146041c2ee6dc854cb6ece06b4b8c44e987d5a14672a094b7d"
+    },
+    {
+      "id": "A356",
+      "name": "Music Liberator Strike",
+      "category": "Stabs",
+      "sha256": "cf1327949294a8d500a9bcb6b6ea2dfd17559c9a6436b30ad8052d0f4f9dd1d0"
+    },
+    {
+      "id": "A357",
+      "name": "Rhythmic Light Strike",
+      "category": "Stabs",
+      "sha256": "cb4492871a331d53f0dc4e01c86dd4f69e14a1d54380a46fdb5ac28ad1af3afc"
+    },
+    {
+      "id": "A358",
+      "name": "Life Pulse Strike",
+      "category": "Stabs",
+      "sha256": "efa1c2a64d0aca7a157cdde7ae0d14b9a4b84a64926ead423e8c8b9d2fe85496"
+    },
+    {
+      "id": "A359",
+      "name": "Night Pressure Strike",
+      "category": "Stabs",
+      "sha256": "ceed7ded31284610c73b7b58e6ce8f837f2cf1eed40c702ae3af683010063997"
+    },
+    {
+      "id": "A360",
+      "name": "Dreamer Ivory Strike",
+      "category": "Stabs",
+      "sha256": "98d2808f9bb4bdc52a1ea25ba22e085e0ff1fac9f1fc5f55fd8dc4b39e46ec90"
+    },
+    {
+      "id": "A361",
+      "name": "Nocturnal Rhythm Strike",
+      "category": "Stabs",
+      "sha256": "a90c8694575bd685f9bb32700e912ae63950a466c1e658b538d042b360c649e0"
+    },
+    {
+      "id": "A362",
+      "name": "Limit Breaker Strike",
+      "category": "Stabs",
+      "sha256": "728a970541b446146ebd7ec24a22ad119285d7c6d8b023232055f08e3974ebe1"
+    },
+    {
+      "id": "A363",
+      "name": "Rave Momentum Strike",
+      "category": "Stabs",
+      "sha256": "f80f91f400e6942787ad93e734e59e7d900b3130c1c86dcca932ebfa4062b5c8"
+    },
+    {
+      "id": "A364",
+      "name": "Friendship Voltage Strike",
+      "category": "Stabs",
+      "sha256": "d191f3555bd2c82b4a282e60b8e681405d2539f82dbb2f06d4642bdaeab3817e"
+    },
+    {
+      "id": "A365",
+      "name": "Dominion Hoover Strike",
+      "category": "Stabs",
+      "sha256": "030a4053426587b6ee5f967a4b07eaae5806979e2052659874ad2212642a777a"
+    },
+    {
+      "id": "A366",
+      "name": "Flash Foundation Strike",
+      "category": "Stabs",
+      "sha256": "1ae13b82e999545595653f9d7a64cc7262a2af5f9f0b35344f3c0e32111c91e0"
+    },
+    {
+      "id": "A367",
+      "name": "Sweet Glass Strike",
+      "category": "Stabs",
+      "sha256": "9b21aea39a1ab587c133cbbd960d21626a9f6002876603d8118a3c29bae35153"
+    },
+    {
+      "id": "A368",
+      "name": "Oceanic Ivory Strike",
+      "category": "Stabs",
+      "sha256": "7610bd1193b1e024e5ee6b5c897b3a05eb5f09f28f319cc9049c25f243030034"
+    },
+    {
+      "id": "A369",
+      "name": "Anastatic Stab Strike",
+      "category": "Stabs",
+      "sha256": "388a65e14707a4266e8fedb948364a9fed6f54a18d03559d973c189ba79826b3"
+    },
+    {
+      "id": "A370",
+      "name": "Place Circuit Strike",
+      "category": "Stabs",
+      "sha256": "1d690ee6b84903a5a9c9579a2eee3df2ff091d4992f4c656bca542e1bb073d4e"
+    },
+    {
+      "id": "A371",
+      "name": "Toxic Foundation Strike",
+      "category": "Stabs",
+      "sha256": "ca48f45be1ec1c5bc61946da9b283c1a37eb425e9088e6e33f65354615caec4c"
+    },
+    {
+      "id": "A372",
+      "name": "Piano Voltage Strike",
+      "category": "Stabs",
+      "sha256": "436d07c4b2da0262b8a9fd8afb2b8c1c465d6ab13eb5a4eab79ff2cf4defed2c"
+    },
+    {
+      "id": "A373",
+      "name": "Greyline Bass Strike",
+      "category": "Stabs",
+      "sha256": "73660f8905bf13186dd2ffe1f6ddfa5ff92c3631411c9b42eccf6005cfd74565"
+    },
+    {
+      "id": "A008",
+      "name": "Twilight Ivory",
+      "category": "Instruments",
+      "sha256": "84652a3794266194057a967f1a3ca37a93da123d1462c0ba6aba3c63dab55d9c"
+    },
+    {
+      "id": "A027",
+      "name": "Heavenward Ascent",
+      "category": "Instruments",
+      "sha256": "ae4ce9d255cf688cefd9b6e1df11a5304f4298c506f0786fc9458b8cbb493a22"
+    },
+    {
+      "id": "A030",
+      "name": "Dreamchild Ivory",
+      "category": "Instruments",
+      "sha256": "b07cb02d298e38ca38e1622c85ef0e5fa03cb137151730b45af921d4a2d91940"
+    },
+    {
+      "id": "A031",
+      "name": "Dreamchild Halo",
+      "category": "Instruments",
+      "sha256": "5c093934cd2c80a2f8dcc14e4ba29866529cf46c6091a5bdd8243575eb388776"
+    },
+    {
+      "id": "A058",
+      "name": "Aura Motion",
+      "category": "Instruments",
+      "sha256": "3ba24100176d82c18e05a4fd5b92e3d73b9706be71c262ac7b979768c46a4921"
+    },
+    {
+      "id": "A066",
+      "name": "Runlight Motion",
+      "category": "Instruments",
+      "sha256": "f3fa10d85143ec3418ab8d0cf69bb25f5506c1764ace1d2ae9b5f926d2735ad4"
+    },
+    {
+      "id": "A092",
+      "name": "Amber Nylon",
+      "category": "Instruments",
+      "sha256": "611499777d28fe209d1f74ba7fb13975853e5663aa0ae8750db893e3f5e41ff5"
+    },
+    {
+      "id": "A093",
+      "name": "Tidal Nylon",
+      "category": "Instruments",
+      "sha256": "b7c0ca08b08eb89605bc650ef29b4dac2908876f1e8efc4358530ea99d81b45d"
+    },
+    {
+      "id": "A374",
+      "name": "Luminous Joy Keys",
+      "category": "Instruments",
+      "sha256": "ff353b955c7d28045f53d7fe883a3e017c08d572907c5ad2d7c34dfe934e233d"
+    },
+    {
+      "id": "A375",
+      "name": "Island Avatar Keys",
+      "category": "Instruments",
+      "sha256": "224736ff0b929e683884684020d19b2dc37e789bbc04465fc5acf37c61e25c3e"
+    },
+    {
+      "id": "A376",
+      "name": "Seventh City Keys",
+      "category": "Instruments",
+      "sha256": "e558c138a61003d983bda2d7a6ee50956c54d0e446c3ab2e4b4a90dd789a9d0f"
+    },
+    {
+      "id": "A377",
+      "name": "Sunlit Shore Keys",
+      "category": "Instruments",
+      "sha256": "9d1dedd1d2634fdbfae029c6020be1ef2a1027cf59bb552b269dec237dd87d0e"
+    },
+    {
+      "id": "A378",
+      "name": "Mercury Halo Keys",
+      "category": "Instruments",
+      "sha256": "e54a0a417971134dbc778f7eb224f24784a58144e82b6a091fb79b8debd081c8"
+    },
+    {
+      "id": "A379",
+      "name": "Stellar Echo Keys",
+      "category": "Instruments",
+      "sha256": "4036e2aae9e6a528f4f81b46483ed37f7d86b7fd722cc5dd854ae1027f0aa74e"
+    },
+    {
+      "id": "A380",
+      "name": "Shortlife Glow Keys",
+      "category": "Instruments",
+      "sha256": "a6b8b11dc7af35f8f53944c35cc1919d4d1d4fd4c8bc065a2579c64443dd698b"
+    },
+    {
+      "id": "A381",
+      "name": "Silver Freedom Keys",
+      "category": "Instruments",
+      "sha256": "b2fbd44c231cbfd67e89fa1a0e8665e9df20c89efeee3b5d76d891b6b4447776"
+    },
+    {
+      "id": "A382",
+      "name": "Encore Glass Keys",
+      "category": "Instruments",
+      "sha256": "0d7bd9549f77f816dfff46837ea50cf605ad8e6c64aedea4b6003eefe3857953"
+    },
+    {
+      "id": "A383",
+      "name": "Forward Sun Keys",
+      "category": "Instruments",
+      "sha256": "c5ef3c6256845ba90e221fb24449de37b02a09f7da93041c3bc1dd4574327475"
+    },
+    {
+      "id": "A384",
+      "name": "Babel Pulse Keys",
+      "category": "Instruments",
+      "sha256": "afe9fd7cb0cd59aec8e419fcbe279ca634927922fbc2911a5a093a1275a18787"
+    },
+    {
+      "id": "A385",
+      "name": "Music Liberator Keys",
+      "category": "Instruments",
+      "sha256": "fe4c8452233a037e71f4027541c677e24479545a4f50d4cceb9eef436ab6487c"
+    },
+    {
+      "id": "A386",
+      "name": "Rhythmic Light Keys",
+      "category": "Instruments",
+      "sha256": "df3665abce57a6c6b88829edbf909d8f95963784d4ba78fa28ae2e97af3d06cf"
+    },
+    {
+      "id": "A387",
+      "name": "Life Pulse Keys",
+      "category": "Instruments",
+      "sha256": "acc1b73e604a297661a3fa7f7368f1fc240df90c52f46f090b13b8deaaf659cb"
+    },
+    {
+      "id": "A388",
+      "name": "Night Pressure Keys",
+      "category": "Instruments",
+      "sha256": "073e34a7eaa5fbf15ceb023e9b9c802490d9fc41a660ed86c3f13c2cdd6af311"
+    },
+    {
+      "id": "A389",
+      "name": "Dreamer Ivory Keys",
+      "category": "Instruments",
+      "sha256": "2c29c659eda6d5e973482a29fe68f42fc33f3cac0b3039eefea972ba328d1ca1"
+    },
+    {
+      "id": "A390",
+      "name": "Setfire Keys",
+      "category": "Instruments",
+      "sha256": "d9d419719b5fd4755308e5c42e604f63e1b317df20b295cfdabf103f1f0eae82"
+    },
+    {
+      "id": "A391",
+      "name": "Limit Breaker Keys",
+      "category": "Instruments",
+      "sha256": "532f2c590cd276f6379170fb699f531d18eddec08b2b00ff8db8eb7b41e554da"
+    },
+    {
+      "id": "A392",
+      "name": "Sweet Glass Keys",
+      "category": "Instruments",
+      "sha256": "c591d7be83280dcc7c17eed369bb5762823c9d92996999e6cf21b91abd552728"
+    },
+    {
+      "id": "A393",
+      "name": "Oceanic Ivory Keys",
+      "category": "Instruments",
+      "sha256": "21a672b454200ff03b6ab13d0bca713347ca7ebbab90bbe12e1e1696dfecb7c7"
+    },
+    {
+      "id": "A394",
+      "name": "Anastatic Stab Keys",
+      "category": "Instruments",
+      "sha256": "2f3f30fc9596a2d74c0b62cd71301da5385d2cbfdfe80a2a7470e1a362ee6f14"
+    },
+    {
+      "id": "A395",
+      "name": "Coastal Motion Keys",
+      "category": "Instruments",
+      "sha256": "5d2347e0180482f978258677aaf45a6b10a065be9507c9e193d36abbdbc7b59c"
+    },
+    {
+      "id": "A396",
+      "name": "Oneiric Keys",
+      "category": "Instruments",
+      "sha256": "af02ae33901d4b522a9f87f314e62e1a3641807aa62607f7f8f466ab3896a641"
+    },
+    {
+      "id": "A397",
+      "name": "Orbital Funk Keys",
+      "category": "Instruments",
+      "sha256": "ebd64265420af1c2d64e99315febbaf1e42438da390c0048b561f5e2eac995c8"
+    },
+    {
+      "id": "A398",
+      "name": "Digital Romance Keys",
+      "category": "Instruments",
+      "sha256": "d9f2484418f3bc8a4b11abaebdf47603cee9caf35b34269035177cb7218b13ff"
+    },
+    {
+      "id": "A399",
+      "name": "Elevated Keys",
+      "category": "Instruments",
+      "sha256": "85ed21255075dcff56ea23ae67e4051f1b8f94f4df703dad84a2145656cf0aa7"
+    },
+    {
+      "id": "A400",
+      "name": "Golden Heart Keys",
+      "category": "Instruments",
+      "sha256": "8564110f3d33a19b6b05418536e97688986c2e24b3f02442c6bf10f9fedc9564"
+    },
+    {
+      "id": "A130",
+      "name": "Catalan Skyline",
+      "category": "Arps",
+      "sha256": "38b581a2dc871b27667c708e9846516812e8c31e0eff1b46c2e501d83d0c871b"
+    },
+    {
+      "id": "A131",
+      "name": "Mania Runner",
+      "category": "Arps",
+      "sha256": "e11d6d174a0f3f1d503bb368d48d868da7c6bb3f092161688cc677a1075504fa"
+    },
+    {
+      "id": "A132",
+      "name": "Krypton Steps",
+      "category": "Arps",
+      "sha256": "72920e246e413ce8defdd40542fee9a45afc49c89c330a1a049eb00cf3a67921"
+    },
+    {
+      "id": "A133",
+      "name": "Sailing Choir",
+      "category": "Arps",
+      "sha256": "31c91d022fecedb391c72d5b399b6810509294622636382598ff62bfc048b60c"
+    },
+    {
+      "id": "A134",
+      "name": "Spiral Stars",
+      "category": "Arps",
+      "sha256": "9bbb1993091e6d528748189287b58b23014ccc68a26586aefd556d25eaa54424"
+    },
+    {
+      "id": "A135",
+      "name": "Jumping Sparks",
+      "category": "Arps",
+      "sha256": "2e85257b97c21857d8d0a0863d46669d0e4977ecdef25567677b2b907608b78e"
+    },
+    {
+      "id": "A136",
+      "name": "Eastern Arches",
+      "category": "Arps",
+      "sha256": "cfccebe5fbc7bfe9ab8742f973c37b664f965d72a7aef11d1d5172292fe2ca0f"
+    },
+    {
+      "id": "A137",
+      "name": "Pumpwave Phrase",
+      "category": "Arps",
+      "sha256": "a5ed8e6e814883e18d4a1a3400219b42eb09c557430e84373d9f8bc8c9dfbfc6"
+    },
+    {
+      "id": "A138",
+      "name": "Twinworld Chimes",
+      "category": "Arps",
+      "sha256": "5a2d4c5d810d1897fb21009ab734c31274c0b6be1795a32a177b560fa921edc7"
+    },
+    {
+      "id": "A139",
+      "name": "Harbour Cascade",
+      "category": "Arps",
+      "sha256": "e5e84397dfbb4156802183e82e6b7d821489d1d722fc6d205887ed2f3c7d5529"
+    },
+    {
+      "id": "A140",
+      "name": "Azure Flightpath",
+      "category": "Arps",
+      "sha256": "2783a9a92ee26d30f0609333346ef7206b50e6e7cd24160d71eac8448d694f17"
+    },
+    {
+      "id": "A141",
+      "name": "Saltglass Cascade",
+      "category": "Arps",
+      "sha256": "b644236e883d7dd2bb0643cd1b9b18d5c28813f12c00d4768b726732ebb8ff34"
+    },
+    {
+      "id": "A142",
+      "name": "Expansion Steps",
+      "category": "Arps",
+      "sha256": "1a7dc75accf6693971172e6161fe0d49121a9d87ff4e6302b4659eeb6f6ac2ea"
+    },
+    {
+      "id": "A143",
+      "name": "Nation Sequence",
+      "category": "Arps",
+      "sha256": "b32f38b348cfbaa065d9e0ef4fca557c087231a45be93bd4c8fdcb2ec5522b2e"
+    },
+    {
+      "id": "A144",
+      "name": "Skywave Motion",
+      "category": "Arps",
+      "sha256": "08471594192e7e28d6c32e438f21a8b4e800d7231abf80b23bf1c7e4946192f0"
+    }
+  ]
+}

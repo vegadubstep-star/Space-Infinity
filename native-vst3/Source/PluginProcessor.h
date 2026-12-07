@@ -248,6 +248,7 @@ private:
     std::vector<MappedAsset> importedAssets;
     std::vector<infinity::samplemap::Region> importedRegions;
     juce::Result readSampleMap(const juce::File&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
+    juce::Result readFactorySampleMap(const juce::String&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
     juce::Result restoreSampleMap(const juce::XmlElement&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
     void saveSampleMap(juce::XmlElement&)const;
     struct Voice;

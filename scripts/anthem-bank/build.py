@@ -1,0 +1,56 @@
+"""Serialize reviewed original recipes as small, portable native states.
+Private song/reference mapping is intentionally outside this source tree.
+Usage: python scripts/anthem-bank/build.py RECIPES.json OUTPUT.zip
+"""
+from pathlib import Path
+import argparse,copy,gzip,hashlib,json,struct,xml.etree.ElementTree as ET,zipfile
+ROOT=Path(__file__).resolve().parents[2]
+INVENTORY={r['id']:r for r in json.loads(gzip.decompress((ROOT/'docs/precision-performance/Parameter-Inventory.json.gz').read_bytes()))['parameters']}
+BASE=dict(source=0,osc1Enabled=1,osc2Enabled=0,voiceMode=0,manualUnison=1,modernUnison=1,independentWTPos=1,cleanVCO=1,osc1Unison=1,osc2Unison=1,osc1PhaseReset=0,osc2PhaseReset=0,osc1Rand=1,osc2Rand=1,osc1Gain=0,osc2Gain=-12,osc1Blend=.75,osc2Blend=.75,osc1Detune=.12,osc2Detune=.08,osc1Width=.45,osc2Width=.55,ampTimed=1,ampLong=0,attack=.0015,ampHold=0,ampDecay=.35,ampSustain=.8,release=.12,ampVelocity=.25,filterAttack=.001,filterHold=0,filterDecay=.25,filterSustain=0,filterRelease=.1,filterEnvAmount=0,cutoff=12000,res=.12,filterMode=0,characterFilterMode=0,routeA=1,routeB=1,routeSub=0,routeNoise=1,filterInputDrive=0,drive=0,noiseLevel=0,subLevel=0,subEnabled=0,oscMelt=0,analogueUpgrade=1,analogueLabEnabled=1,analogueLabRange=1,analogueCharacter=.06,labWarmth=.12,labMovement=.04,labVariation=.08,stereoFilterUpgrade=1,soundLife=.04,declickEnabled=1,vibratoEnabled=0,lfodepth=0,motionDepth=0,designerLfo1Enabled=0,designerLfo2Enabled=0,designerLfo3Enabled=0,compEnabled=0,compMode=1,delayEnabled=0,reverbEnabled=0,chorusEnabled=0,flangerEnabled=0,phaserEnabled=0,eqEnabled=0,convolverEnabled=0,distEnabled=0,distHQ=1,distHot=1,distInput=0,distMix=.5,distTone=12000,gateEnabled=0,pumpEnabled=0,tranceArpEnabled=0,patternMode=0,outputSafety=1,gain=.65,presetReferenceGain=0,presetTrim=0,levelMatch=1,macro0=0,macro1=0,macro2=0,freeMacro0=0,freeMacro1=0,freeMacro2=0,sampleLoop=0,sampleStart=0,sampleEnd=1,sampleLoopFade=20,sampleStereo=1,sampleFidelity=1,sampleOscEnabled=0,sampleCloudMix=0,sampleSmear=0,sampleGain=0,sampleOctave=0,grainOctave=0,pitchBend=0,pitchEnvAmount=0,pitchUpLimit=2,pitchDownLimit=2,midiBendRange=2)
+BASE.update({k:0 for k in INVENTORY if k.startswith('macroRoute')})
+def route_prefix(source):return 'ampFlex' if source==9 else ('freeMacro' if source<3 else 'lfoFlex' if source<6 else 'performanceFlex')
+def route_index(source):return '' if source==9 else str(source if source<3 else source-3 if source<6 else source-6)
+def patch(row,factory_resources=False):
+ values={**BASE,**row['settings']};x=ET.Element('PARAMETERS',signalFlowRevision='1',presetDisplayName=row['name'],creator='Orbital Trance',tags=row['tags'],factoryDescription=row.get('description',''))
+ if row.get('factory_map'):
+  assert factory_resources and row['factory_map']=='Nylon','Factory map requires --factory-resources'
+  x.set('factorySampleMap',row['factory_map']);x.set('sampleName','Infinity Nylon Guitar')
+ elif row.get('sample_state') and factory_resources:
+  x.set('factorySampleMap','Nylon');x.set('sampleName','Infinity Nylon Guitar')
+ elif row.get('sample_state'):
+  data=Path(row['sample_state']).read_bytes();magic,length=struct.unpack('<II',data[:8])
+  assert magic==0x21324356 and length<=len(data)-8 and length<100*1024*1024,'Invalid native sample state'
+  sample=ET.fromstring(data[8:8+length]);assert sample.tag=='PARAMETERS' and values['source'] in (3,4)
+  for key in ('sampleName','sampleWav'):
+   if key in sample.attrib:x.set(key,sample.get(key))
+  mapped=sample.find('SAMPLE_MAP')
+  if mapped is not None:x.append(copy.deepcopy(mapped))
+  assert mapped is not None or x.get('sampleWav'),'Sample state contains no recordings'
+ for i,name in enumerate(row['macro_labels']):x.set('macroLabel'+str(i),name)
+ slots={}
+ for route in row['routes']:
+  source=route['source'];slot=slots.get(source,0);assert slot<16;slots[source]=slot+1;prefix=route_prefix(source);index=route_index(source)
+  assert route['target'] in INVENTORY,route
+  x.set(prefix+'Target'+index+'_'+str(slot),route['target']);values[prefix+'Depth'+index+'_'+str(slot)]=route['depth']
+ for k,v in sorted(values.items()):
+  assert k in INVENTORY,(row['name'],k)
+  spec=INVENTORY[k];assert spec['minimum']-1e-5<=v<=spec['maximum']+1e-5,(row['name'],k,v,spec)
+  if spec['type'] in ('boolean','choice','integer'):assert abs(v-round(v))<1e-6,(row['name'],k,v)
+  ET.SubElement(x,'PARAM',id=k,value=format(v,'.9g'))
+ raw=ET.tostring(x,encoding='utf-8');return struct.pack('<II',0x21324356,len(raw))+raw+b'\0'
+def build(rows,out,factory_resources=False):
+ names=set();fingerprints=set();manifest=[];out.parent.mkdir(parents=True,exist_ok=True)
+ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+  for index,row in enumerate(rows,1):
+   assert row['name'] not in names;names.add(row['name']);data=patch(row,factory_resources)
+   sample_hash=row.get('factory_map') or (hashlib.sha256(Path(row['sample_state']).read_bytes()).hexdigest() if row.get('sample_state') else None)
+   fingerprint=hashlib.sha256(json.dumps([row['settings'],row['routes'],sample_hash],sort_keys=True).encode()).hexdigest();assert fingerprint not in fingerprints,('Identical authored recipe',row['name']);fingerprints.add(fingerprint)
+   name=f"Presets/{row['category']}/A{index:03d}.sipreset";z.writestr(name,data)
+   manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator='Orbital Trance',tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
+  if factory_resources:
+   order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Instruments','Arps'))}
+   manifest.sort(key=lambda row:order[row['category']])
+  z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version='0.9.9' if factory_resources else '0.9.8',id='anthem400',name='INFINITY Factory 400',presets=manifest),indent=2)+'\n')
+ print(f'Wrote {len(rows)} distinct authored recipes to {out} ({out.stat().st_size} bytes)')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('output',type=Path);p.add_argument('--factory-resources',action='store_true');a=p.parse_args();build(json.loads(a.recipes.read_text()),a.output,a.factory_resources)

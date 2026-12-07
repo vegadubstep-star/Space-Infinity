@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SpaceInfinity VERSION 0.9.8 LANGUAGES C CXX)
+project(SpaceInfinity VERSION 0.9.9 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.7)
@@ -28,7 +28,9 @@ juce_add_binary_data(SpaceInfinitySamples SOURCES ${TRANCE_SAMPLE_FILES}
 )
 juce_add_binary_data(SpaceInfinityFactoryBank HEADER_NAME FactoryBankData.h NAMESPACE FactoryBankData SOURCES Presets/TranceFactoryBank.json)
 # Retirement fingerprints are metadata only. Old sound banks are no longer embedded.
-juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPACE ExtraBankData SOURCES Presets/FactoryRetirement.json)
+juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPACE ExtraBankData SOURCES Presets/FactoryRetirement.json Presets/Factory400/Infinity_Factory_400.zip)
+juce_add_binary_data(SpaceInfinityAcoustic HEADER_NAME AcousticData.h NAMESPACE AcousticData SOURCES Samples/Mapped/Infinity_Nylon_Guitar.zip)
+target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityAcoustic)
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityExtraBanks)
 juce_generate_juce_header(SpaceInfinity)
 juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwork SOURCES Assets/Fonts/BarlowCondensedRegular.ttf Assets/Fonts/BarlowCondensedSemiBold.ttf Assets/Fonts/IBMPlexMonoRegular.ttf Assets/Fonts/BarlowRegular.ttf Assets/Fonts/BarlowSemiBold.ttf Assets/InfinityWordmark.svg Assets/InfinityMetalBadge.png Assets/OrbitalTranceBrand.png Assets/InfinityLogo.png Assets/Hardware/KnobSilver.png Assets/Hardware/KnobViolet.png Assets/Hardware/BrushedGrain.png)

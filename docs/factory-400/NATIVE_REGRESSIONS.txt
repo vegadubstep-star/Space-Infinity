@@ -1,0 +1,32 @@
+Automatic factory installation and preservation
+Factory 400 bank: fresh/repeated startup, old-bank retirement, personal saves/edits, factory-replacement migration and project recall passed
+
+Sampler stereo, hybrid, glide and bank concurrency
+Clean sample channel 0: 50Hz=0.15 800Hz=0.0499999
+Clean sample channel 1: 50Hz=0.15 800Hz=0.0499999
+30ms up glide mode 1: 514.856 -> 880 Hz
+30ms up glide mode 2: 504.629 -> 880 Hz
+30ms down glide mode 1: 770.715 -> 440 Hz
+30ms down glide mode 2: 767.233 -> 440 Hz
+Stereo bass fidelity, independent hybrid oscillator, one-shot lifetime, controls, fine portamento and bundled banks passed
+
+Mapped sample instruments
+Mapped sampler: key/velocity zones, roots, octave, silence gaps, one-shots, sustain loops, portable recall, malformed input and single-WAV compatibility passed.
+
+Editable arps
+Trance arp: 100 authored patterns, 72 block/rate/clock/swing comparisons, manual edits, repeatable generator, chord harmony, bypass, pedal/latch/panic, 16 MIDI channels, transport and state/legacy recall passed
+
+4x core processing and sample interpolation
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 1: SpaceInfinityFourXVoiceCore
+1/4 Test #1: SpaceInfinityFourXVoiceCore ..........   Passed    0.06 sec
+    Start 2: SpaceInfinitySoundRefinementCore
+2/4 Test #2: SpaceInfinitySoundRefinementCore .....   Passed    0.27 sec
+    Start 3: SpaceInfinityAnaloguePrecisionCore
+3/4 Test #3: SpaceInfinityAnaloguePrecisionCore ...   Passed    0.60 sec
+    Start 5: SpaceInfinitySampleReadCore
+4/4 Test #5: SpaceInfinitySampleReadCore ..........   Passed    0.03 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.97 sec

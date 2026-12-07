@@ -1,9 +1,11 @@
 """Verify current deliveries using their binaries, banks and matching evidence."""
-import hashlib,io,json,re,struct,zipfile
+import gzip,hashlib,io,json,re,struct,zipfile
 from pathlib import Path
 
 def verify_current(archive):
     prefix=archive.name.removesuffix('_Installer.zip');version=prefix.removeprefix('SPACE_INFINITY_').removesuffix('_Windows_x64');folder=prefix+'/'
+    if tuple(map(int,version.split('.'))) >= (0,9,9):
+        return verify_factory400(archive,version,prefix,folder)
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
         def read(name):return z.read(folder+name)
@@ -50,3 +52,53 @@ def verify_current(archive):
         for notice in ('BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt'):
             if notice in m['files']:assert 'SIL OPEN FONT LICENSE' in read(notice).decode()
     print('Current installer wrapper: Windows tests, host parameter mappings, 300 presets, bank hashes, notices and installer checksum passed')
+
+def verify_factory400(archive,version,prefix,folder):
+    """The new embedded library has its own evidence, not the retired 300 bank."""
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None
+        def read(name):return z.read(folder+name)
+        def doc(name):return json.loads(read(name).decode('utf-8-sig'))
+        m=doc('DELIVERY_MANIFEST.json');assert m['version']==version and m['active_presets']==400
+        assert re.fullmatch('[0-9a-f]{40}',m['source_commit'])
+        assert len(m['files'])==len(set(m['files'])) and {folder+f for f in m['files']}<=set(z.namelist())
+        assert all(not f.startswith('/') and '..' not in Path(f).parts for f in m['files'])
+        instructions=read('READ_ME_FIRST.md').decode('utf-8-sig').lower()
+        assert version in instructions and 'no bank import' in instructions and '400' in instructions
+        setup=read(prefix+'_Setup.exe');assert setup[:2]==b'MZ'
+        assert hashlib.sha256(setup).hexdigest()==read('INSTALLER_SHA256.txt').decode('utf-8-sig').split()[0]
+        pe=struct.unpack_from('<I',setup,0x3c)[0];assert setup[pe:pe+4]==b'PE\0\0'
+        inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');parameters=inventory['parameters']
+        assert inventory['native_version']==version and inventory['parameter_count']==len(parameters)==10541
+        assert len({p['id'] for p in parameters})==10541
+        assert all(p['id'].startswith('SS_') for p in parameters[1248:10532])
+        assert not any(p['id'].startswith('SS_') for p in parameters[:1248]+parameters[10532:])
+        compatible=doc('audit/FACTORY_400_PARAMETER_COMPATIBILITY.json')
+        assert compatible['parameter_count']==10541 and compatible['order_preserved'] and compatible['differences']==[]
+        native=read('audit/WINDOWS_NATIVE_TESTS.txt').decode('utf-8-sig')
+        count=re.search(r'100% tests passed, 0 tests failed out of (\d+)',native)
+        assert count and int(count[1])>=33
+        for name in ('SpaceInfinityInstalledBank','SpaceInfinityMappedSamples','SpaceInfinityTranceArp','SpaceInfinitySpaceStack'):
+            assert name in native,name
+        suite=doc('audit/SPACESTACK_SOURCE.json');assert suite['effects']==15 and suite['slot_capacity']==16
+        assert suite['host_parameters_appended']==10532-1248 and len(suite['impulses'])==18
+        assert 'largest sample delta 0.0000000000' in read('audit/SPACESTACK_NATIVE_TESTS.txt').decode()
+        audit=doc('audit/FACTORY_400_VALIDATION.json');catalog=doc('audit/INSTALLED_CATALOGUE.json')
+        expected={'Bass':75,'Leads':95,'Plucks':80,'Pads':65,'Stabs':35,'Instruments':35,'Arps':15}
+        assert catalog['active_presets']==audit['presets']==400 and catalog['categories']==audit['categories']==expected
+        assert catalog['bank_sha256']==audit['bank_sha256']
+        assert catalog['makina_arps']==10 and catalog['trance_arps']==5
+        assert audit['exact_shipping_states_with_native_payload_hashes']==400 and audit['native_render_failures']==0
+        assert audit['maximum_pre_safety_peak']<1 and audit['maximum_reconstructed_true_peak_4x']<1
+        rows=json.loads(gzip.decompress(read('audit/FACTORY_400_NATIVE_RENDER_AUDIT.json.gz')))
+        assert len(rows)==400 and {r['id'] for r in rows}==set(range(1,401))
+        assert all(r['passed'] and not r['failures'] and re.fullmatch('[0-9a-f]{64}',r['metrics']['native_input_sha256']) for r in rows)
+        manifest={int(p['id'][1:]):p for p in catalog['presets']};assert len(manifest)==400
+        assert all(r['name']==manifest[r['id']]['name'] and r['metrics']['native_input_sha256']==manifest[r['id']]['sha256'] for r in rows)
+        assert sum(isinstance(v,dict) and 'peak' in v for r in rows for v in r['metrics'].values())==audit['shipping_render_scenarios']
+        provenance=doc('NYLON_GUITAR_PROVENANCE.json')
+        assert provenance['license']=='CC0-1.0' and len(provenance['files'])==48
+        for name in ('Barlow-OFL.txt','BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt'):
+            assert 'SIL OPEN FONT LICENSE' in read(name).decode()
+        assert 'PRIVATE_REFERENCES' not in '\n'.join(z.namelist())
+    print('Factory 400 installer wrapper: native Windows checks, 400 measured states, host compatibility, embedded-library catalogue and notices passed')
