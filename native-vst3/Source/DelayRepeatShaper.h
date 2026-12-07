@@ -24,7 +24,8 @@ public:
             if(s.mode==0&&mix<1.e-5f){mix=0;age[ch]+=1;continue;}
             const double length=std::max(.005,double(ch?s.right:s.left))*sr,edge=std::max(sr*.0005,length*std::clamp(double(s.softness),0.,1.)*.45);
             const auto smooth=[](double x){x=std::clamp(x,0.,1.);return x*x*(3-2*x);};
-            double gain=0;if(age[ch]<length){const auto end=smooth((length-age[ch])/edge);gain=s.mode==2?std::exp(-6.90775527898*age[ch]/length)*end:s.mode==3?smooth(age[ch]/std::max(1.,length-edge))*end:end;}
+            const auto opening=smooth(age[ch]/(sr*(.0005+.0015*std::clamp(double(s.softness),0.,1.))));
+            double gain=0;if(age[ch]<length){const auto end=smooth((length-age[ch])/edge);gain=s.mode==2?opening*std::exp(-6.90775527898*age[ch]/length)*end:s.mode==3?smooth(age[ch]/std::max(1.,length-edge))*end:opening*end;}
             age[ch]+=1;
             // Exact dry/wet bypass at the default, including tiny samples.
             wet[ch]*=float(1+mix*(gain-1));

@@ -5,7 +5,8 @@ struct PopupHost {
     virtual ~PopupHost()=default;
     virtual void dismissPopupsFor(juce::Component*)=0;
 };
-inline PopupHost* popupHostFor(juce::Component* c){for(;c;c=c->getParentComponent())if(auto* host=dynamic_cast<PopupHost*>(c))return host;return nullptr;}
+// The editor owns popup geometry; nested module hosts only help dismiss them.
+inline PopupHost* popupHostFor(juce::Component* c){PopupHost* owner=nullptr;for(;c;c=c->getParentComponent())if(auto* host=dynamic_cast<PopupHost*>(c))owner=host;return owner;}
 
 // An opaque, bounded surface prevents parent-page controls showing through a
 // callout, and keeps large editors scrollable inside small host windows.
