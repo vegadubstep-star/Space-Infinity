@@ -28,6 +28,8 @@ assert sample_maps==4 and len(phrases)==15
 assert sum(r['category']=='Arps' and 'Makina' in r['tags'] for r in recipes)==10
 with zipfile.ZipFile(folder/'Infinity_Factory_400.zip') as bank:
  manifest=json.loads(bank.read('Bank.json'));assert len(manifest['presets'])==400
+ with zipfile.ZipFile(root/'native-vst3/Tests/fixtures/Factory400_099.zip') as previous:
+  history={r['id']:r['sha256'] for r in json.loads(previous.read('Bank.json'))['presets']}
  catalogue=json.loads((folder/'Catalogue.json').read_text())
  assert catalogue['bank_sha256']==hashlib.sha256((folder/'Infinity_Factory_400.zip').read_bytes()).hexdigest()
  assert catalogue['presets']==[{k:r[k] for k in ('id','name','category','sha256')} for r in manifest['presets']]
@@ -37,4 +39,6 @@ with zipfile.ZipFile(folder/'Infinity_Factory_400.zip') as bank:
   raw=bank.read(r['file']);assert hashlib.sha256(raw).hexdigest()==r['sha256'];magic,length=struct.unpack('<II',raw[:8]);assert magic==0x21324356
   assert raw==patch(recipes[int(r['id'][1:])-1],True),'Shipping state differs from its authored recipe'
   xml=ET.fromstring(raw[8:8+length]);assert xml.tag=='PARAMETERS' and xml.get('presetDisplayName')==r['name']
+  assert manifest['minimum_version']=='0.9.10' and xml.get('soundQualityRevision')=='1'
+  assert history[r['id']] in r.get('previous_sha256s',[]),'Released factory fingerprint missing'
 print('Factory 400: counts, categories, names, parameter ranges, unique states/phrases, automatic assets, LFO amplitude safeguards and ZIP hashes passed.')

@@ -1,0 +1,187 @@
+{
+  "scenes": 18,
+  "exact_cache_audio_hash_differences": [],
+  "rows": [
+    {
+      "kind": 0,
+      "voices": 1,
+      "before_cpu_ratio": 0.195924822045523,
+      "after_cpu_ratios": [
+        0.176857206344048,
+        0.175573398717066
+      ],
+      "mean_reduction_percent": 10.05973582580899
+    },
+    {
+      "kind": 0,
+      "voices": 8,
+      "before_cpu_ratio": 0.625103647615164,
+      "after_cpu_ratios": [
+        0.507313612089542,
+        0.507922153015128
+      ],
+      "mean_reduction_percent": 18.79460558437781
+    },
+    {
+      "kind": 0,
+      "voices": 16,
+      "before_cpu_ratio": 1.093141014220397,
+      "after_cpu_ratios": [
+        0.928653469809672,
+        0.919716192233737
+      ],
+      "mean_reduction_percent": 15.456028179419123
+    },
+    {
+      "kind": 1,
+      "voices": 1,
+      "before_cpu_ratio": 0.23482072958557,
+      "after_cpu_ratios": [
+        0.211794928793407,
+        0.199506672639466
+      ],
+      "mean_reduction_percent": 12.422212008545785
+    },
+    {
+      "kind": 1,
+      "voices": 8,
+      "before_cpu_ratio": 0.778915035462146,
+      "after_cpu_ratios": [
+        0.720741992938958,
+        0.698100533777205
+      ],
+      "mean_reduction_percent": 8.92186810373129
+    },
+    {
+      "kind": 1,
+      "voices": 16,
+      "before_cpu_ratio": 1.42647864770648,
+      "after_cpu_ratios": [
+        1.294584074737074,
+        1.264602758023503
+      ],
+      "mean_reduction_percent": 10.297050822482067
+    },
+    {
+      "kind": 2,
+      "voices": 1,
+      "before_cpu_ratio": 0.211821619169356,
+      "after_cpu_ratios": [
+        0.212077847029019,
+        0.200314056927013
+      ],
+      "mean_reduction_percent": 2.6558512834528702
+    },
+    {
+      "kind": 2,
+      "voices": 8,
+      "before_cpu_ratio": 0.77454581845459,
+      "after_cpu_ratios": [
+        0.694959074808981,
+        0.732683273867515
+      ],
+      "mean_reduction_percent": 7.840032528676311
+    },
+    {
+      "kind": 2,
+      "voices": 16,
+      "before_cpu_ratio": 1.443440391440143,
+      "after_cpu_ratios": [
+        1.290105427101626,
+        1.291024911021846
+      ],
+      "mean_reduction_percent": 10.591031211609724
+    },
+    {
+      "kind": 3,
+      "voices": 1,
+      "before_cpu_ratio": 0.198932829163836,
+      "after_cpu_ratios": [
+        0.195440391383508,
+        0.189701957323214
+      ],
+      "mean_reduction_percent": 3.1978908846843512
+    },
+    {
+      "kind": 3,
+      "voices": 8,
+      "before_cpu_ratio": 0.418362544494883,
+      "after_cpu_ratios": [
+        0.371758452010112,
+        0.359155249135615
+      ],
+      "mean_reduction_percent": 12.645896392540612
+    },
+    {
+      "kind": 3,
+      "voices": 16,
+      "before_cpu_ratio": 0.723826067558626,
+      "after_cpu_ratios": [
+        0.566841192159046,
+        0.566998665489495
+      ],
+      "mean_reduction_percent": 21.677326331114333
+    },
+    {
+      "kind": 4,
+      "voices": 1,
+      "before_cpu_ratio": 0.246589857707085,
+      "after_cpu_ratios": [
+        0.204435053308,
+        0.210192170908867
+      ],
+      "mean_reduction_percent": 15.927761978477761
+    },
+    {
+      "kind": 4,
+      "voices": 8,
+      "before_cpu_ratio": 0.534511120979976,
+      "after_cpu_ratios": [
+        0.491838523150286,
+        0.500391459105755
+      ],
+      "mean_reduction_percent": 7.1834108486947486
+    },
+    {
+      "kind": 4,
+      "voices": 16,
+      "before_cpu_ratio": 0.921105427051036,
+      "after_cpu_ratios": [
+        0.761308718830665,
+        0.749176601494838
+      ],
+      "mean_reduction_percent": 18.006925376533957
+    },
+    {
+      "kind": 5,
+      "voices": 1,
+      "before_cpu_ratio": 0.249854092506088,
+      "after_cpu_ratios": [
+        0.221726423447614,
+        0.216644572985634
+      ],
+      "mean_reduction_percent": 12.274601541184172
+    },
+    {
+      "kind": 5,
+      "voices": 8,
+      "before_cpu_ratio": 0.650104537400752,
+      "after_cpu_ratios": [
+        0.662438167083438,
+        0.640050266875995
+      ],
+      "mean_reduction_percent": -0.1753071257618144
+    },
+    {
+      "kind": 5,
+      "voices": 16,
+      "before_cpu_ratio": 1.179336298860318,
+      "after_cpu_ratios": [
+        1.090126334500641,
+        1.064037811385594
+      ],
+      "mean_reduction_percent": 8.670489156995897
+    }
+  ],
+  "limits": "One sampler-stage baseline run and two final runs on a shared 2-vCPU Linux environment; observations are not guaranteed DAW performance. No oversampling or voice-quality reduction."
+}

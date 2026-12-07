@@ -156,7 +156,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Orbital Expedition",
@@ -322,7 +323,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Exit Velocity",
@@ -484,7 +486,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Virtual Horizon",
@@ -647,7 +650,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Revolt Engine",
@@ -808,7 +812,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Desert Voltage",
@@ -824,7 +829,7 @@
       "osc2Octave": 2,
       "ampDecayCurve": -0.25,
       "filterDecayCurve": -0.32,
-      "presetReferenceGain": -9.91844,
+      "presetReferenceGain": -8.54039,
       "wave": 0,
       "osc1Unison": 1,
       "osc1Detune": 0.07,
@@ -966,7 +971,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Twilight Strings",
@@ -1122,7 +1128,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Twilight Ivory",
@@ -1243,7 +1250,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Adagio Ascension",
@@ -1397,7 +1405,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Halo Messenger",
@@ -1547,7 +1556,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silent Radiance",
@@ -1699,7 +1709,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Signal Communion",
@@ -1855,7 +1866,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Lethal Circuit",
@@ -2007,7 +2019,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aegean Horizon",
@@ -2165,7 +2178,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sunset Terrace",
@@ -2315,7 +2329,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Fiesta Voltage",
@@ -2474,7 +2489,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Neon Harbour",
@@ -2640,7 +2656,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Night Train Haze",
@@ -2800,7 +2817,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Night Train Signal",
@@ -2816,7 +2834,7 @@
       "osc2Octave": 0,
       "ampDecayCurve": -0.25,
       "filterDecayCurve": -0.32,
-      "presetReferenceGain": 14.10143,
+      "presetReferenceGain": 18.94938,
       "wave": 0,
       "osc1Unison": 2,
       "osc1Detune": 0.05,
@@ -2953,7 +2971,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Skywave Embrace",
@@ -3111,7 +3130,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Strong Arrival",
@@ -3268,7 +3288,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Fourth Signal",
@@ -3420,7 +3441,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Daylight Promise",
@@ -3572,7 +3594,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Azure Emergence",
@@ -3729,7 +3752,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Azure Foundation",
@@ -3827,7 +3851,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Heavenward Spark",
@@ -3985,7 +4010,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Heavenward Ascent",
@@ -4109,7 +4135,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Freeflight Atmosphere",
@@ -4270,7 +4297,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Freeflight Anthem",
@@ -4434,7 +4462,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dreamchild Ivory",
@@ -4559,7 +4588,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dreamchild Halo",
@@ -4682,7 +4712,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Triple Nine Transmission",
@@ -4832,7 +4863,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Stormbeast",
@@ -4993,7 +5025,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Escape Vector",
@@ -5145,7 +5178,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tearwave Bass",
@@ -5251,7 +5285,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tearwave Cry",
@@ -5413,7 +5448,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tearwave",
@@ -5571,7 +5607,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Blank Canvas Anthem",
@@ -5727,7 +5764,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Blank Canvas Pulse",
@@ -5824,7 +5862,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Millennium Nine",
@@ -5981,7 +6020,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Millennium Engine",
@@ -6080,7 +6120,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Millennium Sky",
@@ -6239,7 +6280,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Solo Horizon",
@@ -6386,7 +6428,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Solo Foundation",
@@ -6485,7 +6528,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Joy Manifest",
@@ -6635,7 +6679,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Diamond Bore",
@@ -6800,7 +6845,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Diamond Torque",
@@ -6906,7 +6952,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sleepless Bells",
@@ -7057,7 +7104,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silverline Pulse",
@@ -7155,7 +7203,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silverline Bells",
@@ -7305,7 +7354,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Reptile Torque",
@@ -7410,7 +7460,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Reptile Signal",
@@ -7575,7 +7626,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mind Guardian",
@@ -7725,7 +7777,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Seventh Sunrise",
@@ -7883,7 +7936,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aura Foundation",
@@ -7980,7 +8034,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aura Anthem",
@@ -8132,7 +8187,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aura Cloud",
@@ -8290,7 +8346,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aura Motion",
@@ -8420,7 +8477,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Faraway Strings",
@@ -8572,7 +8630,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Skycastle Anthem",
@@ -8722,7 +8781,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Skycastle Air",
@@ -8883,7 +8943,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Miracle Keys",
@@ -9009,7 +9070,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Miracle Foundation",
@@ -9105,7 +9167,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Runlight Anthem",
@@ -9257,7 +9320,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Runlight Atmosphere",
@@ -9418,7 +9482,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Runlight Motion",
@@ -9543,7 +9608,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Ecstatic Spark",
@@ -9701,7 +9767,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Saltglass",
@@ -9858,7 +9925,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Atlantean Beacon",
@@ -10017,7 +10085,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "First Dawn Choir",
@@ -10149,7 +10218,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "First Dawn Edge",
@@ -10314,7 +10384,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "First Dawn Foundation",
@@ -10415,7 +10486,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "First Dawn Mist",
@@ -10580,7 +10652,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Voodoo Wire",
@@ -10733,7 +10806,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forbidden Motion",
@@ -10889,7 +10963,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Solar Eclipse Bass",
@@ -10991,7 +11066,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Solar Eclipse Air",
@@ -11151,7 +11227,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Followlight Pluck",
@@ -11325,7 +11402,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Followlight Anthem",
@@ -11482,7 +11560,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Stranger Horizon",
@@ -11632,7 +11711,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Universal Atmosphere",
@@ -11792,7 +11872,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Universal Signal",
@@ -11944,7 +12025,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tearful Transmission",
@@ -12101,7 +12183,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Outer Orbit Rave",
@@ -12260,7 +12343,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Acid Foundry",
@@ -12407,7 +12491,8 @@
       "ACCENT",
       "GRIT"
     ],
-    "description": "Velocity-accented acid bass stab. OPEN raises cutoff and body; ACCENT emphasises the filter envelope; GRIT adds controlled drive. Legato overlaps slide."
+    "description": "Velocity-accented acid bass stab. OPEN raises cutoff and body; ACCENT emphasises the filter envelope; GRIT adds controlled drive. Legato overlaps slide.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silver Squelch",
@@ -12554,7 +12639,8 @@
       "ACCENT",
       "GRIT"
     ],
-    "description": "Velocity-accented acid bass stab. OPEN raises cutoff and body; ACCENT emphasises the filter envelope; GRIT adds controlled drive. Legato overlaps slide."
+    "description": "Velocity-accented acid bass stab. OPEN raises cutoff and body; ACCENT emphasises the filter envelope; GRIT adds controlled drive. Legato overlaps slide.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rivet 303",
@@ -12701,7 +12787,8 @@
       "ACCENT",
       "GRIT"
     ],
-    "description": "Velocity-accented acid bass stab. OPEN raises cutoff and body; ACCENT emphasises the filter envelope; GRIT adds controlled drive. Legato overlaps slide."
+    "description": "Velocity-accented acid bass stab. OPEN raises cutoff and body; ACCENT emphasises the filter envelope; GRIT adds controlled drive. Legato overlaps slide.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Velvet Drawbar",
@@ -12794,7 +12881,8 @@
       "WARMTH",
       "SPACE"
     ],
-    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail."
+    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Borough Knock",
@@ -12895,7 +12983,8 @@
       "WARMTH",
       "SPACE"
     ],
-    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail."
+    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Chrome Tone",
@@ -13009,7 +13098,8 @@
       "WARMTH",
       "SPACE"
     ],
-    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail."
+    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sunset Cabinet",
@@ -13122,7 +13212,8 @@
       "WARMTH",
       "SPACE"
     ],
-    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail."
+    "description": "Organ harmonics with a tight playable envelope. OPEN brings out the upper drawbars; WARMTH adds restrained body; SPACE supplies a filtered stereo tail.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Nylon",
@@ -13202,7 +13293,8 @@
       "SPACE"
     ],
     "description": "48 mapped acoustic recordings preserve the guitar body across the playable range. One-shot playback retains the finger attack. OPEN on the plucks brings out a longer, brighter musical voice while reducing the wet tails.",
-    "factory_map": "Nylon"
+    "factory_map": "Nylon",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tidal Nylon",
@@ -13288,7 +13380,8 @@
       "SPACE"
     ],
     "description": "Muted, intimate nylon with a shorter contour and softer upper harmonics. TONE opens the body; SPACE adds controlled stereo tails.",
-    "factory_map": "Nylon"
+    "factory_map": "Nylon",
+    "sound_quality_revision": 1
   },
   {
     "name": "Coastal Strings",
@@ -13390,7 +13483,8 @@
       "SPACE"
     ],
     "description": "48 mapped acoustic recordings preserve the guitar body across the playable range. One-shot playback retains the finger attack. OPEN on the plucks brings out a longer, brighter musical voice while reducing the wet tails.",
-    "factory_map": "Nylon"
+    "factory_map": "Nylon",
+    "sound_quality_revision": 1
   },
   {
     "name": "Moonlit Filaments",
@@ -13504,7 +13598,8 @@
       "SPACE"
     ],
     "description": "48 mapped acoustic recordings preserve the guitar body across the playable range. One-shot playback retains the finger attack. OPEN on the plucks brings out a longer, brighter musical voice while reducing the wet tails.",
-    "factory_map": "Nylon"
+    "factory_map": "Nylon",
+    "sound_quality_revision": 1
   },
   {
     "name": "Listenlight",
@@ -13665,7 +13760,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Jump Current",
@@ -13826,7 +13922,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Third System",
@@ -13994,7 +14091,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Krypton Light",
@@ -14161,7 +14259,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dahlia Signal",
@@ -14320,7 +14419,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Spiral Millennium",
@@ -14485,7 +14585,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sailing Voltage",
@@ -14650,7 +14751,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sleepwalker Circuit",
@@ -14807,7 +14909,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Vibration Arc",
@@ -14974,7 +15077,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Eastern Circuit",
@@ -15132,7 +15236,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Wizard Heartbeat",
@@ -15291,7 +15396,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Broken Dreamlight",
@@ -15452,7 +15558,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Droid Anthem",
@@ -15615,7 +15722,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "High Pressure",
@@ -15777,7 +15885,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Twinworld Melody",
@@ -15936,7 +16045,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Cathedral Cat",
@@ -16098,7 +16208,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tearwave Glass",
@@ -16255,7 +16366,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Fiesta Chrome",
@@ -16413,7 +16525,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Harbour Lasers",
@@ -16572,7 +16685,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Atlantis Dawn",
@@ -16737,7 +16851,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Cathedral Strike",
@@ -16872,7 +16987,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oohm Cathedral",
@@ -17007,7 +17123,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Iron Chapel",
@@ -17142,7 +17259,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Midnight Vowel",
@@ -17277,7 +17395,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Crystal Congregation",
@@ -17412,7 +17531,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Pure Foundation",
@@ -17493,7 +17613,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "German Floor",
@@ -17578,7 +17699,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Basement Current",
@@ -17659,7 +17781,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Deep Rebirth",
@@ -17740,7 +17863,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Shadow Cellar",
@@ -17821,7 +17945,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Makina Anchor",
@@ -17908,7 +18033,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Catalan Basement",
@@ -17989,7 +18115,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Nightclub Pillar",
@@ -18070,7 +18197,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Spiral Sub",
@@ -18151,7 +18279,8 @@
       "GLIDE",
       "LENGTH"
     ],
-    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm."
+    "description": "Clean centred sub. LEVEL adds up to 3 dB; GLIDE controls note-to-note travel; LENGTH opens the contour. Play your own rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Catalan Skyline",
@@ -18377,7 +18506,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mania Runner",
@@ -18610,7 +18740,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Krypton Steps",
@@ -18842,7 +18973,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sailing Choir",
@@ -19064,7 +19196,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Spiral Stars",
@@ -19288,7 +19421,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Jumping Sparks",
@@ -19514,7 +19648,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Eastern Arches",
@@ -19737,7 +19872,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Pumpwave Phrase",
@@ -19963,7 +20099,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Twinworld Chimes",
@@ -20195,7 +20332,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Harbour Cascade",
@@ -20425,7 +20563,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Azure Flightpath",
@@ -20649,7 +20788,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Saltglass Cascade",
@@ -20866,7 +21006,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Expansion Steps",
@@ -21083,7 +21224,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Nation Sequence",
@@ -21306,7 +21448,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Skywave Motion",
@@ -21523,7 +21666,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aurora Flight Lead",
@@ -21681,7 +21825,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Angel Current Lead",
@@ -21839,7 +21984,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Legacy Circuit Lead",
@@ -21991,7 +22137,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Floating Lines Lead",
@@ -22138,7 +22285,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Runway Glow Lead",
@@ -22292,7 +22440,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Beauty Arc Lead",
@@ -22450,7 +22599,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dream Engine Lead",
@@ -22611,7 +22761,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Theme Lead",
@@ -22758,7 +22909,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Reality Gate Lead",
@@ -22917,7 +23069,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mystic Terrain Lead",
@@ -23071,7 +23224,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Ultrawave Lead",
@@ -23232,7 +23386,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Pulsar Engine Lead",
@@ -23381,7 +23536,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Encore Glass Lead",
@@ -23536,7 +23692,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Core Voltage Lead",
@@ -23691,7 +23848,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Vain Voltage Lead",
@@ -23851,7 +24009,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Nocturnal Rhythm Lead",
@@ -24001,7 +24160,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Friendship Voltage Lead",
@@ -24156,7 +24316,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mental Voltage Lead",
@@ -24319,7 +24480,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Toxic Foundation Lead",
@@ -24486,7 +24648,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Fable Ivory Lead",
@@ -24616,7 +24779,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Opaline Rise Lead",
@@ -24771,7 +24935,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Golden Heart Lead",
@@ -24901,7 +25066,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aurora Flight Bass",
@@ -25005,7 +25171,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sky Spirit Bass",
@@ -25106,7 +25273,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silver Filament Bass",
@@ -25122,7 +25290,7 @@
       "osc2Octave": 0,
       "ampDecayCurve": 0.2,
       "filterDecayCurve": -0.2,
-      "presetReferenceGain": 24,
+      "presetReferenceGain": 23.4796,
       "wave": 0,
       "osc1Unison": 5,
       "osc1Detune": 0.12,
@@ -25206,7 +25374,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Punk Voltage Bass",
@@ -25307,7 +25476,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Midnight Deadline Bass",
@@ -25406,7 +25576,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forward Vision Bass",
@@ -25519,7 +25690,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Liberation Light Bass",
@@ -25618,7 +25790,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Offshore Glass Bass",
@@ -25718,7 +25891,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "June Ember Bass",
@@ -25819,7 +25993,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Expansion Chamber Bass",
@@ -25919,7 +26094,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Island Bass",
@@ -26023,7 +26199,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silent Beauty Bass",
@@ -26122,7 +26299,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Reality Gate Bass",
@@ -26228,7 +26406,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Tracid Voltage Bass",
@@ -26329,7 +26508,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Shortlife Glow Bass",
@@ -26437,7 +26617,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Ultrawave Bass",
@@ -26550,7 +26731,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Disco Mechanism Bass",
@@ -26660,7 +26842,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Scaled Voltage Bass",
@@ -26760,7 +26943,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Incoming Call Bass",
@@ -26861,7 +27045,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Planetary Glow Bass",
@@ -26961,7 +27146,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Equator Pulse Bass",
@@ -27067,7 +27253,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Launch Control Bass",
@@ -27166,7 +27353,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Babel Pulse Bass",
@@ -27267,7 +27455,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Riddle Circuit Bass",
@@ -27368,7 +27557,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Vain Voltage Bass",
@@ -27468,7 +27658,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Love Mechanism Bass",
@@ -27566,7 +27757,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Love Drawbars Bass",
@@ -27664,7 +27856,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Crystal Drawbars Bass",
@@ -27765,7 +27958,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Surefire Keys Bass",
@@ -27865,7 +28059,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Nocturnal Rhythm Bass",
@@ -27964,7 +28159,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Limit Breaker Bass",
@@ -28073,7 +28269,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rave Momentum Bass",
@@ -28172,7 +28369,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Friendship Voltage Bass",
@@ -28273,7 +28471,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Johnny Stab Bass",
@@ -28377,7 +28576,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mental Voltage Bass",
@@ -28393,7 +28593,7 @@
       "osc2Octave": 0,
       "ampDecayCurve": 0.2,
       "filterDecayCurve": -0.2,
-      "presetReferenceGain": 18.57932,
+      "presetReferenceGain": 17.56342,
       "wave": 47,
       "osc1Unison": 5,
       "osc1Detune": 0.25,
@@ -28487,7 +28687,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Knife Edge Keys Bass",
@@ -28599,7 +28800,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Anastatic Stab Bass",
@@ -28705,7 +28907,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Place Circuit Bass",
@@ -28813,7 +29016,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Toxic Foundation Bass",
@@ -28921,7 +29125,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Fable Ivory Bass",
@@ -29021,7 +29226,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Orbital Funk Bass",
@@ -29119,7 +29325,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Strobelight Bass",
@@ -29221,7 +29428,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Exact Horizon Bass",
@@ -29322,7 +29530,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Veldt Signal Bass",
@@ -29423,7 +29632,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Opaline Rise Bass",
@@ -29525,7 +29735,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Elevated Keys Bass",
@@ -29630,7 +29841,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Unified Engine Bass",
@@ -29729,7 +29941,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Golden Heart Bass",
@@ -29830,7 +30043,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Elysian Voltage Bass",
@@ -29931,7 +30145,8 @@
       "BODY",
       "LENGTH"
     ],
-    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm."
+    "description": "Use velocity for articulation. Overlapping notes glide; play your own bass rhythm.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aurora Flight Pluck",
@@ -30097,7 +30312,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Northern Palace Pluck",
@@ -30272,7 +30488,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Luminous Joy Pluck",
@@ -30434,7 +30651,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Angel Current Pluck",
@@ -30594,7 +30812,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Life Sequence Pluck",
@@ -30757,7 +30976,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silver Filament Pluck",
@@ -30932,7 +31152,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Anthem Voltage Pluck",
@@ -31094,7 +31315,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Beautiful Circuit Pluck",
@@ -31262,7 +31484,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Floating Lines Pluck",
@@ -31422,7 +31645,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Midnight Deadline Pluck",
@@ -31582,7 +31806,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forward Vision Pluck",
@@ -31751,7 +31976,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Runway Glow Pluck",
@@ -31913,7 +32139,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Resurgent Orbit Pluck",
@@ -32073,7 +32300,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Island Avatar Pluck",
@@ -32241,7 +32469,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Beauty Arc Pluck",
@@ -32401,7 +32630,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Seventh City Pluck",
@@ -32563,7 +32793,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Offshore Glass Pluck",
@@ -32723,7 +32954,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sunlit Shore Pluck",
@@ -32882,7 +33114,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "June Ember Pluck",
@@ -33045,7 +33278,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mercury Halo Pluck",
@@ -33201,7 +33435,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Expansion Chamber Pluck",
@@ -33369,7 +33604,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Bell Funk Circuit Pluck",
@@ -33529,7 +33765,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Stellar Echo Pluck",
@@ -33697,7 +33934,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Island Pluck",
@@ -33857,7 +34095,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Theme Pluck",
@@ -34026,7 +34265,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Twist Engine Pluck",
@@ -34195,7 +34435,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Spring Voltage Pluck",
@@ -34364,7 +34605,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oceanic Love Pluck",
@@ -34529,7 +34771,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Outer World Pluck",
@@ -34709,7 +34952,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Quench the Night Pluck",
@@ -34868,7 +35112,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mystic Terrain Pluck",
@@ -35030,7 +35275,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Timefracture Pluck",
@@ -35205,7 +35451,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Shortlife Glow Pluck",
@@ -35371,7 +35618,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Scaled Voltage Pluck",
@@ -35539,7 +35787,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Pulsar Engine Pluck",
@@ -35707,7 +35956,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Planetary Glow Pluck",
@@ -35867,7 +36117,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Encore Glass Pluck",
@@ -36030,7 +36281,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forward Sun Pluck",
@@ -36193,7 +36445,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Babel Pulse Pluck",
@@ -36355,7 +36608,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Riddle Circuit Pluck",
@@ -36517,7 +36771,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Music Liberator Pluck",
@@ -36680,7 +36935,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rhythmic Light Pluck",
@@ -36849,7 +37105,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Love Mechanism Pluck",
@@ -37008,7 +37265,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Love Drawbars Pluck",
@@ -37167,7 +37425,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Night Pressure Pluck",
@@ -37326,7 +37585,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dreamer Ivory Pluck",
@@ -37452,7 +37712,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Surefire Keys Pluck",
@@ -37608,7 +37869,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Nocturnal Rhythm Pluck",
@@ -37767,7 +38029,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Pump Circuit Pluck",
@@ -37926,7 +38189,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rave Momentum Pluck",
@@ -38089,7 +38353,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Friendship Voltage Pluck",
@@ -38261,7 +38526,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Neverland Pulse Pluck",
@@ -38433,7 +38699,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Knife Edge Keys Pluck",
@@ -38566,7 +38833,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sweet Glass Pluck",
@@ -38706,7 +38974,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oceanic Ivory Pluck",
@@ -38869,7 +39138,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mystery Chords Pluck",
@@ -39031,7 +39301,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Alleycat Lead Pluck",
@@ -39201,7 +39472,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Toxic Foundation Pluck",
@@ -39376,7 +39648,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Unity Pulse Pluck",
@@ -39539,7 +39812,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Coastal Motion Pluck",
@@ -39698,7 +39972,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Fable Ivory Pluck",
@@ -39831,7 +40106,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oneiric Keys Pluck",
@@ -39964,7 +40240,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Orbital Funk Pluck",
@@ -40123,7 +40400,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aeroglass Pluck",
@@ -40283,7 +40561,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Strobelight Pluck",
@@ -40451,7 +40730,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Berlin Fax Pluck",
@@ -40626,7 +40906,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Memory Glow Pluck",
@@ -40789,7 +41070,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Veldt Signal Pluck",
@@ -40951,7 +41233,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Opaline Rise Pluck",
@@ -41122,7 +41405,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Niton Glass Pluck",
@@ -41282,7 +41566,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Brotherhood Keys Pluck",
@@ -41445,7 +41730,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Unified Engine Pluck",
@@ -41613,7 +41899,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Golden Heart Pluck",
@@ -41739,7 +42026,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Emerald Eyes Pluck",
@@ -41917,7 +42205,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Toybox Signal Pluck",
@@ -42080,7 +42369,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "OPEN brightens the pluck into a longer lead and reduces wet tails. Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Aurora Flight",
@@ -42242,7 +42532,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Northern Palace",
@@ -42404,7 +42695,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Luminous Joy",
@@ -42569,7 +42861,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Angel Current",
@@ -42731,7 +43024,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Life Sequence",
@@ -42887,7 +43181,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silver Filament",
@@ -43052,7 +43347,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Anthem Voltage",
@@ -43210,7 +43506,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Beautiful Circuit",
@@ -43368,7 +43665,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Floating Lines",
@@ -43524,7 +43822,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Midnight Deadline",
@@ -43680,7 +43979,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forward Vision",
@@ -43845,7 +44145,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Runway Glow",
@@ -44003,7 +44304,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Resurgent Orbit",
@@ -44164,7 +44466,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Island Avatar",
@@ -44325,7 +44628,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Beauty Arc",
@@ -44490,7 +44794,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Seventh City",
@@ -44646,7 +44951,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Offshore Glass",
@@ -44802,7 +45108,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sunlit Shore",
@@ -44958,7 +45265,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "June Ember",
@@ -45116,7 +45424,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mercury Halo",
@@ -45272,7 +45581,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Expansion Chamber",
@@ -45433,7 +45743,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Bell Funk Circuit",
@@ -45598,7 +45909,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Stellar Echo",
@@ -45759,7 +46071,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Island",
@@ -45927,7 +46240,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Amber Theme",
@@ -46083,7 +46397,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silent Beauty",
@@ -46245,7 +46560,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Reality Gate",
@@ -46408,7 +46724,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oceanic Love",
@@ -46576,7 +46893,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Quench the Night",
@@ -46732,7 +47050,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mystic Terrain",
@@ -46891,7 +47210,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Shortlife Glow",
@@ -47054,7 +47374,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silver Freedom",
@@ -47215,7 +47536,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forever Ivory",
@@ -47382,7 +47704,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rhythmic Light",
@@ -47543,7 +47866,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dreamer Ivory",
@@ -47704,7 +48028,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Setfire Atmosphere",
@@ -47865,7 +48190,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rave Momentum",
@@ -48021,7 +48347,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Hyper Engine",
@@ -48183,7 +48510,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Neverland Pulse",
@@ -48345,7 +48673,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sweet Glass",
@@ -48517,7 +48846,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oceanic Ivory",
@@ -48689,7 +49019,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Temple Sequence",
@@ -48853,7 +49184,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Coastal Motion",
@@ -49012,7 +49344,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Holding Glass",
@@ -49172,7 +49505,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oneiric Atmosphere",
@@ -49328,7 +49662,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Flash Dream",
@@ -49489,7 +49824,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Strobelight",
@@ -49651,7 +49987,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Berlin Fax",
@@ -49817,7 +50154,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Memory Glow",
@@ -49983,7 +50321,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Veldt Signal",
@@ -49994,32 +50333,32 @@
       "wavetableScan": 0.23,
       "osc2WTPos": 0.31,
       "osc1Width": 0.8,
-      "osc2Width": 0.9,
+      "osc2Width": 0.72,
       "osc1Octave": 0,
-      "osc2Octave": 1,
+      "osc2Octave": 0,
       "ampDecayCurve": 0,
       "filterDecayCurve": -0.2,
-      "presetReferenceGain": 6.01553,
+      "presetReferenceGain": 12.73936,
       "wave": 5,
       "osc1Unison": 1,
       "osc1Detune": 0.07,
       "osc1Warp": 3,
       "osc1WarpAmount": 0.18,
       "osc2Enabled": 1,
-      "osc2Wave": 46,
+      "osc2Wave": 49,
       "osc2Semitone": 0,
-      "osc2Gain": -14,
-      "osc2Unison": 2,
-      "osc2Detune": 0.06,
+      "osc2Gain": -6,
+      "osc2Unison": 3,
+      "osc2Detune": 0.045,
       "voiceMode": 0,
-      "attack": 0.46,
+      "attack": 0.95,
       "ampDecay": 1.8,
       "ampSustain": 0.94,
-      "release": 0.83,
+      "release": 0.95,
       "ampLong": 1,
-      "cutoff": 4700,
+      "cutoff": 3600,
       "res": 0.13,
-      "filterAttack": 0.27,
+      "filterAttack": 0.4,
       "filterDecay": 2.4,
       "filterSustain": 0.45,
       "filterRelease": 0.75,
@@ -50071,7 +50410,8 @@
       "sampleCloudMix": 0,
       "grainSize": 150,
       "grainDensity": 12,
-      "characterFilterMode": 0
+      "characterFilterMode": 0,
+      "sampleGain": -12
     },
     "routes": [
       {
@@ -50145,7 +50485,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "A slower string-resonator swell beneath a quieter glass choir. TONE opens the rounded body; BODY adds restrained warmth and SPACE extends the filtered tails.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Niton Glass",
@@ -50306,7 +50647,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Brotherhood Keys",
@@ -50472,7 +50814,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Emerald Eyes",
@@ -50638,7 +50981,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Elysian Voltage",
@@ -50800,7 +51144,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Slow tonal movement keeps the amplitude steady. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Punk Voltage Strike",
@@ -50937,7 +51282,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Age of Dawn Strike",
@@ -51065,7 +51411,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Spring Voltage Strike",
@@ -51200,7 +51547,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Outer World Strike",
@@ -51337,7 +51685,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Quench the Night Strike",
@@ -51463,7 +51812,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Overload Circuit Strike",
@@ -51609,7 +51959,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Second Passage Strike",
@@ -51737,7 +52088,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Scaled Voltage Strike",
@@ -51871,7 +52223,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Incoming Call Strike",
@@ -52006,7 +52359,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Equator Pulse Strike",
@@ -52131,7 +52485,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Launch Control Strike",
@@ -52269,7 +52624,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Music Liberator Strike",
@@ -52395,7 +52751,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rhythmic Light Strike",
@@ -52530,7 +52887,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Life Pulse Strike",
@@ -52655,7 +53013,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Night Pressure Strike",
@@ -52780,7 +53139,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dreamer Ivory Strike",
@@ -52902,7 +53262,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Nocturnal Rhythm Strike",
@@ -53040,7 +53401,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Limit Breaker Strike",
@@ -53179,7 +53541,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Tight rave strike: rising pitch transient, octave-free pulse fifth and compact stereo saw. BODY adds drive and SPACE controls filtered tails."
+    "description": "Tight rave strike: rising pitch transient, octave-free pulse fifth and compact stereo saw. BODY adds drive and SPACE controls filtered tails.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rave Momentum Strike",
@@ -53305,7 +53668,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Friendship Voltage Strike",
@@ -53433,7 +53797,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dominion Hoover Strike",
@@ -53579,7 +53944,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Flash Foundation Strike",
@@ -53715,7 +54081,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sweet Glass Strike",
@@ -53851,7 +54218,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oceanic Ivory Strike",
@@ -53987,7 +54355,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Anastatic Stab Strike",
@@ -54123,7 +54492,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Place Circuit Strike",
@@ -54258,7 +54628,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Toxic Foundation Strike",
@@ -54399,7 +54770,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Piano Voltage Strike",
@@ -54524,7 +54896,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Greyline Bass Strike",
@@ -54659,7 +55032,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Luminous Joy Keys",
@@ -54787,7 +55161,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Island Avatar Keys",
@@ -54908,7 +55283,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Seventh City Keys",
@@ -55029,7 +55405,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sunlit Shore Keys",
@@ -55158,7 +55535,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Mercury Halo Keys",
@@ -55279,7 +55657,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Stellar Echo Keys",
@@ -55400,7 +55779,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Shortlife Glow Keys",
@@ -55528,7 +55908,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Silver Freedom Keys",
@@ -55649,7 +56030,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Encore Glass Keys",
@@ -55778,7 +56160,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Forward Sun Keys",
@@ -55907,7 +56290,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Babel Pulse Keys",
@@ -56028,7 +56412,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Music Liberator Keys",
@@ -56157,7 +56542,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Rhythmic Light Keys",
@@ -56278,7 +56664,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Life Pulse Keys",
@@ -56402,7 +56789,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Night Pressure Keys",
@@ -56526,7 +56914,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Dreamer Ivory Keys",
@@ -56654,7 +57043,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Setfire Keys",
@@ -56783,7 +57173,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Limit Breaker Keys",
@@ -56907,7 +57298,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Sweet Glass Keys",
@@ -57043,7 +57435,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oceanic Ivory Keys",
@@ -57178,7 +57571,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Anastatic Stab Keys",
@@ -57313,7 +57707,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Coastal Motion Keys",
@@ -57442,7 +57837,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Oneiric Keys",
@@ -57571,7 +57967,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Orbital Funk Keys",
@@ -57695,7 +58092,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Digital Romance Keys",
@@ -57816,7 +58214,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Elevated Keys",
@@ -57944,7 +58343,8 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   },
   {
     "name": "Golden Heart Keys",
@@ -58073,6 +58473,7 @@
       "BODY",
       "SPACE"
     ],
-    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience."
+    "description": "Use velocity for articulation. BODY adds warmth; SPACE controls filtered stereo ambience.",
+    "sound_quality_revision": 1
   }
 ]

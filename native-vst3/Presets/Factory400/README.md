@@ -27,6 +27,10 @@ presets do not run an automatic sequence.
 
 Use Edit / Save to set your creator name and tags, save to another folder, or
 replace a sound in your library. Saved edits and older projects are preserved.
+The 0.9.10 bank uses the refined sample/filter/drive path. Untouched 0.9.9
+factory sounds update automatically; your replacements and metadata edits
+retain their saved state and sound. See the sound-refinement validation in
+`docs/flagship-sound` for the measured checks and remaining listening stage.
 Use **PRESET FX** to edit a factory sound's processing; **FX RACK** adds the
 standalone-suite effects after that processing.
 Factory guitar presets share one embedded, licensed 48-recording acoustic

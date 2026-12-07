@@ -1,0 +1,209 @@
+[
+  {
+    "id": 1,
+    "name": "Flashline",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -1.9999980983400825,
+        "sample_rate": 48000,
+        "input_sha256": "1691a308880d5a7b409975185abea471f51342aa663b570df72879162df235dc",
+        "output_sha256": "6f0241b11483eeb675c368ff6e4d9fe4c2d4bc403729554dd114c663ab3e3066",
+        "file": "A001_Flashline_Original.wav",
+        "native_render_lufs": -21.000001901659918
+      },
+      "Refined": {
+        "gain_db": -1.9991724710217333,
+        "sample_rate": 48000,
+        "input_sha256": "2dbfee621e164851d7a52372644dcfd13d6d82d43291798ffb90b8c6dddd0813",
+        "output_sha256": "c68c74ebf1383d82c0b97bd2b8827f274bdd7e06ef21907d538e2a302a27a316",
+        "file": "A001_Flashline_Refined.wav",
+        "native_render_lufs": -21.000827528978267
+      }
+    }
+  },
+  {
+    "id": 20,
+    "name": "Skywave Embrace",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.5000007195508758,
+        "sample_rate": 48000,
+        "input_sha256": "fad0cc9a45a12362bb6b65169f4e86526520a57bdd5b336dfd50985a7a4d32e7",
+        "output_sha256": "103774db6e6dabc271ccfc63da102bba61d0608599d5a9e444280571c2eaec00",
+        "file": "A020_Skywave_Embrace_Original.wav",
+        "native_render_lufs": -22.499999280449124
+      },
+      "Refined": {
+        "gain_db": -0.5001491566734693,
+        "sample_rate": 48000,
+        "input_sha256": "4aba2e4b15fd226cc279eefd80104abc534eb801a9fe4c0654c3859dc423edf9",
+        "output_sha256": "ed94a799a2a492b89f23f76948e3e7bec7fc22cb9998a81d397f93cd6f2ce5e0",
+        "file": "A020_Skywave_Embrace_Refined.wav",
+        "native_render_lufs": -22.49985084332653
+      }
+    }
+  },
+  {
+    "id": 25,
+    "name": "Azure Foundation",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.5000045142615619,
+        "sample_rate": 48000,
+        "input_sha256": "677b4616f826f4a440d4f2e8058047e6d2cc3f9cefc8f2092e41a8fddaabeb69",
+        "output_sha256": "4dd4d0e1073d793012a90cb99200caa2cc4d5271bd9c5bb4ffc0c152b79e0f63",
+        "file": "A025_Azure_Foundation_Original.wav",
+        "native_render_lufs": -22.499995485738438
+      },
+      "Refined": {
+        "gain_db": -0.5186634657060729,
+        "sample_rate": 48000,
+        "input_sha256": "9fb518d406041ff09d216b467f14a4b3c503332a117fb21a62631c5eec451319",
+        "output_sha256": "a7948ace462cc68e82692d3eb051adedfea622569eca665a3e20f9a285542116",
+        "file": "A025_Azure_Foundation_Refined.wav",
+        "native_render_lufs": -22.481336534293927
+      }
+    }
+  },
+  {
+    "id": 67,
+    "name": "Ecstatic Spark",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": 1.9189005911115977,
+        "sample_rate": 48000,
+        "input_sha256": "6e40434b0366838e5b6de1a9f87a1cfb65600e49c572b5220171a1e543500b2f",
+        "output_sha256": "445ffe56b640c4fb8555d5faf8046d79dc7c73d62d2f1e12dd9b40698e57cc7d",
+        "file": "A067_Ecstatic_Spark_Original.wav",
+        "native_render_lufs": -24.918900591111598
+      },
+      "Refined": {
+        "gain_db": 1.916564824264885,
+        "sample_rate": 48000,
+        "input_sha256": "b00842f915351accb47f014b5b12d1c5b2d1fe0ed22ed6106a17db986278672e",
+        "output_sha256": "c3e79473a3cc1d946e3c1d1b7ede76b6cfbc260b771a20c255e5fffd123913d5",
+        "file": "A067_Ecstatic_Spark_Refined.wav",
+        "native_render_lufs": -24.916564824264885
+      }
+    }
+  },
+  {
+    "id": 85,
+    "name": "Acid Foundry",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.49999819225951114,
+        "sample_rate": 48000,
+        "input_sha256": "e90800bfc6e92b4a7ccc0387b5de7ffbe8fff231c1271aec4c86bc18a5cc4f5d",
+        "output_sha256": "783fef32482441365ee7edddd7bfcd047c0bdb86d76612a6edf007c0a6060ace",
+        "file": "A085_Acid_Foundry_Original.wav",
+        "native_render_lufs": -22.50000180774049
+      },
+      "Refined": {
+        "gain_db": -0.5466846350080239,
+        "sample_rate": 48000,
+        "input_sha256": "079a3a0d465202c2d95e9fbb45296638e56754c53e5d9eb628fbd4038d9e8cd6",
+        "output_sha256": "88c50a43899109c1761c39d9b0ebc34683a86fcb3bec45a4eacf9119352e8c51",
+        "file": "A085_Acid_Foundry_Refined.wav",
+        "native_render_lufs": -22.453315364991976
+      }
+    }
+  },
+  {
+    "id": 94,
+    "name": "Coastal Strings",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.9999907660928287,
+        "sample_rate": 48000,
+        "input_sha256": "7acb377253d50fe52787c7e76f14ea439d5e8ed2c7af123f5bb8a8abaaca1d1e",
+        "output_sha256": "94468623fbec6e12931096af352ace6d88a35028926128afd0cf7119fc31e8e7",
+        "file": "A094_Coastal_Strings_Original.wav",
+        "native_render_lufs": -22.00000923390717
+      },
+      "Refined": {
+        "gain_db": -1.0021572282640747,
+        "sample_rate": 48000,
+        "input_sha256": "0ed1b734cde25f7d7e4ecdf78d2e4f4eba84f13bf1e759cfdb7cce12452b8277",
+        "output_sha256": "2d95b7cc00a4c7e0b6d16f1ddd601bc572e447f20ebc9269b15317943c0ef279",
+        "file": "A094_Coastal_Strings_Refined.wav",
+        "native_render_lufs": -21.997842771735925
+      }
+    }
+  },
+  {
+    "id": 116,
+    "name": "Cathedral Strike",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.5000018710200429,
+        "sample_rate": 48000,
+        "input_sha256": "cbda20d322780f5d63fdedaedf06c788bf2df3e798a64a160bac36e5b93c9b89",
+        "output_sha256": "683ae07c624f0537e27fe93f1c10e4d948023e835e39f90f99005e1f89b8ebe4",
+        "file": "A116_Cathedral_Strike_Original.wav",
+        "native_render_lufs": -22.499998128979957
+      },
+      "Refined": {
+        "gain_db": -0.4993277545275525,
+        "sample_rate": 48000,
+        "input_sha256": "7ce1d5631b4639ee6749b977e961af239b077a04c8c8de0fd692ce635f4d4058",
+        "output_sha256": "da98d53581af6ef1551bffeb17083b9b677342693bd32dad756aa979d2bf6875",
+        "file": "A116_Cathedral_Strike_Refined.wav",
+        "native_render_lufs": -22.500672245472447
+      }
+    }
+  },
+  {
+    "id": 127,
+    "name": "Catalan Basement",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.4999973492938672,
+        "sample_rate": 48000,
+        "input_sha256": "2da1029afe8db41389651af09d3cab41bb68664e5765e978fd79a4d9c37847ad",
+        "output_sha256": "b950148268d7c2c11fd4af937014a7cf2773d54e4b1369c672ab274f219b3fc7",
+        "file": "A127_Catalan_Basement_Original.wav",
+        "native_render_lufs": -22.500002650706133
+      },
+      "Refined": {
+        "gain_db": -0.4999973492938672,
+        "sample_rate": 48000,
+        "input_sha256": "2da1029afe8db41389651af09d3cab41bb68664e5765e978fd79a4d9c37847ad",
+        "output_sha256": "b950148268d7c2c11fd4af937014a7cf2773d54e4b1369c672ab274f219b3fc7",
+        "file": "A127_Catalan_Basement_Refined.wav",
+        "native_render_lufs": -22.500002650706133
+      }
+    }
+  },
+  {
+    "id": 340,
+    "name": "Veldt Signal",
+    "target_lufs": -23.0,
+    "versions": {
+      "Original": {
+        "gain_db": -0.5000013841662856,
+        "sample_rate": 48000,
+        "input_sha256": "cffb84f34c84e00e22b8d3184889ee08221c2577c0625dcb8e57691a38f62aa9",
+        "output_sha256": "5bb50925c0c64e68199db417c6bfac09128c65984e6ca893137f8721b5bec017",
+        "file": "A340_Veldt_Signal_Original.wav",
+        "native_render_lufs": -22.499998615833714
+      },
+      "Refined": {
+        "gain_db": -0.5000009797569298,
+        "sample_rate": 48000,
+        "input_sha256": "f11a3875a8022f1ddc07f00b56f2961728b8c70a887874dfe11b8885d5c822cb",
+        "output_sha256": "72d6fc2f0a47cc391edd8bf695adda3d9273746ea9caae46e9f44116ff7bf172",
+        "file": "A340_Veldt_Signal_Refined.wav",
+        "native_render_lufs": -22.49999902024307
+      }
+    }
+  }
+]

@@ -3,7 +3,7 @@ Private song/reference mapping is intentionally outside this source tree.
 Usage: python scripts/anthem-bank/build.py RECIPES.json OUTPUT.zip
 """
 from pathlib import Path
-import argparse,copy,gzip,hashlib,json,struct,xml.etree.ElementTree as ET,zipfile
+import argparse,copy,gzip,hashlib,json,struct,tempfile,xml.etree.ElementTree as ET,zipfile
 ROOT=Path(__file__).resolve().parents[2]
 INVENTORY={r['id']:r for r in json.loads(gzip.decompress((ROOT/'docs/precision-performance/Parameter-Inventory.json.gz').read_bytes()))['parameters']}
 BASE=dict(source=0,osc1Enabled=1,osc2Enabled=0,voiceMode=0,manualUnison=1,modernUnison=1,independentWTPos=1,cleanVCO=1,osc1Unison=1,osc2Unison=1,osc1PhaseReset=0,osc2PhaseReset=0,osc1Rand=1,osc2Rand=1,osc1Gain=0,osc2Gain=-12,osc1Blend=.75,osc2Blend=.75,osc1Detune=.12,osc2Detune=.08,osc1Width=.45,osc2Width=.55,ampTimed=1,ampLong=0,attack=.0015,ampHold=0,ampDecay=.35,ampSustain=.8,release=.12,ampVelocity=.25,filterAttack=.001,filterHold=0,filterDecay=.25,filterSustain=0,filterRelease=.1,filterEnvAmount=0,cutoff=12000,res=.12,filterMode=0,characterFilterMode=0,routeA=1,routeB=1,routeSub=0,routeNoise=1,filterInputDrive=0,drive=0,noiseLevel=0,subLevel=0,subEnabled=0,oscMelt=0,analogueUpgrade=1,analogueLabEnabled=1,analogueLabRange=1,analogueCharacter=.06,labWarmth=.12,labMovement=.04,labVariation=.08,stereoFilterUpgrade=1,soundLife=.04,declickEnabled=1,vibratoEnabled=0,lfodepth=0,motionDepth=0,designerLfo1Enabled=0,designerLfo2Enabled=0,designerLfo3Enabled=0,compEnabled=0,compMode=1,delayEnabled=0,reverbEnabled=0,chorusEnabled=0,flangerEnabled=0,phaserEnabled=0,eqEnabled=0,convolverEnabled=0,distEnabled=0,distHQ=1,distHot=1,distInput=0,distMix=.5,distTone=12000,gateEnabled=0,pumpEnabled=0,tranceArpEnabled=0,patternMode=0,outputSafety=1,gain=.65,presetReferenceGain=0,presetTrim=0,levelMatch=1,macro0=0,macro1=0,macro2=0,freeMacro0=0,freeMacro1=0,freeMacro2=0,sampleLoop=0,sampleStart=0,sampleEnd=1,sampleLoopFade=20,sampleStereo=1,sampleFidelity=1,sampleOscEnabled=0,sampleCloudMix=0,sampleSmear=0,sampleGain=0,sampleOctave=0,grainOctave=0,pitchBend=0,pitchEnvAmount=0,pitchUpLimit=2,pitchDownLimit=2,midiBendRange=2)
@@ -45,19 +45,22 @@ def build(rows,out,factory_resources=False,previous_bank=None):
   with zipfile.ZipFile(previous_bank) as source:
    for entry in json.loads(source.read('Bank.json'))['presets']:
     previous[entry['id']]=list(dict.fromkeys([entry['sha256']]+entry.get('previous_sha256s',[])+([entry['previous_sha256']] if entry.get('previous_sha256') else [])))
- with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
-  for index,row in enumerate(rows,1):
-   assert row['name'] not in names;names.add(row['name']);data=patch(row,factory_resources)
-   sample_hash=row.get('factory_map') or (hashlib.sha256(Path(row['sample_state']).read_bytes()).hexdigest() if row.get('sample_state') else None)
-   fingerprint=hashlib.sha256(json.dumps([row['settings'],row['routes'],sample_hash],sort_keys=True).encode()).hexdigest();assert fingerprint not in fingerprints,('Identical authored recipe',row['name']);fingerprints.add(fingerprint)
-   name=f"Presets/{row['category']}/A{index:03d}.sipreset";z.writestr(name,data)
-   manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator='Orbital Trance',tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
-   if f'A{index:03d}' in previous:manifest[-1]['previous_sha256s']=previous[f'A{index:03d}']
-  if factory_resources:
-   order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Instruments','Arps'))}
-   manifest.sort(key=lambda row:order[row['category']])
-  minimum='0.9.10' if any(row.get('sound_quality_revision',0)>0 for row in rows) else '0.9.9' if factory_resources else '0.9.8'
-  z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version=minimum,id='anthem400',name='INFINITY Factory 400',presets=manifest),indent=2)+'\n')
+ with tempfile.TemporaryDirectory(prefix='.infinity-bank-',dir=out.parent) as pending:
+  candidate=Path(pending)/'bank.zip'
+  with zipfile.ZipFile(candidate,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+   for index,row in enumerate(rows,1):
+    assert row['name'] not in names;names.add(row['name']);data=patch(row,factory_resources)
+    sample_hash=row.get('factory_map') or (hashlib.sha256(Path(row['sample_state']).read_bytes()).hexdigest() if row.get('sample_state') else None)
+    fingerprint=hashlib.sha256(json.dumps([row['settings'],row['routes'],sample_hash],sort_keys=True).encode()).hexdigest();assert fingerprint not in fingerprints,('Identical authored recipe',row['name']);fingerprints.add(fingerprint)
+    name=f"Presets/{row['category']}/A{index:03d}.sipreset";z.writestr(name,data)
+    manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator='Orbital Trance',tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
+    if f'A{index:03d}' in previous:manifest[-1]['previous_sha256s']=previous[f'A{index:03d}']
+   if factory_resources:
+    order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Instruments','Arps'))}
+    manifest.sort(key=lambda row:order[row['category']])
+   minimum='0.9.10' if any(row.get('sound_quality_revision',0)>0 for row in rows) else '0.9.9' if factory_resources else '0.9.8'
+   z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version=minimum,id='anthem400',name='INFINITY Factory 400',presets=manifest),indent=2)+'\n')
+  candidate.replace(out)
  print(f'Wrote {len(rows)} distinct authored recipes to {out} ({out.stat().st_size} bytes)')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('output',type=Path);p.add_argument('--factory-resources',action='store_true');p.add_argument('--previous-bank',type=Path);a=p.parse_args();build(json.loads(a.recipes.read_text()),a.output,a.factory_resources,a.previous_bank)

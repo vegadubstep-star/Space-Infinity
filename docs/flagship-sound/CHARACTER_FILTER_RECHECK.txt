@@ -1,0 +1,7 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start 9: SpaceInfinityCharacterFilterCore
+1/1 Test #9: SpaceInfinityCharacterFilterCore ...   Passed    0.27 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.27 sec

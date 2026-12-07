@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-07",
+  "native_version": "0.9.10",
+  "status": "local_validation_passed_windows_pending",
+  "engine_source_commit": "7161316",
+  "engine_file_sha256": {
+    "SampleFidelity.h": "cfda8da6862c5251498b85987188928e061b451c1d06942ecabc8fd20f8c30e6",
+    "AnalogueResponse.h": "d7faaae081f14135a42abfa0c31c55ca37a988b7c78e67ba57bc78f613810b34",
+    "AnalogueCircuit.h": "d9fee4a95e4eabf4a1e46dec50b13a4ba2f2e116155a973f9c9e0f75c70f37b7",
+    "CharacterFilters.h": "7e04c55f1dae70d8eb4c763e8f457e67fa3eea1d1198b4e6bf672759d240ade9",
+    "PluginProcessor.cpp": "58d268c21356e4b3482661591ccb4aa0f0499f70ed7287da86c791f1419f69d8",
+    "PluginProcessor.h": "d2bccb0f80cc82000fa28ecf44a18b4280e7105a8aac6165835c6e308bf2791d"
+  },
+  "host_parameters_preserved": 10541,
+  "core_oversampling": 4,
+  "local_native_regressions": 37,
+  "local_excluded_test": "AnalogueWaveProbe has no Linux executable in this workspace; it is included in the full Windows CI workflow.",
+  "fresh_core_rechecks": 5,
+  "final_character_cache_recheck": "passed",
+  "factory_presets": 400,
+  "factory_render_scenarios": 1824,
+  "factory_native_failures": 0,
+  "factory_similarity_candidates": 0,
+  "gain_adjusted_presets": [
+    6,
+    19,
+    169,
+    201,
+    340
+  ],
+  "differentiated_pad": 340,
+  "long_note_stability_cases": 9,
+  "native_dsp_cases": 445,
+  "legacy_audio_hash_matches": 200,
+  "exact_cache_native_hash_matches": 18,
+  "sanitizers": "SampleFidelityCore passed AddressSanitizer and UndefinedBehaviorSanitizer",
+  "human_listening_approval": "pending",
+  "windows_native_validation": "pending",
+  "windows_daw_validation": "pending",
+  "independent_hardware_comparison": "not performed",
+  "distribution": "No installer or release published; existing 0.9.9 remains available.",
+  "owner_listening_pairs_prepared": 9,
+  "python_regressions": {
+    "atomic_factory_bank_and_history": 2,
+    "factory_edit_import": 2
+  }
+}

@@ -1,5 +1,6 @@
 {
   "status": "passed_native",
+  "native_version": "0.9.10",
   "presets": 400,
   "initial_entries_including_init": 401,
   "categories": {
@@ -11,102 +12,58 @@
     "Stabs": 35,
     "Arps": 15
   },
-  "bank_sha256": "a91f7f85b645b5ce91a0d4f99d195a1ab42651de3f7654c2f9deeb6d240db39c",
+  "bank_sha256": "30832ac508380a50b975114d51095d96e99a4507effd69855687403ff8b67c40",
   "exact_shipping_states_with_native_payload_hashes": 400,
   "shipping_render_scenarios": 1824,
-  "total_development_render_scenarios": 3234,
+  "total_development_render_scenarios": 1852,
   "development_stages": [
     {
-      "stage": "Survey",
+      "stage": "Refined engine candidate",
       "preset_cases": 400,
-      "render_scenarios": 800
+      "render_scenarios": 1824
     },
     {
-      "stage": "Revision",
-      "preset_cases": 118,
-      "render_scenarios": 236
+      "stage": "Four level corrections",
+      "preset_cases": 4,
+      "render_scenarios": 24
     },
     {
-      "stage": "Final-Tone",
-      "preset_cases": 23,
-      "render_scenarios": 46
+      "stage": "Pad differentiation",
+      "preset_cases": 1,
+      "render_scenarios": 2
     },
     {
-      "stage": "Final-0",
-      "preset_cases": 133,
-      "render_scenarios": 610
-    },
-    {
-      "stage": "Final-1",
-      "preset_cases": 133,
-      "render_scenarios": 606
-    },
-    {
-      "stage": "Final-2",
-      "preset_cases": 134,
-      "render_scenarios": 608
-    },
-    {
-      "stage": "Macro-0",
-      "preset_cases": 26,
-      "render_scenarios": 156
-    },
-    {
-      "stage": "Macro-1",
-      "preset_cases": 26,
-      "render_scenarios": 156
-    },
-    {
-      "stage": "Stability",
-      "preset_cases": 8,
-      "render_scenarios": 8
-    },
-    {
-      "stage": "Distinction-Pilot",
-      "preset_cases": 2,
-      "render_scenarios": 4
-    },
-    {
-      "stage": "Distinction-Final",
-      "preset_cases": 2,
-      "render_scenarios": 4
+      "stage": "Pad level confirmation",
+      "preset_cases": 1,
+      "render_scenarios": 2
     }
   ],
   "native_render_failures": 0,
   "spectral_and_envelope_similarity_candidates": 0,
   "similarity_thresholds": {
-    "spectrum_cosine_above": 0.995,
-    "envelope_cosine_above": 0.995
+    "spectral_cosine": 0.995,
+    "envelope_cosine": 0.995
   },
   "exact_audio_duplicates": 0,
   "reference_performance_lufs": {
-    "minimum": -25.99901412331934,
-    "maximum": -20.855630321076607
+    "minimum": -25.99898568345526,
+    "maximum": -20.437489924261204
   },
-  "maximum_pre_safety_peak": 0.890003561973572,
-  "maximum_reconstructed_true_peak_4x": 0.903237640857697,
-  "maximum_reconstructed_true_peak_dbtp": -0.8839594447758929,
+  "maximum_pre_safety_peak": 0.884038925170898,
+  "maximum_reconstructed_true_peak_4x": 0.883260250091553,
+  "maximum_reconstructed_true_peak_dbtp": -1.0782262789408423,
   "continuous_open_sweeps": 256,
-  "maximum_continuous_open_trend_db": 3.784068143754541,
-  "long_repeated_note_cases": 8,
+  "long_repeated_note_cases": 9,
   "long_repeated_note_seconds": 45.5,
-  "lowest_late_to_early_rms_ratio": 0.906729756923984,
-  "human_listening_approval": false,
+  "lowest_late_to_early_rms_ratio": 0.906409683038775,
+  "highest_late_to_early_rms_ratio": 1.109169927644839,
+  "human_listening_approval": "pending owner and independent producer listening",
   "audio_identical_recreation_verified": false,
-  "windows_daw_validation": "Windows build and installer verification in progress",
-  "embedded_installation": "Latest embedded 400-state bank rebuilt; all 400 loaded; repeated startup, replacements, migration and exports passed",
-  "native_regressions": {
-    "Automatic factory installation and preservation": "passed",
-    "Sampler stereo, hybrid, glide and bank concurrency": "passed",
-    "Mapped sample instruments": "passed",
-    "Editable arps": "passed",
-    "4x core processing and sample interpolation": "passed"
-  },
-  "regression_log_sha256": "73ab5497309d22a6d757922e97a219d1e7d33b128b2185b4fa93a4cf3848b2a6",
-  "installer_wrapper": "Updated for 400-bank catalogue and evidence; real Windows installer validation deferred",
-  "cosmetic_pad_renames": 55,
-  "rename_verification": "Only presetDisplayName changed; all sound parameters, source assets and modulation routes match the native-rendered states.",
-  "direct_native_rendered_state_payloads": 345,
-  "native_rendered_sound_states_with_verified_name_change": 55,
-  "factory_browser_and_edit_export": "Six affected native checks passed after aligning core-bank origin/export handling, current IDs and refined knob travel."
+  "windows_daw_validation": "pending; Windows native CI is a separate check",
+  "embedded_installation": "Fresh and repeated startup load all 400; released099 fingerprints update untouched sounds and retain owner sound/metadata edits.",
+  "local_native_regressions": 37,
+  "regression_log_sha256": "196709ae8fb56b38ff0c606ad974c2c3d23aaa394f33be94a61e6847a3cd5a64",
+  "direct_native_rendered_state_payloads": 400,
+  "native_rendered_sound_states_with_verified_name_change": 0,
+  "validation_scope": "All exact final payloads have native evidence. Full-bank tone renders preceded final exact acid-coefficient memoisation; forced-recalculation tests and 18 native performance-scene audio hashes verify unchanged audio after caching. Linux automation and original-state checks do not establish owner DAW/hardware listening approval."
 }

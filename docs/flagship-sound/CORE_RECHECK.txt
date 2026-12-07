@@ -1,0 +1,15 @@
+Test project /workspace/work/native-design/native-vst3/build-linux
+    Start  2: SpaceInfinitySoundRefinementCore
+    Start  6: SpaceInfinitySampleFidelityCore
+1/5 Test  #6: SpaceInfinitySampleFidelityCore ....   Passed    0.03 sec
+    Start  5: SpaceInfinitySampleReadCore
+2/5 Test  #5: SpaceInfinitySampleReadCore ........   Passed    0.03 sec
+    Start 38: SpaceInfinityAnalogueProbe
+3/5 Test #38: SpaceInfinityAnalogueProbe .........   Passed    0.06 sec
+    Start 18: SpaceInfinityExtendedCore
+4/5 Test #18: SpaceInfinityExtendedCore ..........   Passed    0.00 sec
+5/5 Test  #2: SpaceInfinitySoundRefinementCore ...   Passed    0.25 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   0.25 sec

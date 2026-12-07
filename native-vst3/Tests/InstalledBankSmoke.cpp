@@ -17,6 +17,7 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   if(entry.category!=previousCategory){require(blocks.insert(entry.category).second,"Factory sections are scattered or repeated");previousCategory=entry.category;}
   require(entry.key.startsWith("Uuser_anthem400_A")&&directory.getChildFile(entry.file).existsAsFile(),"A factory preset needs manual importing");
   require(p->loadBankPreset(int(index)).wasOk()&&p->selectedPresetKey()==entry.key,"Factory preset recall/key failure");
+  require(p->refinedSoundEnabled(),"New factory sound does not select the refined engine");
   if(p->importedSampleRegions()){++mappedGuitars;require(p->importedSampleRegions()==48,"Factory guitar map incomplete");juce::MemoryBlock portable;p->getStateInformation(portable);auto xml=juce::AudioProcessor::getXmlFromBinary(portable.getData(),int(portable.getSize()));require(xml&&xml->getChildByName("SAMPLE_MAP")&&!xml->hasAttribute("factorySampleMap"),"User export relies on a factory resource reference");}
   if(entry.category=="Arps"){++arps;if(entry.tags.contains("Makina"))++makinaArps;require(p->state.getRawParameterValue("tranceArpCustom")->load()>.5f,"Arp phrase is not editable");}
   if(entry.category=="Bass")require(p->state.getRawParameterValue("tranceArpEnabled")->load()<.5f,"Bass plays an unwanted automatic pattern");

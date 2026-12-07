@@ -11,5 +11,6 @@
   ],
   "order_preserved": true,
   "differences": [],
-  "core_oversampling": 4
+  "core_oversampling": 4,
+  "version": "0.9.10"
 }
