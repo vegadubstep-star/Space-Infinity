@@ -1,0 +1,19 @@
+{
+  "version": "0.9.9",
+  "source_commit": "24d61c8da789ac461e531257727036a4f7f29862",
+  "installer_zip_sha256": "e708f77a901b2d394f122e3725a8f4239601e39e451709d7f3f1ad4dae3ec2f2",
+  "zip_bytes": 68666330,
+  "setup_bytes": 67245132,
+  "presets": 400,
+  "veil_names": 0,
+  "windows_checks": 36,
+  "installer_install_uninstall": "passed",
+  "company_branding": "Orbital Trance",
+  "workflow_run_id": 47730572198,
+  "download_verified": true,
+  "installer_url": "https://github.com/vegadubstep-star/Space-Infinity/releases/download/v0.9.9/SPACE_INFINITY_0.9.9_Windows_x64_Installer.zip",
+  "windows_test_log_sha256": "b86e2bacb59b08d7f18c8312810a4d381bb6a94575f2b3e3b6fbfa7ea4aa1468",
+  "owner_DAW_listening": "pending",
+  "repository_log_sha256": "5f7e4bf18eafbcf7954cb822c3749e84bc866decbd5b4f7ec5b6819ba6c2728d",
+  "repository_log_note": "Readable log normalises Windows line endings; .txt.gz retains the exact packaged log bytes and original SHA-256."
+}
