@@ -1,7 +1,10 @@
 # Sound refinement for 0.9.10
 
 This pass improves existing signal paths rather than adding more synthesis
-features. The public 0.9.9 installer is unchanged; this pass has native validation and awaits owner DAW listening.
+features. The public 0.9.9 installer is unchanged. A branded 0.9.10 test installer has
+passed Windows installation/removal, binary parity and ZIP/content checks;
+[delivery proof](WINDOWS_INSTALLER_DELIVERY.json) records its source and hashes.
+Owner DAW listening remains pending.
 
 - **Sample fidelity:** a fixed 16-tap polyphase reader improves fractional-pitch
   interpolation and suppresses pitched-up aliases. Shared stereo kernels keep

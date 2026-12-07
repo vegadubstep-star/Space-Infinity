@@ -38,12 +38,16 @@
   "windows_native_validation": "passed: 38 tests, waveform probe and 10541-parameter inventory",
   "windows_daw_validation": "pending",
   "independent_hardware_comparison": "not performed",
-  "distribution": "No installer or release published; existing 0.9.9 remains available.",
+  "distribution": "Verified 0.9.10 test installer prepared; no public release published. Owner DAW listening remains pending.",
   "owner_listening_pairs_prepared": 9,
   "python_regressions": {
     "atomic_factory_bank_and_history": 2,
     "factory_edit_import": 2
   },
   "windows_validation_source_commit": "68657746110a69e72c884644b9e0afbd76906183",
-  "windows_workflow_run_id": 47746509070
+  "windows_workflow_run_id": 47746509070,
+  "test_installer_validation": "passed: Windows install/uninstall, VST3 binary parity, installer ZIP and branded content",
+  "test_installer_source_commit": "9fe66475c215cd626b60b966f68245c6d6299921",
+  "test_installer_workflow_run_id": 47787368795,
+  "test_installer_zip_sha256": "f7fb08ad8f8bd9b1860c0d7ec7548d00d4e15cd441ad66ba70cbfa6b46acada0"
 }

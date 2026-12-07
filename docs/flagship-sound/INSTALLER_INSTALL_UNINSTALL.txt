@@ -1,0 +1,10 @@
+2026-12-07T09:15:57.0748112Z 100% tests passed, 0 tests failed out of 38
+2026-12-07T09:16:51.6571191Z 1. Both release files exist.
+2026-12-07T09:16:52.1167680Z 2. The manual archive contains the Windows x64 VST3 module.
+2026-12-07T09:16:52.1245833Z 3. The VST3 manifest identifies the plugin and lists its classes.
+2026-12-07T09:16:58.2940878Z 4. The installer ran successfully.
+2026-12-07T09:16:58.2952566Z 5. The plugin was installed in the standard VST3 directory.
+2026-12-07T09:16:58.5024700Z 6. The installed binary matches the manual VST3 archive byte for byte.
+2026-12-07T09:16:59.1553119Z 7. The uninstaller removed the installed VST3.
+2026-12-07T09:17:03.0955169Z Verified SPACE_INFINITY_0.9.10_Windows_x64_Installer.zip: f7fb08ad8f8bd9b1860c0d7ec7548d00d4e15cd441ad66ba70cbfa6b46acada0
+2026-12-07T09:17:03.4918636Z Factory 400 installer wrapper: native Windows checks, 400 measured states, host compatibility, embedded-library catalogue and notices passed

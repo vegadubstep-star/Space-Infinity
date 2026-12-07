@@ -135,5 +135,14 @@
     "release_published": false,
     "owner_daw_validation": "pending",
     "human_listening_approval": "pending"
+  },
+  "windows_test_installer_validation": {
+    "status": "passed",
+    "source_commit": "9fe66475c215cd626b60b966f68245c6d6299921",
+    "workflow_run_id": 47787368795,
+    "installer_install_uninstall": "passed",
+    "native_regressions": 38,
+    "release_published": false,
+    "details": "../flagship-sound/WINDOWS_INSTALLER_DELIVERY.json"
   }
 }
