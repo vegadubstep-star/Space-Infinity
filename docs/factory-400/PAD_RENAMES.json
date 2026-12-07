@@ -1,0 +1,280 @@
+{
+  "reason": "Owner requested removal of repetitive Veil suffix; sound settings and routes preserved.",
+  "presets": [
+    {
+      "id": "A037",
+      "before": "Tearwave Veil",
+      "after": "Tearwave"
+    },
+    {
+      "id": "A291",
+      "before": "Aurora Flight Veil",
+      "after": "Aurora Flight"
+    },
+    {
+      "id": "A292",
+      "before": "Northern Palace Veil",
+      "after": "Northern Palace"
+    },
+    {
+      "id": "A293",
+      "before": "Luminous Joy Veil",
+      "after": "Luminous Joy"
+    },
+    {
+      "id": "A294",
+      "before": "Angel Current Veil",
+      "after": "Angel Current"
+    },
+    {
+      "id": "A295",
+      "before": "Life Sequence Veil",
+      "after": "Life Sequence"
+    },
+    {
+      "id": "A296",
+      "before": "Silver Filament Veil",
+      "after": "Silver Filament"
+    },
+    {
+      "id": "A297",
+      "before": "Anthem Voltage Veil",
+      "after": "Anthem Voltage"
+    },
+    {
+      "id": "A298",
+      "before": "Beautiful Circuit Veil",
+      "after": "Beautiful Circuit"
+    },
+    {
+      "id": "A299",
+      "before": "Floating Lines Veil",
+      "after": "Floating Lines"
+    },
+    {
+      "id": "A300",
+      "before": "Midnight Deadline Veil",
+      "after": "Midnight Deadline"
+    },
+    {
+      "id": "A301",
+      "before": "Forward Vision Veil",
+      "after": "Forward Vision"
+    },
+    {
+      "id": "A302",
+      "before": "Runway Glow Veil",
+      "after": "Runway Glow"
+    },
+    {
+      "id": "A303",
+      "before": "Resurgent Orbit Veil",
+      "after": "Resurgent Orbit"
+    },
+    {
+      "id": "A304",
+      "before": "Island Avatar Veil",
+      "after": "Island Avatar"
+    },
+    {
+      "id": "A305",
+      "before": "Beauty Arc Veil",
+      "after": "Beauty Arc"
+    },
+    {
+      "id": "A306",
+      "before": "Seventh City Veil",
+      "after": "Seventh City"
+    },
+    {
+      "id": "A307",
+      "before": "Offshore Glass Veil",
+      "after": "Offshore Glass"
+    },
+    {
+      "id": "A308",
+      "before": "Sunlit Shore Veil",
+      "after": "Sunlit Shore"
+    },
+    {
+      "id": "A309",
+      "before": "June Ember Veil",
+      "after": "June Ember"
+    },
+    {
+      "id": "A310",
+      "before": "Mercury Halo Veil",
+      "after": "Mercury Halo"
+    },
+    {
+      "id": "A311",
+      "before": "Expansion Chamber Veil",
+      "after": "Expansion Chamber"
+    },
+    {
+      "id": "A312",
+      "before": "Bell Funk Circuit Veil",
+      "after": "Bell Funk Circuit"
+    },
+    {
+      "id": "A313",
+      "before": "Stellar Echo Veil",
+      "after": "Stellar Echo"
+    },
+    {
+      "id": "A314",
+      "before": "Amber Island Veil",
+      "after": "Amber Island"
+    },
+    {
+      "id": "A315",
+      "before": "Amber Theme Veil",
+      "after": "Amber Theme"
+    },
+    {
+      "id": "A316",
+      "before": "Silent Beauty Veil",
+      "after": "Silent Beauty"
+    },
+    {
+      "id": "A317",
+      "before": "Reality Gate Veil",
+      "after": "Reality Gate"
+    },
+    {
+      "id": "A318",
+      "before": "Oceanic Love Veil",
+      "after": "Oceanic Love"
+    },
+    {
+      "id": "A319",
+      "before": "Quench the Night Veil",
+      "after": "Quench the Night"
+    },
+    {
+      "id": "A320",
+      "before": "Mystic Terrain Veil",
+      "after": "Mystic Terrain"
+    },
+    {
+      "id": "A321",
+      "before": "Shortlife Glow Veil",
+      "after": "Shortlife Glow"
+    },
+    {
+      "id": "A322",
+      "before": "Silver Freedom Veil",
+      "after": "Silver Freedom"
+    },
+    {
+      "id": "A323",
+      "before": "Forever Ivory Veil",
+      "after": "Forever Ivory"
+    },
+    {
+      "id": "A324",
+      "before": "Rhythmic Light Veil",
+      "after": "Rhythmic Light"
+    },
+    {
+      "id": "A325",
+      "before": "Dreamer Ivory Veil",
+      "after": "Dreamer Ivory"
+    },
+    {
+      "id": "A326",
+      "before": "Setfire Keys Veil",
+      "after": "Setfire Atmosphere"
+    },
+    {
+      "id": "A327",
+      "before": "Rave Momentum Veil",
+      "after": "Rave Momentum"
+    },
+    {
+      "id": "A328",
+      "before": "Hyper Engine Veil",
+      "after": "Hyper Engine"
+    },
+    {
+      "id": "A329",
+      "before": "Neverland Pulse Veil",
+      "after": "Neverland Pulse"
+    },
+    {
+      "id": "A330",
+      "before": "Sweet Glass Veil",
+      "after": "Sweet Glass"
+    },
+    {
+      "id": "A331",
+      "before": "Oceanic Ivory Veil",
+      "after": "Oceanic Ivory"
+    },
+    {
+      "id": "A332",
+      "before": "Temple Sequence Veil",
+      "after": "Temple Sequence"
+    },
+    {
+      "id": "A333",
+      "before": "Coastal Motion Veil",
+      "after": "Coastal Motion"
+    },
+    {
+      "id": "A334",
+      "before": "Holding Glass Veil",
+      "after": "Holding Glass"
+    },
+    {
+      "id": "A335",
+      "before": "Oneiric Keys Veil",
+      "after": "Oneiric Atmosphere"
+    },
+    {
+      "id": "A336",
+      "before": "Flash Dream Veil",
+      "after": "Flash Dream"
+    },
+    {
+      "id": "A337",
+      "before": "Strobelight Veil",
+      "after": "Strobelight"
+    },
+    {
+      "id": "A338",
+      "before": "Berlin Fax Veil",
+      "after": "Berlin Fax"
+    },
+    {
+      "id": "A339",
+      "before": "Memory Glow Veil",
+      "after": "Memory Glow"
+    },
+    {
+      "id": "A340",
+      "before": "Veldt Signal Veil",
+      "after": "Veldt Signal"
+    },
+    {
+      "id": "A341",
+      "before": "Niton Glass Veil",
+      "after": "Niton Glass"
+    },
+    {
+      "id": "A342",
+      "before": "Brotherhood Keys Veil",
+      "after": "Brotherhood Keys"
+    },
+    {
+      "id": "A343",
+      "before": "Emerald Eyes Veil",
+      "after": "Emerald Eyes"
+    },
+    {
+      "id": "A344",
+      "before": "Elysian Voltage Veil",
+      "after": "Elysian Voltage"
+    }
+  ]
+}

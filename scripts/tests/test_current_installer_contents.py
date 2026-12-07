@@ -94,10 +94,13 @@ def verify_factory400(archive,version,prefix,folder):
         assert len(rows)==400 and {r['id'] for r in rows}==set(range(1,401))
         assert all(r['passed'] and not r['failures'] and re.fullmatch('[0-9a-f]{64}',r['metrics']['native_input_sha256']) for r in rows)
         manifest={int(p['id'][1:]):p for p in catalog['presets']};assert len(manifest)==400
-        assert all(r['name']==manifest[r['id']]['name'] and r['metrics']['native_input_sha256']==manifest[r['id']]['sha256'] for r in rows)
+        assert all(r['name']==manifest[r['id']]['name'] and r['metrics'].get('shipping_payload_sha256',r['metrics']['native_input_sha256'])==manifest[r['id']]['sha256'] for r in rows)
         assert sum(isinstance(v,dict) and 'peak' in v for r in rows for v in r['metrics'].values())==audit['shipping_render_scenarios']
         provenance=doc('NYLON_GUITAR_PROVENANCE.json')
         assert provenance['license']=='CC0-1.0' and len(provenance['files'])==48
+        branding=doc('audit/INSTALLER_BRANDING.json')
+        assert branding['brand']=='SPACE INFINITY / Orbital Trance'
+        assert {'WizardSidebar.bmp','WizardHeader.bmp','InfinitySetup.ico'}==set(branding['files'])
         for name in ('Barlow-OFL.txt','BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt'):
             assert 'SIL OPEN FONT LICENSE' in read(name).decode()
         assert 'PRIVATE_REFERENCES' not in '\n'.join(z.namelist())

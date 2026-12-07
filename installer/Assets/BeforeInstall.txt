@@ -1,0 +1,27 @@
+SPACE INFINITY
+Orbital Trance
+
+READY FOR YOUR NEXT TRACK
+
+This installer adds the Windows x64 VST3 instrument to the standard shared
+VST3 folder. Your DAW may need a plug-in rescan afterwards.
+
+BEFORE YOU BEGIN
+
+Close FL Studio and any other audio applications so the plug-in can update.
+The installer requires administrator access to the shared VST3 folder.
+
+YOUR FACTORY LIBRARY
+
+400 presets are included inside the instrument: Bass, Leads, Plucks, Pads,
+Stabs, Instruments and Arps. Open the preset browser after loading the synth.
+There is no separate bank or sample-folder import step.
+
+YOUR OWN SOUNDS
+
+Saved presets, edited factory replacements and project states are retained.
+Keep your personal preset backups when moving to another computer.
+
+AFTER INSTALLATION
+
+Open your DAW, rescan VST3 plug-ins, then select SPACE INFINITY.

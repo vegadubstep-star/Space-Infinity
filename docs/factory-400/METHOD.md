@@ -10,6 +10,14 @@ includes the SHA-256 of the exact tested preset payload. `VALIDATION.json`
 records the final bank hash, scenario counts and measured bounds. The merge
 script rejects any shipping state changed after its native render.
 
+The owner subsequently requested removal of “Veil” from 55 pad names.
+`PAD_RENAMES.json` records these cosmetic edits. The merge script compares
+both complete XML states and permits only `presetDisplayName` to differ.
+For these rows, `native_input_sha256` remains the actual rendered state hash;
+`shipping_payload_sha256` identifies the renamed state. Every sound setting,
+sample reference and modulation route remains identical. Windows bank recall
+tests also load all 400 final names.
+
 The auditor renders at 48 kHz with 256/257-sample blocks. Normal performances
 include repeated notes and a longer hold; pads get a longer held note. Bass
 and OPEN patches also receive fixed macro endpoints and a continuous OPEN

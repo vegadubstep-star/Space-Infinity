@@ -11,7 +11,7 @@
     "Stabs": 35,
     "Arps": 15
   },
-  "bank_sha256": "3a832ffd11e68e09de02b1c2ed8781d25191dc1c9f09639e83b566d836f62ec2",
+  "bank_sha256": "a91f7f85b645b5ce91a0d4f99d195a1ab42651de3f7654c2f9deeb6d240db39c",
   "exact_shipping_states_with_native_payload_hashes": 400,
   "shipping_render_scenarios": 1824,
   "total_development_render_scenarios": 3234,
@@ -93,7 +93,7 @@
   "lowest_late_to_early_rms_ratio": 0.906729756923984,
   "human_listening_approval": false,
   "audio_identical_recreation_verified": false,
-  "windows_daw_validation": "Pending owner test; no installer packaged or published",
+  "windows_daw_validation": "Windows build and installer verification in progress",
   "embedded_installation": "Latest embedded 400-state bank rebuilt; all 400 loaded; repeated startup, replacements, migration and exports passed",
   "native_regressions": {
     "Automatic factory installation and preservation": "passed",
@@ -103,5 +103,9 @@
     "4x core processing and sample interpolation": "passed"
   },
   "regression_log_sha256": "73ab5497309d22a6d757922e97a219d1e7d33b128b2185b4fa93a4cf3848b2a6",
-  "installer_wrapper": "Updated for 400-bank catalogue and evidence; real Windows installer validation deferred"
+  "installer_wrapper": "Updated for 400-bank catalogue and evidence; real Windows installer validation deferred",
+  "cosmetic_pad_renames": 55,
+  "rename_verification": "Only presetDisplayName changed; all sound parameters, source assets and modulation routes match the native-rendered states.",
+  "direct_native_rendered_state_payloads": 345,
+  "native_rendered_sound_states_with_verified_name_change": 55
 }

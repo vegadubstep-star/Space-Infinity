@@ -1,0 +1,29 @@
+{
+  "brand": "SPACE INFINITY / Orbital Trance",
+  "source_artwork": [
+    "native-vst3/Assets/InfinityMetalBadge.png",
+    "native-vst3/Assets/OrbitalTranceBrand.png"
+  ],
+  "files": {
+    "WizardSidebar.bmp": "5f03c8b4739e71af086efb351555100a8674a18cd6575980275de54783fd140b",
+    "WizardHeader.bmp": "11126804b0b0bb8d6d1917a16ce77679629a79e82c0ed737fb2437bbd283c959",
+    "InfinitySetup.ico": "654e7be095399f04b2cb0305c53c89d0c37ac5d4f964907d68d9f50231bcd242"
+  },
+  "sidebar": [
+    328,
+    628
+  ],
+  "header": [
+    110,
+    110
+  ],
+  "icon_sizes": [
+    16,
+    24,
+    32,
+    48,
+    64,
+    128,
+    256
+  ]
+}

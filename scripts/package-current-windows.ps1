@@ -42,10 +42,12 @@ foreach ($name in @('METHOD.md','METER_VALIDATION.json','PARAMETER_COMPATIBILITY
 }
 Copy-Item "$root/native-vst3/Presets/Factory400/Catalogue.json" "$ReleaseDir/audit/INSTALLED_CATALOGUE.json"
 $files += 'audit/INSTALLED_CATALOGUE.json'
-foreach ($name in @('METHOD.md','VALIDATION.json','PARAMETER_COMPATIBILITY.json','NATIVE_RENDER_AUDIT.json.gz','STABILITY_AUDIT.json.gz','NATIVE_REGRESSIONS.txt')) {
+foreach ($name in @('METHOD.md','VALIDATION.json','PARAMETER_COMPATIBILITY.json','NATIVE_RENDER_AUDIT.json.gz','STABILITY_AUDIT.json.gz','NATIVE_REGRESSIONS.txt','PAD_RENAMES.json')) {
     Copy-Item "$root/docs/factory-400/$name" "$ReleaseDir/audit/FACTORY_400_$name"
     $files += "audit/FACTORY_400_$name"
 }
+Copy-Item "$root/installer/Assets/BRANDING.json" "$ReleaseDir/audit/INSTALLER_BRANDING.json"
+$files += 'audit/INSTALLER_BRANDING.json'
 $smoke = "$root/native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe"
 & $smoke --parameter-inventory "$ReleaseDir/audit/NATIVE_PARAMETER_INVENTORY.json"
 if ($LASTEXITCODE -ne 0) { throw 'Native parameter inventory export failed.' }

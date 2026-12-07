@@ -16,3 +16,9 @@ are retained.
 Old untouched factory banks remain retired. Your edited sounds and saved
 projects are preserved. Private recording-reference notes are supplied
 separately to the owner and are excluded from the public library.
+
+The Windows installer now uses Infinity / Orbital Trance branding, custom
+cyan-and-charcoal artwork and a matching Windows icon. Installation and finish
+pages explain DAW rescanning and automatic factory-library availability.
+The repetitive Veil suffix has been removed from 55 pad names; their sounds
+and stable preset IDs remain unchanged.

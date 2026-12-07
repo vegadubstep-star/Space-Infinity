@@ -5,7 +5,7 @@ $manifest=Get-Content "$release/DELIVERY_MANIFEST.json" -Raw | ConvertFrom-Json
 $version=$manifest.version; $tag="v$version"; $repo=$env:GITHUB_REPOSITORY
 if (-not $repo -or -not $env:GITHUB_SHA -or -not $env:GH_TOKEN) { throw 'Missing workflow publishing context.' }
 if ($manifest.source_commit -ne $env:GITHUB_SHA) { throw 'Delivery manifest is for a different source revision.' }
-$names=@("SPACE_INFINITY_${version}_Windows_x64_Installer.zip","SPACE_INFINITY_${version}_Windows_x64_Installer.zip.sha256","SPACE_INFINITY_${version}_Windows_x64_Setup.exe","SPACE_INFINITY_${version}_Windows_x64_VST3.zip",'SHA256SUMS.txt','UPDATE_095.md','DELIVERY_MANIFEST.json')
+$names=@("SPACE_INFINITY_${version}_Windows_x64_Installer.zip","SPACE_INFINITY_${version}_Windows_x64_Installer.zip.sha256","SPACE_INFINITY_${version}_Windows_x64_Setup.exe","SPACE_INFINITY_${version}_Windows_x64_VST3.zip",'SHA256SUMS.txt',"UPDATE_$($version.Replace('.', '')).md",'DELIVERY_MANIFEST.json')
 $paths=@($names | ForEach-Object { Join-Path $release $_ })
 foreach ($path in $paths) { if (-not (Test-Path $path -PathType Leaf)) { throw "Missing verified asset: $path" } }
 & gh release view $tag --repo $repo --json tagName 2>$null | Out-Null
