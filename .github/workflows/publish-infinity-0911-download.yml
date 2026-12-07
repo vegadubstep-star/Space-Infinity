@@ -1,0 +1,68 @@
+name: Publish verified Infinity 0.9.11 download
+on:
+  push:
+    branches: [codex/installer-download-0911]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish-download:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the verified Windows package
+        uses: actions/download-artifact@v4
+        with:
+          name: Space-Infinity-Windows-x64
+          run-id: 47806161772
+          github-token: ${{ github.token }}
+          path: release
+      - name: Verify the installer and Windows evidence
+        id: verified
+        shell: python
+        run: |
+          import hashlib, json, os, re, zipfile
+          from pathlib import Path
+          name = 'SPACE_INFINITY_0.9.11_Windows_x64_Installer.zip'
+          files = list(Path('release').rglob(name))
+          assert len(files) == 1
+          archive = files[0]
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert digest == '933c2e17d0eaab80ade0eab5644dcd6f4d410fc42df731ad7daeb4eef089c583'
+          assert archive.stat().st_size == 69008474
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              prefix = 'SPACE_INFINITY_0.9.11_Windows_x64/'
+              manifest = json.loads(z.read(prefix + 'DELIVERY_MANIFEST.json').decode('utf-8-sig'))
+              assert manifest['version'] == '0.9.11'
+              assert manifest['source_commit'] == '4b199e83a81cc0e8f277187e874d2ecbef1d4c18'
+              assert manifest['active_presets'] == 400
+              tests = z.read(prefix + 'audit/WINDOWS_NATIVE_TESTS.txt')
+              assert re.search(rb'100% tests passed, 0 tests failed out of 39\b', tests)
+              setup = z.read(prefix + 'SPACE_INFINITY_0.9.11_Windows_x64_Setup.exe')
+              assert hashlib.sha256(setup).hexdigest() == '4cb9e0a1e97788f8e94f60743148a33544b0d0dccdc213f84e4b436132135d58'
+              evidence = json.loads(z.read(prefix + 'audit/FACTORY_400_VALIDATION.json').decode('utf-8-sig'))
+              assert evidence['windows_validation']['installer_install_uninstall'] == 'passed'
+          checksum = archive.with_name(name + '.sha256')
+          checksum.write_text(digest + '  ' + name + '\n')
+          Path('DOWNLOAD_NOTES.md').write_text('SPACE INFINITY 0.9.11 Windows x64 VST3 test build.\n\nIncludes all 400 factory sounds and the updated modular FX rack and displays.\n\n39 Windows checks and installer install/uninstall verification passed. This is the verified build from run 47806161772, source 4b199e83a81cc0e8f277187e874d2ecbef1d4c18.\n\nClose FL Studio, extract the ZIP completely, then run Setup.exe inside.\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('archive=' + str(archive.resolve()) + '\n')
+              f.write('checksum=' + str(checksum.resolve()) + '\n')
+      - name: Publish installer download as a test release
+        env:
+          INSTALLER_ZIP: ${{ steps.verified.outputs.archive }}
+          INSTALLER_SHA: ${{ steps.verified.outputs.checksum }}
+        run: |
+          set -euo pipefail
+          source_sha=4b199e83a81cc0e8f277187e874d2ecbef1d4c18
+          if tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/v0.9.11" --jq .sha 2>/dev/null); then
+            test "$tag_sha" = "$source_sha"
+          fi
+          if ! gh release view v0.9.11 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create v0.9.11 --repo "$GITHUB_REPOSITORY" --target "$source_sha" --title 'SPACE INFINITY 0.9.11 — Windows test build' --notes-file DOWNLOAD_NOTES.md --draft --prerelease --latest=false
+          fi
+          gh release upload v0.9.11 "$INSTALLER_ZIP" "$INSTALLER_SHA" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit v0.9.11 --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
