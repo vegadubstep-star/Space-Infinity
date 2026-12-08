@@ -242,7 +242,9 @@ private:
         if(const auto* rows=retirements.getArray())for(const auto& row:*rows)if(row["key"].toString()==e.key&&row["name"].toString()==e.name){
             if(e.factory>0)return e.file.isEmpty();
             const auto file=directory.getChildFile(e.file);if(!file.existsAsFile())return false;const auto hash=juce::SHA256(file).toHexString();if(hash==row["sha256"].toString())return true;
-            if(const auto* history=row["sha256s"].getArray())for(const auto& value:*history)if(value.toString()==hash)return true;return false;
+            if(const auto* history=row["sha256s"].getArray())for(const auto& value:*history)if(value.toString()==hash)return true;
+            // The same stable key/name can occur in several released banks.
+            // A different version's fingerprint is not evidence of a user edit.
         }return false;
     }
     void applyCuration(){bank.erase(std::remove_if(bank.begin(),bank.end(),[this](const Entry& e){return isRetired(e);}),bank.end());}

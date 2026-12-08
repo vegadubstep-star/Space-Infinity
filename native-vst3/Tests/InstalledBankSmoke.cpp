@@ -33,12 +33,18 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   need(old->replaceBankPreset(old->presetBank().indexForKey(edit)).wasOk(),"Cannot save old local replacement");
   need(old->presetBank().updateDetails(old->presetBank().indexForKey(rename),"Owner title","Owner","Personal").wasOk(),"Cannot retain metadata edit");
   juce::MemoryBlock project;old->getStateInformation(project);const auto originalFile=folder.getChildFile("user_anthem400_A001.sipreset");const auto beforeHash=juce::SHA256(originalFile).toHexString();old.reset();
+  // This helper uses today's processor to author the old owner's edits. Mark
+  // its library as a prior release before simulating the first 0.9.14 startup;
+  // a current marker intentionally protects deliberate later bank imports.
+  need(folder.getChildFile("factory_retirement.sha256").replaceWithText("prior-release-"+juce::String(fixture)),"Cannot stage prior release marker");
   auto updated=std::make_unique<SpaceInfinityProcessor>(folder,true);auto& b=updated->presetBank();need(updated->bundledPresetError.isEmpty(),"Migration failed");
   need(b.entries().size()==63&&b.indexForKey(remove)<0&&b.indexForKey(edit)>=0&&b.indexForKey(rename)>=0,"Old bank retirement removed an edit or retained untouched sounds");
   need(juce::SHA256(originalFile).toHexString()==beforeHash,"Migration modified the owner's original file");need(updated->loadBankPreset(b.indexForKey(edit)).wasOk()&&std::abs(updated->state.getRawParameterValue("cutoff")->load()-432)<.01,"Local sound edit lost");
   need(b.entries()[size_t(b.indexForKey(rename))].name=="Owner title","Owner rename lost");
   updated->setStateInformation(project.getData(),int(project.getSize()));need(std::abs(updated->state.getRawParameterValue("cutoff")->load()-432)<.01,"Old project snapshot does not recall");
   need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==63&&b.restoreFactory().wasOk()&&b.entries().size()==63,"Migration or restore is not idempotent");
+  int deliberate=0;need(b.importBank(root.getSiblingFile("Tests").getChildFile("fixtures").getChildFile(fixture),deliberate).wasOk()&&deliberate==398,"Cannot deliberately restore a retired bank");
+  need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==461,"Startup removes a deliberate post-upgrade bank import");
  }
  std::cout<<"Factory 60: all shipping payloads, five multi-zone pianos, category grouping, fresh startup, personal presets, three released-library migrations, local replacements, owner names and project snapshots passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Factory 60: "<<e.what()<<'\n';return 94;}}
