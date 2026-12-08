@@ -1,15 +1,16 @@
 """Calibrate post-FX gain from exact native max/range and macro measurements."""
 from pathlib import Path
 import argparse,hashlib,json,math,zipfile
-ROOT=Path(__file__).resolve().parents[2];p=argparse.ArgumentParser();p.add_argument('audit',type=Path);p.add_argument('--target',type=float,default=.89);a=p.parse_args()
+ROOT=Path(__file__).resolve().parents[2];p=argparse.ArgumentParser();p.add_argument('audit',type=Path);p.add_argument('--target',type=float,default=.89);p.add_argument('--ids',nargs='+',type=int);a=p.parse_args()
 out=ROOT/'native-vst3/Presets/Factory60';recipes=out/'Recipes.json';rows=json.loads(recipes.read_text());bank=out/'Infinity_Factory_60.zip'
 inputs=json.loads((a.audit/'INPUTS.json').read_text());assert inputs['bank_sha256']==hashlib.sha256(bank.read_bytes()).hexdigest()
 assert inputs['resources_sha256']==hashlib.sha256((ROOT/'native-vst3/Samples/Mapped/Infinity_Reference_Pack60.zip').read_bytes()).hexdigest()
 with zipfile.ZipFile(bank) as z:manifest={int(r['id'][1:]):r for r in json.loads(z.read('Bank.json'))['presets']}
 checks={g:{r['id']:r for r in json.loads((a.audit/(g+'.json')).read_text())} for g in ('max','controls-max')}
-assert all(set(checks[g])==set(range(1,61)) for g in checks)
+selected=set(a.ids or range(1,61));assert all(set(checks[g])==selected for g in checks)
 changes=[]
 for i,row in enumerate(rows,1):
+ if i not in selected:continue
  scenes=[]
  for group in checks:
   record=checks[group][i];assert record['metrics']['native_input_sha256']==manifest[i]['sha256'];assert record['name']==row['name']
@@ -21,4 +22,4 @@ for i,row in enumerate(rows,1):
  changes.append(dict(id=i,name=row['name'],limiting_scene=name,measured_peak=worst,shift_db=shift,before=before,after=dict(reference=reference,gain=gain,trim=trim),measured_scenes=len(scenes)))
 (a.audit/'PRECALIBRATION_RECIPES.json').write_bytes(recipes.read_bytes());recipes.write_text(json.dumps(rows,indent=2)+'\n')
 (a.audit/'CALIBRATION.json').write_text(json.dumps(dict(target=a.target,input_bank_sha256=inputs['bank_sha256'],changes=changes),indent=2)+'\n')
-print('Calibrated 60 post-FX gains; native shipping rerender still required.')
+print('Calibrated',len(selected),'post-FX gains; native shipping rerender still required.')

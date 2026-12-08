@@ -110,7 +110,7 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    auto normalAudio=render(*p,48000,256,pad?5.:4.2,{root},pad?3.8:.24,{},events);auto normal=metrics(normalAudio);normal.getDynamicObject()->setProperty("first_hit_rms",rms(normalAudio,.02,.22));normal.getDynamicObject()->setProperty("fourth_hit_rms",rms(normalAudio,1.67,1.87));
    auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("normal",normal);data->setProperty("source",get(*p,"source"));data->setProperty("sample_start",get(*p,"sampleStart"));data->setProperty("reference_gain_db",get(*p,"presetReferenceGain"));auto errors=safety(normal);
    data->setProperty("reference_velocity",maximumVelocity?127:referenceVelocity);
-   if(group!="collection-survey"&&group!="collection-max"&&(p->state.state.getProperty("macroLabel0").toString()=="OPEN"||bass)){
+   if(group!="collection-survey"&&(p->state.state.getProperty("macroLabel0").toString()=="OPEN"||bass)){
     for(float open:{0.f,.5f,1.f}){restore();put(*p,"freeMacro0",open);const auto m=metrics(render(*p,48000,256,pad?3.8:2.2,{root},pad?3.2:1.7));data->setProperty("open_"+juce::String(int(open*100)),m);for(const auto& error:safety(m))errors.add("OPEN "+juce::String(open)+": "+error);}
     restore();auto sweep=metrics(render(*p,48000,257,3.2,{root},2.7,[&](double time){put(*p,"freeMacro0",float(juce::jlimit(0.,1.,time/2.5)));}));data->setProperty("sweep",sweep);for(const auto& error:safety(sweep))errors.add("Sweep: "+error);
    }
@@ -118,6 +118,10 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    if(group=="collection-max")for(int key:{36,48,60,72,84})for(int extreme:{0,1}){
     if(key==60&&extreme==1)continue;restore();if(extreme)for(int m=0;m<3;++m){put(*p,"freeMacro"+juce::String(m),1);put(*p,"macro"+juce::String(m),1);}
     const auto range=metrics(render(*p,48000,256,2.2,{key,key+3,key+7,key+12},1.6));const auto label="key"+juce::String(key)+(extreme?"_max":"_normal");data->setProperty(label,range);for(const auto& error:safety(range))errors.add(label+": "+error);
+   }
+   if(group=="collection-max"&&entry.category=="Piano & Keys")for(int knob=0;knob<6;++knob){
+    restore();const auto parameter=knob<3?"freeMacro"+juce::String(knob):"macro"+juce::String(knob-3);put(*p,parameter,1);
+    const auto m=metrics(render(*p,48000,256,2.2,{root,root+3,root+7,root+12},1.6));const auto label="velocity127_"+parameter;data->setProperty(label,m);for(const auto& error:safety(m))errors.add(label+": "+error);
    }
    report.add(id,"authored collection",entry.name,juce::var(data),errors);if(argc>6&&juce::String(argv[6])=="preview")wav(out.getChildFile("Audition_"+juce::String(id)+".wav"),normalAudio);
   }

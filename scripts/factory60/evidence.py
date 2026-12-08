@@ -35,6 +35,10 @@ for group, rows in groups.items():
             assert all(r['metrics'][k]['audible_change'] for k in ('freeMacro0', 'freeMacro1', 'freeMacro2', 'macro0', 'macro1', 'macro2'))
         else:
             assert all('key'+str(k)+'_normal' in r['metrics'] for k in (36,48,60,72,84))
+            if expected[r['id']]['category'] in ('Leads','Stabs'):
+                assert all(k in r['metrics'] for k in ('open_0','open_50','open_100','sweep'))
+            if expected[r['id']]['category']=='Piano & Keys':
+                assert all('velocity127_'+k in r['metrics'] for k in ('freeMacro0','freeMacro1','freeMacro2','macro0','macro1','macro2'))
         for label, m in r['metrics'].items():
             if not isinstance(m, dict) or 'peak' not in m:
                 continue
@@ -52,7 +56,7 @@ write('BALANCE_PHASE.json', dict(input=inputs, scenes=len(scenes), unresolved_fl
     minimum_mono_loss_db=min(m['mono_loss_db'] for _,m in scenes),
     minimum_low_band_correlation=min(m['low_band_correlation'] for _,m in scenes),
     scene_results=[s for s,_ in scenes],
-    scope='Repeated single notes, four-note chords in five registers, all-six macro extremes, individual endpoints. Stereo effects may intentionally decorrelate highs; these are screening limits, not a guarantee for all possible performances.'))
+    scope='Repeated single notes, four-note chords in five registers, all-six macro extremes, individual endpoints, Open midpoint/sweeps and full-velocity individual piano macros. Stereo effects may intentionally decorrelate highs; these are screening limits, not a guarantee for all possible performances.'))
 
 # Core measurements deliberately override all output calibration and ambience.
 # Keep their separate input identity rather than relabelling an earlier bank.
@@ -120,5 +124,5 @@ write('VALIDATION.json',dict(version='0.9.14',status='local_passed',presets=60,i
     maximum_pre_safety_peak=max(m['pre_safety_peak'] for _,m in scenes),
     maximum_reconstructed_true_peak_4x=max(m['true_peak_4x'] for _,m in scenes),
     calibration_target=.89,windows_validation=dict(status='pending'),
-    scope='Measured shipping payloads at velocity127, repeated notes, sustained chords, five registers, all-macro extremes; individual piano touch at velocity100. No claim of unlimited polyphony or every possible user modification. Windows native/installer evidence is appended by the release job. Owner FL Studio audition remains pending.'))
+    scope='Measured shipping payloads at velocity127, repeated notes, sustained chords, five registers, all-macro extremes, Open midpoint/sweeps and full-velocity individual piano macros; individual piano touch audibility at velocity100. No claim of unlimited polyphony or every possible user modification. Windows native/installer evidence is appended by the release job. Owner FL Studio audition remains pending.'))
 print('Shipping evidence passed:',len(scenes),'audio scenes, 360 macro endpoints, 180 core views, 10555 parameter definitions.')
