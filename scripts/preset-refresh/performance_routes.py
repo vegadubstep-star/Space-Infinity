@@ -21,7 +21,9 @@ def author(row):
         # WIDTH adds a quiet upper layer when the patch has only a mono sub.
         if not s.get('osc2Enabled',0):
             s.update(osc2Enabled=1,osc2Wave=4,osc2Octave=2,osc2Unison=3,osc2Gain=-18,osc2Width=.95,osc2Detune=.08,mix=0)
-            add(7,'mix',.12)
+        # Existing authored subs may already have their upper oscillator
+        # enabled at mix=0. Width must bring it in on subsequent refreshes too.
+        if s.get('mix',0)<.85:add(7,'mix',.12)
         add(7,'osc2Width',.55)
     else:
         add(7,'osc1Width',.28);add(7,'osc2Width',.28)

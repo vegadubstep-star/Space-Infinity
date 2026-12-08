@@ -28,7 +28,8 @@ permissions:
   contents: write
 jobs:
   sound-validation:
-    if: ${{ inputs.validation_only }}
+    # Development pushes validate the engine without packaging an unfinished bank.
+    if: ${{ inputs.validation_only || (github.event_name == 'push' && github.ref == 'refs/heads/codex/flagship-sound-20261207') }}
     runs-on: windows-2022
     permissions:
       contents: read
@@ -89,7 +90,7 @@ jobs:
           path: native-vst3/build
           key: ${{ steps.sound-cache.outputs.cache-primary-key }}
   package:
-    if: ${{ !inputs.installer_zip_only && !inputs.validation_only }}
+    if: ${{ !inputs.installer_zip_only && !inputs.validation_only && (github.event_name != 'push' || github.ref != 'refs/heads/codex/flagship-sound-20261207') }}
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
