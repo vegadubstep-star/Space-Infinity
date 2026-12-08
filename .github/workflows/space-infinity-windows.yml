@@ -164,7 +164,7 @@ jobs:
             $testCount = @($testManifest.tests).Count
             if ($testCount -lt 1 -or $nativeChecks -notmatch "(?:0 tests failed|tests passed) out of $testCount\b") { throw 'Factory delivery requires every configured Windows check.' }
             $audit = Get-Content $factoryAudit -Raw | ConvertFrom-Json
-            $audit.windows_daw_validation = 'Windows native checks and installer install/uninstall passed; owner DAW listening remains pending.'
+            $audit | Add-Member -Force -NotePropertyName windows_daw_validation -NotePropertyValue 'Windows native checks and installer install/uninstall passed; owner DAW listening remains pending.'
             $audit | Add-Member -Force -NotePropertyName windows_validation -NotePropertyValue ([pscustomobject]@{
               status = 'passed'
               source_commit = $env:GITHUB_SHA
