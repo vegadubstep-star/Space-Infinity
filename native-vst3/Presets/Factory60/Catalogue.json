@@ -335,7 +335,7 @@
       "creator": "Orbital Trance",
       "tags": "piano & keys, factory 60, lush acoustic grand",
       "file": "Presets/Piano & Keys/A037.sipreset",
-      "sha256": "1ab728ec205ba1831346d3b309d159acffe4dc0dae9724c9fb2d01efcb152b7d"
+      "sha256": "19bfd4d9ff6935740d6778a837dfd0be3fa41b69c89229bd8318e1f3aefc3401"
     },
     {
       "id": "A038",
@@ -344,7 +344,7 @@
       "creator": "Orbital Trance",
       "tags": "piano & keys, factory 60, Robert Miles Children-inspired dream piano",
       "file": "Presets/Piano & Keys/A038.sipreset",
-      "sha256": "48f77f96d9435bb8a52310eb413fb5ef0f0dd08361f16f13e1e53cf06aa7ab57"
+      "sha256": "616a8d34d08e7aa8f3eeeae2be14066682cbf07b19d8b3a71395e245c03464d5"
     },
     {
       "id": "A039",
@@ -371,7 +371,7 @@
       "creator": "Orbital Trance",
       "tags": "piano & keys, factory 60, classic dance piano stab",
       "file": "Presets/Piano & Keys/A041.sipreset",
-      "sha256": "926a4b68aeb8331e7e21e9397eb86a63cfa78a7fc814e108b8fe46a6b0849f44"
+      "sha256": "ddb60c7e2d3dd6bddf1e41e00c60653be1858c2de669700c5a4d7046ca5db816"
     },
     {
       "id": "A042",
@@ -552,5 +552,5 @@
     "Piano & Keys": 5,
     "Instruments": 19
   },
-  "bank_sha256": "f78a2a6c928da78853cecc30b723264c6e43db2d8b7e15568f7ad0475cdef654"
+  "bank_sha256": "2e7fda8f89f6b292da0410620a736c6469ec7fad037937f0c37ba6686dd4de69"
 }

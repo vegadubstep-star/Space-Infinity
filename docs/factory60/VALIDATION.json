@@ -1,0 +1,81 @@
+{
+  "version": "0.9.14",
+  "status": "local_passed",
+  "presets": 60,
+  "input": {
+    "bank_sha256": "2e7fda8f89f6b292da0410620a736c6469ec7fad037937f0c37ba6686dd4de69",
+    "renderer_sha256": "245acd79ccdcb089c280b1f150c6c9c740955b934798cf872fd635c23949947a",
+    "resources_sha256": "a4ab42034ad26c681fc5339a806b793c4ed08fd8cd89f13dbbaadf44b7a2b003",
+    "groups": [
+      "max",
+      "controls-max",
+      "curation"
+    ],
+    "engine_source_sha256": "5048d0e4ca5f563d57b02466a535aec372e5fbe6526d9a0a048d1112371a1691",
+    "engine_source_files": 132,
+    "source_commit": "c278eb57cb69fb110ca4c0d1904b5e8d6a1d0be4",
+    "verification_mode": "Per-preset exact native input hashes; changed payloads rerendered, unchanged payload results reused with identical native implementation and recording resources.",
+    "render_batches": [
+      {
+        "group": "max",
+        "fresh_payloads": [
+          37,
+          38,
+          41
+        ],
+        "unchanged_payloads_reused": 57
+      },
+      {
+        "group": "controls-max",
+        "fresh_payloads": [
+          37,
+          38,
+          41
+        ],
+        "unchanged_payloads_reused": 57
+      },
+      {
+        "group": "curation",
+        "fresh_payloads": [
+          37,
+          38,
+          41
+        ],
+        "unchanged_payloads_reused": 57
+      }
+    ],
+    "baseline_renderer": {
+      "bank_sha256": "f78a2a6c928da78853cecc30b723264c6e43db2d8b7e15568f7ad0475cdef654",
+      "renderer_sha256": "273ed62b7925c7e87a05797a7079db2a4967c242b13f2ce1b63f8d54fe942f5d",
+      "resources_sha256": "a4ab42034ad26c681fc5339a806b793c4ed08fd8cd89f13dbbaadf44b7a2b003",
+      "groups": [
+        "max",
+        "controls-max",
+        "curation"
+      ]
+    },
+    "baseline_source_attestation": {
+      "commit": "23eb3da",
+      "engine_source_sha256": "5048d0e4ca5f563d57b02466a535aec372e5fbe6526d9a0a048d1112371a1691",
+      "engine_source_files": 132
+    }
+  },
+  "categories": {
+    "Leads": 28,
+    "Stabs": 8,
+    "Piano & Keys": 5,
+    "Instruments": 19
+  },
+  "native_render_failures": 0,
+  "macro_failures": 0,
+  "audio_scenes": 1254,
+  "core_views": 180,
+  "individual_macro_checks": 360,
+  "maximum_pre_safety_peak": 0.890000283718109,
+  "maximum_reconstructed_true_peak_4x": 0.912754893302917,
+  "calibration_target": 0.89,
+  "windows_validation": {
+    "status": "pending"
+  },
+  "scope": "Measured shipping payloads at velocity127, repeated notes, sustained chords, five registers, all-macro extremes, Open midpoint/sweeps and full-velocity individual piano macros; individual piano touch audibility at velocity100. No claim of unlimited polyphony or every possible user modification. Windows native/installer evidence is appended by the release job. Owner FL Studio audition remains pending."
+}

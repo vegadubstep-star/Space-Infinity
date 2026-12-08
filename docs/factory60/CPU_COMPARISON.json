@@ -1,0 +1,126 @@
+{
+  "synthesis_oversampling": 4,
+  "core_reference": [
+    {
+      "name": "0 / 1 voices",
+      "old_ratio": 0.185366103074305,
+      "new_ratio": 0.189576512288793,
+      "relative": 1.0227140191472883
+    },
+    {
+      "name": "0 / 8 voices",
+      "old_ratio": 0.517223754069135,
+      "new_ratio": 0.494713077712737,
+      "relative": 0.956477876007626
+    },
+    {
+      "name": "0 / 16 voices",
+      "old_ratio": 0.938707740135571,
+      "new_ratio": 0.786657918562775,
+      "relative": 0.8380221925614073
+    },
+    {
+      "name": "1 / 1 voices",
+      "old_ratio": 0.222915480490045,
+      "new_ratio": 0.209080516138641,
+      "relative": 0.9379362782656907
+    },
+    {
+      "name": "1 / 8 voices",
+      "old_ratio": 0.724410586615899,
+      "new_ratio": 0.704274021354222,
+      "relative": 0.9722028285702651
+    },
+    {
+      "name": "1 / 16 voices",
+      "old_ratio": 1.27810275815825,
+      "new_ratio": 1.124846530634101,
+      "relative": 0.8800908404696726
+    },
+    {
+      "name": "2 / 1 voices",
+      "old_ratio": 0.210375000162587,
+      "new_ratio": 0.209758451785163,
+      "relative": 0.9970692887607961
+    },
+    {
+      "name": "2 / 8 voices",
+      "old_ratio": 0.704551601510667,
+      "new_ratio": 0.629945284266065,
+      "relative": 0.8941080864983706
+    },
+    {
+      "name": "2 / 16 voices",
+      "old_ratio": 1.239097419622425,
+      "new_ratio": 1.105521352689886,
+      "relative": 0.8921988983132239
+    },
+    {
+      "name": "3 / 1 voices",
+      "old_ratio": 0.19252046298408,
+      "new_ratio": 0.196294483990538,
+      "relative": 1.0196032200835197
+    },
+    {
+      "name": "3 / 8 voices",
+      "old_ratio": 0.398611654391599,
+      "new_ratio": 0.348241548203064,
+      "relative": 0.8736361427630236
+    },
+    {
+      "name": "3 / 16 voices",
+      "old_ratio": 0.614799821543842,
+      "new_ratio": 0.560641014027108,
+      "relative": 0.9119082250532632
+    },
+    {
+      "name": "4 / 1 voices",
+      "old_ratio": 0.214355872340792,
+      "new_ratio": 0.219440391399894,
+      "relative": 1.0237199895835762
+    },
+    {
+      "name": "4 / 8 voices",
+      "old_ratio": 0.488701067122488,
+      "new_ratio": 0.439921708068283,
+      "relative": 0.9001856915487787
+    },
+    {
+      "name": "4 / 16 voices",
+      "old_ratio": 0.876772686998191,
+      "new_ratio": 0.7560040035759,
+      "relative": 0.8622577034923761
+    },
+    {
+      "name": "5 / 1 voices",
+      "old_ratio": 0.300088078247589,
+      "new_ratio": 0.222593861277417,
+      "relative": 0.7417617606713619
+    },
+    {
+      "name": "5 / 8 voices",
+      "old_ratio": 0.72745462650188,
+      "new_ratio": 0.686971975006561,
+      "relative": 0.94435027282734
+    },
+    {
+      "name": "5 / 16 voices",
+      "old_ratio": 1.184647687124188,
+      "new_ratio": 1.026037366842035,
+      "relative": 0.8661118221002987
+    }
+  ],
+  "median_relative": 0.9060469583010209,
+  "overlapping_release": {
+    "adaptive_off_ratio": 1.530636570836221,
+    "adaptive_on_ratio": 0.899962577466318,
+    "relative": 0.5879662060959698,
+    "description": "Same current engine and new voicing; two seven-voice oscillators, x3/two-second release, 24 repeated four-note chords, 48 kHz / 128 frames."
+  },
+  "evidence_sha256": {
+    "/workspace/work/infinity-0914/baseline/performance_1.json": "1ad609110a5ac5234bde677f723c768b4aa0475c449c3f710fd3c8658de80919",
+    "/workspace/work/infinity-0914/final-cpu/performance_1.json": "5b3dc2910322143ce912f9c19c75bdb30e735b93e5906913ddc2c67c5639bd67",
+    "/workspace/work/infinity-0914/final-cpu/release-pressure_1.json": "01bc922849ff3552dfe88a4d947ef12f8b8653144e0b1ceacec19d222b4b3ec6"
+  },
+  "limitations": "Single cloud CPU benchmark, isolated from compilation and other renders. Held-note load can still be high with large unison counts. The adaptive budget shortens quiet released notes under pressure; it does not reduce oversampling or discard held notes."
+}

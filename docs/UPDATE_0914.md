@@ -12,3 +12,7 @@ A new factory bank and a focused sound-engine revision.
 - The same branded installer identity replaces the earlier installation. Personal edits, saved files and project snapshots are retained.
 
 These are inspired sound designs, not claims of bit-identical recreations of named recordings or proprietary instruments. See FACTORY_60_GUIDE.md for the full list, macro roles, source notes and recording credits.
+
+The final local audit covers 1,254 audio scenes, all 360 individual macro endpoints and 180 core-tone views. The highest measured reconstructed output peak is about -0.79 dBTP. Stereo balance and mono checks passed their documented screening limits.
+
+In the isolated 48 kHz / 128-frame cloud benchmark, the median of 18 reference workloads used about 9% less processing than 0.9.13. The heavy repeated-chord test used about 41% less processing with adaptive release management enabled. This comparison retains 4x synthesis oversampling. High held-note/unison counts can still be demanding; the release budget specifically fades quiet released notes under pressure.

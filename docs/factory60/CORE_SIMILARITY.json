@@ -1,0 +1,5590 @@
+{
+  "shipping_bank_sha256": "2e7fda8f89f6b292da0410620a736c6469ec7fad037937f0c37ba6686dd4de69",
+  "core_input": {
+    "bank_sha256": "2e7fda8f89f6b292da0410620a736c6469ec7fad037937f0c37ba6686dd4de69",
+    "renderer_sha256": "245acd79ccdcb089c280b1f150c6c9c740955b934798cf872fd635c23949947a",
+    "resources_sha256": "a4ab42034ad26c681fc5339a806b793c4ed08fd8cd89f13dbbaadf44b7a2b003",
+    "groups": [
+      "max",
+      "controls-max",
+      "curation"
+    ],
+    "engine_source_sha256": "5048d0e4ca5f563d57b02466a535aec372e5fbe6526d9a0a048d1112371a1691",
+    "engine_source_files": 132,
+    "source_commit": "c278eb57cb69fb110ca4c0d1904b5e8d6a1d0be4",
+    "verification_mode": "Per-preset exact native input hashes; changed payloads rerendered, unchanged payload results reused with identical native implementation and recording resources.",
+    "render_batches": [
+      {
+        "group": "max",
+        "fresh_payloads": [
+          37,
+          38,
+          41
+        ],
+        "unchanged_payloads_reused": 57
+      },
+      {
+        "group": "controls-max",
+        "fresh_payloads": [
+          37,
+          38,
+          41
+        ],
+        "unchanged_payloads_reused": 57
+      },
+      {
+        "group": "curation",
+        "fresh_payloads": [
+          37,
+          38,
+          41
+        ],
+        "unchanged_payloads_reused": 57
+      }
+    ],
+    "baseline_renderer": {
+      "bank_sha256": "f78a2a6c928da78853cecc30b723264c6e43db2d8b7e15568f7ad0475cdef654",
+      "renderer_sha256": "273ed62b7925c7e87a05797a7079db2a4967c242b13f2ce1b63f8d54fe942f5d",
+      "resources_sha256": "a4ab42034ad26c681fc5339a806b793c4ed08fd8cd89f13dbbaadf44b7a2b003",
+      "groups": [
+        "max",
+        "controls-max",
+        "curation"
+      ]
+    },
+    "baseline_source_attestation": {
+      "commit": "23eb3da",
+      "engine_source_sha256": "5048d0e4ca5f563d57b02466a535aec372e5fbe6526d9a0a048d1112371a1691",
+      "engine_source_files": 132
+    }
+  },
+  "compared_pairs": 1770,
+  "identical_core_audio_pairs": 0,
+  "scope": "Same played fundamental, ambience disabled; dry, sustained-envelope and opened-filter views. Input hashes are retained; output-only calibration is overridden in these views. Spectral cosine is a screening tool; related supersaws or instrument articulations can remain close.",
+  "nearest_pairs": [
+    {
+      "ids": [
+        37,
+        38
+      ],
+      "names": [
+        "Concert Halo",
+        "Dream Boulevard"
+      ],
+      "similarity": {
+        "dry": 0.9991982955113285,
+        "body": 0.9991947618604656,
+        "bright": 0.9991973492666841,
+        "dry_envelope": 0.9999914201099528
+      },
+      "score": 0.9991947618604656,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          3,
+          2.2
+        ],
+        "ampVelocity": [
+          0.7,
+          0.58
+        ],
+        "cutoff": [
+          16000,
+          14500
+        ],
+        "echoMix": [
+          0.07,
+          0.22
+        ],
+        "eq1Frequency": [
+          310,
+          360
+        ],
+        "eq1Gain": [
+          -1.1,
+          -2
+        ],
+        "eq6Gain": [
+          0.7,
+          1.5
+        ],
+        "release": [
+          0.3,
+          0.28
+        ],
+        "reverb": [
+          0.25,
+          0.32
+        ]
+      }
+    },
+    {
+      "ids": [
+        3,
+        5
+      ],
+      "names": [
+        "Crystal Avenue",
+        "White Satellite"
+      ],
+      "similarity": {
+        "dry": 0.9978951038328212,
+        "body": 0.9985153313265684,
+        "bright": 0.9985507433812437,
+        "dry_envelope": 0.9872859051941685
+      },
+      "score": 0.9978951038328212,
+      "source_differences": {},
+      "setting_differences": {
+        "cutoff": [
+          14500,
+          15800
+        ],
+        "filterInputDrive": [
+          null,
+          0.03
+        ],
+        "mix": [
+          0.24,
+          0
+        ],
+        "noiseLevel": [
+          null,
+          0.007
+        ],
+        "noiseType": [
+          null,
+          2
+        ],
+        "osc1Blend": [
+          null,
+          0.55
+        ],
+        "osc1Detune": [
+          0.18,
+          0.31
+        ],
+        "osc1Unison": [
+          5,
+          7
+        ],
+        "osc1UnisonMode": [
+          1,
+          2
+        ],
+        "osc2Detune": [
+          0.16,
+          null
+        ],
+        "osc2Enabled": [
+          1,
+          null
+        ],
+        "osc2Gain": [
+          -10,
+          null
+        ],
+        "osc2Octave": [
+          1,
+          null
+        ],
+        "osc2Unison": [
+          3,
+          null
+        ],
+        "osc2Wave": [
+          1,
+          null
+        ],
+        "release": [
+          0.18,
+          0.16
+        ]
+      }
+    },
+    {
+      "ids": [
+        7,
+        23
+      ],
+      "names": [
+        "Opal Cathedral",
+        "Motorway Siren"
+      ],
+      "similarity": {
+        "dry": 0.9974470844092983,
+        "body": 0.9977255870088606,
+        "bright": 0.9979862684440461,
+        "dry_envelope": 0.9926026250444318
+      },
+      "score": 0.9974470844092983,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          1.1,
+          0.51
+        ],
+        "ampSustain": [
+          0.9,
+          0.75
+        ],
+        "attack": [
+          0.008,
+          0.0012
+        ],
+        "cutoff": [
+          6800,
+          7800
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          true
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.21,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.30000000000000004
+        ],
+        "filterEnvAmount": [
+          null,
+          0.85
+        ],
+        "filterMode": [
+          4,
+          1
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0,
+          0.26
+        ],
+        "osc1Blend": [
+          0.8,
+          null
+        ],
+        "osc1Detune": [
+          0.37,
+          0.28
+        ],
+        "osc1Unison": [
+          7,
+          5
+        ],
+        "osc1Warp": [
+          null,
+          2
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.37
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          2
+        ],
+        "osc1Width": [
+          0.76,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "pitchEnvAmount": [
+          null,
+          1.8
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.42,
+          0.17
+        ],
+        "reverb": [
+          0.32,
+          0.19
+        ]
+      }
+    },
+    {
+      "ids": [
+        6,
+        11
+      ],
+      "names": [
+        "Golden Hour",
+        "Prism Union"
+      ],
+      "similarity": {
+        "dry": 0.997278442970077,
+        "body": 0.9990584674753185,
+        "bright": 0.9991731697915193,
+        "dry_envelope": 0.978641650085307
+      },
+      "score": 0.997278442970077,
+      "source_differences": {},
+      "setting_differences": {
+        "attack": [
+          0.004,
+          0.001
+        ],
+        "cutoff": [
+          10500,
+          13200
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "echoMix": [
+          0.24,
+          0.18
+        ],
+        "labWarmth": [
+          0.1,
+          0.06
+        ],
+        "mix": [
+          0.25,
+          0.43
+        ],
+        "osc1Detune": [
+          0.22,
+          0.16
+        ],
+        "osc1Unison": [
+          5,
+          3
+        ],
+        "osc2Detune": [
+          null,
+          0.3
+        ],
+        "osc2Gain": [
+          -7,
+          -3
+        ],
+        "osc2Tune": [
+          null,
+          4
+        ],
+        "osc2Unison": [
+          1,
+          5
+        ],
+        "osc2Wave": [
+          3,
+          1
+        ],
+        "osc2Width": [
+          null,
+          0.65
+        ],
+        "oscMelt": [
+          null,
+          0.08
+        ],
+        "release": [
+          0.3,
+          0.23
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        23
+      ],
+      "names": [
+        "Solar Crest",
+        "Motorway Siren"
+      ],
+      "similarity": {
+        "dry": 0.9976554434253398,
+        "body": 0.9978927537873012,
+        "bright": 0.9971766610702288,
+        "dry_envelope": 0.9885012647509129
+      },
+      "score": 0.9971766610702288,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          0.51
+        ],
+        "ampSustain": [
+          0.92,
+          0.75
+        ],
+        "attack": [
+          0.002,
+          0.0012
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          7800
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          true
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.18,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.30000000000000004
+        ],
+        "filterEnvAmount": [
+          0.4,
+          0.85
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0,
+          0.26
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.28
+        ],
+        "osc1Unison": [
+          9,
+          5
+        ],
+        "osc1Warp": [
+          null,
+          2
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.37
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          2
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "pitchEnvAmount": [
+          null,
+          1.8
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.32,
+          0.17
+        ],
+        "reverb": [
+          0.22,
+          0.19
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        5
+      ],
+      "names": [
+        "Solar Crest",
+        "White Satellite"
+      ],
+      "similarity": {
+        "dry": 0.9987362093953832,
+        "body": 0.9971397622915065,
+        "bright": 0.9985772312942967,
+        "dry_envelope": 0.9850045695897335
+      },
+      "score": 0.9971397622915065,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          null
+        ],
+        "ampSustain": [
+          0.92,
+          null
+        ],
+        "attack": [
+          0.002,
+          0.001
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          15800
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "filterEnvAmount": [
+          0.4,
+          null
+        ],
+        "filterInputDrive": [
+          null,
+          0.03
+        ],
+        "noiseLevel": [
+          null,
+          0.007
+        ],
+        "noiseType": [
+          null,
+          2
+        ],
+        "osc1Blend": [
+          0.7,
+          0.55
+        ],
+        "osc1Detune": [
+          0.34,
+          0.31
+        ],
+        "osc1Unison": [
+          9,
+          7
+        ],
+        "osc1UnisonMode": [
+          1,
+          2
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "release": [
+          0.32,
+          0.16
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        11
+      ],
+      "names": [
+        "Solar Crest",
+        "Prism Union"
+      ],
+      "similarity": {
+        "dry": 0.9985248488835811,
+        "body": 0.9971134249781308,
+        "bright": 0.9973968236154899,
+        "dry_envelope": 0.973711443625071
+      },
+      "score": 0.9971134249781308,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          null
+        ],
+        "ampSustain": [
+          0.92,
+          null
+        ],
+        "attack": [
+          0.002,
+          0.001
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          13200
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "filterEnvAmount": [
+          0.4,
+          null
+        ],
+        "mix": [
+          0,
+          0.43
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.16
+        ],
+        "osc1Unison": [
+          9,
+          3
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "osc2Detune": [
+          null,
+          0.3
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -3
+        ],
+        "osc2Tune": [
+          null,
+          4
+        ],
+        "osc2Unison": [
+          null,
+          5
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "osc2Width": [
+          null,
+          0.65
+        ],
+        "oscMelt": [
+          null,
+          0.08
+        ],
+        "release": [
+          0.32,
+          0.23
+        ]
+      }
+    },
+    {
+      "ids": [
+        3,
+        26
+      ],
+      "names": [
+        "Crystal Avenue",
+        "Sunburst Circuit"
+      ],
+      "similarity": {
+        "dry": 0.9976913640779532,
+        "body": 0.9970686668829354,
+        "bright": 0.9971550935314236,
+        "dry_envelope": 0.9836773158006215
+      },
+      "score": 0.9970686668829354,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          null,
+          0.63
+        ],
+        "ampSustain": [
+          null,
+          0.75
+        ],
+        "attack": [
+          0.001,
+          0.0012
+        ],
+        "cutoff": [
+          14500,
+          10400
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          false
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.18,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.375
+        ],
+        "filterEnvAmount": [
+          null,
+          0.85
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0.24,
+          0.26
+        ],
+        "osc1Detune": [
+          0.18,
+          0.33
+        ],
+        "osc1Unison": [
+          5,
+          7
+        ],
+        "osc1Warp": [
+          null,
+          0
+        ],
+        "osc1WarpAmount": [
+          null,
+          0
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          0
+        ],
+        "osc2Detune": [
+          0.16,
+          null
+        ],
+        "osc2Unison": [
+          3,
+          1
+        ],
+        "pitchEnvAmount": [
+          null,
+          0
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.18,
+          0.17
+        ],
+        "reverb": [
+          0.22,
+          0.25
+        ]
+      }
+    },
+    {
+      "ids": [
+        5,
+        26
+      ],
+      "names": [
+        "White Satellite",
+        "Sunburst Circuit"
+      ],
+      "similarity": {
+        "dry": 0.9969782475889944,
+        "body": 0.9981875403525231,
+        "bright": 0.998439787312929,
+        "dry_envelope": 0.9959596982466539
+      },
+      "score": 0.9969782475889944,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          null,
+          0.63
+        ],
+        "ampSustain": [
+          null,
+          0.75
+        ],
+        "attack": [
+          0.001,
+          0.0012
+        ],
+        "cutoff": [
+          15800,
+          10400
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          false
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.18,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.375
+        ],
+        "filterEnvAmount": [
+          null,
+          0.85
+        ],
+        "filterInputDrive": [
+          0.03,
+          null
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0,
+          0.26
+        ],
+        "noiseLevel": [
+          0.007,
+          null
+        ],
+        "noiseType": [
+          2,
+          null
+        ],
+        "osc1Blend": [
+          0.55,
+          null
+        ],
+        "osc1Detune": [
+          0.31,
+          0.33
+        ],
+        "osc1UnisonMode": [
+          2,
+          1
+        ],
+        "osc1Warp": [
+          null,
+          0
+        ],
+        "osc1WarpAmount": [
+          null,
+          0
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          0
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "pitchEnvAmount": [
+          null,
+          0
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.16,
+          0.17
+        ],
+        "reverb": [
+          0.22,
+          0.25
+        ]
+      }
+    },
+    {
+      "ids": [
+        1,
+        26
+      ],
+      "names": [
+        "Horizon Seven",
+        "Sunburst Circuit"
+      ],
+      "similarity": {
+        "dry": 0.9978917786264128,
+        "body": 0.9969538428062715,
+        "bright": 0.9969287138726517,
+        "dry_envelope": 0.9803537987029299
+      },
+      "score": 0.9969287138726517,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.6,
+          0.63
+        ],
+        "ampSustain": [
+          0.88,
+          0.75
+        ],
+        "cutoff": [
+          11500,
+          10400
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          false
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.18,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.375
+        ],
+        "filterEnvAmount": [
+          null,
+          0.85
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0,
+          0.26
+        ],
+        "osc1Blend": [
+          0.62,
+          null
+        ],
+        "osc1Detune": [
+          0.24,
+          0.33
+        ],
+        "osc1Warp": [
+          null,
+          0
+        ],
+        "osc1WarpAmount": [
+          null,
+          0
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          0
+        ],
+        "osc1Width": [
+          0.62,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "pitchEnvAmount": [
+          null,
+          0
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.24,
+          0.17
+        ],
+        "reverb": [
+          0.22,
+          0.25
+        ]
+      }
+    },
+    {
+      "ids": [
+        7,
+        28
+      ],
+      "names": [
+        "Opal Cathedral",
+        "Retro Ignition"
+      ],
+      "similarity": {
+        "dry": 0.9971675800718064,
+        "body": 0.9969110904728227,
+        "bright": 0.9968858043564601,
+        "dry_envelope": 0.9856122548299082
+      },
+      "score": 0.9968858043564601,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          1.1,
+          0.71
+        ],
+        "ampSustain": [
+          0.9,
+          0.75
+        ],
+        "attack": [
+          0.008,
+          0.0012
+        ],
+        "cutoff": [
+          6800,
+          4100
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          false
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.21,
+          0.2
+        ],
+        "filterDecay": [
+          null,
+          0.42500000000000004
+        ],
+        "filterEnvAmount": [
+          null,
+          1.6
+        ],
+        "filterInputDrive": [
+          null,
+          0.04
+        ],
+        "filterMode": [
+          4,
+          5
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0,
+          0.26
+        ],
+        "osc1Blend": [
+          0.8,
+          null
+        ],
+        "osc1Detune": [
+          0.37,
+          0.19
+        ],
+        "osc1Unison": [
+          7,
+          3
+        ],
+        "osc1Warp": [
+          null,
+          2
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.28
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          0
+        ],
+        "osc1Width": [
+          0.76,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -9
+        ],
+        "osc2Octave": [
+          null,
+          0
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          2
+        ],
+        "pitchEnvAmount": [
+          null,
+          0
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.42,
+          0.14
+        ],
+        "res": [
+          0.08,
+          0.23
+        ],
+        "reverb": [
+          0.32,
+          0.21
+        ],
+        "wave": [
+          0,
+          31
+        ]
+      }
+    },
+    {
+      "ids": [
+        11,
+        15
+      ],
+      "names": [
+        "Prism Union",
+        "Ultraviolet Rise"
+      ],
+      "similarity": {
+        "dry": 0.9967834683602509,
+        "body": 0.9974684905498257,
+        "bright": 0.9974987838727969,
+        "dry_envelope": 0.9668988935326593
+      },
+      "score": 0.9967834683602509,
+      "source_differences": {},
+      "setting_differences": {
+        "cutoff": [
+          13200,
+          14600
+        ],
+        "mix": [
+          0.43,
+          0.23
+        ],
+        "osc1Detune": [
+          0.16,
+          0.32
+        ],
+        "osc1Unison": [
+          3,
+          5
+        ],
+        "osc1Warp": [
+          null,
+          1
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.045
+        ],
+        "osc2Detune": [
+          0.3,
+          null
+        ],
+        "osc2Gain": [
+          -3,
+          -12
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Tune": [
+          4,
+          null
+        ],
+        "osc2Unison": [
+          5,
+          1
+        ],
+        "osc2Wave": [
+          1,
+          3
+        ],
+        "osc2Width": [
+          0.65,
+          null
+        ],
+        "oscMelt": [
+          0.08,
+          null
+        ],
+        "release": [
+          0.23,
+          0.18
+        ]
+      }
+    },
+    {
+      "ids": [
+        3,
+        11
+      ],
+      "names": [
+        "Crystal Avenue",
+        "Prism Union"
+      ],
+      "similarity": {
+        "dry": 0.997461635731994,
+        "body": 0.9964370214142041,
+        "bright": 0.9965136275195119,
+        "dry_envelope": 0.9847362877933089
+      },
+      "score": 0.9964370214142041,
+      "source_differences": {},
+      "setting_differences": {
+        "cutoff": [
+          14500,
+          13200
+        ],
+        "mix": [
+          0.24,
+          0.43
+        ],
+        "osc1Detune": [
+          0.18,
+          0.16
+        ],
+        "osc1Unison": [
+          5,
+          3
+        ],
+        "osc2Detune": [
+          0.16,
+          0.3
+        ],
+        "osc2Gain": [
+          -10,
+          -3
+        ],
+        "osc2Octave": [
+          1,
+          null
+        ],
+        "osc2Tune": [
+          null,
+          4
+        ],
+        "osc2Unison": [
+          3,
+          5
+        ],
+        "osc2Width": [
+          null,
+          0.65
+        ],
+        "oscMelt": [
+          null,
+          0.08
+        ],
+        "release": [
+          0.18,
+          0.23
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        3
+      ],
+      "names": [
+        "Solar Crest",
+        "Crystal Avenue"
+      ],
+      "similarity": {
+        "dry": 0.9963586873500611,
+        "body": 0.9970684028895028,
+        "bright": 0.9980407290757418,
+        "dry_envelope": 0.9836107763470383
+      },
+      "score": 0.9963586873500611,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          null
+        ],
+        "ampSustain": [
+          0.92,
+          null
+        ],
+        "attack": [
+          0.002,
+          0.001
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          14500
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "filterEnvAmount": [
+          0.4,
+          null
+        ],
+        "mix": [
+          0,
+          0.24
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.18
+        ],
+        "osc1Unison": [
+          9,
+          5
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "osc2Detune": [
+          null,
+          0.16
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          3
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "release": [
+          0.32,
+          0.18
+        ]
+      }
+    },
+    {
+      "ids": [
+        6,
+        15
+      ],
+      "names": [
+        "Golden Hour",
+        "Ultraviolet Rise"
+      ],
+      "similarity": {
+        "dry": 0.9965152214895715,
+        "body": 0.9963039185968772,
+        "bright": 0.9965773857632793,
+        "dry_envelope": 0.9754230281197211
+      },
+      "score": 0.9963039185968772,
+      "source_differences": {},
+      "setting_differences": {
+        "attack": [
+          0.004,
+          0.001
+        ],
+        "cutoff": [
+          10500,
+          14600
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "echoMix": [
+          0.24,
+          0.18
+        ],
+        "labWarmth": [
+          0.1,
+          0.06
+        ],
+        "mix": [
+          0.25,
+          0.23
+        ],
+        "osc1Detune": [
+          0.22,
+          0.32
+        ],
+        "osc1Warp": [
+          null,
+          1
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.045
+        ],
+        "osc2Gain": [
+          -7,
+          -12
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "release": [
+          0.3,
+          0.18
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        6
+      ],
+      "names": [
+        "Solar Crest",
+        "Golden Hour"
+      ],
+      "similarity": {
+        "dry": 0.9961453340592618,
+        "body": 0.9983993826509061,
+        "bright": 0.9984299857423591,
+        "dry_envelope": 0.9860683338111036
+      },
+      "score": 0.9961453340592618,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          null
+        ],
+        "ampSustain": [
+          0.92,
+          null
+        ],
+        "attack": [
+          0.002,
+          0.004
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          10500
+        ],
+        "echoMix": [
+          0.18,
+          0.24
+        ],
+        "filterEnvAmount": [
+          0.4,
+          null
+        ],
+        "labWarmth": [
+          0.06,
+          0.1
+        ],
+        "mix": [
+          0,
+          0.25
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.22
+        ],
+        "osc1Unison": [
+          9,
+          5
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -7
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          3
+        ],
+        "release": [
+          0.32,
+          0.3
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        26
+      ],
+      "names": [
+        "Solar Crest",
+        "Sunburst Circuit"
+      ],
+      "similarity": {
+        "dry": 0.9960694459096229,
+        "body": 0.9961955894969107,
+        "bright": 0.9967264704508944,
+        "dry_envelope": 0.9813807476204822
+      },
+      "score": 0.9960694459096229,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          0.63
+        ],
+        "ampSustain": [
+          0.92,
+          0.75
+        ],
+        "attack": [
+          0.002,
+          0.0012
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          10400
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          false
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.18,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.375
+        ],
+        "filterEnvAmount": [
+          0.4,
+          0.85
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0,
+          0.26
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.33
+        ],
+        "osc1Unison": [
+          9,
+          7
+        ],
+        "osc1Warp": [
+          null,
+          0
+        ],
+        "osc1WarpAmount": [
+          null,
+          0
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          0
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "pitchEnvAmount": [
+          null,
+          0
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.32,
+          0.17
+        ],
+        "reverb": [
+          0.22,
+          0.25
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        7
+      ],
+      "names": [
+        "Solar Crest",
+        "Opal Cathedral"
+      ],
+      "similarity": {
+        "dry": 0.9972879820620689,
+        "body": 0.9957408580867936,
+        "bright": 0.9981395783593983,
+        "dry_envelope": 0.9834847217918214
+      },
+      "score": 0.9957408580867936,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          1.1
+        ],
+        "ampSustain": [
+          0.92,
+          0.9
+        ],
+        "attack": [
+          0.002,
+          0.008
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          6800
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "echoMix": [
+          0.18,
+          0.21
+        ],
+        "filterEnvAmount": [
+          0.4,
+          null
+        ],
+        "filterMode": [
+          1,
+          4
+        ],
+        "osc1Blend": [
+          0.7,
+          0.8
+        ],
+        "osc1Detune": [
+          0.34,
+          0.37
+        ],
+        "osc1Unison": [
+          9,
+          7
+        ],
+        "osc1Width": [
+          0.7,
+          0.76
+        ],
+        "release": [
+          0.32,
+          0.42
+        ],
+        "reverb": [
+          0.22,
+          0.32
+        ]
+      }
+    },
+    {
+      "ids": [
+        1,
+        9
+      ],
+      "names": [
+        "Horizon Seven",
+        "Aurora Ribbon"
+      ],
+      "similarity": {
+        "dry": 0.9956671998034631,
+        "body": 0.9972774816230562,
+        "bright": 0.9974013191443504,
+        "dry_envelope": 0.9910177957655251
+      },
+      "score": 0.9956671998034631,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.6,
+          null
+        ],
+        "ampSustain": [
+          0.88,
+          null
+        ],
+        "attack": [
+          0.0012,
+          0.004
+        ],
+        "chorus": [
+          null,
+          0.17
+        ],
+        "chorusEnabled": [
+          null,
+          1
+        ],
+        "chorusEngine": [
+          null,
+          1
+        ],
+        "cutoff": [
+          11500,
+          9800
+        ],
+        "designerLfo1CurveCount": [
+          null,
+          17
+        ],
+        "designerLfo1CurveEnabled": [
+          null,
+          1
+        ],
+        "designerLfo1Delay": [
+          null,
+          0.15
+        ],
+        "designerLfo1Enabled": [
+          null,
+          1
+        ],
+        "designerLfo1Mode": [
+          null,
+          0
+        ],
+        "designerLfo1Mono": [
+          null,
+          1
+        ],
+        "designerLfo1Rise": [
+          null,
+          0.35
+        ],
+        "designerLfo1Speed": [
+          null,
+          5.15
+        ],
+        "designerLfo1Sync": [
+          null,
+          0
+        ],
+        "designerLfo1X0": [
+          null,
+          0.0
+        ],
+        "designerLfo1X1": [
+          null,
+          0.0625
+        ],
+        "designerLfo1X10": [
+          null,
+          0.625
+        ],
+        "designerLfo1X11": [
+          null,
+          0.6875
+        ],
+        "designerLfo1X12": [
+          null,
+          0.75
+        ],
+        "designerLfo1X13": [
+          null,
+          0.8125
+        ],
+        "designerLfo1X14": [
+          null,
+          0.875
+        ],
+        "designerLfo1X15": [
+          null,
+          0.9375
+        ],
+        "designerLfo1X16": [
+          null,
+          1.0
+        ],
+        "designerLfo1X2": [
+          null,
+          0.125
+        ],
+        "designerLfo1X3": [
+          null,
+          0.1875
+        ],
+        "designerLfo1X4": [
+          null,
+          0.25
+        ],
+        "designerLfo1X5": [
+          null,
+          0.3125
+        ],
+        "designerLfo1X6": [
+          null,
+          0.375
+        ],
+        "designerLfo1X7": [
+          null,
+          0.4375
+        ],
+        "designerLfo1X8": [
+          null,
+          0.5
+        ],
+        "designerLfo1X9": [
+          null,
+          0.5625
+        ],
+        "designerLfo1Y0": [
+          null,
+          0.5
+        ],
+        "designerLfo1Y1": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y10": [
+          null,
+          0.14644660940672627
+        ],
+        "designerLfo1Y11": [
+          null,
+          0.03806023374435674
+        ],
+        "designerLfo1Y12": [
+          null,
+          0.0
+        ],
+        "designerLfo1Y13": [
+          null,
+          0.038060233744356686
+        ],
+        "designerLfo1Y14": [
+          null,
+          0.14644660940672616
+        ],
+        "designerLfo1Y15": [
+          null,
+          0.3086582838174548
+        ],
+        "designerLfo1Y16": [
+          null,
+          0.4999999999999999
+        ],
+        "designerLfo1Y2": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y3": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y4": [
+          null,
+          1.0
+        ],
+        "designerLfo1Y5": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y6": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y7": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y8": [
+          null,
+          0.5000000000000001
+        ],
+        "designerLfo1Y9": [
+          null,
+          0.3086582838174552
+        ],
+        "dimensionMode": [
+          null,
+          2
+        ],
+        "osc1Blend": [
+          0.62,
+          0.72
+        ],
+        "osc1Detune": [
+          0.24,
+          0.27
+        ],
+        "osc1Unison": [
+          7,
+          5
+        ],
+        "osc1UnisonMode": [
+          1,
+          4
+        ],
+        "osc1Width": [
+          0.62,
+          null
+        ],
+        "release": [
+          0.24,
+          0.27
+        ]
+      }
+    },
+    {
+      "ids": [
+        5,
+        6
+      ],
+      "names": [
+        "White Satellite",
+        "Golden Hour"
+      ],
+      "similarity": {
+        "dry": 0.995729967663093,
+        "body": 0.9956228469103203,
+        "bright": 0.9964399485436414,
+        "dry_envelope": 0.9852071563842983
+      },
+      "score": 0.9956228469103203,
+      "source_differences": {},
+      "setting_differences": {
+        "attack": [
+          0.001,
+          0.004
+        ],
+        "cutoff": [
+          15800,
+          10500
+        ],
+        "designerLfo1CurveCount": [
+          null,
+          17
+        ],
+        "designerLfo1CurveEnabled": [
+          null,
+          1
+        ],
+        "designerLfo1Delay": [
+          null,
+          0.15
+        ],
+        "designerLfo1Enabled": [
+          null,
+          1
+        ],
+        "designerLfo1Mode": [
+          null,
+          0
+        ],
+        "designerLfo1Mono": [
+          null,
+          1
+        ],
+        "designerLfo1Rise": [
+          null,
+          0.35
+        ],
+        "designerLfo1Speed": [
+          null,
+          5.15
+        ],
+        "designerLfo1Sync": [
+          null,
+          0
+        ],
+        "designerLfo1X0": [
+          null,
+          0.0
+        ],
+        "designerLfo1X1": [
+          null,
+          0.0625
+        ],
+        "designerLfo1X10": [
+          null,
+          0.625
+        ],
+        "designerLfo1X11": [
+          null,
+          0.6875
+        ],
+        "designerLfo1X12": [
+          null,
+          0.75
+        ],
+        "designerLfo1X13": [
+          null,
+          0.8125
+        ],
+        "designerLfo1X14": [
+          null,
+          0.875
+        ],
+        "designerLfo1X15": [
+          null,
+          0.9375
+        ],
+        "designerLfo1X16": [
+          null,
+          1.0
+        ],
+        "designerLfo1X2": [
+          null,
+          0.125
+        ],
+        "designerLfo1X3": [
+          null,
+          0.1875
+        ],
+        "designerLfo1X4": [
+          null,
+          0.25
+        ],
+        "designerLfo1X5": [
+          null,
+          0.3125
+        ],
+        "designerLfo1X6": [
+          null,
+          0.375
+        ],
+        "designerLfo1X7": [
+          null,
+          0.4375
+        ],
+        "designerLfo1X8": [
+          null,
+          0.5
+        ],
+        "designerLfo1X9": [
+          null,
+          0.5625
+        ],
+        "designerLfo1Y0": [
+          null,
+          0.5
+        ],
+        "designerLfo1Y1": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y10": [
+          null,
+          0.14644660940672627
+        ],
+        "designerLfo1Y11": [
+          null,
+          0.03806023374435674
+        ],
+        "designerLfo1Y12": [
+          null,
+          0.0
+        ],
+        "designerLfo1Y13": [
+          null,
+          0.038060233744356686
+        ],
+        "designerLfo1Y14": [
+          null,
+          0.14644660940672616
+        ],
+        "designerLfo1Y15": [
+          null,
+          0.3086582838174548
+        ],
+        "designerLfo1Y16": [
+          null,
+          0.4999999999999999
+        ],
+        "designerLfo1Y2": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y3": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y4": [
+          null,
+          1.0
+        ],
+        "designerLfo1Y5": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y6": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y7": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y8": [
+          null,
+          0.5000000000000001
+        ],
+        "designerLfo1Y9": [
+          null,
+          0.3086582838174552
+        ],
+        "echoMix": [
+          0.18,
+          0.24
+        ],
+        "filterInputDrive": [
+          0.03,
+          null
+        ],
+        "labWarmth": [
+          0.06,
+          0.1
+        ],
+        "mix": [
+          0,
+          0.25
+        ],
+        "noiseLevel": [
+          0.007,
+          null
+        ],
+        "noiseType": [
+          2,
+          null
+        ],
+        "osc1Blend": [
+          0.55,
+          null
+        ],
+        "osc1Detune": [
+          0.31,
+          0.22
+        ],
+        "osc1Unison": [
+          7,
+          5
+        ],
+        "osc1UnisonMode": [
+          2,
+          1
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -7
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          3
+        ],
+        "release": [
+          0.16,
+          0.3
+        ]
+      }
+    },
+    {
+      "ids": [
+        28,
+        60
+      ],
+      "names": [
+        "Retro Ignition",
+        "Cathedral Brass"
+      ],
+      "similarity": {
+        "dry": 0.9968915353996401,
+        "body": 0.9959758466969509,
+        "bright": 0.9952850521705849,
+        "dry_envelope": 0.9844223288332052
+      },
+      "score": 0.9952850521705849,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.71,
+          0.7
+        ],
+        "ampSustain": [
+          0.75,
+          0.8
+        ],
+        "attack": [
+          0.0012,
+          0.014
+        ],
+        "cutoff": [
+          4100,
+          2700
+        ],
+        "distDrive": [
+          0.22,
+          null
+        ],
+        "distEnabled": [
+          false,
+          null
+        ],
+        "distMix": [
+          0.15,
+          null
+        ],
+        "distType": [
+          0,
+          null
+        ],
+        "drive": [
+          0.035,
+          null
+        ],
+        "echoMix": [
+          0.2,
+          0.1
+        ],
+        "filterAttack": [
+          null,
+          0.02
+        ],
+        "filterDecay": [
+          0.42500000000000004,
+          0.5
+        ],
+        "filterEnvAmount": [
+          1.6,
+          1.5
+        ],
+        "filterInputDrive": [
+          0.04,
+          null
+        ],
+        "filterMode": [
+          5,
+          1
+        ],
+        "filterSustain": [
+          0.2,
+          0.4
+        ],
+        "mix": [
+          0.26,
+          0
+        ],
+        "osc1Detune": [
+          0.19,
+          0.08
+        ],
+        "osc1Warp": [
+          2,
+          null
+        ],
+        "osc1WarpAmount": [
+          0.28,
+          null
+        ],
+        "osc1WarpEnvelope": [
+          0,
+          null
+        ],
+        "osc2Enabled": [
+          1,
+          null
+        ],
+        "osc2Gain": [
+          -9,
+          null
+        ],
+        "osc2Octave": [
+          0,
+          null
+        ],
+        "osc2Unison": [
+          1,
+          null
+        ],
+        "osc2Wave": [
+          2,
+          null
+        ],
+        "pitchEnvAmount": [
+          0,
+          null
+        ],
+        "pitchEnvDecay": [
+          0.07,
+          null
+        ],
+        "release": [
+          0.14,
+          0.24
+        ],
+        "res": [
+          0.23,
+          0.08
+        ],
+        "reverb": [
+          0.21,
+          0.29
+        ],
+        "wave": [
+          31,
+          0
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        14
+      ],
+      "names": [
+        "Solar Crest",
+        "North Star Brass"
+      ],
+      "similarity": {
+        "dry": 0.9954224387054224,
+        "body": 0.9950338441878438,
+        "bright": 0.9962344501463188,
+        "dry_envelope": 0.9785557143020572
+      },
+      "score": 0.9950338441878438,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          0.55
+        ],
+        "ampSustain": [
+          0.92,
+          0.8
+        ],
+        "attack": [
+          0.002,
+          0.009
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          3700
+        ],
+        "filterAttack": [
+          null,
+          0.012
+        ],
+        "filterDecay": [
+          null,
+          0.38
+        ],
+        "filterEnvAmount": [
+          0.4,
+          1.2
+        ],
+        "filterInputDrive": [
+          null,
+          0.045
+        ],
+        "filterSustain": [
+          null,
+          0.45
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.15
+        ],
+        "osc1Unison": [
+          9,
+          5
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "release": [
+          0.32,
+          0.25
+        ]
+      }
+    },
+    {
+      "ids": [
+        2,
+        15
+      ],
+      "names": [
+        "Solar Crest",
+        "Ultraviolet Rise"
+      ],
+      "similarity": {
+        "dry": 0.9958769599806833,
+        "body": 0.9949939678393451,
+        "bright": 0.9955354127208084,
+        "dry_envelope": 0.9832929455065288
+      },
+      "score": 0.9949939678393451,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.9,
+          null
+        ],
+        "ampSustain": [
+          0.92,
+          null
+        ],
+        "attack": [
+          0.002,
+          0.001
+        ],
+        "chorus": [
+          0.1,
+          null
+        ],
+        "chorusEnabled": [
+          1,
+          null
+        ],
+        "chorusEngine": [
+          1,
+          null
+        ],
+        "cutoff": [
+          8900,
+          14600
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "filterEnvAmount": [
+          0.4,
+          null
+        ],
+        "mix": [
+          0,
+          0.23
+        ],
+        "osc1Blend": [
+          0.7,
+          null
+        ],
+        "osc1Detune": [
+          0.34,
+          0.32
+        ],
+        "osc1Unison": [
+          9,
+          5
+        ],
+        "osc1Warp": [
+          null,
+          1
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.045
+        ],
+        "osc1Width": [
+          0.7,
+          null
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -12
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          null,
+          1
+        ],
+        "osc2Wave": [
+          null,
+          3
+        ],
+        "release": [
+          0.32,
+          0.18
+        ]
+      }
+    },
+    {
+      "ids": [
+        11,
+        23
+      ],
+      "names": [
+        "Prism Union",
+        "Motorway Siren"
+      ],
+      "similarity": {
+        "dry": 0.9948803233520899,
+        "body": 0.995841489020596,
+        "bright": 0.996590403494103,
+        "dry_envelope": 0.9779144513868011
+      },
+      "score": 0.9948803233520899,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          null,
+          0.51
+        ],
+        "ampSustain": [
+          null,
+          0.75
+        ],
+        "attack": [
+          0.001,
+          0.0012
+        ],
+        "cutoff": [
+          13200,
+          7800
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          true
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.18,
+          0.225
+        ],
+        "filterDecay": [
+          null,
+          0.30000000000000004
+        ],
+        "filterEnvAmount": [
+          null,
+          0.85
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0.43,
+          0.26
+        ],
+        "osc1Detune": [
+          0.16,
+          0.28
+        ],
+        "osc1Unison": [
+          3,
+          5
+        ],
+        "osc1Warp": [
+          null,
+          2
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.37
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          2
+        ],
+        "osc2Detune": [
+          0.3,
+          null
+        ],
+        "osc2Gain": [
+          -3,
+          -10
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Tune": [
+          4,
+          null
+        ],
+        "osc2Unison": [
+          5,
+          1
+        ],
+        "osc2Width": [
+          0.65,
+          null
+        ],
+        "oscMelt": [
+          0.08,
+          null
+        ],
+        "pitchEnvAmount": [
+          null,
+          1.8
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.23,
+          0.17
+        ],
+        "reverb": [
+          0.22,
+          0.19
+        ]
+      }
+    },
+    {
+      "ids": [
+        4,
+        14
+      ],
+      "names": [
+        "Velvet Skyline",
+        "North Star Brass"
+      ],
+      "similarity": {
+        "dry": 0.9946874731786423,
+        "body": 0.994600411885051,
+        "bright": 0.9955742277193929,
+        "dry_envelope": 0.9777542224216551
+      },
+      "score": 0.994600411885051,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          null,
+          0.55
+        ],
+        "ampSustain": [
+          null,
+          0.8
+        ],
+        "attack": [
+          0.003,
+          0.009
+        ],
+        "cutoff": [
+          7200,
+          3700
+        ],
+        "filterAttack": [
+          null,
+          0.012
+        ],
+        "filterDecay": [
+          null,
+          0.38
+        ],
+        "filterEnvAmount": [
+          null,
+          1.2
+        ],
+        "filterInputDrive": [
+          null,
+          0.045
+        ],
+        "filterSustain": [
+          null,
+          0.45
+        ],
+        "mix": [
+          0.25,
+          0
+        ],
+        "osc1Detune": [
+          0.28,
+          0.15
+        ],
+        "osc1Unison": [
+          7,
+          5
+        ],
+        "osc2Enabled": [
+          1,
+          null
+        ],
+        "osc2Gain": [
+          -8,
+          null
+        ],
+        "osc2Unison": [
+          1,
+          null
+        ],
+        "osc2Wave": [
+          2,
+          null
+        ],
+        "release": [
+          0.28,
+          0.25
+        ],
+        "reverb": [
+          0.29,
+          0.22
+        ]
+      }
+    },
+    {
+      "ids": [
+        3,
+        14
+      ],
+      "names": [
+        "Crystal Avenue",
+        "North Star Brass"
+      ],
+      "similarity": {
+        "dry": 0.9952321265405587,
+        "body": 0.9945707107837024,
+        "bright": 0.9986532303996647,
+        "dry_envelope": 0.9832312684906297
+      },
+      "score": 0.9945707107837024,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          null,
+          0.55
+        ],
+        "ampSustain": [
+          null,
+          0.8
+        ],
+        "attack": [
+          0.001,
+          0.009
+        ],
+        "cutoff": [
+          14500,
+          3700
+        ],
+        "designerLfo1CurveCount": [
+          null,
+          17
+        ],
+        "designerLfo1CurveEnabled": [
+          null,
+          1
+        ],
+        "designerLfo1Delay": [
+          null,
+          0.15
+        ],
+        "designerLfo1Enabled": [
+          null,
+          1
+        ],
+        "designerLfo1Mode": [
+          null,
+          0
+        ],
+        "designerLfo1Mono": [
+          null,
+          1
+        ],
+        "designerLfo1Rise": [
+          null,
+          0.35
+        ],
+        "designerLfo1Speed": [
+          null,
+          5.15
+        ],
+        "designerLfo1Sync": [
+          null,
+          0
+        ],
+        "designerLfo1X0": [
+          null,
+          0.0
+        ],
+        "designerLfo1X1": [
+          null,
+          0.0625
+        ],
+        "designerLfo1X10": [
+          null,
+          0.625
+        ],
+        "designerLfo1X11": [
+          null,
+          0.6875
+        ],
+        "designerLfo1X12": [
+          null,
+          0.75
+        ],
+        "designerLfo1X13": [
+          null,
+          0.8125
+        ],
+        "designerLfo1X14": [
+          null,
+          0.875
+        ],
+        "designerLfo1X15": [
+          null,
+          0.9375
+        ],
+        "designerLfo1X16": [
+          null,
+          1.0
+        ],
+        "designerLfo1X2": [
+          null,
+          0.125
+        ],
+        "designerLfo1X3": [
+          null,
+          0.1875
+        ],
+        "designerLfo1X4": [
+          null,
+          0.25
+        ],
+        "designerLfo1X5": [
+          null,
+          0.3125
+        ],
+        "designerLfo1X6": [
+          null,
+          0.375
+        ],
+        "designerLfo1X7": [
+          null,
+          0.4375
+        ],
+        "designerLfo1X8": [
+          null,
+          0.5
+        ],
+        "designerLfo1X9": [
+          null,
+          0.5625
+        ],
+        "designerLfo1Y0": [
+          null,
+          0.5
+        ],
+        "designerLfo1Y1": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y10": [
+          null,
+          0.14644660940672627
+        ],
+        "designerLfo1Y11": [
+          null,
+          0.03806023374435674
+        ],
+        "designerLfo1Y12": [
+          null,
+          0.0
+        ],
+        "designerLfo1Y13": [
+          null,
+          0.038060233744356686
+        ],
+        "designerLfo1Y14": [
+          null,
+          0.14644660940672616
+        ],
+        "designerLfo1Y15": [
+          null,
+          0.3086582838174548
+        ],
+        "designerLfo1Y16": [
+          null,
+          0.4999999999999999
+        ],
+        "designerLfo1Y2": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y3": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y4": [
+          null,
+          1.0
+        ],
+        "designerLfo1Y5": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y6": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y7": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y8": [
+          null,
+          0.5000000000000001
+        ],
+        "designerLfo1Y9": [
+          null,
+          0.3086582838174552
+        ],
+        "filterAttack": [
+          null,
+          0.012
+        ],
+        "filterDecay": [
+          null,
+          0.38
+        ],
+        "filterEnvAmount": [
+          null,
+          1.2
+        ],
+        "filterInputDrive": [
+          null,
+          0.045
+        ],
+        "filterSustain": [
+          null,
+          0.45
+        ],
+        "mix": [
+          0.24,
+          0
+        ],
+        "osc1Detune": [
+          0.18,
+          0.15
+        ],
+        "osc2Detune": [
+          0.16,
+          null
+        ],
+        "osc2Enabled": [
+          1,
+          null
+        ],
+        "osc2Gain": [
+          -10,
+          null
+        ],
+        "osc2Octave": [
+          1,
+          null
+        ],
+        "osc2Unison": [
+          3,
+          null
+        ],
+        "osc2Wave": [
+          1,
+          null
+        ],
+        "release": [
+          0.18,
+          0.25
+        ]
+      }
+    },
+    {
+      "ids": [
+        16,
+        25
+      ],
+      "names": [
+        "Cloud Anthem",
+        "Turbo Comet"
+      ],
+      "similarity": {
+        "dry": 0.9947088797266556,
+        "body": 0.9948541574355213,
+        "bright": 0.9945309637831807,
+        "dry_envelope": 0.9742721776392168
+      },
+      "score": 0.9945309637831807,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          1.2,
+          0.59
+        ],
+        "ampSustain": [
+          0.9,
+          0.75
+        ],
+        "attack": [
+          0.018,
+          0.0012
+        ],
+        "cutoff": [
+          9200,
+          12400
+        ],
+        "designerLfo1CurveCount": [
+          17,
+          null
+        ],
+        "designerLfo1CurveEnabled": [
+          1,
+          null
+        ],
+        "designerLfo1Delay": [
+          0.15,
+          null
+        ],
+        "designerLfo1Enabled": [
+          1,
+          null
+        ],
+        "designerLfo1Mode": [
+          0,
+          null
+        ],
+        "designerLfo1Mono": [
+          1,
+          null
+        ],
+        "designerLfo1Rise": [
+          0.35,
+          null
+        ],
+        "designerLfo1Speed": [
+          5.15,
+          null
+        ],
+        "designerLfo1Sync": [
+          0,
+          null
+        ],
+        "designerLfo1X0": [
+          0.0,
+          null
+        ],
+        "designerLfo1X1": [
+          0.0625,
+          null
+        ],
+        "designerLfo1X10": [
+          0.625,
+          null
+        ],
+        "designerLfo1X11": [
+          0.6875,
+          null
+        ],
+        "designerLfo1X12": [
+          0.75,
+          null
+        ],
+        "designerLfo1X13": [
+          0.8125,
+          null
+        ],
+        "designerLfo1X14": [
+          0.875,
+          null
+        ],
+        "designerLfo1X15": [
+          0.9375,
+          null
+        ],
+        "designerLfo1X16": [
+          1.0,
+          null
+        ],
+        "designerLfo1X2": [
+          0.125,
+          null
+        ],
+        "designerLfo1X3": [
+          0.1875,
+          null
+        ],
+        "designerLfo1X4": [
+          0.25,
+          null
+        ],
+        "designerLfo1X5": [
+          0.3125,
+          null
+        ],
+        "designerLfo1X6": [
+          0.375,
+          null
+        ],
+        "designerLfo1X7": [
+          0.4375,
+          null
+        ],
+        "designerLfo1X8": [
+          0.5,
+          null
+        ],
+        "designerLfo1X9": [
+          0.5625,
+          null
+        ],
+        "designerLfo1Y0": [
+          0.5,
+          null
+        ],
+        "designerLfo1Y1": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y10": [
+          0.14644660940672627,
+          null
+        ],
+        "designerLfo1Y11": [
+          0.03806023374435674,
+          null
+        ],
+        "designerLfo1Y12": [
+          0.0,
+          null
+        ],
+        "designerLfo1Y13": [
+          0.038060233744356686,
+          null
+        ],
+        "designerLfo1Y14": [
+          0.14644660940672616,
+          null
+        ],
+        "designerLfo1Y15": [
+          0.3086582838174548,
+          null
+        ],
+        "designerLfo1Y16": [
+          0.4999999999999999,
+          null
+        ],
+        "designerLfo1Y2": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y3": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y4": [
+          1.0,
+          null
+        ],
+        "designerLfo1Y5": [
+          0.9619397662556434,
+          null
+        ],
+        "designerLfo1Y6": [
+          0.8535533905932737,
+          null
+        ],
+        "designerLfo1Y7": [
+          0.6913417161825449,
+          null
+        ],
+        "designerLfo1Y8": [
+          0.5000000000000001,
+          null
+        ],
+        "designerLfo1Y9": [
+          0.3086582838174552,
+          null
+        ],
+        "distDrive": [
+          null,
+          0.22
+        ],
+        "distEnabled": [
+          null,
+          true
+        ],
+        "distMix": [
+          null,
+          0.15
+        ],
+        "distType": [
+          null,
+          0
+        ],
+        "drive": [
+          null,
+          0.035
+        ],
+        "echoMix": [
+          0.16,
+          0.2
+        ],
+        "filterDecay": [
+          null,
+          0.35000000000000003
+        ],
+        "filterEnvAmount": [
+          null,
+          0.5
+        ],
+        "filterSustain": [
+          null,
+          0.2
+        ],
+        "mix": [
+          0.23,
+          0.26
+        ],
+        "osc1Blend": [
+          0.64,
+          null
+        ],
+        "osc1Detune": [
+          0.38,
+          0.17
+        ],
+        "osc1Unison": [
+          7,
+          3
+        ],
+        "osc1Warp": [
+          null,
+          1
+        ],
+        "osc1WarpAmount": [
+          null,
+          0.065
+        ],
+        "osc1WarpEnvelope": [
+          null,
+          0
+        ],
+        "osc1Width": [
+          0.79,
+          null
+        ],
+        "osc2Wave": [
+          1,
+          3
+        ],
+        "pitchEnvAmount": [
+          null,
+          0
+        ],
+        "pitchEnvDecay": [
+          null,
+          0.07
+        ],
+        "release": [
+          0.35,
+          0.14
+        ],
+        "reverb": [
+          0.3,
+          0.23
+        ],
+        "wave": [
+          42,
+          1
+        ]
+      }
+    },
+    {
+      "ids": [
+        1,
+        5
+      ],
+      "names": [
+        "Horizon Seven",
+        "White Satellite"
+      ],
+      "similarity": {
+        "dry": 0.9965077511243099,
+        "body": 0.9945085456696312,
+        "bright": 0.9947065665080999,
+        "dry_envelope": 0.9812789666277818
+      },
+      "score": 0.9945085456696312,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          0.6,
+          null
+        ],
+        "ampSustain": [
+          0.88,
+          null
+        ],
+        "attack": [
+          0.0012,
+          0.001
+        ],
+        "cutoff": [
+          11500,
+          15800
+        ],
+        "filterInputDrive": [
+          null,
+          0.03
+        ],
+        "noiseLevel": [
+          null,
+          0.007
+        ],
+        "noiseType": [
+          null,
+          2
+        ],
+        "osc1Blend": [
+          0.62,
+          0.55
+        ],
+        "osc1Detune": [
+          0.24,
+          0.31
+        ],
+        "osc1UnisonMode": [
+          1,
+          2
+        ],
+        "osc1Width": [
+          0.62,
+          null
+        ],
+        "release": [
+          0.24,
+          0.16
+        ]
+      }
+    },
+    {
+      "ids": [
+        8,
+        16
+      ],
+      "names": [
+        "Silver Meridian",
+        "Cloud Anthem"
+      ],
+      "similarity": {
+        "dry": 0.994481113338538,
+        "body": 0.9947136559689151,
+        "bright": 0.9949013719667595,
+        "dry_envelope": 0.9702769517944086
+      },
+      "score": 0.994481113338538,
+      "source_differences": {},
+      "setting_differences": {
+        "ampDecay": [
+          null,
+          1.2
+        ],
+        "ampSustain": [
+          null,
+          0.9
+        ],
+        "attack": [
+          0.0012,
+          0.018
+        ],
+        "cutoff": [
+          12500,
+          9200
+        ],
+        "designerLfo1CurveCount": [
+          null,
+          17
+        ],
+        "designerLfo1CurveEnabled": [
+          null,
+          1
+        ],
+        "designerLfo1Delay": [
+          null,
+          0.15
+        ],
+        "designerLfo1Enabled": [
+          null,
+          1
+        ],
+        "designerLfo1Mode": [
+          null,
+          0
+        ],
+        "designerLfo1Mono": [
+          null,
+          1
+        ],
+        "designerLfo1Rise": [
+          null,
+          0.35
+        ],
+        "designerLfo1Speed": [
+          null,
+          5.15
+        ],
+        "designerLfo1Sync": [
+          null,
+          0
+        ],
+        "designerLfo1X0": [
+          null,
+          0.0
+        ],
+        "designerLfo1X1": [
+          null,
+          0.0625
+        ],
+        "designerLfo1X10": [
+          null,
+          0.625
+        ],
+        "designerLfo1X11": [
+          null,
+          0.6875
+        ],
+        "designerLfo1X12": [
+          null,
+          0.75
+        ],
+        "designerLfo1X13": [
+          null,
+          0.8125
+        ],
+        "designerLfo1X14": [
+          null,
+          0.875
+        ],
+        "designerLfo1X15": [
+          null,
+          0.9375
+        ],
+        "designerLfo1X16": [
+          null,
+          1.0
+        ],
+        "designerLfo1X2": [
+          null,
+          0.125
+        ],
+        "designerLfo1X3": [
+          null,
+          0.1875
+        ],
+        "designerLfo1X4": [
+          null,
+          0.25
+        ],
+        "designerLfo1X5": [
+          null,
+          0.3125
+        ],
+        "designerLfo1X6": [
+          null,
+          0.375
+        ],
+        "designerLfo1X7": [
+          null,
+          0.4375
+        ],
+        "designerLfo1X8": [
+          null,
+          0.5
+        ],
+        "designerLfo1X9": [
+          null,
+          0.5625
+        ],
+        "designerLfo1Y0": [
+          null,
+          0.5
+        ],
+        "designerLfo1Y1": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y10": [
+          null,
+          0.14644660940672627
+        ],
+        "designerLfo1Y11": [
+          null,
+          0.03806023374435674
+        ],
+        "designerLfo1Y12": [
+          null,
+          0.0
+        ],
+        "designerLfo1Y13": [
+          null,
+          0.038060233744356686
+        ],
+        "designerLfo1Y14": [
+          null,
+          0.14644660940672616
+        ],
+        "designerLfo1Y15": [
+          null,
+          0.3086582838174548
+        ],
+        "designerLfo1Y16": [
+          null,
+          0.4999999999999999
+        ],
+        "designerLfo1Y2": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y3": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y4": [
+          null,
+          1.0
+        ],
+        "designerLfo1Y5": [
+          null,
+          0.9619397662556434
+        ],
+        "designerLfo1Y6": [
+          null,
+          0.8535533905932737
+        ],
+        "designerLfo1Y7": [
+          null,
+          0.6913417161825449
+        ],
+        "designerLfo1Y8": [
+          null,
+          0.5000000000000001
+        ],
+        "designerLfo1Y9": [
+          null,
+          0.3086582838174552
+        ],
+        "echoMix": [
+          0.18,
+          0.16
+        ],
+        "mix": [
+          0.34,
+          0.23
+        ],
+        "osc1Blend": [
+          0.7,
+          0.64
+        ],
+        "osc1Detune": [
+          0.2,
+          0.38
+        ],
+        "osc1Unison": [
+          5,
+          7
+        ],
+        "osc1Width": [
+          0.58,
+          0.79
+        ],
+        "osc2Gain": [
+          -8,
+          -9
+        ],
+        "osc2Octave": [
+          null,
+          1
+        ],
+        "osc2Unison": [
+          3,
+          1
+        ],
+        "release": [
+          0.2,
+          0.35
+        ],
+        "reverb": [
+          0.22,
+          0.3
+        ],
+        "wave": [
+          1,
+          42
+        ]
+      }
+    },
+    {
+      "ids": [
+        5,
+        11
+      ],
+      "names": [
+        "White Satellite",
+        "Prism Union"
+      ],
+      "similarity": {
+        "dry": 0.9991708663353507,
+        "body": 0.9944379684964725,
+        "bright": 0.9946515564592057,
+        "dry_envelope": 0.9675151298225595
+      },
+      "score": 0.9944379684964725,
+      "source_differences": {},
+      "setting_differences": {
+        "cutoff": [
+          15800,
+          13200
+        ],
+        "filterInputDrive": [
+          0.03,
+          null
+        ],
+        "mix": [
+          0,
+          0.43
+        ],
+        "noiseLevel": [
+          0.007,
+          null
+        ],
+        "noiseType": [
+          2,
+          null
+        ],
+        "osc1Blend": [
+          0.55,
+          null
+        ],
+        "osc1Detune": [
+          0.31,
+          0.16
+        ],
+        "osc1Unison": [
+          7,
+          3
+        ],
+        "osc1UnisonMode": [
+          2,
+          1
+        ],
+        "osc2Detune": [
+          null,
+          0.3
+        ],
+        "osc2Enabled": [
+          null,
+          1
+        ],
+        "osc2Gain": [
+          null,
+          -3
+        ],
+        "osc2Tune": [
+          null,
+          4
+        ],
+        "osc2Unison": [
+          null,
+          5
+        ],
+        "osc2Wave": [
+          null,
+          1
+        ],
+        "osc2Width": [
+          null,
+          0.65
+        ],
+        "oscMelt": [
+          null,
+          0.08
+        ],
+        "release": [
+          0.16,
+          0.23
+        ]
+      }
+    }
+  ]
+}

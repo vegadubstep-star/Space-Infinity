@@ -6,7 +6,7 @@ p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument(
 read=lambda f:json.loads(f.read_text())
 old,new=read(a.baseline/'INPUTS.json'),read(a.changed/'INPUTS.json')
 old_engine=engine_identity(a.baseline_source);assert old_engine==engine_identity()
-assert not subprocess.check_output(['git','diff',a.baseline_source,'--','native-vst3/Source','native-vst3/CMakeLists.txt','native-vst3/Samples','native-vst3/Assets'],cwd=ROOT), 'Native code, compiler configuration or recording dependencies changed'
+assert not subprocess.check_output(['git','diff',a.baseline_source,'--','native-vst3',':(exclude)native-vst3/Presets/Factory60'],cwd=ROOT), 'Native code, compiler configuration or recording dependencies changed'
 assert new['engine_source_sha256']==old_engine['engine_source_sha256']
 assert old['resources_sha256']==new['resources_sha256']
 catalog=read(ROOT/'native-vst3/Presets/Factory60/Catalogue.json');assert catalog['bank_sha256']==new['bank_sha256']

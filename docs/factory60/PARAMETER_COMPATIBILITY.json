@@ -1,0 +1,17 @@
+{
+  "parameter_count": 10555,
+  "same_ids_order_defaults_ranges_and_choices": true,
+  "baseline_version": "0.9.13",
+  "shipping_version": "0.9.14",
+  "baseline_sha256": "4c1943afb6a0224eaca8e481b6d70fe1b401dd1b8412e540a09d55d5bd8bcd5f",
+  "shipping_inventory_sha256": "4076bd14b557ee242e696cc6bb709a47290ab434da36d150ef57be88aa244209",
+  "fields": [
+    "id",
+    "type",
+    "minimum",
+    "maximum",
+    "host_default",
+    "choices"
+  ],
+  "notes": "Init values intentionally select held-chord mode; published host defaults and saved project parameter identities remain unchanged. Internal VST3 identity and install path retained."
+}
