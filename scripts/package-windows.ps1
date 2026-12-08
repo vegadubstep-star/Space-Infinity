@@ -29,6 +29,14 @@ try {
 $project = Get-Content (Join-Path $ProjectRoot 'native-vst3/CMakeLists.txt') -Raw
 if ($project -notmatch 'project\(SpaceInfinity VERSION ([0-9]+\.[0-9]+\.[0-9]+)') { throw 'Missing project version.' }
 $version = $Matches[1]
+if ([version]$version -ge [version]'0.9.14') {
+    # Recording credits travel with both the installed and portable instrument.
+    $licences = Join-Path $bundle 'Contents/Resources/Licenses'
+    New-Item -ItemType Directory -Path $licences -Force | Out-Null
+    foreach ($notice in @('ATTRIBUTION.md','SALAMANDER-CC-BY-3.0.txt','VSCO-CC0-1.0.txt','DIGITAL_PIANO_PROVENANCE.json','FLUTE_PROVENANCE.json')) {
+        Copy-Item -LiteralPath (Join-Path $ProjectRoot "docs/factory60/$notice") -Destination $licences -Force
+    }
+}
 $release = Join-Path $ProjectRoot "release"
 New-Item -ItemType Directory -Path $release -Force | Out-Null
 $definition = Join-Path $ProjectRoot "installer\SpaceInfinity.iss"

@@ -35,6 +35,14 @@ try {
     Write-Host '5. The plugin was installed in the standard VST3 directory.'
     if ((Get-FileHash -LiteralPath $binary).Hash -ne (Get-FileHash -LiteralPath $installedBinary).Hash) { throw 'Installed and archived binaries differ.' }
     Write-Host '6. The installed binary matches the manual VST3 archive byte for byte.'
+    if ([version]$version -ge [version]'0.9.14') {
+        foreach ($notice in @('ATTRIBUTION.md','SALAMANDER-CC-BY-3.0.txt','VSCO-CC0-1.0.txt','DIGITAL_PIANO_PROVENANCE.json','FLUTE_PROVENANCE.json')) {
+            $relative = "Contents/Resources/Licenses/$notice"
+            if (-not (Test-Path -LiteralPath (Join-Path $installed $relative)) -or
+                (Get-FileHash -LiteralPath (Join-Path $bundle $relative)).Hash -ne
+                (Get-FileHash -LiteralPath (Join-Path $installed $relative)).Hash) { throw "Missing or changed installed recording credit: $notice" }
+        }
+    }
     # Exercise a real in-place upgrade, including obsolete bundle content and
     # user data outside the managed plug-in. Do not uninstall first: that would
     # conceal the upgrade behaviour the owner will actually encounter.

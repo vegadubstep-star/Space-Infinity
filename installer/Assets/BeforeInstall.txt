@@ -13,8 +13,9 @@ The installer requires administrator access to the shared VST3 folder.
 
 YOUR FACTORY LIBRARY
 
-400 presets are included inside the instrument: Bass, Leads, Plucks, Pads,
-Stabs, Instruments and Arps. Open the preset browser after loading the synth.
+60 new presets are included inside the instrument: trance and Makina Leads,
+Stabs, Piano & Keys and Instruments. The 100 editable arp patterns remain
+available separately. Open the preset browser after loading the synth.
 There is no separate bank or sample-folder import step.
 
 YOUR OWN SOUNDS
