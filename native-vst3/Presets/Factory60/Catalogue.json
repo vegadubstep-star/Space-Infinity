@@ -110,7 +110,7 @@
       "creator": "Orbital Trance",
       "tags": "leads, factory 60, subtle warped supersaw",
       "file": "Presets/Leads/A012.sipreset",
-      "sha256": "e923485f85c087ef670d18be729873e0bbba436db3cf8631bd3598e1c1ba4741"
+      "sha256": "e08869030c55ac541adff39043da6240b03d51332e3f059b07c3840130dc97aa"
     },
     {
       "id": "A013",
@@ -353,7 +353,7 @@
       "creator": "Orbital Trance",
       "tags": "piano & keys, factory 60, Jeff Mills-influenced percussive techno piano; not a claim about the original The Bells instrument",
       "file": "Presets/Piano & Keys/A039.sipreset",
-      "sha256": "742893a791708077c52ba38f9c7c6c382f1315b20b3ff3525458c86474ad74a0"
+      "sha256": "351b7adfb1adb99271f875f500f7a5575378e95bc93a67b5ec4ac9379acb1872"
     },
     {
       "id": "A040",
@@ -416,7 +416,7 @@
       "creator": "Orbital Trance",
       "tags": "instruments, factory 60, VSCO non-vibrato flute",
       "file": "Presets/Instruments/A046.sipreset",
-      "sha256": "152a2aaee5d71e3539dc90255111e5e2388d083b70acd708578c3ec94de8fc69"
+      "sha256": "f0943d9345308cf1ccafe4d22511be06d5855eedd6245465ee0086d95018308b"
     },
     {
       "id": "A047",
@@ -425,7 +425,7 @@
       "creator": "Orbital Trance",
       "tags": "instruments, factory 60, chilled-trance flute phrase",
       "file": "Presets/Instruments/A047.sipreset",
-      "sha256": "0284115c708aa21387eef0960c5dbb4e7a3144cd93b9f058736c1fc1a9d353be"
+      "sha256": "4e506dc4a4c0e5ba23bf5e1aaf09800c9aa5b96131490ff12970a4ea63e709b0"
     },
     {
       "id": "A048",
@@ -552,5 +552,5 @@
     "Piano & Keys": 5,
     "Instruments": 19
   },
-  "bank_sha256": "f66f6d98769159ba92b05576c736e17fc4075748ce615bee5e4c7c1c91b123e1"
+  "bank_sha256": "f78a2a6c928da78853cecc30b723264c6e43db2d8b7e15568f7ad0475cdef654"
 }

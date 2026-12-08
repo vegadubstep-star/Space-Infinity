@@ -64,6 +64,9 @@ core = read(a.core / 'curation.json')
 core_inputs = read(a.core / 'INPUTS.json')
 assert len(core)==60 and all(r['passed'] for r in core)
 assert core_inputs['resources_sha256']==inputs['resources_sha256']
+if core_inputs['bank_sha256']==inputs['bank_sha256']:
+    assert {r['id'] for r in core}==set(expected)
+    assert all(r['metrics']['native_input_sha256']==expected[r['id']]['sha256'] and r['name']==expected[r['id']]['name'] for r in core)
 recipes=read(ROOT/'native-vst3/Presets/Factory60/Recipes.json')
 ignored={'presetReferenceGain','gain','presetTrim'}
 if core_inputs['bank_sha256']!=inputs['bank_sha256']:
