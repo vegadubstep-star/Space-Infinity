@@ -1,0 +1,436 @@
+{
+  "presets": [
+    {
+      "id": 271,
+      "name": "Freeflight Atmosphere",
+      "before_cpu_ratio": 0.481751844067087,
+      "after_cpu_ratio": 0.406982920958212,
+      "reduction": 0.1552021523730026
+    },
+    {
+      "id": 272,
+      "name": "Tearwave",
+      "before_cpu_ratio": 0.461725346162355,
+      "after_cpu_ratio": 0.378345040768499,
+      "reduction": 0.18058420679495735
+    },
+    {
+      "id": 273,
+      "name": "Millennium Sky",
+      "before_cpu_ratio": 0.783548882326657,
+      "after_cpu_ratio": 0.578835309852175,
+      "reduction": 0.26126458360403615
+    },
+    {
+      "id": 274,
+      "name": "Aura Cloud",
+      "before_cpu_ratio": 0.776641681857146,
+      "after_cpu_ratio": 0.583076742002119,
+      "reduction": 0.2492332621037857
+    },
+    {
+      "id": 275,
+      "name": "Skycastle Air",
+      "before_cpu_ratio": 0.74270486267207,
+      "after_cpu_ratio": 0.619818401014362,
+      "reduction": 0.16545800065936367
+    },
+    {
+      "id": 276,
+      "name": "First Dawn Mist",
+      "before_cpu_ratio": 0.489498921816714,
+      "after_cpu_ratio": 0.39907949387053,
+      "reduction": 0.1847183393389379
+    },
+    {
+      "id": 277,
+      "name": "Solar Eclipse Air",
+      "before_cpu_ratio": 0.962290938473527,
+      "after_cpu_ratio": 0.728126588758188,
+      "reduction": 0.24334049127262036
+    },
+    {
+      "id": 278,
+      "name": "Universal Atmosphere",
+      "before_cpu_ratio": 0.678383255805234,
+      "after_cpu_ratio": 0.55429902410577,
+      "reduction": 0.18291169576728017
+    },
+    {
+      "id": 279,
+      "name": "Aurora Flight",
+      "before_cpu_ratio": 0.779324472362288,
+      "after_cpu_ratio": 0.631007035931252,
+      "reduction": 0.1903153842730696
+    },
+    {
+      "id": 280,
+      "name": "Northern Palace",
+      "before_cpu_ratio": 0.948689571145921,
+      "after_cpu_ratio": 0.744086558127772,
+      "reduction": 0.21566908632821724
+    },
+    {
+      "id": 281,
+      "name": "Luminous Joy",
+      "before_cpu_ratio": 0.794912080118572,
+      "after_cpu_ratio": 0.585473048208596,
+      "reduction": 0.2634744610733998
+    },
+    {
+      "id": 282,
+      "name": "Life Sequence",
+      "before_cpu_ratio": 0.872610871415858,
+      "after_cpu_ratio": 0.600365978176527,
+      "reduction": 0.3119888854898164
+    },
+    {
+      "id": 283,
+      "name": "Anthem Voltage",
+      "before_cpu_ratio": 0.870290569773369,
+      "after_cpu_ratio": 0.604477105021338,
+      "reduction": 0.30543070783962545
+    },
+    {
+      "id": 284,
+      "name": "Beautiful Circuit",
+      "before_cpu_ratio": 0.817105594728207,
+      "after_cpu_ratio": 0.607015036333132,
+      "reduction": 0.2571155548934372
+    },
+    {
+      "id": 285,
+      "name": "Floating Lines",
+      "before_cpu_ratio": 0.85925990117767,
+      "after_cpu_ratio": 0.618295080590311,
+      "reduction": 0.28043298687289087
+    },
+    {
+      "id": 286,
+      "name": "Midnight Deadline",
+      "before_cpu_ratio": 1.003086274484687,
+      "after_cpu_ratio": 0.728150760343183,
+      "reduction": 0.274089598407421
+    },
+    {
+      "id": 287,
+      "name": "Forward Vision",
+      "before_cpu_ratio": 0.886549789964123,
+      "after_cpu_ratio": 0.70161393545551,
+      "reduction": 0.20860176901750438
+    },
+    {
+      "id": 288,
+      "name": "Runway Glow",
+      "before_cpu_ratio": 0.823196663533491,
+      "after_cpu_ratio": 0.623314684607795,
+      "reduction": 0.24281194006268458
+    },
+    {
+      "id": 289,
+      "name": "Resurgent Orbit",
+      "before_cpu_ratio": 0.869433499663847,
+      "after_cpu_ratio": 0.585059577942442,
+      "reduction": 0.3270795544815719
+    },
+    {
+      "id": 290,
+      "name": "Island Avatar",
+      "before_cpu_ratio": 0.85232648662242,
+      "after_cpu_ratio": 0.600195670515617,
+      "reduction": 0.2958148315980902
+    },
+    {
+      "id": 291,
+      "name": "Seventh City",
+      "before_cpu_ratio": 0.780130730763488,
+      "after_cpu_ratio": 0.580271731713754,
+      "reduction": 0.2561865481880693
+    },
+    {
+      "id": 292,
+      "name": "Offshore Glass",
+      "before_cpu_ratio": 0.903604459868091,
+      "after_cpu_ratio": 0.638540569725826,
+      "reduction": 0.2933406173990767
+    },
+    {
+      "id": 293,
+      "name": "Sunlit Shore",
+      "before_cpu_ratio": 0.981670846563992,
+      "after_cpu_ratio": 0.743773859545512,
+      "reduction": 0.24233885303934433
+    },
+    {
+      "id": 294,
+      "name": "June Ember",
+      "before_cpu_ratio": 0.869070074866395,
+      "after_cpu_ratio": 0.649260922685551,
+      "reduction": 0.2529245437597606
+    },
+    {
+      "id": 295,
+      "name": "Expansion Chamber",
+      "before_cpu_ratio": 0.819001191574277,
+      "after_cpu_ratio": 0.62029749207043,
+      "reduction": 0.24261710672471737
+    },
+    {
+      "id": 296,
+      "name": "Bell Funk Circuit",
+      "before_cpu_ratio": 0.788315535593595,
+      "after_cpu_ratio": 0.65406017362669,
+      "reduction": 0.17030662964901722
+    },
+    {
+      "id": 297,
+      "name": "Stellar Echo",
+      "before_cpu_ratio": 0.827374432575847,
+      "after_cpu_ratio": 0.607484850257169,
+      "reduction": 0.2657679203768727
+    },
+    {
+      "id": 298,
+      "name": "Amber Theme",
+      "before_cpu_ratio": 0.841195727411456,
+      "after_cpu_ratio": 0.614542782634728,
+      "reduction": 0.2694413884794552
+    },
+    {
+      "id": 299,
+      "name": "Silent Beauty",
+      "before_cpu_ratio": 0.892019206797511,
+      "after_cpu_ratio": 0.743250255508047,
+      "reduction": 0.16677774442051296
+    },
+    {
+      "id": 300,
+      "name": "Reality Gate",
+      "before_cpu_ratio": 0.836859481420182,
+      "after_cpu_ratio": 0.660345977015838,
+      "reduction": 0.21092370741237698
+    },
+    {
+      "id": 301,
+      "name": "Quench the Night",
+      "before_cpu_ratio": 0.801022724727447,
+      "after_cpu_ratio": 0.652686478613225,
+      "reduction": 0.18518356787529877
+    },
+    {
+      "id": 302,
+      "name": "Mystic Terrain",
+      "before_cpu_ratio": 0.814261944013338,
+      "after_cpu_ratio": 0.644263617678317,
+      "reduction": 0.208775968943277
+    },
+    {
+      "id": 303,
+      "name": "Shortlife Glow",
+      "before_cpu_ratio": 0.808424591330732,
+      "after_cpu_ratio": 0.664336331078763,
+      "reduction": 0.17823339591239806
+    },
+    {
+      "id": 304,
+      "name": "Silver Freedom",
+      "before_cpu_ratio": 0.739458806072104,
+      "after_cpu_ratio": 0.568088742603789,
+      "reduction": 0.2317506561029511
+    },
+    {
+      "id": 305,
+      "name": "Forever Ivory",
+      "before_cpu_ratio": 0.995824756061035,
+      "after_cpu_ratio": 0.74157169198975,
+      "reduction": 0.2553190835272844
+    },
+    {
+      "id": 306,
+      "name": "Rhythmic Light",
+      "before_cpu_ratio": 0.765333465717757,
+      "after_cpu_ratio": 0.624412108470588,
+      "reduction": 0.18413066141699141
+    },
+    {
+      "id": 307,
+      "name": "Dreamer Ivory",
+      "before_cpu_ratio": 0.875936251704395,
+      "after_cpu_ratio": 0.630239502906874,
+      "reduction": 0.2804961529100374
+    },
+    {
+      "id": 308,
+      "name": "Setfire Atmosphere",
+      "before_cpu_ratio": 0.675000765961623,
+      "after_cpu_ratio": 0.611460139771185,
+      "reduction": 0.09413415420339033
+    },
+    {
+      "id": 309,
+      "name": "Rave Momentum",
+      "before_cpu_ratio": 0.83137482984048,
+      "after_cpu_ratio": 0.651808556433914,
+      "reduction": 0.21598714197424074
+    },
+    {
+      "id": 310,
+      "name": "Hyper Engine",
+      "before_cpu_ratio": 0.992515802418089,
+      "after_cpu_ratio": 0.743403625804329,
+      "reduction": 0.2509906401558971
+    },
+    {
+      "id": 311,
+      "name": "Neverland Pulse",
+      "before_cpu_ratio": 0.839313237639961,
+      "after_cpu_ratio": 0.621820301866762,
+      "reduction": 0.25913202129965296
+    },
+    {
+      "id": 312,
+      "name": "Oceanic Ivory",
+      "before_cpu_ratio": 0.87267751359058,
+      "after_cpu_ratio": 0.669104516586518,
+      "reduction": 0.2332740260104479
+    },
+    {
+      "id": 313,
+      "name": "Temple Sequence",
+      "before_cpu_ratio": 0.945427087984076,
+      "after_cpu_ratio": 0.725345239338316,
+      "reduction": 0.23278563883232728
+    },
+    {
+      "id": 314,
+      "name": "Ocean Prism",
+      "before_cpu_ratio": 0.633790768287262,
+      "after_cpu_ratio": 0.526187386450831,
+      "reduction": 0.1697774521506764
+    },
+    {
+      "id": 315,
+      "name": "Oneiric Atmosphere",
+      "before_cpu_ratio": 0.435454068388376,
+      "after_cpu_ratio": 0.421915427825183,
+      "reduction": 0.031090857902188906
+    },
+    {
+      "id": 316,
+      "name": "Flash Dream",
+      "before_cpu_ratio": 0.788059350897065,
+      "after_cpu_ratio": 0.736684180607599,
+      "reduction": 0.06519200645355527
+    },
+    {
+      "id": 317,
+      "name": "Memory Glow",
+      "before_cpu_ratio": 0.442223388546951,
+      "after_cpu_ratio": 0.434721431016408,
+      "reduction": 0.01696418082994844
+    },
+    {
+      "id": 318,
+      "name": "Sky Current II",
+      "before_cpu_ratio": 0.775743928797545,
+      "after_cpu_ratio": 0.580570301730093,
+      "reduction": 0.25159542965419546
+    },
+    {
+      "id": 319,
+      "name": "Launchlight",
+      "before_cpu_ratio": 0.681100090788074,
+      "after_cpu_ratio": 0.545178591795824,
+      "reduction": 0.1995617102839916
+    },
+    {
+      "id": 320,
+      "name": "Chrome Signal",
+      "before_cpu_ratio": 0.509620148665727,
+      "after_cpu_ratio": 0.431496907669005,
+      "reduction": 0.15329700209315122
+    },
+    {
+      "id": 321,
+      "name": "Chrome Circuit",
+      "before_cpu_ratio": 0.531269291897746,
+      "after_cpu_ratio": 0.420238311381784,
+      "reduction": 0.20899190337041385
+    },
+    {
+      "id": 322,
+      "name": "Radiant Circuit",
+      "before_cpu_ratio": 0.610536767957842,
+      "after_cpu_ratio": 0.424220324620349,
+      "reduction": 0.305168260317384
+    },
+    {
+      "id": 323,
+      "name": "Arctic Circuit",
+      "before_cpu_ratio": 0.529442975492882,
+      "after_cpu_ratio": 0.412512000700896,
+      "reduction": 0.22085659873592578
+    },
+    {
+      "id": 324,
+      "name": "Silver Signal",
+      "before_cpu_ratio": 0.736180151942518,
+      "after_cpu_ratio": 0.616194705981499,
+      "reduction": 0.16298380993350614
+    },
+    {
+      "id": 325,
+      "name": "Astral Pulse",
+      "before_cpu_ratio": 0.541782739392557,
+      "after_cpu_ratio": 0.544923938992609,
+      "reduction": -0.005797895303150558
+    },
+    {
+      "id": 326,
+      "name": "Midnight Thread",
+      "before_cpu_ratio": 0.908335451717321,
+      "after_cpu_ratio": 0.669344785536588,
+      "reduction": 0.2631083766783421
+    },
+    {
+      "id": 327,
+      "name": "Golden Thread",
+      "before_cpu_ratio": 0.619672520385477,
+      "after_cpu_ratio": 0.552681740736094,
+      "reduction": 0.10810674581424129
+    },
+    {
+      "id": 328,
+      "name": "Radiant Drift",
+      "before_cpu_ratio": 0.673831678399349,
+      "after_cpu_ratio": 0.654018213692585,
+      "reduction": 0.029404175170021474
+    },
+    {
+      "id": 329,
+      "name": "Crystal Drift",
+      "before_cpu_ratio": 0.642150902122941,
+      "after_cpu_ratio": 0.628984963694689,
+      "reduction": 0.02050287305480003
+    },
+    {
+      "id": 330,
+      "name": "Golden Echo",
+      "before_cpu_ratio": 0.899284810592986,
+      "after_cpu_ratio": 0.6675651103226,
+      "reduction": 0.2576710932297307
+    }
+  ],
+  "count": 60,
+  "core_oversampling_retained": 4,
+  "before_bank_sha256": "540bad3db9537e6756cff3f314404fa424e14998a8a5d2c0337c8c8f638d51cd",
+  "after_bank_sha256": "f8a493d9bc71e936f36588c341fe1bef478ac22863c592cfd7a954fbd87277c1",
+  "before_report_sha256": "d4ebc4d3b5460e9134a1d8ad3d28fbf23dc39cf3b3ee36e9d0259ff272cc5c73",
+  "after_report_sha256": "4e30f45e35a08c4614b0afc8cf56355f7a8125c13d783feef3a4fb080e402deb",
+  "audit_binary_sha256": "0d8d79aa3aea66dbef03f5cd5d2ef48271d21ba6cfd2826ca66bfa58a9242714",
+  "median_before": 0.8047236580290895,
+  "median_after": 0.6190567408023365,
+  "maximum_before": 1.003086274484687,
+  "maximum_after": 0.744086558127772,
+  "scope": "First 0.9.13 shortlist versus revised preset budget on the same native machine/executable, 20 overlapping four-note chords at velocity100, 48kHz/128frames, no competing local audio/compile job. Filters and engine quality retained; preset unison counts and VCA release changed. Native elapsed-work ratios, not FL Studio percentages or a claim of identical audio."
+}

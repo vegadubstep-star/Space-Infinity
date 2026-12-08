@@ -3,10 +3,10 @@
   "recordings": 142,
   "resource_packs": 32,
   "recording_bundle_sha256": "4385a7c04f0d4b95623a11f7001e9d431ccaeffeab66d43181e6000c7f0d95af",
-  "custom_table_presets": 77,
+  "custom_table_presets": 109,
   "arp_patterns": 100,
   "midi_reference_replacements": 32,
-  "pads_long_mode_disabled": 65,
+  "pads_long_mode_disabled": 60,
   "legacy_choir_factory_uses": 0,
   "passed": true
 }

@@ -89,7 +89,7 @@ def verify_factory400(archive,version,prefix,folder):
         assert windows['status']=='passed' and windows['source_commit']==m['source_commit']
         assert windows['native_regressions']==int(count[1]) and windows['installer_install_uninstall']=='passed'
         assert windows['test_log_sha256']==hashlib.sha256(read('audit/WINDOWS_NATIVE_TESTS.txt')).hexdigest()
-        expected={'Bass':75,'Leads':95,'Plucks':80,'Pads':65,'Stabs':35,'Instruments':35,'Arps':15}
+        expected={'Bass':75,'Leads':110,'Plucks':85,'Pads':60,'Stabs':30,'Instruments':25,'Arps':15} if tuple(map(int,version.split('.'))) >= (0,9,13) else {'Bass':75,'Leads':95,'Plucks':80,'Pads':65,'Stabs':35,'Instruments':35,'Arps':15}
         assert catalog['active_presets']==audit['presets']==400 and catalog['categories']==audit['categories']==expected
         assert catalog['bank_sha256']==audit['bank_sha256']
         if tuple(map(int,version.split('.'))) >= (0,9,10):
@@ -104,7 +104,7 @@ def verify_factory400(archive,version,prefix,folder):
             if tuple(map(int,version.split('.'))) >= (0,9,11):
                 assert 'SpaceInfinityPresetFxRack' in native
                 assert f'UPDATE_{version.replace(".","")}.md' in m['files']
-            required_bank_version='0.9.12' if tuple(map(int,version.split('.'))) >= (0,9,12) else '0.9.10'
+            required_bank_version='0.9.13' if tuple(map(int,version.split('.'))) >= (0,9,13) else '0.9.12' if tuple(map(int,version.split('.'))) >= (0,9,12) else '0.9.10'
             assert catalog['sound_quality_revision']==1 and catalog['minimum_version']==required_bank_version
             assert 'SpaceInfinitySampleFidelityCore' in native and 'SpaceInfinityAnalogueResponseCore' in native
             assert doc('audit/SOUND_REFINEMENT_WINDOWS_VALIDATION.json')['status']=='passed'

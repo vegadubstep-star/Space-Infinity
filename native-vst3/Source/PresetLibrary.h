@@ -72,6 +72,22 @@ public:
             juce::TemporaryFile archive(directory.getNonexistentChildFile("bundled_"+id,".zip"));
             if(!archive.getFile().replaceWithData(data,bytes))return juce::Result::fail("Cannot stage bundled presets.");
             int count=0;r=importBank(archive.getFile(),count);if(r.failed())return r;
+            if(id=="anthem400"){
+                // A revised factory sound can move from Bass to Lead while
+                // keeping its stable key. Regroup once on a bundle revision;
+                // subsequent startups retain the owner's manual order.
+                r=mutate([&]{
+                    const juce::StringArray roles{"Bass","Lead","Pluck","Pads","Stabs","Instruments","Arps & Sequences"};
+                    const auto rank=[&](const Entry& entry){
+                        if(entry.factory==0)return 0;
+                        if(!entry.key.startsWith("Uuser_"+id+"_"))return 100;
+                        const auto role=browseCategory(entry.category);
+                        const int at=roles.indexOf(role);return at>=0?at+1:90;
+                    };
+                    std::stable_sort(bank.begin(),bank.end(),[&](const Entry& a,const Entry& b){return rank(a)<rank(b);});
+                    return juce::Result::ok();
+                });if(r.failed())return r;
+            }
             return marker.replaceWithText(hash)?juce::Result::ok():juce::Result::fail("Cannot record bundled-bank installation.");
         }();bootstrap.exit();return result;
     }

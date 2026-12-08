@@ -16,7 +16,7 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  std::map<juce::String,int> regionCounts{{"Nylon",48}};for(const auto& instrument:*instruments.getArray())regionCounts[instrument["id"].toString()]=instrument["zones"].size();
  const auto shipping=juce::JSON::parse(catalogue.getSiblingFile("Factory400").getChildFile("Catalogue.json"));require(shipping["presets"].size()==400,"Missing shipping catalogue");std::map<juce::String,juce::var> expectedEntries;for(const auto& row:*shipping["presets"].getArray())expectedEntries[row["id"].toString()]=row;
  int expectedReferences=0;for(const auto& row:*recipes.getArray())if(row["factory_map"].toString().startsWith("Refresh_"))++expectedReferences;
- std::map<juce::String,int> categories;juce::String previousCategory;std::set<juce::String> blocks;int mappedGuitars=0,mappedReferences=0,arps=0,makinaArps=0;
+ std::map<juce::String,int> categories;juce::String previousCategory;std::set<juce::String> blocks;int mappedGuitars=0,mappedReferences=0,capturedReferences=0,arps=0,makinaArps=0;
  const auto initial=bank.entries();
  for(size_t index=1;index<initial.size();++index){const auto& entry=initial[index];++categories[entry.category];
   if(entry.category!=previousCategory){require(blocks.insert(entry.category).second,"Factory sections are scattered or repeated");previousCategory=entry.category;}
@@ -26,12 +26,16 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   require(p->refinedSoundEnabled(),"New factory sound does not select the refined engine");
   const auto program=recipes[id.getTrailingIntValue()-1]["factory_map"].toString();
   if(program.isNotEmpty()){const auto regions=regionCounts.find(program);require(regions!=regionCounts.end()&&p->importedSampleRegions()==regions->second,"Factory instrument map incomplete");if(program=="Nylon")++mappedGuitars;else ++mappedReferences;juce::MemoryBlock portable;p->getStateInformation(portable);auto xml=juce::AudioProcessor::getXmlFromBinary(portable.getData(),int(portable.getSize()));require(xml&&xml->getChildByName("SAMPLE_MAP")&&!xml->hasAttribute("factorySampleMap"),"User export relies on a factory resource reference");}
-  else require(p->importedSampleRegions()==0,"A previous instrument map leaked into another preset");
+  else if(recipes[id.getTrailingIntValue()-1]["sample_state"].toString().isNotEmpty()){
+   ++capturedReferences;require(p->importedSampleRegions()==1,"Captured factory voice must contain its playable sample region");
+   juce::MemoryBlock portable;p->getStateInformation(portable);auto xml=juce::AudioProcessor::getXmlFromBinary(portable.getData(),int(portable.getSize()));
+   require(xml&&xml->getChildByName("SAMPLE_MAP")&&!xml->hasAttribute("factorySampleMap"),"Captured factory voice export lost its embedded recording");
+  }else require(p->importedSampleRegions()==0,"A previous instrument map leaked into another preset");
   if(entry.category=="Arps"){++arps;if(entry.tags.contains("Makina"))++makinaArps;require(p->state.getRawParameterValue("tranceArpCustom")->load()>.5f,"Arp phrase is not editable");}
   if(entry.category=="Bass")require(p->state.getRawParameterValue("tranceArpEnabled")->load()<.5f,"Bass plays an unwanted automatic pattern");
  }
- require(categories==std::map<juce::String,int>{{"Bass",75},{"Leads",95},{"Plucks",80},{"Pads",65},{"Stabs",35},{"Instruments",35},{"Arps",15}},"Factory category quotas incorrect");
- require(mappedGuitars==4&&mappedReferences==expectedReferences&&mappedReferences>0&&arps==15&&makinaArps==10,"Factory instrument/arp selection missing");
+ require(categories==std::map<juce::String,int>{{"Bass",75},{"Leads",110},{"Plucks",85},{"Pads",60},{"Stabs",30},{"Instruments",25},{"Arps",15}},"Factory category quotas incorrect");
+ require(mappedGuitars==3&&capturedReferences==21&&mappedReferences==expectedReferences&&mappedReferences>0&&arps==15&&makinaArps==10,"Factory instrument/arp selection missing");
  require(p->getParameters().size()==10555,"Host parameter count changed");
  const auto replacementKey=initial[1].key;require(p->loadBankPreset(1).wasOk(),"Factory replacement fixture");auto* cutoff=p->state.getParameter("cutoff");cutoff->setValueNotifyingHost(cutoff->convertTo0to1(777));require(p->replaceBankPreset(1).wasOk(),"Cannot replace a new factory sound");
  require(bank.updateDetails(1,"My polished factory bass","Local producer","Personal Bass").wasOk(),"Cannot retag factory replacement");
@@ -76,5 +80,30 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  require(revision->loadBankPreset(revision->presetBank().indexForKey(soundKey)).wasOk()&&!revision->refinedSoundEnabled()&&std::abs(revision->state.getRawParameterValue("cutoff")->load()-432)<.01f,"Sound revision overwrote an owner edit");
  const int renamedIndex=revision->presetBank().indexForKey(metadataKey);require(revision->presetBank().entries()[size_t(renamedIndex)].name=="Owner title"&&revision->loadBankPreset(renamedIndex).wasOk()&&!revision->refinedSoundEnabled(),"Sound revision overwrote an owner rename");
  require(revision->ensureBundledPresets().wasOk()&&revision->presetBank().entries().size()==401,"Sound revision is not idempotent");
+ // Exercise the owner's actually released 0.9.12 library as well as the
+ // historical 0.9.9 fixture. New ordering/names must not duplicate the bank,
+ // overwrite user edits, or rewrite a saved old expression response.
+ const auto releasedDirectory=directory.getChildFile("0912 factory upgrade");
+ auto released=std::make_unique<SpaceInfinityProcessor>(releasedDirectory,false);int releasedCount=0;
+ const auto releasedArchive=catalogue.getParentDirectory().getSiblingFile("Tests").getChildFile("fixtures/Factory400_0912.zip");
+ require(released->presetBank().importBank(releasedArchive,releasedCount).wasOk()&&releasedCount==400,"Cannot load released 0912 fixture");
+ require(released->loadBankPreset(released->presetBank().indexForKey(soundKey)).wasOk(),"Cannot load released owner-edit fixture");
+ auto* releasedCutoff=released->state.getParameter("cutoff");releasedCutoff->setValueNotifyingHost(releasedCutoff->convertTo0to1(543));
+ require(released->replaceBankPreset(released->presetBank().indexForKey(soundKey)).wasOk(),"Cannot edit released factory fixture");
+ require(released->presetBank().updateDetails(released->presetBank().indexForKey(metadataKey),"Owner 0912 title","Owner","Personal").wasOk(),"Cannot rename released factory fixture");
+ const auto ownerFile=releasedDirectory.getChildFile(released->presetBank().entries()[size_t(released->presetBank().indexForKey(soundKey))].file);
+ const auto ownerHash=juce::SHA256(ownerFile).toHexString();released.reset();
+ released=std::make_unique<SpaceInfinityProcessor>(releasedDirectory,true);
+ require(released->presetBank().entries().size()==401,"0912 upgrade duplicated factory entries");
+ std::set<juce::String> releasedBlocks;juce::String releasedRole;for(const auto& item:released->presetBank().entries())if(item.factory!=0){if(item.category!=releasedRole){require(releasedBlocks.insert(item.category).second,"0912 factory upgrade scattered the category sections");releasedRole=item.category;}}
+ const int current=released->presetBank().indexForKey(untouchedKey);require(current>=0,"0912 upgrade lost untouched sound");
+ const auto& currentEntry=released->presetBank().entries()[size_t(current)];
+ require(currentEntry.name==expectedEntries.at("A003")["name"].toString()&&juce::SHA256(releasedDirectory.getChildFile(currentEntry.file)).toHexString()==expectedEntries.at("A003")["sha256"].toString(),"0912 untouched sound did not receive the exact new payload");
+ require(released->loadBankPreset(current).wasOk(),"Cannot recall updated 0912 sound");juce::MemoryBlock response;released->getStateInformation(response);
+ auto responseXml=juce::AudioProcessor::getXmlFromBinary(response.getData(),int(response.getSize()));require(responseXml&&responseXml->getIntAttribute("expressionRevision",0)==1,"Updated factory sound lost new expression response");
+ require(released->loadBankPreset(released->presetBank().indexForKey(soundKey)).wasOk()&&std::abs(released->state.getRawParameterValue("cutoff")->load()-543)<.01f&&juce::SHA256(ownerFile).toHexString()==ownerHash,"0912 upgrade changed a personal edit");
+ released->getStateInformation(response);responseXml=juce::AudioProcessor::getXmlFromBinary(response.getData(),int(response.getSize()));require(responseXml&&responseXml->getIntAttribute("expressionRevision",0)==0,"0912 personal edit acquired a different expression response");
+ require(released->presetBank().entries()[size_t(released->presetBank().indexForKey(metadataKey))].name=="Owner 0912 title","0912 upgrade replaced personal metadata");
+ require(released->ensureBundledPresets().wasOk()&&released->presetBank().entries().size()==401,"0912 repeated upgrade is not idempotent");released.reset();
  revision.reset();upgraded.reset();p.reset();directory.deleteRecursively();std::cout<<"Factory 400 bank: startup, migration, 099 fingerprint update, personal edit preservation and project recall passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Installed bank: "<<e.what()<<'\n';return 94;}}

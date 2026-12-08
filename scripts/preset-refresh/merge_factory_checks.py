@@ -9,7 +9,7 @@ import argparse,copy,hashlib,json,zipfile
 def entries(bank):
  with zipfile.ZipFile(bank) as z:return {int(r['id'][1:]):r for r in json.loads(z.read('Bank.json'))['presets']}
 def main():
- p=argparse.ArgumentParser();p.add_argument('bank',type=Path);p.add_argument('--revision',nargs=2,action='append',metavar=('BANK','REPORT_DIRECTORY'),required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();final=entries(a.bank);available={g:{} for g in ('collection-max','collection-controls-max','collection-performance')};proof=[]
+ p=argparse.ArgumentParser();p.add_argument('bank',type=Path);p.add_argument('--revision',nargs=2,action='append',metavar=('BANK','REPORT_DIRECTORY'),required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--groups',nargs='+',choices=('collection-max','collection-controls-max','collection-performance'),default=('collection-max','collection-controls-max','collection-performance'));a=p.parse_args();final=entries(a.bank);available={g:{} for g in a.groups};proof=[]
  for bank_path,directory in a.revision:
   bank=Path(bank_path);directory=Path(directory);manifest=entries(bank);sha=hashlib.sha256(bank.read_bytes()).hexdigest();inputs=json.loads((directory/'INPUT.json').read_text());assert inputs['bank_sha256']==sha,(bank,'stale native input')
   for group in available:

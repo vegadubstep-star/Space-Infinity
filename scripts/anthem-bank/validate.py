@@ -5,7 +5,7 @@ from build import INVENTORY,BASE,patch
 root=Path(__file__).resolve().parents[2]
 folder=root/'native-vst3/Presets/Factory400'
 recipes=json.loads((folder/'Recipes.json').read_text())
-expected={'Bass':75,'Leads':95,'Plucks':80,'Pads':65,'Stabs':35,'Instruments':35,'Arps':15}
+expected={'Bass':75,'Leads':110,'Plucks':85,'Pads':60,'Stabs':30,'Instruments':25,'Arps':15}
 assert len(recipes)==400 and len(set(r['name'] for r in recipes))==400
 assert dict(collections.Counter(r['category'] for r in recipes))==expected
 phrases=set();fingerprints=set();sample_maps=0
@@ -15,7 +15,9 @@ for row in recipes:
   assert key in INVENTORY,key
   p=INVENTORY[key];assert p['minimum']-1e-5<=value<=p['maximum']+1e-5,(row['name'],key,value)
   if p['type'] in ('boolean','choice','integer'):assert abs(value-round(value))<1.e-6
- digest=hashlib.sha256(json.dumps([row['settings'],row['routes'],row.get('factory_map')],sort_keys=True).encode()).hexdigest();assert digest not in fingerprints,row['name'];fingerprints.add(digest)
+ resource=row.get('factory_map') or (hashlib.sha256((root/row['sample_state']).read_bytes()).hexdigest() if row.get('sample_state') else None)
+ if row.get('wavetable_file'):resource=[resource,hashlib.sha256((root/row['wavetable_file']).read_bytes()).hexdigest()]
+ digest=hashlib.sha256(json.dumps([row['settings'],row['routes'],resource],sort_keys=True).encode()).hexdigest();assert digest not in fingerprints,row['name'];fingerprints.add(digest)
  if row['category']=='Bass':assert values['tranceArpEnabled']==0 and values['patternMode']==0
  if row['category']=='Arps':
   assert values['tranceArpEnabled']==1 and values.get('tranceArpCustom')==1
@@ -27,8 +29,12 @@ for row in recipes:
    assert row['factory_map'] in {x['id'] for x in json.loads((root/'docs/preset-refresh/INSTRUMENTS.json').read_text())}
  for route in row['routes']:
   assert 0<=route['source']<=9 and route['target'] in INVENTORY
-  if 3<=route['source']<=5:assert route['target'] not in ('gain','presetTrim','presetReferenceGain','ampSustain','osc1Gain','osc2Gain','sampleGain'),'Unintended amplitude LFO'
-assert sum(r.get('factory_map')=='Nylon' for r in recipes)==4 and sample_maps>=4 and len(phrases)==15
+  if 3<=route['source']<=5 and route['target'] in ('gain','presetTrim','presetReferenceGain','ampSustain','osc1Gain','osc2Gain','sampleGain'):
+   # A reconstructed per-note envelope may shape amplitude. Free-running
+   # amplitude movement remains forbidden in steady factory voices.
+   source=route['source']-3;mode='designerLfoMode' if source==0 else f'designerLfo{source+1}Mode'
+   assert values.get(mode,0)==2,'Unintended amplitude LFO'
+assert sum(r.get('factory_map')=='Nylon' for r in recipes)==3 and sample_maps>=4 and len(phrases)==15
 assert sum(r['category']=='Arps' and 'Makina' in r['tags'] for r in recipes)==10
 with zipfile.ZipFile(folder/'Infinity_Factory_400.zip') as bank:
  manifest=json.loads(bank.read('Bank.json'));assert len(manifest['presets'])==400
@@ -43,6 +49,6 @@ with zipfile.ZipFile(folder/'Infinity_Factory_400.zip') as bank:
   raw=bank.read(r['file']);assert hashlib.sha256(raw).hexdigest()==r['sha256'];magic,length=struct.unpack('<II',raw[:8]);assert magic==0x21324356
   assert raw==patch(recipes[int(r['id'][1:])-1],True),'Shipping state differs from its authored recipe'
   xml=ET.fromstring(raw[8:8+length]);assert xml.tag=='PARAMETERS' and xml.get('presetDisplayName')==r['name']
-  assert manifest['minimum_version']=='0.9.12' and xml.get('soundQualityRevision')=='1'
+  assert manifest['minimum_version']=='0.9.13' and xml.get('soundQualityRevision')=='1' and xml.get('expressionRevision')=='1'
   assert history[r['id']] in r.get('previous_sha256s',[]),'Released factory fingerprint missing'
 print('Factory 400: counts, categories, names, parameter ranges, unique states/phrases, automatic assets, LFO amplitude safeguards and ZIP hashes passed.')

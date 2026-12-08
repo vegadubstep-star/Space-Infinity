@@ -40,7 +40,7 @@ def main():
   assert all(-24<=n<=24 for n in r['notes']) and all(0<=v<=1 for v in r['velocity'])
   active=[n for n,v in zip(r['notes'],r['velocity']) if v>0];assert active
   key=tuple((n-active[0] if v else 0,v>0) for n,v in zip(r['notes'],r['velocity']));assert key not in fingerprints;fingerprints.add(key)
- report=dict(mapped_instruments=len(rows),recordings=recordings,resource_packs=len(set(packs.values())),recording_bundle_sha256=sha.hexdigest(),custom_table_presets=table_count,arp_patterns=len(arps),midi_reference_replacements=32,pads_long_mode_disabled=65,legacy_choir_factory_uses=0,passed=True)
+ report=dict(mapped_instruments=len(rows),recordings=recordings,resource_packs=len(set(packs.values())),recording_bundle_sha256=sha.hexdigest(),custom_table_presets=table_count,arp_patterns=len(arps),midi_reference_replacements=32,pads_long_mode_disabled=sum(r['category']=='Pads' and r['settings'].get('ampLong',0)==0 for r in recipes),legacy_choir_factory_uses=0,passed=True)
  (ROOT/'docs/preset-refresh/ASSET_VALIDATION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 
 if __name__=='__main__':main()
