@@ -298,6 +298,7 @@ APVTS::ParameterLayout makeLayout(){
     for(int lfo=0;lfo<3;++lfo)f(("lfoBendRange"+juce::String(lfo)).toRawUTF8(),"LFO extended curve range",1,3,1);
     return p;
 }
+template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
 float osc(double x,int wave){ if(x<0||x>=1)x-=std::floor(x); switch(wave){case 1:return x<0.48?1.0f:-1.0f;case 2:return std::sin(float(juce::MathConstants<double>::twoPi*x));case 3:return float(4*std::abs(x-0.5)-1);default:return float(2*x-1);} }
 }
 juce::String SpaceInfinityProcessor::eqId(int band,const char* field){
@@ -700,9 +701,16 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
     if(userSample(source)&&!importedRegions.empty()&&zone<0)return;
     const Sample* sample=&sampleForSource(source,zone);
     if(source != 0 && sample->audio->getNumSamples() < 2)return;
+    if(adaptiveReleaseBudget.load(std::memory_order_relaxed)&&voiceMode==0){
+        const auto tapCount=[&](int oscillator){const auto prefix="osc"+juce::String(oscillator);infinity::UnisonSettings settings;settings.stack=int(param((prefix+"Stack").toRawUTF8()));return int(param((prefix+"Unison").toRawUTF8()))*(param("manualUnison")>.5f?settings.groups():1)*(param((prefix+"Enabled").toRawUTF8())>.5f);};
+        const int taps=source==0||param("sampleOscEnabled")>.5f?juce::jmax(1,(source==0?tapCount(1):0)+tapCount(2)):1;
+        int active=0;Voice* quiet=nullptr;for(auto& v:voices)if(v.active&&!v.pressureFade){++active;if(v.released&&(!quiet||v.env<quiet->env))quiet=&v;}
+        const int budget=juce::jlimit(2,16,144/taps);
+        if(active>=budget&&quiet){quiet->pressureLength=quiet->pressureFade=juce::jmax(1,int(sr*(.012+.068*juce::jlimit(0.f,1.f,quiet->env*1.4f))));}
+    }
     auto* found=&voices[0];
     if(voiceMode==0)for(auto& v:voices)if(!v.active){found=&v;break;}
-    if(voiceMode==0&&found->active)found=&*std::min_element(voices.begin(),voices.end(),[](const Voice& a,const Voice& b){return a.age<b.age;});
+    if(voiceMode==0&&found->active)found=&*std::min_element(voices.begin(),voices.end(),[voiced=circuitVoicing.load(std::memory_order_relaxed)](const Voice& a,const Voice& b){if(voiced){if(a.released!=b.released)return a.released;if(a.released&&a.env!=b.env)return a.env<b.env;}return a.age<b.age;});
     const bool monoPrevious=voiceMode==1&&monoGlideValid&&monoGlideChannel==channel&&monoGlideSource==source;
     const bool legatoPrevious=voiceMode==2&&found->active&&!found->released&&found->channel==channel&&found->source==source;
     const bool glideFromPrevious=(monoPrevious||legatoPrevious)&&param("glideTime")>0;
@@ -899,7 +907,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float decayStep=float(1.0/std::max(1.0,juce::jlimit(0.005,8.0,double(param("ampDecay"))*std::exp2(double(modulation[15])*2))*sr));
     const float releaseFactor=(release==0&&!declick)?0:float(std::exp(-1.0/(double(declick?juce::jmax(.0015f,release):release)*sr)));
     const float releaseFactorSub=declick?float(std::exp(-1.0/(double(juce::jmax(.006f,release))*sr))):releaseFactor;
-    const float sampleWidth=studioFlow&&!sampleOriginal.load(std::memory_order_relaxed)?std::exp2(macroValues[1]->load()*.75f):1;
+    const float sampleWidth=studioFlow&&!sampleOriginal.load(std::memory_order_relaxed)?std::exp2(macroValues[1]->load()*(circuitVoicing.load(std::memory_order_relaxed)?.45f:.75f)):1;
     const bool sampleLayer=param("sampleOscEnabled")>.5f;const float sampleGain=juce::Decibels::decibelsToGain(param("sampleGain"));const bool sampleFidelity=param("sampleFidelity")>.5f,sampleStereo=param("sampleStereo")>.5f;
     const bool osc1Enabled=param("osc1Enabled")>.5f,osc2Enabled=param("osc2Enabled")>.5f;
     const int wave=int(param("wave"));
@@ -918,6 +926,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const bool manualUnison=param("manualUnison")>.5f;std::array<infinity::UnisonSettings,2> unisonSettings;for(int i=0;i<2;++i){const auto prefix="osc"+juce::String(i+1);auto& u=unisonSettings[size_t(i)];u.mode=int(param((prefix+"UnisonMode").toRawUTF8()));u.stack=int(param((prefix+"Stack").toRawUTF8()));u.amount=param((prefix+"Detune").toRawUTF8());u.range=param((prefix+"Range").toRawUTF8());u.blend=param((prefix+"Blend").toRawUTF8());}
     const float wtSpread[]{param("osc1WTSpread"),param("osc2WTSpread")},warpSpread[]{param("osc1WarpSpread"),param("osc2WarpSpread")};
     const bool modernUnison=param("modernUnison")>.5f;
+    const bool voiced=circuitVoicing.load(std::memory_order_relaxed);
     const float detuneA=modernUnison?param("osc1Detune")*.04f:detune*param("osc1Spread"),detuneB=modernUnison?param("osc2Detune")*.04f:detune*param("osc2Spread");
     const float spreadA=modernUnison?1:param("osc1Spread"),spreadB=modernUnison?1:param("osc2Spread"),blendA=param("osc1Blend"),blendB=param("osc2Blend");
     const float pitchVelocity=param("pitchEnvVelocity"),pitchAmount=param("pitchEnvAmount"),pitchAttack=param("pitchEnvAttack"),pitchDecay=param("pitchEnvDecay");
@@ -932,13 +941,18 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     prepareStack(unisonRates1,unison1,detuneA,0);
     prepareStack(unisonRates2,unison2,detuneB,1);
     if(sharedUnison)for(int oscillator=0;oscillator<2;++oscillator){const auto& rates=oscillator?unisonRates2:unisonRates1;for(int i=0;i<(manualUnison?(oscillator?unison2:unison1)*unisonSettings[size_t(oscillator)].groups():(oscillator?unison2:unison1));++i)unisonLogRates[size_t(oscillator)][size_t(i)]=std::log2(std::max(1.e-30,std::abs(rates[size_t(i)])));}
-    struct StackGeometry {int total=0;float normalisation=1;std::array<float,128> weights{};std::array<double,128> spread{};std::array<float,128> stereoSpread{};};
+    struct StackGeometry {int total=0;float normalisation=1,spreadPower=0;std::array<float,128> weights{};std::array<double,128> spread{};std::array<float,128> stereoSpread{};};
     std::array<StackGeometry,2> stackGeometry;
     for(int oscillator=0;oscillator<2;++oscillator){auto& geometry=stackGeometry[size_t(oscillator)];const int count=oscillator==0?unison1:unison2;const auto& settings=unisonSettings[size_t(oscillator)];const float blend=oscillator==0?blendA:blendB;
         const int centres=count==1?1:count%2==0?2:1;geometry.normalisation=centres+(count-centres)*blend;
         if(manualUnison){geometry.normalisation=0;for(int i=0;i<count;++i)geometry.normalisation+=settings.weight(i,count);geometry.normalisation*=settings.groups();}
         geometry.normalisation=juce::jmax(.00001f,geometry.normalisation);geometry.total=count*(manualUnison?settings.groups():1);
         for(int i=0;i<geometry.total;++i){const int local=i%count;const bool centre=std::abs(2*local-(count-1))<=1;geometry.weights[size_t(i)]=manualUnison?settings.weight(local,count):(centre?1.f:blend);geometry.spread[size_t(i)]=count==1?0.:2.*double(local)/double(count-1)-1.;geometry.stereoSpread[size_t(i)]=count==1?0.f:2.f*float(local)/float(count-1)-1.f;}
+    }
+    if(voiced)for(auto& geometry:stackGeometry){
+        geometry.normalisation/=infinity::unisonBodyGain(geometry.weights.data(),geometry.total);
+        double power=0,spreadPower=0;for(int i=0;i<geometry.total;++i){const double square=geometry.weights[size_t(i)]*geometry.weights[size_t(i)];power+=square;spreadPower+=square*geometry.stereoSpread[size_t(i)]*geometry.stereoSpread[size_t(i)];}
+        geometry.spreadPower=float(spreadPower/std::max(1.e-20,power));
     }
     float noiseLevel=juce::jlimit(0.0f,1.0f,param("noiseLevel")+0.5f*modulation[11]);
     const int noiseType=int(param("noiseType")),noiseMode=int(param("noiseMode")),noiseAttackType=int(param("noiseAttackType"));
@@ -1042,6 +1056,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     auto msg=inputMidi.begin();
     std::array<float,5> priorColourInputs{};bool colourPrepared=false;AnalogueColourSettings colour,voltageColour;
     float priorCharacter=-1,warmthCentre=0,warmthScale=1;
+    double cachedBendExponent=std::numeric_limits<double>::infinity(),cachedBendRatio=1;
     for(int s=0;s<b.getNumSamples();++s){
         if(voiceMode==1){if(voices.front().active&&!voices.front().released)monoGlideIdle=0;else{monoGlideIdle+=1/sr;if(monoGlideIdle>juce::jmax(.25,glideSeconds*2))monoGlideValid=false;}}
         const float melt=oscillatorMeltAmount.getNextValue();
@@ -1127,10 +1142,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float warmthDrive=1.0f+character*1.8f;
         const float warmthBias=character*0.07f;
         if(character!=priorCharacter){warmthCentre=std::tanh(warmthBias);warmthScale=1.0f/std::tanh(warmthDrive);priorCharacter=character;}
-        const double bendRatio=std::exp2(masterOctave+pitchBend.getNextValue()/12.0);
+        const double bendExponent=masterOctave+pitchBend.getNextValue()/12.0;if(bendExponent!=cachedBendExponent){cachedBendExponent=bendExponent;cachedBendRatio=exp2OrUnity(bendExponent);}const double bendRatio=cachedBendRatio;
         const float circuitCutoff=analogueCutoff.getNextValue();
         const float circuitResonance=analogueResonance.getNextValue();
-        const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*std::exp2(lfo*lfoDepth*2+movement*motionDepth*3));
+        const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*exp2OrUnity(lfo*lfoDepth*2+movement*motionDepth*3));
         double filterInputPower=0,filterOutputPower=0;
         for(auto& v:voices){if(v.retireRemaining>0){const float t=float(v.retireRemaining)/v.retireLength;const float fade=.5f-.5f*std::cos(juce::MathConstants<float>::pi*t);v.lastL=v.tailL*fade;v.lastR=v.tailR*fade;out+=(v.lastL+v.lastR)*.5f;side+=(v.lastL-v.lastR)*.5f;--v.retireRemaining;continue;}if(!v.active){
             if(upgraded){const auto advance=[](double& phase,double rate){phase+=rate;if(phase<0||phase>=1)phase-=std::floor(phase);};
@@ -1179,7 +1194,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // headroom instead of pinning note attacks at a hard frequency cap.
                 if(cutoffOctaves>0){const float room=std::log2(ceiling/voiceBaseFc);cutoffOctaves=room>0?room*std::tanh(cutoffOctaves/room):0;}
             }
-            const float targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*std::exp2(cutoffOctaves));
+            const float targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*exp2OrUnity(cutoffOctaves));
             if(v.smoothFc<=0)v.smoothFc=targetVoiceFc;else v.smoothFc+=(declick?cutoffSmoothing:1)*(targetVoiceFc-v.smoothFc);
             const float voiceFc=v.smoothFc;
             v.filterCoefficients.update(voiceFc,sr,filterMode,stereoFilters);
@@ -1214,7 +1229,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(voiceMode==1&&!v.released){monoGlideValid=true;monoGlidePitch=v.pitch;monoGlideChannel=v.channel;monoGlideSource=v.source;}
             const auto drift=(character>0.0f||detail[0]>0||detail[5]>0||soundLife>0)?v.drift.next(driftSlew,driftInterval):std::array<float,2>{};
             const double sampleCents=v.source!=0?(soundLife*(3.5*drift[0]+2*v.calibration.tuneA)+double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale):0;
-            const double sampleGlide=std::exp2((v.pitch-v.note)/12.0+sampleCents/1200.0);
+            const double sampleGlide=v.source!=0?exp2OrUnity((v.pitch-v.note)/12.0+sampleCents/1200.0):1.;
             float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0;
             if(v.source==4&&!sampleOriginal.load(std::memory_order_relaxed)){
                 const auto& grainSample=sampleForSource(v.source,v.sampleZone);
@@ -1291,8 +1306,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }
             if(v.source!=0){const float scale=sampleGain*v.mappedGain*(sampleFidelity?1.0f/.14f:1.0f);raw*=scale;rawSide*=scale*sampleWidth;if(sampleFidelity)panSignal(raw,rawSide,juce::jlimit(-1.f,1.f,pan[0]+v.mappedPan));bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
             if(v.source==0||sampleLayer){
-            const double driftA=std::exp2(soundLife*(3.5*drift[0]+2*v.calibration.tuneA)/1200.0+double(character)*(double(drift[0])*2.5+(upgraded?v.calibration.tuneA*2:0))/1200+(double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale)/1200);
-            const double driftB=std::exp2(soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200);
+            const double driftA=exp2OrUnity(soundLife*(3.5*drift[0]+2*v.calibration.tuneA)/1200.0+double(character)*(double(drift[0])*2.5+(upgraded?v.calibration.tuneA*2:0))/1200+(double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale)/1200);
+            const double driftB=exp2OrUnity(soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200);
             const float pitchOffset=pitchAmount!=0?pitchAmount*(1-pitchVelocity+pitchVelocity*v.velocity)*v.pitchEnvelope.next(v.released,sr,pitchAttack,pitchDecay,0,.03f):0;
             const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
             if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
@@ -1334,11 +1349,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // every voice. FM/PWM and moving spread retain the full path.
                 const bool reuseLod=sharedUnison&&cleanVco&&warp==0&&spreadDelta==0&&(shape>=3||scan>0||(manualUnison&&wtSpread[size_t(oscillator)]>0));
                 const double baseLod=reuseLod?std::log2(std::max(1.e-30,std::abs(rate)*1024)):0;
+                const float widthBalance=voiced&&count>1?1/std::sqrt(1+width*width*geometry.spreadPower):1.f;
                 for(int i=0;i<geometry.total;++i){
                     auto& position=i==0?phase:extras[size_t(i-1)];
                     const double spread=geometry.spread[size_t(i)];
                     const float knownLod=reuseLod?juce::jlimit(0.f,8.f,float(baseLod+unisonLogRates[size_t(oscillator)][size_t(i)])):-1.f;
-                    const float level=gain*geometry.weights[size_t(i)]/normalisation;
+                    const float level=gain*widthBalance*geometry.weights[size_t(i)]/normalisation;
                     const double increment=rate*rates[size_t(i)]*(1.0+0.5198603854*spreadDelta*detuneScale*spread);
                     position+=increment;
                     if(!sharedUnison||position<0||position>=1)position-=std::floor(position);
@@ -1358,6 +1374,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                             else if(warp==3)qualityRate*=.5/(.5-.45*tapAmount);
                             qualityRate=std::min(.499,qualityRate);
                         }
+                        // A plain saw is the common trance case. Its carrier
+                        // phase is already wrapped; bypass frame/mipmap setup
+                        // without changing the PolyBLEP or oversampling quality.
+                        if(sharedUnison&&warp==0&&shape==0&&tapFrame==0){
+                            const double wrapped=tapPhase-std::floor(tapPhase);
+                            const float saw=float(2*wrapped-1);
+                            return saw-(cleanVco?1.f:character)*analoguePolyBlep(wrapped,increment);
+                        }
                         float tap=readWarp(tapPhase,shape,warp,tapAmount,modulator,tapFrame,qualityRate,cleanVco&&warp!=0,knownLod);
                         if(warp==0&&(cleanVco||character>0.0f)&&!(cleanVco&&frame>0)){
                             const float edgeAmount=cleanVco?juce::jlimit(0.0f,1.0f,1-tapFrame*16):character;
@@ -1369,7 +1393,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     const float sample=stereoTap(position,warpAmount,frame);
                     raw+=sample*level;
                     if(width>0.0f){
-                        if(count==1&&(!manualUnison||settings.groups()==1))rawSide+=width*level*(sample-stereoTap(position+offset,amount,scan))*0.5f;
+                        if(!voiced&&count==1&&(!manualUnison||settings.groups()==1))rawSide+=width*level*(sample-stereoTap(position+offset,amount,scan))*0.5f;
                         else if(count>1)rawSide+=sample*level*width*geometry.stereoSpread[size_t(i)];
                     }
                 }
@@ -1396,12 +1420,13 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 float mid=noise*voiceNoise*.5f,sidePart=0;panSignal(mid,sidePart,pan[3]);raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);
             }
             if(noiseAttackType)v.noisePosition=std::min(double(infinity::NoiseTransients::points),v.noisePosition+noisePitchRate*v.noiseVariation);
+            const float sourceCircuitScale=voiced&&v.source!=0&&sampleFidelity?.14f:1.f;
             if(character>0.0f){
-                if(stereoFilters){const float l=(std::tanh((raw+rawSide)*warmthDrive+warmthBias)-warmthCentre)*warmthScale,r=(std::tanh((raw-rawSide)*warmthDrive+warmthBias)-warmthCentre)*warmthScale;raw+=character*((l+r)*.5f-raw);rawSide+=character*((l-r)*.5f-rawSide);}
-                else{const float warmed=(std::tanh(raw*warmthDrive+warmthBias)-warmthCentre)*warmthScale;raw+=character*(warmed-raw);rawSide+=character*(std::tanh(rawSide*warmthDrive)*warmthScale-rawSide);}
+                if(stereoFilters){const float l=(std::tanh((raw+rawSide)*sourceCircuitScale*warmthDrive+warmthBias)-warmthCentre)*warmthScale/sourceCircuitScale,r=(std::tanh((raw-rawSide)*sourceCircuitScale*warmthDrive+warmthBias)-warmthCentre)*warmthScale/sourceCircuitScale;raw+=character*((l+r)*.5f-raw);rawSide+=character*((l-r)*.5f-rawSide);}
+                else{const float warmed=(std::tanh(raw*sourceCircuitScale*warmthDrive+warmthBias)-warmthCentre)*warmthScale/sourceCircuitScale;raw+=character*(warmed-raw);rawSide+=character*(std::tanh(rawSide*sourceCircuitScale*warmthDrive)*warmthScale/sourceCircuitScale-rawSide);}
             }
             if(preFilterDrive>0&&filterMode!=6){
-                if(refined){const float l=inputColour.process(raw+rawSide),r=inputColour.process(raw-rawSide);raw=.5f*(l+r);rawSide=.5f*(l-r);}
+                if(refined){const float l=inputColour.process((raw+rawSide)*sourceCircuitScale)/sourceCircuitScale,r=inputColour.process((raw-rawSide)*sourceCircuitScale)/sourceCircuitScale;raw=.5f*(l+r);rawSide=.5f*(l-r);}
                 else{
                 const float gain=1+12*preFilterDrive,legacyNormalisation=1/std::tanh(gain);
                 const float normalisation=studioFlow?1+preFilterDrive*(legacyNormalisation-1):legacyNormalisation;
@@ -1424,8 +1449,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }else if(filterMode==5){
                 const double coefficient=voiceG/(1.0+voiceG);
                 const float preDrive=upgraded?1+character*(.6f+drive*1.5f):1;
-                const float left=v.ladder[0].process((raw+rawSide)*preDrive,coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive,refined?.4f:.25f);
-                const float right=v.ladder[1].process((raw-rawSide)*preDrive,coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive,refined?.4f:.25f);
+                const float left=v.ladder[0].process((raw+rawSide)*preDrive,coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive,refined?.4f:.25f,voiced?1.e-10:1.e-12);
+                const float right=v.ladder[1].process((raw-rawSide)*preDrive,coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive,refined?.4f:.25f,voiced?1.e-10:1.e-12);
                 filtered=0.5f*(left+right);
                 filteredSide=0.5f*(left-right);
             }else if(filterMode==0){
@@ -1471,6 +1496,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
                 const float colouredL=v.voltageColour.process(voltageL*circuitScale,voltageColour,0)*(level/circuitScale),colouredR=v.voltageColour.process(voltageR*circuitScale,voltageColour,1)*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
+            if(voiced&&v.source==0){v.voicing.prepare(sr);voiceL=v.voicing.process(voiceL,0);voiceR=v.voicing.process(voiceR,1);const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
+            if(v.pressureFade>0){const float t=float(v.pressureFade)/v.pressureLength;const float fade=t*t*(3-2*t);voiceL*=fade;voiceR*=fade;if(--v.pressureFade==0){v.env=0;retireVoice(v);}}
             if(v.declickRemaining>0){const float t=1-float(v.declickRemaining)/float(v.declickLength);voiceL=voiceL*t+v.tailL*(1-t);voiceR=voiceR*t+v.tailR*(1-t);--v.declickRemaining;}
             v.lastL=voiceL;v.lastR=voiceR;out+=(voiceL+voiceR)*.5f;
             side+=(voiceL-voiceR)*.5f;
@@ -1740,11 +1767,11 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
     int bytes=0;const auto* data=ExtraBankData::getNamedResource("FactoryRetirement_json",bytes);
     if(!data||bytes<=0)return juce::Result::fail("Factory retirement metadata is missing.");
     auto result=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));
-    if(result.wasOk()){int size=0;const auto* bank=ExtraBankData::getNamedResource("Infinity_Factory_400_zip",size);result=bank&&size>0?library->ensureBundled("anthem400",bank,size_t(size)):juce::Result::fail("Factory 400 bank is missing.");}
+    if(result.wasOk()){int size=0;const auto* bank=ExtraBankData::getNamedResource("Infinity_Factory_60_zip",size);result=bank&&size>0?library->ensureBundled("factory60",bank,size_t(size)):juce::Result::fail("Factory 60 bank is missing.");}
     bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
-void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();juce::StringArray order;for(int stage:presetFxOrder())order.add(juce::String(stage));t.setProperty("presetFxOrder",order.joinIntoString(","),nullptr);t.setProperty("presetFxPresence",presetFxPresence(),nullptr);t.setProperty("presetFxCollapsed",presetFxCollapsed.load(),nullptr);t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("expressionRevision",expressionRevision.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
+void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();juce::StringArray order;for(int stage:presetFxOrder())order.add(juce::String(stage));t.setProperty("presetFxOrder",order.joinIntoString(","),nullptr);t.setProperty("presetFxPresence",presetFxPresence(),nullptr);t.setProperty("presetFxCollapsed",presetFxCollapsed.load(),nullptr);t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("expressionRevision",expressionRevision.load()?1:0,nullptr);t.setProperty("circuitVoicingRevision",circuitVoicing.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
     const juce::SpinLock::ScopedLockType lock(sampleLock);
     if(importedBytes.getSize()!=0)xml->setAttribute("sampleWav",importedBytes.toBase64Encoding());
     saveSampleMap(*xml);
@@ -1759,6 +1786,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
     juce::MemoryBlock suite;const auto suiteText=xml->getStringAttribute("spaceStackRack");if(suiteText.length()<720*1024*1024&&suiteText.upToFirstOccurrenceOf(".",false,false).getLargeIntValue()<=512*1024*1024)suite.fromBase64Encoding(suiteText);xml->removeAttribute("spaceStackRack");
     for(const auto* id:{"echoShapeMode","echoLengthL","echoLengthR","echoLengthSyncL","echoLengthSyncR","echoLengthLink","echoSoftness","sampleSemitone","grainSemitone","noiseAttackType","noisePitch","lfoBendRange0","lfoBendRange1","lfoBendRange2"})if(!xml->getChildByAttribute("id",id)){auto* a=state.getParameter(id);auto* value=xml->createNewChildElement("PARAM");value->setAttribute("id",id);value->setAttribute("value",a->convertFrom0to1(a->getDefaultValue()));}
     expressionRevision.store(xml->getIntAttribute("expressionRevision",0)>0);
+    circuitVoicing.store(xml->getIntAttribute("circuitVoicingRevision",0)>0);
     sampleOriginal.store(false);
     for(auto& comparison:fxCompare)comparison.store(false);
     studioSignalFlow.store(xml->getIntAttribute("signalFlowRevision",0)>0);
@@ -1835,7 +1863,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
     sampleOriginal.store(false);
     const juce::ScopeGuard capture{[this]{if(!comparisonSwitching)captureComparisonBaseline();}};
     const float retainedMode=param("engineMode");
-    expressionRevision.store(true);state.state.setProperty("expressionRevision",1,nullptr);studioSignalFlow.store(true);state.state.setProperty("signalFlowRevision",1,nullptr);refinedSound.store(true);state.state.setProperty("soundQualityRevision",1,nullptr);
+    circuitVoicing.store(true);state.state.setProperty("circuitVoicingRevision",1,nullptr);expressionRevision.store(true);state.state.setProperty("expressionRevision",1,nullptr);studioSignalFlow.store(true);state.state.setProperty("signalFlowRevision",1,nullptr);refinedSound.store(true);state.state.setProperty("soundQualityRevision",1,nullptr);
     if(index>0){int size=0;const auto resource=library->keyForFactory(index)+"_sipreset";if(const auto* data=FactoryBankData::getNamedResource(resource.toRawUTF8(),size)){if(size>0){{const juce::ScopedValueSetter<bool> loading(comparisonSwitching,true);setStateInformation(data,size);}state.getParameter("engineMode")->setValueNotifyingHost(retainedMode);state.state.setProperty("presetKey",library->keyForFactory(index),nullptr);state.state.setProperty("creator",presetCreator(index),nullptr);state.state.setProperty("tags",presetTags(index),nullptr);state.state.setProperty("presetDisplayName",presetNames()[index],nullptr);return;}}}
     state.state.setProperty("creator",presetCreator(index),nullptr);state.state.setProperty("tags",presetTags(index),nullptr);state.state.setProperty("presetDisplayName",presetNames()[index],nullptr);
     clearFlexibleRoutes();
@@ -1844,7 +1872,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
     const auto set=[this](const juce::String& id,float value){if(auto* p=state.getParameter(id))p->setValueNotifyingHost(p->convertTo0to1(value));};
     const auto apply=[&](const juce::var& settings){if(const auto* obj=settings.getDynamicObject())for(const auto& property:obj->getProperties())set(property.name.toString(),float(property.value));};
     apply(tranceFactoryBank()["init_settings"]);
-    if(index==0){set("compMode",1);set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
+    if(index==0){set("tranceArpNoteMode",1);set("compMode",1);set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
     if(index==0){
         state.state.setProperty("macroLabel0","TONE",nullptr);state.state.setProperty("macroLabel2","BODY",nullptr);
         const auto assign=[&](int source,int slot,const char* target,float amount){assignFlexibleSource(source,slot,flexibleTargetIndex(target));set(flexibleDepthId(source,slot),amount);};

@@ -157,6 +157,7 @@ jobs:
             $audit | ConvertTo-Json -Depth 24 | Set-Content $studioAudit -Encoding utf8
           }
           $factoryAudit = 'release/audit/FACTORY_400_VALIDATION.json'
+          if (Test-Path -LiteralPath 'release/audit/FACTORY_60_VALIDATION.json') { $factoryAudit = 'release/audit/FACTORY_60_VALIDATION.json' }
           if (Test-Path -LiteralPath $factoryAudit) {
             $nativeChecks = Get-Content release/audit/WINDOWS_NATIVE_TESTS.txt -Raw
             $testManifest = & ctest --test-dir native-vst3/build -C Release --show-only=json-v1 | ConvertFrom-Json

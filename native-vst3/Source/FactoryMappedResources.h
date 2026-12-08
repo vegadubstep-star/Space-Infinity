@@ -1,7 +1,7 @@
 #pragma once
 #include <array>
 struct FactoryMappedResource {const char* name;const char* resource;};
-inline constexpr std::array<FactoryMappedResource,73> factoryMappedResources{{
+inline constexpr std::array<FactoryMappedResource,80> factoryMappedResources{{
     {"Refresh_Choir_01","Infinity_Reference_Pack01_zip"},
     {"Refresh_Choir_02","Infinity_Reference_Pack01_zip"},
     {"Refresh_Choir_03","Infinity_Reference_Pack01_zip"},
@@ -75,4 +75,11 @@ inline constexpr std::array<FactoryMappedResource,73> factoryMappedResources{{
     {"Refresh_Keys_02","Infinity_Reference_Pack30_zip"},
     {"Refresh_Keys_03","Infinity_Reference_Pack31_zip"},
     {"Refresh_Keys_04","Infinity_Reference_Pack32_zip"},
+    {"Refresh_Concert60","Infinity_Reference_Pack60_zip"},
+    {"Refresh_Harp60","Infinity_Reference_Pack60_zip"},
+    {"Refresh_Marimba60","Infinity_Reference_Pack60_zip"},
+    {"Refresh_Flute60","Infinity_Reference_Pack60_zip"},
+    {"Refresh_Cello60","Infinity_Reference_Pack60_zip"},
+    {"Refresh_Oboe60","Infinity_Reference_Pack60_zip"},
+    {"Refresh_Intimate60","Infinity_Reference_Pack60_zip"},
 }};

@@ -1,0 +1,507 @@
+{
+  "passed": true,
+  "pack_sha256": "a4ab42034ad26c681fc5339a806b793c4ed08fd8cd89f13dbbaadf44b7a2b003",
+  "recordings": 56,
+  "mapped_regions": 67,
+  "maps": 7,
+  "grand_keys": 11,
+  "grand_velocity_layers": 3,
+  "rows": [
+    {
+      "file": "Refresh_Cello60_047_L0.wav",
+      "root": 47,
+      "pitch_window_peak_cents": -18.85,
+      "sample_sha256": "225d4bfdf471b595a2336b9e1ecd7bd44f1a5d53c21cbee916f87ee0bfebc78e",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Cello60_057_L0.wav",
+      "root": 57,
+      "pitch_window_peak_cents": 12.21,
+      "sample_sha256": "98a108c8bcf0e812bc3681e3b87c82d7b445d38020b94ed16b8914b38795c587",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Cello60_071_L0.wav",
+      "root": 71,
+      "pitch_window_peak_cents": 3.66,
+      "sample_sha256": "05061e85a6e0fac44daf1c6a2a2ad7c42ddd550f024f6161b078966c94bb822b",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Cello60_067_L0.wav",
+      "root": 67,
+      "pitch_window_peak_cents": 4.35,
+      "sample_sha256": "0ab9fc78bdc77c58071637ed4c5e9ef008c392b19a967cc4e46efee4f7829454",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Concert60_036_L0.wav",
+      "root": 36,
+      "pitch_window_peak_cents": -8.01,
+      "sample_sha256": "fc19228a39d5d33d3a907b822c1eed148331f9cba812c7c38f1295cfd4bda633",
+      "trim_frames": 112
+    },
+    {
+      "file": "Refresh_Concert60_036_L1.wav",
+      "root": 36,
+      "pitch_window_peak_cents": -12.49,
+      "sample_sha256": "1937c117c65d25076ae9af565053deedecca9f41944c3d9c9581722000ee1063",
+      "trim_frames": 162
+    },
+    {
+      "file": "Refresh_Concert60_036_L2.wav",
+      "root": 36,
+      "pitch_window_peak_cents": -12.49,
+      "sample_sha256": "3392a51fdd1a2678e00124eff011617a26e439dbf0331b6e2f04dfc7d32a60c6",
+      "trim_frames": 98
+    },
+    {
+      "file": "Refresh_Concert60_042_L0.wav",
+      "root": 42,
+      "pitch_window_peak_cents": -5.8,
+      "sample_sha256": "635d8dfab27533384ace1c4946df3075aecc66f5987a0d2c2c4b3eb93b666246",
+      "trim_frames": 142
+    },
+    {
+      "file": "Refresh_Concert60_042_L1.wav",
+      "root": 42,
+      "pitch_window_peak_cents": -5.8,
+      "sample_sha256": "588ee07ef5194c6e6138f1852844f37216fb826a6db5ee3bb80129e3ae1ed7ee",
+      "trim_frames": 136
+    },
+    {
+      "file": "Refresh_Concert60_042_L2.wav",
+      "root": 42,
+      "pitch_window_peak_cents": -5.8,
+      "sample_sha256": "7fe8b1caa061058c8338d57f811325842b561a1f9210ec274b52171565b00707",
+      "trim_frames": 131
+    },
+    {
+      "file": "Refresh_Concert60_048_L0.wav",
+      "root": 48,
+      "pitch_window_peak_cents": -5.78,
+      "sample_sha256": "66fc21748678a83bb3241aabfb2eb91840be65883fba902105ac2a9da37ad334",
+      "trim_frames": 204
+    },
+    {
+      "file": "Refresh_Concert60_048_L1.wav",
+      "root": 48,
+      "pitch_window_peak_cents": -8.01,
+      "sample_sha256": "b1a3ba2abd64f3876bc7e6e87d9d76b7920b1f33872dd6636498018a23a05201",
+      "trim_frames": 209
+    },
+    {
+      "file": "Refresh_Concert60_048_L2.wav",
+      "root": 48,
+      "pitch_window_peak_cents": -8.01,
+      "sample_sha256": "a1d472aac72c867021eb90a8fefb47c28cc5a4bb9d157badb861a2f6451555de",
+      "trim_frames": 306
+    },
+    {
+      "file": "Refresh_Concert60_054_L0.wav",
+      "root": 54,
+      "pitch_window_peak_cents": -7.38,
+      "sample_sha256": "cbaf1997f80de2cfead57f7eb24bf41d279caecbe352bfcd1bc620a3956ff2ba",
+      "trim_frames": 199
+    },
+    {
+      "file": "Refresh_Concert60_054_L1.wav",
+      "root": 54,
+      "pitch_window_peak_cents": -7.38,
+      "sample_sha256": "0c36dbcb36b49e4514c65217dda3a0128d7b41653991248fdbf983bfaa5b5b4a",
+      "trim_frames": 180
+    },
+    {
+      "file": "Refresh_Concert60_054_L2.wav",
+      "root": 54,
+      "pitch_window_peak_cents": -7.38,
+      "sample_sha256": "0dac121a5361851a7b86d999c670241e0079bb180cc73ea4e89d7bb21fa3b8c9",
+      "trim_frames": 239
+    },
+    {
+      "file": "Refresh_Concert60_060_L0.wav",
+      "root": 60,
+      "pitch_window_peak_cents": -2.43,
+      "sample_sha256": "3a81574131f638516698e0ad2aefcdd0bd023e247022ee48ddf132bd479dcfe8",
+      "trim_frames": 211
+    },
+    {
+      "file": "Refresh_Concert60_060_L1.wav",
+      "root": 60,
+      "pitch_window_peak_cents": -2.43,
+      "sample_sha256": "f161ccac052595572910a0f2e1fcbb9da64ed966fd8028a99a9b7f3df818006f",
+      "trim_frames": 253
+    },
+    {
+      "file": "Refresh_Concert60_060_L2.wav",
+      "root": 60,
+      "pitch_window_peak_cents": -2.43,
+      "sample_sha256": "355c9ba84fc41102db2ee9b634331ad635b183d3d02368eaf465b415324bc77e",
+      "trim_frames": 196
+    },
+    {
+      "file": "Refresh_Concert60_066_L0.wav",
+      "root": 66,
+      "pitch_window_peak_cents": -2.65,
+      "sample_sha256": "cd292e91fe55c339d5b422e9f7f02641d51b644d972c2d37729770db0ea6c745",
+      "trim_frames": 107
+    },
+    {
+      "file": "Refresh_Concert60_066_L1.wav",
+      "root": 66,
+      "pitch_window_peak_cents": -2.65,
+      "sample_sha256": "0e83e67ec39aaa38f499a6f2f2ee8dfb9e22905bdebed456573a27cad48eea95",
+      "trim_frames": 133
+    },
+    {
+      "file": "Refresh_Concert60_066_L2.wav",
+      "root": 66,
+      "pitch_window_peak_cents": -2.65,
+      "sample_sha256": "90f8eaf46974239b5bc774f309b92f9e49b24f8222c045cd77e5c050dd0c2296",
+      "trim_frames": 260
+    },
+    {
+      "file": "Refresh_Concert60_072_L0.wav",
+      "root": 72,
+      "pitch_window_peak_cents": 3.69,
+      "sample_sha256": "1fb6a2b81429831bd91d166a88f9a97327ebe9356056e2b039e01a52289ff3d6",
+      "trim_frames": 270
+    },
+    {
+      "file": "Refresh_Concert60_072_L1.wav",
+      "root": 72,
+      "pitch_window_peak_cents": 3.13,
+      "sample_sha256": "1668c62bb9858685e35d6e0d0ede60600e4efdf93bdea6232a469286c832df89",
+      "trim_frames": 173
+    },
+    {
+      "file": "Refresh_Concert60_072_L2.wav",
+      "root": 72,
+      "pitch_window_peak_cents": 3.69,
+      "sample_sha256": "22af03b41102540ef0c6f06d1707146ef5c1b8645238484386d996ed83802db5",
+      "trim_frames": 258
+    },
+    {
+      "file": "Refresh_Concert60_078_L0.wav",
+      "root": 78,
+      "pitch_window_peak_cents": 4.43,
+      "sample_sha256": "a2418a384475621111b0228fc437bd994bfb58cdc0a43f5b46b12d2334cf8df9",
+      "trim_frames": 243
+    },
+    {
+      "file": "Refresh_Concert60_078_L1.wav",
+      "root": 78,
+      "pitch_window_peak_cents": 4.43,
+      "sample_sha256": "76c4cdfe22928ca9ea1419a39ea76ba8bb60f5d46f65e16cfd74c1ac6efbf908",
+      "trim_frames": 396
+    },
+    {
+      "file": "Refresh_Concert60_078_L2.wav",
+      "root": 78,
+      "pitch_window_peak_cents": 4.43,
+      "sample_sha256": "f9de276daa0c51c7e8f9dbfa3ba64c2541cac2812646b4d46ca313c4f17c55e2",
+      "trim_frames": 225
+    },
+    {
+      "file": "Refresh_Concert60_084_L0.wav",
+      "root": 84,
+      "pitch_window_peak_cents": 7.29,
+      "sample_sha256": "b677e0b25066cda634c214b5e55ab0d36bcc4ef2a52296b02edef500f4a683f8",
+      "trim_frames": 169
+    },
+    {
+      "file": "Refresh_Concert60_084_L1.wav",
+      "root": 84,
+      "pitch_window_peak_cents": 7.29,
+      "sample_sha256": "98710d1255a2879ff652dd68016deb704d3af879f465cfb5b53b14b8911a2d6a",
+      "trim_frames": 136
+    },
+    {
+      "file": "Refresh_Concert60_084_L2.wav",
+      "root": 84,
+      "pitch_window_peak_cents": 7.57,
+      "sample_sha256": "7fa64ce8de961eb1c4e1fe0faf879a522b80d83d06bbe4c850db955780a0c5b8",
+      "trim_frames": 156
+    },
+    {
+      "file": "Refresh_Concert60_090_L0.wav",
+      "root": 90,
+      "pitch_window_peak_cents": 13.63,
+      "sample_sha256": "fdb43dc7afdd4f0eb66ddd4305053be3651d38527218ab50526efedcead82669",
+      "trim_frames": 72
+    },
+    {
+      "file": "Refresh_Concert60_090_L1.wav",
+      "root": 90,
+      "pitch_window_peak_cents": 13.24,
+      "sample_sha256": "678585de0101293ed1e282ef471e6942576adff5f08ed9443a58106ba9af91e9",
+      "trim_frames": 207
+    },
+    {
+      "file": "Refresh_Concert60_090_L2.wav",
+      "root": 90,
+      "pitch_window_peak_cents": 13.24,
+      "sample_sha256": "8524a600614a09603b2a144e95b2939aa88b483ab41d57c58dc2fb42cfdea955",
+      "trim_frames": 182
+    },
+    {
+      "file": "Refresh_Concert60_096_L0.wav",
+      "root": 96,
+      "pitch_window_peak_cents": 22.75,
+      "sample_sha256": "51b985593bc30b9a45be26699b09ab32b4e8413356f0faece27008841f5befca",
+      "trim_frames": 109
+    },
+    {
+      "file": "Refresh_Concert60_096_L1.wav",
+      "root": 96,
+      "pitch_window_peak_cents": 22.47,
+      "sample_sha256": "30ed3ea3b8eef381ee48206295ea7de9a97ff35b6871ec2fdf73f40759f5489a",
+      "trim_frames": 189
+    },
+    {
+      "file": "Refresh_Concert60_096_L2.wav",
+      "root": 96,
+      "pitch_window_peak_cents": 22.06,
+      "sample_sha256": "010c732b47a7e2442f38b682d9718b3dfcea63ba2fe418a2210572c415aa2e4d",
+      "trim_frames": 321
+    },
+    {
+      "file": "Refresh_Flute60_060_L0.wav",
+      "root": 60,
+      "pitch_window_peak_cents": -13.62,
+      "sample_sha256": "b480141cc820b84acd3199a716bd08467af8f902b055a152ca35d38703f45ba6",
+      "trim_frames": 103
+    },
+    {
+      "file": "Refresh_Flute60_072_L0.wav",
+      "root": 72,
+      "pitch_window_peak_cents": 0.35,
+      "sample_sha256": "c6ee6d896fb9cc01674387299dfe0414943e82d6e585abe5a44d332db260d4ea",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Flute60_084_L0.wav",
+      "root": 84,
+      "pitch_window_peak_cents": 0.35,
+      "sample_sha256": "c8d5b36df0f480e87beda8fe0ddd0159684c1d7a3347717ff5d96c02c44bfbe0",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Flute60_096_L0.wav",
+      "root": 96,
+      "pitch_window_peak_cents": -0.48,
+      "sample_sha256": "9e77d87257dc2f50d307c734e2942c4d70f599bd420ee15ffeaa9bbd113bff2a",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Harp60_048_L0.wav",
+      "root": 48,
+      "pitch_window_peak_cents": -1.32,
+      "sample_sha256": "d66ee0b2497a86727e0219181a03843929b431571756bc342b21a37e6f54e6f2",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Harp60_055_L0.wav",
+      "root": 55,
+      "pitch_window_peak_cents": -10.54,
+      "sample_sha256": "03d73bfa24ecce372d4cc770c1f0495c57e60e87074290e6b40c0f9164907627",
+      "trim_frames": 1682
+    },
+    {
+      "file": "Refresh_Harp60_072_L0.wav",
+      "root": 72,
+      "pitch_window_peak_cents": -11.37,
+      "sample_sha256": "43ca82f2336d4504f4ea1aba9cec785fca99891a71dd6d8a186f7254f96eaccb",
+      "trim_frames": 820
+    },
+    {
+      "file": "Refresh_Harp60_079_L0.wav",
+      "root": 79,
+      "pitch_window_peak_cents": -5.69,
+      "sample_sha256": "1b4edf75e4ff1f81552b01a089ff51a6b8d5bd9e118966d6bcba5abc4b37a4c8",
+      "trim_frames": 362
+    },
+    {
+      "file": "Refresh_Harp60_093_L0.wav",
+      "root": 93,
+      "pitch_window_peak_cents": -19.3,
+      "sample_sha256": "752b0f640d1f904962f92e3ee861cad9767b6be0284d95814cc03618f49c64b5",
+      "trim_frames": 1288
+    },
+    {
+      "file": "Refresh_Concert60_036_L0.wav",
+      "root": 36,
+      "pitch_window_peak_cents": -8.01,
+      "sample_sha256": "fc19228a39d5d33d3a907b822c1eed148331f9cba812c7c38f1295cfd4bda633",
+      "trim_frames": 112
+    },
+    {
+      "file": "Refresh_Concert60_042_L0.wav",
+      "root": 42,
+      "pitch_window_peak_cents": -5.8,
+      "sample_sha256": "635d8dfab27533384ace1c4946df3075aecc66f5987a0d2c2c4b3eb93b666246",
+      "trim_frames": 142
+    },
+    {
+      "file": "Refresh_Concert60_048_L0.wav",
+      "root": 48,
+      "pitch_window_peak_cents": -5.78,
+      "sample_sha256": "66fc21748678a83bb3241aabfb2eb91840be65883fba902105ac2a9da37ad334",
+      "trim_frames": 204
+    },
+    {
+      "file": "Refresh_Concert60_054_L0.wav",
+      "root": 54,
+      "pitch_window_peak_cents": -7.38,
+      "sample_sha256": "cbaf1997f80de2cfead57f7eb24bf41d279caecbe352bfcd1bc620a3956ff2ba",
+      "trim_frames": 199
+    },
+    {
+      "file": "Refresh_Concert60_060_L0.wav",
+      "root": 60,
+      "pitch_window_peak_cents": -2.43,
+      "sample_sha256": "3a81574131f638516698e0ad2aefcdd0bd023e247022ee48ddf132bd479dcfe8",
+      "trim_frames": 211
+    },
+    {
+      "file": "Refresh_Concert60_066_L0.wav",
+      "root": 66,
+      "pitch_window_peak_cents": -2.65,
+      "sample_sha256": "cd292e91fe55c339d5b422e9f7f02641d51b644d972c2d37729770db0ea6c745",
+      "trim_frames": 107
+    },
+    {
+      "file": "Refresh_Concert60_072_L0.wav",
+      "root": 72,
+      "pitch_window_peak_cents": 3.69,
+      "sample_sha256": "1fb6a2b81429831bd91d166a88f9a97327ebe9356056e2b039e01a52289ff3d6",
+      "trim_frames": 270
+    },
+    {
+      "file": "Refresh_Concert60_078_L0.wav",
+      "root": 78,
+      "pitch_window_peak_cents": 4.43,
+      "sample_sha256": "a2418a384475621111b0228fc437bd994bfb58cdc0a43f5b46b12d2334cf8df9",
+      "trim_frames": 243
+    },
+    {
+      "file": "Refresh_Concert60_084_L0.wav",
+      "root": 84,
+      "pitch_window_peak_cents": 7.29,
+      "sample_sha256": "b677e0b25066cda634c214b5e55ab0d36bcc4ef2a52296b02edef500f4a683f8",
+      "trim_frames": 169
+    },
+    {
+      "file": "Refresh_Concert60_090_L0.wav",
+      "root": 90,
+      "pitch_window_peak_cents": 13.63,
+      "sample_sha256": "fdb43dc7afdd4f0eb66ddd4305053be3651d38527218ab50526efedcead82669",
+      "trim_frames": 72
+    },
+    {
+      "file": "Refresh_Concert60_096_L0.wav",
+      "root": 96,
+      "pitch_window_peak_cents": 22.75,
+      "sample_sha256": "51b985593bc30b9a45be26699b09ab32b4e8413356f0faece27008841f5befca",
+      "trim_frames": 109
+    },
+    {
+      "file": "Refresh_Marimba60_048_L0.wav",
+      "root": 48,
+      "pitch_window_peak_cents": -3.55,
+      "sample_sha256": "019d7a70bb69aa15d06ebb1944d6014bcf1d8a33eddbc1e58ee903d968feec80",
+      "trim_frames": 122
+    },
+    {
+      "file": "Refresh_Marimba60_055_L0.wav",
+      "root": 55,
+      "pitch_window_peak_cents": -1.59,
+      "sample_sha256": "769291dc64950df6e9e8d012cb39623e41fe3e5db4e4ae909bf381a91edfde1c",
+      "trim_frames": 161
+    },
+    {
+      "file": "Refresh_Marimba60_072_L0.wav",
+      "root": 72,
+      "pitch_window_peak_cents": 4.24,
+      "sample_sha256": "1ebba23e3323c775367eab516753129f24d1bec55f3dfdc94cf0bc405741764d",
+      "trim_frames": 191
+    },
+    {
+      "file": "Refresh_Marimba60_079_L0.wav",
+      "root": 79,
+      "pitch_window_peak_cents": -2.34,
+      "sample_sha256": "ec73d20718b35c52f59f4bacc8ae0ac4ff1fb3cdae60416fb80739fb3a90ce1c",
+      "trim_frames": 167
+    },
+    {
+      "file": "Refresh_Marimba60_096_L0.wav",
+      "root": 96,
+      "pitch_window_peak_cents": 1.05,
+      "sample_sha256": "50965296e7796e5a30fae0bf21d8fdb7c0fc135c1cbfd58f831bdd683137abee",
+      "trim_frames": 84
+    },
+    {
+      "file": "Refresh_Oboe60_058_L0.wav",
+      "root": 58,
+      "pitch_window_peak_cents": 3.11,
+      "sample_sha256": "3ab5e293b03ad710bb7257a1cc8d45cd2beaa13fda1c20389c606992a12712fe",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Oboe60_062_L0.wav",
+      "root": 62,
+      "pitch_window_peak_cents": -0.63,
+      "sample_sha256": "f1a54d1f9d043b2b3f0c89181bf2d3e4ccc272617dff6979465e6511eb7407af",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Oboe60_070_L0.wav",
+      "root": 70,
+      "pitch_window_peak_cents": -5.65,
+      "sample_sha256": "a3ab49c6bf1fc0061f1e2cadfacd58069bc81290f494997cb5c385421c6dad2c",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Oboe60_074_L0.wav",
+      "root": 74,
+      "pitch_window_peak_cents": -0.63,
+      "sample_sha256": "dec530b7fc8c5fcb0932fd79108fe34fa0c5fdaf9cfe7425be6631df5f1a4f95",
+      "trim_frames": 0
+    },
+    {
+      "file": "Refresh_Oboe60_086_L0.wav",
+      "root": 86,
+      "pitch_window_peak_cents": -4.1,
+      "sample_sha256": "04a5d0b67bb83d7ad302d8efae0e662fd9076e46a4e8f0be509db554f550a4ec",
+      "trim_frames": 0
+    }
+  ],
+  "licences": [
+    "CC-BY-3.0",
+    "CC0-1.0"
+  ],
+  "total_recordings": 59,
+  "total_instrument_maps": 8,
+  "embedded_digital_recordings": [
+    {
+      "asset": 0,
+      "sha256": "0d917df2029c356d5ef2133008db62f81e803bb6ac25601b5cd5e2d51c27916c",
+      "left_right_db": -3.7231218867805736e-07,
+      "mono_loss_db": -0.26533258132899523
+    },
+    {
+      "asset": 1,
+      "sha256": "e43cc00a3733c4fd5bb787ba8f5783f9cca1633e8604c93da49f83ea4a9459a8",
+      "left_right_db": 1.278159495211289e-06,
+      "mono_loss_db": -0.26533223672071143
+    },
+    {
+      "asset": 2,
+      "sha256": "fc0ee25902a8877ba60d1ed9a57583bf1cdbba8a3b2730c9fbea22f476554b6b",
+      "left_right_db": -1.8972635752572377e-06,
+      "mono_loss_db": -0.26533223296962133
+    }
+  ],
+  "embedded_state_sha256": "7dd2534d192a4876a9b0cbeed7fb35d6d672401cc52c4a60e2fd537565d0d2be"
+}

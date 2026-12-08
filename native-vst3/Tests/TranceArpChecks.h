@@ -29,6 +29,18 @@ inline void run(){using namespace infinity::trancearp;const auto on=[](int key,i
  s.swing=0;s.custom=true;s.phrase=original(0);s.phrase.notes[0]=-12;s.phrase.velocity[1]=0;const auto edited=render(s,notes);need(edited.front().message.getNoteNumber()==48,"manual arp pitch edit not played");balanced(edited);
  {Settings lengths;lengths.enabled=true;lengths.custom=true;lengths.host=false;lengths.rate=2;lengths.gate=.5f;lengths.phrase.notes[1]=7;lengths.phrase.velocity[0]=lengths.phrase.velocity[1]=.9f;lengths.phrase.gates[0]=3;lengths.phrase.gates[1]=.5f;const std::vector<Event> held{{0,on(60)},{24000,off(60)}};const auto rendered=render(lengths,held,128,30000);balanced(rendered);const auto at=[&](int note,int64_t sample){return std::any_of(rendered.begin(),rendered.end(),[&](const Event& e){return e.at==sample&&e.message.isNoteOff()&&e.message.getNoteNumber()==note;});};need(at(60,9000)&&at(67,7500),"individual lengths or overlapping note-offs are incorrect");need(same(rendered,render(lengths,held,257,30000)),"individual note lengths depend on host block size");}
  s.chord=true;const auto chord=render(s,notes);for(const auto& e:chord)if(e.message.isNoteOn())need(e.message.getNoteNumber()==60||e.message.getNoteNumber()==63||e.message.getNoteNumber()==67,"held-chord mode leaves the played chord");
+
+ // The new chord lock retains written octave motion while excluding every
+ // chromatic/non-chord pitch, across major/minor inversions and MIDI channels.
+ {Settings lock;lock.enabled=true;lock.host=false;lock.chord=true;lock.pitchClassChord=true;lock.custom=true;lock.rate=3;lock.octaves=3;lock.phrase=original(1);
+  for(int root:{0,36,61,103})for(bool minor:{false,true}){
+   const std::array<int,3> held{root,juce::jmin(127,root+(minor?3:4)),juce::jmin(127,root+7)};std::vector<Event> input;
+   for(int n:held){input.push_back({0,on(n,4)});input.push_back({47000,off(n,4)});}
+   auto output=render(lock,input,128,48000);balanced(output);std::set<int> allowed;for(int n:held)allowed.insert(n%12);
+   for(const auto& e:output)if(e.message.isNoteOn())need(allowed.count(e.message.getNoteNumber()%12)&&e.message.getChannel()==4,"modern chord lock plays a non-chord note or changes channel");
+   need(same(output,render(lock,input,257,48000)),"modern chord lock timing changes with buffer size");
+  }
+ }
  for(uint32_t seed:{1u,71u,65535u})for(float depth:{0.f,.25f,.7f,1.f}){const auto source=original(14),a=variation(source,14,seed,depth),b=variation(source,14,seed,depth);need(a.notes==b.notes&&a.velocity==b.velocity,"arp generator is not repeatable");if(depth==0)need(a.notes==source.notes&&a.velocity==source.velocity,"zero variation changes phrase");for(int i:{0,4,8,12})need(a.notes[size_t(i)]==source.notes[size_t(i)],"generator loses phrase anchors");for(int value:a.notes)need(value>=-24&&value<=24,"generator pitch outside editor range");}
  s={};s.enabled=false;const std::vector<Event> raw{{0,on(50,3)},{9,juce::MidiMessage::pitchWheel(3,10000)},{19,juce::MidiMessage::controllerEvent(3,1,90)},{233,off(50,3)}};need(same(raw,render(s,raw,64,512)),"disabled arp changes incoming MIDI");
  // Pedal release and transport boundaries must close the generated note.

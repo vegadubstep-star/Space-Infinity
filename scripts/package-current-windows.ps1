@@ -1,5 +1,6 @@
 param([string]$ReleaseDir, [string]$Version)
 $ErrorActionPreference = 'Stop'
+if ([version]$Version -ge [version]'0.9.14') { & "$PSScriptRoot/package-factory60.ps1" -ReleaseDir $ReleaseDir -Version $Version; return }
 $root = Split-Path -Parent $PSScriptRoot
 $versionSuffix = $Version.Replace('.', '')
 $updateName = "UPDATE_${versionSuffix}.md"

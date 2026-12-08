@@ -38,7 +38,7 @@ public:
        #endif
     }
     struct Entry {juce::String key,name,category,file;int factory=-1;juce::String creator,tags;bool detailsEdited=false;};
-    static bool isFactoryEntry(const Entry& e){return e.factory>=0||e.key.startsWith("Uuser_anthem400_A");}
+    static bool isFactoryEntry(const Entry& e){return e.factory>=0||e.key.startsWith("Uuser_factory60_A");}
     static bool isEditedEntry(const Entry& e){return e.detailsEdited||(!e.file.isEmpty()&&(!isFactoryEntry(e)||e.factory>=0));}
     PresetLibrary(juce::StringArray names,juce::StringArray categories,const juce::File& requested={},int retiredFactoryId=-1,int firstFactoryId=0,juce::StringArray creators={},juce::StringArray tags={},bool preserveRetiredEdits=false)
         :factoryNames(std::move(names)),factoryCategories(std::move(categories)),retiredFactory(retiredFactoryId),firstFactory(firstFactoryId),factoryCreators(std::move(creators)),factoryTags(std::move(tags)),
@@ -72,12 +72,12 @@ public:
             juce::TemporaryFile archive(directory.getNonexistentChildFile("bundled_"+id,".zip"));
             if(!archive.getFile().replaceWithData(data,bytes))return juce::Result::fail("Cannot stage bundled presets.");
             int count=0;r=importBank(archive.getFile(),count);if(r.failed())return r;
-            if(id=="anthem400"){
+            if(id=="anthem400"||id=="factory60"){
                 // A revised factory sound can move from Bass to Lead while
                 // keeping its stable key. Regroup once on a bundle revision;
                 // subsequent startups retain the owner's manual order.
                 r=mutate([&]{
-                    const juce::StringArray roles{"Bass","Lead","Pluck","Pads","Stabs","Instruments","Arps & Sequences"};
+                    const juce::StringArray roles{"Bass","Lead","Pluck","Pads","Stabs","Piano & Keys","Instruments","Arps & Sequences"};
                     const auto rank=[&](const Entry& entry){
                         if(entry.factory==0)return 0;
                         if(!entry.key.startsWith("Uuser_"+id+"_"))return 100;

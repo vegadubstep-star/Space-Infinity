@@ -15,7 +15,7 @@ d.rectangle((0,0,5,627),fill='#20dbe9');d.line((28,48,300,48),fill='#34434e',wid
 logo=fit('InfinityMetalBadge.png',274);im.paste(logo,(27,78),logo)
 d.text((29,226),'INFINITY',font=font(43,True),fill='#edf4f6')
 d.text((30,306),'SYNTHESIS / REIMAGINED',font=font(14),fill='#39d7e9')
-d.line((30,351,298,351),fill='#34434e');d.text((30,376),'400 FACTORY SOUNDS',font=font(18,True),fill='#e8eef2')
+d.line((30,351,298,351),fill='#34434e');d.text((30,376),'60 NEW FACTORY SOUNDS',font=font(18,True),fill='#e8eef2')
 d.text((30,407),'TRANCE  /  HARD TRANCE',font=font(14),fill='#acbdc8');d.text((30,433),'WINDOWS x64  /  VST3',font=font(14),fill='#acbdc8')
 brand=fit('OrbitalTranceBrand.png',250);im.paste(brand,(34,537),brand)
 im.save(assets/'WizardSidebar.bmp');im.save(assets/'WizardSidebar.png')

@@ -1,0 +1,556 @@
+{
+  "format": "SPACE_INFINITY_BANK_V2",
+  "minimum_version": "0.9.14",
+  "id": "factory60",
+  "name": "INFINITY Factory 60",
+  "presets": [
+    {
+      "id": "A001",
+      "name": "Horizon Seven",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, JP-8000 seven-saw architecture",
+      "file": "Presets/Leads/A001.sipreset",
+      "sha256": "25244873a4aea163533357e13dfcaeeea8b161208b2cb64b7eb607fcec2d5252"
+    },
+    {
+      "id": "A002",
+      "name": "Solar Crest",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, uplifting trance chorus",
+      "file": "Presets/Leads/A002.sipreset",
+      "sha256": "17b03177c45c72044bdecf81114ee90edb5678eab1573ddfa0c64c49a51bd28c"
+    },
+    {
+      "id": "A003",
+      "name": "Crystal Avenue",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, bright octave trance",
+      "file": "Presets/Leads/A003.sipreset",
+      "sha256": "2b0c341ae277dedfcb446778f99b4460d2a2d2c9e41de199e19a863bb6d57ded"
+    },
+    {
+      "id": "A004",
+      "name": "Velvet Skyline",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, saw and pulse trance layering",
+      "file": "Presets/Leads/A004.sipreset",
+      "sha256": "29bf9fedce2330b4590a46cc6f14d7a60f55e242faf6cfc8d3b57ffa6645a79a"
+    },
+    {
+      "id": "A005",
+      "name": "White Satellite",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, modern clean supersaw",
+      "file": "Presets/Leads/A005.sipreset",
+      "sha256": "15b73583d9b3bbb29f2b8fdfb85a834c036b2261849875556a9b88ce6f2587ef"
+    },
+    {
+      "id": "A006",
+      "name": "Golden Hour",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, full-centre euphoric lead",
+      "file": "Presets/Leads/A006.sipreset",
+      "sha256": "08304852064fb1d2f881b4f5bba9fc598b945f22ea900d88ea4ccac71216e31d"
+    },
+    {
+      "id": "A007",
+      "name": "Opal Cathedral",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, anthem breakdown saw",
+      "file": "Presets/Leads/A007.sipreset",
+      "sha256": "8efcd431a9070432c979ad5c351b2b22c048a7185035d43c49c69b959c2764fe"
+    },
+    {
+      "id": "A008",
+      "name": "Silver Meridian",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, classic square-saw dance lead",
+      "file": "Presets/Leads/A008.sipreset",
+      "sha256": "9ccd499f104a6ee14d2a93a11a8a8cb4970b93f3f59ce1dba3c111ba1ec57e48"
+    },
+    {
+      "id": "A009",
+      "name": "Aurora Ribbon",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, animated trance saw",
+      "file": "Presets/Leads/A009.sipreset",
+      "sha256": "987264b2c84673d46a6a43d4f22a83e502674ed7a470ade72223ec518a79a4ff"
+    },
+    {
+      "id": "A010",
+      "name": "Afterglow Engine",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, pluck-to-anthem transition",
+      "file": "Presets/Leads/A010.sipreset",
+      "sha256": "ce15298b755d4613d81d92e99238c6a78b525e52aca522e16539ba93562f9f64"
+    },
+    {
+      "id": "A011",
+      "name": "Prism Union",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, dual-oscillator trance stack",
+      "file": "Presets/Leads/A011.sipreset",
+      "sha256": "551497fcb803fe6a005ba687ebf55bc1692253b27ff6c25e10bc8cbc0b9e9488"
+    },
+    {
+      "id": "A012",
+      "name": "Glasswing Motion",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, subtle warped supersaw",
+      "file": "Presets/Leads/A012.sipreset",
+      "sha256": "22047469d413e68b06dc27d07900704bbf69caaa0918fcf4cdce27e792209910"
+    },
+    {
+      "id": "A013",
+      "name": "Summer Relay",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, warm ladder-filter anthem",
+      "file": "Presets/Leads/A013.sipreset",
+      "sha256": "3634ddb856e1edab0f27fd64672d04a7e52475fcbcbab168875bb32e1fb48652"
+    },
+    {
+      "id": "A014",
+      "name": "North Star Brass",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, analogue brass-envelope trance",
+      "file": "Presets/Leads/A014.sipreset",
+      "sha256": "59115b8acb24a7df2b95fefeeb9924b4c489cdd07ef5a464607bde5a102783d9"
+    },
+    {
+      "id": "A015",
+      "name": "Ultraviolet Rise",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, FM-tinted uplifting saw",
+      "file": "Presets/Leads/A015.sipreset",
+      "sha256": "7f057318d565aa38b1709e50f30f72896294ef015009495e4a2085e9c4bf8341"
+    },
+    {
+      "id": "A016",
+      "name": "Cloud Anthem",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, wide ensemble trance",
+      "file": "Presets/Leads/A016.sipreset",
+      "sha256": "146c5e80c671cf1831bbc6c1d619738199c8b5da33afa80694c68b1a8f09ea33"
+    },
+    {
+      "id": "A017",
+      "name": "Copper Cascade",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, pulse-width dance hook",
+      "file": "Presets/Leads/A017.sipreset",
+      "sha256": "f7b793005e9b64fa70bf61abd6a6372f36b89a3010477442a153875959107595"
+    },
+    {
+      "id": "A018",
+      "name": "Starfall Pluck",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, classic trance pluck opening",
+      "file": "Presets/Leads/A018.sipreset",
+      "sha256": "afcae250b96e536b1c8613480e8f0d718ebb3fb479fa3d101100a91f9433f2f5"
+    },
+    {
+      "id": "A019",
+      "name": "Velocity Arcade",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, sync-edged Spanish rave saw",
+      "file": "Presets/Leads/A019.sipreset",
+      "sha256": "4c426d2aa943d346b2f2f566e54080d66725f96a5d01eb3365be50fee694107e"
+    },
+    {
+      "id": "A020",
+      "name": "Chrome Whistle",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, hollow pulse Makina hook",
+      "file": "Presets/Leads/A020.sipreset",
+      "sha256": "bdd1d892b89edb0300a653e8a9974659fbf52dbfef981c4bdac941a0ead2cb58"
+    },
+    {
+      "id": "A021",
+      "name": "Terminal Laser",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, octave sine-FM rave lead",
+      "file": "Presets/Leads/A021.sipreset",
+      "sha256": "bf20864acdd590339970768613260e434e3b0b68ddb98d12732ec3b8a3de143d"
+    },
+    {
+      "id": "A022",
+      "name": "Neon Catalan",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, wide pulse euphoric Makina",
+      "file": "Presets/Leads/A022.sipreset",
+      "sha256": "83a1154c98041e21e8b0f4bd7bc5ef26dadff7d43695573bac49d8d59a792e73"
+    },
+    {
+      "id": "A023",
+      "name": "Motorway Siren",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, hoover-influenced sync motion",
+      "file": "Presets/Leads/A023.sipreset",
+      "sha256": "0a02f464d688baad66e34522c2df009f71961cac847280818804637564da9ade"
+    },
+    {
+      "id": "A024",
+      "name": "Prismatic Horn",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, saw and square brass hook",
+      "file": "Presets/Leads/A024.sipreset",
+      "sha256": "81a3cb6fc4160955a9b6d74c8f0ec68a39c8440bcb3aa949e882dc6cc1e7d4b0"
+    },
+    {
+      "id": "A025",
+      "name": "Turbo Comet",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, bright FM pulse lead",
+      "file": "Presets/Leads/A025.sipreset",
+      "sha256": "487cbf565a3ef27a84eafce6ec4978d33a608093111eaa6ba3f3fe48d87d68d3"
+    },
+    {
+      "id": "A026",
+      "name": "Sunburst Circuit",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, Makina octave supersaw",
+      "file": "Presets/Leads/A026.sipreset",
+      "sha256": "05757427cb6e3135ee991cb44783a2ffffc67d2267274d7b4bb25ba7e1646604"
+    },
+    {
+      "id": "A027",
+      "name": "Flightpath Reed",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, reed-like PWM melody",
+      "file": "Presets/Leads/A027.sipreset",
+      "sha256": "d6f8372e152f6fe3c1cb56654eb0164a879cfc49dd13080178f22c417314761b"
+    },
+    {
+      "id": "A028",
+      "name": "Retro Ignition",
+      "category": "Leads",
+      "creator": "Orbital Trance",
+      "tags": "leads, factory 60, 90s sync-and-pulse dance lead",
+      "file": "Presets/Leads/A028.sipreset",
+      "sha256": "90441b32c438d71d40d6ce8b6f1faab7931f17ab4a3cf85b95e711e520310a86"
+    },
+    {
+      "id": "A029",
+      "name": "Rave Geometry",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, fifth-stack Makina stab",
+      "file": "Presets/Stabs/A029.sipreset",
+      "sha256": "619ddec43e4270341bb9323ff17f9b0736113fe909b6a2fdb92cd92dc38f3533"
+    },
+    {
+      "id": "A030",
+      "name": "Warehouse Organ",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, organ-like octave rave stab",
+      "file": "Presets/Stabs/A030.sipreset",
+      "sha256": "0055a06f8459211df2bdb242759e35e8ba2a54e42939c19dd32852666a1099df"
+    },
+    {
+      "id": "A031",
+      "name": "Diamond Signal",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, detuned saw hard-trance stab",
+      "file": "Presets/Stabs/A031.sipreset",
+      "sha256": "914efafe8aae3871f58f296c89877d850556035475c1683ce5872745388b3680"
+    },
+    {
+      "id": "A032",
+      "name": "Acid Knuckle",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, resonant acid bass stab",
+      "file": "Presets/Stabs/A032.sipreset",
+      "sha256": "13d368add3150dbf38e8b498f1a37d6e65b3864ca32d4e608d4108eb5111eb62"
+    },
+    {
+      "id": "A033",
+      "name": "Pulse Hammer",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, pulse fifth hard-dance stab",
+      "file": "Presets/Stabs/A033.sipreset",
+      "sha256": "08b86342f2df1723dd09cac4835ef53a9f74f13310b42e06dcf00caa00a3e0f4"
+    },
+    {
+      "id": "A034",
+      "name": "Metal Arcade",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, FM bell-like Makina stab",
+      "file": "Presets/Stabs/A034.sipreset",
+      "sha256": "ea80b8439deb609a92aff4866c4430e7b0e649870da1e8c28d0694d0e28e4374"
+    },
+    {
+      "id": "A035",
+      "name": "Rebound Circuit",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, octave sync rave stab",
+      "file": "Presets/Stabs/A035.sipreset",
+      "sha256": "794edbfad0885d1dbd62805509b5f9d590e4c76ba48e0bdcbf10272de12d459b"
+    },
+    {
+      "id": "A036",
+      "name": "Chapel Chord",
+      "category": "Stabs",
+      "creator": "Orbital Trance",
+      "tags": "stabs, factory 60, brass-choir hybrid rave stab",
+      "file": "Presets/Stabs/A036.sipreset",
+      "sha256": "48761898b7bca662bbb20bbce1dc451e2e51ddbe797c4d866e9c62b77e0f4d7f"
+    },
+    {
+      "id": "A037",
+      "name": "Concert Halo",
+      "category": "Piano & Keys",
+      "creator": "Orbital Trance",
+      "tags": "piano & keys, factory 60, lush acoustic grand",
+      "file": "Presets/Piano & Keys/A037.sipreset",
+      "sha256": "ec376181c2ce5793a58ffa842124cad5341791f977c4724d18ee2ac45d5067ee"
+    },
+    {
+      "id": "A038",
+      "name": "Dream Boulevard",
+      "category": "Piano & Keys",
+      "creator": "Orbital Trance",
+      "tags": "piano & keys, factory 60, Robert Miles Children-inspired dream piano",
+      "file": "Presets/Piano & Keys/A038.sipreset",
+      "sha256": "d4fa3229f56c0dd88439538d141bddc8b5bb5983f65c6c6da8cc75707cd9bdd0"
+    },
+    {
+      "id": "A039",
+      "name": "Detroit Porcelain",
+      "category": "Piano & Keys",
+      "creator": "Orbital Trance",
+      "tags": "piano & keys, factory 60, Jeff Mills-influenced percussive techno piano; not a claim about the original The Bells instrument",
+      "file": "Presets/Piano & Keys/A039.sipreset",
+      "sha256": "bd9d93483d8c8985a5723e2ac82aea53a42598b37bae9c456e6232d7f559eb05"
+    },
+    {
+      "id": "A040",
+      "name": "Ivory Coastline",
+      "category": "Piano & Keys",
+      "creator": "Orbital Trance",
+      "tags": "piano & keys, factory 60, intimate chilled-trance piano",
+      "file": "Presets/Piano & Keys/A040.sipreset",
+      "sha256": "3d118faadb8680798a3c649003c453fceb8876512ef2b0444f4c23f773385c4c"
+    },
+    {
+      "id": "A041",
+      "name": "Rave Conservatoire",
+      "category": "Piano & Keys",
+      "creator": "Orbital Trance",
+      "tags": "piano & keys, factory 60, classic dance piano stab",
+      "file": "Presets/Piano & Keys/A041.sipreset",
+      "sha256": "31e3a174eb511e26b2e06439c32e77c547d951916e4648592285b6880ec74302"
+    },
+    {
+      "id": "A042",
+      "name": "Silver Harp",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, VSCO multi-zone concert harp",
+      "file": "Presets/Instruments/A042.sipreset",
+      "sha256": "984e08f5dc09e0f378357f87cf01ecc54cc9d34b5990a1bc600889e4d0fc0da2"
+    },
+    {
+      "id": "A043",
+      "name": "Glass Harbour",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, chilled trance harp pluck",
+      "file": "Presets/Instruments/A043.sipreset",
+      "sha256": "1d88b4890c12ca43310b45573554d0b28df545dc028eea760df687d114535102"
+    },
+    {
+      "id": "A044",
+      "name": "Amber Marimba",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, VSCO multi-zone marimba",
+      "file": "Presets/Instruments/A044.sipreset",
+      "sha256": "1b82f4be163cbc635c043f2973e199b624bd8dd0fe7d56a44fb3125b6ef7c198"
+    },
+    {
+      "id": "A045",
+      "name": "Forest Mallet",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, warm resonant mallet trance",
+      "file": "Presets/Instruments/A045.sipreset",
+      "sha256": "c898dff015e950e90476d8e9493b5cd2178e06effb4a04a6457609c8645c7e25"
+    },
+    {
+      "id": "A046",
+      "name": "Breath of Dawn",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, VSCO non-vibrato flute",
+      "file": "Presets/Instruments/A046.sipreset",
+      "sha256": "3fe3ca6771ff5407784792246a83b051ae31fef0438688ab079c7099ba410e6e"
+    },
+    {
+      "id": "A047",
+      "name": "Bamboo Horizon",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, chilled-trance flute phrase",
+      "file": "Presets/Instruments/A047.sipreset",
+      "sha256": "81f821003bebfb259075d50a2ef001c5263e9c45ee0c3136498d5fecc76f6366"
+    },
+    {
+      "id": "A048",
+      "name": "Chamber Reed",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, VSCO lyrical oboe",
+      "file": "Presets/Instruments/A048.sipreset",
+      "sha256": "2bdfb8ba746f86f254e0405d31c3ab9c7fe89ad0c71ce66dfead408e385b96f4"
+    },
+    {
+      "id": "A049",
+      "name": "Reed Lantern",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, short reed-like dance pluck",
+      "file": "Presets/Instruments/A049.sipreset",
+      "sha256": "b4d51bdf8e8c50d8cbc53d8e7124df513fcc08dc50df34dc45a7030e9c87bbdc"
+    },
+    {
+      "id": "A050",
+      "name": "Pizzicato Ember",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, VSCO pizzicato cello section",
+      "file": "Presets/Instruments/A050.sipreset",
+      "sha256": "25ede2a168629cab1cd39700066ab83746ad9c6779a4ae3c2538e9a108abf952"
+    },
+    {
+      "id": "A051",
+      "name": "Chamber Steps",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, chilled dance pizzicato",
+      "file": "Presets/Instruments/A051.sipreset",
+      "sha256": "79a9f8b86706772162bb00a516a46231dc25fdf2ab15bf9e5ccaf1bc31230bfa"
+    },
+    {
+      "id": "A052",
+      "name": "Nylon Moon",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, CC0 nylon acoustic guitar",
+      "file": "Presets/Instruments/A052.sipreset",
+      "sha256": "2914173b86907e6f72a317ca75a3454b015586294935f0df70c471bbdd95e978"
+    },
+    {
+      "id": "A053",
+      "name": "Aegean Strings",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, plucked string harmonic synthesis",
+      "file": "Presets/Instruments/A053.sipreset",
+      "sha256": "2a1e58aa007b1f3f1a0cc60e595d7e2cf37ef6d79a7afbaa819a660718c801c1"
+    },
+    {
+      "id": "A054",
+      "name": "Celestial Tines",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, electric keyboard harmonic synthesis",
+      "file": "Presets/Instruments/A054.sipreset",
+      "sha256": "50a5d96cd9e728a896a31ca3b0000d4b99d32a568ace22be0efb26301111b5de"
+    },
+    {
+      "id": "A055",
+      "name": "Mercury Bell",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, FM and inharmonic bell synthesis",
+      "file": "Presets/Instruments/A055.sipreset",
+      "sha256": "cb3073db30ab209608c0eb58fcfd02242a8c13925255c966d48ad072dabf3a03"
+    },
+    {
+      "id": "A056",
+      "name": "Blue Drawbars",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, additive organ synthesis",
+      "file": "Presets/Instruments/A056.sipreset",
+      "sha256": "132753df8313e114301d3f504a82f0a8c4fb97589b361f04de45db9fa454399e"
+    },
+    {
+      "id": "A057",
+      "name": "Glass Courtyard",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, struck mallet synthesis",
+      "file": "Presets/Instruments/A057.sipreset",
+      "sha256": "189fd06eee326408a7ee30bae77adbb3804d14c04336bd10f2bd91236a37a54f"
+    },
+    {
+      "id": "A058",
+      "name": "Copper Tines",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, warm electric keyboard synthesis",
+      "file": "Presets/Instruments/A058.sipreset",
+      "sha256": "14f515ba0764394cb3908197822189b374d9392b496c18cd17c3716e5da7c169"
+    },
+    {
+      "id": "A059",
+      "name": "Sunroom Clavinet",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, clavinet-like plucked harmonic spectrum",
+      "file": "Presets/Instruments/A059.sipreset",
+      "sha256": "34364220f9099d0c49ce96ec852579bb0b0a7f4af20e08a928bf34e039ad4ee9"
+    },
+    {
+      "id": "A060",
+      "name": "Cathedral Brass",
+      "category": "Instruments",
+      "creator": "Orbital Trance",
+      "tags": "instruments, factory 60, subtractive brass synthesis",
+      "file": "Presets/Instruments/A060.sipreset",
+      "sha256": "0e3aa4c31a50c04868202045b61bf8c75c85afab29e3ddc5a03df86bf0ff2ea3"
+    }
+  ],
+  "active_presets": 60,
+  "categories": {
+    "Leads": 28,
+    "Stabs": 8,
+    "Piano & Keys": 5,
+    "Instruments": 19
+  },
+  "bank_sha256": "ff722f6087303fc5dde07c77ce60b320cab5d4f60dacc64701d349f90b6b05d7"
+}

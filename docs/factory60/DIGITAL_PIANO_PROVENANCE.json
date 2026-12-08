@@ -1,0 +1,41 @@
+{
+  "source": "Owner-supplied JP8000 piano recordings already available in the project",
+  "licence": "Owner supplied",
+  "changes": "Silence trim, 12 Hz rumble removal, phase-safe microphone balance, shared level normalisation, dithered 24-bit PCM",
+  "state_sha256": "7dd2534d192a4876a9b0cbeed7fb35d6d672401cc52c4a60e2fd537565d0d2be",
+  "zones": [
+    {
+      "root": 36,
+      "source_sha256": "7d519517580973ce294650603d3c90a3633af3b3570984cc9843b8805cb4154c",
+      "trim_frames": 0,
+      "source_correlation": -0.20196901070968395,
+      "centre_source": "direct_left",
+      "sha256": "0d917df2029c356d5ef2133008db62f81e803bb6ac25601b5cd5e2d51c27916c",
+      "frames": 169844,
+      "sample_rate": 48000,
+      "gain_applied": 0.703527694152376
+    },
+    {
+      "root": 48,
+      "source_sha256": "5883f04a3c5292d1527d836f1def0a62f667b5748235301ee2c14acde8eaa350",
+      "trim_frames": 0,
+      "source_correlation": -0.10489830130219152,
+      "centre_source": "direct_left",
+      "sha256": "e43cc00a3733c4fd5bb787ba8f5783f9cca1633e8604c93da49f83ea4a9459a8",
+      "frames": 170526,
+      "sample_rate": 48000,
+      "gain_applied": 0.703527694152376
+    },
+    {
+      "root": 60,
+      "source_sha256": "ed77a0ed1c1dee57f48548da51e86ee4b0ee428bc1ef523661721805e547015a",
+      "trim_frames": 0,
+      "source_correlation": -0.30440302753582965,
+      "centre_source": "direct_left",
+      "sha256": "fc0ee25902a8877ba60d1ed9a57583bf1cdbba8a3b2730c9fbea22f476554b6b",
+      "frames": 170387,
+      "sample_rate": 48000,
+      "gain_applied": 0.703527694152376
+    }
+  ]
+}

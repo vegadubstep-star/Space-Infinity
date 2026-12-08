@@ -19,7 +19,7 @@ inline Phrase variation(Phrase input,int preset,uint32_t seed,float amount){
         else input.velocity[size_t(i)]=juce::jlimit(.35f,1.f,input.velocity[size_t(i)]+direction*.08f);
     }return input;
 }
-struct Settings {bool enabled=false,latch=false,host=true,custom=false,chord=false;int preset=0,rate=2,order=0,octaves=1,length=16;float gate=.65f,swing=0;uint32_t seed=1;Phrase phrase;};
+struct Settings {bool enabled=false,latch=false,host=true,custom=false,chord=false,pitchClassChord=false;int preset=0,rate=2,order=0,octaves=1,length=16;float gate=.65f,swing=0;uint32_t seed=1;Phrase phrase;};
 struct Clock {bool known=false,playing=false;double ppq=0,bpm=120;};
 class Engine {
 public:
@@ -62,7 +62,14 @@ public:
             const double interval=division*((tick&1)?1-cfg.swing:1+cfg.swing),duration=interval/beatsPerSample;
             displayStep.store(step,std::memory_order_relaxed);
             if(cfg.phrase.velocity[size_t(step)]>0){const auto& root=tones[0];int note=juce::jlimit(0,127,root.note+cfg.phrase.notes[size_t(step)]+12*(cycle%cfg.octaves));Tone chosen=root;
-                if(cfg.chord){int best=0,distance=1000;for(int n=0;n<count;++n){const int d=std::abs(tones[size_t(n)].note-note);if(d<distance){best=n;distance=d;}}chosen=tones[size_t(best)];note=chosen.note;}
+                if(cfg.chord){int best=0,distance=1000,selected=note;for(int n=0;n<count;++n){
+                    const auto& tone=tones[size_t(n)];
+                    if(cfg.pitchClassChord){
+                        // Keep each authored octave contour while restricting
+                        // every pitch class to the played chord, including inversions.
+                        for(int oct=-11;oct<=11;++oct){const int candidate=tone.note+12*oct;if(candidate<0||candidate>127)continue;const int d=std::abs(candidate-note);if(d<distance){best=n;selected=candidate;distance=d;}}
+                    }else {const int d=std::abs(tone.note-note);if(d<distance){best=n;selected=tone.note;distance=d;}}
+                }chosen=tones[size_t(best)];note=selected;}
                 const float velocity=juce::jlimit(1.f/127,1.f,chosen.velocity*cfg.phrase.velocity[size_t(step)]);
                 // Lengths can overlap different pitches for legato. Retrigger
                 // an identical pitch cleanly so no later off kills its new note.

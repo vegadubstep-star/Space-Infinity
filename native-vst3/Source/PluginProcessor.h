@@ -1,4 +1,5 @@
 #pragma once
+#include "CircuitVoicing.h"
 #include "TruePeakSafety.h"
 #include "SpaceStackFx.h"
 #include "FilterLevelMatch.h"
@@ -32,6 +33,7 @@ class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
     static constexpr int processingOversampling=4;
     // Native regression harness: not a plug-in parameter or saved setting.
+    void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
@@ -226,6 +228,7 @@ private:
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
     std::atomic<bool> studioSignalFlow{true};
     std::atomic<bool> refinedSound{true};
+    std::atomic<bool> circuitVoicing{true};
     std::atomic<bool> expressionRevision{true};
     infinity::FilterLevelMatch filterLevelMatch;
     juce::SmoothedValue<float> coreDrive,inputDriveSmoothing;
@@ -315,11 +318,13 @@ private:
         std::array<AcidResonantFilter,2> acidFilter;
 
         uint32_t noiseState=1;
+        infinity::CircuitVoicing voicing;
+        int pressureFade=0,pressureLength=1;
         AnalogueColour colour,voltageColour;double filterSideState[2]{},filterSideCascade[2]{};
         std::array<double,127> extraPhase1{}, extraPhase2{};
         double filterState[2]{}, filterCascade[2]{};
         unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
-    std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true};
+    std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();
     std::atomic<float> displayedFilterCutoff{8000},displayedFilterResonance{.12f},displayedFilterVowel{0},displayedFilterMorph{0};
     std::array<juce::SmoothedValue<float>,10> liveGains;
@@ -368,6 +373,11 @@ private:
     void noteOn(int,float,int,int,int); void noteOff(int,int);
     struct FlexibleTarget {juce::String id,name;juce::RangedAudioParameter* parameter=nullptr;std::atomic<float>* raw=nullptr;std::atomic<float>* suiteOffset=nullptr;};
     std::vector<FlexibleTarget> flexibleTargetList;std::array<std::atomic<int>,160> flexibleRoute;std::atomic<bool> flexibleAssigned{false},flexibleActive{false};
+    // Stable pointer lookup, allocated once off the audio thread. Only active
+    // routes for this parameter are walked, in the original clamp order.
+    std::unordered_map<const std::atomic<float>*,std::unique_ptr<std::atomic<int>>> flexibleHeads;
+    std::array<std::atomic<int>,160> flexibleNext{};
+    std::array<std::atomic<int>*,160> changedFlexibleHeads{};int changedFlexibleCount=0;
     struct FlexibleValue {std::atomic<int> target{-1};std::atomic<float> offset{0};};std::array<FlexibleValue,160> flexibleValue{};
     std::array<std::atomic<float>*,160> changedSuiteOffsets{};int changedSuiteCount=0;
     std::array<std::atomic<float>*,160> flexibleDepth{}, flexiblePolarity{};
@@ -382,7 +392,19 @@ private:
     void restorePresetFxLayout(const juce::XmlElement&);
     void initialiseWorkflow();void prepareWorkflow(double);void updateFlexibleRoutes();void restoreFlexibleRoutes();void clearFlexibleRoutes();void configureWetEQ();void finishEffect(int,juce::AudioBuffer<float>&,bool);
     float param(const char* id) const {return readParameter(state.getRawParameterValue(id));}
-    float readParameter(const std::atomic<float>* raw) const {if(sampleOriginal.load(std::memory_order_relaxed)){const auto found=originalSampleOverrides.find(raw);return found!=originalSampleOverrides.end()?found->second:raw->load();}float value=raw->load();if(!flexibleActive.load(std::memory_order_relaxed))return value;for(const auto& v:flexibleValue){const int index=v.target.load(std::memory_order_relaxed);if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){if(t.suiteOffset)return t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+t.suiteOffset->load(std::memory_order_relaxed)));const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0)value=t.parameter->convertFrom0to1(juce::jlimit(0.0f,1.0f,t.parameter->convertTo0to1(value)+offset));}}}return value;}
+    float readParameter(const std::atomic<float>* raw) const {
+        if(sampleOriginal.load(std::memory_order_relaxed)){const auto found=originalSampleOverrides.find(raw);return found!=originalSampleOverrides.end()?found->second:raw->load();}
+        float value=raw->load();if(!flexibleActive.load(std::memory_order_relaxed))return value;
+        const auto found=flexibleHeads.find(raw);if(found==flexibleHeads.end())return value;
+        int route=found->second->load(std::memory_order_relaxed);
+        for(int visited=0;route>=0&&route<160&&visited<160;++visited){
+            const auto& v=flexibleValue[size_t(route)];const int index=v.target.load(std::memory_order_relaxed);
+            if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){
+                if(t.suiteOffset)return t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+t.suiteOffset->load(std::memory_order_relaxed)));
+                const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0)value=t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+offset));
+            }}route=flexibleNext[size_t(route)].load(std::memory_order_relaxed);
+        }return value;
+    }
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SpaceInfinityProcessor)
 };
 

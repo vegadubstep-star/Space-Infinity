@@ -16,6 +16,7 @@ def route_index(source):return '' if source==9 else str(source if source<3 else 
 def patch(row,factory_resources=False):
  values={**BASE,**row['settings']};x=ET.Element('PARAMETERS',signalFlowRevision='1',soundQualityRevision=str(row.get('sound_quality_revision',0)),presetDisplayName=row['name'],creator=row.get('creator','Orbital Trance'),tags=row['tags'],factoryDescription=row.get('description',''))
  if 'expression_revision' in row:x.set('expressionRevision',str(row['expression_revision']))
+ if 'circuit_voicing_revision' in row:x.set('circuitVoicingRevision',str(row['circuit_voicing_revision']))
  if row.get('fx_order') is not None:
   assert sorted(row['fx_order'])==list(range(9)), 'FX order must contain every native stage once'
   x.set('presetFxOrder',','.join(map(str,row['fx_order'])))
@@ -71,10 +72,11 @@ def build(rows,out,factory_resources=False,previous_bank=None,bank_id='anthem400
     manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator=row.get('creator','Orbital Trance'),tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
     if f'A{index:03d}' in previous:manifest[-1]['previous_sha256s']=previous[f'A{index:03d}']
    if factory_resources:
-    order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Instruments','Arps'))}
+    order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Piano & Keys','Instruments','Arps'))}
     manifest.sort(key=lambda row:order[row['category']])
    minimum='0.9.12' if any(row.get('factory_map','').startswith('Refresh_') for row in rows) else '0.9.10' if any(row.get('sound_quality_revision',0)>0 for row in rows) else '0.9.9' if factory_resources else '0.9.8'
    if any(r.get('expression_revision',0) or any(r['settings'].get(k,0) for k in ('sampleSemitone','grainSemitone','noiseAttackType','noisePitch')) or any(r['settings'].get('lfoBendRange'+str(i),1)!=1 for i in range(3)) for r in rows):minimum='0.9.13'
+   if any(r.get('circuit_voicing_revision',0) for r in rows):minimum='0.9.14'
    z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version=minimum,id=bank_id,name=bank_name,presets=manifest),indent=2)+'\n')
   candidate.replace(out)
  print(f'Wrote {len(rows)} distinct authored recipes to {out} ({out.stat().st_size} bytes)')
