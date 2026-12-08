@@ -1,43 +1,57 @@
 {
   "status": "passed_native_audio",
-  "native_version": "0.9.12",
+  "native_version": "0.9.13",
   "presets": 400,
   "initial_entries_including_init": 401,
   "categories": {
     "Bass": 75,
-    "Leads": 95,
-    "Plucks": 80,
-    "Pads": 65,
-    "Stabs": 35,
-    "Instruments": 35,
+    "Leads": 110,
+    "Plucks": 85,
+    "Pads": 60,
+    "Stabs": 30,
+    "Instruments": 25,
     "Arps": 15
   },
-  "bank_sha256": "53c239e407bad404fba1b5d311c597ae9f638581f5bd7b99effd17205796fa39",
+  "bank_sha256": "fca35ad2f7d7c5b30cc39a47aa034ae069dcca1affee66148932d0e09ea25f24",
   "exact_shipping_states_with_native_payload_hashes": 400,
   "direct_native_rendered_state_payloads": 400,
-  "shipping_render_scenarios": 848,
+  "shipping_render_scenarios": 3660,
   "native_render_failures": 0,
-  "spectral_and_envelope_similarity_candidates": 0,
-  "similarity_thresholds": {
-    "spectral_cosine": 0.995,
-    "envelope_cosine": 0.995
-  },
-  "similarity_reference": "Final shipping repeated/sustained notes at velocity 127; cosine thresholds screen candidates, not individual human listening approval.",
-  "exact_audio_duplicates": 0,
-  "reference_performance_lufs": {
-    "minimum": -29.10604984899572,
-    "maximum": -18.999994301679
-  },
   "reference_velocity": 127,
-  "maximum_pre_safety_peak": 0.889828264713287,
-  "maximum_reconstructed_true_peak_4x": 0.922906816005707,
-  "maximum_reconstructed_true_peak_dbtp": -0.6968429315403702,
-  "continuous_open_sweeps": 12,
+  "maximum_pre_safety_peak": 0.912011206150055,
+  "maximum_reconstructed_true_peak_4x": 0.928649246692657,
+  "maximum_reconstructed_true_peak_dbtp": -0.6429657844981935,
+  "exact_audio_duplicates": 0,
+  "full_fx_spectral_similarity_review_candidates": [],
+  "similarity_reference": "Selection used dry, envelope-normalised body and open-filter spectra at matched fundamental; final full-FX similarities are disclosed separately. Objective screening does not replace listening.",
+  "core_selection_counts": {
+    "factory": 308,
+    "raw-rave": 4,
+    "serum1": 37,
+    "capture": 17,
+    "ms20": 34
+  },
+  "core_similarity_thresholds": {
+    "weighted_spectral": 0.985,
+    "dry_and_body_min": 0.98,
+    "bright": 0.99,
+    "envelope": 0.995
+  },
+  "reference_performance_lufs": {
+    "minimum": -28.073802769857053,
+    "maximum": -7.677448387641337
+  },
+  "pad_cpu": {
+    "presets": 60,
+    "maximum_ratio": 0.777208948079234,
+    "median_ratio": 0.620765263245146,
+    "scope": "Same-machine native overlapping four-note chord test, 48 kHz/128 frames; not an FL Studio percentage or a cross-machine guarantee."
+  },
   "human_listening_approval": "pending owner and independent producer listening",
   "audio_identical_recreation_verified": false,
   "windows_daw_validation": "pending owner FL Studio testing",
   "windows_validation": {
     "status": "pending"
   },
-  "validation_scope": "All 400 exact final payloads rendered at velocity 127 with repeated/sustained notes and full-macro chord/bass stress. OPEN endpoints/sweeps use velocity 110 where present. No historical Windows, stability or render evidence is relabelled as this revision."
+  "validation_scope": "Direct final-state repeated/sustained notes, full-macro chord/bass stress, six independent control endpoints at velocity 127, and overlapping pad chords. No historical Windows or audio evidence is relabelled as this revision."
 }

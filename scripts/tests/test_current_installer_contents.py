@@ -117,6 +117,17 @@ def verify_factory400(archive,version,prefix,folder):
             targets={int(p['id'][1:]):p for p in catalog['presets']}
             assert len(control_rows)==400 and {r['id'] for r in control_rows}==set(range(1,401))
             assert all(r['passed'] and r['post_fx_scalar_calibration_proven'] and r['shipping_payload_sha256']==targets[r['id']]['sha256'] for r in control_rows)
+        if tuple(map(int,version.split('.'))) >= (0,9,13):
+            assert int(count[1])>=42 and controls['direct_shipping_control_renders'] and controls['reference_velocity']==127
+            assert all(r['metrics']['native_input_sha256']==targets[r['id']]['sha256'] and r['metrics']['fresh_instance_per_render'] for r in control_rows)
+            pad_rows=json.loads(gzip.decompress(read('audit/FACTORY_400_PAD_CPU_AUDIT.json.gz')))
+            expected_pads={i for i,p in targets.items() if p['category']=='Pads'}
+            assert len(pad_rows)==60 and {r['id'] for r in pad_rows}==expected_pads
+            assert all(r['passed'] and r['metrics']['native_input_sha256']==targets[r['id']]['sha256'] for r in pad_rows)
+            budget=doc('audit/PRESET_REFRESH_PAD_PRESET_BUDGET_COMPARISON.json')
+            assert budget['count']==60 and budget['core_oversampling_retained']==4
+            assert budget['median_after']<budget['median_before'] and budget['maximum_after']<budget['maximum_before']
+            assert audit['maximum_pre_safety_peak']<.92 and audit['shipping_render_scenarios']==3660
         assert catalog['makina_arps']==10 and catalog['trance_arps']==5
         assert audit['exact_shipping_states_with_native_payload_hashes']==400 and audit['native_render_failures']==0
         assert audit['maximum_pre_safety_peak']<1 and audit['maximum_reconstructed_true_peak_4x']<1

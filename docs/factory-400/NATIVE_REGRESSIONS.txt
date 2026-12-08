@@ -1,57 +1,95 @@
-SPACE INFINITY 0.9.12 — local candidate checks
+Windows native regression validation for Infinity 0.9.13 factory bank
+Source: 23a6e5c9c32663fd072db27bd185db517eca5900
+Run: https://github.com/vegadubstep-star/Space-Infinity/actions/runs/47975116182
+Includes the real released 0.9.12 factory upgrade, owner edit preservation and category grouping.
+Installer verification is separate and is recorded by the final packaging workflow.
 
-These are explicitly scoped checks. The packaged WINDOWS_NATIVE_TESTS.txt
-is the full native Windows result for the delivered commit.
+Test project D:/a/Space-Infinity/Space-Infinity/native-vst3/build
+      Start 19: SpaceInfinityInstalledBank
+      Start 32: SpaceInfinityAnalogueExpansion
+ 1/42 Test #32: SpaceInfinityAnalogueExpansion .......   Passed   44.36 sec
+      Start 37: SpaceInfinityNoiseModes
+ 2/42 Test #19: SpaceInfinityInstalledBank ...........   Passed   76.71 sec
+      Start 17: SpaceInfinityUnisonCache
+ 3/42 Test #17: SpaceInfinityUnisonCache .............   Passed   24.87 sec
+      Start 21: SpaceInfinityHeritageBank
+ 4/42 Test #37: SpaceInfinityNoiseModes ..............   Passed   70.51 sec
+      Start 24: SpaceInfinitySoundCharacter
+ 5/42 Test #21: SpaceInfinityHeritageBank ............   Passed   25.56 sec
+      Start 20: SpaceInfinitySamplerHybrid
+ 6/42 Test #24: SpaceInfinitySoundCharacter ..........   Passed   16.37 sec
+      Start  4: SpaceInfinityAnalogueWaveProbe
+ 7/42 Test #20: SpaceInfinitySamplerHybrid ...........   Passed   17.23 sec
+      Start 27: SpaceInfinityUsability
+ 8/42 Test  #4: SpaceInfinityAnalogueWaveProbe .......   Passed   17.20 sec
+      Start 40: SpaceInfinityWorkflow
+ 9/42 Test #27: SpaceInfinityUsability ...............   Passed   13.66 sec
+      Start 26: SpaceInfinityCreativeWorkflow
+10/42 Test #40: SpaceInfinityWorkflow ................   Passed   13.10 sec
+      Start 34: SpaceInfinityPitchTravel
+11/42 Test #26: SpaceInfinityCreativeWorkflow ........   Passed   13.36 sec
+      Start  9: SpaceInfinityMappedSamples
+12/42 Test #34: SpaceInfinityPitchTravel .............   Passed   19.01 sec
+      Start 14: SpaceInfinityStudioWorkflow
+13/42 Test  #9: SpaceInfinityMappedSamples ...........   Passed   11.33 sec
+      Start 25: SpaceInfinityAcidDrive
+14/42 Test #14: SpaceInfinityStudioWorkflow ..........   Passed   10.14 sec
+      Start 30: SpaceInfinityPresetManagement
+15/42 Test #25: SpaceInfinityAcidDrive ...............   Passed   10.06 sec
+      Start 11: SpaceInfinityPresetFxRack
+16/42 Test #30: SpaceInfinityPresetManagement ........   Passed    9.52 sec
+      Start 35: SpaceInfinityChorusMelt
+17/42 Test #11: SpaceInfinityPresetFxRack ............   Passed    9.75 sec
+      Start 38: SpaceInfinityDualLFO
+18/42 Test #35: SpaceInfinityChorusMelt ..............   Passed   10.32 sec
+      Start 18: SpaceInfinitySoundUsability
+19/42 Test #38: SpaceInfinityDualLFO .................   Passed   13.82 sec
+      Start 39: SpaceInfinityRhythmWorkflow
+20/42 Test #18: SpaceInfinitySoundUsability ..........   Passed    8.50 sec
+      Start 13: SpaceInfinitySecondPass
+21/42 Test #39: SpaceInfinityRhythmWorkflow ..........   Passed    9.56 sec
+      Start 12: SpaceInfinitySpaceStack
+22/42 Test #13: SpaceInfinitySecondPass ..............   Passed    7.57 sec
+      Start 41: SpaceInfinityStudioSmoke
+23/42 Test #12: SpaceInfinitySpaceStack ..............   Passed    6.74 sec
+      Start 36: SpaceInfinityModulationWorkflow
+24/42 Test #41: SpaceInfinityStudioSmoke .............   Passed    6.93 sec
+      Start 31: SpaceInfinityExtendedSmoke
+25/42 Test #36: SpaceInfinityModulationWorkflow ......   Passed    5.67 sec
+      Start 23: SpaceInfinityLushBank
+26/42 Test #31: SpaceInfinityExtendedSmoke ...........   Passed    4.82 sec
+      Start 33: SpaceInfinityOscillatorWorkflow
+27/42 Test #33: SpaceInfinityOscillatorWorkflow ......   Passed    3.76 sec
+      Start 16: SpaceInfinityLiveEdits
+28/42 Test #23: SpaceInfinityLushBank ................   Passed    3.88 sec
+      Start 15: SpaceInfinityTranceArp
+29/42 Test #16: SpaceInfinityLiveEdits ...............   Passed    2.56 sec
+      Start  3: SpaceInfinityAnaloguePrecisionCore
+30/42 Test #15: SpaceInfinityTranceArp ...............   Passed    2.65 sec
+      Start  2: SpaceInfinitySoundRefinementCore
+31/42 Test  #2: SpaceInfinitySoundRefinementCore .....   Passed    0.38 sec
+      Start  8: SpaceInfinityAnalogueResponseCore
+32/42 Test  #3: SpaceInfinityAnaloguePrecisionCore ...   Passed    0.75 sec
+      Start 10: SpaceInfinityCharacterFilterCore
+33/42 Test #10: SpaceInfinityCharacterFilterCore .....   Passed    0.33 sec
+      Start  5: SpaceInfinityDelayRepeatCore
+34/42 Test  #5: SpaceInfinityDelayRepeatCore .........   Passed    0.16 sec
+      Start  1: SpaceInfinityFourXVoiceCore
+35/42 Test  #8: SpaceInfinityAnalogueResponseCore ....   Passed    0.72 sec
+      Start  7: SpaceInfinitySampleFidelityCore
+36/42 Test  #7: SpaceInfinitySampleFidelityCore ......   Passed    0.08 sec
+      Start 42: SpaceInfinityAnalogueProbe
+37/42 Test #42: SpaceInfinityAnalogueProbe ...........   Passed    0.09 sec
+      Start  6: SpaceInfinitySampleReadCore
+38/42 Test  #1: SpaceInfinityFourXVoiceCore ..........   Passed    0.21 sec
+      Start 22: SpaceInfinityExtendedCore
+39/42 Test #22: SpaceInfinityExtendedCore ............   Passed    0.01 sec
+40/42 Test  #6: SpaceInfinitySampleReadCore ..........   Passed    0.04 sec
+      Start 29: SpaceInfinityHardwareUI
+41/42 Test #29: SpaceInfinityHardwareUI ..............   Passed   35.36 sec
+      Start 28: SpaceInfinitySmoke
+42/42 Test #28: SpaceInfinitySmoke ...................   Passed   18.95 sec
 
-Nine standalone DSP/core regressions:
-Test project /workspace/work/native-design/native-vst3/build-linux
-    Start  1: SpaceInfinityFourXVoiceCore
-1/9 Test  #1: SpaceInfinityFourXVoiceCore ..........   Passed    0.29 sec
-    Start  2: SpaceInfinitySoundRefinementCore
-2/9 Test  #2: SpaceInfinitySoundRefinementCore .....   Passed    0.91 sec
-    Start  3: SpaceInfinityAnaloguePrecisionCore
-3/9 Test  #3: SpaceInfinityAnaloguePrecisionCore ...   Passed    1.96 sec
-    Start  5: SpaceInfinitySampleReadCore
-4/9 Test  #5: SpaceInfinitySampleReadCore ..........   Passed    0.10 sec
-    Start  6: SpaceInfinitySampleFidelityCore
-5/9 Test  #6: SpaceInfinitySampleFidelityCore ......   Passed    0.11 sec
-    Start  7: SpaceInfinityAnalogueResponseCore
-6/9 Test  #7: SpaceInfinityAnalogueResponseCore ....   Passed    1.13 sec
-    Start  9: SpaceInfinityCharacterFilterCore
-7/9 Test  #9: SpaceInfinityCharacterFilterCore .....   Passed    0.84 sec
-    Start 21: SpaceInfinityExtendedCore
-8/9 Test #21: SpaceInfinityExtendedCore ............   Passed    0.01 sec
-    Start 41: SpaceInfinityAnalogueProbe
-9/9 Test #41: SpaceInfinityAnalogueProbe ...........   Passed    0.20 sec
+100% tests passed, 0 tests failed out of 42
 
-100% tests passed out of 9
-
-Total Test time (real) =   5.56 sec
-
-Consistently rebuilt studio integration check:
-Studio screenshots complete; checking editor/popup teardown
-Editor and popup released; closing processor instances
-Studio dynamics, delay modes/timing, frequency-selective gate, 15 patterns, external detector, EQ slopes, minimum phase, sampler/IR waveforms and embedded state passed
-
-Unison numerical cache comparison (timings are diagnostic, not a DAW CPU claim):
-wave=0 voices=1 original_seconds=0.171082 cached_seconds=0.154433 max_sample_delta=0
-wave=0 voices=4 original_seconds=0.256442 cached_seconds=0.205755 max_sample_delta=0
-wave=0 voices=8 original_seconds=0.377552 cached_seconds=0.28292 max_sample_delta=0
-wave=0 voices=16 original_seconds=0.608243 cached_seconds=0.391007 max_sample_delta=0
-wave=6 voices=1 original_seconds=0.163844 cached_seconds=0.138111 max_sample_delta=0
-wave=6 voices=4 original_seconds=0.241892 cached_seconds=0.19425 max_sample_delta=0
-wave=6 voices=8 original_seconds=0.278589 cached_seconds=0.259964 max_sample_delta=0
-wave=6 voices=16 original_seconds=0.47573 cached_seconds=0.475176 max_sample_delta=0
-wave=30 voices=1 original_seconds=0.133051 cached_seconds=0.131394 max_sample_delta=0
-wave=30 voices=4 original_seconds=0.199307 cached_seconds=0.174599 max_sample_delta=0
-wave=30 voices=8 original_seconds=0.316792 cached_seconds=0.232884 max_sample_delta=0
-wave=30 voices=16 original_seconds=0.390699 cached_seconds=0.373105 max_sample_delta=0
-wave=37 voices=1 original_seconds=0.155899 cached_seconds=0.175702 max_sample_delta=0
-wave=37 voices=4 original_seconds=0.232162 cached_seconds=0.222499 max_sample_delta=0
-wave=37 voices=8 original_seconds=0.368455 cached_seconds=0.344897 max_sample_delta=0
-wave=37 voices=16 original_seconds=0.635909 cached_seconds=0.433332 max_sample_delta=0
-Unison cache: 1/4/8/16 voices, two oscillators and four-note chords retain 4x quality; scanned/basic/physical/custom tables verified
-
-Main saturation check:
-Saturation level matching: 100 stereo rate/amplitude/drive cases, exact bypass and retained harmonics passed
-Musical drive: exact bypass, bounded odd transfer, useful low/full range; exact filter coefficient cache across rates/modes passed
+Total Test time (real) = 300.53 sec

@@ -1,67 +1,45 @@
-# 0.9.12 refresh validation
+# Infinity 0.9.13 factory refresh
 
-The factory bank contains exactly 400 sounds in Bass, Leads, Plucks, Pads,
-Stabs, Instruments and Arps sections. The installer embeds the bank and its
-recordings, with no separate import. Existing personal edits and samples are
-preserved during upgrades.
+Exactly 400 factory presets load automatically: 75 Bass, 110 Leads, 85 Plucks,
+60 Pads, 30 Stabs, 25 Instruments and 15 Arps. The 15 arp sounds include ten
+Makina and five trance phrases; the separate editable pattern library remains
+available. Old personal edits and recordings are preserved during upgrades.
 
-There are 73 mapped instruments across 142 recordings and 32 resource packs,
-plus 77 interpretations of the owner's Serum patches using embedded table data
-and Infinity's own engines. Original models and audio-identical recreations
-are not claimed. Source attribution remains in the provenance files; renaming
-a recording does not change its licence.
+The available source library includes 73 mapped instruments across 142
+recordings. This selection uses 61 reference maps, three Nylon guitar maps and
+21 embedded single-region recording captures. Not every available resource is
+an active factory voice. Unsupported uploaded resources are kept out of the
+final selection rather than substituted silently. Detailed source information
+and the musical inspiration guide remain separate for the owner.
 
-## Actual audio checks
+All six performance controls are checked on every final state with independent
+endpoint renders, a baseline and a fresh-instance repeat. Quiet upper layers
+that made Width ineffective on several subs were repaired. Leads and plucks
+load with deliberate delay/reverb returns; OPEN can reduce their wet levels
+while exposing the brighter lead. More pointed attack noises are used on a
+small number of suitable percussive patches.
 
-All 400 authored states were tested with a repeatable baseline and all six
-performance controls individually: 2,400 control renders and 800 baseline /
-repeat renders. Ineffective assignments on bypassed filters, disabled voices
-and coherent unison stacks were repaired and rechecked. Twenty-eight quiet
-leads now load with a more useful saved OPEN setting; turning it down still
-recovers their darker articulation. Two newly exposed similar pairs received
-distinct oscillator treatments and fresh audio checks. Each consolidated row
-has the SHA-256 of the exact native state used in its test.
+Fifteen very closed interpretations now load at a more useful OPEN position,
+with gain compensation tied to the opening movement. The original darker
+colour remains available at zero. These edits receive new direct audio checks;
+unchanged sounds retain their matching frozen-state proof.
 
-Calibration changes only post-FX reference / trim gain and descriptive text.
-A separate XML comparison proves that the tested sound settings and modulation
-routes are unchanged. Those authored-control measurements are retained with
-their own input hashes; they are not relabelled as final shipping audio.
+Final volume is measured across normal notes, chords, all-macro stress and
+individual control endpoints, with extra overlapping-chord workloads on pads.
+Calibration changes only post-FX gain. The exact changed states are rendered
+again; see the accompanying numerical results for headroom and loudness.
+Peak headroom has priority over exact equal-LUFS matching between different
+instruments. The reference measurements do not promise identical loudness for
+every possible MIDI performance.
 
-Every final shipping state was then rendered at maximum MIDI velocity with
-repeated notes or sustained notes and all-macro chord / bass stress. Twelve
-OPEN controls also received endpoint and continuous-sweep checks: **848 final
-shipping performances**, with no invalid audio or clipping flags. The largest
-pre-safety peak was 0.889828; the largest 4x reconstructed
-true peak was 0.922907
-(-0.70 dBTP).
+Pads use normal release up to 350 ms and a maximum of four active oscillator
+unison reads. Their chorus/reverb tails remain. The engine still runs at 4x;
+CPU results describe the measured overlapping-chord workload and cannot be
+read as a guaranteed FL Studio percentage. Historical engine comparisons are
+kept distinct from the new preset-budget comparison.
 
-The final 400 reference performances produced no pairs exceeding both 0.995
-spectral and envelope cosine similarity. This screens review candidates; it
-is not a substitute for listening. Category loudness references are balanced
-against peak headroom, so percussive sounds with larger crest factors can
-remain below their category's integrated-loudness target.
-
-## Engine and workflow
-
-All 65 pads ship with long x3 envelopes disabled and release at most 0.75 s.
-Unison still uses the requested voice count at 4x core processing. Shared
-bandwidth calculations and skipped zero-weight taps reduce redundant work;
-a native regression compares both oscillators and four-note chords at
-1 / 4 / 8 / 16 voices for numerical parity. An additional silent-phase
-optimization produced identical stereo output hashes in eight full chord
-workloads. Measured pad workload reductions from the previous bank were
-61–71% across seven examples, including shorter preset tails and the engine
-changes. These are native workload timings, not guaranteed FL Studio CPU
-percentages. The individual results and comparison scope are included.
-
-Main saturation uses stereo-linked input / output power to attenuate excess
-level without boosting silence. The standalone checks cover 100 combinations,
-zero bypass and retained harmonics. The delay repeat shaper has 35 rate, bypass,
-length, shape, ping-pong and smooth-opening checks up to 768 kHz internally.
-
-The workflow checks cover popup bounds and closure, help contrast, saved help
-preferences, note continuity through gestures, precise modulation amounts,
-early LFO editing, simple noise/sub plucks, gate patterns and state recall.
-An actual FL Studio session and independent producer listening remain owner
-acceptance checks. Windows and installer status is recorded separately by the
-verified packaging workflow for the exact delivered source commit.
+The final reports distinguish measured audio, reconstruction limitations,
+objective similarity candidates and pending listening approval. The installer
+workflow supplies Windows and installation evidence for its actual source
+commit. Test the finished instrument in the owner's FL Studio projects before
+claiming production or listening approval.

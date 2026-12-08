@@ -9,14 +9,14 @@ master level and use the L/R meters to watch peaks.
 2. **Bass:** try Azure Foundation, Acid Foundry and Catalan Basement. Play short
    repeated notes, a held note and a phrase in the bass register. Listen for
    weight, clean note starts and a steady level over a minute.
-3. **Sampler:** try Coastal Strings across several octaves. Check tuning, attack,
+3. **Sampler:** try Moonlit Filaments across several octaves. Check tuning, attack,
    loop joins, note release and Mono/Legato glide. Compare stereo and mono.
 4. **Filter and drive:** slowly open and close Cutoff on Acid Foundry. Adjust
    Resonance and Input Drive, then compare saturation at equal output level.
    Check that low knob amounts are useful and automation stays smooth.
-5. **Pluck to lead:** open Ecstatic Spark's OPEN/TONE macro while holding notes.
+5. **Pluck to lead:** open Followlight Pluck's OPEN macro while holding notes.
    Listen to the tone, level and wet tails. Repeat with your own melody.
-6. **Pads and choir:** try Skywave Embrace, Veldt Signal and Cathedral Strike.
+6. **Pads and choir:** try Millennium Sky, Tearwave and Cathedral Strike.
    Let the pad attack finish, then check release tails, stereo balance and repeated
    notes. Normal envelope decay and a loss of level on fresh notes are different
    observations—record which one you hear.

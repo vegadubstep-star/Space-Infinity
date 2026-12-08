@@ -3,11 +3,17 @@
   "controls_per_preset": 6,
   "independent_control_renders": 2400,
   "baseline_and_repeat_renders": 800,
-  "reference_velocity": 110,
+  "reference_velocity": 127,
   "repeatable_baselines": true,
   "all_controls_produce_measured_audio_changes": true,
   "calibration_only_changes_post_fx_gain_and_descriptive_text": true,
-  "authored_bank_sha256": "9325ca1e51a4008335cd39190201b223afa3d5e7dd4ac83a04b5e06619b7c3bc",
-  "shipping_bank_sha256": "53c239e407bad404fba1b5d311c597ae9f638581f5bd7b99effd17205796fa39",
-  "scope": "Objective audio differences after excluding baseline variation; not individual human listening approval."
+  "direct_shipping_control_renders": true,
+  "shipping_bank_sha256": "fca35ad2f7d7c5b30cc39a47aa034ae069dcca1affee66148932d0e09ea25f24",
+  "selection_bank_sha256": "08137375793b9d848959a9aaac390d471a3fd3834258da8cc2a9ce1040c12ad8",
+  "native_input_bank_sha256s": [
+    "08137375793b9d848959a9aaac390d471a3fd3834258da8cc2a9ce1040c12ad8",
+    "395795227aa004a43efe51e11d349743ed29f9f3990084ea48840deb113401de"
+  ],
+  "evidence_mode": "Exact-state merged frozen banks",
+  "scope": "Exact shipping-state controls rendered directly at velocity 127; objective audio changes, not individual listening approval."
 }
