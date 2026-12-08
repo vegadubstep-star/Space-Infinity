@@ -61,11 +61,13 @@ core_inputs = read(a.core / 'INPUTS.json')
 assert len(core)==60 and all(r['passed'] for r in core)
 assert core_inputs['resources_sha256']==inputs['resources_sha256']
 recipes=read(ROOT/'native-vst3/Presets/Factory60/Recipes.json')
-pre=read(a.core/'PRECALIBRATION_RECIPES.json')
 ignored={'presetReferenceGain','gain','presetTrim'}
-for old,new in zip(pre,recipes):
-    assert old['name']==new['name']
-    assert {k:v for k,v in old['settings'].items() if k not in ignored}=={k:v for k,v in new['settings'].items() if k not in ignored}
+if core_inputs['bank_sha256']!=inputs['bank_sha256']:
+    pre=read(a.core/'PRECALIBRATION_RECIPES.json')
+    for old,new in zip(pre,recipes):
+        assert old['name']==new['name']
+        assert {k:v for k,v in old['settings'].items() if k not in ignored}=={k:v for k,v in new['settings'].items() if k not in ignored}
+        assert all(old.get(k)==new.get(k) for k in ('factory_map','sample_state','routes'))
 cos=lambda x,y:sum(i*j for i,j in zip(x,y))/max(1e-30,math.sqrt(sum(i*i for i in x)*sum(j*j for j in y)))
 pairs=[]
 for x,y in itertools.combinations(core,2):
@@ -83,7 +85,7 @@ for pair in pairs[:30]:
     reviews.append(pair)
 write('CORE_SIMILARITY.json',dict(shipping_bank_sha256=inputs['bank_sha256'],core_input=core_inputs,
     compared_pairs=len(pairs), identical_core_audio_pairs=0,
-    scope='Same played fundamental, ambience disabled; dry, sustained-envelope and opened-filter views. Core input predates output-only calibration, which these views override. Spectral cosine is a screening tool; related supersaws or instrument articulations can remain close.',
+    scope='Same played fundamental, ambience disabled; dry, sustained-envelope and opened-filter views. Input hashes are retained; output-only calibration is overridden in these views. Spectral cosine is a screening tool; related supersaws or instrument articulations can remain close.',
     nearest_pairs=reviews))
 
 old_inv,new_inv=read(a.old_inventory),read(a.inventory)

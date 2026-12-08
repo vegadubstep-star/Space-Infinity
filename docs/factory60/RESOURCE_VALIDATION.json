@@ -482,7 +482,7 @@
     "CC0-1.0"
   ],
   "total_recordings": 59,
-  "total_instrument_maps": 8,
+  "total_instrument_maps": 9,
   "embedded_digital_recordings": [
     {
       "asset": 0,
@@ -503,5 +503,33 @@
       "mono_loss_db": -0.26533223296962133
     }
   ],
-  "embedded_state_sha256": "7dd2534d192a4876a9b0cbeed7fb35d6d672401cc52c4a60e2fd537565d0d2be"
+  "embedded_state_sha256": "7dd2534d192a4876a9b0cbeed7fb35d6d672401cc52c4a60e2fd537565d0d2be",
+  "centred_flute_recordings": [
+    {
+      "asset": 0,
+      "sha256": "21268138da9cf3ea44ac16f06b9018489ec002dd606212251ac7bc81a00ab454",
+      "root": 60,
+      "channels": 1
+    },
+    {
+      "asset": 1,
+      "sha256": "9bca519b08c5be70fe760a249ac1f96e670bd329012df0645c99391876df69f2",
+      "root": 72,
+      "channels": 1
+    },
+    {
+      "asset": 2,
+      "sha256": "34172b134bb7a756407cfd13440f6e5d2f8c7fbeb2cbd3c0d2ad5ea245457850",
+      "root": 84,
+      "channels": 1
+    },
+    {
+      "asset": 3,
+      "sha256": "a4f8ce7a3a6cc3170c684dd38a14a45e534e8ecd385ad6f99ccfb5db0139123c",
+      "root": 96,
+      "channels": 1
+    }
+  ],
+  "centred_flute_state_sha256": "4e1f38252669c76fcba7ba43c8ab39594d08aeac8ffaac7b6c6d038ae2a53aa6",
+  "total_rendered_recording_variants": 63
 }

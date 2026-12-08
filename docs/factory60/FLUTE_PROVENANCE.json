@@ -1,0 +1,39 @@
+{
+  "source": "VSCO 2 Community Edition, CC0, four prepared recordings from Pack60",
+  "changes": "Stable mono centre from the prepared phase-safe mid; stereo width remains available from diffusion and ambience.",
+  "state_sha256": "4e1f38252669c76fcba7ba43c8ab39594d08aeac8ffaac7b6c6d038ae2a53aa6",
+  "zones": [
+    {
+      "root": 60,
+      "source_sha256": "b480141cc820b84acd3199a716bd08467af8f902b055a152ca35d38703f45ba6",
+      "sha256": "21268138da9cf3ea44ac16f06b9018489ec002dd606212251ac7bc81a00ab454",
+      "channels": 1,
+      "frames": 264497,
+      "sample_rate": 44100
+    },
+    {
+      "root": 72,
+      "source_sha256": "c6ee6d896fb9cc01674387299dfe0414943e82d6e585abe5a44d332db260d4ea",
+      "sha256": "9bca519b08c5be70fe760a249ac1f96e670bd329012df0645c99391876df69f2",
+      "channels": 1,
+      "frames": 264600,
+      "sample_rate": 44100
+    },
+    {
+      "root": 84,
+      "source_sha256": "c8d5b36df0f480e87beda8fe0ddd0159684c1d7a3347717ff5d96c02c44bfbe0",
+      "sha256": "34172b134bb7a756407cfd13440f6e5d2f8c7fbeb2cbd3c0d2ad5ea245457850",
+      "channels": 1,
+      "frames": 264600,
+      "sample_rate": 44100
+    },
+    {
+      "root": 96,
+      "source_sha256": "9e77d87257dc2f50d307c734e2942c4d70f599bd420ee15ffeaa9bbd113bff2a",
+      "sha256": "a4f8ce7a3a6cc3170c684dd38a14a45e534e8ecd385ad6f99ccfb5db0139123c",
+      "channels": 1,
+      "frames": 264600,
+      "sample_rate": 44100
+    }
+  ]
+}

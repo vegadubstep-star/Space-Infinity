@@ -46,4 +46,18 @@ for index,asset in enumerate(mapping.findall('ASSET')):
  embedded.append(dict(asset=index,sha256=hashlib.sha256(audio).hexdigest(),left_right_db=float(imbalance),mono_loss_db=float(mono_loss)))
 assert len(embedded)==len(mapping.findall('REGION'))==3
 proof.update(total_recordings=proof['recordings']+3,total_instrument_maps=proof['maps']+1,embedded_digital_recordings=embedded,embedded_state_sha256=hashlib.sha256(data).hexdigest())
+flute=ROOT/'native-vst3/Presets/Factory60/Instruments/Infinity_Centred_Flute.sipreset';data=flute.read_bytes();magic,length=struct.unpack('<II',data[:8]);assert magic==0x21324356
+mapping=ET.fromstring(data[8:8+length]).find('SAMPLE_MAP');assert mapping is not None
+provenance=json.loads((ROOT/'docs/factory60/FLUTE_PROVENANCE.json').read_text());assert provenance['state_sha256']==hashlib.sha256(data).hexdigest()
+flute_assets=[]
+for index,asset in enumerate(mapping.findall('ASSET')):
+ audio=decode(asset.get('wav'));assert hashlib.sha256(audio).hexdigest()==provenance['zones'][index]['sha256']
+ with wave.open(io.BytesIO(audio)) as w:
+  assert w.getnchannels()==1 and w.getsampwidth()==2 and w.getframerate()==44100
+  pcm=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
+ assert 1e-4<np.abs(pcm).max()<.9 and np.isfinite(pcm).all()
+ flute_assets.append(dict(asset=index,sha256=hashlib.sha256(audio).hexdigest(),root=provenance['zones'][index]['root'],channels=1))
+assert len(flute_assets)==len(mapping.findall('REGION'))==4
+for note in range(128):assert sum(int(r.get('low'))<=note<=int(r.get('high')) for r in mapping.findall('REGION'))==1
+proof.update(centred_flute_recordings=flute_assets,centred_flute_state_sha256=hashlib.sha256(data).hexdigest(),total_rendered_recording_variants=proof['total_recordings']+4,total_instrument_maps=proof['total_instrument_maps']+1)
 (ROOT/'docs/factory60/RESOURCE_VALIDATION.json').write_text(json.dumps(proof,indent=2)+'\n');print('Validated',len({r['file'] for r in rows}),'recordings,',len(rows),'mapped regions, all key/velocity zones and sample hashes')
