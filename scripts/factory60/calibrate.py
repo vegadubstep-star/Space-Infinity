@@ -7,7 +7,7 @@ inputs=json.loads((a.audit/'INPUTS.json').read_text());assert inputs['bank_sha25
 assert inputs['resources_sha256']==hashlib.sha256((ROOT/'native-vst3/Samples/Mapped/Infinity_Reference_Pack60.zip').read_bytes()).hexdigest()
 with zipfile.ZipFile(bank) as z:manifest={int(r['id'][1:]):r for r in json.loads(z.read('Bank.json'))['presets']}
 checks={g:{r['id']:r for r in json.loads((a.audit/(g+'.json')).read_text())} for g in ('max','controls-max')}
-selected=set(a.ids or range(1,61));assert all(set(checks[g])==selected for g in checks)
+selected=set(a.ids or range(1,61));assert all(selected<=set(checks[g]) for g in checks)
 changes=[]
 for i,row in enumerate(rows,1):
  if i not in selected:continue

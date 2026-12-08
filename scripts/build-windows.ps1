@@ -13,6 +13,8 @@ Write-Host "Configuring SPACE INFINITY Windows x64 VST3 from $SourceDir"
 if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed. Resolve errors before building." }
 & cmake --build $BuildDir --config $Configuration --parallel 2
 if ($LASTEXITCODE -ne 0) { throw "Build failed. See compiler/linker errors above." }
+& python (Join-Path $PSScriptRoot 'restore-native-cache-times.py') --record
+if ($LASTEXITCODE -ne 0) { throw 'Cannot record verified compiler input hashes.' }
 Write-Host "Build command succeeded. Verify the actual VST3 under $BuildDir\SpaceInfinity_artefacts\$Configuration\VST3 before installing."
 Write-Host "IMPORTANT: Compilation does not establish compatibility with FL Studio; test it in the host."
 
