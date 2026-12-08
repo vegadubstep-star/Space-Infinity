@@ -34,7 +34,7 @@ int runSoundUsabilitySmoke(){try{
   k.keyPressed(juce::KeyPress(juce::KeyPress::endKey));require(k.getValue()==k.getMaximum(),"End fails to reach maximum");k.keyPressed(juce::KeyPress(juce::KeyPress::homeKey));require(k.getValue()==k.getMinimum(),"Home fails to reach minimum");
   k.keyPressed(juce::KeyPress(juce::KeyPress::deleteKey));auto* parameter=p->state.getParameter("ampHold");require(std::abs(k.getValue()-parameter->convertFrom0to1(parameter->getDefaultValue()))<.0001,"keyboard reset differs from default");
   for(int width:{30,38,45,60,100})for(int height:{24,36,48,80}){const float r=instrument::knobRadius(k,float(width),float(height));require(r*2.35f+4<=std::min(width,height)+.01f,"knob artwork exceeds its reserved cell");}
-  require(k.getTooltip().contains("after Attack"),"musical hold help missing");
+  require(k.getTooltip().contains("after Attack"),"musical hold help missing");require(k.getTooltip().length()<300&&!k.getTooltip().contains("Range:")&&!k.getTooltip().contains("Enter:"),"help is a technical command list instead of a basic overview");
  }
  {
   CurveEditor a(*p,false),b(*p,false);a.selectLfo(0);b.selectLfo(1);a.shape(1);auto original=p->lfoCurve(0);

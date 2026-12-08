@@ -32,7 +32,7 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  }
  require(categories==std::map<juce::String,int>{{"Bass",75},{"Leads",95},{"Plucks",80},{"Pads",65},{"Stabs",35},{"Instruments",35},{"Arps",15}},"Factory category quotas incorrect");
  require(mappedGuitars==4&&mappedReferences==expectedReferences&&mappedReferences>0&&arps==15&&makinaArps==10,"Factory instrument/arp selection missing");
- require(p->getParameters().size()==10548,"Host parameter count changed");
+ require(p->getParameters().size()==10555,"Host parameter count changed");
  const auto replacementKey=initial[1].key;require(p->loadBankPreset(1).wasOk(),"Factory replacement fixture");auto* cutoff=p->state.getParameter("cutoff");cutoff->setValueNotifyingHost(cutoff->convertTo0to1(777));require(p->replaceBankPreset(1).wasOk(),"Cannot replace a new factory sound");
  require(bank.updateDetails(1,"My polished factory bass","Local producer","Personal Bass").wasOk(),"Cannot retag factory replacement");
  directory.getChildFile("bundled_anthem400.sha256").deleteFile();require(p->ensureBundledPresets().wasOk(),"Forced bundle revision check failed");

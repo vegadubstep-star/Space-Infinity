@@ -54,7 +54,16 @@ public:
     void itemDragEnter(const SourceDetails&)override{hovering=true;repaint();}
     void itemDragExit(const SourceDetails&)override{hovering=false;repaint();}
     void itemDropped(const SourceDetails& s)override{hovering=false;if(processor&&processor->dropModulation(s.description.toString(),id)){const auto depth=processor->modulationDepthFor(s.description.toString(),id);for(const auto& a:assignments())if(a.depth==depth){select(a);break;}}repaint();}
-    juce::String getTooltip()override{auto text=controlhelp::forParameter(id);const auto custom=juce::Slider::getTooltip();if(custom.isNotEmpty())text+=(text.isEmpty()?"":"\n")+custom;if(text.isEmpty())text=getName();text+="\nRange: "+getTextFromValue(getMinimum())+" to "+getTextFromValue(clampEditedValue(getMaximum()))+". Shift gives 10x precision.";if(bool(getProperties()["mainAmpTime"])&&getValue()>clampEditedValue(getMaximum()))text+=" Loaded legacy timing is preserved until edited.";text+="\nEnter: type value | Shift-drag: fine | double-click: reset | wheel: adjust | Shift-wheel: fine | Escape: cancel drag.";const auto routes=assignments();if(routes.empty())return text;const auto a=active(routes);return text+"\n"+a.title+": "+amountText(a)+". Drag the small halo, outer ring or Alt-drag the knob; Shift = fine; Shift+Alt-click = direction; right-click = type / invert / remove; Escape = cancel amount drag.";}
+    juce::String getTooltip()override{
+        auto text=controlhelp::forParameter(id);
+        if(text.isEmpty())text=juce::Slider::getTooltip();
+        if(text.isEmpty())text=getName();
+        // Keep hover help an overview; full actions remain in the right-click menu.
+        text+="\nShift-drag for small changes. Right-click for options.";
+        const auto routes=assignments();
+        if(!routes.empty()){const auto a=active(routes);text+="\n"+a.title+": "+amountText(a)+". Drag the lit ring to change its amount.";}
+        return text;
+    }
     void closeAmountPopup(juce::Component* keep=nullptr){if(keep&&(keep==this||(popup&&popup->isParentOf(keep))))return;popup.reset();amount.reset();}
     void showInspector(){if(!processor||id.isEmpty())return;if(auto* host=popupHostFor(this))host->dismissPopupsFor(this);popup.reset();amount.reset();amount=std::make_unique<ModulationInspector>(*processor,id);auto* parent=dynamic_cast<juce::Component*>(popupHostFor(this));popup=std::make_unique<juce::CallOutBox>(*amount,parent?parent->getLocalArea(this,getLocalBounds()):getScreenBounds(),parent);popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);}
     void showAmount(const juce::String& depth,const juce::String& caption){if(!processor||depth.isEmpty())return;if(auto* host=popupHostFor(this))host->dismissPopupsFor(this);for(const auto& a:assignments())if(a.depth==depth){select(a);break;}popup.reset();amount.reset();juce::Component::SafePointer<ModSlider> safe(this);amount=std::make_unique<Amount>(*processor,depth,caption,[safe,depth]{if(safe)for(const auto& a:safe->assignments())if(a.depth==depth){safe->erase(a);break;}});auto* parent=dynamic_cast<juce::Component*>(popupHostFor(this));const auto anchor=parent?parent->getLocalArea(this,getLocalBounds()):getScreenBounds();popup=std::make_unique<juce::CallOutBox>(*amount,anchor,parent);popup->setLookAndFeel(&getLookAndFeel());popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);}
@@ -85,7 +94,7 @@ public:
 class ModSourceButton:public juce::TextButton {
 public:
     juce::String description;
-    juce::String getTooltip()override{return "Drag "+getButtonText().replace(" +","")+" onto a parameter. Click to review its destinations; adjust each destination with its ring or Alt-drag. Shift gives fine depth control.";}
+    juce::String getTooltip()override{return "Drag "+getButtonText().replace(" +","")+" onto a knob to control it. Click to see its assignments. Drag the lit ring to change the amount.";}
     void mouseDown(const juce::MouseEvent& e)override{getTopLevelComponent()->getProperties().set("selectedModSource",description);getTopLevelComponent()->repaint();juce::TextButton::mouseDown(e);}
     void mouseDrag(const juce::MouseEvent& e)override{if(e.getDistanceFromDragStart()>5)if(auto* c=juce::DragAndDropContainer::findParentDragContainerFor(this))if(!c->isDragAndDropActive())c->startDragging(description,this);}
 };

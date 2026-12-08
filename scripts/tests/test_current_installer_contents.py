@@ -69,7 +69,7 @@ def verify_factory400(archive,version,prefix,folder):
         assert hashlib.sha256(setup).hexdigest()==read('INSTALLER_SHA256.txt').decode('utf-8-sig').split()[0]
         pe=struct.unpack_from('<I',setup,0x3c)[0];assert setup[pe:pe+4]==b'PE\0\0'
         inventory=doc('audit/NATIVE_PARAMETER_INVENTORY.json');parameters=inventory['parameters']
-        expected_parameters=10548 if tuple(map(int,version.split('.'))) >= (0,9,12) else 10541
+        expected_parameters=10555 if tuple(map(int,version.split('.'))) >= (0,9,13) else 10548 if tuple(map(int,version.split('.'))) >= (0,9,12) else 10541
         assert inventory['native_version']==version and inventory['parameter_count']==len(parameters)==expected_parameters
         assert len({p['id'] for p in parameters})==expected_parameters
         assert all(p['id'].startswith('SS_') for p in parameters[1248:10532])
@@ -129,7 +129,7 @@ def verify_factory400(archive,version,prefix,folder):
         provenance=doc('NYLON_GUITAR_PROVENANCE.json')
         assert provenance['license']=='CC0-1.0' and len(provenance['files'])==48
         branding=doc('audit/INSTALLER_BRANDING.json')
-        assert branding['brand']=='SPACE INFINITY / Orbital Trance'
+        assert branding['brand']==('Infinity / Orbital Trance' if tuple(map(int,version.split('.'))) >= (0,9,13) else 'SPACE INFINITY / Orbital Trance')
         assert {'WizardSidebar.bmp','WizardHeader.bmp','InfinitySetup.ico'}==set(branding['files'])
         for name in ('Barlow-OFL.txt','BarlowCondensed-OFL.txt','IBMPlexMono-OFL.txt'):
             assert 'SIL OPEN FONT LICENSE' in read(name).decode()

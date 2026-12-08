@@ -16,7 +16,7 @@ def read_reports(paths):
  return rows
 def cosine(a,b):
  d=sum(x*y for x,y in zip(a,b));return d/max(1.e-30,math.sqrt(sum(x*x for x in a)*sum(y*y for y in b)))
-def review(recipes,rows,targets=TARGETS):
+def review(recipes,rows,targets=TARGETS,peak_priority=False,clean_peak_db=-.8):
  assert set(rows)==set(range(1,len(recipes)+1)),('Incomplete native audit',len(rows),len(recipes))
  result=[];pairs=[]
  for i,recipe in enumerate(recipes,1):
@@ -27,9 +27,10 @@ def review(recipes,rows,targets=TARGETS):
   normal=metrics['normal'];target=targets[recipe['category']]
   # The simple-sub LEVEL assignment was added after the first survey. Reserve
   # its documented +3 dB maximum before the final native macro renders.
-  macro_reserve=10**(3/20) if recipe['macro_labels'][0]=='LEVEL' and 'open_0' not in metrics and not metrics.get('level_macro_tested',False) else 1
-  headroom=20*math.log10(.89/max(1.e-10,peak*overshoot*macro_reserve))
-  gain=min(target-normal['lufs'],headroom)
+  macro_reserve=10**(3/20) if recipe['macro_labels'][0]=='LEVEL' and 'open_0' not in metrics and 'stress' not in metrics and not metrics.get('level_macro_tested',False) else 1
+  ceiling=10**(clean_peak_db/20) if peak_priority else .89
+  headroom=20*math.log10(ceiling/max(1.e-10,peak*overshoot*macro_reserve))
+  gain=headroom if peak_priority else min(target-normal['lufs'],headroom)
   previous=recipe['settings'].get('presetReferenceGain',0)
   trim=recipe['settings'].get('presetTrim',0)
   gain=max(-48-previous,min(24-previous+max(0,12-trim),gain))
@@ -42,7 +43,7 @@ def review(recipes,rows,targets=TARGETS):
    if recipes[i]['category']!=recipes[j]['category']:continue
    b=rows[j+1]['metrics']['normal'];spectral=cosine(a['spectrum'],b['spectrum']);envelope=cosine(a['envelope'],b['envelope'])
    if spectral>.995 and envelope>.995:pairs.append(dict(a=j+1,b=i+1,names=[recipes[j]['name'],recipes[i]['name']],spectral_cosine=spectral,envelope_cosine=envelope,exact_audio=a['audio_left_sha256']==b['audio_left_sha256'] and a['audio_right_sha256']==b['audio_right_sha256']))
- return dict(preset_count=len(recipes),render_scenarios=sum(x['scene_count'] for x in result),categories=dict(collections.Counter(r['category'] for r in recipes)),native_failures=[r for r in result if not r['passed']],similarity_candidates=sorted(pairs,key=lambda p:p['spectral_cosine']*p['envelope_cosine'],reverse=True),presets=result,notes='Similarity values flag objective review candidates, not a proof of perceptual identity. LUFS applies to specified reference performances. Re-render all edited states.')
+ return dict(preset_count=len(recipes),render_scenarios=sum(x['scene_count'] for x in result),categories=dict(collections.Counter(r['category'] for r in recipes)),native_failures=[r for r in result if not r['passed']],level_method='Maximum clean measured scene headroom' if peak_priority else 'Perceived loudness target bounded by headroom',clean_peak_ceiling_db=clean_peak_db if peak_priority else 20*math.log10(.89),similarity_candidates=sorted(pairs,key=lambda p:p['spectral_cosine']*p['envelope_cosine'],reverse=True),presets=result,notes='Similarity values flag objective review candidates, not a proof of perceptual identity. LUFS applies to specified reference performances. Re-render all edited states.')
 def calibrate(recipes,report):
  for recipe,measured in zip(recipes,report['presets']):
   wanted=recipe['settings'].get('presetReferenceGain',0)+measured['reference_gain_delta_db'];extra=max(0,wanted-24)
@@ -50,7 +51,7 @@ def calibrate(recipes,report):
   if extra:recipe['settings']['presetTrim']=round(recipe['settings'].get('presetTrim',0)+extra,5)
  return recipes
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('reports',nargs='+',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--calibrated',type=Path);p.add_argument('--release-levels',action='store_true',help='Use the refreshed, louder factory reference performances; retain the existing peak-headroom guard.');a=p.parse_args()
- recipes=json.loads(a.recipes.read_text());report=review(recipes,read_reports(a.reports),RELEASE_TARGETS if a.release_levels else TARGETS);a.output.write_text(json.dumps(report,indent=2)+'\n')
+ p=argparse.ArgumentParser();p.add_argument('recipes',type=Path);p.add_argument('reports',nargs='+',type=Path);p.add_argument('--output',type=Path,required=True);p.add_argument('--calibrated',type=Path);p.add_argument('--release-levels',action='store_true',help='Use the refreshed, louder factory reference performances; retain the existing peak-headroom guard.');p.add_argument('--peak-priority',action='store_true',help='Maximise clean measured normal/chord/macro output instead of stopping at a lower LUFS target.');p.add_argument('--clean-peak-db',type=float,default=-.8);a=p.parse_args()
+ recipes=json.loads(a.recipes.read_text());report=review(recipes,read_reports(a.reports),RELEASE_TARGETS if a.release_levels else TARGETS,a.peak_priority,a.clean_peak_db);a.output.write_text(json.dumps(report,indent=2)+'\n')
  if a.calibrated:a.calibrated.write_text(json.dumps(calibrate(recipes,report),indent=2)+'\n')
  print(report['preset_count'],'presets;',report['render_scenarios'],'renders;',len(report['native_failures']),'failures;',len(report['similarity_candidates']),'similarity candidates')

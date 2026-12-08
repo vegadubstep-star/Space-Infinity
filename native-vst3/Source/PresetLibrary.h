@@ -123,7 +123,7 @@ public:
         const auto file=directory.getChildFile(bank[size_t(index)].file);
         if(file.getSize()>512*1024*1024||!file.loadFileAsData(bytes))return juce::Result::fail("Cannot read preset file.");
         auto xml=juce::AudioProcessor::getXmlFromBinary(bytes.getData(),int(bytes.getSize()));
-        if(!xml||!xml->hasTagName("PARAMETERS"))return juce::Result::fail("This is not a Space Infinity preset.");
+        if(!xml||!xml->hasTagName("PARAMETERS"))return juce::Result::fail("This is not an Infinity preset.");
         const auto& e=bank[size_t(index)];xml->setAttribute("presetDisplayName",e.name);xml->setAttribute("creator",e.creator);xml->setAttribute("tags",e.tags);juce::AudioProcessor::copyXmlToBinary(*xml,bytes);return juce::Result::ok();
     }
     juce::Result add(const juce::String& name,const juce::MemoryBlock& bytes,juce::String& newKey){
@@ -140,19 +140,19 @@ public:
         if(!file.existsAsFile()||file.getSize()>256*1024*1024)return juce::Result::fail("Cannot read bank ZIP (maximum 256 MB).");
         juce::ZipFile zip(file);
         const int manifestIndex=zip.getIndexOfFileName("Bank.json");
-        if(manifestIndex<0||zip.getNumEntries()>1024)return juce::Result::fail("This ZIP has no Space Infinity Bank.json.");
+        if(manifestIndex<0||zip.getNumEntries()>1024)return juce::Result::fail("This ZIP has no Infinity Bank.json.");
         const auto* manifestEntry=zip.getEntry(manifestIndex);
         if(!manifestEntry||manifestEntry->uncompressedSize>1024*1024)return juce::Result::fail("Invalid bank manifest.");
         std::unique_ptr<juce::InputStream> input(zip.createStreamForEntry(manifestIndex));
         if(!input)return juce::Result::fail("Cannot read bank manifest.");
         const auto metadata=juce::JSON::parse(input->readEntireStreamAsString());
         const auto id=metadata["id"].toString();const auto rows=metadata["presets"];
-        if((metadata["format"].toString()!="SPACE_INFINITY_BANK_V1"&&metadata["format"].toString()!="SPACE_INFINITY_BANK_V2")||id.isEmpty()||id.length()>64||!id.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||!rows.isArray()||rows.size()<1||rows.size()>512)return juce::Result::fail("Invalid Space Infinity bank format.");
+        if((metadata["format"].toString()!="SPACE_INFINITY_BANK_V1"&&metadata["format"].toString()!="SPACE_INFINITY_BANK_V2")||id.isEmpty()||id.length()>64||!id.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||!rows.isArray()||rows.size()<1||rows.size()>512)return juce::Result::fail("Invalid Infinity bank format.");
         if(metadata["format"].toString()=="SPACE_INFINITY_BANK_V2"){
             const auto minimum=metadata["minimum_version"].toString();const auto wanted=juce::StringArray::fromTokens(minimum,".","");const auto current=juce::StringArray::fromTokens(JucePlugin_VersionString,".","");
             if(wanted.size()!=3||current.size()!=3)return juce::Result::fail("Invalid bank minimum version.");
             for(int i=0;i<3;++i)if(!wanted[i].containsOnly("0123456789")||wanted[i].isEmpty()||wanted[i].length()>6)return juce::Result::fail("Invalid bank minimum version.");
-            for(int i=0;i<3;++i){if(wanted[i].getIntValue()>current[i].getIntValue())return juce::Result::fail("This bank needs SPACE INFINITY "+minimum+" or later. Update the plug-in first.");if(wanted[i].getIntValue()<current[i].getIntValue())break;}
+            for(int i=0;i<3;++i){if(wanted[i].getIntValue()>current[i].getIntValue())return juce::Result::fail("This bank needs Infinity "+minimum+" or later. Update the plug-in first.");if(wanted[i].getIntValue()<current[i].getIntValue())break;}
         }
         struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen;juce::int64 total=0;
         for(const auto& row:*rows.getArray()){

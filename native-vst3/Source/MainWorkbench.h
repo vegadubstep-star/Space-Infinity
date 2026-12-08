@@ -9,7 +9,7 @@ class RoutePanel:public juce::Component {
     SpaceInfinityProcessor& p;juce::Viewport view;juce::Component content;std::vector<std::unique_ptr<juce::Component>> controls;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> sliders;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment>> choices;
 public:
     RoutePanel(SpaceInfinityProcessor& processor,int source,bool generic):p(processor){const int count=generic?16:3;setName("Modulation destinations");setOpaque(true);setSize(550,juce::jmin(340,65+count*49));addAndMakeVisible(view);view.setViewedComponent(&content,false);view.setBounds(0,0,getWidth(),getHeight());content.setSize(535,30+count*49);
-        auto title=std::make_unique<juce::Label>();title->setText(generic?"Choose a destination and signed amount. Drag onto a knob to assign.":"Performance source: choose destination and amount.",juce::dontSendNotification);title->setBounds(8,0,520,30);content.addAndMakeVisible(*title);controls.push_back(std::move(title));
+        auto title=std::make_unique<juce::Label>();title->setText(generic?"Choose what this source controls. Amount sets how much it changes.":"Choose what this performance knob controls, then set Amount.",juce::dontSendNotification);title->setBounds(8,0,520,30);content.addAndMakeVisible(*title);controls.push_back(std::move(title));
         const auto available=p.availableFlexibleTargets();
         for(int slot=0;slot<count;++slot){auto box=std::make_unique<juce::ComboBox>();box->addItem("Unassigned",1);if(generic){for(const auto& item:available)box->addItem(item.second,item.first+2);const int selected=p.flexibleSourceTarget(source,slot);if(selected>=0&&box->indexOfItemId(selected+2)<0)box->addItem("Inactive FX / "+p.flexibleTargets()[selected],selected+2);}else box->addItemList(p.macroTargets(),2);box->setBounds(8,32+slot*49,337,32);auto amount=std::make_unique<PrecisionSlider>();amount->setControlProfile("modDepth","Modulation depth");amount->setSliderStyle(juce::Slider::LinearHorizontal);amount->setTextBoxStyle(juce::Slider::TextBoxRight,false,64,25);amount->setBounds(350,32+slot*49,178,32);
             if(generic){box->setSelectedId(p.flexibleSourceTarget(source,slot)+2,juce::dontSendNotification);box->onChange=[this,source,slot,b=box.get(),a=amount.get()]{p.assignFlexibleSource(source,slot,b->getSelectedId()-2);a->setModulationAmountPrecision(b->getText());};amount->setModulationAmountPrecision(box->getText());const auto id=p.flexibleDepthId(source,slot);sliders.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,*amount));}
@@ -62,7 +62,7 @@ class CurveEditor:public juce::Component,public juce::SettableTooltipClient {
     inline static studio::EditableCurve copiedCurve;
     inline static bool hasCopiedCurve=false;
     void checkpoint(){syncHistory();undoCurves.push_back(curve());if(undoCurves.size()>32)undoCurves.erase(undoCurves.begin());redoCurves.clear();}
-    void apply(const studio::EditableCurve& c){finish();ensureCurve();set(field("Count"),float(c.count));for(int i=0;i<c.count;++i){set(pointId("X",i),c.x[size_t(i)]);set(yId(i),c.y[size_t(i)]);set(pointId("Bend",i),c.bend[size_t(i)]);}changed();}
+    void apply(const studio::EditableCurve& c){finish();ensureCurve();float range=1;if(!gate){for(int i=0;i<c.count;++i)range=juce::jmax(range,std::abs(c.bend[size_t(i)]));range=juce::jlimit(1.f,3.f,range);set("lfoBendRange"+juce::String(lfo),range);}set(field("Count"),float(c.count));for(int i=0;i<c.count;++i){set(pointId("X",i),c.x[size_t(i)]);set(yId(i),c.y[size_t(i)]);set(pointId("Bend",i),c.bend[size_t(i)]/range);}changed();}
     void edit(int action){
         syncHistory();
         if(action==1){copiedCurve=curve();hasCopiedCurve=true;return;}
@@ -87,7 +87,7 @@ class CurveEditor:public juce::Component,public juce::SettableTooltipClient {
         juce::Component::SafePointer<CurveEditor> safe(this);menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),[safe,x](int action){if(!safe||action==0)return;if(action>=20)safe->set(safe->p.lfoParameterId(safe->lfo,"Loopback"),action==20?x:-1);else safe->edit(action);});
     }
     double spanSeconds()const{if(gate){if(get("gateSync")<.5f)return 1.0/juce::jmax(.01f,get("gateHz"));const int rate=int(get("gateMode"))==0?int(get("gateRate"))+4:int(get("gateCurveRate"));return 60.0/p.hostBpm()*std::exp2(juce::jlimit(0,10,rate)-4);}const auto value=[this](const char* field){return get(p.lfoParameterId(lfo,field));};return timingui::cycleSeconds(value("Sync")>.5f,value("Speed"),int(value("Bars")),p.hostBpm(),value("Triplet")>.5f,value("Dotted")>.5f,0);}
-    void track(juce::Point<float> pos){cursor=pos;showPosition=true;setTooltip("Curve position: "+positionText()+". Time is the base forward pass; ping-pong returns across the same graph.");repaint();}
+    void track(juce::Point<float> pos){cursor=pos;showPosition=true;setTooltip(positionText()+". Drag a point to move it, or drag the line to bend it.");repaint();}
     juce::StringArray gestures;
     float get(const juce::String& id)const{return p.state.getRawParameterValue(id)->load();}
     void write(const juce::String& id,float v){auto* a=p.state.getParameter(id);a->setValueNotifyingHost(a->convertTo0to1(v));}
@@ -111,11 +111,11 @@ public:
     float curveTimeAt(float pixel)const{return timeAt(pixel);}
     void timeZoom(float span,float anchor=0){finish();const float old=viewSpan;viewSpan=juce::jlimit(1.f/64,1.f,span);viewStart=juce::jlimit(0.f,1-viewSpan,anchor==0?viewStart:anchor-(anchor-viewStart)*viewSpan/old);if(viewSpan==1)viewStart=0;zoomOut.setEnabled(viewSpan<1);fitView.setEnabled(viewSpan<1);zoomIn.setEnabled(viewSpan>1.f/64);fitView.setButtonText("FIT");repaint();}
     void resized()override{const int x=juce::jmax(32,getWidth()-89);zoomOut.setBounds(x,0,22,16);fitView.setBounds(x+23,0,35,16);zoomIn.setBounds(x+59,0,22,16);}
-    juce::String positionText()const{const auto r=graph();const float x=timeAt(cursor.x);const float y=1-juce::jlimit(0.0f,1.0f,(cursor.y-r.getY())/juce::jmax(1.0f,r.getHeight()));if(segment>=0)return "Curve "+graphui::number(get(pointId("Bend",segment))*100)+"%";return graphui::time(spanSeconds()*x)+" / "+graphui::number(y*100)+"%";}
+    juce::String positionText()const{const auto r=graph();const float x=timeAt(cursor.x);const float y=1-juce::jlimit(0.0f,1.0f,(cursor.y-r.getY())/juce::jmax(1.0f,r.getHeight()));if(segment>=0)return "Curve "+graphui::number(curve().bend[size_t(segment)]*100)+"%";return graphui::time(spanSeconds()*x)+" / "+graphui::number(y*100)+"%";}
     void mouseMove(const juce::MouseEvent& e)override{track(e.position);}
     void mouseExit(const juce::MouseEvent&)override{showPosition=false;repaint();}
     std::function<void()> edited;
-    CurveEditor(SpaceInfinityProcessor& processor,bool isGate):p(processor),gate(isGate){setName(gate?"Audio gate curve":"LFO 1 curve");setMouseCursor(juce::MouseCursor::CrosshairCursor);setWantsKeyboardFocus(true);setTooltip("Drag points; drag between points to bend. + zooms the beginning for precise early points; FIT restores the whole shape. Ctrl-wheel zooms at the pointer; Shift-wheel pans. Double-click adds/removes points. Alt snaps. Ctrl-drag assigns an LFO.");for(auto* b:{&zoomIn,&zoomOut,&fitView})addAndMakeVisible(*b);zoomIn.setName("LFO curve zoom in");zoomOut.setName("LFO curve zoom out");fitView.setName("LFO curve fit view");zoomIn.setTooltip("Spread out the start of the shape, up to 64x. This does not change its length or sound.");zoomOut.setTooltip("Show twice as much of the shape.");fitView.setTooltip("Fit the whole LFO shape.");zoomIn.onClick=[this]{timeZoom(viewSpan*.5f);};zoomOut.onClick=[this]{timeZoom(viewSpan*2);};fitView.onClick=[this]{timeZoom(1);};timeZoom(1);}
+    CurveEditor(SpaceInfinityProcessor& processor,bool isGate):p(processor),gate(isGate){setName(gate?"Audio gate curve":"LFO 1 curve");setMouseCursor(juce::MouseCursor::CrosshairCursor);setWantsKeyboardFocus(true);setTooltip("Drag points to move them. Drag the line to bend it. Use + to zoom in on a short attack.");for(auto* b:{&zoomIn,&zoomOut,&fitView})addAndMakeVisible(*b);zoomIn.setName("LFO curve zoom in");zoomOut.setName("LFO curve zoom out");fitView.setName("LFO curve fit view");zoomIn.setTooltip("Spread out the start of the shape, up to 64x. This does not change its length or sound.");zoomOut.setTooltip("Show twice as much of the shape.");fitView.setTooltip("Fit the whole LFO shape.");zoomIn.onClick=[this]{timeZoom(viewSpan*.5f);};zoomOut.onClick=[this]{timeZoom(viewSpan*2);};fitView.onClick=[this]{timeZoom(1);};timeZoom(1);}
     ~CurveEditor()override{finish();}
     void selectLfo(int i){finish();if(lfo!=i){undoCurves.clear();redoCurves.clear();}lfo=i;setName("LFO "+juce::String(i+1)+" curve");repaint();}
     bool keyPressed(const juce::KeyPress& key)override{if(!key.getModifiers().isCommandDown())return false;const auto code=key.getKeyCode();if(code=='C'){edit(1);return true;}if(code=='V'){edit(2);return true;}if(code=='Z'){edit(key.getModifiers().isShiftDown()?4:3);return true;}if(code=='Y'){edit(4);return true;}return false;}
@@ -145,14 +145,14 @@ public:
         if(painting){const auto c=curve();set(field("Count"),17);for(int i=0;i<17;++i){set(pointId("X",i),float(i)/16);set(yId(i),c.value(float(i)/16));set(pointId("Bend",i),0);}}
         if(painting){drag=juce::jlimit(0,16,juce::roundToInt(timeAt(e.position.x)*16));for(int i=0;i<17;++i)begin(yId(i));}
         else{drag=nearest(e.position);if(drag>=0){begin(yId(drag));if(drag>0&&drag<count()-1)begin(pointId("X",drag));}
-            else{const float x=timeAt(e.position.x);segment=0;while(segment<count()-2&&xAt(segment+1)<x)++segment;const auto id=pointId("Bend",segment);startBend=get(id);begin(id);}}
+            else{const float x=timeAt(e.position.x);segment=0;while(segment<count()-2&&xAt(segment+1)<x)++segment;const auto id=pointId("Bend",segment);startBend=curve().bend[size_t(segment)];begin(id);}}
         mouseDrag(e);
     }
     void mouseDrag(const juce::MouseEvent& e)override{
         if(!gate&&e.mods.isCtrlDown()){if(e.getDistanceFromDragStart()>5)if(auto* container=juce::DragAndDropContainer::findParentDragContainerFor(this))if(!container->isDragAndDropActive())container->startDragging("INFINITY:LFO:"+juce::String(lfo),this);return;}
         track(e.position);const auto r=graph();float x=timeAt(e.position.x),y=1-juce::jlimit(0.0f,1.0f,(e.position.y-r.getY())/r.getHeight());
         if(snapEnabled||e.mods.isAltDown()){x=std::round(x*snap)/snap;y=std::round(y*snap)/snap;}
-        if(segment>=0){write(pointId("Bend",segment),juce::jlimit(-1.0f,1.0f,startBend-float(e.getDistanceFromDragStartY())/r.getHeight()*2));}
+        if(segment>=0){const float effective=juce::jlimit(gate?-1.f:-3.f,gate?1.f:3.f,startBend-float(e.getDistanceFromDragStartY())/r.getHeight()*(e.mods.isShiftDown()?.2f:2.f));float range=1;if(!gate){const auto rangeId="lfoBendRange"+juce::String(lfo);range=get(rangeId);const float next=juce::jmax(range,std::abs(effective));if(next>range){for(int i=0;i<count();++i)if(i!=segment)set(pointId("Bend",i),get(pointId("Bend",i))*range/next);set(rangeId,next);range=next;}}write(pointId("Bend",segment),effective/range);}
         else if(drag>=0&&painting){const int next=juce::jlimit(0,16,juce::roundToInt(x*16)),first=drag;const float old=get(yId(first));for(int i=std::min(first,next);i<=std::max(first,next);++i){const float t=first==next?1:float(i-first)/float(next-first);write(yId(i),old+(y-old)*t);}drag=next;}
         else if(drag>=0){if(drag>0&&drag<count()-1)write(pointId("X",drag),juce::jlimit(xAt(drag-1)+.000001f,xAt(drag+1)-.000001f,x));write(yId(drag),y);}
         if(drag>=0&&!painting)cursor=point(drag);setTooltip(positionText());changed();
@@ -166,7 +166,7 @@ public:
         changed();
     }
     void mouseWheelMove(const juce::MouseEvent& e,const juce::MouseWheelDetails& wheel)override{if(e.mods.isCtrlDown()){timeZoom(viewSpan*(wheel.deltaY>0?.5f:2.f),timeAt(e.position.x));return;}if(e.mods.isShiftDown()&&!e.mods.isAltDown()&&viewSpan<1){viewStart=juce::jlimit(0.f,1-viewSpan,viewStart-wheel.deltaY*viewSpan);repaint();return;}if(!e.mods.isAltDown()){juce::Component::mouseWheelMove(e,wheel);return;}checkpoint();ensureCurve();const float x=timeAt(e.position.x);int at=0;while(at<count()-2&&xAt(at+1)<x)++at;const auto id=pointId("Bend",at);set(id,juce::jlimit(-1.0f,1.0f,get(id)+wheel.deltaY*(e.mods.isShiftDown()?.05f:.5f)));changed();}
-    void shape(int index){finish();checkpoint();ensureCurve();if(gate)set("gateMode",1);
+    void shape(int index){finish();checkpoint();ensureCurve();if(gate)set("gateMode",1);else set("lfoBendRange"+juce::String(lfo),1);
         const auto preset=curveui::shape(index);set(field("Count"),float(preset.count));
         for(int i=0;i<preset.count;++i){const auto n=size_t(i);set(pointId("X",i),preset.x[n]);set(pointId("Bend",i),preset.bend[n]);set(yId(i),preset.y[n]);}
         changed();}
@@ -329,19 +329,31 @@ public:
     }
     void paint(juce::Graphics& g)override {g.setColour(juce::Colour(0xffdbd6df));g.setFont(instrument::body(11));g.drawText("75% Blend = equal voice levels. Detune needs >1 voice; Blend needs >2.",12,199,596,20,juce::Justification::centred);}
 };
-class NoiseControlsPanel:public juce::Component {
-    juce::ComboBox type,mode;ModSlider level;juce::Label title,typeLabel,modeLabel,levelLabel;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> typeBinding,modeBinding;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> levelBinding;
+// Keep the released three-colour parameter intact. The extra attack sounds
+// have their own appended ID, so old host automation is not renormalised.
+class NoiseSoundChoice:public juce::ComboBox,private juce::Timer {
+    SpaceInfinityProcessor* p=nullptr;
+    void timerCallback()override{if(!p)return;const int attack=int(p->state.getRawParameterValue("noiseAttackType")->load());const int selected=attack?attack+3:int(p->state.getRawParameterValue("noiseType")->load())+1;if(getSelectedId()!=selected)setSelectedId(selected,juce::dontSendNotification);}
 public:
-    explicit NoiseControlsPanel(SpaceInfinityProcessor& p){
-        setName("Noise controls panel");setSize(320,110);type.addItemList({"White","Dark","Bright"},1);mode.addItemList({"Random","Free","Retrigger"},1);
-        typeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseType",type);modeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseMode",mode);
-        level.initialiseModulation(p,"noiseLevel");level.setName("Noise level");level.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,15);levelBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noiseLevel",level);level.textFromValueFunction=[](double v){return juce::String(v*100,1)+"%";};level.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};level.updateText();level.setDoubleClickReturnValue(true,0);
-        title.setText("NOISE",juce::dontSendNotification);typeLabel.setText("TYPE",juce::dontSendNotification);modeLabel.setText("PLAYBACK",juce::dontSendNotification);levelLabel.setText("LEVEL",juce::dontSendNotification);
-        for(auto* c:std::array<juce::Component*,7>{&title,&typeLabel,&modeLabel,&levelLabel,&type,&mode,&level})addAndMakeVisible(c);
-        title.setBounds(10,6,200,20);typeLabel.setBounds(10,30,100,15);modeLabel.setBounds(120,30,125,15);levelLabel.setBounds(250,6,60,15);type.setBounds(10,48,100,25);mode.setBounds(120,48,125,25);level.setBounds(250,23,60,72);
-        mode.setTooltip("Free runs continuously; Retrigger repeats the same noise on each note.");
+    void initialise(SpaceInfinityProcessor& processor){p=&processor;clear();addItemList({"White","Dark","Bright","Click","Wood knock","Hard tap","Stick","Rim"},1);setName("Noise sound");setTooltip("Choose a continuous noise or a short attack sound. Click and knock sounds can be tuned in Noise controls.");
+        onChange=[this]{const int selected=getSelectedId();if(!p||selected<1)return;const auto set=[this](const char* id,float value){auto* parameter=p->state.getParameter(id);parameter->beginChangeGesture();parameter->setValueNotifyingHost(parameter->convertTo0to1(value));parameter->endChangeGesture();};if(selected<=3)set("noiseType",float(selected-1));set("noiseAttackType",selected<=3?0.f:float(selected-3));};timerCallback();startTimerHz(20);
+    }
+};
+class NoiseControlsPanel:public juce::Component,private juce::Timer {
+    SpaceInfinityProcessor& processor;NoiseSoundChoice type;juce::ComboBox mode;ModSlider level,pitch;juce::Label title,typeLabel,modeLabel,levelLabel,pitchLabel;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBinding;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> levelBinding,pitchBinding;
+    void timerCallback()override{pitch.setEnabled(processor.state.getRawParameterValue("noiseAttackType")->load()>0);}
+public:
+    explicit NoiseControlsPanel(SpaceInfinityProcessor& p):processor(p){
+        setName("Noise controls panel");setSize(410,120);type.initialise(p);mode.addItemList({"Random","Free","Retrigger"},1);
+        modeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseMode",mode);
+        level.initialiseModulation(p,"noiseLevel");level.setName("Noise level");level.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);levelBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noiseLevel",level);level.textFromValueFunction=[](double v){return juce::String(v*100,1)+"%";};level.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};level.updateText();level.setDoubleClickReturnValue(true,0);
+        pitch.initialiseModulation(p,"noisePitch");pitch.setName("Noise pitch");pitch.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);pitch.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);pitchBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noisePitch",pitch);pitch.textFromValueFunction=[](double v){return (v>0?"+":"")+juce::String(v,1)+" st";};pitch.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};pitch.setDoubleClickReturnValue(true,0);pitch.updateText();
+        title.setText("NOISE & ATTACK",juce::dontSendNotification);typeLabel.setText("SOUND",juce::dontSendNotification);modeLabel.setText("PLAYBACK",juce::dontSendNotification);levelLabel.setText("LEVEL",juce::dontSendNotification);pitchLabel.setText("PITCH",juce::dontSendNotification);
+        for(auto* c:std::array<juce::Component*,9>{&title,&typeLabel,&modeLabel,&levelLabel,&pitchLabel,&type,&mode,&level,&pitch})addAndMakeVisible(c);
+        title.setBounds(10,6,210,20);typeLabel.setBounds(10,30,112,15);modeLabel.setBounds(134,30,112,15);type.setBounds(10,48,112,25);mode.setBounds(134,48,112,25);levelLabel.setBounds(254,6,72,18);pitchLabel.setBounds(330,6,72,18);level.setBounds(254,27,72,76);pitch.setBounds(330,27,72,76);
+        mode.setTooltip("Retrigger repeats the same hit. Free varies it as playback runs. Random varies each new note.");timerCallback();startTimerHz(20);
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
 };

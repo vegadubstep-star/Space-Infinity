@@ -14,7 +14,11 @@ BASE.update({k:0 for k in INVENTORY if k.startswith('macroRoute')})
 def route_prefix(source):return 'ampFlex' if source==9 else ('freeMacro' if source<3 else 'lfoFlex' if source<6 else 'performanceFlex')
 def route_index(source):return '' if source==9 else str(source if source<3 else source-3 if source<6 else source-6)
 def patch(row,factory_resources=False):
- values={**BASE,**row['settings']};x=ET.Element('PARAMETERS',signalFlowRevision='1',soundQualityRevision=str(row.get('sound_quality_revision',0)),presetDisplayName=row['name'],creator='Orbital Trance',tags=row['tags'],factoryDescription=row.get('description',''))
+ values={**BASE,**row['settings']};x=ET.Element('PARAMETERS',signalFlowRevision='1',soundQualityRevision=str(row.get('sound_quality_revision',0)),presetDisplayName=row['name'],creator=row.get('creator','Orbital Trance'),tags=row['tags'],factoryDescription=row.get('description',''))
+ if 'expression_revision' in row:x.set('expressionRevision',str(row['expression_revision']))
+ if row.get('fx_order') is not None:
+  assert sorted(row['fx_order'])==list(range(9)), 'FX order must contain every native stage once'
+  x.set('presetFxOrder',','.join(map(str,row['fx_order'])))
  if row.get('factory_map'):
   assert factory_resources and (row['factory_map']=='Nylon' or row['factory_map'].startswith('Refresh_')),'Factory map requires --factory-resources'
   x.set('factorySampleMap',row['factory_map']);x.set('sampleName',row.get('sample_name','Infinity Nylon Guitar'))
@@ -40,13 +44,15 @@ def patch(row,factory_resources=False):
   source=route['source'];slot=slots.get(source,0);assert slot<16;slots[source]=slot+1;prefix=route_prefix(source);index=route_index(source)
   assert route['target'] in INVENTORY,route
   x.set(prefix+'Target'+index+'_'+str(slot),route['target']);values[prefix+'Depth'+index+'_'+str(slot)]=route['depth']
+  if source in (3,4,5,9) and 'bipolar' in route:
+   values[prefix+'Polarity'+index+'_'+str(slot)]=int(route['bipolar'])
  for k,v in sorted(values.items()):
   assert k in INVENTORY,(row['name'],k)
   spec=INVENTORY[k];assert spec['minimum']-1e-5<=v<=spec['maximum']+1e-5,(row['name'],k,v,spec)
   if spec['type'] in ('boolean','choice','integer'):assert abs(v-round(v))<1e-6,(row['name'],k,v)
   ET.SubElement(x,'PARAM',id=k,value=format(v,'.9g'))
  raw=ET.tostring(x,encoding='utf-8');return struct.pack('<II',0x21324356,len(raw))+raw+b'\0'
-def build(rows,out,factory_resources=False,previous_bank=None):
+def build(rows,out,factory_resources=False,previous_bank=None,bank_id='anthem400',bank_name='INFINITY Factory 400'):
  names=set();fingerprints=set();manifest=[];out.parent.mkdir(parents=True,exist_ok=True)
  previous={}
  if previous_bank:
@@ -62,13 +68,14 @@ def build(rows,out,factory_resources=False,previous_bank=None):
     if row.get('wavetable_file'):sample_hash=[sample_hash,hashlib.sha256((ROOT/row['wavetable_file']).read_bytes()).hexdigest()]
     fingerprint=hashlib.sha256(json.dumps([row['settings'],row['routes'],sample_hash],sort_keys=True).encode()).hexdigest();assert fingerprint not in fingerprints,('Identical authored recipe',row['name']);fingerprints.add(fingerprint)
     name=f"Presets/{row['category']}/A{index:03d}.sipreset";z.writestr(name,data)
-    manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator='Orbital Trance',tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
+    manifest.append(dict(id=f'A{index:03d}',name=row['name'],category=row['category'],creator=row.get('creator','Orbital Trance'),tags=row['tags'],file=name,sha256=hashlib.sha256(data).hexdigest()))
     if f'A{index:03d}' in previous:manifest[-1]['previous_sha256s']=previous[f'A{index:03d}']
    if factory_resources:
     order={name:i for i,name in enumerate(('Bass','Leads','Plucks','Pads','Stabs','Instruments','Arps'))}
     manifest.sort(key=lambda row:order[row['category']])
    minimum='0.9.12' if any(row.get('factory_map','').startswith('Refresh_') for row in rows) else '0.9.10' if any(row.get('sound_quality_revision',0)>0 for row in rows) else '0.9.9' if factory_resources else '0.9.8'
-   z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version=minimum,id='anthem400',name='INFINITY Factory 400',presets=manifest),indent=2)+'\n')
+   if any(r.get('expression_revision',0) or any(r['settings'].get(k,0) for k in ('sampleSemitone','grainSemitone','noiseAttackType','noisePitch')) or any(r['settings'].get('lfoBendRange'+str(i),1)!=1 for i in range(3)) for r in rows):minimum='0.9.13'
+   z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version=minimum,id=bank_id,name=bank_name,presets=manifest),indent=2)+'\n')
   candidate.replace(out)
  print(f'Wrote {len(rows)} distinct authored recipes to {out} ({out.stat().st_size} bytes)')
 if __name__=='__main__':

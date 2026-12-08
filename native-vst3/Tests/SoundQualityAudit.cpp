@@ -43,19 +43,37 @@ struct Report{juce::File out;juce::Array<juce::var> rows;int failed=0;void add(i
 juce::StringArray safety(const juce::var& m,bool audible=true){juce::StringArray errors;if(!bool(m["finite"]))errors.add("Non-finite output");if(double(m["peak"])>1.00001)errors.add("Sample peak clipping");if(double(m["true_peak_4x"])>1.002)errors.add("Reconstructed peak above 0 dBTP");if(audible&&double(m["rms"])<1.e-6)errors.add("Silent output");return errors;}
 }
 int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3)return 2;const juce::File out(argv[1]);out.createDirectory();const juce::String requestedGroup(argv[2]);forceLegacySound=requestedGroup.endsWith("-legacy");const juce::String group=forceLegacySound?requestedGroup.dropLastCharacters(7):requestedGroup;const int first=argc>3?juce::String(argv[3]).getIntValue():1,last=argc>4?juce::String(argv[4]).getIntValue():501;const bool authored=group.startsWith("collection"),shared=authored&&argc>5&&juce::File(argv[5]).isDirectory(),keep=shared||(argc>6&&juce::String(argv[6])=="keep");const auto runtime=shared?juce::File(argv[5]):out.getChildFile("Runtime_"+group+"_"+juce::String(first));struct Cleanup{juce::File path;bool keep;~Cleanup(){if(!keep)path.deleteRecursively();}} cleanup{runtime,keep};auto p=std::make_unique<SpaceInfinityProcessor>(runtime,group=="bank");Report report{out.getChildFile(requestedGroup+"_"+juce::String(first)+".json")};
- maximumVelocity=group=="collection-max";
+ maximumVelocity=group=="collection-max"||group=="collection-curation"||group=="collection-controls-max";
  if(authored){
   if(argc<6)throw std::runtime_error("Collection mode needs a preset-bank ZIP or prepared runtime directory");if(!shared){int imported=0;const auto loaded=p->presetBank().importBank(juce::File(argv[5]),imported);if(loaded.failed())throw std::runtime_error(loaded.getErrorMessage().toStdString());}
   const auto focus=argc>7?juce::JSON::parse(juce::File(argv[7])):juce::var{};
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
    if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
-   if(group=="collection-controls"){
+   if(group=="collection-curation"){
+    // Compare at the same played fundamental, without ambience masking a shared voice.
+    const bool sampled=get(*p,"source")>.5f;const bool second=!sampled&&get(*p,"osc1Enabled")<.5f&&get(*p,"osc2Enabled")>.5f;
+    const double transpose=get(*p,"masterOctave")*12+(sampled?get(*p,"sampleOctave")*12+get(*p,"sampleSemitone"):second?get(*p,"osc2Octave")*12+get(*p,"osc2Semitone"):get(*p,"osc1Octave")*12+get(*p,"osc1Semitone"));
+    const int note=juce::jlimit(0,127,57-juce::roundToInt(transpose));
+    for(auto key:{"delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","compEnabled","convolverEnabled","gateEnabled","pumpEnabled","tranceArpEnabled","patternMode"})put(*p,key,0);
+    put(*p,"gain",.1f);put(*p,"presetReferenceGain",0);put(*p,"presetTrim",0);
+    auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("comparison_note",note);data->setProperty("primary_transpose",transpose);
+    const auto dry=render(*p,48000,256,pad?2.4:1.6,{note});data->setProperty("dry",metrics(dry));
+    put(*p,"ampTimed",1);put(*p,"ampLong",0);put(*p,"attack",.003f);put(*p,"ampHold",0);put(*p,"ampDecay",.25f);put(*p,"ampSustain",1);put(*p,"release",.04f);
+    const auto body=render(*p,48000,256,1.25,{note});data->setProperty("body",metrics(body));
+    if(get(*p,"filterMode")!=2&&get(*p,"characterFilterMode")!=3){put(*p,"cutoff",18000);put(*p,"filterEnvAmount",0);}
+    const auto bright=render(*p,48000,256,1.25,{note});data->setProperty("bright",metrics(bright));
+    auto errors=safety(data->getProperty("body"));for(auto key:{"dry","bright"})for(const auto& e:safety(data->getProperty(key),false))errors.add(juce::String(key)+": "+e);
+    report.add(id,"core-tone curation",entry.name,juce::var(data),errors);continue;
+   }
+   if(group=="collection-controls"||group=="collection-controls-max"){
     const auto restore=[&]{p->setStateInformation(state.getData(),int(state.getSize()));};
     std::vector<std::pair<double,juce::MidiMessage>> notes{{.25,juce::MidiMessage::noteOn(1,root+7,juce::uint8(110))},{.65,juce::MidiMessage::noteOff(1,root)},{pad?1.6:.85,juce::MidiMessage::noteOff(1,root+7)}};
-    const double duration=pad?2.6:1.8;auto base=render(*p,48000,256,duration,{root},-1,{},notes);restore();auto repeat=render(*p,48000,256,duration,{root},-1,{},notes);
+    const double duration=pad?2.6:1.8;const bool isolated=group=="collection-controls-max";
+    const auto isolatedRender=[&](const juce::String& id,float endpoint){auto instance=std::make_unique<SpaceInfinityProcessor>(runtime,false);instance->setStateInformation(state.getData(),int(state.getSize()));if(id.isNotEmpty())put(*instance,id,endpoint);return render(*instance,48000,256,duration,{root},-1,{},notes);};
+    auto base=isolated?isolatedRender({},0):render(*p,48000,256,duration,{root},-1,{},notes);restore();auto repeat=isolated?isolatedRender({},0):render(*p,48000,256,duration,{root},-1,{},notes);
     const auto difference=[](const Audio& a,const Audio& b){double delta=0,energy=0;for(int ch=0;ch<2;++ch)for(size_t n=0;n<a.ch[size_t(ch)].size();++n){const double x=a.ch[size_t(ch)][n],y=b.ch[size_t(ch)][n];delta+=(x-y)*(x-y);energy+=x*x+y*y;}return std::sqrt(delta/std::max(1.e-20,energy));};
-    const double variation=difference(base,repeat);auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("normal",metrics(base));data->setProperty("repeat_variation",variation);auto errors=safety(data->getProperty("normal"));
-    for(int knob=0;knob<6;++knob){restore();const auto id=knob<3?"freeMacro"+juce::String(knob):"macro"+juce::String(knob-3);const float endpoint=get(*p,id.toRawUTF8())>=.5f?0.f:1.f;put(*p,id,endpoint);auto audio=render(*p,48000,256,duration,{root},-1,{},notes);auto m=metrics(audio);m.getDynamicObject()->setProperty("test_endpoint",endpoint);const double change=difference(base,audio);m.getDynamicObject()->setProperty("relative_audio_change",change);const bool audible=change>std::max(.0005,variation*3);m.getDynamicObject()->setProperty("audible_change",audible);data->setProperty(id,m);for(const auto& error:safety(m))errors.add(id+": "+error);if(!audible)errors.add(id+": no reliable audible change");}
+    const double variation=difference(base,repeat);auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("normal",metrics(base));data->setProperty("repeat_variation",variation);data->setProperty("reference_velocity",maximumVelocity?127:110);data->setProperty("fresh_instance_per_render",isolated);auto errors=safety(data->getProperty("normal"));
+    for(int knob=0;knob<6;++knob){restore();const auto id=knob<3?"freeMacro"+juce::String(knob):"macro"+juce::String(knob-3);const float endpoint=get(*p,id.toRawUTF8())>=.5f?0.f:1.f;if(!isolated)put(*p,id,endpoint);auto audio=isolated?isolatedRender(id,endpoint):render(*p,48000,256,duration,{root},-1,{},notes);auto m=metrics(audio);m.getDynamicObject()->setProperty("test_endpoint",endpoint);const double change=difference(base,audio);m.getDynamicObject()->setProperty("relative_audio_change",change);const bool audible=change>std::max(.0005,variation*3);m.getDynamicObject()->setProperty("audible_change",audible);data->setProperty(id,m);for(const auto& error:safety(m))errors.add(id+": "+error);if(!audible)errors.add(id+": no reliable audible change");}
     report.add(id,"six performance controls",entry.name,juce::var(data),errors);continue;
    }
    if(group=="collection-performance"){

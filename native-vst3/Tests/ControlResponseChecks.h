@@ -15,7 +15,7 @@ inline void run(){
    if(!a->isDiscrete())require(std::abs(controlresponse::toPosition(response,value,lo,hi)-pos)<.00001,"parameter response inverse is inconsistent");}
   ++audited;
  }
- require(audited==10548,"parameter response inventory changed");
+ require(audited==10555,"parameter response inventory changed");
  const auto drag=[&](float scale,bool fine,bool diagonal){
   juce::Component outer,parent;outer.setBounds(0,0,1800,1800);outer.addAndMakeVisible(parent);parent.setBounds(30,30,700,700);parent.setTransform(juce::AffineTransform::scale(scale));
   ModSlider knob;parent.addAndMakeVisible(knob);knob.setBounds(50,50,100,100);knob.initialiseModulation(*p,"cutoff");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
@@ -55,6 +55,6 @@ inline void run(){
  ModSlider volume;volume.initialiseModulation(*p,"gain");volume.setRange(0,1);require(std::abs(volume.getValueFromText("-6.0206 dB")-.5)<.00001&&std::abs(volume.getValueFromText("50%")-.5)<.00001,"gain dB / old percentage text does not round trip");
  require(volume.getValueFromText("mute")==0,"mute text is not zero");
  PrecisionSlider ratio;ratio.setControlProfile("compRatio","Ratio");ratio.setRange(1,20);ratio.setValue(4);require(ratio.getTextFromValue(4)=="4.00:1"&&ratio.getValueFromText("8:2")==4&&ratio.getValueFromText("8")==8&&ratio.getValueFromText("8:0")==4,"compressor ratio text does not round trip");
- std::cout<<"Control responses: 10548 monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
+ std::cout<<"Control responses: 10555 monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
 }
 }

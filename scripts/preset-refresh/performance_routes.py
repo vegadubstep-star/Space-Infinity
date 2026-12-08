@@ -37,6 +37,15 @@ def author(row):
     add(8,'reverb',.10 if category=='Bass' else .16)
     add(8,'echoMix',.08 if category=='Bass' else .12)
     if category in ('Bass','Stabs'):add(8,'release',.08)
+    # A fully spread unison and fully wet Dimension return have no remaining
+    # headroom in the ordinary width/mix targets. Use the ensemble's actual
+    # spread control, preserving the original sound at zero macro position.
+    saturated_width=s.get('osc1Width',.45)>=.999 and (not s.get('osc2Enabled',0) or s.get('osc2Width',.55)>=.999)
+    if saturated_width and s.get('chorus',0)>=.999 and s.get('chorusEngine',0)==1 and s.get('dimensionWidth',1)<1.45:
+        depth=min(.2,(1.5-s.get('dimensionWidth',1))/1.5)
+        add(7,'dimensionWidth',depth)
+        for source,label in enumerate(row['macro_labels']):
+            if label=='WIDTH':add(source,'dimensionWidth',depth)
     # Repair named custom controls where the oscillator-only assignment would
     # be ineffective on a sampled sound. Keep the owner's other destinations.
     for source,label in enumerate(row['macro_labels']):

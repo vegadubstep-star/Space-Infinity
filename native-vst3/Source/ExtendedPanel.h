@@ -93,7 +93,7 @@ public:
         pages[3].addAndMakeVisible(table);table.setBounds(15,100,690,180);
         frame.setSliderStyle(juce::Slider::LinearHorizontal);frame.setTextBoxStyle(juce::Slider::TextBoxRight,false,60,24);frame.setBounds(80,55,230,27);
         frame.onValueChange=[this]{table.frame=juce::jlimit(0,processor.tableFrameCount()-1,int(frame.getValue())-1);table.reload();};pages[3].addAndMakeVisible(frame);
-        label(3,"Frame",{15,55,60,27});pages[3].addAndMakeVisible(frameSize);frameSize.addItem("512 samples/frame",512);frameSize.addItem("1024 samples/frame",1024);frameSize.addItem("2048 samples/frame",2048);frameSize.setSelectedId(2048);frameSize.setBounds(335,55,185,27);
+        label(3,"Frame",{15,55,60,27});pages[3].addAndMakeVisible(frameSize);frameSize.addItem("Import: 512 points",512);frameSize.addItem("Import: 1024 points",1024);frameSize.addItem("Import: 2048 points",2048);frameSize.setName("Import frame size");frameSize.setTooltip("Match the frame size of the WAV you import. This does not change playback quality or CPU use.");frameSize.setSelectedId(2048);frameSize.setBounds(335,55,185,27);
         action(3,"IMPORT",{15,10,105,28},[this]{chooseTable(false);});action(3,"EXPORT",{130,10,105,28},[this]{chooseTable(true);});
         action(3,"DUPLICATE",{245,10,110,28},[this]{processor.addTableFrame(table.frame);table.frame=processor.tableFrameCount()-1;updateFrames();});
         action(3,"DELETE FRAME",{365,10,130,28},[this]{processor.removeTableFrame(table.frame);table.frame=juce::jlimit(0,processor.tableFrameCount()-1,table.frame);updateFrames();});

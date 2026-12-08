@@ -13,7 +13,7 @@ struct Profile {
     bool milliseconds=false, pan=false;
     juce::String name()const {
         switch(curve){case Curve::frequency:return "logarithmic frequency";case Curve::time:return timePower==5?"quintic glide time":"quartic time";
-        case Curve::gentle:return "quadratic intensity";case Curve::detune:return "power 2.5 detune";
+        case Curve::gentle:return "quadratic intensity";case Curve::detune:return "power 1.5 detune";
         case Curve::amplitude:return "squared amplitude / dB readout";case Curve::bipolar:return "centred signed linear";
         case Curve::feedback:return "feedback limit precision";case Curve::ratio:return "logarithmic ratio / Q";case Curve::stepped:return "discrete steps";default:return "linear";}
     }
@@ -111,7 +111,7 @@ inline double fromPosition(const Profile& p,double position,double lo,double hi)
     double x=t;
     if(p.curve==Curve::time)x=std::pow(t,p.timePower);
     else if(p.curve==Curve::gentle||p.curve==Curve::amplitude)x=t*t;
-    else if(p.curve==Curve::detune)x=std::pow(t,2.5);
+    else if(p.curve==Curve::detune)x=std::pow(t,1.5);
     return lo+(hi-lo)*x;
 }
 inline double toPosition(const Profile& p,double value,double lo,double hi) {
@@ -123,7 +123,7 @@ inline double toPosition(const Profile& p,double value,double lo,double hi) {
     double x=(v-lo)/(hi-lo);
     if(p.curve==Curve::time)x=std::pow(x,1/p.timePower);
     else if(p.curve==Curve::gentle||p.curve==Curve::amplitude)x=std::sqrt(x);
-    else if(p.curve==Curve::detune)x=std::pow(x,.4);
+    else if(p.curve==Curve::detune)x=std::pow(x,2./3);
     return x;
 }
 inline juce::String timeText(double seconds) {

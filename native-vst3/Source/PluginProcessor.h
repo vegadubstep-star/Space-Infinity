@@ -47,7 +47,7 @@ public:
     void processBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&) override;
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override {return true;}
-    const juce::String getName() const override {return "SPACE INFINITY";}
+    const juce::String getName() const override {return "Infinity";}
     bool acceptsMidi() const override {return true;}
     bool producesMidi() const override {return false;}
     bool isMidiEffect() const override {return false;}
@@ -226,6 +226,7 @@ private:
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
     std::atomic<bool> studioSignalFlow{true};
     std::atomic<bool> refinedSound{true};
+    std::atomic<bool> expressionRevision{true};
     infinity::FilterLevelMatch filterLevelMatch;
     juce::SmoothedValue<float> coreDrive,inputDriveSmoothing;
     std::array<std::atomic<bool>,9> fxCompare{};
@@ -304,6 +305,7 @@ private:
         bool sampleLoop = false,sampleFinished=false;
         int mappedLoopEnd=0;float mappedGain=1,mappedPan=0;
         float stereoSide=0.0f, noiseMemory=0.0f;
+        double noisePosition=0,noiseVariation=1;
         float releaseStart=-1.0f;
         double dcInput[2]{},dcOutput[2]{};
         AnalogueDrift drift;

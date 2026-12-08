@@ -1,191 +1,192 @@
 {
-  "version": "0.9.12",
-  "parameter_count": 10548,
-  "released_parameter_count": 10541,
-  "compared_fields": [
-    "id",
-    "name",
-    "type",
-    "minimum",
-    "maximum",
-    "host_default"
-  ],
+  "version": "0.9.13",
+  "parameter_count": 10555,
+  "released_parameter_count": 10548,
   "order_preserved": true,
   "differences": [],
   "appended_parameters": [
-    "echoShapeMode",
-    "echoLengthL",
-    "echoLengthR",
-    "echoLengthSyncL",
-    "echoLengthSyncR",
-    "echoLengthLink",
-    "echoSoftness"
+    "sampleSemitone",
+    "grainSemitone",
+    "noiseAttackType",
+    "noisePitch",
+    "lfoBendRange0",
+    "lfoBendRange1",
+    "lfoBendRange2"
   ],
-  "appended_default_mode": "Off",
-  "updated_arp_choice_labels": [
+  "appended_defaults": {
+    "sampleSemitone": 0.0,
+    "grainSemitone": 0.0,
+    "noiseAttackType": 0.0,
+    "noisePitch": 0.0,
+    "lfoBendRange0": 1.0,
+    "lfoBendRange1": 1.0,
+    "lfoBendRange2": 1.0
+  },
+  "baseline_sha256": "ee34fdd74a0839b2124a692958e1d33a4d0c8fe36c71273f91f11e28271b3303",
+  "inventory_sha256": "4c1943afb6a0224eaca8e481b6d70fe1b401dd1b8412e540a09d55d5bd8bcd5f",
+  "core_oversampling": 4,
+  "intentional_ui_response_changes": [
     {
-      "index": 2,
-      "before": "Sky Current - Afterglow",
-      "after": "Prism Relay"
+      "id": "osc1Spread",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 0.353553390593274,
+      "new_midpoint": 0.707106781186548
     },
     {
-      "index": 4,
-      "before": "Sky Current - Resolve",
-      "after": "Glass Transit"
+      "id": "osc2Spread",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 0.353553390593274,
+      "new_midpoint": 0.707106781186548
     },
     {
-      "index": 7,
-      "before": "Celestial Arc - Afterglow",
-      "after": "Nightline"
+      "id": "detune",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 0.007071067653815,
+      "new_midpoint": 0.01414213530763
     },
     {
-      "index": 9,
-      "before": "Celestial Arc - Resolve",
-      "after": "Pulse Terrace"
+      "id": "osc1Detune",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 0.176776695296637,
+      "new_midpoint": 0.353553390593274
     },
     {
-      "index": 12,
-      "before": "Northern Fire - Afterglow",
-      "after": "Chrome Horizon"
+      "id": "osc2Detune",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 0.176776695296637,
+      "new_midpoint": 0.353553390593274
     },
     {
-      "index": 14,
-      "before": "Northern Fire - Resolve",
-      "after": "Signal Bloom"
+      "id": "osc1Range",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 21.213203435596427,
+      "new_midpoint": 42.42640687119285
     },
     {
-      "index": 17,
-      "before": "White Horizon - Afterglow",
-      "after": "Orbit Tension"
+      "id": "osc2Range",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 21.213203435596427,
+      "new_midpoint": 42.42640687119285
     },
     {
-      "index": 19,
-      "before": "White Horizon - Resolve",
-      "after": "Arctic Run"
+      "id": "SS_S1_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 22,
-      "before": "Azure Return - Afterglow",
-      "after": "Radiant Circuit"
+      "id": "SS_S2_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 24,
-      "before": "Azure Return - Resolve",
-      "after": "Afterlight"
+      "id": "SS_S3_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 27,
-      "before": "Signal Dominion - Afterglow",
-      "after": "Neon Crest"
+      "id": "SS_S4_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 29,
-      "before": "Signal Dominion - Resolve",
-      "after": "Velvet Motion"
+      "id": "SS_S5_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 32,
-      "before": "Distant Signal - Afterglow",
-      "after": "Amber Trace"
+      "id": "SS_S6_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 34,
-      "before": "Distant Signal - Resolve",
-      "after": "Solar Drift"
+      "id": "SS_S7_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 37,
-      "before": "Orbital Cascade - Afterglow",
-      "after": "Future Memory"
+      "id": "SS_S8_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 39,
-      "before": "Orbital Cascade - Resolve",
-      "after": "Crystal Route"
+      "id": "SS_S9_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 42,
-      "before": "Sunset Glass - Afterglow",
-      "after": "Lunar Answer"
+      "id": "SS_S10_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 44,
-      "before": "Sunset Glass - Resolve",
-      "after": "Skyline Thread"
+      "id": "SS_S11_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 47,
-      "before": "Aegean Circuit - Afterglow",
-      "after": "Cobalt Echo"
+      "id": "SS_S12_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 49,
-      "before": "Aegean Circuit - Resolve",
-      "after": "Halo Crossing"
+      "id": "SS_S13_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 52,
-      "before": "Silver Filament - Afterglow",
-      "after": "Ember Flight"
+      "id": "SS_S14_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 54,
-      "before": "Silver Filament - Resolve",
-      "after": "Polar Thread"
+      "id": "SS_S15_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     },
     {
-      "index": 57,
-      "before": "Amber Orbit - Afterglow",
-      "after": "Midnight Voltage"
-    },
-    {
-      "index": 59,
-      "before": "Amber Orbit - Resolve",
-      "after": "Mirror Path"
-    },
-    {
-      "index": 62,
-      "before": "First Light - Afterglow",
-      "after": "Dawn Relay"
-    },
-    {
-      "index": 64,
-      "before": "First Light - Resolve",
-      "after": "Silver Orbit"
-    },
-    {
-      "index": 67,
-      "before": "Millennium Lift - Afterglow",
-      "after": "Electric Haze"
-    },
-    {
-      "index": 69,
-      "before": "Millennium Lift - Resolve",
-      "after": "Prismatic Turn"
-    },
-    {
-      "index": 72,
-      "before": "Halo Runner - Afterglow",
-      "after": "Northbound"
-    },
-    {
-      "index": 74,
-      "before": "Halo Runner - Resolve",
-      "after": "Open Skies"
-    },
-    {
-      "index": 77,
-      "before": "Coastal Memory - Afterglow",
-      "after": "Static Mirage"
-    },
-    {
-      "index": 79,
-      "before": "Coastal Memory - Resolve",
-      "after": "Gravity Line"
+      "id": "SS_S16_fx4p4",
+      "old_curve": "power 2.5 detune",
+      "new_curve": "power 1.5 detune",
+      "old_midpoint": 17.67766952966369,
+      "new_midpoint": 35.35533905932738
     }
   ],
-  "choice_label_scope": "32 owner-requested replacement arp patterns keep their indices; other choice labels are unchanged.",
-  "core_oversampling": 4,
-  "baseline_sha256": "2149ab46caa1a2e8694f5a6247dcd6ddec39daeaaf7e4c98c253484b23d93560",
-  "inventory_sha256": "d64be369206210cf4c6c18291c2c778671eb70da278510343080a83b008ff783"
+  "scope": "Every released host ID, order, name, type, range, default and choice is unchanged. New IDs are appended. Detune front-panel travel is deliberately revised; saved values and DSP tuning laws are preserved."
 }

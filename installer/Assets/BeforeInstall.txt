@@ -1,4 +1,4 @@
-SPACE INFINITY
+INFINITY
 Orbital Trance
 
 READY FOR YOUR NEXT TRACK
@@ -24,4 +24,4 @@ Keep your personal preset backups when moving to another computer.
 
 AFTER INSTALLATION
 
-Open your DAW, rescan VST3 plug-ins, then select SPACE INFINITY.
+Open your DAW, rescan VST3 plug-ins, then select INFINITY.

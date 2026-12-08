@@ -111,15 +111,17 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> sampleOscBinding;
     juce::ComboBox analogueOn;
     juce::TextButton analogueLabButton{"LAB"},pitchSettings{"PITCH"};
-    juce::ComboBox noiseType,noiseMode;
+    NoiseSoundChoice noiseType;juce::ComboBox noiseMode;
     juce::Label noiseHeader,noiseLevelLabel;
     juce::Rectangle<int> noiseBounds;
     bool inlineFilterSources=true;
     juce::TextButton noiseOpen{"NOISE"},subOpen{"SUB"};
     std::array<ModSlider,4> oscillatorSliders,unisonTone;
     std::array<ModSlider,3> octaveControls;
+    std::array<ModSlider,2> semitoneControls;
     // Attachments must be destroyed before the sliders they listen to.
     std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,3> octaveBindings;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,2> semitoneBindings;
     std::array<ModSlider,2> unisonSliders;
     std::array<juce::Slider,4> macros;
 

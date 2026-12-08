@@ -11,14 +11,14 @@
 [Setup]
 AppId=OrbitalAudio.SpaceInfinity.VST3
 ; Keep this identity stable: upgrades update the same installed application.
-AppName=SPACE INFINITY
+AppName=Infinity
 AppVersion={#InfinityVersion}
 AppPublisher=Orbital Trance
 AppPublisherURL=https://orbitaltrance.com
 AppSupportURL=https://orbitaltrance.com
 AppCopyright=Orbital Trance
 VersionInfoCompany=Orbital Trance
-VersionInfoDescription=SPACE INFINITY synthesiser setup
+VersionInfoDescription=Infinity synthesiser setup
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
@@ -45,10 +45,10 @@ CloseApplications=no
 RestartApplications=no
 
 [Messages]
-WelcomeLabel1=SPACE INFINITY
+WelcomeLabel1=INFINITY
 WelcomeLabel2=The Orbital Trance synthesiser.%n%n400 factory sounds for trance, hard trance and Makina, ready inside the instrument.%n%nSetup replaces the previous installed version and removes its obsolete plug-in files. Your saved presets, samples and projects are kept.%n%nClose FL Studio and any other audio applications before continuing.
 FinishedHeadingLabel=Your next idea starts here.
-FinishedLabel=SPACE INFINITY is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load SPACE INFINITY. The 400-sound library is available automatically; no preset import is needed.
+FinishedLabel=Infinity is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load Infinity. The 400-sound library is available automatically; no preset import is needed.
 
 [InstallDelete]
 ; Delete only the managed plug-in bundle, never its parent VST3 directory or
@@ -85,7 +85,7 @@ begin
     if Handle = $FFFFFFFF then
     begin
       Log('Cannot exclusively open previous plug-in file: ' + Path);
-      Result := 'SPACE INFINITY cannot replace a previous plug-in file. ' +
+      Result := 'Infinity cannot replace a previous plug-in file. ' +
         'Close FL Studio and other audio applications, then retry Setup. ' +
         'If it is still blocked, check that the plug-in folder is writable.';
     end
