@@ -27,6 +27,9 @@ int runSoundCharacterSmoke(){try{
  auto widthProbe=std::make_unique<SpaceInfinityProcessor>();
  const auto widthAliases=[&](int shape,bool corrected,bool manual){
      clean(*widthProbe);set(*widthProbe,"manualUnison",manual?1.f:0.f);set(*widthProbe,"cleanVCO",corrected?1.f:0.f);set(*widthProbe,"wave",float(shape));
+     // Saved pre-0.9.14 projects retain their phase-offset width path.
+     // Test its alias protection independently of the new centred voicing.
+     juce::MemoryBlock legacy;widthProbe->getStateInformation(legacy);auto xml=juce::AudioProcessor::getXmlFromBinary(legacy.getData(),int(legacy.getSize()));xml->setAttribute("circuitVoicingRevision",0);juce::AudioProcessor::copyXmlToBinary(*xml,legacy);widthProbe->setStateInformation(legacy.getData(),int(legacy.getSize()));
      set(*widthProbe,"osc1Width",1);set(*widthProbe,"routeA",0);set(*widthProbe,"drive",0);set(*widthProbe,"detune",0);
      set(*widthProbe,"wavetableScan",0);widthProbe->prepareToPlay(48000,128);
      std::array<float,16384> fftData{};int sample=0;
@@ -44,6 +47,13 @@ int runSoundCharacterSmoke(){try{
  for(bool manual:{false,true})for(int shape:{0,1}){const double raw=widthAliases(shape,false,manual),cleaned=widthAliases(shape,true,manual);
      std::cout<<"Stereo width alias fraction manual "<<manual<<" shape "<<shape<<": "<<raw<<" -> "<<cleaned<<std::endl;
      need(cleaned<raw*.65,"single-voice Width reintroduces oscillator aliasing");}
+ // A single new voice must remain centred at every Width setting. Adding
+ // unison voices or a stereo effect is what opens its stereo field.
+ for(bool manual:{false,true})for(int shape:{0,1}){
+     clean(*widthProbe);set(*widthProbe,"manualUnison",manual?1.f:0.f);set(*widthProbe,"wave",float(shape));set(*widthProbe,"osc1Width",1);set(*widthProbe,"routeA",0);set(*widthProbe,"drive",0);widthProbe->prepareToPlay(48000,128);
+     double sideEnergy=0,total=0;for(int block=0;block<96;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;if(!block)midi.addEvent(juce::MidiMessage::noteOn(1,69,.8f),0);widthProbe->processBlock(audio,midi);for(int n=0;n<128;++n){const double l=audio.getSample(0,n),r=audio.getSample(1,n);sideEnergy+=(l-r)*(l-r);total+=l*l+r*r;}}
+     need(total>1e-6&&sideEnergy<total*1e-10,"New single-voice width creates imbalance or silence");
+ }
  widthProbe.reset();
  std::cout<<"Sound character: filter renders"<<std::endl;
  auto p=std::make_unique<SpaceInfinityProcessor>();clean(*p);set(*p,"cutoff",1000);set(*p,"res",.8f);double previous=0;
