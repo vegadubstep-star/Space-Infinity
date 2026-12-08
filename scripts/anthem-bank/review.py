@@ -33,7 +33,7 @@ def review(recipes,rows,targets=TARGETS,peak_priority=False,clean_peak_db=-.8):
   gain=headroom if peak_priority else min(target-normal['lufs'],headroom)
   previous=recipe['settings'].get('presetReferenceGain',0)
   trim=recipe['settings'].get('presetTrim',0)
-  gain=max(-48-previous,min(24-previous+max(0,12-trim),gain))
+  if not peak_priority:gain=max(-48-previous,min(24-previous+max(0,12-trim),gain))
   first=normal.get('first_hit_rms',0);fourth=normal.get('fourth_hit_rms',0)
   repeated_ratio=fourth/max(first,1.e-12)
   result.append(dict(id=i,name=recipe['name'],category=recipe['category'],passed=row['passed'],scene_count=len(scenes),normal_lufs=normal['lufs'],max_true_peak=tp,max_pre_safety_peak=peak,reference_gain_delta_db=gain,predicted_normal_lufs=normal['lufs']+gain,predicted_peak=peak*overshoot*10**(gain/20),repeated_note_ratio=repeated_ratio,macro_loudness_span_db=(max(metrics[k]['lufs'] for k in ('open_0','open_50','open_100'))-min(metrics[k]['lufs'] for k in ('open_0','open_50','open_100'))) if 'open_0' in metrics else None))

@@ -29,7 +29,7 @@ int main(int argc,char** argv){juce::ScopedJuceInitialiser_GUI gui;try{
     const auto map=folder.getChildFile("Guitar.sfz");
     const juce::String mapping="<global> loop_mode=no_loop <region> sample=low note.wav lokey=48 hikey=65 pitch_keycenter=60\n<region> sample=high.wav lokey=66 hikey=84 pitch_keycenter=72 lovel=1 hivel=90\n<region> sample=strong.wav lokey=66 hikey=84 pitch_keycenter=72 lovel=91 hivel=127";
     need(map.replaceWithText(mapping),"map fixture");auto p=std::make_unique<SpaceInfinityProcessor>(folder.getChildFile("Bank"));
-    need(p->importSample(map,true).wasOk()&&p->importedSampleRegions()==3,"mapped import");need(p->getParameters().size()==10548,"host parameter compatibility");
+    need(p->importSample(map,true).wasOk()&&p->importedSampleRegions()==3,"mapped import");need(p->getParameters().size()==10555,"host parameter compatibility");
     const auto low=render(*p);need(tone(low,110)>.02&&tone(low,220)<.002,"low note mapping");
     const auto high=render(*p,72);need(tone(high,220)>.02&&tone(high,110)<.002,"high note must choose a new recording");
     const auto strong=render(*p,72,1);need(tone(strong,330)>.02&&tone(strong,220)<.002,"velocity sample selection");

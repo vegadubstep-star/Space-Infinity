@@ -23,7 +23,7 @@ def patch(row,factory_resources=False):
   assert factory_resources and (row['factory_map']=='Nylon' or row['factory_map'].startswith('Refresh_')),'Factory map requires --factory-resources'
   x.set('factorySampleMap',row['factory_map']);x.set('sampleName',row.get('sample_name','Infinity Nylon Guitar'))
  elif row.get('sample_state'):
-  data=Path(row['sample_state']).read_bytes();magic,length=struct.unpack('<II',data[:8])
+  data=(ROOT/row['sample_state']).read_bytes();magic,length=struct.unpack('<II',data[:8])
   assert magic==0x21324356 and length<=len(data)-8 and length<100*1024*1024,'Invalid native sample state'
   sample=ET.fromstring(data[8:8+length]);assert sample.tag=='PARAMETERS' and values['source'] in (3,4)
   for key in ('sampleName','sampleWav'):
@@ -64,7 +64,7 @@ def build(rows,out,factory_resources=False,previous_bank=None,bank_id='anthem400
   with zipfile.ZipFile(candidate,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
    for index,row in enumerate(rows,1):
     assert row['name'] not in names;names.add(row['name']);data=patch(row,factory_resources)
-    sample_hash=row.get('factory_map') or (hashlib.sha256(Path(row['sample_state']).read_bytes()).hexdigest() if row.get('sample_state') else None)
+    sample_hash=row.get('factory_map') or (hashlib.sha256((ROOT/row['sample_state']).read_bytes()).hexdigest() if row.get('sample_state') else None)
     if row.get('wavetable_file'):sample_hash=[sample_hash,hashlib.sha256((ROOT/row['wavetable_file']).read_bytes()).hexdigest()]
     fingerprint=hashlib.sha256(json.dumps([row['settings'],row['routes'],sample_hash],sort_keys=True).encode()).hexdigest();assert fingerprint not in fingerprints,('Identical authored recipe',row['name']);fingerprints.add(fingerprint)
     name=f"Presets/{row['category']}/A{index:03d}.sipreset";z.writestr(name,data)
