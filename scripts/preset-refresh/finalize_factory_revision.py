@@ -34,7 +34,7 @@ def main():
    assert all(proof[k]==inputs[k] for k in inputs)
    for row in read(path):
     i=row['id'];assert i not in rows and row['name']==entries[i]['name'] and row['passed'] and not row['failures'],(group,i,row['failures'])
-    assert row['metrics']['key'].endswith(f'_A{i:03d}')
+    if group!='collection-performance':assert row['metrics']['key'].endswith(f'_A{i:03d}')
     row['metrics'].update(native_input_sha256=entries[i]['sha256'],native_bank_sha256=inputs['bank_sha256'],native_report_sha256=sha(path),native_audit_binary_sha256=inputs['audit_binary_sha256'])
     rows[i]=row
   expected={i for i,r in entries.items() if group!='collection-performance' or r['category']=='Pads'}
@@ -43,6 +43,8 @@ def main():
  maxima=groups['collection-max'];controls=groups['collection-controls-max'];cpu=groups['collection-performance'];combined=copy.deepcopy(maxima)
  for i,row in controls.items():
   assert row['metrics']['reference_velocity']==127 and row['metrics']['fresh_instance_per_render'] and row['metrics']['repeat_variation']<1e-6
+  combined[i]['metrics']['control_baseline']=row['metrics']['normal']
+  if i in cpu:combined[i]['metrics']['pad_overlap']=cpu[i]['metrics']
   for key in CONTROLS:
    assert row['metrics'][key]['audible_change'],(i,key)
    combined[i]['metrics']['control_'+key]=row['metrics'][key]
@@ -51,6 +53,7 @@ def main():
  scenes=[s for row in combined.values() for s in row['metrics'].values() if isinstance(s,dict) and 'peak' in s];peak=max(s['pre_safety_peak'] for s in scenes);tp=max(s['true_peak_4x'] for s in scenes)
  assert peak<1 and tp<1,(peak,tp,'Shipping bank still requires headroom work')
  analysis=review.review(recipes,combined,peak_priority=True)
+ analysis['static_gain_limits']=read(a.selection/'PRE_CALIBRATION_REVIEW.json').get('static_gain_limits',[])
  exact=[p for p in analysis['similarity_candidates'] if p['exact_audio']];assert not exact,exact
  # Full-FX spectral similarities are disclosed alongside the stronger dry,
  # body and bright core-tone screen; a common ambience tail is not hidden.

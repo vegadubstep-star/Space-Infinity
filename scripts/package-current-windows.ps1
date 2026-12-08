@@ -59,7 +59,12 @@ if ([version]$Version -ge [version]'0.9.12') {
         $files += "audit/PRESET_REFRESH_$name"
     }
 }
+if ([version]$Version -ge [version]'0.9.13') {
+    Copy-Item "$root/docs/preset-refresh/PAD_PRESET_BUDGET_COMPARISON.json" "$ReleaseDir/audit/PRESET_REFRESH_PAD_PRESET_BUDGET_COMPARISON.json"
+    $files += 'audit/PRESET_REFRESH_PAD_PRESET_BUDGET_COMPARISON.json'
+}
 $factoryEvidence = @('METHOD.md','VALIDATION.json','PARAMETER_COMPATIBILITY.json','NATIVE_RENDER_AUDIT.json.gz','NATIVE_REGRESSIONS.txt')
+if ([version]$Version -ge [version]'0.9.13') { $factoryEvidence += @('PAD_CPU_AUDIT.json.gz','FINAL_LEVEL_REVIEW.json') }
 if ([version]$Version -lt [version]'0.9.12') { $factoryEvidence += @('STABILITY_AUDIT.json.gz','PAD_RENAMES.json') }
 foreach ($name in $factoryEvidence) {
     Copy-Item "$root/docs/factory-400/$name" "$ReleaseDir/audit/FACTORY_400_$name"

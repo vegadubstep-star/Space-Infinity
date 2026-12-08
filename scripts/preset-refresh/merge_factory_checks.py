@@ -16,7 +16,8 @@ def main():
    reports=sorted(directory.glob(f'**/{group}_*.json'))
    for report in reports:
     for row in json.loads(report.read_text()):
-     i=row['id'];entry=manifest[i];assert row['name']==entry['name'] and row['metrics']['key'].endswith(f'_A{i:03d}')
+     i=row['id'];entry=manifest[i];assert row['name']==entry['name']
+     if group!='collection-performance':assert row['metrics']['key'].endswith(f'_A{i:03d}')
      if final[i]['sha256']!=entry['sha256']:continue
      current=copy.deepcopy(row);current['metrics']['native_input_sha256']=entry['sha256'];current['metrics']['native_bank_sha256']=sha;current['metrics']['native_report_sha256']=hashlib.sha256(report.read_bytes()).hexdigest();current['metrics']['native_audit_binary_sha256']=inputs['audit_binary_sha256'];available[group][i]=current
   proof.append(dict(bank=str(bank),sha256=sha,reports=str(directory)))

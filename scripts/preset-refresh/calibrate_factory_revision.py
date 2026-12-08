@@ -13,10 +13,14 @@ import review
 def main():
  p=argparse.ArgumentParser();p.add_argument('selection',type=Path);p.add_argument('checks',type=Path);p.add_argument('output',type=Path);a=p.parse_args();status=json.loads((a.checks/'MERGE_STATUS.json').read_text());assert status['complete'],'Full exact-payload native checks are required before calibration'
  assert status['final_bank_sha256']==hashlib.sha256((a.selection/'Candidates.zip').read_bytes()).hexdigest(),'Checks belong to another bank'
- rows=json.loads((a.selection/'Recipes.json').read_text());maxima={r['id']:r for r in json.loads((a.checks/'collection-max.json').read_text())};controls={r['id']:r for r in json.loads((a.checks/'collection-controls-max.json').read_text())};combined={}
+ rows=json.loads((a.selection/'Recipes.json').read_text());maxima={r['id']:r for r in json.loads((a.checks/'collection-max.json').read_text())};controls={r['id']:r for r in json.loads((a.checks/'collection-controls-max.json').read_text())};pads={r['id']:r for r in json.loads((a.checks/'collection-performance.json').read_text())};combined={}
  for i,row in enumerate(rows,1):
   maximum=copy.deepcopy(maxima[i]);control=controls[i];assert maximum['passed'] and control['passed'],(i,maximum['failures'],control['failures'])
   assert maximum['metrics']['native_input_sha256']==control['metrics']['native_input_sha256']
+  maximum['metrics']['control_baseline']=control['metrics']['normal']
+  if i in pads:
+   assert pads[i]['passed'] and pads[i]['metrics']['native_input_sha256']==maximum['metrics']['native_input_sha256']
+   maximum['metrics']['pad_overlap']=pads[i]['metrics']
   for knob in ('freeMacro0','freeMacro1','freeMacro2','macro0','macro1','macro2'):
    scene=control['metrics'][knob];assert scene['audible_change'],(i,knob);maximum['metrics']['control_'+knob]=scene
   maximum['metrics']['level_macro_tested']=True;combined[i]=maximum
