@@ -32,11 +32,17 @@ void timePage(bool more){
  if(k==9){
  put(4,359,58,135,50,"Left sync");put(5,504,58,135,50,"Right sync");put(7,649,58,135,50,"Ping pong");
  if(!more){put(2,357,112,137,114,"Left ms");put(3,502,112,137,114,"Right ms");put(6,647,112,137,114,"Feedback %");}
- else {int ids[]={13,14,15,10,12};for(int j=0;j<5;j++)put(ids[j],345+94*j,114,92,111,String(sp[ids[j]].name));}
+ else{
+  put(23,355,114,150,50,"Character");
+  put(24,510,114,80,111,"Ducking");
+  put(25,592,114,80,111,"Diffusion");
+  put(10,674,114,78,111,"Width");
+  put(12,755,114,78,111,"Saturation");
+ }
  put(11,838,102,124,125,"Mix %");
  }else{
  put(2,840,54,122,50,"Space");put(14,840,113,122,116,"Mix %");
- int mainIds[]={3,4,5,6,7},extraIds[]={15,16,17,8,9,10,11};
+ int mainIds[]={3,4,5,6,7},extraIds[]={25,16,17,8,9,10,11};
  for(int j=0;j<(more?7:5);j++){int i=more?extraIds[j]:mainIds[j];int w=more?71:95;put(i,334+j*w,86,w-2,131,String(sp[i].name));}
  }
  repaint();

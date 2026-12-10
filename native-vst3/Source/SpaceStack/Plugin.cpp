@@ -303,6 +303,20 @@ struct Rack:AudioProcessor{
  double number=std::strtod(value.toRawUTF8(),&end);
  if(id.isEmpty()||value.isEmpty()||*end||!std::isfinite(number)||!std::isfinite(float(number))||!supplied.emplace(id,true).second)return;
  }
+ // Older chains and factory recipes may omit the new time-effect controls.
+ for(auto item:chain){
+  const int kind=int(item["type"]);
+  if(kind!=9&&kind!=10)continue;
+  const auto spec=fx5::specs(kind);
+  for(int i=kind==9?23:25;i<int(spec.size());++i){
+   const auto id=prefix(int(item["id"]))+fx5::key(kind,i);
+   if(supplied.count(id))continue;
+   ValueTree parameter("PARAM");
+   parameter.setProperty("id",id,nullptr);
+   parameter.setProperty("value",spec[size_t(i)].d,nullptr);
+   t.appendChild(parameter,nullptr);
+  }
+ }
  // Older racks shared Low's four dynamics settings across all bands.
  for(auto item:chain)if(int(item["type"])==8){
   String pre=prefix(int(item["id"]));

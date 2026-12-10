@@ -514,7 +514,8 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     startImpulseWorker();
     (void)infinity::NoiseTransients::instance();
     loadPreset(0);
-
+    state.copyState();
+    parameterUndo.clearUndoHistory();
 }
 juce::String SpaceInfinityProcessor::motionPointId(int index){return "motionPoint"+juce::String(index);}
 juce::StringArray SpaceInfinityProcessor::macroNames(){return {"Energy","Width","Space","Shape"};}
@@ -2009,8 +2010,12 @@ void SpaceInfinityProcessor::loadPreset(int index){
         const auto assign=[&](int source,int slot,const char* target,float amount){assignFlexibleSource(source,slot,flexibleTargetIndex(target));set(flexibleDepthId(source,slot),amount);};
         assign(0,0,"cutoff",.3f);assign(2,0,"filterInputDrive",.18f);assign(2,1,"presetTrim",-.025f);
         for(int source:{1,2})for(int slot=0;slot<3;++slot)set(macroRouteId(source,slot,false),0);
-        assign(7,0,"osc1Width",.25f);assign(7,1,"osc2Width",.3f);assign(8,0,"reverb",.18f);assign(8,1,"echoMix",.12f);
-        set("reverbEnabled",1);set("reverb",0);set("delayEnabled",1);set("echoMode",2);set("echoMix",0);
+        assign(7,0,"osc1Width",.25f);assign(7,1,"osc2Width",.3f);
+        for(const auto* id:effectEnableIds)set(id,0);
+        for(const auto* id:{"gateEnabled","pumpEnabled","convolverEnabled","distEnabled","eqEnabled","levelMatch"})set(id,0);
+        presetFxMask.store(0);
+        set("echoMode",2);
+        set("echoMix",0);
     }
     Sample imported;juce::MemoryBlock bytes;
     if(index>0){

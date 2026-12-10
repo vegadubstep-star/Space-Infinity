@@ -1,7 +1,9 @@
  const std::string timing="Free|1/32|1/16|1/16 dotted|1/16 triplet|1/8|1/8 dotted|1/8 triplet|1/4|1/4 dotted|1/4 triplet|1/2|Whole";
  if(k==9){v("Left ms",1,3000,250);v("Right ms",1,3000,375);m("Left sync",timing,5);m("Right sync",timing,6);v("Feedback",0,94,36);on("Ping pong");hz("Legacy HP",20);hz("Legacy LP",20000);v("Width",0,180,100);v("Mix",0,100,25);v("Saturation",0,100,0);v("Bass dB",-15,15,0);v("Mid dB",-15,15,0);v("Treble dB",-15,15,0);}
- if(k==10){m("Space","Hall|Plate");v("Pre ms",0,300,15);v("Decay s",.15,15,2.8);v("Size",0,100,55);v("Diffusion",0,100,75);hz("Damping",6500);v("Mod depth",0,100,18);v("Rate Hz",.05,3,.32);v("Width",0,180,110);v("Early",0,100,35);hz("Legacy HP",20);hz("Legacy LP",20000);v("Mix",0,100,24);v("Bass dB",-15,15,0);v("Mid dB",-15,15,0);v("Treble dB",-15,15,0);}
+ if(k==10){m("Space","Hall|Plate|Modulated Hall");v("Pre ms",0,300,15);v("Decay s",.15,15,2.8);v("Size",0,100,55);v("Diffusion",0,100,75);hz("Damping",6500);v("Mod depth",0,100,18);v("Rate Hz",.05,3,.32);v("Width",0,180,110);v("Early",0,100,35);hz("Legacy HP",20);hz("Legacy LP",20000);v("Mix",0,100,24);v("Bass dB",-15,15,0);v("Mid dB",-15,15,0);v("Treble dB",-15,15,0);}
  if(k==9||k==10){v("Bass edge",40,900,220);v("Treble edge",1000,16000,3200);hz("Wet low cut",20);hz("Wet high cut",20000);for(auto name:{"Wet low Hz","Wet mid Hz","Wet high Hz"})v(name,0,20000,0);}
+ if(k==9){m("Character","Classic|Diffuse");v("Ducking",0,100,0);v("Feedback diffusion",0,100,35);}
+ if(k==10)v("Ducking",0,100,0);
  if(k==11||k==12){
   bool jet=k==12;
   v("Rate Hz",.02,10,jet?.17:.23);v("Depth",0,100,jet?78:65);

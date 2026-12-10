@@ -59,6 +59,8 @@ struct TimeFX{
  BlendPower power;ReturnEQ eq;
  double jetBass[2]{},jetDC[2]{},jetTop[2]{},jetMs[2]{},jetBassK=0,jetTopK=0,jetSlew=0;
  double fast=0,slow=0,inPower=0,outPower=0,match=1;
+ double duckEnvelope=0,duckAttack=0,duckRelease=0,feedbackLow[2]{},feedbackHigh[2]{};
+ double feedbackCut[2]{-1,-1},feedbackPole[2]{};
  double fastK=0,slowK=0,avgK=0,trimK=0,lowK=0,highK=0;
  Ring lines[12],scatter[8];double sr=48000,bpm=120,bar=4,ppq=0,phase=0,gate=1,feedback[2]{},lp[12]{},hp[2]{},ap[2][8]{},env[2]{},time[2]{},diff[8]{};
  bool fresh=true;int kind=0;
@@ -69,6 +71,10 @@ struct TimeFX{
   avgK=-std::expm1(-1/(.32*sr));trimK=-std::expm1(-1/(.035*sr));
   lowK=-std::expm1(-2*pi*180/sr);highK=-std::expm1(-2*pi*3400/sr);
   if(k==9||k==12)for(int j=0;j<2;j++)lines[j].init(int(sr*(k==9?8.01:.04)));
+  if(k==9||k==10){
+   duckAttack=-std::expm1(-1/(.008*sr));duckRelease=-std::expm1(-1/(.16*sr));
+  }
+  if(k==9){scatter[0].init(int(sr*.007));scatter[1].init(int(sr*.011));}
   if(k==10){for(auto& d:lines)d.init(int(sr*.55));for(auto& d:scatter)d.init(int(sr*.03));}
  }
  double pole(double x,double& z,double hz){z+=(1-std::exp(-2*pi*std::min(.475*sr,hz)/sr))*(x-z);return z;}
@@ -78,6 +84,12 @@ struct TimeFX{
  // Both channels share the tone controls. Recompute only when a cutoff
  // changes, including every step of its existing automation smoothing.
  double echoCut[2]{-1,-1},echoPole[2]{},echoSlew=0;
+ double duckGain(const double* x,double amount){
+  if(amount<=0){duckEnvelope=0;return 1;}
+  const double level=std::max(std::abs(x[0]),std::abs(x[1]));
+  duckEnvelope+=(level>duckEnvelope?duckAttack:duckRelease)*(level-duckEnvelope);
+  return 1-.0095*amount*clip((duckEnvelope-.015)*5);
+ }
  void echo(double* x,const V& p){
   if(echoSlew==0)echoSlew=-std::expm1(-1/(sr*.04));
   for(int i=0;i<2;i++)if(echoCut[i]!=p[8+i]){
@@ -90,22 +102,39 @@ struct TimeFX{
    hp[c]+=echoPole[0]*(tap-hp[c]);
    double filtered=tap-(p[8]>20?hp[c]:0);lp[8+c]+=echoPole[1]*(filtered-lp[8+c]);
    y[c]=(p[7]&&c==1)?tap:(p[9]<20000?lp[8+c]:filtered);}
+  const bool diffuse=p[23]>.5;
+  if(diffuse)for(int i=0;i<2;++i)if(feedbackCut[i]!=p[18+i]){
+   feedbackCut[i]=p[18+i];feedbackPole[i]=-std::expm1(-2*pi*std::min(.475*sr,feedbackCut[i])/sr);
+  }
   for(int c=0;c<2;c++){
    double send=p[7]?(c?0:.5*(x[0]+x[1])):x[c];
    double a=y[p[7]?1-c:c];double sat=(p[7]&&c==1)?0:p[12]*.01;
    // A complete L/R pair is one repeat. Preserve the original round-trip
    // decay and keep the first right echo independent of Feedback.
    double fb=.01*p[6],feed=p[7]?(c?1.:fb*fb):fb;
+   // The first stereo pair stays clear. Soften the signal that recirculates.
+   if(diffuse&&(!p[7]||c==0)){
+    feedbackLow[c]+=feedbackPole[0]*(a-feedbackLow[c]);
+    if(p[18]>20)a-=feedbackLow[c];
+    feedbackHigh[c]+=feedbackPole[1]*(a-feedbackHigh[c]);
+    if(p[19]<20000)a=feedbackHigh[c];
+    const double amount=p[25]*.01;
+    const double gain=.62*amount;
+    const double scattered=scatter[c].read(sr*(c?.0091:.0059))-gain*a;
+    scatter[c].put(a+gain*scattered);
+    a+=amount*(scattered-a);
+   }
    lines[c].put(send+feed*(sat==0?a:(1-sat)*a+sat*std::tanh(a)));}
   eq.shape(p[16],p[17],p[18],p[19],p[20],p[21],p[22]);eq.set(p[13],p[14],p[15]);eq.tick(y[0],y[1]);
-  mix(x,y[0],y[1],p[10],p[11]);
+  const double duck=duckGain(x,p[24]);
+  mix(x,y[0]*duck,y[1]*duck,p[10],p[11]);
  }
  // Cache only coefficients, never signal or modulation. Refresh immediately
  // when a smoothed control changes. Both loop delays contribute to decay.
  double roomKey[6]{},lengthMs[8]{},scatterSamples[8]{},loopGain[8]{},scatterGain[8]{},roomPole[3]{};
  void reverb(double* x,const V& p){
   const double ms[]={29.7,34.3,39.1,43.7,48.1,53.3,59.9,67.1};
-  double y[8],sum=0,early[2],input[2];bool plate=p[2]>.5;
+  double y[8],sum=0,early[2],input[2];bool plate=p[2]==1;const double modulation=p[2]==2?1.65:1.;
   for(int c=0;c<2;c++){auto& d=lines[8+c];d.put(x[c]);input[c]=d.read(1+sr*p[3]*.001);
    early[c]=.56*d.read(1+sr*(p[3]+(c?13:9))*.001)-.35*d.read(1+sr*(p[3]+(c?23:31))*.001);}
   // Ease the shortest Plate paths away from sparse, strongly pitched modes.
@@ -126,7 +155,7 @@ struct TimeFX{
   }
   for(int j=0;j<8;j++){
    double length=lengthMs[j];
-   double tap=sr*.001*(length+.018*(1+small)*p[8]*std::sin(2*pi*phase*(1+.037*j)+j));
+   double tap=sr*.001*(length+.018*(1+small)*modulation*p[8]*std::sin(2*pi*phase*(1+.037*j)+j));
    lp[j]+=roomPole[0]*(lines[j].read(tap)-lp[j]);y[j]=lp[j];sum+=y[j];}
   for(int j=0;j<8;j++){
    // Attenuate the delayed diffusion path inside its feedback loop.
@@ -143,7 +172,8 @@ struct TimeFX{
   // Keep the mono sum intact. Ease only the extra side gain above 110%.
   double extra=std::max(0.,p[10]-110.);
   double width=std::min(p[10],110.)+extra/(1.+extra/22.);
-  mix(x,l,r,width,p[14]);phase+=p[9]/sr;
+  const double duck=duckGain(x,p[25]);
+  mix(x,l*duck,r*duck,width,p[14]);phase+=p[9]/sr;
  }
  void flange(double* x,const V& p){
   // Sweep in octaves so comb notches move evenly through the lead register.

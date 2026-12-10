@@ -3,7 +3,9 @@ static StringArray factoryNames(){return {
  "01   Event Horizon   /   Big saw lead","02   Vector   /   Tight lead","03   Overdrive 96   /   Hard lead",
  "04   Night Shift   /   Offbeat bass","05   Foundation   /   Mono sub","06   Torque   /   Rolling bass",
  "07   Warehouse   /   Rave stab","08   Glass Echo   /   Trance pluck","09   Voltage   /   Acid line",
- "10   Aurora   /   Wide pad","11   Signal Eight   /   Gated pad","12   Afterglow   /   Breakdown chords"};}
+ "10   Aurora   /   Wide pad","11   Signal Eight   /   Gated pad","12   Afterglow   /   Breakdown chords",
+ "13   Rolling Ping Pong   /   Trance lead","14   Diffuse Echo   /   Pluck and pad",
+ "15   Lush Trance Hall   /   Breakdown pad"};}
 bool loadFactory(int index){
  if(index<0||index>=factoryNames().size())return false;
  XmlElement root("SpaceStack");root.setAttribute("schema",3);root.setAttribute("quality",snapshot().factor);
@@ -53,10 +55,15 @@ bool loadFactory(int index){
   for(int j=0;j<64;j++)p(10+j,fx5::gateLevel(0,j));
   echo(5,6,22,14,340,6800,false);room(1,18,1.2,11,320,7500);width(98,155);break;
  case 11:eq(145,540,-2.2,.83,-.6);ir(3,118,22,290,7200);echo(8,11,32,17,370,5700,false);room(0,48,6.1,31,390,7800);width(100,155);break;
+ case 12:echo(6,5,36,22,230,7200,true);p(24,38);break;
+ case 13:echo(6,8,43,25,260,6600,false);p(23,1);p(24,20);p(25,48);break;
+ case 14:eq(115,420,-1.7,.85,.5);chorus(2,.17,28,22);
+  echo(6,5,32,15,250,6900,true);p(23,1);p(24,25);p(25,35);
+  room(2,25,5,29,250,7000);p(8,24);p(9,.26);p(25,25);break;
  }
  // Conservative final-module trims from paired 138/165 BPM renders.
  // Leave rack output and protection under the user's control.
- static constexpr double trim[]={2.6,.2,-.4,.4,.1,0,2.1,.9,.4,3.0,3.6,4.8};
+ static constexpr double trim[]={2.6,.2,-.4,.4,.1,0,2.1,.9,.4,3.0,3.6,4.8,0,0,0};
  p(1,trim[index]);
  if(!valid)return false;
  MemoryBlock bytes;copyXmlToBinary(root,bytes);restore(bytes.getData(),int(bytes.getSize()),true);
