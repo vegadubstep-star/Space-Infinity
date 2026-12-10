@@ -1175,8 +1175,6 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceAttackStep=movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr));
             const float voiceLegacyAttack=movingModulation[4]==0.0f?legacyAttackStep:
                 voiceAttack==0.0f?1.0f:float(1.0-std::exp(-double(voiceAttackStep)));
-            const float voiceReleaseFactor=movingModulation[9]==0.0f?(voiceHasSub?releaseFactorSub:releaseFactor):
-                voiceRelease==0.0f?0.0f:float(std::exp(-1.0/(voiceRelease*sr)));
             const float voiceSustain=juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]);
             const float voiceDecayStep=movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2);
             const float timingExponent=v.calibration.timing*((upgraded?character*.10f:0)+detail[3]*envSpreadScale);
@@ -1217,8 +1215,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }else if(timedEnvelope){
                 advanceTimedEnvelope(v.env,v.decaying,v.releaseStart,v.released,voiceAttackStep,
                     voiceDecayStep,voiceSustain,float(voiceRelease*sr));
-            }else if(v.released)v.env*=voiceReleaseFactor;
-            else if(voiceSustain>=1.0f&&!v.decaying)v.env+=(1-v.env)*voiceLegacyAttack;
+            }else if(v.released){
+                const float voiceReleaseFactor=movingModulation[9]==0.0f?(voiceHasSub?releaseFactorSub:releaseFactor):
+                    voiceRelease==0.0f?0.0f:float(std::exp(-1.0/(voiceRelease*sr)));
+                v.env*=voiceReleaseFactor;
+            }else if(voiceSustain>=1.0f&&!v.decaying)v.env+=(1-v.env)*voiceLegacyAttack;
             else if(!v.decaying){
                 v.env=std::min(1.0f,v.env+voiceAttackStep);
                 v.decaying=v.env>=1.0f;
@@ -1350,12 +1351,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const bool reuseLod=sharedUnison&&cleanVco&&warp==0&&spreadDelta==0&&(shape>=3||scan>0||(manualUnison&&wtSpread[size_t(oscillator)]>0));
                 const double baseLod=reuseLod?std::log2(std::max(1.e-30,std::abs(rate)*1024)):0;
                 const float widthBalance=voiced&&count>1?1/std::sqrt(1+width*width*geometry.spreadPower):1.f;
+                const float stackLevel=gain*widthBalance/normalisation;
+                const double detuneOffset=0.5198603854*spreadDelta*detuneScale;
                 for(int i=0;i<geometry.total;++i){
                     auto& position=i==0?phase:extras[size_t(i-1)];
                     const double spread=geometry.spread[size_t(i)];
                     const float knownLod=reuseLod?juce::jlimit(0.f,8.f,float(baseLod+unisonLogRates[size_t(oscillator)][size_t(i)])):-1.f;
-                    const float level=gain*widthBalance*geometry.weights[size_t(i)]/normalisation;
-                    const double increment=rate*rates[size_t(i)]*(1.0+0.5198603854*spreadDelta*detuneScale*spread);
+                    const float level=stackLevel*geometry.weights[size_t(i)];
+                    const double increment=rate*rates[size_t(i)]*(1.0+detuneOffset*spread);
                     position+=increment;
                     if(!sharedUnison||position<0||position>=1)position-=std::floor(position);
                     // Blend can mute outer voices completely. Keep their phases
@@ -1719,10 +1722,35 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 eqState[1][band]={};
                 continue;
             }
+            const float frequency=readParameter(values[0]), q=readParameter(values[2]);
+            auto& cache=eqCoefficientCache[band];
+            if(cache.sampleRate!=sr || cache.frequency!=frequency || cache.q!=q
+                || cache.gain!=gain || cache.mode!=mode || cache.stages!=stages){
+                cache.sampleRate=sr;
+                cache.frequency=frequency;
+                cache.q=q;
+                cache.gain=gain;
+                cache.mode=mode;
+                cache.stages=stages;
+                for(int stage=0;stage<stages;++stage){
+                    const auto co=studio::eqCoefficients(sr,frequency,q,gain,mode,stages,stage);
+                    const float scale=1/co[3];
+                    cache.coefficients[size_t(stage)]={float(co[0]*scale),float(co[1]*scale),
+                        float(co[2]*scale),float(co[4]*scale),float(co[5]*scale)};
+                }
+            }
             for(int stage=0;stage<stages;++stage){
-                const auto co=studio::eqCoefficients(sr,readParameter(values[0]),readParameter(values[2]),gain,mode,stages,stage);const float scale=1/co[3];
-                for(int channel=0;channel<2;++channel){auto* samples=b.getWritePointer(channel);auto& memory=eqState[size_t(channel)][band][size_t(stage)];
-                    for(int i=0;i<b.getNumSamples();++i){const float in=samples[i],out=co[0]*scale*in+memory.z1;memory.z1=co[1]*scale*in-co[4]*scale*out+memory.z2;memory.z2=co[2]*scale*in-co[5]*scale*out;samples[i]=out;}}
+                const auto [b0,b1,b2,a1,a2]=cache.coefficients[size_t(stage)];
+                for(int channel=0;channel<2;++channel){
+                    auto* samples=b.getWritePointer(channel);
+                    auto& memory=eqState[size_t(channel)][band][size_t(stage)];
+                    for(int i=0;i<b.getNumSamples();++i){
+                        const float in=samples[i], out=b0*in+memory.z1;
+                        memory.z1=b1*in-a1*out+memory.z2;
+                        memory.z2=b2*in-a2*out;
+                        samples[i]=out;
+                    }
+                }
             }
         }
     }else eqState={};

@@ -250,6 +250,13 @@ private:
     juce::Result queueImpulse(const juce::MemoryBlock&);
     struct EqState { float z1=0.0f,z2=0.0f; };
     std::array<std::array<std::array<EqState,4>,7>,2> eqState{};
+    struct EqCoefficientCache {
+        double sampleRate = 0.0;
+        float frequency = 0.0f, q = 0.0f, gain = 0.0f;
+        int mode = -1, stages = 0;
+        std::array<std::array<float, 5>, 4> coefficients{};
+    };
+    std::array<EqCoefficientCache, 7> eqCoefficientCache{};
     std::array<std::array<std::atomic<float>*,3>,7> eqParameters{};
     std::array<std::atomic<float>*,7> eqTypes{},eqSlopes{};
     std::array<std::atomic<float>*,16> gateParameters{};
