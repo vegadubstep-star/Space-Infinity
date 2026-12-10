@@ -91,7 +91,8 @@ public:
     WarpPanel(SpaceInfinityProcessor& processor,int oscillator)
         : modeBinding(*processor.state.getParameter("osc"+juce::String(oscillator)+"Warp"),mode,nullptr),
           amountBinding(processor.state,"osc"+juce::String(oscillator)+"WarpAmount",amount),
-          envelopeBinding(processor.state,"osc"+juce::String(oscillator)+"WarpEnvelope",envelope),phaseBinding(processor.state,"osc"+juce::String(oscillator)+"PhaseReset",phaseReset){
+          envelopeBinding(processor.state,"osc"+juce::String(oscillator)+"WarpEnvelope",envelope),phaseBinding(processor.state,"osc"+juce::String(oscillator)+"PhaseReset",phaseReset),
+          startPhaseBinding(processor.state,"osc"+juce::String(oscillator)+"Phase",startPhase){
         amount.initialiseModulation(processor,"osc"+juce::String(oscillator)+"WarpAmount");
         mode.addItemList({"Off",oscillator==1?"FM from B":"FM from A","Mirror","PWM","FM from Sub"},1);
         mode.setSelectedItemIndex(int(processor.state.getRawParameterValue("osc"+juce::String(oscillator)+"Warp")->load()),juce::dontSendNotification);
@@ -102,17 +103,24 @@ public:
         addAndMakeVisible(mode);
         addAndMakeVisible(amount);
         envelope.addItemList({"No warp envelope","Amp envelope","Filter envelope"},1);envelope.setSelectedItemIndex(int(processor.state.getRawParameterValue("osc"+juce::String(oscillator)+"WarpEnvelope")->load()),juce::dontSendNotification);addAndMakeVisible(envelope);phaseReset.setButtonText("RETRIGGER PHASE");addAndMakeVisible(phaseReset);
-        setName("Oscillator "+juce::String(oscillator)+" warp settings");setSize(240,150);
+        startPhase.setName("Oscillator start phase");
+        startPhase.setTooltip("Start phase for retriggered notes. With retrigger off, Manual Unison uses this as its phase offset.");
+        startPhase.setSliderStyle(juce::Slider::LinearHorizontal);
+        startPhase.setTextBoxStyle(juce::Slider::TextBoxRight,false,56,22);
+        startPhase.setDoubleClickReturnValue(true,0.0);
+        addAndMakeVisible(startPhase);
+        setName("Oscillator "+juce::String(oscillator)+" warp settings");setSize(240,181);
     }
-    void resized() override {mode.setBounds(10,9,220,26);amount.setBounds(10,43,220,25);envelope.setBounds(10,78,220,25);phaseReset.setBounds(10,113,220,25);}
+    void resized() override {mode.setBounds(10,9,220,26);amount.setBounds(10,43,220,25);envelope.setBounds(10,78,220,25);phaseReset.setBounds(10,113,220,25);startPhase.setBounds(10,146,220,25);}
 private:
     juce::ComboBox mode;
     ModSlider amount;
-    juce::ComboBox envelope;juce::ToggleButton phaseReset;
+    juce::ComboBox envelope;juce::ToggleButton phaseReset;juce::Slider startPhase;
     juce::ComboBoxParameterAttachment modeBinding;
     juce::AudioProcessorValueTreeState::SliderAttachment amountBinding;
     juce::AudioProcessorValueTreeState::ComboBoxAttachment envelopeBinding;
     juce::AudioProcessorValueTreeState::ButtonAttachment phaseBinding;
+    juce::AudioProcessorValueTreeState::SliderAttachment startPhaseBinding;
 };
 class EqPanel final : public juce::Component, private juce::Timer {
 public:

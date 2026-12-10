@@ -331,6 +331,8 @@ APVTS::ParameterLayout makeLayout(){
     choice("noiseAttackType","Noise attack sound",{"Continuous noise","Click","Wood knock","Hard tap","Stick","Rim"},0);
     f("noisePitch","Noise attack pitch",-24,24,0);
     for(int lfo=0;lfo<3;++lfo)f(("lfoBendRange"+juce::String(lfo)).toRawUTF8(),"LFO extended curve range",1,3,1);
+    p.add(std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID{"labVoiceStereo",1},"Lab Voice Stereo",0.0f,1.0f,0.0f));
     return p;
 }
 template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
@@ -685,6 +687,9 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     analogueAmount.setCurrentAndTargetValue(param("engineMode")>.5f?0:param("analogueCharacter"));
     analogueCutoff.reset(sr,.02);
     analogueCutoff.setCurrentAndTargetValue(param("cutoff"));
+    labVoiceStereo.reset(sr,.025);
+    labVoiceStereo.setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f
+        ?.35f*param("labVoiceStereo"):0.0f);
     analogueLabRange.reset(sr,.025);analogueLabRange.setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f?param("analogueLabRange"):0);
     labMakeup.reset(sr,.025);labMakeup.setCurrentAndTargetValue(param("engineMode")<.5f&&param("analogueLabEnabled")>.5f?juce::Decibels::decibelsToGain(-6.0f*param("labWarmth")):1.0f);
     analogueResonance.reset(sr,.02);
@@ -753,8 +758,6 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
     const bool freeRunning=(source==0||param("sampleOscEnabled")>.5f)&&param("analogueUpgrade")>.5f;
     if(freeRunning){found->phase=retainedPhase;found->phase2=retainedPhase2;
         found->extraPhase1=retainedExtraA;found->extraPhase2=retainedExtraB;found->drift=retainedDrift;}
-    if(param("osc1PhaseReset")>.5f){found->phase=0;found->extraPhase1.fill(0);}
-    if(param("osc2PhaseReset")>.5f){found->phase2=0;found->extraPhase2.fill(0);}
     if(param("declickEnabled")>.5f){found->tailL=oldL;found->tailR=oldR;found->declickLength=found->declickRemaining=juce::jmax(1,int(sr*(param("subEnabled")>.5f&&param("subLevel")>0&&(source==0||param("sampleOscEnabled")>.5f)?.004:.0015)));}
     found->active=true;found->pitch=glideFromPrevious?retainedPitch:note;found->glideStart=found->pitch;found->glideProgress=glideFromPrevious?0:1;found->note=note;found->channel=channel;found->velocity=velocity;found->age=++clock;found->noiseState=uint32_t(found->age)*747796405u+2891336453u;
     if(found->noiseState==0)found->noiseState=1;
@@ -767,6 +770,15 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
         for(auto& position:found->extraPhase2)position=phase();
     }
     if((source==0||param("sampleOscEnabled")>.5f)&&param("manualUnison")>.5f){for(int osc=0;osc<2;++osc){const auto prefix="osc"+juce::String(osc+1);if(param((prefix+"PhaseReset").toRawUTF8())>.5f)continue;const double start=param((prefix+"Phase").toRawUTF8()),randomness=param((prefix+"Rand").toRawUTF8());auto phase=[&]{const double x=start+randomness*(.5+.5*found->drift.random());return x-std::floor(x);};(osc==0?found->phase:found->phase2)=phase();auto& extras=osc==0?found->extraPhase1:found->extraPhase2;for(auto& x:extras)x=phase();}}
+    const auto resetOscillatorPhase=[&](const char* resetId,const char* phaseId,
+                                        double& phase,auto& extraPhases){
+        if(param(resetId)<=.5f)return;
+        const double start=param(phaseId);
+        phase=start-std::floor(start);
+        extraPhases.fill(phase);
+    };
+    resetOscillatorPhase("osc1PhaseReset","osc1Phase",found->phase,found->extraPhase1);
+    resetOscillatorPhase("osc2PhaseReset","osc2Phase",found->phase2,found->extraPhase2);
     if(int(param("noiseMode"))==2){found->noiseState=0x1d872b41u;found->noiseMemory=0;}
     found->noisePosition=0;found->noiseVariation=int(param("noiseMode"))==2?1.:.94+.12*double((int(param("noiseMode"))==1?freeNoiseState:found->noiseState)&65535)/65535.;
     found->source=source;found->sampleZone=zone;
@@ -1049,6 +1061,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     labDetail=analogueLab::expand(labDetail,param("labWarmth"),param("labMovement"),param("labVariation"),expressionRevision.load(std::memory_order_relaxed));
     for(int i=0;i<10;++i)analogueDetails[size_t(i)].setTargetValue(analogueLab?labDetail[size_t(i)]:0);
     labMakeup.setTargetValue(analogueLab?juce::Decibels::decibelsToGain(-6.0f*param("labWarmth")):1.0f);
+    labVoiceStereo.setTargetValue(analogueLab?.35f*param("labVoiceStereo"):0.0f);
     const char* panIds[]{"osc1Pan","osc2Pan","subPan","noisePan"};for(int i=0;i<4;++i)sourcePans[size_t(i)].setTargetValue(param(panIds[i]));
     const float ampHold=param("ampHold"),filterHold=param("filterHold"),concertPitch=param("concertPitch");
     const std::array<float,3> ampCurves{param("ampAttackCurve"),param("ampDecayCurve"),param("ampReleaseCurve")},filterCurves{param("filterAttackCurve"),param("filterDecayCurve"),param("filterReleaseCurve")};
@@ -1189,6 +1202,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         std::array<float,4> pan{};for(int i=0;i<4;++i)pan[size_t(i)]=sourcePans[size_t(i)].getNextValue();
         const auto panSignal=[](float& mid,float& side,float position){if(position==0)return;const float angle=(position+1)*juce::MathConstants<float>::pi*.25f;const float l=(mid+side)*(position>=1?0:std::cos(angle)*1.41421356237f),r=(mid-side)*(position<=-1?0:std::sin(angle)*1.41421356237f);mid=(l+r)*.5f;side=(l-r)*.5f;};
         const auto board=detail[1]>0?boardDrift.next(thermalSlew,thermalInterval):std::array<float,2>{};
+        const float voiceStereo=labVoiceStereo.getNextValue();
         const float range=analogueLabRange.getNextValue(),voltageBlend=juce::jlimit(0.0f,1.0f,range);
         const auto ranged=[range](float calibrated,float studio,float vintage){return range<=1?calibrated+(studio-calibrated)*range:studio+(vintage-studio)*(range-1);};
         const float wanderScale=ranged(7,14,24),thermalScale=ranged(3,6,12),voicePitchScale=ranged(3,8,14),filterSpreadScale=ranged(.12f,.5f,1),envSpreadScale=ranged(.2f,.45f,.9f),voiceLevelScale=ranged(.08f,.16f,.28f),pulseDriftScale=ranged(.035f,.16f,.28f);
@@ -1594,6 +1608,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float colouredL=v.voltageColour.process(voltageL*circuitScale,voltageColour,0)*(level/circuitScale),colouredR=v.voltageColour.process(voltageR*circuitScale,voltageColour,1)*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
             if(voiced&&v.source==0){v.voicing.prepare(sr);voiceL=v.voicing.process(voiceL,0);voiceR=v.voicing.process(voiceR,1);const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
+            if(voiceStereo>0){
+                // Use a fixed offset for each allocated voice, independent of unison count.
+                const float balance=voiceStereo*juce::jlimit(-1.0f,1.0f,v.calibration.tuneA);
+                voiceL*=1-balance;
+                voiceR*=1+balance;
+            }
             if(v.declickRemaining>0){const float t=1-float(v.declickRemaining)/float(v.declickLength);voiceL=voiceL*t+v.tailL*(1-t);voiceR=voiceR*t+v.tailR*(1-t);--v.declickRemaining;}
             if(v.pressureFade>0){
                 const float t=float(v.pressureFade-1)/float(std::max(1,v.pressureLength-1));
@@ -1969,12 +1989,57 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
                 ranged->setValueNotifyingHost(ranged->getDefaultValue());
     }
     restorePresetFxLayout(*xml);
+    if(!xml->getChildByAttribute("id","labVoiceStereo")){
+        auto* voiceStereo=xml->createNewChildElement("PARAM");
+        voiceStereo->setAttribute("id","labVoiceStereo");
+        voiceStereo->setAttribute("value",0.0);
+    }
     const auto* custom=xml->getChildByAttribute("id","tranceArpCustom");const auto* pattern=xml->getChildByAttribute("id","tranceArpPreset");const bool oldCustom=custom&&custom->getDoubleAttribute("value")>.5;const int oldPattern=pattern?juce::jlimit(0,99,pattern->getIntAttribute("value")):0;
     for(int step=0;step<16;++step){const auto id="arpStepGate"+juce::String(step);const double saved=xml->getDoubleAttribute(id,0);const float value=std::isfinite(saved)&&saved>0?juce::jlimit(.01f,32.f,float(saved)):oldCustom?infinity::trancearp::legacyGates[size_t(oldPattern)][size_t(step)]:0;arpNoteGates[size_t(step)].store(value,std::memory_order_relaxed);if(value>0)xml->setAttribute(id,double(value));}
     refinedSound.store(xml->getIntAttribute("soundQualityRevision",0)>0);state.replaceState(juce::ValueTree::fromXml(*xml));spaceStack->restore(suite);syncSuiteLatency();restoreGateShapes();restoreFlexibleRoutes();resetVoicesRequested.store(true);if(!comparisonSwitching)captureComparisonBaseline();}
 namespace {
 const juce::var& tranceFactoryBank(){
-    static const auto bank=juce::JSON::parse(juce::String::fromUTF8(FactoryBankData::TranceFactoryBank_json,FactoryBankData::TranceFactoryBank_jsonSize));
+    static const auto bank=[]{
+        auto bank=juce::JSON::parse(juce::String::fromUTF8(FactoryBankData::TranceFactoryBank_json,FactoryBankData::TranceFactoryBank_jsonSize));
+        auto pad=juce::JSON::parse(R"json({
+          "name":"Ethereal Drift","category":"Pads","creator":"Orbital Audio","tags":"Analog, Trance, Pad",
+          "play":"Hold a chord and bring up Movement and Space for a slow breakdown swell.",
+          "signalFlowRevision":1,"space_stack_chain":14,
+          "macro_labels":["WARMTH","MOVEMENT","SPACE"],
+          "settings":{
+            "source":0,"wave":0,"osc2Wave":12,"mix":0.23,"osc1Unison":7,"osc2Unison":3,
+            "osc1Enabled":1,"osc2Enabled":1,"modernUnison":1,"manualUnison":0,
+            "osc1Detune":0.16,"osc2Detune":0.10,"osc1Width":0.54,"osc2Width":0.37,
+            "osc1PhaseReset":0,"osc2PhaseReset":0,"cleanVCO":1,"independentWTPos":1,
+            "osc2WTPos":0.15,"ampTimed":1,"ampLong":1,"attack":0.29,"ampDecay":2.1,
+            "ampSustain":0.76,"release":0.76,"filterAttack":0.96,"filterDecay":2.9,
+            "filterSustain":0.68,"filterRelease":0.93,"filterEnvAmount":0.65,
+            "cutoff":3200,"res":0.12,"filterInputDrive":0.10,"gain":0.66,"subLevel":0,
+            "noiseLevel":0,"analogueUpgrade":1,"analogueLabEnabled":1,"analogueLabRange":1,
+            "analogueOscDrift":0.12,"analogueFilterSpread":0.22,"analogueEnvSpread":0.17,
+            "analogueVoiceSpread":0.14,"labVoiceStereo":0.30,"outputSafety":1,
+            "compEnabled":0,"chorusEnabled":0,"flangerEnabled":0,"phaserEnabled":0,
+            "reverbEnabled":0,"delayEnabled":0,"convolverEnabled":0,"distEnabled":0,
+            "gateEnabled":0,"pumpEnabled":0,"eqEnabled":0
+          },
+          "lfo":{"hz":0.13,"smooth_ms":240,"target":"cutoff","depth":0.035},
+          "macros":[
+            {"source":0,"target":"filterInputDrive","depth":0.16},
+            {"source":0,"target":"cutoff","depth":-0.035},
+            {"source":1,"target":"mix","depth":0.20},
+            {"source":1,"target":"designerLfo1Speed","depth":0.017},
+            {"source":2,"target":"SS_S3_fx9p11","depth":0.13},
+            {"source":2,"target":"SS_S4_fx10p14","depth":0.24},
+            {"source":3,"target":"mix","depth":0.045},
+            {"source":3,"target":"osc2WTPos","depth":0.12}
+          ]
+        })json");
+        if(auto* obj=bank.getDynamicObject()){
+            auto patches=obj->getProperty("presets");
+            if(auto* presets=patches.getArray()){presets->add(pad);obj->setProperty("presets",patches);}
+        }
+        return bank;
+    }();
     return bank;
 }
 }
@@ -2029,9 +2094,11 @@ void SpaceInfinityProcessor::loadPreset(int index){
         if(lfo.isObject()){
             set(lfoParameterId(0,"Enabled"),1);set(lfoParameterId(0,"Sync"),lfo.hasProperty("hz")?0:1);
             set(lfoParameterId(0,lfo.hasProperty("hz")?"Speed":"Bars"),float(lfo[lfo.hasProperty("hz")?"hz":"bars"]));
+            if(lfo.hasProperty("smooth_ms"))set(lfoParameterId(0,"Smooth"),float(lfo["smooth_ms"]));
             for(int point=0;point<17;++point)set(lfoPointId(0,point),1-std::abs(float(point)/8-1));
             enableLfoCurve(0);assign(3,lfo["target"].toString(),float(lfo["depth"]));
         }
+        if(patch.hasProperty("space_stack_chain"))spaceStack->loadFactory(int(patch["space_stack_chain"]));
         const auto resource=patch["grain_resource"].toString();
         if(resource.isNotEmpty()){int size=0;const auto* data=BinaryData::getNamedResource(resource.toRawUTF8(),size);if(data&&size>0){bytes=juce::MemoryBlock(data,size_t(size));decodeSample(bytes,imported);}}
     }

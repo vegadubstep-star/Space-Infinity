@@ -122,7 +122,7 @@ public:
         const auto activate=[this,set]{set("engineMode",0);set("analogueLabEnabled",1);if(processor.state.getRawParameterValue("analogueLabRange")->load()<1)set("analogueLabRange",1);};
         auto& lab=own<juce::ToggleButton>(7);lab.setButtonText("LAB ON");lab.setBounds(15,10,120,28);lab.setName("Analogue Lab on");buttons.push_back(std::make_unique<ButtonBinding>(processor.state,"analogueLabEnabled",lab));lab.onClick=[this,activate]{if(processor.state.getRawParameterValue("analogueLabEnabled")->load()>.5f)activate();};
         labState=&own<juce::Label>(7);labState->setBounds(145,10,565,40);labState->setColour(juce::Label::textColourId,juce::Colour(0xff76ceff));
-        const auto labPreset=[set,activate](int preset){activate();for(auto id:{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"})set(id,0);set("analogueLabRange",1);set("labWarmth",preset==0?0:preset==1?.65f:.8f);set("labMovement",preset==0?0:preset==1?.12f:.5f);set("labVariation",preset==0?0:preset==1?.25f:.7f);};
+        const auto labPreset=[set,activate](int preset){activate();for(auto id:{"labVoiceStereo","analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"})set(id,0);set("analogueLabRange",1);set("labWarmth",preset==0?0:preset==1?.65f:.8f);set("labMovement",preset==0?0:preset==1?.12f:.5f);set("labVariation",preset==0?0:preset==1?.25f:.7f);};
         action(7,"NEUTRAL",{15,65,160,30},[labPreset]{labPreset(0);});action(7,"WARM",{190,65,160,30},[labPreset]{labPreset(1);});action(7,"VINTAGE",{365,65,160,30},[labPreset]{labPreset(2);});
         knob(7,"labWarmth","WARMTH",15,130,220,"%").onDragStart=activate;
         knob(7,"labMovement","MOVEMENT",255,130,220,"%").onDragStart=activate;
@@ -130,7 +130,10 @@ public:
         label(7,"Rich harmonics and rounded edges.\nKeeps loudness balanced.",{25,235,210,75});
         label(7,"Subtle drift.\nAdds life to oscillator layers.",{265,235,210,75});
         label(7,"Voice and filter character.\nEach note feels less uniform.",{505,235,210,75});
-        label(7,"Warmth works on samples too. Movement needs an oscillator layer.\nDrag a macro or LFO onto a knob to animate it.",{20,330,690,65});
+        knob(7,"analogueOscDrift","PITCH DRIFT",14,297,168,"%").onDragStart=activate;
+        knob(7,"analogueFilterSpread","CUTOFF TOLERANCE",190,297,168,"%").onDragStart=activate;
+        knob(7,"analogueEnvSpread","ENVELOPE TOLERANCE",366,297,168,"%").onDragStart=activate;
+        knob(7,"labVoiceStereo","VOICE STEREO",542,297,168,"%").onDragStart=activate;
         addAndMakeVisible(status);status.setBounds(15,433,700,27);status.setColour(juce::Label::textColourId,juce::Colour(0xffd8c8a7));startTimerHz(15);timerCallback();
     }
     void selectTab(int index){const int pages[]{0,3,7,8};for(int i=0;i<4;++i)if(pages[i]==index){tabs.setCurrentTabIndex(i);return;}tabs.setCurrentTabIndex(0);}

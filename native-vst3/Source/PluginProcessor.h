@@ -366,7 +366,7 @@ private:
     float delayToneL=0,delayToneR=0;
     double delayBpm=120;
     float midiBendPosition=0,previousOutputGain=.65f;
-    juce::SmoothedValue<float> pitchBend, analogueAmount, analogueCutoff, analogueResonance,analogueLabRange,labMakeup;
+    juce::SmoothedValue<float> pitchBend, analogueAmount, analogueCutoff, analogueResonance,analogueLabRange,labMakeup,labVoiceStereo;
     juce::dsp::DelayLine<float,juce::dsp::DelayLineInterpolationTypes::Linear> delayL{192000},delayR{192000};
     struct HeldNote { uint64_t order=0; float velocity=0.0f; };
     std::array<HeldNote,16*128> heldNotes{};
