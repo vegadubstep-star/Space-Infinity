@@ -701,13 +701,6 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
     if(userSample(source)&&!importedRegions.empty()&&zone<0)return;
     const Sample* sample=&sampleForSource(source,zone);
     if(source != 0 && sample->audio->getNumSamples() < 2)return;
-    if(adaptiveReleaseBudget.load(std::memory_order_relaxed)&&voiceMode==0){
-        const auto tapCount=[&](int oscillator){const auto prefix="osc"+juce::String(oscillator);infinity::UnisonSettings settings;settings.stack=int(param((prefix+"Stack").toRawUTF8()));return int(param((prefix+"Unison").toRawUTF8()))*(param("manualUnison")>.5f?settings.groups():1)*(param((prefix+"Enabled").toRawUTF8())>.5f);};
-        const int taps=source==0||param("sampleOscEnabled")>.5f?juce::jmax(1,(source==0?tapCount(1):0)+tapCount(2)):1;
-        int active=0;Voice* quiet=nullptr;for(auto& v:voices)if(v.active&&!v.pressureFade){++active;if(v.released&&(!quiet||v.env<quiet->env))quiet=&v;}
-        const int budget=juce::jlimit(2,16,144/taps);
-        if(active>=budget&&quiet){quiet->pressureLength=quiet->pressureFade=juce::jmax(1,int(sr*(.012+.068*juce::jlimit(0.f,1.f,quiet->env*1.4f))));}
-    }
     auto* found=&voices[0];
     if(voiceMode==0)for(auto& v:voices)if(!v.active){found=&v;break;}
     if(voiceMode==0&&found->active)found=&*std::min_element(voices.begin(),voices.end(),[voiced=circuitVoicing.load(std::memory_order_relaxed)](const Voice& a,const Voice& b){if(voiced){if(a.released!=b.released)return a.released;if(a.released&&a.env!=b.env)return a.env<b.env;}return a.age<b.age;});
@@ -1053,6 +1046,32 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     oscillatorMeltAmount.setTargetValue(param("oscMelt"));
     const double masterOctave=param("masterOctave");
     infinity::MusicalDrive inputColour,outputColour;
+    const bool limitReleaseWork=voiceMode==0&&adaptiveReleaseBudget.load(std::memory_order_relaxed);
+    const int synthTapCost=juce::jmax(1,(osc1Enabled?stackGeometry[0].total:0)
+                                      +(osc2Enabled?stackGeometry[1].total:0));
+    const int sampleTapCost=sampleLayer&&osc2Enabled?stackGeometry[1].total+1:1;
+    const int releaseWorkBudget=juce::jmax(144,2*juce::jmax(synthTapCost,sampleTapCost));
+    const auto fadeOverBudgetReleases=[&]{
+        int work=0;
+        std::array<Voice*,24> candidates{};
+        size_t count=0;
+        const auto cost=[&](const Voice& voice){return voice.source==0?synthTapCost:sampleTapCost;};
+        for(auto& voice:voices){
+            if(!voice.active||voice.pressureFade>0)continue;
+            work+=cost(voice);
+            if(voice.released)candidates[count++]=&voice;
+        }
+        if(work<=releaseWorkBudget||count==0)return;
+        std::sort(candidates.begin(),candidates.begin()+count,[](const Voice* a,const Voice* b){
+            return a->env<b->env;
+        });
+        for(size_t i=0;i<count&&work>releaseWorkBudget;++i){
+            auto& voice=*candidates[i];
+            const float level=juce::jlimit(0.f,1.f,voice.env);
+            voice.pressureLength=voice.pressureFade=juce::jmax(1,int(sr*(.008+.016*level)));
+            work-=cost(voice);
+        }
+    };
     auto msg=inputMidi.begin();
     std::array<float,5> priorColourInputs{};bool colourPrepared=false;AnalogueColourSettings colour,voltageColour;
     float priorCharacter=-1,warmthCentre=0,warmthScale=1;
@@ -1065,6 +1084,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         freeNoiseState^=freeNoiseState<<13;freeNoiseState^=freeNoiseState>>17;freeNoiseState^=freeNoiseState<<5;
         const float freeWhite=(float(freeNoiseState>>8)*(2.0f/16777215.0f)-1.0f)*noiseBandwidthGain;freeNoiseMemory+=noiseMemoryCoefficient*(freeWhite-freeNoiseMemory);
         const float freeNoise=noiseType==1?freeNoiseMemory*2.5f:noiseType==2?freeWhite-freeNoiseMemory:freeWhite;
+        const bool midiDue=msg!=inputMidi.end()&&(*msg).samplePosition<=s;
         while(msg!=inputMidi.end()&&(*msg).samplePosition<=s){
             const auto m=(*msg).getMessage();
             ++msg;
@@ -1106,6 +1126,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
             }
         }
+        if(limitReleaseWork&&(s==0||midiDue))fadeOverBudgetReleases();
         lfoPhase+=lfoRate/sr;if(lfoPhase>=1)lfoPhase-=1;
         std::array<float,3> lfoValues{};
         std::array<float,28> movingModulation{};
@@ -1353,6 +1374,25 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float widthBalance=voiced&&count>1?1/std::sqrt(1+width*width*geometry.spreadPower):1.f;
                 const float stackLevel=gain*widthBalance/normalisation;
                 const double detuneOffset=0.5198603854*spreadDelta*detuneScale;
+                if(sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
+                    &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
+                    const float edgeAmount=cleanVco?1.f:character;
+                    for(int i=0;i<geometry.total;++i){
+                        const auto tap=size_t(i);
+                        auto& position=i==0?phase:extras[tap-1];
+                        const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);
+                        position+=increment;
+                        if(position<0||position>=1)position-=std::floor(position);
+                        const float level=stackLevel*geometry.weights[tap];
+                        if(level==0||(cleanVco&&std::abs(increment)>=.5))continue;
+                        const float sample=float(2*position-1)
+                            -edgeAmount*analoguePolyBlep(position,increment);
+                        raw+=sample*level;
+                        if(width>0)rawSide+=sample*level*width*geometry.stereoSpread[tap];
+                    }
+                    rememberWarp();
+                    return;
+                }
                 for(int i=0;i<geometry.total;++i){
                     auto& position=i==0?phase:extras[size_t(i-1)];
                     const double spread=geometry.spread[size_t(i)];
@@ -1500,8 +1540,18 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float colouredL=v.voltageColour.process(voltageL*circuitScale,voltageColour,0)*(level/circuitScale),colouredR=v.voltageColour.process(voltageR*circuitScale,voltageColour,1)*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
             if(voiced&&v.source==0){v.voicing.prepare(sr);voiceL=v.voicing.process(voiceL,0);voiceR=v.voicing.process(voiceR,1);const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
-            if(v.pressureFade>0){const float t=float(v.pressureFade)/v.pressureLength;const float fade=t*t*(3-2*t);voiceL*=fade;voiceR*=fade;if(--v.pressureFade==0){v.env=0;retireVoice(v);}}
             if(v.declickRemaining>0){const float t=1-float(v.declickRemaining)/float(v.declickLength);voiceL=voiceL*t+v.tailL*(1-t);voiceR=voiceR*t+v.tailR*(1-t);--v.declickRemaining;}
+            if(v.pressureFade>0){
+                const float t=float(v.pressureFade-1)/float(std::max(1,v.pressureLength-1));
+                const float fade=t*t*(3-2*t);
+                voiceL*=fade;
+                voiceR*=fade;
+                if(--v.pressureFade==0){
+                    v.env=0;
+                    v.lastL=v.lastR=0;
+                    retireVoice(v);
+                }
+            }
             v.lastL=voiceL;v.lastR=voiceR;out+=(voiceL+voiceR)*.5f;
             side+=(voiceL-voiceR)*.5f;
         }
