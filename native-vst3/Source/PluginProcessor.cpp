@@ -15,7 +15,42 @@
 #include <cmath>
 #include <cstring>
 #include <unordered_set>
+#if defined(__SSE2__) || defined(_M_X64)
+#include <emmintrin.h>
+#endif
 namespace {
+float sawEdgeCorrection(double wrappedPhase,double increment) noexcept {
+    const float t=wrappedPhase>=1.0?0.0f:float(wrappedPhase);
+    const float dt=std::clamp(float(std::abs(increment)),.0000001f,.49f);
+    if(t<dt){
+        const float x=t/dt;
+        return x+x-x*x-1.0f;
+    }
+    if(t>1.0f-dt){
+        const float x=(t-1.0f)/dt;
+        return x*x+x+x+1.0f;
+    }
+    return 0.0f;
+}
+#if defined(__SSE2__) || defined(_M_X64)
+inline bool advanceSawPair(double* phases,const double* rates,const double* spread,
+                           double rate,double detuneOffset,double* increments,float* saws) noexcept {
+    const auto one=_mm_set1_pd(1.0);
+    const auto detune=_mm_add_pd(one,_mm_mul_pd(_mm_set1_pd(detuneOffset),_mm_loadu_pd(spread)));
+    const auto step=_mm_mul_pd(_mm_mul_pd(_mm_set1_pd(rate),_mm_loadu_pd(rates)),detune);
+    const auto next=_mm_add_pd(_mm_loadu_pd(phases),step);
+    // One correction is sufficient in this range. Larger steps use the scalar phase wrap.
+    if(_mm_movemask_pd(_mm_and_pd(_mm_cmpge_pd(next,_mm_set1_pd(-1.0)),
+                                 _mm_cmplt_pd(next,_mm_set1_pd(2.0))))!=3)return false;
+    const auto wrapped=_mm_add_pd(_mm_sub_pd(next,_mm_and_pd(_mm_cmpge_pd(next,one),one)),
+                                  _mm_and_pd(_mm_cmplt_pd(next,_mm_setzero_pd()),one));
+    _mm_storeu_pd(phases,wrapped);
+    _mm_storeu_pd(increments,step);
+    const auto saw=_mm_cvtpd_ps(_mm_sub_pd(_mm_add_pd(wrapped,wrapped),one));
+    _mm_storel_epi64(reinterpret_cast<__m128i*>(saws),_mm_castps_si128(saw));
+    return true;
+}
+#endif
 using APVTS=juce::AudioProcessorValueTreeState;
 APVTS::ParameterLayout makeLayout(){
     APVTS::ParameterLayout p;
@@ -419,7 +454,7 @@ float SpaceInfinityProcessor::oscillatorSample(double phase,int wave){
     const auto left=size_t(index)&511;
     return table[left]+(table[(left+1)&511]-table[left])*float(index-std::floor(index));
 }
-SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory,bool installIncludedBanks):juce::AudioProcessor(BusesProperties().withInput("Sidechain",juce::AudioChannelSet::stereo(),false).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,nullptr,"PARAMETERS",makeLayout()){
+SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory,bool installIncludedBanks):juce::AudioProcessor(BusesProperties().withInput("Sidechain",juce::AudioChannelSet::stereo(),false).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,&parameterUndo,"PARAMETERS",makeLayout()){
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -1377,19 +1412,37 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
-                    for(int i=0;i<geometry.total;++i){
-                        const auto tap=size_t(i);
-                        auto& position=i==0?phase:extras[tap-1];
+                    const auto mixTap=[&](size_t tap,double position,double increment,float saw){
+                        const float level=stackLevel*geometry.weights[tap];
+                        if(level==0||(cleanVco&&std::abs(increment)>=.5))return;
+                        const float sample=saw-edgeAmount*sawEdgeCorrection(position,increment);
+                        raw+=sample*level;
+                        if(width>0)rawSide+=sample*level*width*geometry.stereoSpread[tap];
+                    };
+                    const auto renderTap=[&](size_t tap,double& position){
                         const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);
                         position+=increment;
                         if(position<0||position>=1)position-=std::floor(position);
-                        const float level=stackLevel*geometry.weights[tap];
-                        if(level==0||(cleanVco&&std::abs(increment)>=.5))continue;
-                        const float sample=float(2*position-1)
-                            -edgeAmount*analoguePolyBlep(position,increment);
-                        raw+=sample*level;
-                        if(width>0)rawSide+=sample*level*width*geometry.stereoSpread[tap];
+                        mixTap(tap,position,increment,float(2*position-1));
+                    };
+                    renderTap(0,phase);
+                    size_t tap=1;
+#if defined(__SSE2__) || defined(_M_X64)
+                    for(;tap+1<size_t(geometry.total);tap+=2){
+                        auto* positions=extras.data()+tap-1;
+                        double increments[2];
+                        float saws[2];
+                        if(advanceSawPair(positions,rates.data()+tap,geometry.spread.data()+tap,
+                                          rate,detuneOffset,increments,saws)){
+                            mixTap(tap,positions[0],increments[0],saws[0]);
+                            mixTap(tap+1,positions[1],increments[1],saws[1]);
+                        }else{
+                            renderTap(tap,positions[0]);
+                            renderTap(tap+1,positions[1]);
+                        }
                     }
+#endif
+                    for(;tap<size_t(geometry.total);++tap)renderTap(tap,extras[tap-1]);
                     rememberWarp();
                     return;
                 }

@@ -170,6 +170,7 @@ private:
     void updatePage();
     juce::TextButton eqButton{"EQ"};
     juce::TextButton previousPreset{"<"}, nextPreset{">"};
+    juce::TextButton undoButton{"Undo"}, redoButton{"Redo"};
     juce::TextButton importButton{"IMPORT CLEAN"};
     std::unique_ptr<juce::FileChooser> sampleChooser;
     juce::Label title, subtitle;

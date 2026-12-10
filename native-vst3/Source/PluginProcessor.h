@@ -61,6 +61,7 @@ public:
     void changeProgramName(int,const juce::String&) override {}
     void getStateInformation(juce::MemoryBlock&) override;
     void setStateInformation(const void*,int) override;
+    juce::UndoManager parameterUndo;
     juce::AudioProcessorValueTreeState state;
     void loadPreset(int index);
     SpaceStackFx& suiteFx() noexcept {return *spaceStack;}

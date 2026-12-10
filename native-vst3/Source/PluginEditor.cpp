@@ -299,6 +299,21 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     bankButton.onClick=[this]{openPresetManager();};
     addAndMakeVisible(previousPreset);
     addAndMakeVisible(nextPreset);
+    undoButton.setTooltip("Undo the last parameter edit");
+    redoButton.setTooltip("Redo the last undone parameter edit");
+    const auto changeHistory=[this](bool undo){
+        processor.state.copyState();
+        if(undo)processor.parameterUndo.undo();
+        else processor.parameterUndo.redo();
+        undoButton.setEnabled(processor.parameterUndo.canUndo());
+        redoButton.setEnabled(processor.parameterUndo.canRedo());
+    };
+    undoButton.onClick=[changeHistory]{changeHistory(true);};
+    redoButton.onClick=[changeHistory]{changeHistory(false);};
+    for(auto* button:{&undoButton,&redoButton}){
+        button->setEnabled(false);
+        addAndMakeVisible(*button);
+    }
     addAndMakeVisible(warpA);
     addAndMakeVisible(warpB);
     warpA.onClick=[this]{openPopup(std::make_unique<WarpPanel>(processor,1),warpA.getBounds());};
@@ -628,7 +643,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     eqButton.setButtonText("7-BAND EQ");
     for(auto* child:getChildren())
         if(child->isVisible()&&child!=&title&&child!=&subtitle&&child!=&presets
-           &&child!=&previousPreset&&child!=&nextPreset&&child!=&bankButton&&child!=&noiseType&&child!=&noiseMode&&child!=&noiseLevel&&child!=&noiseHeader&&child!=&noiseLevelLabel)mainControls.push_back(child);
+           &&child!=&previousPreset&&child!=&nextPreset&&child!=&bankButton&&child!=&undoButton&&child!=&redoButton&&child!=&noiseType&&child!=&noiseMode&&child!=&noiseLevel&&child!=&noiseHeader&&child!=&noiseLevelLabel)mainControls.push_back(child);
     addAndMakeVisible(mainTab);
     addAndMakeVisible(fxTab);
     mainTab.setTooltip("Oscillators, envelopes, Motion, macros and sampler");
@@ -776,6 +791,8 @@ void SpaceInfinityEditor::updateSamplerOctaves(){
     }
 }
 void SpaceInfinityEditor::timerCallback(){
+    undoButton.setEnabled(processor.parameterUndo.canUndo());
+    redoButton.setEnabled(processor.parameterUndo.canRedo());
     compareButton.setButtonText(processor.comparingOriginalPreset()?"ORIGINAL":"COMPARE");compareButton.setToggleState(processor.comparingOriginalPreset(),juce::dontSendNotification);
     updatePitchLimits();
     filterMode.setSelectedItemIndex(processor.filterSelection(),juce::dontSendNotification);
@@ -1290,6 +1307,8 @@ void SpaceInfinityEditor::resized(){
     previousPreset.setBounds(w-100,22,29,25);
     nextPreset.setBounds(w-67,22,29,25);
     bankButton.setBounds(w-330,52,60,23);
+    undoButton.setBounds(w-98,52,42,23);
+    redoButton.setBounds(w-52,52,42,23);
     mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);arpTab.setBounds(217,86,50,25);extendedButton.setBounds(272,86,78,25);
     octaveControls[0].setBounds(w-614,89,52,22);pitchWheel.setBounds(34,h-61,56,52);pitchSettings.setBounds(36,h-72,144,13);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
     if(gatePage)gatePage->setBounds(28,150,w-56,h-212);if(arpPanel)arpPanel->setBounds(28,150,w-56,h-212);
