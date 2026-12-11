@@ -15,6 +15,7 @@
 #include <cmath>
 #include <cstring>
 #include <unordered_set>
+#include <numeric>
 #if defined(__SSE2__) || defined(_M_X64)
 #include <emmintrin.h>
 #endif
@@ -333,6 +334,7 @@ APVTS::ParameterLayout makeLayout(){
     for(int lfo=0;lfo<3;++lfo)f(("lfoBendRange"+juce::String(lfo)).toRawUTF8(),"LFO extended curve range",1,3,1);
     p.add(std::make_unique<juce::AudioParameterFloat>(
         juce::ParameterID{"labVoiceStereo",1},"Lab Voice Stereo",0.0f,1.0f,0.0f));
+    flag("softUnison","Soft unison distribution",false);
     return p;
 }
 template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
@@ -984,11 +986,26 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     if(sharedUnison)for(int oscillator=0;oscillator<2;++oscillator){const auto& rates=oscillator?unisonRates2:unisonRates1;for(int i=0;i<(manualUnison?(oscillator?unison2:unison1)*unisonSettings[size_t(oscillator)].groups():(oscillator?unison2:unison1));++i)unisonLogRates[size_t(oscillator)][size_t(i)]=std::log2(std::max(1.e-30,std::abs(rates[size_t(i)])));}
     struct StackGeometry {int total=0;float normalisation=1,spreadPower=0;std::array<float,128> weights{};std::array<double,128> spread{};std::array<float,128> stereoSpread{};};
     std::array<StackGeometry,2> stackGeometry;
+    const bool softUnison=param("softUnison")>.5f;
     for(int oscillator=0;oscillator<2;++oscillator){auto& geometry=stackGeometry[size_t(oscillator)];const int count=oscillator==0?unison1:unison2;const auto& settings=unisonSettings[size_t(oscillator)];const float blend=oscillator==0?blendA:blendB;
         const int centres=count==1?1:count%2==0?2:1;geometry.normalisation=centres+(count-centres)*blend;
         if(manualUnison){geometry.normalisation=0;for(int i=0;i<count;++i)geometry.normalisation+=settings.weight(i,count);geometry.normalisation*=settings.groups();}
         geometry.normalisation=juce::jmax(.00001f,geometry.normalisation);geometry.total=count*(manualUnison?settings.groups():1);
         for(int i=0;i<geometry.total;++i){const int local=i%count;const bool centre=std::abs(2*local-(count-1))<=1;geometry.weights[size_t(i)]=manualUnison?settings.weight(local,count):(centre?1.f:blend);geometry.spread[size_t(i)]=count==1?0.:2.*double(local)/double(count-1)-1.;geometry.stereoSpread[size_t(i)]=count==1?0.f:2.f*float(local)/float(count-1)-1.f;}
+    }
+    if(softUnison)for(auto& geometry:stackGeometry){
+        if(geometry.total<=2)continue;
+        const float originalWeight=std::accumulate(geometry.weights.begin(),
+            geometry.weights.begin()+geometry.total,0.f);
+        float adjustedWeight=0;
+        for(int tap=0;tap<geometry.total;++tap){
+            const auto i=size_t(tap);
+            const float spread=geometry.stereoSpread[i];
+            geometry.weights[i]*=1.f-.45f*spread*spread;
+            geometry.stereoSpread[i]=spread*(1.35f-.35f*std::abs(spread));
+            adjustedWeight+=geometry.weights[i];
+        }
+        if(originalWeight>0)geometry.normalisation*=adjustedWeight/originalWeight;
     }
     if(voiced)for(auto& geometry:stackGeometry){
         geometry.normalisation/=infinity::unisonBodyGain(geometry.weights.data(),geometry.total);
@@ -1989,6 +2006,11 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
                 ranged->setValueNotifyingHost(ranged->getDefaultValue());
     }
     restorePresetFxLayout(*xml);
+    if(!xml->getChildByAttribute("id","softUnison")){
+        auto* voicing=xml->createNewChildElement("PARAM");
+        voicing->setAttribute("id","softUnison");
+        voicing->setAttribute("value",0);
+    }
     if(!xml->getChildByAttribute("id","labVoiceStereo")){
         auto* voiceStereo=xml->createNewChildElement("PARAM");
         voiceStereo->setAttribute("id","labVoiceStereo");
@@ -2003,12 +2025,13 @@ const juce::var& tranceFactoryBank(){
         auto bank=juce::JSON::parse(juce::String::fromUTF8(FactoryBankData::TranceFactoryBank_json,FactoryBankData::TranceFactoryBank_jsonSize));
         auto pad=juce::JSON::parse(R"json({
           "name":"Ethereal Drift","category":"Pads","creator":"Orbital Audio","tags":"Analog, Trance, Pad",
+          "reference":"Orbital Trance warm analogue pad demo",
           "play":"Hold a chord and bring up Movement and Space for a slow breakdown swell.",
           "signalFlowRevision":1,"space_stack_chain":14,
           "macro_labels":["WARMTH","MOVEMENT","SPACE"],
           "settings":{
             "source":0,"wave":0,"osc2Wave":12,"mix":0.19,"osc1Unison":7,"osc2Unison":3,
-            "osc1Enabled":1,"osc2Enabled":1,"modernUnison":1,"manualUnison":0,
+            "osc1Enabled":1,"osc2Enabled":1,"modernUnison":1,"manualUnison":0,"softUnison":1,
             "osc1Detune":0.16,"osc2Detune":0.10,"osc1Width":0.54,"osc2Width":0.37,
             "osc1PhaseReset":0,"osc2PhaseReset":0,"cleanVCO":1,"independentWTPos":1,
             "osc2WTPos":0.15,"ampTimed":1,"ampLong":1,"attack":0.29,"ampDecay":2.1,

@@ -166,11 +166,71 @@ int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
 int runInstalledBankSmoke(const juce::File&);
 int runAcidSweepProbe(const juce::File&);
+namespace {
+int renderEtherealDrift(const juce::File& file){
+    constexpr int rate=48000, blockSize=256;
+    constexpr double bpm=138;
+    constexpr int chords[][5]={{45,52,55,59,60},{41,48,55,57,64},
+                                {48,55,59,62,64},{43,50,57,59,62}};
+    struct PlayHead final:juce::AudioPlayHead{
+        double ppq=0;
+        juce::Optional<PositionInfo> getPosition() const override{
+            PositionInfo info;info.setBpm(138);info.setPpqPosition(ppq);info.setIsPlaying(true);
+            return info;
+        }
+    } playHead;
+    const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory)
+        .getNonexistentChildFile("Infinity-Ethereal-Audition",{});
+    struct Cleanup {juce::File folder;~Cleanup(){folder.deleteRecursively();}} cleanup{folder};
+    auto synth=std::make_unique<SpaceInfinityProcessor>(folder,false);
+    const int preset=synth->presetNames().indexOf("Ethereal Drift");
+    if(preset<0)return 1;
+    synth->loadPreset(preset);
+    if(synth->suiteFx().order().size()!=4)return 2;
+    synth->setPlayHead(&playHead);
+    synth->setNonRealtime(true);
+    synth->prepareToPlay(rate,blockSize);
+    if(!file.getParentDirectory().createDirectory().wasOk()||(file.existsAsFile()&&!file.deleteFile()))return 3;
+    auto stream=file.createOutputStream();
+    if(!stream)return 3;
+    juce::WavAudioFormat format;
+    std::unique_ptr<juce::AudioFormatWriter> writer(format.createWriterFor(stream.get(),rate,2,24,{},0));
+    if(!writer)return 3;
+    stream.release();
+    const int chordSamples=int(std::lround(8*60*rate/bpm));
+    const int length=4*chordSamples+6*rate;
+    float peak=0;
+    for(int offset=0;offset<length;offset+=blockSize){
+        const int size=std::min(blockSize,length-offset);
+        juce::AudioBuffer<float> audio(2,size);
+        juce::MidiBuffer midi;
+        for(int boundary=0;boundary<=4;++boundary){
+            const int at=boundary*chordSamples-offset;
+            if(at<0||at>=size)continue;
+            if(boundary>0)for(int note:chords[boundary-1])
+                midi.addEvent(juce::MidiMessage::noteOff(1,note),at);
+            if(boundary<4)for(int note:chords[boundary])
+                midi.addEvent(juce::MidiMessage::noteOn(1,note,.8f),at);
+        }
+        playHead.ppq=offset*bpm/(60*rate);
+        synth->processBlock(audio,midi);
+        for(int ch=0;ch<2;++ch)for(int sample=0;sample<size;++sample){
+            const float value=audio.getSample(ch,sample);
+            if(!std::isfinite(value))return 4;
+            peak=std::max(peak,std::abs(value));
+        }
+        if(!writer->writeFromAudioSampleBuffer(audio,0,size))return 5;
+    }
+    return peak>.001f&&peak<=1.f?0:6;
+}
+}
 int main(int argc,char* argv[])
 {
     if(argc>2&&juce::String(argv[1])=="--bank-zip-tests"){juce::ScopedJuceInitialiser_GUI init;return runBankZipSmoke(juce::File(argv[2]));}
 
     juce::ScopedJuceInitialiser_GUI gui;
+    if(argc>2&&juce::String(argv[1])=="--ethereal-drift")
+        return renderEtherealDrift(juce::File::getCurrentWorkingDirectory().getChildFile(argv[2]));
     if(argc>1&&juce::String(argv[1])=="--preset-fx-rack-tests")return presetrackchecks::run(argc>2?juce::File(argv[2]):juce::File{});
     if(argc>1&&juce::String(argv[1])=="--arp-tests")return arpchecks::entry();
     if(argc>2&&juce::String(argv[1])=="--space-stack-visuals"){auto p=std::make_unique<SpaceInfinityProcessor>();auto result=p->suiteFx().exportVisualFrames(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});std::cout<<(result.wasOk()?"Captured all 15 actual SpaceStack modules at 100/125/150/200%":result.getErrorMessage())<<'\n';return result.wasOk()?0:132;}

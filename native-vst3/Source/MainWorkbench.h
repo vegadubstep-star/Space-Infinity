@@ -319,15 +319,19 @@ public:
 
 };
 class UnisonPanel:public juce::Component {
-    SpaceInfinityProcessor& p;juce::ComboBox mode,stack;juce::ToggleButton updated{"Updated unison"},reset{"Reset phase to zero"};std::array<ModSlider,5> knobs;std::array<juce::Label,5> labels;
+    SpaceInfinityProcessor& p;juce::ComboBox mode,stack;juce::ToggleButton updated{"Updated unison"},reset{"Retrigger phase"},soft{"Soft voicing"};std::array<ModSlider,5> knobs;std::array<juce::Label,5> labels;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBind,stackBind;std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> updatedBind,resetBind;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBind,stackBind;std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> updatedBind,resetBind,softBind;
 public:
     UnisonPanel(SpaceInfinityProcessor& processor,int oscillator):p(processor){setSize(620,235);setName("Oscillator "+juce::String(oscillator+1)+" unison settings");const auto prefix="osc"+juce::String(oscillator+1);mode.addItemList({"Linear","Super","Exp","Inv","Random"},1);stack.addItemList({"Off","12 (1x)","12 (2x)","12 (3x)","12+7 (1x)","12+7 (2x)","12+7 (3x)","Center -12","Center -24"},1);mode.setBounds(12,12,135,28);stack.setBounds(155,12,145,28);updated.setBounds(310,12,145,28);reset.setBounds(460,12,150,28);for(juce::Component* c:std::array<juce::Component*,4>{&mode,&stack,&updated,&reset})addAndMakeVisible(c);
         modeBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,prefix+"UnisonMode",mode);stackBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,prefix+"Stack",stack);updatedBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"manualUnison",updated);resetBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,prefix+"PhaseReset",reset);
+        soft.setBounds(12,190,138,27);
+        soft.setTooltip("Soften the outer unison voices of both oscillators and spread the inner taps wider.");
+        addAndMakeVisible(soft);
+        softBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"softUnison",soft);
         const char* fields[]{"Range","Phase","Rand","WTSpread","WarpSpread"};const char* captions[]{"RANGE (cents)","PHASE","RAND","WT POS SPREAD","WARP SPREAD"};for(int i=0;i<5;++i){auto& knob=knobs[size_t(i)];knob.initialiseModulation(p,prefix+fields[i]);knob.setName(prefix+" "+fields[i]);knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,100,22);knob.setBounds(12+i*120,70,115,115);knob.setMouseDragSensitivity(350);labels[size_t(i)].setText(captions[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);labels[size_t(i)].setBounds(12+i*120,48,115,20);addAndMakeVisible(knob);addAndMakeVisible(labels[size_t(i)]);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,prefix+fields[i],knob));knob.textFromValueFunction=[i](double v){return i==0?juce::String(v,1)+" ct":i==1?juce::String(v*360,1)+" deg":juce::String(v*100,1)+"%";};knob.valueFromTextFunction=[i](const juce::String& t){return t.getDoubleValue()/(i==0?1:i==1?360:100);};knob.updateText();knob.onDragStart=[this,i,prefix]{p.state.getParameter("manualUnison")->setValueNotifyingHost(1);if(i==1||i==2)p.state.getParameter(prefix+"PhaseReset")->setValueNotifyingHost(0);};}
     }
-    void paint(juce::Graphics& g)override {g.setColour(juce::Colour(0xffdbd6df));g.setFont(instrument::body(11));g.drawText("75% Blend = equal voice levels. Detune needs >1 voice; Blend needs >2.",12,199,596,20,juce::Justification::centred);}
+    void paint(juce::Graphics& g)override {g.setColour(juce::Colour(0xffdbd6df));g.setFont(instrument::body(11));g.drawText("75% Blend = equal voice levels. Detune needs >1 voice; Blend needs >2.",155,194,450,20,juce::Justification::centred);}
 };
 // Keep the released three-colour parameter intact. The extra attack sounds
 // have their own appended ID, so old host automation is not renormalised.

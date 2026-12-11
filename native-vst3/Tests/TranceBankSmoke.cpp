@@ -9,9 +9,9 @@ float value(SpaceInfinityProcessor& p,const char* id){return p.state.getRawParam
 int runTranceBankSmoke(int group,const juce::File& profile){
  try {
     auto p=std::make_unique<SpaceInfinityProcessor>();
-    const std::map<juce::String,int> expected{{"Offbeat Bass Stabs",15},{"Sub Bass Stabs",5},{"Rolling Bass",15},{"Uplifting Leads",10},{"Hard Trance Leads",10},{"90s German Leads",10},{"Trance Plucks",20},{"Airy Pads",10},{"Dark Pads",10},{"Strings",10},{"Trance Pianos",5},{"Arps and Sequences",4},{"Rhythmic Plucks",16},{"Choir Stabs",10},{"Acid",10}};
+    const std::map<juce::String,int> expected{{"Offbeat Bass Stabs",15},{"Sub Bass Stabs",5},{"Rolling Bass",15},{"Uplifting Leads",10},{"Hard Trance Leads",10},{"90s German Leads",10},{"Trance Plucks",20},{"Airy Pads",10},{"Dark Pads",10},{"Strings",10},{"Trance Pianos",5},{"Arps and Sequences",4},{"Rhythmic Plucks",16},{"Choir Stabs",10},{"Acid",10},{"Pads",1}};
     std::map<juce::String,int> counts;juce::Array<juce::var> rows;juce::StringArray fingerprints;
-    check(p->presetNames().size()==161,"160 factory sounds plus Init");
+    check(p->presetNames().size()==162,"160 original sounds, Ethereal Drift and Init");
     for(int index=1;index<p->presetNames().size();++index){
         const auto category=p->presetCategory(index),name=p->presetNames()[index];++counts[category];
         const bool bass=category.contains("Bass"),pad=category.contains("Pads"),pattern=category=="Arps and Sequences";
