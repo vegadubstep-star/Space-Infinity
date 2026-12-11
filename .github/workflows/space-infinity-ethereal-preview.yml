@@ -1,0 +1,47 @@
+name: Space Infinity Ethereal preview
+on:
+  push:
+    branches: [codex/ethereal-windows-preview]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: windows-juce807-v2-${{ hashFiles('native-vst3/**', 'scripts/**') }}
+          restore-keys: windows-juce807-v2-
+      - name: Preserve native compiler inputs
+        run: python scripts/restore-native-cache-times.py
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build Windows VST3 and setup
+        run: .\scripts\package-windows.ps1
+      - name: Verify installer
+        run: .\scripts\verify-windows-release.ps1
+      - name: Render the preset and package the preview
+        run: |
+          & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --ethereal-drift release/Ethereal-Drift-Native.wav
+          if ($LASTEXITCODE -ne 0) { throw "Ethereal Drift native render failed: $LASTEXITCODE" }
+          $preview = @(
+            (Get-Item release/*_Windows_x64_Setup.exe).FullName
+            (Get-Item release/*_Windows_x64_VST3.zip).FullName
+            (Get-Item release/Ethereal-Drift-Native.wav).FullName
+          )
+          if ($preview.Count -ne 3) { throw "Expected one setup, one VST3 archive and one WAV" }
+          Compress-Archive -LiteralPath $preview -DestinationPath Space-Infinity-Ethereal-Windows.zip
+          python -m zipfile -t Space-Infinity-Ethereal-Windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Preview ZIP validation failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Space-Infinity-Ethereal-Windows
+          path: Space-Infinity-Ethereal-Windows.zip
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
