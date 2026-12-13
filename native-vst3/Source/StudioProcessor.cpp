@@ -149,10 +149,19 @@ bool SpaceInfinityProcessor::sampleView(int source,SampleView& view,double from,
     return true;
 }
 float SpaceInfinityProcessor::nearestSampleZero(int source,float position,double searchMs){
-    const juce::SpinLock::ScopedTryLockType lock(sampleLock);if(!lock.isLocked()||source==0)return position;
-    const auto& sample=sampleForSource(source);const int count=sample.audio->getNumSamples();if(count<3)return position;
-    const int centre=juce::jlimit(1,count-2,juce::roundToInt(position*(count-1))),radius=juce::jmax(1,int(sample.sampleRate*juce::jlimit(.1,20.,searchMs)*.001));int best=centre;double cost=1.e20;
-    for(int i=juce::jmax(1,centre-radius);i<=juce::jmin(count-2,centre+radius);++i){int reference=0;for(int ch=1;ch<sample.audio->getNumChannels();++ch)if(std::abs(sample.audio->getSample(ch,centre))>std::abs(sample.audio->getSample(reference,centre)))reference=ch;const float before=sample.audio->getSample(reference,i-1),after=sample.audio->getSample(reference,i);float peak=0;for(int ch=0;ch<sample.audio->getNumChannels();++ch)peak=juce::jmax(peak,std::abs(sample.audio->getSample(ch,i)));if(before*after<=0){const double score=std::abs(i-centre)+peak*.25; if(score<cost){cost=score;best=i;}}}
+    if(source==0)return position;
+    std::shared_ptr<const juce::AudioBuffer<float>> audio;
+    double rate=0;
+    {
+        const juce::SpinLock::ScopedTryLockType lock(sampleLock);
+        if(!lock.isLocked())return position;
+        const auto& sample=sampleForSource(source);audio=sample.audio;rate=sample.sampleRate;
+    }
+    const int count=audio->getNumSamples();if(count<3)return position;
+    const int centre=juce::jlimit(1,count-2,juce::roundToInt(position*(count-1))),radius=juce::jmax(1,int(rate*juce::jlimit(.1,20.,searchMs)*.001));int best=centre;double cost=1.e20;
+    int reference=0;
+    for(int ch=1;ch<audio->getNumChannels();++ch)if(std::abs(audio->getSample(ch,centre))>std::abs(audio->getSample(reference,centre)))reference=ch;
+    for(int i=juce::jmax(1,centre-radius);i<=juce::jmin(count-2,centre+radius);++i){const float before=audio->getSample(reference,i-1),after=audio->getSample(reference,i);float peak=0;for(int ch=0;ch<audio->getNumChannels();++ch)peak=juce::jmax(peak,std::abs(audio->getSample(ch,i)));if(before*after<=0){const double score=std::abs(i-centre)+peak*.25; if(score<cost){cost=score;best=i;}}}
     return cost<1.e20?float(best)/float(count-1):position;
 }
 std::array<float,2> SpaceInfinityProcessor::outputScopeLevels()const{

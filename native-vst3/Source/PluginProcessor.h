@@ -280,13 +280,20 @@ private:
     Sample choirAh, choirOoh, importedSample;
     std::array<Sample,16> extraSamples;
     std::array<Sample,factorySampleZones.size()> factorySamples;
-    struct MappedAsset {Sample sample;juce::MemoryBlock bytes;};
+    struct MappedAsset {Sample sample;std::shared_ptr<const juce::MemoryBlock> bytes;};
+    struct SampleArchive {
+        juce::MemoryBlock wave;
+        std::vector<std::shared_ptr<const juce::MemoryBlock>> mappedWaves;
+        std::vector<infinity::samplemap::Region> regions;
+    };
+    static std::shared_ptr<const SampleArchive> makeSampleArchive(juce::MemoryBlock,
+        const std::vector<MappedAsset>&,const std::vector<infinity::samplemap::Region>&);
     std::vector<MappedAsset> importedAssets;
     std::vector<infinity::samplemap::Region> importedRegions;
     juce::Result readSampleMap(const juce::File&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
     juce::Result readFactorySampleMap(const juce::String&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
     juce::Result restoreSampleMap(const juce::XmlElement&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
-    void saveSampleMap(juce::XmlElement&)const;
+    static void saveSampleMap(juce::XmlElement&,const SampleArchive&);
     struct Voice;
     void updateSampleVoice(Voice&);
     int factoryZoneForSource(int source,int note,float velocity)const;
@@ -297,7 +304,9 @@ private:
         return source==1?choirAh:source==2?choirOoh:source>=5&&source<21?extraSamples[size_t(source-5)]:importedSample;
     }
     static bool userSample(int source) noexcept {return source==3||source==4;}
-    juce::MemoryBlock importedBytes;
+    std::shared_ptr<const SampleArchive> sampleArchive;
+    // Project saves take only this lock. Audio never waits for serialization.
+    juce::CriticalSection mediaSnapshotLock;
     mutable juce::SpinLock sampleLock;
     unsigned sampleRevision = 0;
     struct Voice {

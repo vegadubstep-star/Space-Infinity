@@ -121,7 +121,13 @@ public:
     void drawComboBox(juce::Graphics& g,int width,int height,bool down,int,int,int,int,juce::ComboBox& box) override {
         spaceStackSkin->drawComboBox(g,width,height,down,0,0,0,0,box);
     }
-    juce::PopupMenu::Options getOptionsForComboBoxPopupMenu(juce::ComboBox& box,juce::Label& label) override {if(auto* host=popupHostFor(&box))host->dismissPopupsFor(&box);return juce::LookAndFeel_V4::getOptionsForComboBoxPopupMenu(box,label);}
+    juce::PopupMenu::Options getOptionsForComboBoxPopupMenu(juce::ComboBox& box,juce::Label& label) override {
+        auto* host=popupHostFor(&box);
+        if(host)host->dismissPopupsFor(&box);
+        auto options=juce::LookAndFeel_V4::getOptionsForComboBoxPopupMenu(box,label);
+        if(auto* owner=dynamic_cast<juce::Component*>(host))return options.withParentComponent(owner);
+        return options;
+    }
     juce::Font getComboBoxFont(juce::ComboBox& box) override {return instrument::digital(box.getWidth()<80?9.f:11.f);}
     void positionComboBoxText(juce::ComboBox& box,juce::Label& label) override {label.setBounds(6,1,juce::jmax(1,box.getWidth()-27),box.getHeight()-2);label.setFont(getComboBoxFont(box));}
     juce::Font getLabelFont(juce::Label& label) override {if(auto* box=dynamic_cast<juce::ComboBox*>(label.getParentComponent()))return getComboBoxFont(*box);return label.getFont().isBold()?instrument::heading(label.getFont().getHeight()):instrument::body(label.getFont().getHeight());}

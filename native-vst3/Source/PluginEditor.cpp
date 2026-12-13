@@ -284,6 +284,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     presets.beforeOpen=[this]{closePopup();};
     presets.onChange=[this]{const auto result=processor.loadBankPreset(presets.getSelectedId()-1);
         if(result.failed())juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Preset",result.getErrorMessage());
+        else if(keyboardFocusPolicy)keyboardFocusPolicy->restorePlaybackFocus();
         displayedPresetKey=processor.selectedPresetKey();};addAndMakeVisible(presets);
     const auto stepPreset=[this](int direction){
         closePopup();refreshPresetMenu();
@@ -296,6 +297,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         const auto result=processor.loadBankPreset(presets.getItemId(next)-1);
         refreshPresetMenu();
         if(result.failed())juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Preset",result.getErrorMessage());
+        else if(keyboardFocusPolicy)keyboardFocusPolicy->restorePlaybackFocus();
     };
     previousPreset.setName("Previous preset");
     nextPreset.setName("Next preset");
@@ -713,7 +715,6 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     // Text boxes are constructed before their sliders acquire this parent.
     // Refresh cached child artwork once the complete control tree is attached.
     sendLookAndFeelChange();
-    setWantsKeyboardFocus(false);
     keyboardFocusPolicy=std::make_unique<KeyboardFocusPolicy>(*this);
     startTimerHz(30);
 }
@@ -748,11 +749,18 @@ void SpaceInfinityEditor::dismissPopupsFor(juce::Component* keep){
     std::vector<juce::Component::SafePointer<juce::Component>> nestedHosts;const auto hosts=[&](auto&& self,juce::Component& c)->void{for(auto* child:c.getChildren()){if(dynamic_cast<PopupHost*>(child))nestedHosts.emplace_back(child);self(self,*child);}};hosts(hosts,*this);for(auto& c:nestedHosts)if(c)if(auto* host=dynamic_cast<PopupHost*>(c.getComponent()))host->dismissPopupsFor(keep);
     if(!keep||!(popupContent&&(keep==popupContent.get()||popupContent->isParentOf(keep)))){popup.reset();popupContent.reset();}
 }
-void SpaceInfinityEditor::closePopup(){dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();}
+void SpaceInfinityEditor::closePopup(){
+    const bool wasOpen=popup!=nullptr;
+    dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();
+    if(wasOpen&&keyboardFocusPolicy)keyboardFocusPolicy->restorePlaybackFocus();
+}
 void SpaceInfinityEditor::openPresetManager(){
     processor.presetBank().reload();if(processor.bundledPresetError.isNotEmpty())processor.ensureBundledPresets();refreshPresetMenu();
     const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
-    openPopup(std::make_unique<PresetPanel>(processor,[safe]{if(safe!=nullptr)safe->refreshPresetMenu();}),bankButton.getBounds());
+    openPopup(std::make_unique<PresetPanel>(processor,
+        [safe]{if(safe!=nullptr)safe->refreshPresetMenu();},
+        [safe]{if(safe!=nullptr&&safe->keyboardFocusPolicy)safe->keyboardFocusPolicy->restorePlaybackFocus();}),
+        bankButton.getBounds());
 }
 void SpaceInfinityEditor::refreshPresetMenu(){
     presets.clear(juce::dontSendNotification);

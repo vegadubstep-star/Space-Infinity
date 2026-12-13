@@ -658,10 +658,12 @@ juce::Result SpaceInfinityProcessor::importSample(const juce::File& file,bool cl
     const int importedRoot=next.embeddedRoot>=0?next.embeddedRoot:60;
     const double mappedRelease=mapped?regions.front().release:-1;
     if(cleanStart)loadPreset(0);
+    auto archive=makeSampleArchive(std::move(bytes),assets,regions);
     {
+        const juce::ScopedLock snapshotLock(mediaSnapshotLock);
         const juce::SpinLock::ScopedLockType lock(sampleLock);
         std::swap(importedSample,next);
-        std::swap(importedBytes,bytes);
+        sampleArchive.swap(archive);
         importedAssets.swap(assets);importedRegions.swap(regions);
         ++sampleRevision;
     }
@@ -2024,17 +2026,24 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
     bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
-void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();juce::StringArray order;for(int stage:presetFxOrder())order.add(juce::String(stage));t.setProperty("presetFxOrder",order.joinIntoString(","),nullptr);t.setProperty("presetFxPresence",presetFxPresence(),nullptr);t.setProperty("presetFxCollapsed",presetFxCollapsed.load(),nullptr);t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("expressionRevision",expressionRevision.load()?1:0,nullptr);t.setProperty("circuitVoicingRevision",circuitVoicing.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());{
-    const juce::SpinLock::ScopedLockType lock(sampleLock);
-    if(importedBytes.getSize()!=0)xml->setAttribute("sampleWav",importedBytes.toBase64Encoding());
-    saveSampleMap(*xml);
+void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();juce::StringArray order;for(int stage:presetFxOrder())order.add(juce::String(stage));t.setProperty("presetFxOrder",order.joinIntoString(","),nullptr);t.setProperty("presetFxPresence",presetFxPresence(),nullptr);t.setProperty("presetFxCollapsed",presetFxCollapsed.load(),nullptr);t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("expressionRevision",expressionRevision.load()?1:0,nullptr);t.setProperty("circuitVoicingRevision",circuitVoicing.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());
+    std::shared_ptr<const SampleArchive> archive;
+    std::shared_ptr<const infinity::Wavetable> table;
+    {
+        const juce::ScopedLock snapshotLock(mediaSnapshotLock);
+        archive=sampleArchive;table=wavetableForDisplay();
+    }
+    if(archive){
+        if(!archive->wave.isEmpty())xml->setAttribute("sampleWav",archive->wave.toBase64Encoding());
+        saveSampleMap(*xml,*archive);
+    }
     // User exports embed the actual recordings; only shipped thin states use a
     // built-in resource reference, so saved projects remain self-contained.
     xml->removeAttribute("factorySampleMap");
-    xml->setAttribute("tableFrames",wavetable.count);
-    xml->setAttribute("tableData",juce::MemoryBlock(wavetable.frames.data(),sizeof(wavetable.frames)).toBase64Encoding());
+    xml->setAttribute("tableFrames",table->count);
+    xml->setAttribute("tableData",juce::MemoryBlock(table->frames.data(),sizeof(table->frames)).toBase64Encoding());
 
-}{const juce::ScopedLock lock(impulseSourceLock);if(impulseBytes.getSize())xml->setAttribute("impulseWav",impulseBytes.toBase64Encoding());}juce::MemoryBlock suite;spaceStack->save(suite);if(suite.getSize())xml->setAttribute("spaceStackRack",suite.toBase64Encoding());copyXmlToBinary(*xml,m);}
+    {const juce::ScopedLock lock(impulseSourceLock);if(impulseBytes.getSize())xml->setAttribute("impulseWav",impulseBytes.toBase64Encoding());}juce::MemoryBlock suite;spaceStack->save(suite);if(suite.getSize())xml->setAttribute("spaceStackRack",suite.toBase64Encoding());copyXmlToBinary(*xml,m);}
 void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto xml=getXmlFromBinary(data,size);if(!xml||!xml->hasTagName(state.state.getType()))return;
     juce::MemoryBlock suite;const auto suiteText=xml->getStringAttribute("spaceStackRack");if(suiteText.length()<720*1024*1024&&suiteText.upToFirstOccurrenceOf(".",false,false).getLargeIntValue()<=512*1024*1024)suite.fromBase64Encoding(suiteText);xml->removeAttribute("spaceStackRack");
     for(const auto* id:{"echoShapeMode","echoLengthL","echoLengthR","echoLengthSyncL","echoLengthSyncR","echoLengthLink","echoSoftness","sampleSemitone","grainSemitone","noiseAttackType","noisePitch","lfoBendRange0","lfoBendRange1","lfoBendRange2"})if(!xml->getChildByAttribute("id",id)){auto* a=state.getParameter(id);auto* value=xml->createNewChildElement("PARAM");value->setAttribute("id",id);value->setAttribute("value",a->convertFrom0to1(a->getDefaultValue()));}
@@ -2073,10 +2082,12 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
     if(encodedIr.length()<6000000)ir.fromBase64Encoding(encodedIr);
     Sample decodedIr;if(ir.getSize()&&decodeSample(ir,decodedIr).failed())ir.reset();
     xml->removeAttribute("tableData");xml->removeAttribute("tableFrames");xml->removeAttribute("impulseWav");
+    auto archive=makeSampleArchive(std::move(bytes),assets,regions);
     {
+        const juce::ScopedLock snapshotLock(mediaSnapshotLock);
         const juce::SpinLock::ScopedLockType lock(sampleLock);
         std::swap(importedSample,next);
-        std::swap(importedBytes,bytes);
+        sampleArchive.swap(archive);
         importedAssets.swap(assets);importedRegions.swap(regions);
         wavetable=nextTable;
         wavetableQuality.swap(nextQuality);++tableRevision;
@@ -2212,7 +2223,9 @@ void SpaceInfinityProcessor::loadPreset(int index){
         if(resource.isNotEmpty()){int size=0;const auto* data=BinaryData::getNamedResource(resource.toRawUTF8(),size);if(data&&size>0){bytes=juce::MemoryBlock(data,size_t(size));decodeSample(bytes,imported);}}
     }
     std::vector<MappedAsset> oldAssets;std::vector<infinity::samplemap::Region> oldRegions;
-    {const juce::SpinLock::ScopedLockType lock(sampleLock);std::swap(importedSample,imported);std::swap(importedBytes,bytes);importedAssets.swap(oldAssets);importedRegions.swap(oldRegions);++sampleRevision;}
+    auto archive=makeSampleArchive(std::move(bytes),oldAssets,oldRegions);
+    {const juce::ScopedLock snapshotLock(mediaSnapshotLock);
+        const juce::SpinLock::ScopedLockType lock(sampleLock);std::swap(importedSample,imported);sampleArchive.swap(archive);importedAssets.swap(oldAssets);importedRegions.swap(oldRegions);++sampleRevision;}
     for(int step=0;step<16;++step){arpNoteGates[size_t(step)].store(0,std::memory_order_relaxed);state.state.removeProperty("arpStepGate"+juce::String(step),nullptr);}
     set("engineMode",retainedMode);resetGateShapes();state.state.setProperty("presetKey",library->keyForFactory(index),nullptr);resetVoicesRequested.store(true);
 }

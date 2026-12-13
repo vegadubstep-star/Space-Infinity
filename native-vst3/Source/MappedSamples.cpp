@@ -29,7 +29,9 @@ juce::Result SpaceInfinityProcessor::readFactorySampleMap(const juce::String& na
         if(found==files.end()){
             const int index=zip.getIndexOfFileName(region.sample);if(index<0)return juce::Result::fail("Factory guitar sample missing.");
             std::unique_ptr<juce::InputStream> stream(zip.createStreamForEntry(index));if(!stream)return juce::Result::fail("Cannot read factory guitar sample.");
-            MappedAsset asset;stream->readIntoMemoryBlock(asset.bytes);result=decodeSample(asset.bytes,asset.sample,true);if(result.failed())return result;
+            MappedAsset asset;auto bytes=std::make_shared<juce::MemoryBlock>();
+            stream->readIntoMemoryBlock(*bytes);result=decodeSample(*bytes,asset.sample,true);if(result.failed())return result;
+            asset.bytes=std::move(bytes);
             region.asset=int(assets.size());files[region.sample]=region.asset;assets.push_back(std::move(asset));
         }else region.asset=found->second;
         result=validateRegion(region,assets[size_t(region.asset)].sample.audio->getNumSamples());if(result.failed())return result;
@@ -54,19 +56,32 @@ juce::Result SpaceInfinityProcessor::readSampleMap(const juce::File& file,std::v
         if(found==paths.end()){
             if(assets.size()>=128||sampleFile.getSize()<=0||sampleFile.getSize()>16*1024*1024
                 ||(total+=size_t(sampleFile.getSize()))>mapByteLimit)return juce::Result::fail("SFZ instruments support up to 128 WAV files, 16 MB each and 64 MB total.");
-            MappedAsset asset;if(!sampleFile.loadFileAsData(asset.bytes))return juce::Result::fail("Cannot read SFZ sample: "+name);
-            result=decodeSample(asset.bytes,asset.sample,true);if(result.failed())return juce::Result::fail(name+": "+result.getErrorMessage());
+            MappedAsset asset;auto bytes=std::make_shared<juce::MemoryBlock>();
+            if(!sampleFile.loadFileAsData(*bytes))return juce::Result::fail("Cannot read SFZ sample: "+name);
+            result=decodeSample(*bytes,asset.sample,true);if(result.failed())return juce::Result::fail(name+": "+result.getErrorMessage());
+            asset.bytes=std::move(bytes);
             region.asset=int(assets.size());paths[canonical]=region.asset;assets.push_back(std::move(asset));
         }else region.asset=found->second;
         result=validateRegion(region,assets[size_t(region.asset)].sample.audio->getNumSamples());if(result.failed())return result;
     }
     return juce::Result::ok();
 }
-void SpaceInfinityProcessor::saveSampleMap(juce::XmlElement& xml)const {
-    if(importedRegions.empty())return;
+std::shared_ptr<const SpaceInfinityProcessor::SampleArchive> SpaceInfinityProcessor::makeSampleArchive(
+    juce::MemoryBlock bytes,const std::vector<MappedAsset>& assets,
+    const std::vector<infinity::samplemap::Region>& regions){
+    if(bytes.isEmpty()&&regions.empty())return {};
+    auto archive=std::make_shared<SampleArchive>();
+    archive->wave=std::move(bytes);
+    archive->regions=regions;
+    archive->mappedWaves.reserve(assets.size());
+    for(const auto& asset:assets)archive->mappedWaves.push_back(asset.bytes);
+    return archive;
+}
+void SpaceInfinityProcessor::saveSampleMap(juce::XmlElement& xml,const SampleArchive& archive) {
+    if(archive.regions.empty())return;
     auto* map=xml.createNewChildElement("SAMPLE_MAP");map->setAttribute("version",1);
-    for(const auto& asset:importedAssets)map->createNewChildElement("ASSET")->setAttribute("wav",asset.bytes.toBase64Encoding());
-    for(const auto& r:importedRegions){auto* row=map->createNewChildElement("REGION");
+    for(const auto& bytes:archive.mappedWaves)map->createNewChildElement("ASSET")->setAttribute("wav",bytes->toBase64Encoding());
+    for(const auto& r:archive.regions){auto* row=map->createNewChildElement("REGION");
         row->setAttribute("asset",r.asset);row->setAttribute("low",r.low);row->setAttribute("high",r.high);row->setAttribute("velLow",r.velLow);row->setAttribute("velHigh",r.velHigh);row->setAttribute("root",r.root);
         row->setAttribute("offset",r.offset);row->setAttribute("end",r.end);row->setAttribute("loopStart",r.loopStart);row->setAttribute("loopEnd",r.loopEnd);row->setAttribute("loop",r.loop);
         row->setAttribute("tune",r.tune);row->setAttribute("volume",r.volume);row->setAttribute("pan",r.pan);
@@ -76,10 +91,11 @@ juce::Result SpaceInfinityProcessor::restoreSampleMap(const juce::XmlElement& ma
     if(map.getIntAttribute("version")!=1)return juce::Result::fail("Unsupported sample map version.");
     size_t total=0;
     for(auto* row:map.getChildIterator())if(row->hasTagName("ASSET")){
-        MappedAsset asset;const auto encoded=row->getStringAttribute("wav");
-        if(assets.size()>=128||encoded.length()>23*1024*1024||!asset.bytes.fromBase64Encoding(encoded)
-            ||asset.bytes.getSize()>16*1024*1024||(total+=asset.bytes.getSize())>mapByteLimit)return juce::Result::fail("Invalid sample map audio.");
-        const auto result=decodeSample(asset.bytes,asset.sample,true);if(result.failed())return result;assets.push_back(std::move(asset));
+        MappedAsset asset;const auto encoded=row->getStringAttribute("wav");auto bytes=std::make_shared<juce::MemoryBlock>();
+        if(assets.size()>=128||encoded.length()>23*1024*1024||!bytes->fromBase64Encoding(encoded)
+            ||bytes->getSize()>16*1024*1024||(total+=bytes->getSize())>mapByteLimit)return juce::Result::fail("Invalid sample map audio.");
+        const auto result=decodeSample(*bytes,asset.sample,true);if(result.failed())return result;
+        asset.bytes=std::move(bytes);assets.push_back(std::move(asset));
     }
     for(auto* row:map.getChildIterator())if(row->hasTagName("REGION")){
         infinity::samplemap::Region r;r.asset=row->getIntAttribute("asset",-1);r.low=row->getIntAttribute("low");r.high=row->getIntAttribute("high",127);

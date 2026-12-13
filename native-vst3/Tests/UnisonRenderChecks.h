@@ -1,8 +1,79 @@
 #pragma once
 #include "../Source/PluginProcessor.h"
 #include <chrono>
+#include <future>
 #include <stdexcept>
+#include <thread>
 namespace unisonchecks {
+inline void checkSustainedSaves(SpaceInfinityProcessor& processor,const juce::File& directory) {
+    if(directory.createDirectory().failed())throw std::runtime_error("Cannot prepare sustained-note test.");
+    const auto file=directory.getChildFile("Long sample.wav");
+    {
+        auto stream=file.createOutputStream();
+        juce::WavAudioFormat format;
+        std::unique_ptr<juce::AudioFormatWriter> writer(
+            stream?format.createWriterFor(stream.get(),48000,1,24,{},0):nullptr);
+        if(!writer)throw std::runtime_error("Cannot create sustained-note WAV.");
+        stream.release();
+        const std::array<float,4096> silence{};
+        const float* channels[]{silence.data()};
+        for(int block=0;block<256;++block)
+            if(!writer->writeFromFloatArrays(channels,1,int(silence.size())))
+                throw std::runtime_error("Cannot write sustained-note WAV.");
+    }
+    if(processor.importSample(file,false).failed())throw std::runtime_error("Cannot import sustained-note WAV.");
+    const auto set=[&](const char* id,float value){
+        auto* parameter=processor.state.getParameter(id);
+        parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
+    };
+    set("source",0);set("wave",30);set("osc2Wave",31);set("osc1Unison",16);set("osc2Unison",16);
+    set("osc1Detune",.42f);set("osc2Detune",.34f);set("routeA",0);set("routeB",0);
+    set("levelMatch",0);set("wavetableScan",0);set("osc2WTPos",0);
+    constexpr int frames=49152;
+    const auto render=[&](bool varyingSize,bool concurrentSave){
+        processor.prepareToPlay(48000,512);
+        std::atomic<bool> started{false};
+        std::future<int> saves;
+        if(concurrentSave){
+            saves=std::async(std::launch::async,[&]{
+                started.store(true,std::memory_order_release);
+                int good=0;
+                for(int pass=0;pass<5;++pass){
+                    juce::MemoryBlock saved;
+                    processor.getStateInformation(saved);
+                    if(saved.getSize()>4000000)++good;
+                }
+                return good;
+            });
+            while(!started.load(std::memory_order_acquire))std::this_thread::yield();
+        }
+        std::vector<float> output;
+        output.reserve(frames*2);
+        const int sizes[]{64,257,128,511};
+        for(int position=0,block=0;position<frames;++block){
+            const int size=std::min(frames-position,varyingSize?sizes[block%4]:128);
+            juce::AudioBuffer<float> audio(2,size);
+            juce::MidiBuffer midi;
+            if(position==0)for(int note:{48,55,60,64})midi.addEvent(juce::MidiMessage::noteOn(1,note,.7f),0);
+            processor.processBlock(audio,midi);
+            for(int i=0;i<size;++i)for(int channel=0;channel<2;++channel)
+                output.push_back(audio.getSample(channel,i));
+            position+=size;
+        }
+        if(concurrentSave&&saves.get()!=5)throw std::runtime_error("Embedded sample was lost when saving.");
+        return output;
+    };
+    const auto reference=render(false,false);
+    for(const auto& output:{render(true,false),render(false,true)}){
+        float delta=0;
+        for(size_t i=0;i<reference.size();++i){
+            if(!std::isfinite(output[i]))throw std::runtime_error("Non-finite sustained note.");
+            delta=std::max(delta,std::abs(output[i]-reference[i]));
+        }
+        if(delta>2.e-5f)throw std::runtime_error("A buffer change or project save altered a held note.");
+    }
+    std::cout<<"Sustained custom wavetable chord stayed continuous across buffer sizes and five project saves.\n";
+}
 inline void checkLiveUnison(SpaceInfinityProcessor& processor) {
     const auto set=[&](const char* id,float value){
         auto* parameter=processor.state.getParameter(id);
@@ -78,6 +149,7 @@ inline int run(){try{
   std::cout<<"wave="<<wave<<" voices="<<count<<" original_seconds="<<seconds[0]<<" cached_seconds="<<seconds[1]<<" max_sample_delta="<<error<<std::endl;
  }
  checkLiveUnison(*p);
+ checkSustainedSaves(*p,folder);
  std::cout<<"Unison cache: 1/4/8/16 voices, two oscillators and four-note chords retain 4x quality; scanned/basic/physical/custom tables verified\n";return 0;
  }catch(const std::exception& e){std::cerr<<"Unison cache: "<<e.what()<<'\n';return 141;}}
 }

@@ -12,7 +12,8 @@ void SpaceInfinityProcessor::modifyTable(const std::function<bool(infinity::Wave
     if(!edit(next))return;
     auto quality=infinity::CustomTableQuality::build(next);
     auto display=std::make_shared<const infinity::Wavetable>(next);
-    {const juce::SpinLock::ScopedLockType lock(sampleLock);
+    {const juce::ScopedLock snapshotLock(mediaSnapshotLock);
+        const juce::SpinLock::ScopedLockType lock(sampleLock);
         if(revision!=tableRevision)return; // A newer load/edit owns the published bank.
         wavetable=next;wavetableQuality.swap(quality);++tableRevision;
         display=std::atomic_exchange(&displayWavetable,std::move(display));
@@ -64,7 +65,8 @@ juce::Result SpaceInfinityProcessor::importWavetable(const juce::File& file,int 
     }
     auto quality=infinity::CustomTableQuality::build(next);
     auto display=std::make_shared<const infinity::Wavetable>(next);
-    {const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;wavetableQuality.swap(quality);++tableRevision;
+    {const juce::ScopedLock snapshotLock(mediaSnapshotLock);
+        const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;wavetableQuality.swap(quality);++tableRevision;
         display=std::atomic_exchange(&displayWavetable,std::move(display));}
     auto* wave=state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));
     state.getParameter("cleanVCO")->setValueNotifyingHost(1); // New imports use the existing quality path.
