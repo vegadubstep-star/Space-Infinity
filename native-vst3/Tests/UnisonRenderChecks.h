@@ -3,6 +3,64 @@
 #include <chrono>
 #include <stdexcept>
 namespace unisonchecks {
+inline void checkLiveUnison(SpaceInfinityProcessor& processor) {
+    const auto set=[&](const char* id,float value){
+        auto* parameter=processor.state.getParameter(id);
+        if(!parameter)throw std::runtime_error(id);
+        parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
+    };
+    constexpr int blockSize=128,blocks=128;
+    for(int wave:{0,30}) {
+        std::array<std::vector<float>,2> outputs;
+        std::vector<double> callbackTimes;
+        for(int fast=0;fast<2;++fast){
+            set("wave",float(wave));set("osc2Wave",float(wave+1));
+            set("wavetableScan",wave==0?0.f:.37f);set("osc2WTPos",wave==0?0.f:.21f);
+            set("osc1Unison",7);set("osc2Unison",7);set("osc1Detune",.2f);set("osc2Detune",.2f);
+            set("osc1Width",.65f);set("osc2Width",.65f);
+            processor.useSharedUnisonReadsForTesting(fast!=0);
+            processor.prepareToPlay(48000,blockSize);
+            juce::AudioBuffer<float> audio(2,blockSize);
+            juce::MidiBuffer midi;
+            auto& output=outputs[size_t(fast)];
+            output.reserve(blocks*blockSize*2);
+            for(int block=0;block<blocks;++block){
+                midi.clear();
+                if(block==0)for(int note:{48,51,55,58,60,63,67,70})
+                    midi.addEvent(juce::MidiMessage::noteOn(1,note,.7f),0);
+                if(block==12||block==28||block==72||block==104){
+                    const float count=block==12?8.f:block==28?16.f:block==72?12.f:7.f;
+                    set("osc1Unison",count);set("osc2Unison",count);
+                }
+                if(block>=16){
+                    const float amount=float((block-16)%40)/39;
+                    set("osc1Detune",amount);set("osc2Detune",1-amount);
+                }
+                const auto start=std::chrono::steady_clock::now();
+                processor.processBlock(audio,midi);
+                if(fast&&block>=28&&block<72)
+                    callbackTimes.push_back(std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count());
+                for(int frame=0;frame<blockSize;++frame)for(int ch=0;ch<2;++ch){
+                    const float sample=audio.getSample(ch,frame);
+                    if(!std::isfinite(sample)||std::abs(sample)>1.f)
+                        throw std::runtime_error("invalid sample during live unison changes");
+                    output.push_back(sample);
+                }
+            }
+        }
+        float peak=0,delta=0;
+        for(size_t i=0;i<outputs[0].size();++i){
+            peak=std::max(peak,std::abs(outputs[1][i]));
+            delta=std::max(delta,std::abs(outputs[0][i]-outputs[1][i]));
+        }
+        if(peak<.001f||delta>8.e-6f)
+            throw std::runtime_error("live unison changes broke fast-path audio parity");
+        std::sort(callbackTimes.begin(),callbackTimes.end());
+        std::cout<<"Live unison "<<(wave==0?"saw":"custom table")
+                 <<": 8 held notes, 7 to 16 taps per oscillator, detune swept, max delta "<<delta
+                 <<", 16-tap p95 "<<callbackTimes[(callbackTimes.size()*95-1)/100]<<" ms\n";
+    }
+}
 inline int run(){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-Unison-CPU",{});
  struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
@@ -19,6 +77,7 @@ inline int run(){try{
   if(error>4e-6f||difference/std::max(1e-20,energy)>1e-8)throw std::runtime_error("shared unison bandwidth changes audible output");
   std::cout<<"wave="<<wave<<" voices="<<count<<" original_seconds="<<seconds[0]<<" cached_seconds="<<seconds[1]<<" max_sample_delta="<<error<<std::endl;
  }
+ checkLiveUnison(*p);
  std::cout<<"Unison cache: 1/4/8/16 voices, two oscillators and four-note chords retain 4x quality; scanned/basic/physical/custom tables verified\n";return 0;
  }catch(const std::exception& e){std::cerr<<"Unison cache: "<<e.what()<<'\n';return 141;}}
 }

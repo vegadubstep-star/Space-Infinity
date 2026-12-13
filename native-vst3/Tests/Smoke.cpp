@@ -98,6 +98,24 @@ int renderHardwarePreview()
     auto editor=std::unique_ptr<juce::AudioProcessorEditor>(synth->createEditor());
     const auto folder=juce::File::getCurrentWorkingDirectory().getChildFile("audition");
     if(folder.createDirectory().failed())return 101;
+    editor->setSize(640,434);
+    for(int oscillator:{1,2}){
+        auto* options=dynamic_cast<juce::TextButton*>(sectionpreviews::named(
+            *editor,"Oscillator "+juce::String(oscillator)+" unison options"));
+        if(!options||!options->isVisible())return 120;
+        options->onClick();
+        auto* panel=sectionpreviews::named(*editor,"Oscillator "+juce::String(oscillator)+" unison settings");
+        auto* view=panel?panel->findParentComponentOfClass<juce::Viewport>():nullptr;
+        auto* callout=panel?panel->findParentComponentOfClass<juce::CallOutBox>():nullptr;
+        if(!view||!callout||!editor->getLocalBounds().contains(callout->getBounds())
+            ||view->getViewArea().getWidth()<panel->getWidth()
+            ||view->getViewArea().getHeight()<panel->getHeight())return 121;
+        for(auto* control:panel->getChildren())
+            if(!panel->getLocalBounds().contains(control->getBounds()))return 122;
+        auto* infinityEditor=dynamic_cast<SpaceInfinityEditor*>(editor.get());
+        if(!infinityEditor)return 123;
+        infinityEditor->dismissPopupsFor(nullptr);
+    }
     for(const auto* page:{"MAIN","FX","GATE","ARP"}){
         juce::TextButton* tab=nullptr;
         for(auto* child:editor->getChildren())

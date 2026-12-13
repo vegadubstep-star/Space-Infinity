@@ -22,4 +22,77 @@ struct UnisonSettings {
     }
     float weight(int voice,int count)const {if(count<=2)return 1;const bool centre=std::abs(2*voice-(count-1))<=1;return centre?(blend<=.75f?1:(1-blend)/.25f):(blend<.75f?blend/.75f:1);}
 };
+
+// Pitch ratios are shared by all held notes. Ramp them once at the internal
+// sample rate, and retain their exact values at rest.
+struct UnisonRateRamp {
+    using Rates = std::array<double, 128>;
+    Rates rates{}, logarithms{};
+    void reset() noexcept { topology = -1; }
+
+    void prepare(const Rates& next, int count, int newTopology, int samples) {
+        if (topology != newTopology) {
+            topology = newTopology;
+            remaining = 0;
+            target = rates = next;
+            for (int tap = 0; tap < count; ++tap)
+                logarithms[tap] = targetLogs[tap] = std::log2(next[tap]);
+            return;
+        }
+        if (std::equal(next.begin(), next.begin() + count, target.begin())) return;
+
+        remaining = samples;
+        for (int tap = 0; tap < count; ++tap) {
+            target[tap] = next[tap];
+            targetLogs[tap] = std::log2(next[tap]);
+            rateStep[tap] = (target[tap] - rates[tap]) / samples;
+            logStep[tap] = (targetLogs[tap] - logarithms[tap]) / samples;
+        }
+    }
+
+    void advance(int count) {
+        if (remaining == 0) return;
+        if (--remaining == 0) {
+            rates = target;
+            logarithms = targetLogs;
+            return;
+        }
+        for (int tap = 0; tap < count; ++tap) {
+            rates[tap] += rateStep[tap];
+            logarithms[tap] += logStep[tap];
+        }
+    }
+
+private:
+    Rates target{}, targetLogs{}, rateStep{}, logStep{};
+    int topology = -1, remaining = 0;
+};
+
+struct UnisonTopologyFade {
+    void apply(int next, float beforeMid, float beforeSide, float& mid, float& side,
+               int length, float inverseLength) {
+        const float currentMid = mid - beforeMid, currentSide = side - beforeSide;
+        if (next != topology) {
+            if (topology >= 0) {
+                offsetMid = previousMid - currentMid;
+                offsetSide = previousSide - currentSide;
+                remaining = length;
+            }
+            topology = next;
+        }
+        if (remaining > 0) {
+            const float position = float(remaining) * inverseLength;
+            const float gain = remaining == length ? 1.f : position * position;
+            mid += offsetMid * gain;
+            side += offsetSide * gain;
+            --remaining;
+        }
+        previousMid = mid - beforeMid;
+        previousSide = side - beforeSide;
+    }
+
+private:
+    int topology = -1, remaining = 0;
+    float previousMid = 0, previousSide = 0, offsetMid = 0, offsetSide = 0;
+};
 }

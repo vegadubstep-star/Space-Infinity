@@ -19,10 +19,12 @@ public:
         title.setText(body->getName().isNotEmpty()?body->getName():"CONTROLS",juce::dontSendNotification);
         title.setFont(instrumentfonts::font(12,.065f,true));title.setColour(juce::Label::textColourId,juce::Colour(0xffe8edf1));addAndMakeVisible(title);addAndMakeVisible(close);close.setName("Close control panel");close.onClick=std::move(dismiss);
         addAndMakeVisible(view);view.setViewedComponent(body.get(),false);view.setScrollBarsShown(true,true);view.setScrollBarThickness(10);
-        // Account for the full header/margins and a possible vertical bar.
-        // A four-pixel height deficit previously forced both scrollbars even
-        // when the content otherwise fitted inside the host window.
-        setSize(juce::jmin(body->getWidth()+28,juce::jmax(240,maxWidth)),juce::jmin(body->getHeight()+50,juce::jmax(180,maxHeight)));
+        fitWithin(maxWidth,maxHeight);
+    }
+    void fitWithin(int maxWidth,int maxHeight){
+        // Leave room for the header, padding and a possible scrollbar.
+        setSize(juce::jmin(body->getWidth()+28,juce::jmax(240,maxWidth)),
+                juce::jmin(body->getHeight()+50,juce::jmax(180,maxHeight)));
     }
     ~PopupSurface()override{view.setViewedComponent(nullptr,false);}
     void resized()override{auto area=getLocalBounds().reduced(8);auto heading=area.removeFromTop(28);close.setBounds(heading.removeFromRight(68));title.setBounds(heading);area.removeFromTop(6);view.setBounds(area);}

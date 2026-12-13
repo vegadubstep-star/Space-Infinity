@@ -735,8 +735,9 @@ SpaceInfinityEditor::~SpaceInfinityEditor(){
 void SpaceInfinityEditor::openPopup(std::unique_ptr<juce::Component> content,juce::Rectangle<int> target,bool physical){
     closePopup();
     const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
+    popupAnchor=physical?target.toFloat().transformedBy(interfaceTransform().inverted()):target.toFloat();
     popupContent=std::make_unique<PopupSurface>(std::move(content),getWidth()-64,getHeight()-64,[safe]{if(safe)safe->closePopup();});
-    popup=std::make_unique<juce::CallOutBox>(*popupContent,physical?target:target.toFloat().transformedBy(interfaceTransform()).toNearestInt(),this);
+    popup=std::make_unique<juce::CallOutBox>(*popupContent,popupAnchor.transformedBy(interfaceTransform()).toNearestInt(),this);
     popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);
     refreshModulationIndicators();
 }
@@ -763,12 +764,13 @@ void SpaceInfinityEditor::refreshPresetMenu(){
     if(index>=0)presets.setSelectedId(index+1,juce::dontSendNotification);else if(processor.state.state.getProperty("presetDisplayName").toString().isNotEmpty())presets.setText(processor.state.state.getProperty("presetDisplayName").toString(),juce::dontSendNotification);
 }
 void SpaceInfinityEditor::updateSourceControls(){
-    const bool mapped=processor.importedSampleRegions()>0;
+    const bool sampled=processor.state.getRawParameterValue("source")->load()>.5f;
+    const bool mapped=sampled&&processor.importedSampleRegions()>0;
     source.changeItemText(4,mapped?"Mapped instrument":"Imported WAV");source.changeItemText(5,mapped?"Granular instrument":"Granular WAV");
     sampleAssistButton.setVisible(!fxPage&&processor.state.getRawParameterValue("source")->load()>0);
     for(auto* c:std::array<juce::Component*,5>{&noiseHeader,&noiseLevelLabel,&noiseType,&noiseMode,&noiseLevel}){c->setVisible(!fxPage&&inlineFilterSources);if(!fxPage&&inlineFilterSources)c->toFront(false);}
     noiseOpen.setVisible(!fxPage);subOpen.setVisible(!fxPage&&!inlineFilterSources);
-    const bool sampled=processor.state.getRawParameterValue("source")->load()>.5f,layer=sampled&&processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f;
+    const bool layer=sampled&&processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f;
     knobs[5].setEnabled(!sampled);labels[5].setEnabled(!sampled);
     knobs[5].setTooltip(sampled?"Sample and Oscillator B use their independent gain controls.":"Balance oscillator A against oscillator B.");
     for(auto* control:std::array<juce::Component*,3>{&noiseLevel,&noiseType,&noiseMode})control->setEnabled(!sampled||layer);noiseOpen.setEnabled(!sampled||layer);
@@ -1166,6 +1168,8 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
         const int waveA=int(parameter("wave"));
         const int waveBChoice=int(parameter("osc2Wave"));
         const int waves[]{waveA,waveBChoice==0?waveA:waveBChoice-1};
+        const bool cleanVco=parameter("cleanVCO")>.5f;
+        const auto table=(waves[0]==30||waves[1]==30)?processor.wavetableForDisplay():nullptr;
         const int modes[]{int(parameter("osc1Warp")),int(parameter("osc2Warp"))};
         const float amounts[]{parameter("osc1WarpAmount"),parameter("osc2WarpAmount")};
         const double tune[]{std::exp2(parameter("osc1Octave")+parameter("osc1Semitone")/12.0+parameter("osc1Tune")/1200.0),
@@ -1176,19 +1180,31 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
             const auto bounds=layout.oscillators[oscillator];
             const auto screen=juce::Rectangle<int>(bounds.getX()+13,bounds.getY()+36,bounds.getWidth()-26,64+bounds.getHeight()-280);
             HardwareTheme::display(g,screen.toFloat());const bool active=parameter(oscillator==0?"osc1Enabled":"osc2Enabled")>.5f;
+            const bool custom=waves[oscillator]==30;
+            const int frames=custom?table->count:17;
             const auto drawFrame=[&](float scan,bool selected){
-                const float depth=scan*22;const int frames=waves[oscillator]==30?processor.tableFrameCount():17;const float frame=scan*juce::jmax(0,frames-1);const auto tableA=processor.tableFrame(int(frame)),tableB=processor.tableFrame(int(frame)+1);
-                const auto preview=[&](double phase){if(waves[oscillator]!=30)return SpaceInfinityProcessor::oscillatorFrameSample(phase,waves[oscillator],scan,0,parameter("cleanVCO")>.5f);phase-=std::floor(phase);const double x=phase*infinity::Wavetable::points;const int i=int(x)%infinity::Wavetable::points,j=(i+1)%infinity::Wavetable::points;const auto read=[&](const auto& table){return table[size_t(i)]+float(x-i)*(table[size_t(j)]-table[size_t(i)]);};return read(tableA)+(read(tableB)-read(tableA))*(frame-std::floor(frame));};
-                juce::Path path;for(int point=0;point<=192;++point){double phase=double(point)/192;const int mode=modes[oscillator];const float amount=amounts[oscillator];const float mod=mode==4?std::sin(float(phase*.5/tune[oscillator])*juce::MathConstants<float>::twoPi):SpaceInfinityProcessor::oscillatorFrameSample(phase*tune[1-oscillator]/tune[oscillator],waves[1-oscillator]==30?2:waves[1-oscillator],scans[1-oscillator],0,parameter("cleanVCO")>.5f);
-                    if(mode==1||mode==4)phase+=mod*amount*1.5;else if(mode==2){const double x=phase-std::floor(phase);phase=parameter("cleanVCO")>.5f?(x<.5?x*(1+amount):.5*(1+amount)+(x-.5)*(1-amount)):x+((1-std::abs(x*2-1))-x)*amount;}else if(mode==3){const double x=phase-std::floor(phase),split=.5+.45*amount;phase=x<split?.5*x/split:.5+.5*(x-split)/(1-split);}
-                    const float x=screen.getX()+5+depth+float(point)/192*(screen.getWidth()-34);const float y=screen.getCentreY()+15-depth-preview(phase)*18;if(point==0)path.startNewSubPath(x,y);else path.lineTo(x,y);}
+                const float depth=scan*22;
+                const auto preview=[&](double phase){
+                    return custom?table->sample(phase,scan):SpaceInfinityProcessor::oscillatorFrameSample(phase,waves[oscillator],scan,0,cleanVco);
+                };
+                const int mode=modes[oscillator];const float amount=amounts[oscillator];
+                const int points=selected?192:96;
+                juce::Path path;
+                for(int point=0;point<=points;++point){
+                    double phase=double(point)/points;
+                    if(mode==1)phase+=amount*1.5*SpaceInfinityProcessor::oscillatorFrameSample(
+                        phase*tune[1-oscillator]/tune[oscillator],waves[1-oscillator]==30?2:waves[1-oscillator],scans[1-oscillator],0,cleanVco);
+                    else if(mode==4)phase+=amount*1.5*std::sin(float(phase*.5/tune[oscillator])*juce::MathConstants<float>::twoPi);
+                    else if(mode==2){const double x=phase-std::floor(phase);phase=cleanVco?(x<.5?x*(1+amount):.5*(1+amount)+(x-.5)*(1-amount)):x+((1-std::abs(x*2-1))-x)*amount;}
+                    else if(mode==3){const double x=phase-std::floor(phase),split=.5+.45*amount;phase=x<split?.5*x/split:.5+.5*(x-split)/(1-split);}
+                    const float x=screen.getX()+5+depth+float(point)/points*(screen.getWidth()-34);const float y=screen.getCentreY()+15-depth-preview(phase)*18;if(point==0)path.startNewSubPath(x,y);else path.lineTo(x,y);}
                 if(selected){auto wash=path;wash.lineTo(screen.getRight()-7,screen.getBottom()-3);wash.lineTo(screen.getX()+5+depth,screen.getBottom()-3);wash.closeSubPath();g.setGradientFill(juce::ColourGradient(HardwareTheme::activeLight().withAlpha(.12f),0,float(screen.getY()),juce::Colours::transparentBlack,0,float(screen.getBottom()),false));g.fillPath(wash);g.setColour(juce::Colour(0x3876ceff));g.strokePath(path,juce::PathStrokeType(4.f));}g.setColour(juce::Colour(selected?0xff76ceff:0xff4e8caf).withAlpha(active?(selected?1.0f:.26f):.15f));g.strokePath(path,juce::PathStrokeType(selected?1.8f:.8f));
             };
-            for(int layer=8;layer>=0;--layer)drawFrame(float(layer)/8,false);drawFrame(scans[oscillator],true);
-            g.setColour(juce::Colour(0xff9ca9b8));g.setFont(instrument::body(9));const int frames=waves[oscillator]==30?processor.tableFrameCount():17;g.drawText("FRAME "+juce::String(1+scans[oscillator]*juce::jmax(0,frames-1),1)+" / "+juce::String(frames),screen.reduced(4).removeFromBottom(12),juce::Justification::centredLeft);
+            for(int layer=4;layer>=0;--layer)drawFrame(float(layer)/4,false);drawFrame(scans[oscillator],true);
+            g.setColour(juce::Colour(0xff9ca9b8));g.setFont(instrument::body(9));g.drawText("FRAME "+juce::String(1+scans[oscillator]*juce::jmax(0,frames-1),1)+" / "+juce::String(frames),screen.reduced(4).removeFromBottom(12),juce::Justification::centredLeft);
             const auto label=[&g](const juce::Component& control,const char* text){
-                g.setColour(juce::Colour(0xffaab8c3));g.setFont(instrument::body(9));
-                g.drawText(text,control.getBounds().translated(0,-15).withHeight(13),juce::Justification::centred);
+                g.setColour(juce::Colour(0xffaab8c3));g.setFont(instrument::body(11));
+                g.drawFittedText(text,control.getBounds().translated(0,-15).withHeight(13),juce::Justification::centred,1);
             };
             label(oscillatorSliders[size_t(oscillator*2)],"FINE");
             label(oscillatorSliders[size_t(oscillator*2+1)],"WIDTH");
@@ -1318,7 +1334,7 @@ void SpaceInfinityEditor::resized(){
     undoButton.setBounds(w-98,52,42,23);
     redoButton.setBounds(w-52,52,42,23);
     mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);arpTab.setBounds(217,86,50,25);extendedButton.setBounds(272,86,78,25);
-    octaveControls[0].setBounds(w-614,89,52,22);pitchWheel.setBounds(34,h-61,56,52);pitchSettings.setBounds(36,h-72,144,13);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
+    octaveControls[0].setBounds(w-614,89,52,22);pitchWheel.setBounds(34,h-56,56,47);pitchSettings.setBounds(34,h-75,144,16);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
     if(gatePage)gatePage->setBounds(28,150,w-56,h-212);if(arpPanel)arpPanel->setBounds(28,150,w-56,h-212);
     for(int i=0;i<3;++i)pageLfoSources[size_t(i)].setBounds(210+i*60,h-53,57,28);
     if(studioRack)studioRack->setBounds(28,150,w-56,h-212);
@@ -1338,14 +1354,17 @@ void SpaceInfinityEditor::resized(){
         selector.setBounds(region.getX()+28,region.getY()+96+extra,region.getWidth()-144,23);
         previousWave[size_t(i)].setBounds(region.getX(),region.getY()+96+extra,25,23);
         nextWave[size_t(i)].setBounds(region.getRight()-113,region.getY()+96+extra,25,23);
-        auto controls=juce::Rectangle<int>(region.getX()+7,region.getY()+137+extra,region.getWidth()-14,52);
-        const int controlWidth=controls.getWidth()/4;oscillatorSliders[size_t(i*2)].setBounds(controls.removeFromLeft(controlWidth).reduced(1,0));oscillatorPans[size_t(i)].setBounds(controls.removeFromLeft(controlWidth).reduced(1,0));oscillatorSliders[size_t(i*2+1)].setBounds(controls.removeFromLeft(controlWidth).reduced(1,0));unisonSliders[size_t(i)].setBounds(controls.reduced(1,0));
-        auto bottom=juce::Rectangle<int>(region.getX()+2,region.getBottom()-57,region.getWidth()-4,56);const int cell=bottom.getWidth()/4;unisonTone[size_t(i*2)].setBounds(bottom.removeFromLeft(cell).reduced(1,0));unisonTone[size_t(i*2+1)].setBounds(bottom.removeFromLeft(cell).reduced(1,0));wtPositions[size_t(i)].setBounds(bottom.removeFromLeft(cell).reduced(1,0));oscillatorGains[size_t(i)].setBounds(bottom.reduced(1,0));
+        const auto placeRow=[](juce::Rectangle<int> row,std::array<juce::Slider*,4> controls){
+            for(size_t column=0;column<controls.size();++column)
+                controls[column]->setBounds(row.removeFromLeft(row.getWidth()/int(controls.size()-column)).reduced(2,0));
+        };
+        const auto row=region.reduced(4,0).withHeight(53);
+        placeRow(row.withY(region.getY()+137+extra),
+                 {&oscillatorSliders[size_t(i*2)],&oscillatorPans[size_t(i)],&oscillatorSliders[size_t(i*2+1)],&unisonSliders[size_t(i)]});
+        placeRow(row.withY(region.getBottom()-55),
+                 {&unisonTone[size_t(i*2)],&unisonTone[size_t(i*2+1)],&wtPositions[size_t(i)],&oscillatorGains[size_t(i)]});
     }
-    const auto characterBounds=layout.oscillators[1];
-    analogueLabel.setBounds(characterBounds.getRight()-96,characterBounds.getBottom()-80,90,15);
     analogueLabel.setText("CHARACTER",juce::dontSendNotification);
-    analogueCharacter.setBounds(characterBounds.getRight()-92,characterBounds.getBottom()-64,79,62);
     const auto oscBottom=layout.oscillators[0];
     labels[4].setBounds(oscBottom.getRight()-96,oscBottom.getBottom()-80,90,15);
     labels[4].setText("GLOBAL DETUNE",juce::dontSendNotification);
@@ -1497,6 +1516,10 @@ void SpaceInfinityEditor::resized(){
     sampleAssistButton.setBounds(layout.oscillators[0].getX()+8,layout.oscillators[0].getY()+8,54,20);sampleAssistButton.setVisible(!fxPage&&processor.state.getRawParameterValue("source")->load()>0);
     refreshModulationIndicators();
     for(auto* child:getChildren())if(!dynamic_cast<juce::CallOutBox*>(child)&&!dynamic_cast<juce::ResizableCornerComponent*>(child)&&!dynamic_cast<juce::ResizableBorderComponent*>(child))child->setTransform(interfaceTransform());
+    if(popup&&popupContent){
+        popupContent->fitWithin(getWidth()-64,getHeight()-64);
+        popup->updatePosition(popupAnchor.transformedBy(interfaceTransform()).toNearestInt(),getLocalBounds());
+    }
 }
 juce::AudioProcessorEditor* SpaceInfinityProcessor::createEditor(){return new SpaceInfinityEditor(*this);}
 

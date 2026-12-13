@@ -2,18 +2,20 @@
 #include "CustomTableQuality.h"
 #include <cstring>
 std::array<float,infinity::Wavetable::points> SpaceInfinityProcessor::tableFrame(int index){
-    const juce::SpinLock::ScopedLockType lock(sampleLock);
-    return wavetable.frames[size_t(juce::jlimit(0,wavetable.count-1,index))];
+    const auto table=wavetableForDisplay();
+    return table->frames[size_t(juce::jlimit(0,table->count-1,index))];
 }
-int SpaceInfinityProcessor::tableFrameCount(){const juce::SpinLock::ScopedLockType lock(sampleLock);return wavetable.count;}
+int SpaceInfinityProcessor::tableFrameCount(){return wavetableForDisplay()->count;}
 void SpaceInfinityProcessor::modifyTable(const std::function<bool(infinity::Wavetable&)>& edit){
     uint64_t revision=0;
     auto next=[&]{const juce::SpinLock::ScopedLockType lock(sampleLock);revision=tableRevision;return wavetable;}();
     if(!edit(next))return;
     auto quality=infinity::CustomTableQuality::build(next);
+    auto display=std::make_shared<const infinity::Wavetable>(next);
     {const juce::SpinLock::ScopedLockType lock(sampleLock);
         if(revision!=tableRevision)return; // A newer load/edit owns the published bank.
         wavetable=next;wavetableQuality.swap(quality);++tableRevision;
+        display=std::atomic_exchange(&displayWavetable,std::move(display));
     } // Old quality storage is released here, outside the audio-visible lock.
 }
 void SpaceInfinityProcessor::editTableFrame(int index,const std::array<float,infinity::Wavetable::points>& frame){
@@ -61,15 +63,17 @@ juce::Result SpaceInfinityProcessor::importWavetable(const juce::File& file,int 
         else if(peak>0)for(auto& v:table)v/=peak;
     }
     auto quality=infinity::CustomTableQuality::build(next);
-    {const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;wavetableQuality.swap(quality);++tableRevision;}
+    auto display=std::make_shared<const infinity::Wavetable>(next);
+    {const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;wavetableQuality.swap(quality);++tableRevision;
+        display=std::atomic_exchange(&displayWavetable,std::move(display));}
     auto* wave=state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));
     state.getParameter("cleanVCO")->setValueNotifyingHost(1); // New imports use the existing quality path.
     state.getParameter("source")->setValueNotifyingHost(0);return juce::Result::ok();
 }
 juce::Result SpaceInfinityProcessor::exportWavetable(const juce::File& file){
-    infinity::Wavetable snapshot;{const juce::SpinLock::ScopedLockType lock(sampleLock);snapshot=wavetable;}
-    juce::AudioBuffer<float> audio(1,snapshot.count*infinity::Wavetable::points);
-    for(int frame=0;frame<snapshot.count;++frame)audio.copyFrom(0,frame*infinity::Wavetable::points,snapshot.frames[size_t(frame)].data(),infinity::Wavetable::points);
+    const auto snapshot=wavetableForDisplay();
+    juce::AudioBuffer<float> audio(1,snapshot->count*infinity::Wavetable::points);
+    for(int frame=0;frame<snapshot->count;++frame)audio.copyFrom(0,frame*infinity::Wavetable::points,snapshot->frames[size_t(frame)].data(),infinity::Wavetable::points);
     juce::TemporaryFile temporary(file);auto stream=temporary.getFile().createOutputStream();
     if(!stream)return juce::Result::fail("Cannot create WAV.");
     juce::WavAudioFormat format;std::unique_ptr<juce::AudioFormatWriter> writer(format.createWriterFor(stream.get(),44100,1,24,{},0));

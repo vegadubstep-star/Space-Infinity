@@ -134,6 +134,9 @@ public:
     juce::Result exportWavetable(const juce::File&);
     std::array<float,infinity::Wavetable::points> tableFrame(int index);
     int tableFrameCount();
+    std::shared_ptr<const infinity::Wavetable> wavetableForDisplay() const {
+        return std::atomic_load(&displayWavetable);
+    }
     void editTableFrame(int index,const std::array<float,infinity::Wavetable::points>&);
     void addTableFrame(int copyFrom);
     void removeTableFrame(int index);
@@ -224,6 +227,7 @@ private:
     int maximumHostBlock=512;
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);
     infinity::Wavetable wavetable;
+    std::shared_ptr<const infinity::Wavetable> displayWavetable;
     std::shared_ptr<const infinity::CustomTableQuality> wavetableQuality;
     uint64_t tableRevision=0;
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
@@ -330,6 +334,8 @@ private:
         int pressureFade=0,pressureLength=1;
         AnalogueColour colour,voltageColour;double filterSideState[2]{},filterSideCascade[2]{};
         std::array<double,127> extraPhase1{}, extraPhase2{};
+        std::array<infinity::UnisonTopologyFade,2> unisonFades{};
+        int idlePhaseSamples=0;
         double filterState[2]{}, filterCascade[2]{};
         unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
     std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
@@ -337,6 +343,9 @@ private:
     std::atomic<float> displayedFilterCutoff{8000},displayedFilterResonance{.12f},displayedFilterVowel{0},displayedFilterMorph{0};
     std::array<juce::SmoothedValue<float>,10> liveGains;
     std::array<juce::SmoothedValue<float>,2> tableScanSmoothing;bool tableScanPrimed=false;
+    std::array<infinity::UnisonRateRamp,2> unisonRateRamps;
+    juce::SmoothedValue<float> globalDetuneSmoothing;
+    bool detunePrimed=false;
     std::array<juce::SmoothedValue<float>,10> analogueDetails;
     std::array<juce::SmoothedValue<float>,4> sourcePans;AnalogueDrift boardDrift;
     std::atomic<bool> resetVoicesRequested{false};

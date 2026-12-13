@@ -91,8 +91,9 @@ private:
     juce::Image infinityLogo,logoShadow,logoLight,orbitalBrand;
     // Popups borrow the processor and look-and-feel, so their lifetime must
     // end before the editor and processor that they refer to are destroyed.
-    std::unique_ptr<juce::Component> popupContent;
+    std::unique_ptr<PopupSurface> popupContent;
     std::unique_ptr<juce::CallOutBox> popup;
+    juce::Rectangle<float> popupAnchor;
     void openPopup(std::unique_ptr<juce::Component>,juce::Rectangle<int>,bool physical=false);
     void closePopup();
     void refreshPresetMenu();
