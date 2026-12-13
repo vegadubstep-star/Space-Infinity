@@ -9,9 +9,59 @@ bool screenshot(juce::Component& c,const juce::String& name){
     const auto folder=juce::File::getCurrentWorkingDirectory().getChildFile("audition");folder.createDirectory();const auto file=folder.getChildFile(name+".png");file.deleteFile();auto stream=file.createOutputStream();return stream&&juce::PNGImageFormat{}.writeImageToStream(c.createComponentSnapshot(c.getLocalBounds()),*stream);
 }
 juce::Component* named(juce::Component& c,const juce::String& name){if(c.getName()==name)return &c;for(auto* child:c.getChildren())if(auto* found=named(*child,name))return found;return nullptr;}
+void checkEqStageRecall(){
+    constexpr int blockSize=128;
+    const auto directory=juce::File::getSpecialLocation(juce::File::tempDirectory)
+        .getNonexistentChildFile("InfinityEqStageRecall",{});
+    struct Cleanup {
+        juce::File directory;
+        ~Cleanup(){directory.deleteRecursively();}
+    } cleanup{directory};
+    for(double rate:{44100.0,48000.0,96000.0}){
+        for(bool changeMode:{false,true}){
+            auto synth=std::make_unique<SpaceInfinityProcessor>(directory);
+            synth->loadPreset(0);
+            const auto set=[&](const juce::String& id,float value){
+                auto* parameter=synth->state.getParameter(id);
+                require(parameter!=nullptr,"Missing EQ regression parameter");
+                parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
+            };
+            for(const char* id:{"compEnabled","delayEnabled","chorusEnabled","reverbEnabled",
+                "convolverEnabled","gateEnabled","pumpEnabled","distEnabled","flangerEnabled",
+                "phaserEnabled","noiseLevel","subEnabled","soundLife","release"})set(id,0);
+            set("eqEnabled",1);
+            set("eqMode0",3);
+            set("eqSlope0",3);
+            set(SpaceInfinityProcessor::eqId(0,"Frequency"),180);
+            set(SpaceInfinityProcessor::eqId(0,"Q"),1);
+            synth->prepareToPlay(rate,blockSize);
+            juce::AudioBuffer<float> audio(2,blockSize);
+            juce::MidiBuffer midi;
+            const auto render=[&]{
+                synth->processBlock(audio,midi);
+                midi.clear();
+                return std::max(audio.getMagnitude(0,0,blockSize),audio.getMagnitude(1,0,blockSize));
+            };
+            midi.addEvent(juce::MidiMessage::noteOn(1,36,.8f),0);
+            float activePeak=0;
+            for(int block=0;block<64;++block)activePeak=std::max(activePeak,render());
+            require(activePeak>.001f,"EQ stage recall needs a sounding input");
+
+            set(changeMode?"eqMode0":"eqSlope0",changeMode?5.f:0.f);
+            midi.addEvent(juce::MidiMessage::noteOff(1,36),0);
+            for(int block=0;block<256;++block)render();
+            require(render()<1.e-6f,"EQ stage recall needs a silent input");
+
+            set(changeMode?"eqMode0":"eqSlope0",3);
+            for(int block=0;block<4;++block)
+                require(render()<1.e-6f,"Reactivated EQ stages replayed energy from a previous note");
+        }
+    }
+}
 }
 int runStudioSmoke(){
  try{
+    checkEqStageRecall();
     // Dynamics: loud signals reduce, quiet signals lift, channels remain linked.
     auto compressor=std::make_unique<studio::Compressor>();compressor->prepare(48000);studio::Compressor::Settings c;c.mode=1;c.threshold=-24;c.ratio=4;c.attack=.1f;c.release=30;
     compressor->configure(c,256);float loud=0;

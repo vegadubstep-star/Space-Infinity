@@ -1867,6 +1867,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             auto& cache=eqCoefficientCache[band];
             if(cache.sampleRate!=sr || cache.frequency!=frequency || cache.q!=q
                 || cache.gain!=gain || cache.mode!=mode || cache.stages!=stages){
+                // Retired stages must not resume from a previous note or tail.
+                for(int stage=stages;stage<cache.stages;++stage){
+                    eqState[0][band][size_t(stage)]={};
+                    eqState[1][band][size_t(stage)]={};
+                }
                 cache.sampleRate=sr;
                 cache.frequency=frequency;
                 cache.q=q;
