@@ -1529,6 +1529,29 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     rememberWarp();
                     return;
                 }
+                // A clean, unwarped custom stack shares its two frame pointers
+                // and interpolation fraction across all taps of this note.
+                if(reuseLod&&count>1&&shape==30&&(!manualUnison||wtSpread[size_t(oscillator)]==0)
+                    &&sampleGuard.isLocked()&&wavetableQuality&&std::isfinite(scan)&&std::isfinite(rate)){
+                    const auto frame=wavetableQuality->frameRead(scan);
+                    const auto& logarithms=unisonRateRamps[size_t(oscillator)].logarithms;
+                    const auto renderTap=[&](size_t tap,double& position){
+                        const double increment=rate*rates[tap];
+                        position+=increment;
+                        if(position<0||position>=1)position-=std::floor(position);
+                        const float level=stackLevel*geometry.weights[tap];
+                        if(level==0||std::abs(increment)>=.5)return;
+                        const float lod=juce::jlimit(0.f,8.f,float(baseLod+logarithms[tap]));
+                        const float weighted=frame.sampleWrapped(position,lod)*level;
+                        raw+=weighted;
+                        if(width>0)rawSide+=weighted*width*geometry.stereoSpread[tap];
+                    };
+                    renderTap(0,phase);
+                    for(size_t tap=1;tap<size_t(geometry.total);++tap)
+                        renderTap(tap,extras[tap-1]);
+                    rememberWarp();
+                    return;
+                }
                 for(int i=0;i<geometry.total;++i){
                     auto& position=i==0?phase:extras[size_t(i-1)];
                     const double spread=geometry.spread[size_t(i)];

@@ -9,6 +9,38 @@ namespace infinity {
 // frame bank remains the saved asset; rendering neither allocates nor performs FFTs.
 class CustomTableQuality {
 public:
+    struct FrameRead {
+        const float* first=nullptr;
+        const float* second=nullptr;
+        float blend=0;
+
+        float sampleWrapped(double phase,float lod) const noexcept {
+            const double x=phase*Wavetable::points;
+            const int point=int(x);
+            const int i=point&(Wavetable::points-1),j=(i+1)&(Wavetable::points-1);
+            const float fraction=float(x-point);
+            const int level=int(lod);
+            const float levelBlend=lod-float(level);
+            const int offset=level*Wavetable::points;
+            const auto read=[&](const float* frame){
+                const auto* low=frame+offset;
+                const float a=low[i]+fraction*(low[j]-low[i]);
+                if(levelBlend==0.f)return a;
+                const auto* high=low+Wavetable::points;
+                const float b=high[i]+fraction*(high[j]-high[i]);
+                return a+(b-a)*levelBlend;
+            };
+            const float a=read(first);
+            return blend==0.f?a:a+(read(second)-a)*blend;
+        }
+    };
+
+    FrameRead frameRead(float scan) const noexcept {
+        const float frame=std::clamp(scan,0.f,1.f)*(count-1);
+        const int a=int(frame),b=std::min(count-1,a+1);
+        return {tables.data()+a*levels*Wavetable::points,tables.data()+b*levels*Wavetable::points,frame-float(a)};
+    }
+
     static std::shared_ptr<const CustomTableQuality> build(const Wavetable& source){
         auto result=std::make_shared<CustomTableQuality>();
         result->count=std::clamp(source.count,1,Wavetable::maxFrames);
@@ -32,15 +64,10 @@ public:
     }
     float sample(double phase,float scan,double increment,float lodHint=-1) const noexcept {
         if(!std::isfinite(phase)||!std::isfinite(scan)||!std::isfinite(increment)||std::abs(increment)>=.5)return 0;
-        if(lodHint<0||phase<0||phase>=1)phase-=std::floor(phase);const double x=phase*Wavetable::points;
-        const int i=int(x),j=(i+1)&511;const float fraction=float(x-i);
-        const float frame=std::clamp(scan,0.f,1.f)*(count-1);const int a=int(frame),b=std::min(count-1,a+1);
+        if(lodHint<0||phase<0||phase>=1)phase-=std::floor(phase);
         const double bandwidth=std::abs(increment)*1024;
         const float lod=lodHint>=0?std::clamp(lodHint,0.f,8.f):bandwidth<=1?0.f:std::clamp(float(std::log2(bandwidth)),0.f,8.f);
-        const int low=int(lod),high=std::min(8,low+1);
-        const auto read=[&](int f,int level){const auto* table=tables.data()+(f*levels+level)*Wavetable::points;return table[i]+fraction*(table[j]-table[i]);};
-        const auto at=[&](int f){const float first=read(f,low);return lod==low?first:first+(read(f,high)-first)*(lod-low);};
-        const float first=at(a);return frame==a?first:first+(at(b)-first)*(frame-a);
+        return frameRead(scan).sampleWrapped(phase,lod);
     }
 private:
     static constexpr int levels=9;
