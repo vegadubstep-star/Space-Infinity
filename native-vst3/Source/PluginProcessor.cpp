@@ -421,7 +421,14 @@ float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float 
             }
         }return data;
     }();
-    const int family=wave>30?wave-1:wave;const float f=position*16;const int a=juce::jmin(15,int(f));const double x=((phase>=0&&phase<1)?phase:phase-std::floor(phase))*512;const int i=int(x)&511,j=(i+1)&511;
+    const int family=wave>30?wave-1:wave;
+    const float framePosition=position*16;
+    const int firstFrame=juce::jmin(15,int(framePosition));
+    const float frameMix=framePosition-firstFrame;
+    const double x=((phase>=0&&phase<1)?phase:phase-std::floor(phase))*512;
+    const int index=int(x),i=index&511,j=(i+1)&511;
+    const float phaseMix=float(x-index);
+    const auto sampleTable=[&](const float* table){return table[i]+phaseMix*(table[j]-table[i]);};
     if(phaseIncrement!=0&&(wave>=37||(bandlimited&&(wave>=3||position>0||forceTable)))){
         if(std::abs(phaseIncrement)>=.5)return 0;
         // Existing Clean VCO quality also bandlimits scanned and harmonic-rich families.
@@ -437,12 +444,25 @@ float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float 
                 }
             }return data;
         }();
-        const float lod=juce::jlimit(0.0f,8.0f,lodHint>=0?lodHint:float(std::log2(juce::jmax(1.0,std::abs(phaseIncrement)*1024))));const int low=int(lod),high=juce::jmin(8,low+1);
-        const auto readMip=[&](int frame,int level){const auto* table=mips.data()+((family*17+frame)*9+level)*512;return table[i]+float(x-std::floor(x))*(table[j]-table[i]);};
-        const auto frameValue=[&](int frame){const float first=readMip(frame,low);return first+(readMip(frame,high)-first)*(lod-low);};
-        const float first=frameValue(a);return first+(frameValue(a+1)-first)*(f-a);
+        const float lod=juce::jlimit(0.0f,8.0f,lodHint>=0?lodHint:float(std::log2(juce::jmax(1.0,std::abs(phaseIncrement)*1024))));
+        const int low=int(lod);
+        const float lodMix=lod-low;
+        const auto frameValue=[&](int frame){
+            const auto* table=mips.data()+((family*17+frame)*9+low)*512;
+            const float first=sampleTable(table);
+            if(lodMix==0.0f)return first;
+            return first+(sampleTable(table+512)-first)*lodMix;
+        };
+        const float first=frameValue(firstFrame);
+        // Most unison stacks use a fixed frame. Avoid loading its neighbour for
+        // every tap unless the wavetable position actually falls between them.
+        if(frameMix==0.0f)return first;
+        return first+(frameValue(firstFrame+1)-first)*frameMix;
     }
-    const auto read=[&](int frame){const auto* table=bank.data()+(family*17+frame)*512;return table[i]+float(x-std::floor(x))*(table[j]-table[i]);};return read(a)+(read(a+1)-read(a))*(f-a);
+    const auto* table=bank.data()+(family*17+firstFrame)*512;
+    const float first=sampleTable(table);
+    if(frameMix==0.0f)return first;
+    return first+(sampleTable(table+512)-first)*frameMix;
 }
 float SpaceInfinityProcessor::oscillatorSample(double phase,int wave){
     if(wave>=31)return oscillatorFrameSample(phase,wave,0);
