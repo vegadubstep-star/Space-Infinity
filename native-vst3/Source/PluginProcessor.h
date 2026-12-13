@@ -228,7 +228,14 @@ private:
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);
     infinity::Wavetable wavetable;
     std::shared_ptr<const infinity::Wavetable> displayWavetable;
-    std::shared_ptr<const infinity::CustomTableQuality> wavetableQuality;
+    struct TableRenderState {
+        std::shared_ptr<const infinity::Wavetable> table;
+        std::shared_ptr<const infinity::CustomTableQuality> quality;
+    };
+    TableRenderState renderTable, pendingRenderTable;
+    bool renderTablePending=false; // Protected by sampleLock.
+    void publishRenderTable(std::shared_ptr<const infinity::Wavetable>,
+                            std::shared_ptr<const infinity::CustomTableQuality>&);
     uint64_t tableRevision=0;
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
     std::atomic<bool> studioSignalFlow{true};
@@ -248,6 +255,7 @@ private:
     juce::dsp::Convolution convolver;
     juce::AudioBuffer<float> convolutionDry;
     juce::SmoothedValue<float> convolutionWet;
+    bool convolutionHasHistory=false;
     juce::MemoryBlock impulseBytes;
     juce::AudioBuffer<float> pendingImpulse;
     double pendingImpulseRate=44100;
@@ -408,6 +416,8 @@ private:
     std::array<std::atomic<float>*,160> changedSuiteOffsets{};int changedSuiteCount=0;
     std::array<std::atomic<float>*,160> flexibleDepth{}, flexiblePolarity{};
     std::atomic<float> gateViewPhase{0};std::array<std::array<std::atomic<float>*,33>,3> gateCurveParameters{};
+    std::array<std::array<std::atomic<float>*,9>,2> wetEQParameters{};
+    std::array<std::atomic<float>*,9> fxOutputParameters{};
     studio::WetEQ delayWetEQ,reverbWetEQ;studio::SmoothFlanger smoothFlanger;juce::AudioBuffer<float> workflowDry;
     std::array<juce::SmoothedValue<float>,9> fxGain;std::array<std::atomic<float>,9> fxPeak;std::array<std::atomic<bool>,9> fxClip;
     static constexpr uint64_t defaultFxOrderBits=0x271654038ULL;

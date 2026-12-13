@@ -6,6 +6,12 @@ std::array<float,infinity::Wavetable::points> SpaceInfinityProcessor::tableFrame
     return table->frames[size_t(juce::jlimit(0,table->count-1,index))];
 }
 int SpaceInfinityProcessor::tableFrameCount(){return wavetableForDisplay()->count;}
+void SpaceInfinityProcessor::publishRenderTable(std::shared_ptr<const infinity::Wavetable> table,
+                                                  std::shared_ptr<const infinity::CustomTableQuality>& quality){
+    pendingRenderTable.table=std::move(table);
+    pendingRenderTable.quality.swap(quality);
+    renderTablePending=true;
+}
 void SpaceInfinityProcessor::modifyTable(const std::function<bool(infinity::Wavetable&)>& edit){
     uint64_t revision=0;
     auto next=[&]{const juce::SpinLock::ScopedLockType lock(sampleLock);revision=tableRevision;return wavetable;}();
@@ -15,7 +21,7 @@ void SpaceInfinityProcessor::modifyTable(const std::function<bool(infinity::Wave
     {const juce::ScopedLock snapshotLock(mediaSnapshotLock);
         const juce::SpinLock::ScopedLockType lock(sampleLock);
         if(revision!=tableRevision)return; // A newer load/edit owns the published bank.
-        wavetable=next;wavetableQuality.swap(quality);++tableRevision;
+        wavetable=next;publishRenderTable(display,quality);++tableRevision;
         display=std::atomic_exchange(&displayWavetable,std::move(display));
     } // Old quality storage is released here, outside the audio-visible lock.
 }
@@ -66,7 +72,7 @@ juce::Result SpaceInfinityProcessor::importWavetable(const juce::File& file,int 
     auto quality=infinity::CustomTableQuality::build(next);
     auto display=std::make_shared<const infinity::Wavetable>(next);
     {const juce::ScopedLock snapshotLock(mediaSnapshotLock);
-        const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;wavetableQuality.swap(quality);++tableRevision;
+        const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;publishRenderTable(display,quality);++tableRevision;
         display=std::atomic_exchange(&displayWavetable,std::move(display));}
     auto* wave=state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));
     state.getParameter("cleanVCO")->setValueNotifyingHost(1); // New imports use the existing quality path.

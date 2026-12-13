@@ -27,13 +27,15 @@ namespace infinity {
 // Optional, temporary FX comparison trim. Learn once from active input; freeze
 // afterwards so changing note length or a reverb tail cannot cause gain pumping.
 class EffectLevelMatch {
-    double before=0,after=0,gain=1,step=0;int learned=0,required=1;bool wasOn=false;
+    double before=0,after=0,gain=1,target=1,step=0;int learned=0,required=1;bool wasOn=false;
 public:
-    void prepare(double sr){step=1-std::exp(-1/(sr*.04));required=int(sr*.5);before=after=0;gain=1;learned=0;wasOn=false;}
+    void prepare(double sr){step=1-std::exp(-1/(sr*.04));required=int(sr*.5);before=after=0;gain=target=1;learned=0;wasOn=false;}
     void learn(bool on,double input,double output,int samples){
         if(on&&!wasOn){before=after=0;learned=0;}wasOn=on;
         if(on&&learned<required&&input>1e-9){before+=input*samples;after+=output*samples;learned+=samples;}
+        target=on&&after>1e-12?std::clamp(std::sqrt(before/after),.25,2.0):1;
     }
-    float next(){const double target=wasOn&&after>1e-12?std::clamp(std::sqrt(before/after),.25,2.0):1;gain+=step*(target-gain);return float(gain);}
+    bool isUnity()const{return target==1&&float(gain)==1;}
+    float next(){gain+=step*(target-gain);return float(gain);}
 };
 }

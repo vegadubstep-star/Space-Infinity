@@ -3,8 +3,11 @@
 namespace studio {
 class WetEQ {
 public:
-    void prepare(double rate){sr=rate;for(auto& band:bands)band=Band{};}
+    void prepare(double rate){sr=rate;configured=false;active=false;for(auto& band:bands)band=Band{};}
     void configure(const std::array<float,9>& values){
+        if(configured&&values==previous)return;
+        previous=values;
+        configured=true;
         active=false;for(int i=0;i<3;++i){active|=std::abs(values[size_t(i*3+1)])>.00001f;auto co=eqCoefficients(sr,values[size_t(i*3)],values[size_t(i*3+2)],values[size_t(i*3+1)],i==0?1:i==2?2:0,1,0);
             std::array<float,5> next{co[0]/co[3],co[1]/co[3],co[2]/co[3],co[4]/co[3],co[5]/co[3]};auto& band=bands[size_t(i)];if(next!=band.target){band.target=next;band.remaining=64;for(int k=0;k<5;++k)band.step[size_t(k)]=(next[size_t(k)]-band.co[size_t(k)])/64;}}
         if(!active)for(auto& band:bands){band.co=band.target;band.remaining=0;band.z={};}
@@ -12,7 +15,9 @@ public:
     std::array<float,2> process(float l,float r){if(!active)return {l,r};std::array<float,2> result{l,r};for(auto& b:bands){if(b.remaining>0){for(int k=0;k<5;++k)b.co[size_t(k)]+=b.step[size_t(k)];if(--b.remaining==0)b.co=b.target;}for(int ch=0;ch<2;++ch){auto& z=b.z[size_t(ch)];const float in=result[size_t(ch)],out=b.co[0]*in+z[0];z[0]=b.co[1]*in-b.co[3]*out+z[1];z[1]=b.co[2]*in-b.co[4]*out;result[size_t(ch)]=out;}}return result;}
 private:
     struct Band{std::array<float,5> co{1,0,0,0,0},target{1,0,0,0,0},step{};std::array<std::array<float,2>,2> z{};int remaining=0;};
-    double sr=48000;bool active=false;std::array<Band,3> bands;
+    double sr=48000;bool active=false,configured=false;
+    std::array<float,9> previous{};
+    std::array<Band,3> bands;
 };
 class SmoothFlanger {
 public:

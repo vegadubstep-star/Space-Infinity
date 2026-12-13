@@ -484,8 +484,8 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     }
     resetGateShapes();
     infinity::sampleread::FidelityReader::prepare();
-    wavetableQuality=infinity::CustomTableQuality::build(wavetable);
     displayWavetable=std::make_shared<const infinity::Wavetable>(wavetable);
+    renderTable={displayWavetable,infinity::CustomTableQuality::build(wavetable)};
     state.getParameter("analogueUpgrade")->setValueNotifyingHost(1.0f);
     state.getParameter("ampTimed")->setValueNotifyingHost(1.0f);
     oscillatorFrameSample(0.0,31,0);
@@ -703,6 +703,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     sr=sampleRate*processingOversampling;maxSamples=maximumHostBlock*processingOversampling;
     inputMidi.ensureSize(262144);receivedMidi.ensureSize(262144);receivedMidi.clear();
     convolver.prepare({sr,(juce::uint32)std::max(1,maxSamples),2});
+    convolutionHasHistory=false;
     convolutionDry.setSize(2,std::max(1,maxSamples));
     convolutionWet.reset(sr,.03);convolutionWet.setCurrentAndTargetValue(studioSignalFlow.load()&&param("convolverEnabled")>.5f?param("convolverMix"):0);
 
@@ -1129,6 +1130,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const auto midiBendValue=[&]{return midiBendPosition*juce::jmin(midiRange,midiBendPosition<0?downLimit:upLimit);};
     pitchBend.setTargetValue(juce::jlimit(-downLimit,upLimit,hostBend+midiBendValue()));
     const juce::SpinLock::ScopedTryLockType sampleGuard(sampleLock);
+    if(sampleGuard.isLocked()&&renderTablePending){
+        // Keep the previous table in the mailbox for the next writer to release.
+        std::swap(renderTable,pendingRenderTable);
+        renderTablePending=false;
+    }
     for(auto& voice:voices)if(voice.active&&voice.source!=0&&(!userSample(voice.source)||sampleGuard.isLocked())){
         if(userSample(voice.source)&&voice.sampleRevision!=sampleRevision)continue;
         updateSampleVoice(voice);
@@ -1454,7 +1460,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
             if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
             const double freq=concertPitch*bendRatio*v.cachedPitchRatio;
-            const auto readWave=[&](double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(sampleGuard.isLocked()?(cleanVco&&wavetableQuality?wavetableQuality->sample(phase,scan,increment,lodHint):wavetable.sample(phase,scan)):0.0f):oscillatorFrameSample(phase,shape,scan,increment,cleanVco,force,lodHint);};
+            const auto readWave=[&](double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(cleanVco?renderTable.quality->sample(phase,scan,increment,lodHint):renderTable.table->sample(phase,scan)):oscillatorFrameSample(phase,shape,scan,increment,cleanVco,force,lodHint);};
             const float scanA=juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanWithRoutes(0,scanned[0],voiceLfoValues,v.env)+modulation[23])+movingModulation[23]),scanB=independentWTPos?scanWithRoutes(1,scanned[1],voiceLfoValues,v.env):scanA;
             const auto readWarp=[&](double phase,int shape,int mode,float amount,float mod,float scan,double increment=0,bool force=false,float lodHint=-1){
                 if(mode==1||mode==4)phase+=mod*amount*1.5;
@@ -1534,8 +1540,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // A clean, unwarped custom stack shares its two frame pointers
                 // and interpolation fraction across all taps of this note.
                 if(reuseLod&&count>1&&shape==30&&(!manualUnison||wtSpread[size_t(oscillator)]==0)
-                    &&sampleGuard.isLocked()&&wavetableQuality&&std::isfinite(scan)&&std::isfinite(rate)){
-                    const auto frame=wavetableQuality->frameRead(scan);
+                    &&std::isfinite(scan)&&std::isfinite(rate)){
+                    const auto frame=renderTable.quality->frameRead(scan);
                     const auto& logarithms=unisonRateRamps[size_t(oscillator)].logarithms;
                     const auto renderTap=[&](size_t tap,double& position){
                         const double increment=rate*rates[tap];
@@ -1918,8 +1924,19 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         convolver.loadImpulseResponse(std::move(pendingImpulse),pendingImpulseRate,juce::dsp::Convolution::Stereo::yes,juce::dsp::Convolution::Trim::no,juce::dsp::Convolution::Normalise::no);
         impulsePending=false;
     }
-    convolutionWet.setTargetValue(param("convolverEnabled")>.5f?param("convolverMix"):0.0f);
+    const bool enabled=param("convolverEnabled")>.5f;
+    convolutionWet.setTargetValue(enabled?param("convolverMix"):0.0f);
     irLevel.setTargetValue(juce::Decibels::decibelsToGain(param("irOutput")));
+    if(!convolutionWet.isSmoothing()&&convolutionWet.getCurrentValue()==0.0f){
+        if(convolutionHasHistory){
+            convolver.reset();
+            convolutionHasHistory=false;
+        }
+        irLevel.skip(b.getNumSamples());
+        finishEffect(2,b,enabled);
+        break;
+    }
+    convolutionHasHistory=true;
     for(int offset=0;offset<b.getNumSamples();){
         const int n=std::min(convolutionDry.getNumSamples(),b.getNumSamples()-offset);
         for(int channel=0;channel<2;++channel)convolutionDry.copyFrom(channel,0,b,channel,offset,n);
@@ -1929,7 +1946,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float dry=convolutionDry.getSample(channel,i);b.setSample(channel,offset+i,dry+wet*(b.getSample(channel,offset+i)*level-dry));}}
         offset+=n;
     }
-    finishEffect(2,b,param("convolverEnabled")>.5f);
+    finishEffect(2,b,enabled);
     break; }
     }
     if(presetFxTransition.isSmoothing()||presetFxTransition.getCurrentValue()!=1)for(int n=0;n<b.getNumSamples();++n){const float fade=presetFxTransition.getNextValue();left[n]*=fade;right[n]*=fade;}
@@ -2090,7 +2107,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
         sampleArchive.swap(archive);
         importedAssets.swap(assets);importedRegions.swap(regions);
         wavetable=nextTable;
-        wavetableQuality.swap(nextQuality);++tableRevision;
+        publishRenderTable(nextDisplay,nextQuality);++tableRevision;
         nextDisplay=std::atomic_exchange(&displayWavetable,std::move(nextDisplay));
         ++sampleRevision;
     }
