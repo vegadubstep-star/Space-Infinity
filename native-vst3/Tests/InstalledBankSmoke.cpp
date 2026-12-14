@@ -1,4 +1,5 @@
 #include "../Source/PresetPanel.h"
+#include "../Source/PluginEditor.h"
 #include <iostream>
 #include <stdexcept>
 #include <map>
@@ -78,6 +79,66 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   need(upgraded.remove(renamed).wasOk()&&upgraded.restoreFactory().wasOk()&&updated->ensureBundledPresets(true).wasOk()
        &&upgraded.indexForKey(key)>=0&&upgraded.entries().size()==92,"Factory restore does not recover a removed pad");
  }
+
+ {
+  const auto key=juce::String("Uuser_factory60_A001");
+  const auto other=juce::String(PresetLibrary::padBankId);
+  const auto padKey="Uuser_"+other+"_A01";
+  const auto index=bank.indexForKey(key);
+  need(index>=0&&p->loadBankPreset(index).wasOk(),"Cannot load a preset to polish");
+  const auto factoryFile=dir.getChildFile(bank.entries()[size_t(index)].file);
+  const auto sealed=juce::SHA256(factoryFile).toHexString();
+  const auto destination=dir.getChildFile("Polished presets");
+  need(p->polishedPresetFolder()==juce::File{}&&p->exportPolishedPreset().failed(),"An export must require an existing folder");
+  need(destination.createDirectory().wasOk()&&p->setPolishedPresetFolder(destination).wasOk(),"Cannot remember the polished export folder");
+  {
+   auto reopened=std::make_unique<SpaceInfinityProcessor>(dir,false);
+   need(reopened->polishedPresetFolder()==destination,"The polished folder was lost across synth instances");
+  }
+  const auto output=destination.getChildFile(key+".sipreset");
+  const auto setCutoff=[&](float value){auto* parameter=p->state.getParameter("cutoff");parameter->setValueNotifyingHost(parameter->convertTo0to1(value));};
+  const auto checkOutput=[&](float value){
+   juce::MemoryBlock bytes;
+   need(output.loadFileAsData(bytes),"The exported file is missing");
+   auto xml=juce::AudioProcessor::getXmlFromBinary(bytes.getData(),int(bytes.getSize()));
+   need(xml&&xml->getStringAttribute("polishedSourceKey")==key&&xml->getStringAttribute("presetKey")==key
+       &&xml->getStringAttribute("presetDisplayName")==bank.entries()[size_t(index)].name,"Export lost its original factory identity or name");
+   auto* filter=xml->getChildByAttribute("id","cutoff");
+   need(filter&&std::abs(filter->getDoubleAttribute("value")-value)<.01,"Export lost the edited parameter");
+  };
+  setCutoff(1234);
+  {
+   auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());
+   const auto component=[&](const juce::String& name)->juce::Component*{
+    for(auto* child:editor->getChildren())if(child->getName()==name)return child;
+    return nullptr;
+   };
+   auto* redo=component("Redo");
+   auto* save=dynamic_cast<juce::TextButton*>(component("Save polished preset"));
+   auto* folder=component("Choose polished preset folder");
+   need(redo&&save&&folder,"The three preset header actions are missing");
+   for(int width:{640,1024,1280,1600}){
+    editor->setSize(width,juce::roundToInt(width*868.0/1280.0));
+    for(auto* item:std::array<juce::Component*,3>{redo,save,folder})
+     need(item->isVisible()&&editor->getLocalBounds().contains(item->getBoundsInParent()),"A preset header action is clipped");
+    need(redo->getBoundsInParent().getRight()<save->getBoundsInParent().getX()
+        &&save->getBoundsInParent().getRight()<folder->getBoundsInParent().getX(),"Preset header actions overlap");
+   }
+   save->onClick();
+  }
+  checkOutput(1234);
+  setCutoff(675);
+  p->compareOriginalPreset(true);
+  need(p->comparingOriginalPreset()&&p->exportPolishedPreset().wasOk(),"Cannot save the edited sound while comparing");
+  checkOutput(675);
+  p->compareOriginalPreset(false);
+  need(juce::SHA256(factoryFile).toHexString()==sealed,"Export modified the installed factory patch");
+  need(p->loadBankPreset(bank.indexForKey(padKey)).wasOk()&&p->exportPolishedPreset().wasOk()
+      &&destination.getChildFile(padKey+".sipreset").existsAsFile(),"A separate preset did not receive a separate export");
+  need(output.replaceWithText("unrelated"),"Cannot make the collision fixture");
+  need(p->loadBankPreset(index).wasOk()&&p->exportPolishedPreset().failed()
+      &&output.loadFileAsString()=="unrelated","An unrelated file was overwritten");
+ }
  p->loadPreset(0);auto* cutoff=p->state.getParameter("cutoff");cutoff->setValueNotifyingHost(cutoff->convertTo0to1(1234));need(p->saveNewPreset("My saved sound").wasOk(),"Cannot save personal sound");const auto personal=p->selectedPresetKey();
  need(bank.restoreFactory().wasOk()&&bank.entries().size()==93 &&bank.indexForKey(personal)>=0,"Factory restore loses personal presets");
  // Exercise the released bytes, including local sound and metadata replacements.
@@ -102,5 +163,5 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   int deliberate=0;need(b.importBank(root.getSiblingFile("Tests").getChildFile("fixtures").getChildFile(fixture),deliberate).wasOk()&&deliberate==398,"Cannot deliberately restore a retired bank");
   need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==492 ,"Startup removes a deliberate post-upgrade bank import");
  }
- std::cout<<"Factory library: 30 pads and drones, Load Bank controls, standalone ZIP upgrade, all shipping payloads, five multi-zone pianos, category grouping, fresh startup, personal presets, three released-library migrations, local replacements, owner names and project snapshots passed\n";return 0;
+ std::cout<<"Factory library: 30 pads and drones, Load Bank controls, standalone ZIP upgrade, all shipping payloads, five multi-zone pianos, category grouping, fresh startup, personal presets, three released-library migrations, local replacements, owner names, project snapshots and one-click polished exports passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Factory 60: "<<e.what()<<'\n';return 94;}}

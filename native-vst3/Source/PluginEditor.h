@@ -172,6 +172,11 @@ private:
     juce::TextButton eqButton{"EQ"};
     juce::TextButton previousPreset{"<"}, nextPreset{">"};
     juce::TextButton undoButton{"Undo"}, redoButton{"Redo"};
+    juce::TextButton polishedSaveButton{"SAVE POLISHED"},polishedFolderButton{"FOLDER"};
+    juce::Label polishedStatus;
+    std::unique_ptr<juce::FileChooser> polishedFolderChooser;
+    void choosePolishedFolder(bool exportAfterSelection);
+    void savePolishedPreset();
     juce::TextButton importButton{"IMPORT CLEAN"};
     std::unique_ptr<juce::FileChooser> sampleChooser;
     juce::Label title, subtitle;

@@ -75,6 +75,9 @@ public:
     juce::Result saveNewPreset(const juce::String& name);
     juce::Result replaceBankPreset(int index);
     juce::Result exportPreset(const juce::File&,bool overwrite=false);
+    juce::File polishedPresetFolder() const;
+    juce::Result setPolishedPresetFolder(const juce::File&);
+    juce::Result exportPolishedPreset();
     juce::File presetExportFolder() const {return lastPresetExportFolder.isDirectory()?lastPresetExportFolder:library->folder();}
     juce::String selectedPresetKey() const {return state.state.getProperty("presetKey").toString();}
 

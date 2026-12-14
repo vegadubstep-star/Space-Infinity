@@ -126,14 +126,75 @@ juce::Result SpaceInfinityProcessor::replaceBankPreset(int index){
     juce::MemoryBlock bytes;getStateInformation(bytes);const auto result=library->replace(index,bytes);if(result.wasOk()){state.state.setProperty("presetKey",library->entries()[size_t(index)].key,nullptr);captureComparisonBaseline();}return result;
 }
 
+namespace {
+juce::Result writePresetFile(const juce::File& file,const juce::MemoryBlock& bytes){
+    juce::TemporaryFile temporary(file);
+    if(!temporary.getFile().replaceWithData(bytes.getData(),bytes.getSize())||!temporary.overwriteTargetFileWithTemporary())
+        return juce::Result::fail("Cannot save the preset in that folder. Check the folder permissions and free space.");
+    return juce::Result::ok();
+}
+constexpr auto polishedFolderFile="polished-export-folder.txt";
+}
+
+juce::File SpaceInfinityProcessor::polishedPresetFolder() const {
+    const auto path=library->folder().getChildFile(polishedFolderFile).loadFileAsString();
+    return juce::File::isAbsolutePath(path)?juce::File(path):juce::File{};
+}
+
+juce::Result SpaceInfinityProcessor::setPolishedPresetFolder(const juce::File& folder){
+    if(!folder.isDirectory()||!folder.hasWriteAccess())
+        return juce::Result::fail("Choose a folder you can write to.");
+    const auto ready=library->folder().createDirectory();
+    if(ready.failed())return ready;
+    juce::TemporaryFile preference(library->folder().getChildFile(polishedFolderFile));
+    if(!preference.getFile().replaceWithText(folder.getFullPathName())||!preference.overwriteTargetFileWithTemporary())
+        return juce::Result::fail("Cannot remember the polished preset folder.");
+    return juce::Result::ok();
+}
+
+juce::Result SpaceInfinityProcessor::exportPolishedPreset(){
+    const auto key=selectedPresetKey();
+    const auto index=library->indexForKey(key);
+    if(index<0||library->entries()[size_t(index)].factory==0)
+        return juce::Result::fail("Load a preset to polish, then save it.");
+    if(!key.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||key.length()>111)
+        return juce::Result::fail("This preset does not have a valid export ID.");
+    const auto folder=polishedPresetFolder();
+    if(!folder.isDirectory())
+        return juce::Result::fail("Choose an existing polished preset folder.");
+    const auto ready=PresetLibrary::prepareProcessLock(library->folder(),"PolishedExport");
+    if(ready.failed())return ready;
+    juce::InterProcessLock lock(PresetLibrary::processLockName(library->folder(),"PolishedExport"));
+    if(!lock.enter(1500))return juce::Result::fail("Another instance is saving a polished preset. Try again.");
+    const juce::ScopeGuard unlock{[&]{lock.exit();}};
+    const auto file=folder.getChildFile(key+".sipreset");
+    constexpr int maxPresetBytes=512*1024*1024;
+    juce::MemoryBlock bytes;
+    if(file.exists()){
+        if(!file.existsAsFile()||file.isSymbolicLink()||file.getSize()>maxPresetBytes||!file.loadFileAsData(bytes))
+            return juce::Result::fail("Cannot replace the existing file in the polished preset folder.");
+        const auto prior=getXmlFromBinary(bytes.getData(),int(bytes.getSize()));
+        if(!prior||!prior->hasTagName("PARAMETERS")||prior->getStringAttribute("polishedSourceKey")!=key)
+            return juce::Result::fail("That filename belongs to another file. Choose a different export folder.");
+    }
+    getStateInformation(bytes);
+    if(bytes.getSize()>maxPresetBytes)return juce::Result::fail("The preset is too large to export.");
+    const auto xml=getXmlFromBinary(bytes.getData(),int(bytes.getSize()));
+    if(!xml||!xml->hasTagName("PARAMETERS"))return juce::Result::fail("Cannot read the current preset state.");
+    xml->setAttribute("polishedSourceKey",key);
+    xml->setAttribute("presetKey",key);
+    copyXmlToBinary(*xml,bytes);
+    return writePresetFile(file,bytes);
+}
+
 juce::Result SpaceInfinityProcessor::exportPreset(const juce::File& file,bool overwrite){
     if(!file.hasFileExtension("sipreset")||file.isDirectory())return juce::Result::fail("Choose a .sipreset filename.");
     if(!file.getParentDirectory().isDirectory())return juce::Result::fail("The selected folder does not exist.");
     if(file.existsAsFile()&&!overwrite)return juce::Result::fail("A preset with that filename already exists.");
-    juce::MemoryBlock bytes;getStateInformation(bytes);juce::TemporaryFile temporary(file);
-    if(!temporary.getFile().replaceWithData(bytes.getData(),bytes.getSize())||!temporary.overwriteTargetFileWithTemporary())
-        return juce::Result::fail("Cannot save the preset in that folder. Check the folder permissions and free space.");
-    lastPresetExportFolder=file.getParentDirectory();return juce::Result::ok();
+    juce::MemoryBlock bytes;getStateInformation(bytes);
+    const auto result=writePresetFile(file,bytes);
+    if(result.wasOk())lastPresetExportFolder=file.getParentDirectory();
+    return result;
 }
 
 juce::Result SpaceInfinityProcessor::hybridisePresets(int a,int b,float blend){

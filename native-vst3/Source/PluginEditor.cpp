@@ -309,6 +309,8 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     bankButton.onClick=[this]{openPresetManager();};
     addAndMakeVisible(previousPreset);
     addAndMakeVisible(nextPreset);
+    undoButton.setName("Undo");
+    redoButton.setName("Redo");
     undoButton.setTooltip("Undo the last parameter edit");
     redoButton.setTooltip("Redo the last undone parameter edit");
     const auto changeHistory=[this](bool undo){
@@ -698,6 +700,22 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     helpButton.onClick=[this,preference]{const bool enabled=helpButton.getToggleState();getProperties().set("infinityHelpHintsEnabled",enabled);helpButton.setButtonText(enabled?"HELP ON":"HELP OFF");controlTips.hideTip();auto xml=juce::XmlDocument::parse(preference);if(!xml||!xml->hasTagName("INFINITY_INTERFACE_PREFERENCES"))xml=std::make_unique<juce::XmlElement>("INFINITY_INTERFACE_PREFERENCES");xml->setAttribute("helpHints",enabled);if(preference.getParentDirectory().createDirectory().wasOk())xml->writeTo(preference);};
     fitButton.setName("Fit interface to screen");fitButton.setTooltip("Fit the complete interface to this display's usable area.");fitButton.onClick=[this]{fitToScreen();};
     inspectButton.setName("Inspect selected parameter modulation");inspectButton.setTooltip("Click a knob, then MOD to inspect its sources, signed amounts and bypass controls.");inspectButton.onClick=[this]{auto id=getTopLevelComponent()->getProperties()["inspectedParameter"].toString();if(!processor.state.getParameter(id))id="cutoff";openPopup(std::make_unique<ModulationInspector>(processor,id),inspectButton.getBounds());};
+    polishedSaveButton.setName("Save polished preset");
+    polishedSaveButton.setTooltip("Save the current edits and their original preset ID to the chosen folder.");
+    polishedSaveButton.onClick=[this]{
+        closePopup();
+        if(processor.polishedPresetFolder().isDirectory())savePolishedPreset();
+        else choosePolishedFolder(true);
+    };
+    polishedFolderButton.setName("Choose polished preset folder");
+    polishedFolderButton.setTooltip("Choose where Save Polished writes your preset files.");
+    polishedFolderButton.onClick=[this]{closePopup();choosePolishedFolder(false);};
+    for(auto* button:{&polishedSaveButton,&polishedFolderButton})addAndMakeVisible(*button);
+    polishedStatus.setFont(instrument::body(10));
+    polishedStatus.setColour(juce::Label::textColourId,HardwareTheme::activeLight());
+    polishedStatus.setJustificationType(juce::Justification::centredRight);
+    polishedStatus.setInterceptsMouseClicks(false,false);
+    addAndMakeVisible(polishedStatus);
     sampleAssistButton.setName("Open Sampler Assist");sampleAssistButton.onClick=[this]{openPopup(std::make_unique<SampleAssistPanel>(processor),sampleAssistButton.getBounds());};
     compareButton.setName("Compare original preset");compareButton.setTooltip("Audition the loaded preset, then return to your edited version. Project saves retain your edited version until you choose KEEP.");compareButton.onClick=[this]{closePopup();processor.compareOriginalPreset(!processor.comparingOriginalPreset());refreshPresetMenu();updateSourceControls();resized();};
     keepCompareButton.setName("Keep compared preset version");keepCompareButton.setTooltip("Use the current comparison version as the new editing baseline. This does not overwrite a preset file.");keepCompareButton.onClick=[this]{processor.keepComparedPreset();};
@@ -761,6 +779,45 @@ void SpaceInfinityEditor::openPresetManager(){
         [safe]{if(safe!=nullptr)safe->refreshPresetMenu();},
         [safe]{if(safe!=nullptr&&safe->keyboardFocusPolicy)safe->keyboardFocusPolicy->restorePlaybackFocus();}),
         bankButton.getBounds());
+}
+void SpaceInfinityEditor::choosePolishedFolder(bool exportAfterSelection){
+    if(polishedFolderChooser)return;
+    const auto current=processor.polishedPresetFolder();
+    const auto initial=current.isDirectory()?current:juce::File::getSpecialLocation(juce::File::userDocumentsDirectory);
+    polishedFolderChooser=std::make_unique<juce::FileChooser>("Choose polished preset folder",initial);
+    const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
+    const auto pendingKey=processor.selectedPresetKey();
+    polishedFolderChooser->launchAsync(juce::FileBrowserComponent::openMode|juce::FileBrowserComponent::canSelectDirectories,
+        [safe,exportAfterSelection,pendingKey](const juce::FileChooser& chooser){
+            if(!safe)return;
+            const auto picked=chooser.getResult();
+            safe->polishedFolderChooser.reset();
+            if(picked==juce::File{}){
+                if(safe->keyboardFocusPolicy)safe->keyboardFocusPolicy->restorePlaybackFocus();
+                return;
+            }
+            const auto result=safe->processor.setPolishedPresetFolder(picked);
+            if(result.failed()){
+                juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Polished presets",result.getErrorMessage());
+                return;
+            }
+            if(exportAfterSelection&&pendingKey==safe->processor.selectedPresetKey()){
+                safe->savePolishedPreset();
+                return;
+            }
+            safe->polishedStatus.setText("Folder set: "+picked.getFileName(),juce::dontSendNotification);
+            if(safe->keyboardFocusPolicy)safe->keyboardFocusPolicy->restorePlaybackFocus();
+        });
+}
+void SpaceInfinityEditor::savePolishedPreset(){
+    const auto result=processor.exportPolishedPreset();
+    if(result.failed()){
+        polishedStatus.setText({},juce::dontSendNotification);
+        juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Polished presets",result.getErrorMessage());
+        return;
+    }
+    polishedStatus.setText("Saved "+processor.state.state.getProperty("presetDisplayName").toString(),juce::dontSendNotification);
+    if(keyboardFocusPolicy)keyboardFocusPolicy->restorePlaybackFocus();
 }
 void SpaceInfinityEditor::refreshPresetMenu(){
     presets.clear(juce::dontSendNotification);
@@ -1165,7 +1222,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
     {const juce::Rectangle<float> glass{float(logoX+12),80,float(juce::jmax(0,logoWidth-24)),3};g.setColour(juce::Colour(0xff141c20));g.fillRoundedRectangle(glass.expanded(1),2);if(logoLevel>0){HardwareTheme::signalGradient(g,glass,.25f);g.fillRoundedRectangle(glass.withWidth(glass.getWidth()*logoLevel).expanded(1),2);HardwareTheme::signalGradient(g,glass);g.fillRoundedRectangle(glass.withWidth(glass.getWidth()*logoLevel),1);}}
     g.setFont(instrument::body(10.0f));
     g.setColour(juce::Colour(0xff98a5b3));
-    g.drawText("PROGRAM MEMORY",layoutWidth()-330,5,200,15,juce::Justification::centredLeft);
+    g.drawText("PROGRAM MEMORY",presets.getX(),5,130,15,juce::Justification::centredLeft);
     g.setFont(instrument::body(10));
     g.drawText("MASTER OCT",layoutWidth()-690,89,72,22,juce::Justification::right);
 
@@ -1335,12 +1392,24 @@ void SpaceInfinityEditor::resized(){
     const int w=layoutWidth(),h=layoutHeight();
     title.setBounds(38,23,juce::jmin(450,w-390),40);
     subtitle.setBounds(34,60,juce::jmin(450,w-390),13);
-    presets.setBounds(w-330,22,226,25);
-    previousPreset.setBounds(w-100,22,29,25);
-    nextPreset.setBounds(w-67,22,29,25);
-    bankButton.setBounds(w-330,52,60,23);
-    undoButton.setBounds(w-98,52,42,23);
-    redoButton.setBounds(w-52,52,42,23);
+    constexpr int programWidth=498,programMargin=30,gap=5;
+    juce::Rectangle<int> presetRow(w-programMargin-programWidth,22,programWidth,25);
+    auto buttonRow=presetRow.withY(52).withHeight(23);
+    polishedStatus.setBounds(presetRow.withY(5).withHeight(15).withTrimmedLeft(134));
+    nextPreset.setBounds(presetRow.removeFromRight(29));presetRow.removeFromRight(gap);
+    previousPreset.setBounds(presetRow.removeFromRight(29));presetRow.removeFromRight(gap);
+    presets.setBounds(presetRow);
+    const auto place=[&](juce::TextButton& button,int width){
+        button.setBounds(buttonRow.removeFromLeft(width));
+        buttonRow.removeFromLeft(gap);
+    };
+    place(bankButton,54);
+    place(compareButton,82);
+    place(keepCompareButton,48);
+    place(undoButton,48);
+    place(redoButton,48);
+    place(polishedSaveButton,115);
+    polishedFolderButton.setBounds(buttonRow);
     mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);arpTab.setBounds(217,86,50,25);extendedButton.setBounds(272,86,78,25);
     octaveControls[0].setBounds(w-614,89,52,22);pitchWheel.setBounds(34,h-56,56,47);pitchSettings.setBounds(34,h-75,144,16);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
     if(gatePage)gatePage->setBounds(28,150,w-56,h-212);if(arpPanel)arpPanel->setBounds(28,150,w-56,h-212);
@@ -1520,7 +1589,6 @@ void SpaceInfinityEditor::resized(){
     if(workbench)updateSourceControls();
     fitButton.setBounds(408,86,48,25);inspectButton.setBounds(355,86,48,25);
     helpButton.setBounds(461,86,78,25);
-    compareButton.setBounds(w-264,52,100,23);keepCompareButton.setBounds(w-158,52,55,23);
     sampleAssistButton.setBounds(layout.oscillators[0].getX()+8,layout.oscillators[0].getY()+8,54,20);sampleAssistButton.setVisible(!fxPage&&processor.state.getRawParameterValue("source")->load()>0);
     refreshModulationIndicators();
     for(auto* child:getChildren())if(!dynamic_cast<juce::CallOutBox*>(child)&&!dynamic_cast<juce::ResizableCornerComponent*>(child)&&!dynamic_cast<juce::ResizableBorderComponent*>(child))child->setTransform(interfaceTransform());
