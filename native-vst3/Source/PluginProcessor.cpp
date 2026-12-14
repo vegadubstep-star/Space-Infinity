@@ -2238,7 +2238,7 @@ const juce::var& tranceFactoryBank(){
             "osc2WTPos":0.15,"ampTimed":1,"ampLong":1,"attack":0.29,"ampDecay":2.1,
             "ampSustain":0.76,"release":0.76,"filterAttack":0.96,"filterDecay":2.9,
             "filterSustain":0.68,"filterRelease":0.93,"filterEnvAmount":0.48,
-            "filterMode":0,"cutoff":2650,"res":0.08,"filterInputDrive":0.16,"gain":0.66,"subLevel":0,
+            "filterMode":0,"cutoff":2650,"res":0.08,"filterInputDrive":0.16,"gain":0.66,"presetTrim":9.0,"subLevel":0,
             "noiseLevel":0,"analogueUpgrade":1,"analogueLabEnabled":1,"analogueLabRange":1,
             "analogueOscDrift":0.12,"analogueFilterSpread":0.22,"analogueEnvSpread":0.17,
             "analogueVoiceSpread":0.14,"labWarmth":0.16,"labVoiceStereo":0.30,"outputSafety":1,
