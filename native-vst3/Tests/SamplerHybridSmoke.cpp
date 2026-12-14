@@ -181,6 +181,19 @@ int runSamplePanSmoke(){
   const auto pitched=render(p);
   need(tone(pitched[0],261.626)>.025&&tone(pitched[0],800)<.005,"Captured oscillator does not track MIDI pitch");
   need(p.captureWavetableFromSample(sample).wasOk()&&p.tableFrameCount()>1,"Capturing a WAV from disk failed");
+  const auto sfz=folder.getChildFile("PitchMap.sfz");
+  need(sfz.replaceWithText("<region> sample=Pan.wav lokey=60 hikey=60 pitch_keycenter=60 loop_mode=loop_continuous loop_start=0 loop_end=47000"),"Create mapped pitch fixture");
+  need(p.importSample(sfz,true).wasOk(),"Mapped pitch fixture import");
+  set(p,"sampleTune",50);
+  const auto mappedTune=render(p);
+  need(tone(mappedTune[0],800*std::exp2(50./1200))>.045&&tone(mappedTune[0],800)<.015,"Mapped fine tune did not use the new playback ratio");
+  set(p,"sampleTune",0);
+  set(p,"pitchEnvAmount",-12);
+  set(p,"pitchEnvAttack",0);
+  set(p,"pitchEnvDecay",1.6f);
+  const auto mappedSweep=render(p);
+  need(earlyRate(mappedSweep[0])>320&&earlyRate(mappedSweep[0])<510,"Mapped pitch envelope did not alter the note onset");
+  std::cout<<"Mapped sample fine tune and pitch sweep passed\n";
   std::cout<<"Independent sample pan, pitch, LFO time axis, sampler layout and wavetable capture passed\n";
   return 0;
  }catch(const std::exception& e){std::cerr<<"Sample pan: "<<e.what()<<'\n';return 1;}

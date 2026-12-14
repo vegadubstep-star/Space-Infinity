@@ -1,0 +1,22 @@
+name: Space Infinity native sample controls
+on:
+  push:
+    branches: [codex/sample-pitch-native-audit-0921]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev xvfb xauth
+      - name: Build native smoke tests
+        run: |
+          cmake -S native-vst3 -B build-test -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPACE_INFINITY_BUILD_TESTS=ON
+          cmake --build build-test --target SpaceInfinitySmoke --parallel 4
+      - name: Check sample pitch, envelopes and editor controls
+        run: xvfb-run -a ctest --test-dir build-test --output-on-failure -R 'SpaceInfinity(SamplePan|DualLFO|LowWeight|HardwareUI|EnsembleUnison)$'
