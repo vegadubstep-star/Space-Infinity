@@ -3,6 +3,7 @@
 #include "InstrumentFonts.h"
 #include "PrecisionSlider.h"
 #include "HelpTooltipWindow.h"
+#include "TimingReadout.h"
 #include <algorithm>
 #include <array>
 #include <atomic>

@@ -402,6 +402,22 @@ struct Row:Component,SettableTooltipClient,private Timer{
  if(type==0)body=std::make_unique<sweep::Face>(s.filter);
  else if(type==1){body=std::make_unique<Panel>(s);h=178;}
  else if(type==2){body=std::make_unique<Strip>(s.conv);h=214;}else if(type==8){body=std::make_unique<CompressorPanel>(s.extra);h=224;}else{auto panel=std::make_unique<fx5::Face>(s.extra,type);h=panel->height();body=std::move(panel);}
+#if INFINITY_EMBEDDED_SUITE
+ const auto typedEntry=[](Slider& slider,const char* name,const char* unit){
+  slider.setName(name);slider.getProperties().set("rackEntryUnit",unit);
+ };
+ if(auto* p=dynamic_cast<Panel*>(body.get()))typedEntry(p->s[0],"Rack chorus rate","rate");
+ if(auto* p=dynamic_cast<Strip*>(body.get()))typedEntry(p->knobs[2],"Rack convolver attack","ms");
+ if(auto* p=dynamic_cast<fx5::Face*>(body.get())){
+  if(type==3)typedEntry(p->controls[4]->knob,"Rack distortion filter frequency","frequency");
+  if(type==9){
+   typedEntry(p->controls[2]->knob,"Rack left delay time","ms");
+   typedEntry(p->controls[3]->knob,"Rack right delay time","ms");
+  }
+  if(type==11)typedEntry(p->controls[2]->knob,"Rack phaser rate","rate");
+  if(type==12)typedEntry(p->controls[2]->knob,"Rack flanger rate","rate");
+ }
+#endif
  caption=String(i+1).paddedLeft('0',2);
  if(auto* p=dynamic_cast<sweep::Face*>(body.get())){p->off.setVisible(false);p->knobs[6].setVisible(false);}
  if(auto* p=dynamic_cast<Panel*>(body.get())){p->off.setVisible(false);p->s[6].setVisible(false);p->title[6].setVisible(false);}
@@ -591,6 +607,22 @@ struct Editor:AudioProcessorEditor,Timer{
  String text(std::abs(x)<.0005?0.:x,digits);
  if(digits>0)text=text.trimCharactersAtEnd("0").trimCharactersAtEnd(".");
  return text;};
+#if INFINITY_EMBEDDED_SUITE
+ const auto unit=s->getProperties()["rackEntryUnit"].toString();
+ if(unit=="rate"){
+  s->textFromValueFunction=[](double rate){return String(rate,rate<1?3:2)+" Hz";};
+  s->valueFromTextFunction=[](const String& text){return ::timingui::frequencyFromText(text);};
+ }else if(unit=="ms"){
+  s->textFromValueFunction=[](double ms){return String(ms,ms<10?2:1)+" ms";};
+  s->valueFromTextFunction=[](const String& text){
+   const auto entry=text.trim().toLowerCase();
+   return entry.contains("ms")||(!entry.endsWith("s")&&!entry.contains("sec"))?entry.getDoubleValue():1000*::timingui::secondsFromText(entry);
+  };
+ }else if(unit=="frequency"){
+  s->textFromValueFunction=[](double hz){return hz>=1000?String(hz/1000,2)+" kHz":String(hz,0)+" Hz";};
+  s->valueFromTextFunction=[](const String& text){return text.getDoubleValue()*(text.containsIgnoreCase("khz")?1000:1);};
+ }
+#endif
  s->setColour(Slider::textBoxOutlineColourId,Colours::transparentBlack);s->setColour(Slider::textBoxBackgroundColourId,Colours::transparentBlack);s->updateText();return;}
  for(auto* child:c.getChildren())tidy(*child);}
  void resized()override{
