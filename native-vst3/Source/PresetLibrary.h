@@ -71,7 +71,13 @@ public:
         return marker.replaceWithText(hash)?juce::Result::ok():juce::Result::fail("Cannot record factory-bank retirement.");
     }
     juce::Result clearInstalledFactoryBank(){
-        auto result=reload();
+        auto result=prepareProcessLock(directory,"FactoryReset");
+        if(result.failed())return result;
+        juce::InterProcessLock migration(processLockName(directory,"FactoryReset"));
+        if(!migration.enter(5000))
+            return juce::Result::fail("Another instance is updating the factory bank. Reopen BANK to retry.");
+        const juce::ScopeGuard unlock{[&]{migration.exit();}};
+        result=reload();
         if(result.failed()||factoryBankCleared)return result;
 
         std::vector<juce::File> archivedFiles;

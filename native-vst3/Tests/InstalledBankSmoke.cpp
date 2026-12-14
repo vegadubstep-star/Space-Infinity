@@ -181,6 +181,7 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  {
   p->setPresetEffectPresent(6,true);
   p->setPresetEffectPresent(8,true);
+  p->suiteFx().reset();
   p->suiteFx().addEffect(8);
   p->suiteFx().addEffect(11);
   const auto rackOrder=p->suiteFx().order();
@@ -203,8 +204,10 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   need((p->presetFxPresence()&(1<<6))!=0,"Opening the rack changed legacy project data");
  }
  const auto deleted=juce::String("Uuser_OT_Factory_Batch_A05");
- need(bank.remove(bank.indexForKey(deleted)).wasOk()&&p->ensureBundledPresets(true).wasOk()
-      &&bank.indexForKey(deleted)<0,"Installer repair resurrected a deleted preset");
+ need(bank.reload().wasOk(),"Could not refresh the preset index after opening a second instance");
+ const auto removed=bank.remove(bank.indexForKey(deleted));
+ if(removed.failed())throw std::runtime_error(removed.getErrorMessage().toStdString());
+ need(p->ensureBundledPresets(true).wasOk()&&bank.indexForKey(deleted)<0,"Installer repair resurrected a deleted preset");
  std::cout<<"Fresh factory bank, all ten wavetables, old-bank migration, project recall, manual reimport and export passed\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<"Factory reset: "<<e.what()<<'\n';return 94;}}

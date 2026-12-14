@@ -19,4 +19,4 @@ jobs:
           cmake -S native-vst3 -B build-test -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPACE_INFINITY_BUILD_TESTS=ON
           cmake --build build-test --target SpaceInfinitySmoke --parallel 4
       - name: Check the factory migration and the expanded effects rack
-        run: xvfb-run -a ctest --test-dir build-test --output-on-failure -R 'SpaceInfinity(InstalledBank|SamplePan|DualLFO|LowWeight|HardwareUI|EnsembleUnison)$'
+        run: xvfb-run -a ctest --test-dir build-test --output-on-failure -R 'SpaceInfinity(InstalledBank|PresetFxRack|SamplePan|DualLFO|LowWeight|HardwareUI|EnsembleUnison)$'
