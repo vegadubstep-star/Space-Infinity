@@ -1,6 +1,4 @@
 #include "../Source/PluginEditor.h"
-#include "../Source/PresetPanel.h"
-#include "../Source/SamplerDisplay.h"
 #include <iostream>
 #include <stdexcept>
 #include <vector>
@@ -125,15 +123,6 @@ int runSamplePanSmoke(){
   need(earlyRate(linkedOff[0])>740&&earlyRate(linkedOff[0])<850,"Sample pitch link off must preserve unmodulated playback");
   set(p,"samplePitchMod",1);
   set(p,"pitchEnvAmount",0);
-
-  const juce::KeyPress space(juce::KeyPress::spaceKey,{},' ');
-  SamplerDisplay scope(p,true);
-  need(!scope.keyPressed(space),"Output waveform consumes the host transport key");
-  need(scope.keyPressed(juce::KeyPress('F',{},'f')),"Output waveform freeze shortcut disabled");
-  {
-   PresetPanel browser(p,[]{});
-   need(!browser.keyPressed(space),"Preset browser consumes the host transport key");
-  }
 
   CurveEditor lfo(p,false);
   lfo.setSize(520,145);

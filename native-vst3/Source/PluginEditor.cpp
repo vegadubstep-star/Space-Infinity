@@ -861,7 +861,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     // Text boxes are constructed before their sliders acquire this parent.
     // Refresh cached child artwork once the complete control tree is attached.
     sendLookAndFeelChange();
-    keyboardFocusPolicy=std::make_unique<KeyboardFocusPolicy>(*this,juce::PluginHostType().type==juce::PluginHostType::FruityLoops);
+    keyboardFocusPolicy=std::make_unique<KeyboardFocusPolicy>(*this);
     startTimerHz(30);
 }
 SpaceInfinityEditor::~SpaceInfinityEditor(){
@@ -905,7 +905,7 @@ void SpaceInfinityEditor::openPresetManager(){
     const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
     openPopup(std::make_unique<PresetPanel>(processor,
         [safe]{if(safe!=nullptr)safe->refreshPresetMenu();},
-        [safe]{if(safe!=nullptr&&safe->keyboardFocusPolicy)safe->keyboardFocusPolicy->restorePlaybackFocus(true);}),
+        [safe]{if(safe!=nullptr&&safe->keyboardFocusPolicy)safe->keyboardFocusPolicy->restorePlaybackFocus();}),
         bankButton.getBounds());
 }
 void SpaceInfinityEditor::choosePolishedFolder(bool exportAfterSelection){
