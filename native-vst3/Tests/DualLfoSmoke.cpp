@@ -1,13 +1,14 @@
 #include "../Source/PluginEditor.h"
 #include <iostream>
 #include "../Source/TimingReadout.h"
+#include "../Source/StudioRack.h"
+#include "../Source/SpaceStackFx.h"
 #include "../Source/MainWorkbench.h"
 #include <stdexcept>
 namespace {
 void need(bool ok,const char* reason){if(!ok)throw std::runtime_error(reason);}
 void set(SpaceInfinityProcessor& p,const juce::String& id,float v){auto* a=p.state.getParameter(id);need(a!=nullptr,"missing LFO parameter");a->setValueNotifyingHost(a->convertTo0to1(v));}
 juce::Component* named(juce::Component& c,const juce::String& name){if(c.getName()==name)return &c;for(auto* child:c.getChildren())if(auto* found=named(*child,name))return found;return nullptr;}
-juce::Slider* parameterSlider(juce::Component& c,const juce::String& id){if(c.getProperties()["modParam"].toString()==id)return dynamic_cast<juce::Slider*>(&c);for(auto* child:c.getChildren())if(auto* found=parameterSlider(*child,id))return found;return nullptr;}
 juce::MouseEvent event(juce::Component& c,juce::Point<float> at,int flags=0){return {juce::Desktop::getInstance().getMainMouseSource(),at,juce::ModifierKeys(flags),1,0,0,0,0,&c,&c,juce::Time::getCurrentTime(),at,juce::Time::getCurrentTime(),1,false};}
 double sound(float level){auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(0);for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","gateEnabled","pumpEnabled","eqEnabled","convolverEnabled","osc2Enabled"})set(*p,id,0);set(*p,"gain",.2f);set(*p,"subLevel",0);set(*p,"noiseLevel",0);set(*p,"osc1Gain",-30);set(*p,"routeA",0);set(*p,"ampSustain",1);set(*p,"attack",0);p->enableLfoCurve(1);set(*p,p->lfoParameterId(1,"CurveCount"),2);for(int i=0;i<2;++i){set(*p,p->lfoParameterId(1,"X")+juce::String(i),float(i));set(*p,p->lfoParameterId(1,"Y")+juce::String(i),level);}set(*p,p->lfoParameterId(1,"Enabled"),1);need(p->dropModulation("INFINITY:LFO:1","osc1Gain"),"LFO2 FX/synth route");set(*p,p->modulationDepthFor("INFINITY:LFO:1","osc1Gain"),.35f);p->prepareToPlay(48000,64);juce::AudioBuffer<float> b(2,64);double energy=0;for(int n=0;n<180;++n){juce::MidiBuffer midi;if(n==0)midi.addEvent(juce::MidiMessage::noteOn(1,60,.8f),0);p->processBlock(b,midi);if(n>90)for(int i=0;i<64;++i){const float v=b.getSample(0,i);need(std::isfinite(v),"finite LFO audio");energy+=v*v;}}return energy;}
 }
@@ -60,8 +61,22 @@ int runDualLfoSmoke(){try {
     auto* rate=dynamic_cast<juce::Slider*>(named(*editor,"LFO 1 rate"));need(rate&&std::abs(rate->valueFromTextFunction("500 ms")-2)<1e-6,"attached rate retains duration parser");
     auto* delay=dynamic_cast<juce::Slider*>(named(*editor,"LFO 1 Delay"));auto* smooth=dynamic_cast<juce::Slider*>(named(*editor,"LFO 1 Smooth"));
     need(delay&&std::abs(delay->valueFromTextFunction("250 ms")-.25)<1e-6,"attached delay parses milliseconds");need(smooth&&std::abs(smooth->valueFromTextFunction("0.1 s")-100)<1e-6,"attached smooth parses seconds");
-    for(auto id:{"chorusRate","flangerRate","phaserRate"}){auto* rateKnob=parameterSlider(*editor,id);need(rateKnob&&rateKnob->textFromValueFunction(.25).contains("0.250")&&std::abs(rateKnob->valueFromTextFunction("2 s")-.5)<1e-6,"FX rates show fractions and accept durations");}
-    auto* echo=parameterSlider(*editor,"echoTimeL");auto* ir=parameterSlider(*editor,"irAttack");auto* tone=parameterSlider(*editor,"distTone");need(echo&&std::abs(echo->valueFromTextFunction("250 ms")-.25)<1e-6,"FX seconds field parses milliseconds");need(ir&&std::abs(ir->valueFromTextFunction("0.1 s")-100)<1e-6,"FX millisecond field parses seconds");need(tone&&tone->valueFromTextFunction("4 kHz")==4000,"FX frequency parses kHz");
+    {
+        for(int type:{1,12,11,9,2,3})p->suiteFx().addEffect(type);
+        StudioRack rack(*p);rack.setSize(1050,740);rack.setVisible(true);
+        juce::Thread::sleep(110);juce::Timer::callPendingTimersSynchronously();
+        for(const auto* name:{"Rack chorus rate","Rack flanger rate","Rack phaser rate"}){
+            auto* control=dynamic_cast<juce::Slider*>(named(rack,name));
+            need(control&&control->textFromValueFunction(.25).contains("0.250")&&
+                 std::abs(control->valueFromTextFunction("2 s")-.5)<1e-6,"Modern rack rates show fractions and accept durations");
+        }
+        auto* echo=dynamic_cast<juce::Slider*>(named(rack,"Rack left delay time"));
+        auto* ir=dynamic_cast<juce::Slider*>(named(rack,"Rack convolver attack"));
+        auto* tone=dynamic_cast<juce::Slider*>(named(rack,"Rack distortion filter frequency"));
+        need(echo&&echo->valueFromTextFunction("250 ms")==250,"Rack delay accepts milliseconds");
+        need(ir&&std::abs(ir->valueFromTextFunction("0.1 s")-100)<1e-6,"Rack convolver accepts seconds");
+        need(tone&&tone->valueFromTextFunction("4 kHz")==4000,"Rack filter accepts kHz");
+    }
     editor->setSize(1000,790);
     auto* hoverGraph=dynamic_cast<CurveEditor*>(named(*editor,"LFO 1 curve"));need(hoverGraph!=nullptr,"visible numbered graph");hoverGraph->mouseMove(event(*hoverGraph,hoverGraph->plotBounds().getCentre()));need(hoverGraph->getTooltip().contains("3.2s")&&hoverGraph->getTooltip().contains("50%"),"hover readout matches graph time and level");
     auto* secondPane=dynamic_cast<LfoPane*>(named(*editor,"LFO 2 editor"));need(secondPane!=nullptr,"second numbered pane");secondPane->select(1);
