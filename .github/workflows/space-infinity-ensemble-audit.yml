@@ -1,0 +1,35 @@
+name: Space Infinity native ensemble audition
+on:
+  push:
+    branches: [codex/ensemble-native-audit-0920]
+permissions:
+  contents: read
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libasound2-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev xvfb xauth x11-xkb-utils
+      - name: Build the native audition executable
+        run: |
+          cmake -S native-vst3 -B build-audition -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPACE_INFINITY_BUILD_TESTS=ON
+          cmake --build build-audition --target SpaceInfinitySoundAudit --parallel 4
+      - name: Stage the executable and virtual display
+        run: |
+          mkdir -p audition/runtime
+          cp build-audition/SpaceInfinitySoundAudit_artefacts/Release/SpaceInfinitySoundAudit audition/
+          strip audition/SpaceInfinitySoundAudit
+          cp /usr/bin/Xvfb /usr/bin/xkbcomp /usr/bin/xauth audition/
+          cp -L /usr/lib/x86_64-linux-gnu/libXfont2.so.2 audition/runtime/
+          tar -czf Space-Infinity-Ensemble-Audit-Linux.tar.gz -C audition .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Space-Infinity-Ensemble-Audit-Linux
+          path: Space-Infinity-Ensemble-Audit-Linux.tar.gz
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error

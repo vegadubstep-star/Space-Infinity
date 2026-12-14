@@ -44,12 +44,12 @@ struct Report{juce::File out;juce::Array<juce::var> rows;juce::String inputHash;
 juce::StringArray safety(const juce::var& m,bool audible=true){juce::StringArray errors;if(!bool(m["finite"]))errors.add("Non-finite output");if(double(m["peak"])>1.00001)errors.add("Sample peak clipping");if(double(m["true_peak_4x"])>1.002)errors.add("Reconstructed peak above 0 dBTP");if(audible&&double(m["rms"])<1.e-6)errors.add("Silent output");return errors;}
 }
 int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3)return 2;const juce::File out(argv[1]);out.createDirectory();const juce::String requestedGroup(argv[2]);forceLegacySound=requestedGroup.endsWith("-legacy");const juce::String group=forceLegacySound?requestedGroup.dropLastCharacters(7):requestedGroup;const int first=argc>3?juce::String(argv[3]).getIntValue():1,last=argc>4?juce::String(argv[4]).getIntValue():501;const bool authored=group.startsWith("collection"),shared=authored&&argc>5&&juce::File(argv[5]).isDirectory(),keep=shared||(argc>6&&juce::String(argv[6])=="keep");const auto runtime=shared?juce::File(argv[5]):out.getChildFile("Runtime_"+group+"_"+juce::String(first));struct Cleanup{juce::File path;bool keep;~Cleanup(){if(!keep)path.deleteRecursively();}} cleanup{runtime,keep};auto p=std::make_unique<SpaceInfinityProcessor>(runtime,group=="bank");Report report{out.getChildFile(requestedGroup+"_"+juce::String(first)+".json")};
- maximumVelocity=group=="collection-max"||group=="collection-curation"||group=="collection-controls-max";
+ maximumVelocity=group=="collection-ceiling"||group=="collection-max"||group=="collection-curation"||group=="collection-controls-max";
  if(authored){
   if(argc<6)throw std::runtime_error("Collection mode needs a preset-bank ZIP or prepared runtime directory");if(!shared){int imported=0;const auto loaded=p->presetBank().importBank(juce::File(argv[5]),imported);if(loaded.failed())throw std::runtime_error(loaded.getErrorMessage().toStdString());}
   const auto focus=argc>7?juce::JSON::parse(juce::File(argv[7])):juce::var{};
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;
-   referenceVelocity=entry.category=="Piano & Keys"&&group=="collection-controls-max"?100:110;maximumVelocity=(group=="collection-max"||group=="collection-curation"||group=="collection-controls-max")&&referenceVelocity!=100;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
+   referenceVelocity=entry.category=="Piano & Keys"&&group=="collection-controls-max"?100:110;maximumVelocity=(group=="collection-ceiling"||group=="collection-max"||group=="collection-curation"||group=="collection-controls-max")&&referenceVelocity!=100;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
    if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");report.inputHash=juce::SHA256(runtime.getChildFile(entry.file)).toHexString();juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
    if(group=="collection-curation"){
     // Compare at the same played fundamental, without ambience masking a shared voice.
@@ -110,11 +110,27 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    auto normalAudio=render(*p,48000,256,pad?5.:4.2,{root},pad?3.8:.24,{},events);auto normal=metrics(normalAudio);normal.getDynamicObject()->setProperty("first_hit_rms",rms(normalAudio,.02,.22));normal.getDynamicObject()->setProperty("fourth_hit_rms",rms(normalAudio,1.67,1.87));
    auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("normal",normal);data->setProperty("source",get(*p,"source"));data->setProperty("sample_start",get(*p,"sampleStart"));data->setProperty("reference_gain_db",get(*p,"presetReferenceGain"));auto errors=safety(normal);
    data->setProperty("reference_velocity",maximumVelocity?127:referenceVelocity);
-   if(group!="collection-survey"&&(p->state.state.getProperty("macroLabel0").toString()=="OPEN"||bass)){
+   if(group!="collection-survey"&&group!="collection-ceiling"&&(p->state.state.getProperty("macroLabel0").toString()=="OPEN"||bass)){
     for(float open:{0.f,.5f,1.f}){restore();put(*p,"freeMacro0",open);const auto m=metrics(render(*p,48000,256,pad?3.8:2.2,{root},pad?3.2:1.7));data->setProperty("open_"+juce::String(int(open*100)),m);for(const auto& error:safety(m))errors.add("OPEN "+juce::String(open)+": "+error);}
     restore();auto sweep=metrics(render(*p,48000,257,3.2,{root},2.7,[&](double time){put(*p,"freeMacro0",float(juce::jlimit(0.,1.,time/2.5)));}));data->setProperty("sweep",sweep);for(const auto& error:safety(sweep))errors.add("Sweep: "+error);
    }
    restore();for(int macro=0;macro<3;++macro){put(*p,"freeMacro"+juce::String(macro),1);put(*p,"macro"+juce::String(macro),1);}const auto stress=metrics(render(*p,48000,257,pad?3.8:2.2,bass?std::vector<int>{root-12}:std::vector<int>{root,root+3,root+7,root+12},pad?3.1:1.6));data->setProperty("stress",stress);for(const auto& error:safety(stress))errors.add("Stress: "+error);
+   if(group=="collection-ceiling"){
+    restore();
+    const auto chord=bass||drone?std::vector<int>{root-5,root}:std::vector<int>{root-5,root,root+4,root+7};
+    const auto sustained=metrics(render(*p,48000,127,pad?7.2:2.1,chord,pad?5.25:1.6));
+    data->setProperty("chord",sustained);
+    for(const auto& e:safety(sustained))errors.add("Wide-register chord: "+e);
+    if(pad){
+     restore();
+     const auto high=metrics(render(*p,48000,384,5.8,{root+12,root+19,root+24},4.65));
+     data->setProperty("upper_chord",high);
+     for(const auto& e:safety(high))errors.add("Upper chord: "+e);
+    }
+    juce::Array<juce::var> modules;
+    for(const auto& m:p->suiteFx().order())modules.add(m.second);
+    data->setProperty("rack_types",modules);
+   }
    if(group=="collection-max")for(int key:{36,48,60,72,84})for(int extreme:{0,1}){
     if(key==60&&extreme==1)continue;restore();if(extreme)for(int m=0;m<3;++m){put(*p,"freeMacro"+juce::String(m),1);put(*p,"macro"+juce::String(m),1);}
     const auto range=metrics(render(*p,48000,256,2.2,{key,key+3,key+7,key+12},1.6));const auto label="key"+juce::String(key)+(extreme?"_max":"_normal");data->setProperty(label,range);for(const auto& error:safety(range))errors.add(label+": "+error);
