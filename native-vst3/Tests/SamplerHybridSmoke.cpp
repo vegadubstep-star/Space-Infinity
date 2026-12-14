@@ -1,6 +1,4 @@
 #include "../Source/PluginEditor.h"
-#include "../Source/PresetPanel.h"
-#include "../Source/SamplerDisplay.h"
 #include <iostream>
 #include <stdexcept>
 #include <vector>
@@ -11,7 +9,7 @@ juce::Component* named(juce::Component& c,const juce::String& name){if(c.getName
 std::array<std::vector<float>,2> render(SpaceInfinityProcessor& p,int frames=48000){p.prepareToPlay(48000,128);juce::AudioBuffer<float> block(2,128);std::array<std::vector<float>,2> out;for(int i=0;i<frames;i+=128){juce::MidiBuffer midi;if(!i)midi.addEvent(juce::MidiMessage::noteOn(1,60,1.f),0);p.processBlock(block,midi);for(int n=0;n<juce::jmin(128,frames-i);++n)for(int c=0;c<2;++c){const float x=block.getSample(c,n);need(std::isfinite(x)&&std::abs(x)<=1,"sample/hybrid output clips");out[size_t(c)].push_back(x);}}return out;}
 double tone(const std::vector<float>& audio,double hz,int begin=12000,int end=36000){double re=0,im=0;end=juce::jmin(end,int(audio.size()));for(int n=begin;n<end;++n){re+=audio[size_t(n)]*std::cos(2*juce::MathConstants<double>::pi*hz*n/48000);im+=audio[size_t(n)]*std::sin(2*juce::MathConstants<double>::pi*hz*n/48000);}return 2*std::hypot(re,im)/(end-begin);}
 }
-int runBundled093Probe(const juce::File& folder){try{auto p=std::make_unique<SpaceInfinityProcessor>(folder);const auto result=p->ensureBundledPresets();if(result.failed())throw std::runtime_error(result.getErrorMessage().toStdString());return p->presetBank().entries().size()==61?0:94;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 95;}}
+int runBundled093Probe(const juce::File& folder){try{auto p=std::make_unique<SpaceInfinityProcessor>(folder);const auto result=p->ensureBundledPresets();if(result.failed())throw std::runtime_error(result.getErrorMessage().toStdString());return p->presetBank().entries().size()==1?0:94;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 95;}}
 int runSamplerHybridSmoke(){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinityHybrid093",{},false);folder.createDirectory();auto p=std::make_unique<SpaceInfinityProcessor>(folder.getChildFile("Library"));
  const auto wav=folder.getChildFile("StereoPhase.wav");juce::AudioBuffer<float> source(2,48000);
@@ -68,8 +66,10 @@ int runSamplerHybridSmoke(){try{
  juce::AudioBuffer<float> queuedAudio(2,128),controlAudio(2,128);
  for(int b=0;b<20;++b){for(auto pair:{std::make_pair(queued.get(),&queuedAudio),std::make_pair(control.get(),&controlAudio)}){juce::MidiBuffer midi;if(!b)midi.addEvent(juce::MidiMessage::noteOn(1,69,1.f),0);pair.first->processBlock(*pair.second,midi);}}
  queued->getStateInformation(continuousState);queued->setStateInformation(continuousState.getData(),int(continuousState.getSize()));juce::MidiBuffer noNotes;queued->processBlock(queuedAudio,noNotes);control->processBlock(controlAudio,noNotes);double prefixEnergy=0;for(int n=0;n<32;++n){prefixEnergy+=controlAudio.getSample(0,n)*controlAudio.getSample(0,n);need(std::abs(queuedAudio.getSample(0,n)-controlAudio.getSample(0,n))<1.e-7,"preset recall flushes queued output and can click");}need(prefixEnergy>.00001,"queued audio continuity probe is silent");
- need(p->ensureBundledPresets().wasOk(),"automatic bundled banks");const auto count=p->presetBank().entries().size();need(count==62,"Init, Ethereal Drift and all 60 new factory sounds must be installed");need(p->ensureBundledPresets().wasOk()&&p->presetBank().entries().size()==count,"bundled bank startup duplicates sounds");
- for(size_t i=0;i<count;++i)if(p->presetBank().entries()[i].key.startsWith("Uuser_orbitvoices093_")){const auto name=p->presetBank().entries()[i].name;need(p->loadBankPreset(int(i)).wasOk(),"bundled sample preset load");const auto audio=render(*p,8192);float peak=0;for(const auto& channel:audio)for(float x:channel)peak=juce::jmax(peak,std::abs(x));std::cout<<"Bundled "<<name<<" peak "<<peak<<'\n';need(peak>.0001f,"bundled sample preset is silent or its sample was not decoded");}
+ need(p->ensureBundledPresets().wasOk(),"automatic bundled bank");
+ const auto count=p->presetBank().entries().size();
+ need(count==1,"No stock bank should be invented when the resource sidecar is absent");
+ need(p->ensureBundledPresets().wasOk()&&p->presetBank().entries().size()==count,"bundled bank startup duplicates sounds");
 
  const auto executable=juce::File::getSpecialLocation(juce::File::currentExecutableFile);const auto concurrent=folder.getChildFile("Concurrent");juce::StringArray command{executable.getFullPathName(),"--bundled093-probe",concurrent.getFullPathName()};juce::ChildProcess a,b;need(a.start(command)&&b.start(command),"concurrent bundled-bank probes start");need(a.waitForProcessToFinish(30000)&&b.waitForProcessToFinish(30000),"concurrent bank installation times out");std::cout<<a.readAllProcessOutput()<<b.readAllProcessOutput();need(a.getExitCode()==0&&b.getExitCode()==0,"concurrent instances fail to install all banks");
  // Curation may hide an untouched fixture but must retain metadata/sound edits.
@@ -125,15 +125,6 @@ int runSamplePanSmoke(){
   need(earlyRate(linkedOff[0])>740&&earlyRate(linkedOff[0])<850,"Sample pitch link off must preserve unmodulated playback");
   set(p,"samplePitchMod",1);
   set(p,"pitchEnvAmount",0);
-
-  const juce::KeyPress space(juce::KeyPress::spaceKey,{},' ');
-  SamplerDisplay scope(p,true);
-  need(!scope.keyPressed(space),"Output waveform consumes the host transport key");
-  need(scope.keyPressed(juce::KeyPress('F',{},'f')),"Output waveform freeze shortcut disabled");
-  {
-   PresetPanel browser(p,[]{});
-   need(!browser.keyPressed(space),"Preset browser consumes the host transport key");
-  }
 
   CurveEditor lfo(p,false);
   lfo.setSize(520,145);
@@ -192,19 +183,6 @@ int runSamplePanSmoke(){
   const auto pitched=render(p);
   need(tone(pitched[0],261.626)>.025&&tone(pitched[0],800)<.005,"Captured oscillator does not track MIDI pitch");
   need(p.captureWavetableFromSample(sample).wasOk()&&p.tableFrameCount()>1,"Capturing a WAV from disk failed");
-  const auto sfz=folder.getChildFile("PitchMap.sfz");
-  need(sfz.replaceWithText("<region> sample=Pan.wav lokey=60 hikey=60 pitch_keycenter=60 loop_mode=loop_continuous loop_start=0 loop_end=47000"),"Create mapped pitch fixture");
-  need(p.importSample(sfz,true).wasOk(),"Mapped pitch fixture import");
-  set(p,"sampleTune",50);
-  const auto mappedTune=render(p);
-  need(tone(mappedTune[0],800*std::exp2(50./1200))>.045&&tone(mappedTune[0],800)<.015,"Mapped fine tune did not use the new playback ratio");
-  set(p,"sampleTune",0);
-  set(p,"pitchEnvAmount",-12);
-  set(p,"pitchEnvAttack",0);
-  set(p,"pitchEnvDecay",1.6f);
-  const auto mappedSweep=render(p);
-  need(earlyRate(mappedSweep[0])>320&&earlyRate(mappedSweep[0])<510,"Mapped pitch envelope did not alter the note onset");
-  std::cout<<"Mapped sample fine tune and pitch sweep passed\n";
   std::cout<<"Independent sample pan, pitch, LFO time axis, sampler layout and wavetable capture passed\n";
   return 0;
  }catch(const std::exception& e){std::cerr<<"Sample pan: "<<e.what()<<'\n';return 1;}

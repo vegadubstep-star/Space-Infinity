@@ -39,6 +39,8 @@ if ([version]$version -ge [version]'0.9.14') {
 }
 $release = Join-Path $ProjectRoot "release"
 New-Item -ItemType Directory -Path $release -Force | Out-Null
+$oldBank = Join-Path $bundle 'Contents/Resources/Space-Infinity-Factory-Library.zip'
+if (Test-Path -LiteralPath $oldBank) { throw 'The plug-in bundle still contains an old factory bank. Clean the build directory and retry.' }
 $definition = Join-Path $ProjectRoot "installer\SpaceInfinity.iss"
 & $InnoCompiler "/DVst3Bundle=$bundle" "/DReleaseDir=$release" "/DInfinityVersion=$version" $definition
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
@@ -50,6 +52,7 @@ Compress-Archive -LiteralPath $bundle -DestinationPath $archive -Force
 Get-FileHash -Algorithm SHA256 -LiteralPath $setup,$archive
 
 
+if ([version]$version -ge [version]'0.9.22') { return }
 if ([version]$version -ge [version]'0.9.5') {
     & (Join-Path $PSScriptRoot 'package-current-windows.ps1') -ReleaseDir $release -Version $version
     return

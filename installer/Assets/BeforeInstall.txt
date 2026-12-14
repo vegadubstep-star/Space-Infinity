@@ -1,28 +1,17 @@
 INFINITY
 Orbital Trance
 
-READY FOR YOUR NEXT TRACK
+Close FL Studio and any other audio applications before updating. The
+installer needs administrator access to the shared Windows x64 VST3 folder.
 
-This installer adds the Windows x64 VST3 instrument to the standard shared
-VST3 folder. Your DAW may need a plug-in rescan afterwards.
+FACTORY PRESETS
 
-BEFORE YOU BEGIN
+Infinity starts with Init and the new sounds in the Factory Batch bank. The previous factory library is removed from the preset browser
+when you first open this version. Old factory copies and the previous
+index are archived in the preset folder under Backups.
 
-Close FL Studio and any other audio applications so the plug-in can update.
-The installer requires administrator access to the shared VST3 folder.
+Your saved user presets, exported polished presets and existing project
+states stay available. To add another Infinity bank, choose Load Bank
+in the preset browser and select its ZIP.
 
-YOUR FACTORY LIBRARY
-
-Open the preset browser to find the factory leads, stabs, keys and instruments,
-plus 20 trance pads and 10 low, old-school drones. These sounds are available
-automatically. To add another Infinity preset bank, choose Load Bank and
-select its ZIP. The 100 editable arp patterns are available separately.
-
-YOUR OWN SOUNDS
-
-Saved presets, edited factory replacements and project states are retained.
-Keep your personal preset backups when moving to another computer.
-
-AFTER INSTALLATION
-
-Open your DAW, rescan VST3 plug-ins, then select INFINITY.
+After installing, open your DAW, rescan VST3 plug-ins and select Infinity.

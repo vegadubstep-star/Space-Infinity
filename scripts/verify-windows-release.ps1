@@ -43,6 +43,9 @@ try {
                 (Get-FileHash -LiteralPath (Join-Path $installed $relative)).Hash) { throw "Missing or changed installed recording credit: $notice" }
         }
     }
+    $oldFactory = Join-Path $installed 'Contents/Resources/Space-Infinity-Factory-Library.zip'
+    if (Test-Path -LiteralPath $oldFactory) { throw 'The installer retained the old factory sidecar.' }
+    [IO.File]::WriteAllText($oldFactory, 'Previous factory library marker')
     # Exercise a real in-place upgrade, including obsolete bundle content and
     # user data outside the managed plug-in. Do not uninstall first: that would
     # conceal the upgrade behaviour the owner will actually encounter.
@@ -69,7 +72,7 @@ try {
     if ((Get-FileHash -LiteralPath $binary).Hash -ne (Get-FileHash -LiteralPath $installedBinary).Hash) { throw 'Blocked upgrade altered the installed binary.' }
     $upgrade = Start-Process -FilePath $setup[0].FullName -ArgumentList $setupArgs -Wait -PassThru
     if ($upgrade.ExitCode -ne 0) { Get-Content -LiteralPath $log; throw "Upgrade exit $($upgrade.ExitCode)." }
-    if (Test-Path -LiteralPath $obsolete) { throw 'Upgrade retained obsolete previous-version files.' }
+    if ((Test-Path -LiteralPath $obsolete) -or (Test-Path -LiteralPath $oldFactory)) { throw 'Upgrade retained obsolete previous-version files.' }
     if ((Get-FileHash -LiteralPath $binary).Hash -ne (Get-FileHash -LiteralPath $installedBinary).Hash) { throw 'Upgrade did not replace the previous module correctly.' }
     if ((Get-FileHash -LiteralPath $ownerPreset).Hash -ne $presetHash -or (Get-FileHash -LiteralPath $ownerSample).Hash -ne $sampleHash) { throw 'Upgrade altered owner presets or recordings.' }
     Write-Host '7. In-place upgrade removed obsolete files, blocked an in-use module without damage, and preserved owner presets/samples.'

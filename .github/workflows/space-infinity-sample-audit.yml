@@ -1,4 +1,4 @@
-name: Space Infinity native sample controls
+name: Space Infinity native factory and FX checks
 on:
   push:
     branches: [codex/sample-pitch-native-audit-0921]
@@ -18,5 +18,5 @@ jobs:
         run: |
           cmake -S native-vst3 -B build-test -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPACE_INFINITY_BUILD_TESTS=ON
           cmake --build build-test --target SpaceInfinitySmoke --parallel 4
-      - name: Check sample pitch, envelopes and editor controls
-        run: xvfb-run -a ctest --test-dir build-test --output-on-failure -R 'SpaceInfinity(SamplePan|DualLFO|LowWeight|HardwareUI|EnsembleUnison)$'
+      - name: Check the factory migration and the expanded effects rack
+        run: xvfb-run -a ctest --test-dir build-test --output-on-failure -R 'SpaceInfinity(InstalledBank|SamplePan|DualLFO|LowWeight|HardwareUI|EnsembleUnison)$'

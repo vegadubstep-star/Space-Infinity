@@ -2172,60 +2172,21 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         displayedSamplePosition.store(float(at/juce::jmax(1,sample.audio->getNumSamples()-1)),std::memory_order_relaxed);break;}
 }
 juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
-    // Retire untouched sounds from older automatic installs; never reinstall them.
-    int bytes=0;const auto* data=ExtraBankData::getNamedResource("FactoryRetirement_json",bytes);
-    if(!data||bytes<=0)return juce::Result::fail("Factory retirement metadata is missing.");
-    auto result=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));
-    const auto install=[this,repair](const char* id,const char* resource,const char* error){
-        int size=0;
-        const auto* bank=ExtraBankData::getNamedResource(resource,size);
-        return bank&&size>0?library->ensureBundled(id,bank,size_t(size),repair):juce::Result::fail(error);
-    };
-    juce::MemoryBlock curatedPads;
+    auto result=library->clearInstalledFactoryBank();
     if(result.wasOk()){
         const auto module=juce::File::getSpecialLocation(juce::File::currentExecutableFile);
-        const auto collection=module.getParentDirectory().getSiblingFile("Resources")
-            .getChildFile("Space-Infinity-Factory-Library.zip");
-        if(collection.existsAsFile()){
-            constexpr auto maxBytes=128*1024*1024;
+        const auto factory=module.getParentDirectory().getSiblingFile("Resources")
+            .getChildFile("Space-Infinity-Factory-Batch.zip");
+        if(factory.existsAsFile()){
             juce::MemoryBlock bank;
-            if(collection.getSize()>maxBytes||!collection.loadFileAsData(bank))
-                result=juce::Result::fail("Cannot read the installed factory library.");
-            else{
-                juce::MemoryInputStream input(bank,false);
-                juce::ZipFile zip(input);
-                const auto* entry=zip.getEntry("FactorySelection.json");
-                if(!entry||entry->uncompressedSize>1024*1024)
-                    result=juce::Result::fail("Factory library selection is missing.");
-                else if(auto stream=std::unique_ptr<juce::InputStream>(zip.createStreamForEntry(*entry))){
-                    juce::var plan;
-                    result=juce::JSON::parse(stream->readEntireStreamAsString(),plan);
-                    if(result.wasOk()&&!plan["retired"].isArray())
-                        result=juce::Result::fail("Invalid factory library selection.");
-                    if(result.wasOk()){
-                        if(const auto* pads=zip.getEntry("PadBank.zip")){
-                            std::unique_ptr<juce::InputStream> padStream(zip.createStreamForEntry(*pads));
-                            constexpr auto maxPadBytes=32*1024*1024;
-                            if(!padStream||pads->uncompressedSize<1||pads->uncompressedSize>maxPadBytes
-                                ||padStream->readIntoMemoryBlock(curatedPads,int(pads->uncompressedSize))!=size_t(pads->uncompressedSize))
-                                result=juce::Result::fail("Cannot read the curated factory pads and drones.");
-                        }
-                    }
-                    if(result.wasOk())
-                        result=library->ensureBundled("factory60",bank.getData(),bank.getSize(),repair);
-                    if(result.wasOk())
-                        result=library->retireBundled(plan,"factory_selection.sha256");
-                }else result=juce::Result::fail("Cannot open the factory library selection.");
-            }
-        }else result=install("factory60","Infinity_Factory_60_zip","Factory 60 bank is missing.");
+            if(factory.getSize()>8*1024*1024||!factory.loadFileAsData(bank))
+                result=juce::Result::fail("Cannot read the factory batch.");
+            else
+                result=library->ensureBundled(PresetLibrary::currentFactoryBankId,bank.getData(),bank.getSize(),repair);
+        }
     }
-    if(result.wasOk()){
-        if(curatedPads.isEmpty())
-            result=install(PresetLibrary::padBankId,"Infinity_Lift_and_Low_End_zip","Factory pads and drones are missing.");
-        else
-            result=library->ensureBundled(PresetLibrary::padBankId,curatedPads.getData(),curatedPads.getSize(),repair);
-    }
-    bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
+    bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};
+    return result;
 }
 
 void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(comparisonOriginal&&!comparisonSwitching&&comparisonEdited.getSize()){m=comparisonEdited;return;}auto t=state.copyState();juce::StringArray order;for(int stage:presetFxOrder())order.add(juce::String(stage));t.setProperty("presetFxOrder",order.joinIntoString(","),nullptr);t.setProperty("presetFxPresence",presetFxPresence(),nullptr);t.setProperty("presetFxCollapsed",presetFxCollapsed.load(),nullptr);t.setProperty("signalFlowRevision",studioSignalFlow.load()?1:0,nullptr);t.setProperty("soundQualityRevision",refinedSound.load()?1:0,nullptr);t.setProperty("expressionRevision",expressionRevision.load()?1:0,nullptr);t.setProperty("circuitVoicingRevision",circuitVoicing.load()?1:0,nullptr);t.setProperty("gateShapeBank",gateShapeState(),nullptr);t.setProperty("gateEditorSlot",gateEditorShape(),nullptr);std::unique_ptr<juce::XmlElement> xml(t.createXml());
@@ -2344,48 +2305,8 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
     refinedSound.store(xml->getIntAttribute("soundQualityRevision",0)>0);state.replaceState(juce::ValueTree::fromXml(*xml));spaceStack->restore(suite);syncSuiteLatency();restoreGateShapes();restoreFlexibleRoutes();resetVoicesRequested.store(true);if(!comparisonSwitching)captureComparisonBaseline();}
 namespace {
 const juce::var& tranceFactoryBank(){
-    static const auto bank=[]{
-        auto bank=juce::JSON::parse(juce::String::fromUTF8(FactoryBankData::TranceFactoryBank_json,FactoryBankData::TranceFactoryBank_jsonSize));
-        auto pad=juce::JSON::parse(R"json({
-          "name":"Ethereal Drift","category":"Pads","creator":"Orbital Audio","tags":"Analog, Trance, Pad",
-          "reference":"Orbital Trance warm analogue pad demo",
-          "play":"Hold a chord and bring up Movement and Space for a slow breakdown swell.",
-          "signalFlowRevision":1,"space_stack_chain":14,
-          "macro_labels":["WARMTH","MOVEMENT","SPACE"],
-          "settings":{
-            "source":0,"wave":0,"osc2Wave":12,"mix":0.19,"osc1Unison":7,"osc2Unison":3,
-            "osc1Enabled":1,"osc2Enabled":1,"modernUnison":1,"manualUnison":0,"softUnison":1,
-            "osc1Detune":0.16,"osc2Detune":0.10,"osc1Width":0.54,"osc2Width":0.37,
-            "osc1PhaseReset":0,"osc2PhaseReset":0,"cleanVCO":1,"independentWTPos":1,
-            "osc2WTPos":0.15,"ampTimed":1,"ampLong":1,"attack":0.29,"ampDecay":2.1,
-            "ampSustain":0.76,"release":0.76,"filterAttack":0.96,"filterDecay":2.9,
-            "filterSustain":0.68,"filterRelease":0.93,"filterEnvAmount":0.48,
-            "filterMode":0,"cutoff":2650,"res":0.08,"filterInputDrive":0.16,"gain":0.66,"presetTrim":9.0,"subLevel":0,
-            "noiseLevel":0,"analogueUpgrade":1,"analogueLabEnabled":1,"analogueLabRange":1,
-            "analogueOscDrift":0.12,"analogueFilterSpread":0.22,"analogueEnvSpread":0.17,
-            "analogueVoiceSpread":0.14,"labWarmth":0.16,"labVoiceStereo":0.30,"outputSafety":1,
-            "compEnabled":0,"chorusEnabled":0,"flangerEnabled":0,"phaserEnabled":0,
-            "reverbEnabled":0,"delayEnabled":0,"convolverEnabled":0,"distEnabled":0,
-            "gateEnabled":0,"pumpEnabled":0,"eqEnabled":0
-          },
-          "lfo":{"hz":0.13,"smooth_ms":240,"target":"cutoff","depth":0.035},
-          "macros":[
-            {"source":0,"target":"filterInputDrive","depth":0.10},
-            {"source":0,"target":"cutoff","depth":-0.025},
-            {"source":1,"target":"mix","depth":0.16},
-            {"source":1,"target":"designerLfo1Speed","depth":0.017},
-            {"source":2,"target":"SS_S3_fx9p11","depth":0.13},
-            {"source":2,"target":"SS_S4_fx10p14","depth":0.24},
-            {"source":3,"target":"mix","depth":0.045},
-            {"source":3,"target":"osc2WTPos","depth":0.12}
-          ]
-        })json");
-        if(auto* obj=bank.getDynamicObject()){
-            auto patches=obj->getProperty("presets");
-            if(auto* presets=patches.getArray()){presets->add(pad);obj->setProperty("presets",patches);}
-        }
-        return bank;
-    }();
+    static const auto bank=juce::JSON::parse(juce::String::fromUTF8(
+        FactoryBankData::TranceFactoryBank_json,FactoryBankData::TranceFactoryBank_jsonSize));
     return bank;
 }
 }

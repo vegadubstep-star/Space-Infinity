@@ -46,9 +46,9 @@ RestartApplications=no
 
 [Messages]
 WelcomeLabel1=INFINITY
-WelcomeLabel2=The Orbital Trance synthesiser.%n%n60 new factory sounds for trance, Makina and expressive instruments, ready inside the instrument.%n%nSetup replaces the previous installed version and removes its obsolete plug-in files. Your saved presets, samples and projects are kept.%n%nClose FL Studio and any other audio applications before continuing.
+WelcomeLabel2=The Orbital Trance synthesiser.%n%nThe new factory batch includes new sounds ready to play.%n%nSetup replaces the previous installed version and removes its obsolete plug-in files. Your saved presets, samples and projects are kept.%n%nClose FL Studio and any other audio applications before continuing.
 FinishedHeadingLabel=Your next idea starts here.
-FinishedLabel=Infinity is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load Infinity. Your factory presets, including the pads and drones, are available automatically. Use Load Bank in the preset browser to add other Infinity bank ZIPs.
+FinishedLabel=Infinity is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load Infinity. The new factory sounds are available in the preset browser. Use Load Bank to add your other Infinity bank ZIPs.
 
 [InstallDelete]
 ; Delete only the managed plug-in bundle, never its parent VST3 directory or
@@ -63,7 +63,8 @@ Source: "..\native-vst3\Assets\Fonts\OFL.txt"; DestDir: "{app}\Licenses"; DestNa
 Source: "..\native-vst3\Assets\Fonts\BarlowCondensed-OFL.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "..\native-vst3\Assets\Fonts\IBMPlexMono-OFL.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "{#Vst3Bundle}\*"; DestDir: "{app}\SPACE INFINITY.vst3"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{src}\Space-Infinity-Factory-Library.zip"; DestDir: "{app}\SPACE INFINITY.vst3\Contents\Resources"; Flags: external skipifsourcedoesntexist ignoreversion
+
+Source: "{src}\Space-Infinity-Factory-Batch.zip"; DestDir: "{app}\SPACE INFINITY.vst3\Contents\Resources"; Flags: external skipifsourcedoesntexist ignoreversion
 
 [Code]
 function OpenPluginForReplacement(FileName: String; DesiredAccess, ShareMode,
