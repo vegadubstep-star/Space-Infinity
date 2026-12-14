@@ -178,6 +178,30 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   need(p->loadBankPreset(index).wasOk()&&p->exportPolishedPreset().failed()
       &&output.loadFileAsString()=="unrelated","An unrelated file was overwritten");
  }
+ {
+  p->setPresetEffectPresent(6,true);
+  p->setPresetEffectPresent(8,true);
+  p->suiteFx().addEffect(8);
+  p->suiteFx().addEffect(11);
+  const auto rackOrder=p->suiteFx().order();
+  need(rackOrder.size()==2&&rackOrder[0].second==8&&rackOrder[1].second==11,
+       "Modern Multiband and Phaser were not added to the rack");
+  std::unique_ptr<juce::AudioProcessorEditor> editor(p->createEditor());
+  juce::TextButton* fx=nullptr;
+  for(auto* component:editor->getChildren())
+   if(auto* button=dynamic_cast<juce::TextButton*>(component);button&&button->getButtonText()=="FX")fx=button;
+  need(fx&&bool(fx->onClick),"FX tab missing");
+  fx->onClick();
+  auto find=[&](auto&& self,juce::Component& parent,const juce::String& name)->juce::Component*{
+   if(parent.getName()==name)return &parent;
+   for(auto* child:parent.getChildren())if(auto* found=self(self,*child,name))return found;
+   return nullptr;
+  };
+  auto* view=find(find,*editor,"Main FX rack");
+  need(view&&find(find,*view,"SpaceStack native effects suite"),"Modern effects rack missing");
+  need(!find(find,*view,"FX detail view"),"The legacy preset effects are still attached to the rack");
+  need((p->presetFxPresence()&(1<<6))!=0,"Opening the rack changed legacy project data");
+ }
  const auto deleted=juce::String("Uuser_OT_Factory_Batch_A05");
  need(bank.remove(bank.indexForKey(deleted)).wasOk()&&p->ensureBundledPresets(true).wasOk()
       &&bank.indexForKey(deleted)<0,"Installer repair resurrected a deleted preset");

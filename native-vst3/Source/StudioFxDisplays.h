@@ -115,7 +115,7 @@ public:
 };
 class StereoDisplay final : public juce::Component,public juce::SettableTooltipClient,private juce::Timer {
 public:
-    StereoDisplay(SpaceInfinityProcessor& p,int stage):processor(p),index(stage){setName(stage==4?"Chorus modulation display":stage==5?"Flanger modulation display":"Phaser modulation display");setTooltip("L/R modulation guide from the current effect settings. Rate controls marker speed, depth controls the curve height. Double-click for the live stereo phase analyser; double-click again to return.");startTimerHz(25);}
+    StereoDisplay(SpaceInfinityProcessor& p,int stage):processor(p),index(stage){setName(stage==4?"Chorus modulation display":"Flanger modulation display");setTooltip("L/R modulation guide from the current effect settings. Rate controls marker speed, depth controls the curve height. Double-click for the live stereo phase analyser; double-click again to return.");startTimerHz(25);}
     ~StereoDisplay() override {watch(false);}
     void mouseDoubleClick(const juce::MouseEvent&)override{phaseView=!phaseView;watch(phaseView&&onScreen(*this));repaint();}
     void paint(juce::Graphics& g) override {
@@ -144,11 +144,10 @@ private:
     struct Motion{double rate=.25;float depth=0,offset=0;bool dimension=false;};
     Motion motion()const{const auto value=[&](const char* id){return processor.effectiveParameter(id);};Motion result;
         if(index==4&&value("chorusEngine")>.5f){const int mode=juce::jlimit(0,3,int(value("dimensionMode")));constexpr double rates[]{.25,.4,.55,.7};constexpr float depths[]{.6f,1,1.5f,2.2f};result.rate=rates[mode];result.depth=depths[mode]/2.2f;result.dimension=true;}
-        else if(index==6){result.rate=juce::jmax(.01f,value("phaserRate"));result.depth=value("phaserDepth");}
         else{result.rate=juce::jmax(.01f,value(index==4?"chorusRate":"flangerRate"));result.depth=value(index==4?"chorusDepth":"flangerDepth");result.offset=index==5&&value("flangerMode")>.5f?value("flangerStereo")/360:0;}
         return result;
     }
     void watch(bool on){if(watching!=on){processor.watchEffectScope(index,on);watching=on;}}
-    void timerCallback() override {const auto now=juce::Time::getMillisecondCounterHiRes();const double elapsed=juce::jlimit(0.,.1,(now-lastTick)*.001);lastTick=now;const bool visible=onScreen(*this);watch(visible&&phaseView);if(!visible)return;if(processor.effectiveParameter(index==4?"chorusEnabled":index==5?"flangerEnabled":"phaserEnabled")>.5f){phase+=elapsed*motion().rate;phase-=std::floor(phase);}repaint();}
+    void timerCallback() override {const auto now=juce::Time::getMillisecondCounterHiRes();const double elapsed=juce::jlimit(0.,.1,(now-lastTick)*.001);lastTick=now;const bool visible=onScreen(*this);watch(visible&&phaseView);if(!visible)return;if(processor.effectiveParameter(index==4?"chorusEnabled":"flangerEnabled")>.5f){phase+=elapsed*motion().rate;phase-=std::floor(phase);}repaint();}
 };
 }

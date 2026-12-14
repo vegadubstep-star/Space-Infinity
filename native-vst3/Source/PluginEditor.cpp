@@ -815,7 +815,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     addAndMakeVisible(extendedButton);extendedButton.setTooltip("Expression, wavetable editing, analogue colour and pitch");
     const juce::Component::SafePointer<SpaceInfinityEditor> safeEditor(this);
     extendedButton.onClick=[this]{openPopup(std::make_unique<ExtendedPanel>(processor),extendedButton.getBounds());};
-    studioRack=std::make_unique<StudioRack>(processor);addAndMakeVisible(*studioRack);studioRack->onOpenGate=[this]{showPage(2);};
+    studioRack=std::make_unique<StudioRack>(processor);addAndMakeVisible(*studioRack);
     gatePage=std::make_unique<rhythmui::GatePage>(processor);addAndMakeVisible(*gatePage);addAndMakeVisible(gateTab);gateTab.onClick=[this]{showPage(2);};arpPanel=std::make_unique<arpui::Panel>(processor);addAndMakeVisible(*arpPanel);addAndMakeVisible(arpTab);arpTab.onClick=[this]{showPage(3);};
     for(int i=0;i<3;++i){auto& b=pageLfoSources[size_t(i)];b.setButtonText("LFO "+juce::String(i+1)+" +");b.description="INFINITY:LFO:"+juce::String(i);b.setTooltip("Drag to an Infinity MAIN or PRESET FX control, or click to edit this LFO on MAIN.");b.onClick=[this,i]{showPage(0);workbench->selectSource(i);};addAndMakeVisible(b);}
     sampleDisplay=std::make_unique<SamplerDisplay>(processor,false);addAndMakeVisible(*sampleDisplay);

@@ -115,10 +115,9 @@ int SpaceStackFx::parameterCount()const{return impl->rack.getParameters().size()
 void SpaceStackFx::reset(){impl->clearOffsets();impl->rack.restore(impl->blank.getData(),int(impl->blank.getSize()),false,true);impl->count.store(0);impl->content.store(false);impl->contentChanged();}
 void SpaceStackFx::save(juce::MemoryBlock& b){juce::MemoryBlock raw;impl->rack.getStateInformation(raw);b.reset();juce::MemoryOutputStream out(b,false);{juce::GZIPCompressorOutputStream zip(out,6);zip.write(raw.getData(),raw.getSize());}}
 bool SpaceStackFx::restore(const juce::MemoryBlock& b){if(!b.getSize()){reset();return true;}juce::MemoryInputStream in(b,false);juce::GZIPDecompressorInputStream zip(in);juce::MemoryOutputStream raw;const auto bytes=raw.writeFromInputStream(zip,512*1024*1024+1);if(bytes<=0||bytes>512*1024*1024){reset();return false;}impl->clearOffsets();const auto before=impl->rack.revision.load();impl->rack.setStateInformation(raw.getData(),int(raw.getDataSize()));impl->count.store(impl->rack.snapshot().count);impl->content.store(false);impl->contentChanged();if(before==impl->rack.revision.load()){reset();return false;}return true;}
-std::unique_ptr<juce::Component> SpaceStackFx::createView(juce::Component* existingEffects,std::function<void()> addMultiband,std::function<bool()> foldExisting,std::function<void(bool)> setFoldExisting){
+std::unique_ptr<juce::Component> SpaceStackFx::createView(){
     auto view=std::make_unique<EmbeddedSuiteView>(impl->rack,impl->native);
-    auto& editor=view->sourceEditor();editor.infinityModules=existingEffects;editor.infinityAddMultiband=std::move(addMultiband);editor.infinityFolded=std::move(foldExisting);editor.infinityFold=std::move(setFoldExisting);
-    if(existingEffects){editor.stack.addAndMakeVisible(*existingEffects);editor.arrange();editor.hint.setVisible(false);}
+    view->sourceEditor().embeddedRack=true;
     return view;
 }
 void SpaceStackFx::addEffect(int type,int duplicateSlot){impl->rack.add(type,duplicateSlot);}
