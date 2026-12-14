@@ -1,5 +1,6 @@
 #include "../Source/PluginEditor.h"
 #include "../Source/StudioRack.h"
+#include "../Source/SpaceStackFx.h"
 #include <iostream>
 #include <stdexcept>
 namespace {
@@ -42,7 +43,13 @@ int runChorusMeltSmoke(){try{
  need(synth(false,0)==synth(false,1),"melt leaves a single oscillator unchanged");auto raw=synth(true,0),melted=synth(true,.8f);double difference=0;for(size_t n=0;n<raw.size();++n)difference+=std::abs(raw[n]-melted[n]);need(difference>1,"MELT changes the actual two-oscillator output");
  auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(0);need(p->state.getRawParameterValue("chorusEngine")->load()==1,"Init offers new Dimension chorus");set(*p,"oscMelt",.7f);set(*p,"dimensionMode",3);set(*p,"dimensionWidth",1.2f);juce::MemoryBlock saved;p->getStateInformation(saved);auto recall=std::make_unique<SpaceInfinityProcessor>();recall->setStateInformation(saved.getData(),int(saved.getSize()));need(std::abs(recall->state.getRawParameterValue("oscMelt")->load()-.7f)<.0001&&recall->state.getRawParameterValue("dimensionMode")->load()==3,"melt and chorus recall");
  auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());for(auto size:{juce::Point<int>(800,760),{1000,790},{1180,820},{1500,950}}){editor->setSize(size.x,size.y);juce::Component* control=nullptr;for(auto* child:editor->getChildren())if(child->getName()=="Oscillator melt")control=child;need(control&&control->isVisible()&&editor->getLocalBounds().contains(editor->getLocalArea(control,control->getLocalBounds())),"MELT fits on main at every size");}
- StudioRack rack(*p);rack.setLookAndFeel(&editor->getLookAndFeel());rack.setSize(900,1800);const auto folder=juce::File::getCurrentWorkingDirectory().getChildFile("audition");folder.createDirectory();auto file=folder.getChildFile("Dimension-Chorus.png");file.deleteFile();auto out=file.createOutputStream();need(out&&juce::PNGImageFormat{}.writeImageToStream(rack.module(4)->createComponentSnapshot(rack.module(4)->getLocalBounds(),true,1.5),*out),"actual dimension chorus screenshot");rack.setLookAndFeel(nullptr);
+ p->suiteFx().addEffect(1);
+ StudioRack rack(*p);rack.setLookAndFeel(&editor->getLookAndFeel());rack.setSize(900,500);
+ juce::Timer::callPendingTimersSynchronously();
+ const auto folder=juce::File::getCurrentWorkingDirectory().getChildFile("audition");folder.createDirectory();
+ auto file=folder.getChildFile("Rack-Chorus.png");file.deleteFile();auto out=file.createOutputStream();
+ need(out&&juce::PNGImageFormat{}.writeImageToStream(rack.createComponentSnapshot(rack.getLocalBounds(),true,1.5),*out),"actual rack chorus screenshot");
+ rack.setLookAndFeel(nullptr);
  // Current calibrated recipes also give sampled leads/basses a dry-at-zero Width route.
  const auto catalogue=juce::JSON::parse(juce::File(__FILE__).getParentDirectory().getParentDirectory().getChildFile("Presets/Installed094.json"));need(catalogue.isObject(),"installed recipe catalogue missing");
  for(int i=1;i<p->presetNames().size();++i){p->loadPreset(i);const auto category=p->presetCategory(i);const bool synth=p->state.getRawParameterValue("source")->load()==0;const float expectedMelt=synth&&category.contains("Leads")&&p->state.getRawParameterValue("osc2Enabled")->load()>.5f?.035f:0;const bool dimension=(synth&&category.contains("Pads"))||category=="Airy Pads";const auto revision=catalogue["settings"][juce::Identifier("F"+juce::String(i+1000))];const float expectedChorus=revision.hasProperty("chorusEngine")?float(revision["chorusEngine"]):(dimension?1.f:0.f);need(p->state.getRawParameterValue("chorusEngine")->load()==expectedChorus&&std::abs(p->state.getRawParameterValue("oscMelt")->load()-expectedMelt)<.00001f,"reviewed factory chorus and oscillator settings recall");}

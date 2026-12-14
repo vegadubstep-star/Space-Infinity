@@ -1,5 +1,6 @@
 #include "../Source/PluginProcessor.h"
 #include "../Source/StudioRack.h"
+#include "../Source/SpaceStackFx.h"
 #include <iostream>
 #include <complex>
 #include <stdexcept>
@@ -132,9 +133,12 @@ int runStudioSmoke(){
     juce::MemoryBlock state;synth->getStateInformation(state);const auto exportFile=directory.getChildFile("Portable Sound.sipreset");require(synth->exportPreset(exportFile).wasOk(),"portable preset export");juce::MemoryBlock portable;require(exportFile.loadFileAsData(portable),"portable preset read");const auto portableXml=juce::AudioProcessor::getXmlFromBinary(portable.getData(),int(portable.getSize()));require(portableXml!=nullptr&&portableXml->getStringAttribute("sampleWav").isNotEmpty()&&portableXml->getStringAttribute("impulseWav").isNotEmpty()&&portableXml->getStringAttribute("tableData").isNotEmpty(),"portable sample, impulse and wavetable assets");auto other=std::make_unique<SpaceInfinityProcessor>();other->setStateInformation(portable.getData(),int(portable.getSize()));
     for(const char* id:{"compMode","compThreshold","echoMode","echoMix","irSize","irMinimumPhase","irReverse","sampleStart","sampleEnd","sampleReverse"})require(std::abs(synth->state.getRawParameterValue(id)->load()-other->state.getRawParameterValue(id)->load())<.001,"studio state recall");
     auto editor=std::unique_ptr<juce::AudioProcessorEditor>(synth->createEditor());editor->setSize(1180,820);require(screenshot(*editor,"Studio-Sampler-Main"),"sampler screenshot");
-    juce::TextButton* fx=nullptr;for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="FX")fx=b;require(fx!=nullptr,"FX tab");fx->onClick();
-    StudioRack* rack=nullptr;for(auto* child:editor->getChildren())if(auto* r=dynamic_cast<StudioRack*>(child))rack=r;require(rack!=nullptr,"FX rack");
-    for(int i=0;i<8;++i){auto* m=rack->module(i);require(m!=nullptr,"FX module");require(screenshot(*m,"Studio-FX-"+juce::String(i+1)),"FX screenshot");}
+    for(int type:{8,9,2,1,12,11,10,3})synth->suiteFx().addEffect(type);
+    juce::TextButton* fx=nullptr;for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child))if(b->getButtonText()=="FX")fx=b;
+    require(fx!=nullptr,"FX tab");fx->onClick();
+    StudioRack* rack=nullptr;for(auto* child:editor->getChildren())if(auto* r=dynamic_cast<StudioRack*>(child))rack=r;
+    require(rack&&named(*rack,"SpaceStack native effects suite"),"modern FX rack");
+    juce::Timer::callPendingTimersSynchronously();
     require(screenshot(*editor,"Studio-FX-Rack"),"rack screenshot");
     juce::TextButton* eqButton=nullptr;
     for(auto* child:editor->getChildren())if(auto* button=dynamic_cast<juce::TextButton*>(child))if(button->getButtonText().contains("7-BAND EQ"))eqButton=button;
