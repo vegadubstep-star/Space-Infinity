@@ -30,6 +30,290 @@ void SpaceInfinityProcessor::setPresetEffectPresent(int stage,bool present){
     if(stage==3&&!present){auto* pump=state.getParameter("pumpEnabled");pump->beginChangeGesture();pump->setValueNotifyingHost(0);pump->endChangeGesture();}
     if(present)collapsePresetEffect(stage,false);updateHostDisplay();
 }
+void SpaceInfinityProcessor::replacePresetEffectsWithRack(){
+    const auto legacy=[&](const char* id){
+        if(const auto* value=state.getRawParameterValue(id))return value->load(std::memory_order_relaxed);
+        jassertfalse;
+        return 0.0f;
+    };
+    const auto present=presetFxPresence();
+    if(!spaceStack||(present==0&&legacy("eqEnabled")<.5f))return;
+
+    size_t nextPosition=0;
+    bool remapped=false;
+    const auto addModule=[&](int kind)->juce::String{
+        const auto existing=spaceStack->order();
+        spaceStack->addEffect(kind);
+        const auto updated=spaceStack->order();
+        if(updated.size()!=existing.size()+1)return {};
+        const int slot=updated.back().first;
+        spaceStack->moveEffect(slot,int(nextPosition++));
+        return "SS_S"+juce::String(slot+1)+"_";
+    };
+    const auto setValue=[&](const juce::String& id,float value){
+        if(auto* target=state.getParameter(id))
+            target->setValueNotifyingHost(target->convertTo0to1(value));
+    };
+    const auto reroute=[&](const juce::String& oldId,const juce::String& newId){
+        if(flexibleTargetIndex(newId)<0)return;
+        for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot){
+            const auto property=flexibleTargetId(source,slot);
+            if(state.state.getProperty(property).toString()!=oldId)continue;
+            state.state.setProperty(property,newId,nullptr);
+            remapped=true;
+        }
+    };
+    const auto nearestIndex=[](float value,const auto& values){
+        int best=0;
+        for(int i=1;i<int(values.size());++i)
+            if(std::abs(value-values[size_t(i)])<std::abs(value-values[size_t(best)]))best=i;
+        return best;
+    };
+    const auto wetEQ=[&](const juce::String& root,const juce::String& module,int gainBase,int freqBase){
+        const char* bandNames[]{"Low","Mid","High"};
+        for(int band=0;band<3;++band){
+            const auto input=root+bandNames[band];
+            setValue(module+juce::String(gainBase+band),legacy((input+"Gain").toRawUTF8()));
+            setValue(module+juce::String(freqBase+band),legacy((input+"Freq").toRawUTF8()));
+            reroute(input+"Gain",module+juce::String(gainBase+band));
+            reroute(input+"Freq",module+juce::String(freqBase+band));
+        }
+    };
+    auto remaining=present;
+    constexpr int equivalents[]{8,9,2,14,1,12,11,10,3};
+    for(int stage:presetFxOrder()){
+        if((present&(1<<stage))==0)continue;
+        // Audio-triggered sidechain stays available on the dedicated Gate page.
+        if(stage==3&&legacy("gateEnabled")<.5f&&legacy("sidechainSource")>.5f)continue;
+        const auto kind=equivalents[stage];
+        const auto prefix=addModule(kind);
+        if(prefix.isEmpty())break;
+        const auto module=prefix+"fx"+juce::String(kind)+"p";
+        const auto control=[&](int index,float value){setValue(module+juce::String(index),value);};
+        const auto copy=[&](int index,const char* id,float scale=1.f){
+            control(index,legacy(id)*scale);
+            reroute(id,module+juce::String(index));
+        };
+        setValue(prefix+"matchGain",0);
+        const bool enabled=legacy(presetFxEnableIds[stage])>.5f||(stage==3&&legacy("pumpEnabled")>.5f);
+        const auto levelId="fxOutput"+juce::String(stage);
+        const auto output=legacy(levelId.toRawUTF8());
+        if(stage==0)setValue(prefix+"post8",output);
+        else if(stage==2)setValue(prefix+"trim",output);
+        else if(stage==4)setValue(prefix+"level",output);
+        else control(1,output);
+
+        switch(stage){
+            case 0:{
+                control(0,enabled?0.f:1.f);
+                const int mode=int(legacy("compMode"));
+                const char* offsets[]{"compLowOffset","compMidOffset","compHighOffset"};
+                const char* gains[]{"compLowGain","compMidGain","compHighGain"};
+                const float amount=mode==0?legacy("compAmount"):1.f;
+                for(int band=0;band<3;++band){
+                    const int first=band==0?2:13+4*(band-1);
+                    const float offset=mode==0?-30*amount-3*float(band):mode==2?legacy(offsets[band]):0.f;
+                    control(first,legacy("compThreshold")+offset);
+                    control(first+1,1+(legacy("compRatio")-1)*amount);
+                    copy(first+2,"compAttack");copy(first+3,"compRelease");
+                    control(9+band,(mode==2?legacy(gains[band]):0.f)+legacy("compGain"));
+                }
+                copy(6,"compMix",100);
+                copy(7,"compXLow");copy(8,"compXHigh");
+                setValue(prefix+"post8",output+legacy("compOutput"));
+                reroute("compThreshold",module+"2");
+                reroute("compRatio",module+"3");
+                break;
+            }
+            case 1:{
+                control(0,enabled?0.f:1.f);
+                const bool classic=int(legacy("echoMode"))==0;
+                const bool linked=classic||legacy("echoLink")>.5f;
+                const bool ping=classic?legacy("delayMode")>.5f:int(legacy("echoMode"))==2;
+                constexpr std::array<float,13> rackBeats{0,.125f,.25f,.375f,1.f/6,.5f,.75f,1.f/3,1,1.5f,2.f/3,2,4};
+                constexpr float oldBeats[]{0,.0625f,.125f,.25f,.5f,1,2,4};
+                constexpr float oldDelayBeats[]{0,.25f,.5f,.75f,1};
+                for(int channel=0;channel<2;++channel){
+                    const int sync=int(legacy(classic?"delaySync":(channel==0||linked?"echoSyncL":"echoSyncR")));
+                    const float factor=classic?(channel==1&&!ping?.75f:1.f):legacy(channel==0||linked?"echoOffsetL":"echoOffsetR");
+                    const float beats=(classic?oldDelayBeats[sync]:oldBeats[sync])*factor;
+                    const float ms=(sync?float(60.0/hostBpm())*beats:legacy(classic?"delayTime":(channel==0||linked?"echoTimeL":"echoTimeR"))*factor)*1000;
+                    const int division=nearestIndex(beats,rackBeats);
+                    control(2+channel,ms);
+                    control(4+channel,sync&&division>0&&std::abs(rackBeats[size_t(division)]-beats)<.001f?float(division):0.f);
+                }
+                copy(6,"delayFeedback",100);
+                control(7,ping?1.f:0.f);
+                if(classic)copy(9,"delayTone");
+                copy(11,classic?"delay":"echoMix",100);
+                reroute(classic?"delay":"echoMix",module+"11");
+                wetEQ("delayWet",module,13,20);
+                break;
+            }
+            case 2:{
+                setValue(prefix+"cvOff",enabled?0.f:1.f);
+                setValue(prefix+"blend",100*legacy("convolverMix"));
+                setValue(prefix+"size",100*legacy("irSize"));
+                setValue(prefix+"irLP",legacy("irTone"));
+                setValue(prefix+"attack",legacy("irAttack"));
+                setValue(prefix+"decay",juce::jlimit(0.f,100.f,25.f+legacy("irDecay")*9.375f));
+                setValue(prefix+"damp",100*legacy("irDamp"));
+                setValue(prefix+"predelay",legacy("irPredelay"));
+                setValue(prefix+"division",legacy("irSync"));
+                setValue(prefix+"irgain",legacy("irGain"));
+                setValue(prefix+"minimum",legacy("irMinimumPhase"));
+                setValue(prefix+"irReverse",legacy("irReverse"));
+                const int ir=int(legacy("irPreset"));
+                juce::MemoryBlock bytes;
+                if(ir==0){
+                    const juce::ScopedLock lock(impulseSourceLock);
+                    bytes=impulseBytes;
+                }
+                if(!bytes.isEmpty()){
+                    const int slot=prefix.fromFirstOccurrenceOf("SS_S",false,false).getIntValue()-1;
+                    spaceStack->setPresetImpulse(slot,bytes,state.state.getProperty("impulseName","Imported IR").toString());
+                    setValue(prefix+"ir",10);
+                }else{
+                    constexpr int choices[]{0,0,1,1,6};
+                    setValue(prefix+"ir",float(choices[juce::jlimit(0,4,ir)]));
+                }
+                reroute("convolverMix",prefix+"blend");
+                break;
+            }
+            case 3:{
+                control(0,enabled?0.f:1.f);
+                constexpr std::array<float,5> rackBars{.25f,.5f,1,2,4};
+                constexpr float stepBeats[]{.0625f,.125f,.25f,.5f,1,2,4};
+                constexpr float curveBars[]{1.f/64,1.f/32,1.f/16,.125f,.25f,.5f,1,2,4,8,16};
+                constexpr float pumpBars[]{1.f/16,.125f,.25f,.5f,1,2,4};
+                const bool gate=legacy("gateEnabled")>.5f;
+                const bool curve=gate&&legacy("gateMode")>.5f;
+                const int stepCount=juce::jlimit(1,16,int(legacy("gateStepCount")));
+                const float bars=curve?curveBars[int(legacy("gateCurveRate"))]:gate?
+                    stepBeats[int(legacy("gateRate"))]*stepCount/4:pumpBars[int(legacy("pumpRate"))];
+                control(2,gate?20.f:19.f);
+                control(3,float(nearestIndex(bars,rackBars)));
+                copy(6,gate?"gateDepth":"pumpDepth",100);
+                copy(7,curve?"gateSmooth":"gateRelease");
+                control(9,100);
+                if(curve){
+                    const int count=juce::jlimit(2,33,int(legacy("gateCurveCount")));
+                    int point=1;
+                    for(int i=0;i<64;++i){
+                        const float phase=float(i)/64;
+                        while(point<count-1&&gateCurveParameters[0][size_t(point)]->load()<phase)++point;
+                        const float x0=gateCurveParameters[0][size_t(point-1)]->load(),x1=gateCurveParameters[0][size_t(point)]->load();
+                        const float y0=gateCurveParameters[1][size_t(point-1)]->load(),y1=gateCurveParameters[1][size_t(point)]->load();
+                        const float ratio=juce::jlimit(0.f,1.f,(phase-x0)/juce::jmax(.00001f,x1-x0));
+                        control(10+i,100*(y0+(y1-y0)*ratio));
+                    }
+                }else if(gate){
+                    for(int i=0;i<64;++i){
+                        const float step=float(i*stepCount)/64;
+                        control(10+i,step-std::floor(step)<legacy("gateStepWidth")?
+                            100*gateParameters[size_t(juce::jmin(stepCount-1,int(step)))]->load():0.f);
+                    }
+                }
+                break;
+            }
+            case 4:{
+                setValue(prefix+"bypass",enabled?0.f:1.f);
+                const bool dimension=legacy("chorusEngine")>.5f;
+                constexpr float rates[]{.25f,.4f,.55f,.7f};
+                const int mode=juce::jlimit(0,3,int(legacy("dimensionMode")));
+                setValue(prefix+"mode",dimension?float(mode+1):0.f);
+                setValue(prefix+"rate",dimension?rates[mode]:legacy("chorusRate"));
+                setValue(prefix+"depth",dimension?float(24+12*mode):legacy("chorusDepth")*100);
+                setValue(prefix+"delay",legacy("chorusDelay"));
+                setValue(prefix+"tone",dimension?100*legacy("dimensionTone"):65);
+                setValue(prefix+"width",dimension?100*legacy("dimensionWidth"):100.f);
+                setValue(prefix+"mix",100*legacy("chorus"));
+                reroute("chorus",prefix+"mix");
+                reroute("chorusRate",prefix+"rate");
+                reroute("dimensionWidth",prefix+"width");
+                reroute("dimensionTone",prefix+"tone");
+                break;
+            }
+            case 5:
+            case 6:{
+                const bool jet=stage==5;
+                control(0,enabled?0.f:1.f);
+                copy(2,jet?"flangerRate":"phaserRate");
+                copy(3,jet?"flangerDepth":"phaserDepth",100);
+                copy(4,jet?"flangerDelay":"phaserFrequency");
+                copy(5,jet?"flangerFeedback":"phaserFeedback",100);
+                copy(6,jet?"flanger":"phaser",100);
+                control(7,jet?legacy("flangerStereo"):92.f);
+                control(9,0);
+                break;
+            }
+            case 7:{
+                control(0,enabled?0.f:1.f);
+                const int space=int(legacy("reverbSpace"));
+                const float size=legacy("reverbSize");
+                control(2,space==1?1.f:0.f);
+                control(3,space==0?5.f:space==1?13.f:24.f);
+                control(4,(space==0?.25f:space==1?.65f:1.1f)+size*(space==0?1.8f:space==1?3.f:5.2f));
+                copy(5,"reverbSize",100);
+                control(7,2500+10500*(1-legacy("reverbDamping")));
+                copy(10,"reverbWidth",100);
+                copy(14,"reverb",65);
+                wetEQ("reverbWet",module,15,22);
+                break;
+            }
+            case 8:{
+                control(0,enabled?0.f:1.f);
+                const int shape=int(legacy("distType"));
+                control(2,float(shape<=12?shape:shape==15?3:shape==18?2:0));
+                copy(3,"distFilterPosition");
+                copy(4,"distFrequency");
+                copy(5,"distQ");
+                copy(6,"distFilterMorph",100);
+                control(7,juce::jlimit(0.f,100.f,legacy("distDrive")*100+legacy("distInput")*1.6f));
+                copy(8,"distMix",100);
+                control(9,legacy("distFollowCutoff"));
+                reroute("distDrive",module+"7");
+                if(shape==11||shape==12)for(int curve=0;curve<2;++curve)for(int i=0;i<33;++i){
+                    const int left=i/4,right=juce::jmin(8,left+1);
+                    const auto id="distShape"+juce::String(curve)+"_";
+                    const float a=legacy((id+juce::String(left)).toRawUTF8()),b=legacy((id+juce::String(right)).toRawUTF8());
+                    control(10+curve*33+i,a+(b-a)*float(i%4)/4);
+                }
+                break;
+            }
+        }
+        setValue(presetFxEnableIds[stage],0);
+        const bool keepExternalPump=stage==3&&legacy("pumpEnabled")>.5f&&legacy("sidechainSource")>.5f;
+        if(stage==3&&!keepExternalPump)setValue("pumpEnabled",0);
+        if(!keepExternalPump)remaining&=~(1<<stage);
+    }
+    if(legacy("eqEnabled")>.5f){
+        const auto target=addModule(6);
+        if(target.isNotEmpty()){
+            setValue(target+"matchGain",0);
+            const auto prefix=target+"fx6p";
+            constexpr int typeMap[]{0,1,2,3,4,6,5};
+            for(int band=0;band<21;++band){
+                const int at=2+7*band;
+                setValue(prefix+juce::String(at+5),band>=7?1.f:0.f);
+                if(band>=7)continue;
+                const auto& ids=eqParameters[size_t(band)];
+                for(int field=0;field<3;++field)setValue(prefix+juce::String(at+field),ids[size_t(field)]->load());
+                setValue(prefix+juce::String(at+3),float(typeMap[int(eqTypes[size_t(band)]->load())]));
+                setValue(prefix+juce::String(at+4),eqSlopes[size_t(band)]->load());
+                reroute(eqId(band,"Frequency"),prefix+juce::String(at));
+                reroute(eqId(band,"Gain"),prefix+juce::String(at+1));
+                reroute(eqId(band,"Q"),prefix+juce::String(at+2));
+            }
+            setValue("eqEnabled",0);
+        }
+    }
+    if(nextPosition>0){
+        presetFxMask.store(remaining);
+        if(remapped)restoreFlexibleRoutes();
+        updateHostDisplay(juce::AudioProcessor::ChangeDetails().withNonParameterStateChanged(true));
+    }
+}
 void SpaceInfinityProcessor::collapsePresetEffect(int stage,bool collapsed){
     if(stage<0||stage>=9)return;const int mask=1<<stage;if(collapsed)presetFxCollapsed.fetch_or(mask);else presetFxCollapsed.fetch_and(~mask);updateHostDisplay();
 }

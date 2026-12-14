@@ -29,6 +29,7 @@ public:
     bool modulationTargetAvailable(const juce::String&) const;
     std::function<void()> onStructureChange;
     void addEffect(int type,int duplicateSlot=-1);
+    void setPresetImpulse(int slot,const juce::MemoryBlock&,const juce::String& name);
     void moveEffect(int slot,int position);
     void removeEffect(int slot);
     std::vector<std::pair<int,int>> order() const;
