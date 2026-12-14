@@ -2083,6 +2083,7 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
         const auto* bank=ExtraBankData::getNamedResource(resource,size);
         return bank&&size>0?library->ensureBundled(id,bank,size_t(size),repair):juce::Result::fail(error);
     };
+    juce::MemoryBlock curatedPads;
     if(result.wasOk()){
         const auto module=juce::File::getSpecialLocation(juce::File::currentExecutableFile);
         const auto collection=module.getParentDirectory().getSiblingFile("Resources")
@@ -2103,15 +2104,29 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
                     result=juce::JSON::parse(stream->readEntireStreamAsString(),plan);
                     if(result.wasOk()&&!plan["retired"].isArray())
                         result=juce::Result::fail("Invalid factory library selection.");
-                    if(result.wasOk())
-                        result=library->retireBundled(plan,"factory_selection.sha256");
+                    if(result.wasOk()){
+                        if(const auto* pads=zip.getEntry("PadBank.zip")){
+                            std::unique_ptr<juce::InputStream> padStream(zip.createStreamForEntry(*pads));
+                            constexpr auto maxPadBytes=32*1024*1024;
+                            if(!padStream||pads->uncompressedSize<1||pads->uncompressedSize>maxPadBytes
+                                ||padStream->readIntoMemoryBlock(curatedPads,int(pads->uncompressedSize))!=size_t(pads->uncompressedSize))
+                                result=juce::Result::fail("Cannot read the curated factory pads and drones.");
+                        }
+                    }
                     if(result.wasOk())
                         result=library->ensureBundled("factory60",bank.getData(),bank.getSize(),repair);
+                    if(result.wasOk())
+                        result=library->retireBundled(plan,"factory_selection.sha256");
                 }else result=juce::Result::fail("Cannot open the factory library selection.");
             }
         }else result=install("factory60","Infinity_Factory_60_zip","Factory 60 bank is missing.");
     }
-    if(result.wasOk())result=install(PresetLibrary::padBankId,"Infinity_Lift_and_Low_End_zip","Factory pads and drones are missing.");
+    if(result.wasOk()){
+        if(curatedPads.isEmpty())
+            result=install(PresetLibrary::padBankId,"Infinity_Lift_and_Low_End_zip","Factory pads and drones are missing.");
+        else
+            result=library->ensureBundled(PresetLibrary::padBankId,curatedPads.getData(),curatedPads.getSize(),repair);
+    }
     bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 
