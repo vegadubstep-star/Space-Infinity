@@ -389,7 +389,7 @@ class SubPanel:public juce::Component,public juce::DragAndDropTarget {
     juce::ToggleButton on{"SUB"};
     juce::ComboBox wave;
     ModSlider level,octave,pan,weight;
-    juce::Label label;
+    juce::Label label,octaveValue;
     juce::AudioProcessorValueTreeState::ButtonAttachment onBind;
     juce::AudioProcessorValueTreeState::ComboBoxAttachment waveBind;
     juce::AudioProcessorValueTreeState::SliderAttachment levelBind,octaveBind,panBind,weightBind;
@@ -426,16 +426,25 @@ public:
             addAndMakeVisible(*slider);
         }
         octave.initialiseModulation(p,"subOctave");
+        octave.setName("Sub octave");
+        octave.setTooltip("Step the Sub oscillator up or down by one octave.");
         octave.setSliderStyle(juce::Slider::IncDecButtons);
-        octave.textFromValueFunction=[](double value){return juce::String(int(value));};
-        octave.valueFromTextFunction=[](const juce::String& text){return double(text.getIntValue());};
-        octave.updateText();
+        octave.setTextBoxStyle(juce::Slider::NoTextBox,true,0,0);
+        octaveValue.setName("Sub octave value");
+        octaveValue.setFont(instrument::digital(12));
+        octaveValue.setJustificationType(juce::Justification::centred);
+        octaveValue.setBorderSize(juce::BorderSize<int>(0));
+        octaveValue.setInterceptsMouseClicks(false,false);
+        octave.onValueChange=[this]{
+            octaveValue.setText(juce::String(juce::roundToInt(octave.getValue())),juce::dontSendNotification);
+        };
+        octave.onValueChange();
         label.setFont(instrument::body(9));
-        for(juce::Component* component:std::array<juce::Component*,4>{&on,&wave,&octave,&label})
+        for(juce::Component* component:std::array<juce::Component*,5>{&on,&wave,&octave,&label,&octaveValue})
             addAndMakeVisible(component);
     }
     void setOscillatorControlsEnabled(bool enabled){
-        for(juce::Component* component:std::array<juce::Component*,5>{&on,&wave,&octave,&pan,&level})
+        for(juce::Component* component:std::array<juce::Component*,6>{&on,&wave,&octave,&pan,&level,&octaveValue})
             component->setEnabled(enabled);
     }
     bool isInterestedInDragSource(const SourceDetails& details)override{return level.isInterestedInDragSource(details);}
@@ -450,11 +459,12 @@ public:
         wave.setBounds(header);
         area.removeFromTop(2);
         const bool tall=getHeight()>110;
-        auto octaveArea=tall?area.removeFromTop(41):area.removeFromLeft(40);
+        auto octaveArea=tall?area.removeFromTop(41):area.removeFromLeft(48);
         label.setText(tall?"OCTAVE":"OCT",juce::dontSendNotification);
-        label.setBounds(octaveArea.removeFromTop(12).removeFromLeft(tall?60:40));
-        octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,tall?29:19,22);
-        octave.setBounds(octaveArea.removeFromTop(22).removeFromLeft(tall?72:39));
+        label.setBounds(octaveArea.removeFromTop(12).removeFromLeft(tall?64:48));
+        auto stepper=octaveArea.removeFromTop(22).removeFromLeft(tall?72:46);
+        octaveValue.setBounds(stepper.removeFromLeft(tall?28:18));
+        octave.setBounds(stepper);
         area.removeFromTop(12);
         const int cell=area.getWidth()/3;
         for(auto* slider:{&pan,&level,&weight}){

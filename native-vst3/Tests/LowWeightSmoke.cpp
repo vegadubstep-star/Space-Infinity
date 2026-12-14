@@ -111,11 +111,24 @@ int runLowWeightSmoke(){
         p.setStateInformation(state.getData(),int(state.getSize()));
         require(p.state.getRawParameterValue("lowWeight")->load()==0.f,"An old patch inherited Low Weight");
         SubPanel panel(p);
+        auto* value=dynamic_cast<juce::Label*>(sectionpreviews::named(panel,"Sub octave value"));
+        auto* octave=dynamic_cast<juce::Slider*>(sectionpreviews::named(panel,"Sub octave"));
+        require(value&&octave,"Sub octave stepper or readout missing");
         for(const auto size:{juce::Point<int>{124,82},juce::Point<int>{178,82},juce::Point<int>{310,130}}){
             panel.setSize(size.x,size.y);
             auto* slider=sectionpreviews::named(panel,"Low Weight");
             require(slider&&panel.getLocalBounds().contains(slider->getBounds())&&!slider->getBounds().isEmpty(),
                     "Low Weight control is outside the Sub panel");
+            require(panel.getLocalBounds().contains(value->getBounds())&&value->getWidth()>=18
+                    &&!value->getBounds().intersects(octave->getBounds()),"Sub octave readout overlaps its stepper");
+            for(int step:{-3,-2,-1,0,1,0,-1}){
+                octave->setValue(step,juce::sendNotificationSync);
+                require(value->isVisible()&&value->getText()==juce::String(step)
+                        &&int(p.state.getRawParameterValue("subOctave")->load())==step,
+                        "Sub octave readout disappeared or stopped following the stepper");
+            }
+            set(p,"subOctave",-2);
+            require(value->getText()=="-2","Sub octave readout did not follow the recalled parameter");
         }
         return 0;
     }catch(const std::exception& e){
