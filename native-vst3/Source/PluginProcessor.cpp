@@ -358,6 +358,7 @@ APVTS::ParameterLayout makeLayout(){
     flag("ensembleUnison","Ensemble unison",false);
     flag("padEnvelopeRange","12 second pad envelopes",false);
     f("airHighPass","Air noise high-pass",0,14000,0);
+    flag("airPink","Pink continuous noise",false);
     return p;
 }
 template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
@@ -779,6 +780,11 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     delayBpm=120;freeNoiseState=0x57a3c9e1u;freeNoiseMemory=0;
     airCutoffSmoothing.reset(sr,.035);
     airFilterMix.reset(sr,.025);
+    pinkNoiseMix.reset(sr,.025);
+    pinkNoiseMix.setCurrentAndTargetValue(param("airPink"));
+    constexpr float pinkCutoffs[]{50,340,2200,14000};
+    for(size_t i=0;i<pinkNoisePoles.size();++i)
+        pinkNoisePoles[i]=1.f-std::exp(-juce::MathConstants<float>::twoPi*pinkCutoffs[i]/float(sr));
     const float airCutoff=param("airHighPass");
     airCutoffSmoothing.setCurrentAndTargetValue(1.f-std::exp(-juce::MathConstants<float>::twoPi*juce::jlimit(20.f,14000.f,airCutoff)/float(sr)));
     airFilterMix.setCurrentAndTargetValue(airCutoff>=20.f?1.f:0.f);
@@ -945,6 +951,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float airCutoff=param("airHighPass");
     airCutoffSmoothing.setTargetValue(1.f-std::exp(-juce::MathConstants<float>::twoPi*juce::jlimit(20.f,14000.f,airCutoff)/float(sr)));
     airFilterMix.setTargetValue(airCutoff>=20.f?1.f:0.f);
+    pinkNoiseMix.setTargetValue(param("airPink"));
     const float noiseBandwidthGain=std::sqrt(float(processingOversampling)/2);
     juce::ScopedNoDenormals noDenormals;
     b.clear(); if(b.getNumChannels()<2)return;
@@ -1296,6 +1303,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         // voice's RNG or changes the legacy random-per-note signal.
         freeNoiseState^=freeNoiseState<<13;freeNoiseState^=freeNoiseState>>17;freeNoiseState^=freeNoiseState<<5;
         const float airCoefficient=airCutoffSmoothing.getNextValue(),airMix=airFilterMix.getNextValue();
+        const float pinkMix=pinkNoiseMix.getNextValue();
         const float freeWhite=(float(freeNoiseState>>8)*(2.0f/16777215.0f)-1.0f)*noiseBandwidthGain;freeNoiseMemory+=noiseMemoryCoefficient*(freeWhite-freeNoiseMemory);
         const float freeNoise=noiseType==1?freeNoiseMemory*2.5f:noiseType==2?freeWhite-freeNoiseMemory:freeWhite;
         const bool midiDue=msg!=inputMidi.end()&&(*msg).samplePosition<=s;
@@ -1723,7 +1731,18 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;
                 const float white=(float(rng>>8)*(2.0f/16777215.0f)-1.0f)*noiseBandwidthGain;
                 v.noiseMemory+=noiseMemoryCoefficient*(white-v.noiseMemory);
-                const float noise=noiseAttackType?noiseAttacks.sample(noiseAttackType,v.noisePosition):noiseMode==1?freeNoise:noiseType==1?v.noiseMemory*2.5f:noiseType==2?white-v.noiseMemory:white;
+                float noise=noiseAttackType?noiseAttacks.sample(noiseAttackType,v.noisePosition):noiseMode==1?freeNoise:noiseType==1?v.noiseMemory*2.5f:noiseType==2?white-v.noiseMemory:white;
+                if(pinkMix>0.f&&noiseAttackType==0){
+                    const float excitation=noiseMode==1?freeWhite:white;
+                    constexpr float pinkGains[]{3.9f,1.52f,.6f,.24f};
+                    float pink=0;
+                    for(size_t band=0;band<pinkNoisePoles.size();++band){
+                        auto& low=v.pinkNoiseState[band];
+                        low+=pinkNoisePoles[band]*(excitation-low);
+                        pink+=low*pinkGains[band];
+                    }
+                    noise+=pinkMix*(pink-noise);
+                }
                 if(airMix>0.f)v.airNoiseMemory+=airCoefficient*(noise-v.airNoiseMemory);
                 float mid=(noise-airMix*v.airNoiseMemory)*voiceNoise*.5f,sidePart=0;panSignal(mid,sidePart,pan[3]);raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);
             }

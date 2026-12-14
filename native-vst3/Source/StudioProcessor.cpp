@@ -63,7 +63,7 @@ private:
 void SpaceInfinityProcessor::startImpulseWorker(){impulseWorker=std::make_unique<ImpulseWorker>(*this);}
 SpaceInfinityProcessor::~SpaceInfinityProcessor(){if(spaceStack)spaceStack->onStructureChange={};spaceStack.reset();impulseWorker.reset();}
 double SpaceInfinityProcessor::getTailLengthSeconds()const{
-    double tail=1;
+    double tail=param("padEnvelopeRange")>.5f?std::max(1.0,double(param("release")*envelopeTimeScale(true))):1.;
     if(param("delayEnabled")>.5f){
         const bool modern=param("echoMode")>.5f;const float wet=modern?param("echoMix"):param("delay");
         if(wet>.001f){static constexpr double divisions[]{0,.0625,.125,.25,.5,1,2,4};

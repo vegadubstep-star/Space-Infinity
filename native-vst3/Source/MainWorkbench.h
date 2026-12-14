@@ -390,7 +390,9 @@ public:
     }
 };
 class NoiseControlsPanel:public juce::Component,private juce::Timer {
-    SpaceInfinityProcessor& processor;NoiseSoundChoice type;juce::ComboBox mode;ModSlider level,pitch;juce::Label title,typeLabel,modeLabel,levelLabel,pitchLabel;
+    SpaceInfinityProcessor& processor;NoiseSoundChoice type;juce::ComboBox mode;ModSlider level,pitch,air;
+    juce::Label title,typeLabel,modeLabel,levelLabel,pitchLabel,airLabel;juce::ToggleButton pink{"PINK"};
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> pinkBinding;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBinding;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> levelBinding,pitchBinding,airBinding;
     void timerCallback()override{pitch.setEnabled(processor.state.getRawParameterValue("noiseAttackType")->load()>0);}
@@ -406,6 +408,9 @@ public:
         air.textFromValueFunction=[](double v){return v<20?juce::String("Off"):juce::String(v,0)+" Hz";};
         air.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};
         air.updateText();air.setDoubleClickReturnValue(true,0);
+        pink.setTooltip("Choose pink noise for the continuous layer. The noise attack sounds keep their own timbre.");
+        pinkBinding=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"airPink",pink);
+        addAndMakeVisible(pink);pink.setBounds(10,82,104,24);
         airLabel.setText("AIR HPF",juce::dontSendNotification);
         addAndMakeVisible(air);addAndMakeVisible(airLabel);
         airLabel.setBounds(402,6,72,18);air.setBounds(401,27,72,76);
