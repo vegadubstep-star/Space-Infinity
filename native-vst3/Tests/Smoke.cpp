@@ -182,6 +182,7 @@ int runStudioWorkflowSmoke(const juce::File&);
 int runSpaceStackSmoke(const juce::File&, const juce::File&);
 int runSamplerHybridSmoke();
 int runBundled093Probe(const juce::File&);
+int runLowWeightSmoke();
 int runInstalledBankSmoke(const juce::File&);
 int runAcidSweepProbe(const juce::File&);
 namespace {
@@ -273,6 +274,7 @@ int main(int argc,char* argv[])
     if(argc>1&&juce::String(argv[1])=="--usability-tests")return runUsabilitySmoke();
     if(argc>2&&juce::String(argv[1])=="--trance-bank-solo-profile")return runTranceBankSmoke(3,juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--trance-bank-profile")return runTranceBankSmoke(2,juce::File(argv[2]));
+    if(argc>1&&juce::String(argv[1])=="--low-weight-tests")return runLowWeightSmoke();
     if(argc>2&&juce::String(argv[1])=="--installed-bank-tests")return runInstalledBankSmoke(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--parameter-inventory")return writeParameterInventory(juce::File(argv[2]));
     if(argc>1&&juce::String(argv[1])=="--analogue-tail-probe")return runAnalogueTailProbe();

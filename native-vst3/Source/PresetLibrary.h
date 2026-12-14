@@ -40,7 +40,7 @@ public:
     struct Entry {juce::String key,name,category,file;int factory=-1;juce::String creator,tags;bool detailsEdited=false;juce::String bankId,bankName;};
     static constexpr auto padBankId="OT_LIFT_LOW_END";
     static bool isFactoryEntry(const Entry& e){
-        if(e.factory>=0||e.key.startsWith("Uuser_factory60_A"))return true;
+        if(e.factory>=0||e.key.startsWith("Uuser_factory60_A")||e.key.startsWith("Uuser_factory60_O"))return true;
         const auto prefix=juce::String("Uuser_")+padBankId+"_A";
         if(!e.key.startsWith(prefix))return false;
         const auto slot=e.key.substring(prefix.length());
@@ -54,13 +54,13 @@ public:
     const std::vector<Entry>& entries() const noexcept {return bank;}
     juce::File folder() const {return directory;}
     void setCuration(const juce::var& plan){retirements=plan["retired"];applyCuration();}
-    juce::Result retireBundled(const juce::var& plan){
+    juce::Result retireBundled(const juce::var& plan,const juce::String& markerName="factory_retirement.sha256"){
         // A once-per-revision migration. Later deliberate imports stay available.
         const auto prepared=prepareProcessLock(directory,"Retirement");if(prepared.failed())return prepared;
         juce::InterProcessLock migration(processLockName(directory,"Retirement"));
         if(!migration.enter(5000))return juce::Result::fail("Another instance is updating the preset library. Reopen BANK to retry.");
         const juce::ScopeGuard unlock{[&]{migration.exit();}};
-        const auto text=juce::JSON::toString(plan);const auto hash=juce::SHA256(text.toRawUTF8(),size_t(text.getNumBytesAsUTF8())).toHexString();const auto marker=directory.getChildFile("factory_retirement.sha256");
+        const auto text=juce::JSON::toString(plan);const auto hash=juce::SHA256(text.toRawUTF8(),size_t(text.getNumBytesAsUTF8())).toHexString();const auto marker=directory.getChildFile(markerName);
         if(marker.loadFileAsString().trim()==hash)return reload();
         auto result=reload();if(result.failed())return result;
         if(manifest().existsAsFile()){const auto backups=directory.getChildFile("Backups");result=backups.createDirectory();if(result.failed()||!manifest().copyFileTo(backups.getNonexistentChildFile("Factory-bank-before-retirement",".xml")))return juce::Result::fail("Cannot retain the old preset index.");}
@@ -113,7 +113,7 @@ public:
                 e.bankId=node->getStringAttribute("bankId").substring(0,64);
                 e.bankName=cleanName(node->getStringAttribute("bankName"));
                 if(e.bankId.isEmpty()&&e.factory<0){
-                    if(e.key.startsWith("Uuser_factory60_A")){
+                    if(e.key.startsWith("Uuser_factory60_A")||e.key.startsWith("Uuser_factory60_O")){
                         e.bankId="factory60";e.bankName="Infinity Factory 60";
                     }else if(isFactoryEntry(e)){
                         e.bankId=padBankId;e.bankName="Space Infinity - Lift and Low End";

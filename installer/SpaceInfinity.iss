@@ -63,6 +63,7 @@ Source: "..\native-vst3\Assets\Fonts\OFL.txt"; DestDir: "{app}\Licenses"; DestNa
 Source: "..\native-vst3\Assets\Fonts\BarlowCondensed-OFL.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "..\native-vst3\Assets\Fonts\IBMPlexMono-OFL.txt"; DestDir: "{app}\Licenses"; Flags: ignoreversion
 Source: "{#Vst3Bundle}\*"; DestDir: "{app}\SPACE INFINITY.vst3"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{src}\Space-Infinity-Factory-Library.zip"; DestDir: "{app}\SPACE INFINITY.vst3\Contents\Resources"; Flags: external skipifsourcedoesntexist ignoreversion
 
 [Code]
 function OpenPluginForReplacement(FileName: String; DesiredAccess, ShareMode,

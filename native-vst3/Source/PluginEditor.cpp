@@ -441,7 +441,7 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     noiseLevel.textFromValueFunction=[](double v){return juce::String(v*100,1)+" %";};noiseLevel.updateText();
     noiseOpen.setName("Noise controls");subOpen.setName("Sub controls");addAndMakeVisible(noiseOpen);addAndMakeVisible(subOpen);
     noiseOpen.onClick=[this]{openPopup(std::make_unique<NoiseControlsPanel>(processor),noiseOpen.getBounds());};
-    subOpen.onClick=[this]{auto panel=std::make_unique<SubPanel>(processor);panel->setSize(310,130);openPopup(std::move(panel),subOpen.getBounds());};
+    subOpen.onClick=[this]{auto panel=std::make_unique<SubPanel>(processor);panel->setOscillatorControlsEnabled(processor.state.getRawParameterValue("source")->load()<.5f||processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f);panel->setSize(310,130);openPopup(std::move(panel),subOpen.getBounds());};
 
     melt.initialiseModulation(processor,"oscMelt");melt.setName("Oscillator melt");melt.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);melt.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,16);melt.setPopupDisplayEnabled(true,true,this);melt.setMouseDragSensitivity(350);melt.setDoubleClickReturnValue(true,0);melt.setTooltip("MELT brings both synth oscillators through shared harmonic saturation and gently unifies their stereo image. Keeps tuning; zero restores the original sound. Use both oscillators.");attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"oscMelt",melt));melt.textFromValueFunction=[](double value){return juce::String(value*100,1)+"%";};melt.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};melt.updateText();addAndMakeVisible(melt);meltLabel.setText("OSC MELT",juce::dontSendNotification);meltLabel.setJustificationType(juce::Justification::centred);meltLabel.setFont(instrument::body(9));addAndMakeVisible(meltLabel);
     for(int i=0;i<3;++i){samplerLabels[size_t(i)].setText(i==0?"START":i==1?"END":"ROOT",juce::dontSendNotification);samplerLabels[size_t(i)].setFont(instrument::body(8.5f));addAndMakeVisible(samplerLabels[size_t(i)]);}
@@ -791,7 +791,7 @@ void SpaceInfinityEditor::updateSourceControls(){
         if(samplerControls[size_t(i)])samplerControls[size_t(i)]->setVisible(!fxPage&&sampled&&(i==0||!layer));
     }
     for(int i=0;i<2;++i){octaveControls[size_t(i+1)].setVisible(!fxPage);semitoneControls[size_t(i)].setVisible(!fxPage);}
-    if(subPanel){subPanel->setVisible(!fxPage&&inlineFilterSources);subPanel->setEnabled(!sampled||layer);}subOpen.setEnabled(!sampled||layer);
+    if(subPanel){subPanel->setVisible(!fxPage&&inlineFilterSources);subPanel->setOscillatorControlsEnabled(!sampled||layer);}
     updateSamplerOctaves();
 }
 void SpaceInfinityEditor::updatePitchLimits(){pitchWheel.setTravel(pitchLimits[1].getValue(),pitchLimits[0].getValue());}

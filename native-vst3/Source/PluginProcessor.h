@@ -3,6 +3,7 @@
 #include "TruePeakSafety.h"
 #include "SpaceStackFx.h"
 #include "FilterLevelMatch.h"
+#include "LowWeight.h"
 #include "DimensionChorus.h"
 #include "CharacterFilters.h"
 #include "SampleBlend.h"
@@ -243,6 +244,7 @@ private:
     std::atomic<bool> circuitVoicing{true};
     std::atomic<bool> expressionRevision{true};
     infinity::FilterLevelMatch filterLevelMatch;
+    infinity::LowWeight lowWeight;
     juce::SmoothedValue<float> coreDrive,inputDriveSmoothing;
     std::array<std::atomic<bool>,9> fxCompare{};
     std::array<infinity::EffectLevelMatch,9> fxComparisons;
@@ -325,7 +327,7 @@ private:
         infinity::Envelope filterEnvelope;
         AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
         VoiceCalibration calibration;
-        double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,lifePhase=0,noteSeconds=0;
+        double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,weightPhase=0,lifePhase=0,noteSeconds=0;
         double cachedPitchExponent=1.e99,cachedPitchRatio=1;
         float cachedTimingExponent=std::numeric_limits<float>::infinity(),cachedTimingRatio=1;
         std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};

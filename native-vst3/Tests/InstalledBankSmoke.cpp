@@ -24,7 +24,7 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  if(e.bankId==PresetLibrary::padBankId){
   const auto row=expectedPads[e.key.fromLastOccurrenceOf("_",false,false)];
   need(PresetLibrary::isFactoryEntry(e)&&e.name==row["name"].toString()&&e.category==row["category"].toString(),"Factory pad classification differs from the pack");
-  need(juce::SHA256(dir.getChildFile(e.file)).toHexString()==row["sha256"].toString(),"Installed factory pad bytes differ from the previously released pack");
+  need(juce::SHA256(dir.getChildFile(e.file)).toHexString()==row["sha256"].toString(),"Installed factory pad bytes differ from the shipped bank manifest");
   need(p->loadBankPreset(int(i)).wasOk(),"Factory pad could not be recalled");
   ++padCategories[e.category];
   continue;

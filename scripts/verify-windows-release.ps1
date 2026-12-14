@@ -86,6 +86,10 @@ try {
         & $smoke --installed-bank-tests $retirement
         if ($LASTEXITCODE -ne 0) { throw "Factory bank and native browser verification failed: $LASTEXITCODE" }
     }
+    if ([version]$version -ge [version]'0.9.18') {
+        & $smoke --low-weight-tests
+        if ($LASTEXITCODE -ne 0) { throw "Low Weight DSP verification failed: $LASTEXITCODE" }
+    }
 } finally {
     foreach ($marker in @($ownerPreset,$ownerSample)) { if ($marker -and (Test-Path -LiteralPath $marker)) { Remove-Item -LiteralPath $marker -Force } }
     if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }

@@ -385,33 +385,94 @@ public:
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
 };
 class SubPanel:public juce::Component,public juce::DragAndDropTarget {
-    SpaceInfinityProcessor& p;juce::ToggleButton on{"SUB"};juce::ComboBox wave;ModSlider level,octave,pan;juce::Label label;juce::AudioProcessorValueTreeState::ButtonAttachment onBind;juce::AudioProcessorValueTreeState::ComboBoxAttachment waveBind;juce::AudioProcessorValueTreeState::SliderAttachment levelBind,octaveBind,panBind;
+    SpaceInfinityProcessor& p;
+    juce::ToggleButton on{"SUB"};
+    juce::ComboBox wave;
+    ModSlider level,octave,pan,weight;
+    juce::Label label;
+    juce::AudioProcessorValueTreeState::ButtonAttachment onBind;
+    juce::AudioProcessorValueTreeState::ComboBoxAttachment waveBind;
+    juce::AudioProcessorValueTreeState::SliderAttachment levelBind,octaveBind,panBind,weightBind;
 public:
-    SubPanel(SpaceInfinityProcessor& processor):p(processor),onBind(p.state,"subEnabled",on),waveBind(p.state,"subWave",wave),levelBind(p.state,"subLevel",level),octaveBind(p.state,"subOctave",octave),panBind(p.state,"subPan",pan){setName("Sub oscillator");pan.initialiseModulation(p,"subPan");pan.setName("Sub pan");pan.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,16);pan.textFromValueFunction=[](double value){return std::abs(value)<.005?juce::String("C"):juce::String(std::abs(value)*100,0)+(value<0?" L":" R");};pan.valueFromTextFunction=[](const juce::String& text){return text.containsIgnoreCase("C")?0:text.getDoubleValue()*(text.containsIgnoreCase("L")?-1:1)/100;};pan.updateText();pan.setTooltip("Sub stereo pan");addAndMakeVisible(pan);wave.addItemList({"Sine","Triangle","Saw","Pulse","Narrow pulse","Rounded saw"},1);wave.setSelectedItemIndex(int(p.state.getRawParameterValue("subWave")->load()),juce::dontSendNotification);level.initialiseModulation(p,"subLevel");octave.initialiseModulation(p,"subOctave");level.setName("Sub level");level.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,16);level.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};level.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};level.updateText();octave.setSliderStyle(juce::Slider::IncDecButtons);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,34,22);octave.textFromValueFunction=[](double v){return juce::String(int(v));};octave.valueFromTextFunction=[](const juce::String& t){return double(t.getIntValue());};octave.updateText();label.setText("OCTAVE",juce::dontSendNotification);label.setFont(instrument::body(9));for(juce::Component* c:std::array<juce::Component*,5>{&on,&wave,&level,&octave,&label})addAndMakeVisible(c);}
-    bool isInterestedInDragSource(const SourceDetails& details)override{return level.isInterestedInDragSource(details);}
-    void itemDropped(const SourceDetails& details)override{if(level.isInterestedInDragSource(details)){p.state.getParameter("subEnabled")->setValueNotifyingHost(1);level.itemDropped(details);}}
-    void resized()override{
-        const int side=getWidth()-124;
-        if(getHeight()>70&&getHeight()<110&&getWidth()<160){
-            const int cell=juce::jmax(18,(getWidth()-54)/2);
-            on.setBounds(4,0,40,22);wave.setBounds(48,0,getWidth()-52,22);
-            label.setText("OCT",juce::dontSendNotification);label.setBounds(4,24,44,11);
-            octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,20,22);octave.setBounds(4,43,44,23);
-            pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,cell-2,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,cell-2,12);
-            pan.setBounds(50,34,cell,48);level.setBounds(50+cell,34,cell,48);return;
+    explicit SubPanel(SpaceInfinityProcessor& processor):
+        p(processor),onBind(p.state,"subEnabled",on),waveBind(p.state,"subWave",wave),
+        levelBind(p.state,"subLevel",level),octaveBind(p.state,"subOctave",octave),
+        panBind(p.state,"subPan",pan),weightBind(p.state,"lowWeight",weight){
+        setName("Sub oscillator");
+        pan.initialiseModulation(p,"subPan");
+        pan.setName("Sub pan");
+        pan.textFromValueFunction=[](double value){
+            return std::abs(value)<.005?juce::String("C"):juce::String(std::abs(value)*100,0)+(value<0?" L":" R");
+        };
+        pan.valueFromTextFunction=[](const juce::String& text){
+            return text.containsIgnoreCase("C")?0:text.getDoubleValue()*(text.containsIgnoreCase("L")?-1:1)/100;
+        };
+        pan.setTooltip("Sub stereo pan");
+        wave.addItemList({"Sine","Triangle","Saw","Pulse","Narrow pulse","Rounded saw"},1);
+        wave.setSelectedItemIndex(int(p.state.getRawParameterValue("subWave")->load()),juce::dontSendNotification);
+        level.initialiseModulation(p,"subLevel");
+        level.setName("Sub level");
+        weight.initialiseModulation(p,"lowWeight");
+        weight.setName("Low Weight");
+        weight.setTooltip("Adds a centred low shelf and a pitch-tracked octave below the oscillators. Works independently of Sub.");
+        for(auto* slider:{&level,&weight}){
+            slider->textFromValueFunction=[](double value){return juce::String(value*100,0)+"%";};
+            slider->valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};
         }
-        if(getHeight()>70&&getHeight()<110&&getWidth()>=160){
-            const int cell=(getWidth()-8)/3;on.setBounds(4,0,44,22);wave.setBounds(50,0,getWidth()-54,22);label.setText("OCTAVE",juce::dontSendNotification);label.setBounds(4,24,cell-2,11);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,24,22);octave.setBounds(4,43,cell-4,23);pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);pan.setBounds(4+cell,34,cell-2,48);level.setBounds(4+cell*2,34,cell-2,48);return;
+        for(auto* slider:{&pan,&level,&weight}){
+            slider->setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
+            slider->setTextBoxStyle(juce::Slider::TextBoxBelow,false,48,14);
+            slider->updateText();
+            addAndMakeVisible(*slider);
         }
-        if(getHeight()<=70){
-            if(side<210){const bool tight=side<130;const int octaveWidth=tight?54:68;on.setBounds(4,0,tight?34:54,22);label.setBounds(side-octaveWidth-4,0,octaveWidth,11);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,tight?20:34,22);octave.setBounds(side-octaveWidth-4,11,octaveWidth,22);wave.setBounds(4,34,side-8,20);}
-            else{octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,34,22);on.setBounds(4,17,50,22);wave.setBounds(57,21,juce::jmin(126,side-137),23);label.setBounds(side-73,2,68,12);octave.setBounds(side-73,19,68,23);}
-            label.setText(side<130?"OCT":"OCTAVE",juce::dontSendNotification);pan.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,56,12);pan.setBounds(side,8,60,48);level.setBounds(side+62,8,60,48);return;
-        }
-        on.setBounds(4,0,70,20);wave.setBounds(4,23,getWidth()-8,21);const bool narrow=getWidth()<120;label.setText(narrow?"OCT":"OCTAVE",juce::dontSendNotification);label.setBounds(4,47,narrow?24:48,18);octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,narrow?24:34,22);octave.setBounds(narrow?32:getWidth()-72,45,narrow?getWidth()-36:68,23);pan.setBounds(3,81,getWidth()/2-4,48);level.setBounds(getWidth()/2,81,getWidth()/2-3,48);
+        octave.initialiseModulation(p,"subOctave");
+        octave.setSliderStyle(juce::Slider::IncDecButtons);
+        octave.textFromValueFunction=[](double value){return juce::String(int(value));};
+        octave.valueFromTextFunction=[](const juce::String& text){return double(text.getIntValue());};
+        octave.updateText();
+        label.setFont(instrument::body(9));
+        for(juce::Component* component:std::array<juce::Component*,4>{&on,&wave,&octave,&label})
+            addAndMakeVisible(component);
     }
-    void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());g.setFont(instrument::body(9));g.setColour(juce::Colour(0xffdbd6df));if(getHeight()>70&&getHeight()<110&&getWidth()<160){const int cell=juce::jmax(18,(getWidth()-54)/2);g.drawText("PAN",50,24,cell,11,juce::Justification::centred);g.drawText("LEVEL",50+cell,24,cell,11,juce::Justification::centred);}else if(getHeight()>70&&getHeight()<110&&getWidth()>=160){const int cell=(getWidth()-8)/3;g.drawText("PAN",4+cell,24,cell-2,11,juce::Justification::centred);g.drawText("LEVEL",4+cell*2,24,cell-2,11,juce::Justification::centred);}else if(getHeight()<=70){const int side=getWidth()-124;g.drawText("PAN",side,0,60,11,juce::Justification::centred);g.drawText("LEVEL",side+62,0,60,11,juce::Justification::centred);}else{g.drawText("PAN",3,69,getWidth()/2-4,12,juce::Justification::centred);g.drawText("LEVEL",getWidth()/2,69,getWidth()/2-3,12,juce::Justification::centred);}}
-
+    void setOscillatorControlsEnabled(bool enabled){
+        for(juce::Component* component:std::array<juce::Component*,5>{&on,&wave,&octave,&pan,&level})
+            component->setEnabled(enabled);
+    }
+    bool isInterestedInDragSource(const SourceDetails& details)override{return level.isInterestedInDragSource(details);}
+    void itemDropped(const SourceDetails& details)override{
+        if(level.isInterestedInDragSource(details)){p.state.getParameter("subEnabled")->setValueNotifyingHost(1);level.itemDropped(details);}
+    }
+    void resized()override{
+        auto area=getLocalBounds().reduced(4,0);
+        auto header=area.removeFromTop(22);
+        on.setBounds(header.removeFromLeft(juce::jlimit(32,51,getWidth()/4)));
+        header.removeFromLeft(4);
+        wave.setBounds(header);
+        area.removeFromTop(2);
+        const bool tall=getHeight()>110;
+        auto octaveArea=tall?area.removeFromTop(41):area.removeFromLeft(40);
+        label.setText(tall?"OCTAVE":"OCT",juce::dontSendNotification);
+        label.setBounds(octaveArea.removeFromTop(12).removeFromLeft(tall?60:40));
+        octave.setTextBoxStyle(juce::Slider::TextBoxLeft,false,tall?29:19,22);
+        octave.setBounds(octaveArea.removeFromTop(22).removeFromLeft(tall?72:39));
+        area.removeFromTop(12);
+        const int cell=area.getWidth()/3;
+        for(auto* slider:{&pan,&level,&weight}){
+            auto bounds=area.removeFromLeft(cell).reduced(1,0);
+            slider->setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(12,juce::jmin(48,bounds.getWidth())),12);
+            slider->setBounds(bounds);
+        }
+    }
+    void paint(juce::Graphics& g)override{
+        HardwareTheme::module(g,getLocalBounds().toFloat());
+        g.setFont(instrument::body(9));
+        g.setColour(juce::Colour(0xffdbd6df));
+        const auto draw=[&](const char* text,const ModSlider& slider){
+            const auto bounds=slider.getBounds();
+            g.drawFittedText(text,bounds.withY(bounds.getY()-12).withHeight(12),juce::Justification::centred,1,.72f);
+        };
+        draw("PAN",pan);draw("LEVEL",level);draw("WEIGHT",weight);
+    }
 };
 class MasterReadout:public juce::Component,public juce::SettableTooltipClient {
 public:float peak=0,maximum=0;bool clip=false,cleanSafety=false;std::function<void()> reset;
