@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SpaceInfinity VERSION 0.9.21 LANGUAGES C CXX)
+project(SpaceInfinity VERSION 0.9.22 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.7)
@@ -27,8 +27,8 @@ juce_add_binary_data(SpaceInfinitySamples SOURCES ${TRANCE_SAMPLE_FILES}
     Samples/VCSL_Vibraphone.wav
 )
 juce_add_binary_data(SpaceInfinityFactoryBank HEADER_NAME FactoryBankData.h NAMESPACE FactoryBankData SOURCES Presets/TranceFactoryBank.json)
-# Retirement fingerprints are metadata only. Old sound banks are no longer embedded.
-juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPACE ExtraBankData SOURCES Presets/FactoryRetirement.json Presets/Factory60/Infinity_Factory_60.zip Presets/LiftAndLowEnd/Infinity_Lift_and_Low_End.zip)
+# Retain old retirement fingerprints for migration. The current bank travels with Setup.
+juce_add_binary_data(SpaceInfinityExtraBanks HEADER_NAME ExtraBankData.h NAMESPACE ExtraBankData SOURCES Presets/FactoryRetirement.json)
 file(GLOB REFERENCE_INSTRUMENT_PACKS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Samples/Mapped/Infinity_Reference_Pack*.zip")
 juce_add_binary_data(SpaceInfinityAcoustic HEADER_NAME AcousticData.h NAMESPACE AcousticData SOURCES Samples/Mapped/Infinity_Nylon_Guitar.zip ${REFERENCE_INSTRUMENT_PACKS})
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityAcoustic)

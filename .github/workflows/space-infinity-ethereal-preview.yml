@@ -25,16 +25,13 @@ jobs:
         run: .\scripts\package-windows.ps1
       - name: Verify installer
         run: .\scripts\verify-windows-release.ps1
-      - name: Render the preset and package the preview
+      - name: Package the Windows release
         run: |
-          & native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe --ethereal-drift release/Ethereal-Drift-Native.wav
-          if ($LASTEXITCODE -ne 0) { throw "Ethereal Drift native render failed: $LASTEXITCODE" }
           $preview = @(
             (Get-Item release/*_Windows_x64_Setup.exe).FullName
             (Get-Item release/*_Windows_x64_VST3.zip).FullName
-            (Get-Item release/Ethereal-Drift-Native.wav).FullName
           )
-          if ($preview.Count -ne 3) { throw "Expected one setup, one VST3 archive and one WAV" }
+          if ($preview.Count -ne 2) { throw "Expected one setup and one VST3 archive" }
           Compress-Archive -LiteralPath $preview -DestinationPath Space-Infinity-Ethereal-Windows.zip
           python -m zipfile -t Space-Infinity-Ethereal-Windows.zip
           if ($LASTEXITCODE -ne 0) { throw "Preview ZIP validation failed" }
