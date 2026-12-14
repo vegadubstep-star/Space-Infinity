@@ -94,6 +94,10 @@ try {
         & $smoke --sample-pan-tests
         if ($LASTEXITCODE -ne 0) { throw "Independent sample pan verification failed: $LASTEXITCODE" }
     }
+    if ([version]$version -ge [version]'0.9.20') {
+        & $smoke --ensemble-unison-tests
+        if ($LASTEXITCODE -ne 0) { throw "Ensemble unison verification failed: $LASTEXITCODE" }
+    }
 } finally {
     foreach ($marker in @($ownerPreset,$ownerSample)) { if ($marker -and (Test-Path -LiteralPath $marker)) { Remove-Item -LiteralPath $marker -Force } }
     if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }

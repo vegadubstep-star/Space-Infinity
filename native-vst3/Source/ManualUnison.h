@@ -23,6 +23,74 @@ struct UnisonSettings {
     float weight(int voice,int count)const {if(count<=2)return 1;const bool centre=std::abs(2*voice-(count-1))<=1;return centre?(blend<=.75f?1:(1-blend)/.25f):(blend<.75f?blend/.75f:1);}
 };
 
+// The centre carries the fundamental through the beat cycle. The outer
+// voices use reciprocal ratios and start at different phases on each side.
+struct EnsembleUnison {
+    static int centres(int count) noexcept { return count<=2||count%2!=0?1:2; }
+
+    static bool isCentre(int tap,int count) noexcept {
+        return count==2 ? tap==0 : std::abs(2*tap-(count-1))<=1;
+    }
+
+    static int tapForSlot(int slot,int count) noexcept {
+        const int firstCentre=(count-1)/2;
+        if(slot<centres(count))return firstCentre+slot;
+        const int outer=slot-centres(count);
+        return outer<firstCentre?outer:outer+centres(count);
+    }
+
+    static double position(int tap,int count) noexcept {
+        if(isCentre(tap,count))return 0;
+        if(count==2)return 1;
+        const int distance=std::min(tap,count-1-tap);
+        const double extent=1.-double(distance)/double((count-centres(count))/2);
+        return tap<count/2?-extent:extent;
+    }
+
+    static double ratio(const UnisonSettings& settings,int tap,int count,int group,int oscillator) {
+        double x=position(tap,count);
+        if(count==2&&oscillator!=0)x=-x;
+        switch(settings.mode){
+            case 1:x*=.41+.59*x*x;break;
+            case 2:x*=.26+.74*x*x;break;
+            case 3:x*=.62+.38*std::abs(x);break;
+            case 4:{
+                const auto pair=unsigned(std::min(tap,count-1-tap)+1);
+                const auto hash=(pair*747796405u+unsigned(count)*2891336453u)^
+                                (unsigned(oscillator)*2246822519u);
+                x*=.55+.45*double((hash^(hash>>16))&65535u)/65535.;
+                break;
+            }
+            default:break;
+        }
+        const double amount=settings.amount;
+        const double cents=settings.range*amount*(.28+.72*amount);
+        return std::exp2((settings.semitones(group,isCentre(tap,count))*100.+cents*x)/1200.);
+    }
+
+    static float weight(int tap,int count,float blend) noexcept {
+        if(count==1)return 1;
+        const int centreCount=centres(count);
+        const float centreShare=1.f-.46f*blend;
+        return isCentre(tap,count)?centreShare/float(centreCount)
+                                 :(1.f-centreShare)/float(count-centreCount);
+    }
+
+    static float stereo(int tap,int count,int oscillator) noexcept {
+        const double x=position(tap,count);
+        if(count==2)return tap==0?0:(oscillator==0?1.f:-1.f);
+        return float(x*(1.17-.17*std::abs(x)));
+    }
+
+    static double phaseOffset(int tap,int count,int group,int oscillator,float randomness,double randomUnit) noexcept {
+        if(isCentre(tap,count))return 0;
+        const double x=position(tap,count);
+        const double direction=(oscillator+group)%2==0?1.:-1.;
+        const double angle=.16+.12*std::abs(x);
+        return direction*std::copysign(angle,x)+.048*randomness*randomUnit;
+    }
+};
+
 // Pitch ratios are shared by all held notes. Ramp them once at the internal
 // sample rate, and retain their exact values at rest.
 struct UnisonRateRamp {

@@ -55,6 +55,9 @@ public:
     bool producesMidi() const override {return false;}
     bool isMidiEffect() const override {return false;}
     double getTailLengthSeconds() const override;
+    float envelopeTimeScale(bool amplitude) const {
+        return param("padEnvelopeRange")>.5f?12.f:amplitude&&param("ampLong")>.5f?3.f:1.f;
+    }
     int getNumPrograms() override {return 1;}
     int getCurrentProgram() override {return 0;}
     void setCurrentProgram(int) override {}
@@ -343,7 +346,7 @@ private:
         int sampleStart = 0, sampleEnd = 0;
         bool sampleLoop = false,sampleFinished=false;
         int mappedLoopEnd=0;float mappedGain=1,mappedPan=0;
-        float stereoSide=0.0f, noiseMemory=0.0f;
+        float stereoSide=0.0f, noiseMemory=0.0f, airNoiseMemory=0.0f;
         double noisePosition=0,noiseVariation=1;
         float releaseStart=-1.0f;
         double dcInput[2]{},dcOutput[2]{};
@@ -362,6 +365,7 @@ private:
         int idlePhaseSamples=0;
         double filterState[2]{}, filterCascade[2]{};
         unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
+    juce::SmoothedValue<float> airCutoffSmoothing,airFilterMix;
     std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();
     std::atomic<float> displayedFilterCutoff{8000},displayedFilterResonance{.12f},displayedFilterVowel{0},displayedFilterMorph{0};

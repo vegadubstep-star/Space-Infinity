@@ -237,11 +237,22 @@ public:
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat(),true);if(!timing.getBounds().isEmpty()){g.setColour(juce::Colour(0xff0e0f10));g.fillRoundedRectangle(timing.getBounds().toFloat(),2);}}
 };
 class EnvelopePane:public juce::Component,private juce::Timer {
-    SpaceInfinityProcessor& p;bool amp;bool amountDocked=false;std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> open;EnvelopeView graph;juce::Point<int> referenceGraphSize;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"};
+    SpaceInfinityProcessor& p;bool amp;bool amountDocked=false;std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> open;EnvelopeView graph;juce::Point<int> referenceGraphSize;ModSourceButton source;juce::Label title;juce::TextButton contours{"CURVES"};juce::ToggleButton longEnv{"LONG x3"},declick{"DE-CLICK"},levelMatch{"LEVEL MATCH"},padRange{"PAD x12"};
+    float lastTimeScale=0;
     std::array<ModSlider,6> knobs;std::array<juce::Label,6> labels;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> longBind,declickBind,levelBind;
-    void timerCallback()override{graph.repaint();}
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> longBind,declickBind,levelBind,padRangeBind;
+    void timerCallback()override{
+        const float scale=p.envelopeTimeScale(amp);
+        if(lastTimeScale!=scale){
+            lastTimeScale=scale;
+            for(int i:{0,4}){
+                knobs[size_t(i)].getProperties().set("timeDisplayScale",double(scale));
+                knobs[size_t(i)].updateText();
+            }
+        }
+        graph.repaint();
+    }
     void showContours(){auto panel=std::make_unique<EnvelopeContourPanel>(p);for(auto* parent=getParentComponent();parent;parent=parent->getParentComponent())if(auto* host=dynamic_cast<PopupHost*>(parent)){host->dismissPopupsFor(this);if(auto* editor=dynamic_cast<juce::AudioProcessorEditor*>(parent)){if(open){open(std::move(panel),*this,contours.getBounds());return;}juce::CallOutBox::launchAsynchronously(std::move(panel),editor->getLocalArea(this,contours.getBounds()),editor);return;}}}
 public:
     juce::Point<int> graphSize()const{return {graph.getWidth(),graph.getHeight()};}
@@ -257,23 +268,31 @@ public:
         for(int i=0;i<(amp?5:6);++i){auto& knob=knobs[size_t(i)];const juce::String id=amp?ampIds[i]:filterIds[i];knob.initialiseModulation(p,id);knob.setName(juce::String(amp?"Amp ":"Filter ")+captions[i]);knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,65,16);knob.setMouseDragSensitivity(350);auto* parameter=p.state.getParameter(id);knob.setDoubleClickReturnValue(true,parameter->convertFrom0to1(parameter->getDefaultValue()));bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,knob));
             labels[size_t(i)].setText(captions[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);labels[size_t(i)].setFont(instrument::body(9));labels[size_t(i)].setColour(juce::Label::textColourId,juce::Colour(0xffaab8c3));addAndMakeVisible(labels[size_t(i)]);addAndMakeVisible(knob);
             if(i==0||i==1||i==2||i==4)configureTimeKnob(knob);
-            if(amp&&(i==0||i==4)){knob.getProperties().set("mainAmpTime",true);knob.getProperties().set("timeDisplayScale",p.state.getRawParameterValue("ampLong")->load()>.5f?3.0:1.0);}
+            if(i==0||i==4){knob.getProperties().set("mainAmpTime",true);knob.getProperties().set("timeDisplayScale",double(p.envelopeTimeScale(amp)));}
             if(amp)knob.onDragStart=[this]{p.state.getParameter("ampTimed")->setValueNotifyingHost(1);};
             if(i==3){knob.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};knob.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};}
             if(i==5){knob.textFromValueFunction=[](double v){return juce::String(v,2)+" oct";};knob.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};}
-            if(amp&&(i==0||i==4)){knob.textFromValueFunction=[this](double raw){const double value=raw*(longEnv.getToggleState()?3:1);return value<.1?juce::String(value*1000,2)+" ms":juce::String(value,3)+" s";};knob.valueFromTextFunction=[this](const juce::String& t){return t.getDoubleValue()/(t.containsIgnoreCase("ms")?1000:1)/(longEnv.getToggleState()?3:1);};}
-            if(!amp&&(i==0||i==1||i==2||i==4)){knob.textFromValueFunction=[k=&knob](double v){if(k->getWidth()<46)return v<1?juce::String(v*1000,v<.01?1:0)+"ms":juce::String(v,v<10?1:0)+"s";return v<.1?juce::String(v*1000,2)+" ms":juce::String(v,3)+" s";};}
+            if(i==0||i==4){
+                knob.textFromValueFunction=[this,k=&knob](double raw){
+                    const double v=raw*p.envelopeTimeScale(amp);
+                    if(k->getWidth()<46)return v<1?juce::String(v*1000,v<.01?1:0)+"ms":juce::String(v,v<10?1:0)+"s";
+                    return v<.1?juce::String(v*1000,2)+" ms":juce::String(v,3)+" s";
+                };
+                knob.valueFromTextFunction=[this](const juce::String& t){
+                    return t.getDoubleValue()/(t.containsIgnoreCase("ms")?1000:1)/p.envelopeTimeScale(amp);
+                };
+            }
             if(!amp&&i==5){knob.textFromValueFunction=[k=&knob](double v){return juce::String(v,k->getWidth()<46?1:2)+(k->getWidth()<46?"":" oct");};knob.setTooltip("Filter envelope amount in octaves.");}knob.updateText();
         }
         contours.onClick=[this]{showContours();};addAndMakeVisible(contours);
-        if(amp){addAndMakeVisible(longEnv);addAndMakeVisible(declick);longBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"ampLong",longEnv);declickBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"declickEnabled",declick);longEnv.onStateChange=[this]{for(int i:{0,4}){knobs[size_t(i)].getProperties().set("timeDisplayScale",longEnv.getToggleState()?3.0:1.0);knobs[size_t(i)].updateText();knobs[size_t(i)].repaint();}};}
+        if(amp){addAndMakeVisible(longEnv);addAndMakeVisible(declick);addAndMakeVisible(padRange);padRange.setTooltip("Extend attack and release on both envelopes to 12 seconds.");padRangeBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"padEnvelopeRange",padRange);longBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"ampLong",longEnv);declickBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"declickEnabled",declick);longEnv.onStateChange=[this]{timerCallback();};padRange.onStateChange=[this]{timerCallback();};}
         else{addAndMakeVisible(levelMatch);levelBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"levelMatch",levelMatch);levelMatch.setTooltip(controlhelp::forParameter("levelMatch")+" Toggle off/on to relearn; delay and reverb tails are not followed.");}startTimerHz(24);
     }
     void resized()override{
         auto r=getLocalBounds().reduced(6);auto header=r.removeFromTop(22);const bool compact=!amp&&getHeight()<190;
         contours.setBounds(header.removeFromRight(compact?50:62));
         if(compact){levelMatch.setButtonText("MATCH");levelMatch.setBounds(header.removeFromRight(65));title.setBounds(header);}
-        else{if(amp)source.setBounds(header.reduced(0,1));else title.setBounds(header);auto options=r.removeFromTop(24);if(amp){longEnv.setBounds(options.removeFromLeft(78));declick.setBounds(options);}else{levelMatch.setButtonText("LEVEL MATCH");levelMatch.setBounds(options.removeFromRight(108));}}
+        else{if(amp)source.setBounds(header.reduced(0,1));else title.setBounds(header);auto options=r.removeFromTop(24);if(amp){const int width=options.getWidth()/3;longEnv.setBounds(options.removeFromLeft(width));padRange.setBounds(options.removeFromLeft(width));declick.setBounds(options);}else{levelMatch.setButtonText("LEVEL MATCH");levelMatch.setBounds(options.removeFromRight(108));}}
         const int count=amp||amountDocked?5:6;const bool twoRows=getWidth()<(count==5?215:310);const int rows=twoRows?2:1,columns=twoRows?3:count;
         auto controls=r.removeFromBottom(rows*65);auto graphArea=r.reduced(0,2);
         if(!amp&&referenceGraphSize.x>0&&referenceGraphSize.y>0)graphArea=graphArea.withSizeKeepingCentre(juce::jmin(graphArea.getWidth(),referenceGraphSize.x),juce::jmin(graphArea.getHeight(),referenceGraphSize.y));graph.setBounds(graphArea);
@@ -319,16 +338,19 @@ public:
 
 };
 class UnisonPanel:public juce::Component {
-    SpaceInfinityProcessor& p;juce::ComboBox mode,stack;juce::ToggleButton updated{"Updated unison"},reset{"Retrigger phase"},soft{"Soft voicing"};std::array<ModSlider,5> knobs;std::array<juce::Label,5> labels;
+    SpaceInfinityProcessor& p;juce::ComboBox mode,stack;juce::ToggleButton updated{"Updated unison"},reset{"Retrigger phase"},soft{"Soft voicing"},ensemble{"Ensemble"};std::array<ModSlider,5> knobs;std::array<juce::Label,5> labels;
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBind,stackBind;std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> updatedBind,resetBind,softBind;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBind,stackBind;std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> updatedBind,resetBind,softBind,ensembleBind;
 public:
     UnisonPanel(SpaceInfinityProcessor& processor,int oscillator):p(processor){setName("Oscillator "+juce::String(oscillator+1)+" unison settings");const auto prefix="osc"+juce::String(oscillator+1);mode.addItemList({"Linear","Super","Exp","Inv","Random"},1);stack.addItemList({"Off","12 (1x)","12 (2x)","12 (3x)","12+7 (1x)","12+7 (2x)","12+7 (3x)","Center -12","Center -24"},1);for(juce::Component* c:std::array<juce::Component*,4>{&mode,&stack,&updated,&reset})addAndMakeVisible(c);
         modeBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,prefix+"UnisonMode",mode);stackBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,prefix+"Stack",stack);updatedBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"manualUnison",updated);resetBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,prefix+"PhaseReset",reset);
         soft.setTooltip("Soften the outer unison voices of both oscillators and spread the inner taps wider.");
+        ensemble.setTooltip("Stable centre and staggered unison phases across both oscillators.");
+        addAndMakeVisible(ensemble);
+        ensembleBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"ensembleUnison",ensemble);
         addAndMakeVisible(soft);
         softBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"softUnison",soft);
-        const char* fields[]{"Range","Phase","Rand","WTSpread","WarpSpread"};const char* captions[]{"RANGE (cents)","PHASE","RANDOM","WT SPREAD","WARP SPREAD"};for(int i=0;i<5;++i){auto& knob=knobs[size_t(i)];knob.initialiseModulation(p,prefix+fields[i]);knob.setName(prefix+" "+fields[i]);knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,76,20);knob.setMouseDragSensitivity(350);labels[size_t(i)].setText(captions[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(knob);addAndMakeVisible(labels[size_t(i)]);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,prefix+fields[i],knob));knob.textFromValueFunction=[i](double v){return i==0?juce::String(v,1)+" ct":i==1?juce::String(v*360,1)+" deg":juce::String(v*100,1)+"%";};knob.valueFromTextFunction=[i](const juce::String& t){return t.getDoubleValue()/(i==0?1:i==1?360:100);};knob.updateText();knob.onDragStart=[this,i,prefix]{p.state.getParameter("manualUnison")->setValueNotifyingHost(1);if(i==1||i==2)p.state.getParameter(prefix+"PhaseReset")->setValueNotifyingHost(0);};}
+        const char* fields[]{"Range","Phase","Rand","WTSpread","WarpSpread"};const char* captions[]{"RANGE (cents)","PHASE","RANDOM","WT SPREAD","WARP SPREAD"};for(int i=0;i<5;++i){auto& knob=knobs[size_t(i)];knob.initialiseModulation(p,prefix+fields[i]);knob.setName(prefix+" "+fields[i]);knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,76,20);knob.setMouseDragSensitivity(350);labels[size_t(i)].setText(captions[i],juce::dontSendNotification);labels[size_t(i)].setJustificationType(juce::Justification::centred);addAndMakeVisible(knob);addAndMakeVisible(labels[size_t(i)]);bindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,prefix+fields[i],knob));knob.textFromValueFunction=[i](double v){return i==0?juce::String(v,1)+" ct":i==1?juce::String(v*360,1)+" deg":juce::String(v*100,1)+"%";};knob.valueFromTextFunction=[i](const juce::String& t){return t.getDoubleValue()/(i==0?1:i==1?360:100);};knob.updateText();knob.onDragStart=[this,i,prefix]{p.state.getParameter("manualUnison")->setValueNotifyingHost(1);if((i==1||i==2)&&!ensemble.getToggleState())p.state.getParameter(prefix+"PhaseReset")->setValueNotifyingHost(0);};}
         setSize(536,212);
     }
     void resized() override {
@@ -341,7 +363,8 @@ public:
         updated.setBounds(header.removeFromLeft(130));
         reset.setBounds(header);
         auto footer=area.removeFromBottom(34);
-        soft.setBounds(footer.removeFromLeft(132));
+        ensemble.setBounds(footer.removeFromLeft(116));
+        soft.setBounds(footer.removeFromLeft(116));
         area.removeFromTop(8);
         for(size_t i=0;i<knobs.size();++i){
             auto cell=area.removeFromLeft(area.getWidth()/int(knobs.size()-i)).reduced(2,0);
@@ -351,8 +374,8 @@ public:
     }
     void paint(juce::Graphics& g)override {
         g.setColour(juce::Colour(0xffdbd6df));g.setFont(instrument::body(11));
-        auto note=getLocalBounds().reduced(10).removeFromBottom(34).withTrimmedLeft(138);
-        g.drawFittedText("Detune needs 2+ voices. Blend needs 3+ voices.\n75% Blend gives equal levels in Updated unison.",
+        auto note=getLocalBounds().reduced(10).removeFromBottom(34).withTrimmedLeft(236);
+        g.drawFittedText("Ensemble keeps a pitched centre and spreads the outer voices.\nSoft voicing applies to the original unison engine.",
                          note,juce::Justification::centredLeft,2);
     }
 };
@@ -369,14 +392,23 @@ public:
 class NoiseControlsPanel:public juce::Component,private juce::Timer {
     SpaceInfinityProcessor& processor;NoiseSoundChoice type;juce::ComboBox mode;ModSlider level,pitch;juce::Label title,typeLabel,modeLabel,levelLabel,pitchLabel;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBinding;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> levelBinding,pitchBinding;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> levelBinding,pitchBinding,airBinding;
     void timerCallback()override{pitch.setEnabled(processor.state.getRawParameterValue("noiseAttackType")->load()>0);}
 public:
     explicit NoiseControlsPanel(SpaceInfinityProcessor& p):processor(p){
-        setName("Noise controls panel");setSize(410,120);type.initialise(p);mode.addItemList({"Random","Free","Retrigger"},1);
+        setName("Noise controls panel");setSize(484,120);type.initialise(p);mode.addItemList({"Random","Free","Retrigger"},1);
         modeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseMode",mode);
         level.initialiseModulation(p,"noiseLevel");level.setName("Noise level");level.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);levelBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noiseLevel",level);level.textFromValueFunction=[](double v){return juce::String(v*100,1)+"%";};level.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};level.updateText();level.setDoubleClickReturnValue(true,0);
         pitch.initialiseModulation(p,"noisePitch");pitch.setName("Noise pitch");pitch.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);pitch.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);pitchBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noisePitch",pitch);pitch.textFromValueFunction=[](double v){return (v>0?"+":"")+juce::String(v,1)+" st";};pitch.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};pitch.setDoubleClickReturnValue(true,0);pitch.updateText();
+        air.initialiseModulation(p,"airHighPass");air.setName("Air noise high-pass");
+        air.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);air.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);
+        airBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"airHighPass",air);
+        air.textFromValueFunction=[](double v){return v<20?juce::String("Off"):juce::String(v,0)+" Hz";};
+        air.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};
+        air.updateText();air.setDoubleClickReturnValue(true,0);
+        airLabel.setText("AIR HPF",juce::dontSendNotification);
+        addAndMakeVisible(air);addAndMakeVisible(airLabel);
+        airLabel.setBounds(402,6,72,18);air.setBounds(401,27,72,76);
         title.setText("NOISE & ATTACK",juce::dontSendNotification);typeLabel.setText("SOUND",juce::dontSendNotification);modeLabel.setText("PLAYBACK",juce::dontSendNotification);levelLabel.setText("LEVEL",juce::dontSendNotification);pitchLabel.setText("PITCH",juce::dontSendNotification);
         for(auto* c:std::array<juce::Component*,9>{&title,&typeLabel,&modeLabel,&levelLabel,&pitchLabel,&type,&mode,&level,&pitch})addAndMakeVisible(c);
         title.setBounds(10,6,210,20);typeLabel.setBounds(10,30,112,15);modeLabel.setBounds(134,30,112,15);type.setBounds(10,48,112,25);mode.setBounds(134,48,112,25);levelLabel.setBounds(254,6,72,18);pitchLabel.setBounds(330,6,72,18);level.setBounds(254,27,72,76);pitch.setBounds(330,27,72,76);
