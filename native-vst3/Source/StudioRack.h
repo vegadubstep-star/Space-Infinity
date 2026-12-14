@@ -1,14 +1,14 @@
 #pragma once
-#include "PluginProcessor.h"
-#include "HardwareTheme.h"
-class StudioRack final : public juce::Component,public juce::DragAndDropContainer,private juce::Timer {
+#include <juce_gui_basics/juce_gui_basics.h>
+#include <memory>
+
+class SpaceInfinityProcessor;
+
+class StudioRack final:public juce::Component {
 public:
     explicit StudioRack(SpaceInfinityProcessor&);
-    ~StudioRack() override;
-    void resized() override;
-    std::function<void()> onOpenGate;
-    juce::Component* module(int index)const;
+    void resized()override;
+
 private:
-    struct Impl;std::unique_ptr<Impl> impl;
-    void timerCallback() override;
+    std::unique_ptr<juce::Component> rack;
 };

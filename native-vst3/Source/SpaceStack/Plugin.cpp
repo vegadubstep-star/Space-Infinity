@@ -441,10 +441,7 @@ struct Editor:AudioProcessorEditor,Timer{
  bool showBranding=true;
  // Infinity's recalled effects live in the same scrolling rack. Their original
  // host parameters and processing order are retained for project compatibility.
- Component* infinityModules=nullptr;int infinityHeight=-1;
- std::function<void()> infinityAddMultiband;
- std::function<bool()> infinityFolded;
- std::function<void(bool)> infinityFold;
+ bool embeddedRack=false;
 
  TextButton foldAll{"Fold all"};
  int layoutSeen=-1;bool sizing=false;
@@ -459,8 +456,8 @@ struct Editor:AudioProcessorEditor,Timer{
   if(folded)r.foldedIds.addIfNotAlreadyThere(row.uid);else r.foldedIds.removeString(row.uid);
  }
  void updateFoldButton(){
-  foldAll.setEnabled(!rows.empty()||(infinityModules&&infinityModules->getHeight()>0));
-  foldAll.setButtonText((!rows.empty()||(infinityModules&&infinityModules->getHeight()>0))&&(!infinityFolded||infinityFolded())&&std::all_of(rows.begin(),rows.end(),[](auto& row){return row->folded;})?"Expand all":"Fold all");
+  foldAll.setEnabled(!rows.empty());
+  foldAll.setButtonText(!rows.empty()&&std::all_of(rows.begin(),rows.end(),[](auto& row){return row->folded;})?"Expand all":"Fold all");
  }
  ComboBox zoom;float scale=1;
  struct Marker:Component{void paint(Graphics& g)override{g.fillAll(Colour(0xff65c8ff));}} marker;
@@ -473,7 +470,7 @@ struct Editor:AudioProcessorEditor,Timer{
   if(!restoredHeight){{ScopedLock lock(r.edit);r.uiZoom=percent;r.uiHeight=logicalHeight();}r.layoutChanged();}
  }
  void arrange(){
-  int y=0;if(infinityModules){infinityModules->setTopLeftPosition(0,0);infinityHeight=infinityModules->getHeight();y=infinityHeight;}for(auto& row:rows){row->setTopLeftPosition(0,y);y+=row->getHeight()+4;}
+  int y=0;for(auto& row:rows){row->setTopLeftPosition(0,y);y+=row->getHeight()+4;}
   stack.setSize(1096,std::max(1,y));stack.repaint();
  }
  ComboBox qualityMenu;TextButton pin{"Lock"};
@@ -560,19 +557,15 @@ struct Editor:AudioProcessorEditor,Timer{
  else self->files(i);
  });};
  add.onClick=[this]{PopupMenu m;for(int i=0;i<effects.size();i++){
-#if INFINITY_EMBEDDED_SUITE
-  if(i==7||i==8){if(i==8)m.addItem(101,"Multiband");continue;}
-#endif
   m.addItem(i+1,effects[i]);}
- Component::SafePointer<Editor> self(this);m.showMenuAsync(PopupMenu::Options().withTargetComponent(&add),[self](int i){if(!self||!i)return;if(i==101){if(self->infinityAddMultiband)self->infinityAddMultiband();self->arrange();self->view.setViewPosition(0,0);return;}self->end=true;self->r.add(i-1);});};
+ Component::SafePointer<Editor> self(this);m.showMenuAsync(PopupMenu::Options().withTargetComponent(&add),[self](int i){if(!self||!i)return;self->end=true;self->r.add(i-1);});};
  marker.setInterceptsMouseClicks(false,false);stack.addChildComponent(marker);
  addAndMakeVisible(zoom);zoom.setTooltip("Interface size");zoom.setName("Interface size");
  for(int n:{75,100,125,150,200})zoom.addItem(String(n)+"%",n);
  addAndMakeVisible(foldAll);foldAll.setBounds(876,64,108,26);
  foldAll.setTooltip("Show or hide all effect controls. Audio keeps playing.");
  foldAll.onClick=[this]{
-  bool fold=(infinityFolded&&!infinityFolded())||std::any_of(rows.begin(),rows.end(),[](auto& row){return !row->folded;});
-  if(infinityFold)infinityFold(fold);
+  bool fold=std::any_of(rows.begin(),rows.end(),[](auto& row){return !row->folded;});
   for(auto& row:rows)remember(*row,fold);
   arrange();updateFoldButton();r.layoutChanged();
  };
@@ -585,7 +578,7 @@ struct Editor:AudioProcessorEditor,Timer{
  zoom.onChange=[this]{setZoom(zoom.getSelectedId());};
  setResizable(true,true);setSize(1188,382);syncLayout();timerCallback();startTimerHz(25);
  }
- ~Editor()override{if(infinityModules)stack.removeChildComponent(infinityModules);removeMouseListener(this);stopTimer();view.setViewedComponent(nullptr,false);rows.clear();setLookAndFeel(nullptr);}
+ ~Editor()override{removeMouseListener(this);stopTimer();view.setViewedComponent(nullptr,false);rows.clear();setLookAndFeel(nullptr);}
  static void tidy(Component& c){
  if(bool(c.getProperties()["infinityNativeEffects"]))return;
  if(auto* s=dynamic_cast<Slider*>(&c)){
@@ -608,7 +601,7 @@ struct Editor:AudioProcessorEditor,Timer{
   if(changed)r.layoutChanged();
  }
  for(Component* child:getChildren())if(!dynamic_cast<ResizableCornerComponent*>(child))child->setTransform(AffineTransform::scale(scale));
- if(infinityModules){
+ if(embeddedRack){
   for(auto* control:std::array<Component*,8>{&zoom,&preset,&protect,&a,&b,&undo,&redo,&copyBank})control->setVisible(false);
   for(int i=0;i<3;++i){master[i].setVisible(false);labels[i].setVisible(false);}
   const bool inserts=!rows.empty();qualityMenu.setVisible(inserts);pin.setVisible(inserts);
@@ -617,7 +610,7 @@ struct Editor:AudioProcessorEditor,Timer{
  zoom.setBounds(665,logicalHeight()-44,94,29);
  view.setBounds(36,94,1116,logicalHeight()-154);qualityMenu.setBounds(543,12,146,34);pin.setBounds(697,12,60,34);preset.setBounds(768,12,198,34);protect.setBounds(555,logicalHeight()-44,101,29);for(int i=0;i<3;i++){labels[i].setBounds(45+169*i,logicalHeight()-42,54,26);master[i].setBounds(96+169*i,logicalHeight()-42,114,26);}add.setBounds(387,12,143,34);hint.setBounds(0,logicalHeight()/2+int(.68f*std::min(154.f,(logicalHeight()-197)/1.42f)),1188,42);}
  void timerCallback()override{
- syncLayout();if(!infinityModules)refreshTools();if(infinityModules&&infinityHeight!=infinityModules->getHeight()){arrange();updateFoldButton();hint.setVisible(rows.empty()&&infinityHeight==0);}repaint(roundToInt(776*scale),getHeight()-roundToInt(59*scale),roundToInt(375*scale),roundToInt(59*scale));int rev=r.revision.load();if(rev==seen)return;seen=rev;auto o=r.snapshot();qualityMenu.setSelectedId(o.factor+1,dontSendNotification);pin.setToggleState(o.locked,dontSendNotification);int old=view.getViewPositionY();marker.setVisible(false);rows.clear();int y=0;
+ syncLayout();if(!embeddedRack)refreshTools();repaint(roundToInt(776*scale),getHeight()-roundToInt(59*scale),roundToInt(375*scale),roundToInt(59*scale));int rev=r.revision.load();if(rev==seen)return;seen=rev;auto o=r.snapshot();qualityMenu.setSelectedId(o.factor+1,dontSendNotification);pin.setToggleState(o.locked,dontSendNotification);int old=view.getViewPositionY();marker.setVisible(false);rows.clear();int y=0;
  o.each([&](int id,int type){auto row=std::make_unique<Row>(r,id,type,int(rows.size()),o.count);
  auto* item=row.get();item->presets.onClick=[this,item]{moduleMenu(*item);};
  {ScopedLock lock(r.edit);if(r.foldedIds.contains(item->uid))item->collapse(true);}
@@ -631,8 +624,8 @@ struct Editor:AudioProcessorEditor,Timer{
   marker.setBounds(0,line,1096,2);marker.setVisible(true);marker.toFront(false);
  };
  stack.addAndMakeVisible(*row);row->setTopLeftPosition(0,y);y+=row->getHeight()+4;rows.push_back(std::move(row));});
- updateFoldButton();tidy(*this);arrange();if(infinityModules)resized();view.setViewPosition(0,end?stack.getHeight():old);end=false;hint.setVisible(o.count==0&&(!infinityModules||infinityModules->getHeight()==0));add.setEnabled(o.count<Order::capacity);repaint();}
- void mouseDown(const MouseEvent& e)override{if(!infinityModules)r.checkpoint();
+ updateFoldButton();tidy(*this);arrange();if(embeddedRack)resized();view.setViewPosition(0,end?stack.getHeight():old);end=false;hint.setVisible(o.count==0);add.setEnabled(o.count<Order::capacity);repaint();}
+ void mouseDown(const MouseEvent& e)override{if(!embeddedRack)r.checkpoint();
  if(e.mods.isPopupMenu()&&dynamic_cast<Label*>(e.originalComponent)){
   if(auto* s=e.originalComponent->findParentComponentOfClass<ResetSlider>())
    if(s->parameter)resetMenu(*s,{s->parameter});
@@ -641,7 +634,7 @@ struct Editor:AudioProcessorEditor,Timer{
  void paint(Graphics& g)override{g.addTransform(AffineTransform::scale(scale));Hardware::panel(g,36,0,1116,logicalHeight(),0xff202326,0xff141619);
  for(int x:{0,1152}){Hardware::carbon(g,x,36,logicalHeight());g.setColour(Colour(0x66000000));g.drawRect(x,0,36,logicalHeight(),2);}
  g.addTransform(AffineTransform::translation(36,0));
- if(!infinityModules){int y=logicalHeight()-59;Hardware::panel(g,0,y,1116,59,0xff222529,0xff121416);
+ if(!embeddedRack){int y=logicalHeight()-59;Hardware::panel(g,0,y,1116,59,0xff222529,0xff121416);
  Hardware::glass(g,739,y+4,357,51);
  g.setColour(Colour(0x44577285));g.drawRoundedRectangle(739,y+4,357,51,5,.8f);
  g.setFont(Hardware::type(10,.01f));g.setColour(Colour(0xffabbac5));
@@ -654,14 +647,14 @@ struct Editor:AudioProcessorEditor,Timer{
  Hardware::panel(g,0,0,1116,59,0xff24272b,0xff131518);
 
  if(showBranding)badge::draw(g,23,4,52);
- else {g.setFont(Hardware::type(22,.07f,true));g.setColour(Colour(0xffd9e4eb));g.drawText(infinityModules?"MAIN FX RACK":"EFFECTS RACK",23,12,300,35,Justification::centredLeft);}
- if(rows.empty()&&(!infinityModules||infinityModules->getHeight()==0)){
+ else {g.setFont(Hardware::type(22,.07f,true));g.setColour(Colour(0xffd9e4eb));g.drawText(embeddedRack?"MAIN FX RACK":"EFFECTS RACK",23,12,300,35,Justification::centredLeft);}
+ if(rows.empty()){
  float size=std::min(154.f,(logicalHeight()-197)/1.42f);
- Hardware::panel(g,0,94,1116,logicalHeight()-154,0xff1c1c1e,0xff080809);
+ Hardware::panel(g,0,94,1116,logicalHeight()-(embeddedRack?106:154),0xff1c1c1e,0xff080809);
  if(showBranding)badge::draw(g,558-.5f*size,logicalHeight()*.5f-.71f*size-17,size,true);
  }
  Hardware::panel(g,0,60,1116,34,0xff212429,0xff181a1d);
- if(infinityModules){g.setFont(Hardware::type(11,.02f));g.setColour(Colour(0xffb9cbd6));g.drawText("PRESET EFFECTS  >  RACK INSERTS  >  SYNTH MASTER",23,64,800,26,Justification::centredLeft);}
+ if(embeddedRack){g.setFont(Hardware::type(11,.02f));g.setColour(Colour(0xffb9cbd6));g.drawText("SYNTH  >  RACK INSERTS  >  MASTER",23,64,800,26,Justification::centredLeft);}
  if(showBranding)orbital::draw(g,953,13,130);}
 };
 AudioProcessorEditor* Rack::createEditor(){return new Editor(*this);}
