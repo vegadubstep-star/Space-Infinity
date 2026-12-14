@@ -1750,7 +1750,7 @@ void SpaceInfinityEditor::resized(){
 }
 juce::AudioProcessorEditor* SpaceInfinityProcessor::createEditor(){return new SpaceInfinityEditor(*this);}
 
-void SpaceInfinityEditor::showPage(int page){closePopup();page=juce::jlimit(0,3,page);auxiliaryPage=page>=2?page-1:0;fxPage=page!=0;updatePage();}
+void SpaceInfinityEditor::showPage(int page){closePopup();page=juce::jlimit(0,3,page);if(page==1)processor.replacePresetEffectsWithRack();auxiliaryPage=page>=2?page-1:0;fxPage=page!=0;updatePage();}
 void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt()))showPage(1);else if(mainTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt()))showPage(0);else if(gateTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt()))showPage(2);else if(eqButton.isVisible()&&eqButton.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())&&(!popupContent||popupContent->getName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}
 
 void SpaceInfinityEditor::fitToScreen(){

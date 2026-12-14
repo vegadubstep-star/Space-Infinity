@@ -172,6 +172,7 @@ public:
     std::array<int,9> presetFxOrder() const;
     void movePresetEffect(int stage,int direction);
     int presetFxPresence() const;
+    void replacePresetEffectsWithRack();
     void setPresetEffectPresent(int stage,bool present);
     bool presetEffectCollapsed(int stage) const {return stage>=0&&stage<9&&(presetFxCollapsed.load()&(1<<stage))!=0;}
     void collapsePresetEffect(int stage,bool collapsed);

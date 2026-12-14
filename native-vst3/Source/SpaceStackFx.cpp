@@ -121,6 +121,15 @@ std::unique_ptr<juce::Component> SpaceStackFx::createView(){
     return view;
 }
 void SpaceStackFx::addEffect(int type,int duplicateSlot){impl->rack.add(type,duplicateSlot);}
+void SpaceStackFx::setPresetImpulse(int slot,const juce::MemoryBlock& bytes,const juce::String& name){
+    const juce::ScopedLock edit(impl->rack.edit);
+    const auto layout=impl->rack.snapshot();
+    if(slot<0||slot>=infinity_space_stack::Order::capacity||layout.index(slot)<0||layout.kind[slot]!=2)return;
+    juce::ValueTree state("Slot");
+    state.setProperty("irName",name,nullptr);
+    state.setProperty("irData",bytes.toBase64Encoding(),nullptr);
+    impl->rack.slots[size_t(slot)]->conv.restore(state);
+}
 void SpaceStackFx::moveEffect(int slot,int position){impl->rack.move(slot,position);}
 void SpaceStackFx::removeEffect(int slot){impl->rack.remove(slot);}
 std::vector<std::pair<int,int>> SpaceStackFx::order()const{std::vector<std::pair<int,int>> out;impl->rack.snapshot().each([&](int id,int kind){out.emplace_back(id,kind);});return out;}

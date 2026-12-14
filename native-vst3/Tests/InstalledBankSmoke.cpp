@@ -179,8 +179,17 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
       &&output.loadFileAsString()=="unrelated","An unrelated file was overwritten");
  }
  {
-  p->setPresetEffectPresent(6,true);
-  p->setPresetEffectPresent(8,true);
+  p->loadPreset(0);
+  const auto set=[&](const juce::String& id,float value){
+   auto* parameter=p->state.getParameter(id);
+   need(parameter!=nullptr,"Missing legacy migration fixture parameter");
+   parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
+  };
+  for(int stage:{1,4,6,7,8})p->setPresetEffectPresent(stage,true);
+  set("echoMode",1);set("echoLink",0);set("echoSyncL",0);set("echoSyncR",0);
+  set("echoTimeL",.231f);set("echoTimeR",.373f);set("delayFeedback",.41f);set("echoMix",.27f);
+  set("chorus",.35f);set("reverb",.45f);set("reverbWetMidGain",3.25f);
+  set("eqEnabled",1);set(SpaceInfinityProcessor::eqId(3,"Gain"),2.4f);
   p->suiteFx().reset();
   p->suiteFx().addEffect(8);
   p->suiteFx().addEffect(11);
@@ -201,7 +210,22 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   auto* view=find(find,*editor,"Main FX rack");
   need(view&&find(find,*view,"SpaceStack native effects suite"),"Modern effects rack missing");
   need(!find(find,*view,"FX detail view"),"The legacy preset effects are still attached to the rack");
-  need((p->presetFxPresence()&(1<<6))!=0,"Opening the rack changed legacy project data");
+  const auto migrated=p->suiteFx().order();
+  const std::vector<int> expectedTypes{3,1,11,9,10,6,8,11};
+  need(migrated.size()==expectedTypes.size(),"The legacy effects were not replaced with rack modules");
+  for(size_t i=0;i<migrated.size();++i)need(migrated[i].second==expectedTypes[i],"FX migration moved a module out of signal order");
+  const auto check=[&](int position,const char* control,float value){
+   const auto id="SS_S"+juce::String(migrated[size_t(position)].first+1)+"_"+control;
+   const auto* current=p->state.getRawParameterValue(id);
+   need(current&&std::abs(current->load()-value)<.015f,"An effect setting was lost during migration");
+  };
+  check(1,"mix",35);
+  check(3,"fx9p2",231);check(3,"fx9p3",373);check(3,"fx9p6",41);
+  check(4,"fx10p16",3.25f);check(5,"fx6p24",2.4f);
+  need(p->presetFxPresence()==0&&p->state.getRawParameterValue("eqEnabled")->load()==0,
+       "A migrated effect is still processing twice");
+  fx->onClick();
+  need(p->suiteFx().order()==migrated,"Reopening the FX page duplicated a converted effect");
  }
  const auto deleted=juce::String("Uuser_OT_Factory_Batch_A05");
  need(bank.reload().wasOk(),"Could not refresh the preset index after opening a second instance");

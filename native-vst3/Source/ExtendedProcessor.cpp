@@ -262,6 +262,7 @@ juce::Result SpaceInfinityProcessor::loadBankPreset(int index){
     {const juce::ScopedValueSetter<bool> loading(comparisonSwitching,true);
     if(entry.factory>=0&&entry.file.isEmpty())loadPreset(entry.factory);
     else {juce::MemoryBlock bytes;const auto result=library->read(index,bytes);if(result.failed())return result;setStateInformation(bytes.getData(),int(bytes.getSize()));}
+    replacePresetEffectsWithRack();
     state.state.setProperty("creator",entry.creator,nullptr);state.state.setProperty("tags",entry.tags,nullptr);state.state.setProperty("presetDisplayName",entry.name,nullptr);state.state.setProperty("presetKey",entry.key,nullptr);}
     if(!comparisonSwitching)captureComparisonBaseline();return juce::Result::ok();
 }
