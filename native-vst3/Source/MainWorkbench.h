@@ -54,8 +54,29 @@ class CurveEditor:public juce::Component,public juce::SettableTooltipClient {
     float startBend=0;
     bool showPosition=false;juce::Point<float> cursor;
     float viewStart=0,viewSpan=1;juce::TextButton zoomIn{"+"},zoomOut{"-"},fitView{"FIT"};
-    float timeAt(float pixel)const{const auto r=graph();return juce::jlimit(0.f,1.f,viewStart+(pixel-r.getX())/juce::jmax(1.f,r.getWidth())*viewSpan);}
-    float pixelAt(float time)const{const auto r=graph();return r.getX()+(time-viewStart)/viewSpan*r.getWidth();}
+    mutable infinity::EnvelopeTimeline timeline;
+    mutable juce::String timelinePreset;
+    bool useEnvelopeTime()const{return !gate&&get(p.lfoParameterId(lfo,"Mode"))>1.5f;}
+    double displaySeconds()const{
+        const double cycle=spanSeconds();
+        if(!useEnvelopeTime()){timeline.reset();return cycle;}
+        const auto preset=p.selectedPresetKey();
+        if(timelinePreset!=preset){timelinePreset=preset;timeline.reset();}
+        return timeline.span(cycle,.25);
+    }
+    float axisAt(float pixel)const{
+        const auto r=graph();
+        return viewStart+(pixel-r.getX())/juce::jmax(1.f,r.getWidth())*viewSpan;
+    }
+    float timeAt(float pixel)const{
+        return juce::jlimit(0.f,1.f,axisAt(pixel)*float(displaySeconds()/spanSeconds()));
+    }
+    float pixelAt(float time)const{
+        const auto r=graph();
+        return r.getX()+(time*float(spanSeconds()/displaySeconds())-viewStart)/viewSpan*r.getWidth();
+    }
+    bool beyondEnvelope(float pixel)const{return useEnvelopeTime()&&pixel>pixelAt(1.f)+5.f;}
+
     std::vector<studio::EditableCurve> undoCurves,redoCurves;
     juce::String historyPreset;
     void syncHistory(){const auto key=p.selectedPresetKey();if(historyPreset!=key){undoCurves.clear();redoCurves.clear();historyPreset=key;}}
@@ -109,15 +130,15 @@ public:
     juce::Rectangle<float> plotBounds()const{return graph();}
     float visibleTimeSpan()const{return viewSpan;}
     float curveTimeAt(float pixel)const{return timeAt(pixel);}
-    void timeZoom(float span,float anchor=0){finish();const float old=viewSpan;viewSpan=juce::jlimit(1.f/64,1.f,span);viewStart=juce::jlimit(0.f,1-viewSpan,anchor==0?viewStart:anchor-(anchor-viewStart)*viewSpan/old);if(viewSpan==1)viewStart=0;zoomOut.setEnabled(viewSpan<1);fitView.setEnabled(viewSpan<1);zoomIn.setEnabled(viewSpan>1.f/64);fitView.setButtonText("FIT");repaint();}
+    void timeZoom(float span,float anchor=0){finish();const float old=viewSpan;viewSpan=juce::jlimit(1.f/64,1.f,span);viewStart=juce::jlimit(0.f,1-viewSpan,anchor==0?viewStart:anchor-(anchor-viewStart)*viewSpan/old);if(viewSpan==1)viewStart=0;zoomOut.setEnabled(viewSpan<1);fitView.setEnabled(viewSpan<1||!gate);zoomIn.setEnabled(viewSpan>1.f/64);fitView.setButtonText("FIT");repaint();}
     void resized()override{const int x=juce::jmax(32,getWidth()-89);zoomOut.setBounds(x,0,22,16);fitView.setBounds(x+23,0,35,16);zoomIn.setBounds(x+59,0,22,16);}
-    juce::String positionText()const{const auto r=graph();const float x=timeAt(cursor.x);const float y=1-juce::jlimit(0.0f,1.0f,(cursor.y-r.getY())/juce::jmax(1.0f,r.getHeight()));if(segment>=0)return "Curve "+graphui::number(curve().bend[size_t(segment)]*100)+"%";return graphui::time(spanSeconds()*x)+" / "+graphui::number(y*100)+"%";}
+    juce::String positionText()const{const auto r=graph();const auto seconds=displaySeconds()*juce::jlimit(0.f,1.f,axisAt(cursor.x));const float y=1-juce::jlimit(0.0f,1.0f,(cursor.y-r.getY())/juce::jmax(1.0f,r.getHeight()));if(segment>=0)return "Curve "+graphui::number(curve().bend[size_t(segment)]*100)+"%";return graphui::time(seconds)+" / "+graphui::number(y*100)+"%";}
     void mouseMove(const juce::MouseEvent& e)override{track(e.position);}
     void mouseExit(const juce::MouseEvent&)override{showPosition=false;repaint();}
     std::function<void()> edited;
-    CurveEditor(SpaceInfinityProcessor& processor,bool isGate):p(processor),gate(isGate){setName(gate?"Audio gate curve":"LFO 1 curve");setMouseCursor(juce::MouseCursor::CrosshairCursor);setWantsKeyboardFocus(true);setTooltip("Drag points to move them. Drag the line to bend it. Use + to zoom in on a short attack.");for(auto* b:{&zoomIn,&zoomOut,&fitView})addAndMakeVisible(*b);zoomIn.setName("LFO curve zoom in");zoomOut.setName("LFO curve zoom out");fitView.setName("LFO curve fit view");zoomIn.setTooltip("Spread out the start of the shape, up to 64x. This does not change its length or sound.");zoomOut.setTooltip("Show twice as much of the shape.");fitView.setTooltip("Fit the whole LFO shape.");zoomIn.onClick=[this]{timeZoom(viewSpan*.5f);};zoomOut.onClick=[this]{timeZoom(viewSpan*2);};fitView.onClick=[this]{timeZoom(1);};timeZoom(1);}
+    CurveEditor(SpaceInfinityProcessor& processor,bool isGate):p(processor),gate(isGate){setName(gate?"Audio gate curve":"LFO 1 curve");setMouseCursor(juce::MouseCursor::CrosshairCursor);setWantsKeyboardFocus(true);setTooltip("Drag points to move them. Drag the line to bend it. Use + to zoom in on a short attack.");for(auto* b:{&zoomIn,&zoomOut,&fitView})addAndMakeVisible(*b);zoomIn.setName("LFO curve zoom in");zoomOut.setName("LFO curve zoom out");fitView.setName("LFO curve fit view");zoomIn.setTooltip("Spread out the start of the shape, up to 64x. This does not change its length or sound.");zoomOut.setTooltip("Show twice as much of the shape.");fitView.setTooltip("Refit the time axis to the current envelope.");zoomIn.onClick=[this]{timeZoom(viewSpan*.5f);};zoomOut.onClick=[this]{timeZoom(viewSpan*2);};fitView.onClick=[this]{timeline.reset();timeZoom(1);};timeZoom(1);}
     ~CurveEditor()override{finish();}
-    void selectLfo(int i){finish();if(lfo!=i){undoCurves.clear();redoCurves.clear();}lfo=i;setName("LFO "+juce::String(i+1)+" curve");repaint();}
+    void selectLfo(int i){finish();if(lfo!=i){undoCurves.clear();redoCurves.clear();timeline.reset();timeZoom(1);}lfo=i;setName("LFO "+juce::String(i+1)+" curve");repaint();}
     bool keyPressed(const juce::KeyPress& key)override{if(!key.getModifiers().isCommandDown())return false;const auto code=key.getKeyCode();if(code=='C'){edit(1);return true;}if(code=='V'){edit(2);return true;}if(code=='Z'){edit(key.getModifiers().isShiftDown()?4:3);return true;}if(code=='Y'){edit(4);return true;}return false;}
     void setSnap(int n){snap=juce::jlimit(2,64,n);repaint();}
     void setSnapEnabled(bool enabled){snapEnabled=enabled;}
@@ -128,20 +149,22 @@ public:
         for(int i=1;i<4;++i)g.drawHorizontalLine(juce::roundToInt(r.getY()+r.getHeight()*i/4),r.getX(),r.getRight());
         const bool legacy=gate&&get("gateMode")<.5f;
         juce::Path path;const auto c=curve();
-        for(int i=0;i<=512;++i){const float fraction=float(i)/512,x=viewStart+fraction*viewSpan;const float y=legacy?get("gateStep"+juce::String(juce::jmin(15,int(x*16)))):c.value(x);const float px=r.getX()+fraction*r.getWidth(),py=r.getBottom()-y*r.getHeight();if(i==0)path.startNewSubPath(px,py);else path.lineTo(px,py);}
+        const double seconds=displaySeconds();
+        const float extent=float(seconds/spanSeconds());
+        for(int i=0;i<=512;++i){const float fraction=float(i)/512,x=juce::jlimit(0.f,1.f,(viewStart+fraction*viewSpan)*extent);const float y=legacy?get("gateStep"+juce::String(juce::jmin(15,int(x*16)))):c.value(x);const float px=r.getX()+fraction*r.getWidth(),py=r.getBottom()-y*r.getHeight();if(i==0)path.startNewSubPath(px,py);else path.lineTo(px,py);}
         auto fill=path;fill.lineTo(r.getBottomRight());fill.lineTo(r.getBottomLeft());fill.closeSubPath();
         g.setGradientFill(juce::ColourGradient(HardwareTheme::activeLight().withAlpha(.24f),0,r.getY(),HardwareTheme::activeLight().withAlpha(.015f),0,r.getBottom(),false));g.fillPath(fill);
         HardwareTheme::signalTrace(g,path,r);
         if(!legacy)for(int i=0;i<count();++i){const auto pt=point(i);if(!r.expanded(1).contains(pt))continue;g.setColour(juce::Colour(0xff0f1112));g.fillEllipse(pt.x-4,pt.y-4,8,8);g.setColour(juce::Colour(i==drag?0xffffffff:0xffceeeff));g.fillEllipse(pt.x-2.6f,pt.y-2.6f,5.2f,5.2f);}
         if(!legacy)for(int i=0;i<c.count-1;++i){const float x=(c.x[size_t(i)]+c.x[size_t(i+1)])*.5f;const auto pt=juce::Point<float>(pixelAt(x),r.getBottom()-c.value(x)*r.getHeight());if(!r.contains(pt))continue;g.setColour(juce::Colour(0xff76ceff));g.drawEllipse(pt.x-3,pt.y-3,6,6,1);}
-        const float phase=gate?p.gatePhaseView():p.lfoDisplayPhase(lfo);g.setColour(juce::Colour(0x7776ceff));if(phase>=viewStart&&phase<=viewStart+viewSpan)g.drawVerticalLine(juce::roundToInt(pixelAt(phase)),r.getY(),r.getBottom());
-        graphui::levels(g,r);graphui::times(g,r,spanSeconds()*viewSpan,spanSeconds()*viewStart);if(showPosition)graphui::badge(g,r,positionText());
+        const float phase=gate?p.gatePhaseView():p.lfoDisplayPhase(lfo);g.setColour(juce::Colour(0x7776ceff));const float phasePixel=pixelAt(phase);if(phasePixel>=r.getX()&&phasePixel<=r.getRight())g.drawVerticalLine(juce::roundToInt(phasePixel),r.getY(),r.getBottom());
+        graphui::levels(g,r);graphui::times(g,r,seconds*viewSpan,seconds*viewStart);if(showPosition)graphui::badge(g,r,positionText());
         if(legacy){g.setFont(instrument::body(10));g.setColour(juce::Colour(0xffdbd6df));g.drawText("STEP PATTERN / edit to convert to a curve",r.toNearestInt().reduced(8).withHeight(18),juce::Justification::centredLeft);}
     }
     void mouseDown(const juce::MouseEvent& e)override{
         if(!gate&&e.mods.isCtrlDown()){finish();return;}
         if(e.mods.isPopupMenu()){finish();menuAt(e);return;}
-        finish();if(!graph().expanded(4).contains(e.position))return;checkpoint();ensureCurve();painting=paintMode||e.mods.isShiftDown();
+        finish();if(!graph().expanded(4).contains(e.position)||beyondEnvelope(e.position.x))return;checkpoint();ensureCurve();painting=paintMode||e.mods.isShiftDown();
         if(painting){const auto c=curve();set(field("Count"),17);for(int i=0;i<17;++i){set(pointId("X",i),float(i)/16);set(yId(i),c.value(float(i)/16));set(pointId("Bend",i),0);}}
         if(painting){drag=juce::jlimit(0,16,juce::roundToInt(timeAt(e.position.x)*16));for(int i=0;i<17;++i)begin(yId(i));}
         else{drag=nearest(e.position);if(drag>=0){begin(yId(drag));if(drag>0&&drag<count()-1)begin(pointId("X",drag));}
@@ -159,13 +182,13 @@ public:
     }
     void mouseUp(const juce::MouseEvent&)override{finish();}
     void mouseDoubleClick(const juce::MouseEvent& e)override{
-        finish();if(!graph().expanded(4).contains(e.position))return;checkpoint();ensureCurve();
+        finish();if(!graph().expanded(4).contains(e.position)||beyondEnvelope(e.position.x))return;checkpoint();ensureCurve();
         const int old=count(),hit=nearest(e.position);
         if(hit>0&&hit<old-1){for(int i=hit;i<old-1;++i){set(pointId("X",i),xAt(i+1));set(yId(i),get(yId(i+1)));set(pointId("Bend",i),get(pointId("Bend",i+1)));}set(field("Count"),float(old-1));}
         else if(hit<0&&old<33){const auto r=graph();float x=juce::jlimit(.00001f,.99999f,timeAt(e.position.x));if(snapEnabled||e.mods.isAltDown())x=juce::jlimit(.00001f,.99999f,std::round(x*snap)/snap);int at=1;while(at<old-1&&xAt(at)<x)++at;for(int i=old;i>at;--i){set(pointId("X",i),xAt(i-1));set(yId(i),get(yId(i-1)));set(pointId("Bend",i),get(pointId("Bend",i-1)));}set(pointId("X",at),x);set(yId(at),1-juce::jlimit(0.0f,1.0f,(e.position.y-r.getY())/r.getHeight()));set(pointId("Bend",at),0);set(field("Count"),float(old+1));}
         changed();
     }
-    void mouseWheelMove(const juce::MouseEvent& e,const juce::MouseWheelDetails& wheel)override{if(e.mods.isCtrlDown()){timeZoom(viewSpan*(wheel.deltaY>0?.5f:2.f),timeAt(e.position.x));return;}if(e.mods.isShiftDown()&&!e.mods.isAltDown()&&viewSpan<1){viewStart=juce::jlimit(0.f,1-viewSpan,viewStart-wheel.deltaY*viewSpan);repaint();return;}if(!e.mods.isAltDown()){juce::Component::mouseWheelMove(e,wheel);return;}checkpoint();ensureCurve();const float x=timeAt(e.position.x);int at=0;while(at<count()-2&&xAt(at+1)<x)++at;const auto id=pointId("Bend",at);set(id,juce::jlimit(-1.0f,1.0f,get(id)+wheel.deltaY*(e.mods.isShiftDown()?.05f:.5f)));changed();}
+    void mouseWheelMove(const juce::MouseEvent& e,const juce::MouseWheelDetails& wheel)override{if(e.mods.isCtrlDown()){timeZoom(viewSpan*(wheel.deltaY>0?.5f:2.f),axisAt(e.position.x));return;}if(e.mods.isShiftDown()&&!e.mods.isAltDown()&&viewSpan<1){viewStart=juce::jlimit(0.f,1-viewSpan,viewStart-wheel.deltaY*viewSpan);repaint();return;}if(!e.mods.isAltDown()){juce::Component::mouseWheelMove(e,wheel);return;}checkpoint();ensureCurve();const float x=timeAt(e.position.x);int at=0;while(at<count()-2&&xAt(at+1)<x)++at;const auto id=pointId("Bend",at);set(id,juce::jlimit(-1.0f,1.0f,get(id)+wheel.deltaY*(e.mods.isShiftDown()?.05f:.5f)));changed();}
     void shape(int index){finish();checkpoint();ensureCurve();if(gate)set("gateMode",1);else set("lfoBendRange"+juce::String(lfo),1);
         const auto preset=curveui::shape(index);set(field("Count"),float(preset.count));
         for(int i=0;i<preset.count;++i){const auto n=size_t(i);set(pointId("X",i),preset.x[n]);set(pointId("Bend",i),preset.bend[n]);set(yId(i),preset.y[n]);}
@@ -211,7 +234,7 @@ public:
         for(juce::Component* c:std::array<juce::Component*,15>{&source,&selector,&shape,&sync,&rate,&mode,&grid,&enabled,&snap,&draw,&speed,&routes,&expand,&graph,&hint})addAndMakeVisible(c);
         hint.setText("Drag points to move / drag between points to bend",juce::dontSendNotification);hint.setFont(instrument::body(9));hint.setJustificationType(juce::Justification::centredLeft);
         graph.edited=[this]{updateShape();};routes.onClick=[this]{open(std::make_unique<RoutePanel>(p,selected+3,true),*this,getLocalBounds());};
-        addAndMakeVisible(pluck);addAndMakeVisible(timingMore);timingMore.onClick=[this]{timingExtras=!timingExtras;timingMore.setButtonText(timingExtras?"HIDE TIMING":"TIMING");resized();};pluck.changed=[this]{graph.timeZoom(1);graph.repaint();resized();updateTiming();updateShape();};
+        addAndMakeVisible(pluck);addAndMakeVisible(timingMore);timingMore.onClick=[this]{timingExtras=!timingExtras;timingMore.setButtonText(timingExtras?"HIDE TIMING":"TIMING");resized();};pluck.changed=[this]{graph.repaint();resized();updateTiming();updateShape();};
         expand.onClick=[this]{auto pane=std::make_unique<LfoPane>(p,selected,open);pane->setSize(760,500);pane->expand.setVisible(false);open(std::move(pane),*this,getLocalBounds());};select(initial);startTimerHz(20);
     }
     ~LfoPane()override{stopTimer();}

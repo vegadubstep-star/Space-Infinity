@@ -106,6 +106,7 @@ private:
     juce::Label analogueLabel,preDriveLabel,portamentoLabel;
     ModSlider preDrive,portamento,sampleGainKnob,samplePanKnob;
     juce::Label sampleGainLabel,samplePanLabel;
+    juce::TextButton samplePitchButton{"PITCH"};
     juce::ToggleButton sampleOsc{"+ OSC B"};
     juce::TextButton sampleGrains{"GRAINS"};
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> sampleGainBinding,samplePanBinding;

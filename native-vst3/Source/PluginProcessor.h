@@ -367,6 +367,7 @@ private:
         double filterState[2]{}, filterCascade[2]{};
         unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
     juce::SmoothedValue<float> airCutoffSmoothing,airFilterMix,pinkNoiseMix;
+    juce::SmoothedValue<double,juce::ValueSmoothingTypes::Multiplicative> sampleTuneRatio;
     std::array<float,4> pinkNoisePoles{};
     std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();

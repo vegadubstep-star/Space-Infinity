@@ -12,6 +12,60 @@
 #include <array>
 #include <cmath>
 #include <complex>
+class SamplePitchPanel final : public juce::Component {
+    SpaceInfinityProcessor& p;
+    juce::ToggleButton linked{"Apply pitch envelope and modulation to the sample"};
+    std::array<ModSlider,5> controls;
+    std::array<juce::Label,5> labels;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,5> bindings;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> linkBinding;
+
+public:
+    explicit SamplePitchPanel(SpaceInfinityProcessor& processor):p(processor){
+        setName("Sample pitch settings");
+        setSize(436,136);
+        addAndMakeVisible(linked);
+        linked.setTooltip("Turn on to share the pitch sweep and pitch modulation with the sample. Fine tune, MIDI bend and glide work independently.");
+        linkBinding=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,"samplePitchMod",linked);
+        const char* ids[]{"sampleTune","pitchEnvAmount","pitchEnvAttack","pitchEnvDecay","pitchEnvVelocity"};
+        const char* titles[]{"FINE","SWEEP","ATTACK","DECAY","VELOCITY"};
+        for(size_t i=0;i<controls.size();++i){
+            auto& knob=controls[i];
+            knob.initialiseModulation(p,ids[i]);
+            knob.setName("Sample pitch "+juce::String(titles[i]));
+            knob.setSliderStyle(juce::Slider::RotaryVerticalDrag);
+            knob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,72,17);
+            addAndMakeVisible(knob);
+            addAndMakeVisible(labels[i]);
+            labels[i].setText(titles[i],juce::dontSendNotification);
+            labels[i].setJustificationType(juce::Justification::centred);
+            bindings[i]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,ids[i],knob);
+            const auto* parameter=p.state.getParameter(ids[i]);
+            knob.setDoubleClickReturnValue(true,parameter->convertFrom0to1(parameter->getDefaultValue()));
+            if(i==2||i==3)configureTimeKnob(knob);
+            else if(i==4){
+                knob.textFromValueFunction=[](double value){return juce::String(value*100,0)+"%";};
+                knob.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue()/100;};
+            }else{
+                const juce::String unit=i==0?" ct":" st";
+                knob.textFromValueFunction=[unit](double value){return juce::String(value,1)+unit;};
+                knob.valueFromTextFunction=[](const juce::String& text){return text.getDoubleValue();};
+            }
+            knob.updateText();
+        }
+    }
+    void resized()override {
+        auto area=getLocalBounds().reduced(9);
+        linked.setBounds(area.removeFromTop(25));
+        area.removeFromTop(6);
+        for(size_t i=0;i<controls.size();++i){
+            auto cell=area.removeFromLeft(area.getWidth()/int(controls.size()-i));
+            labels[i].setBounds(cell.removeFromTop(16));
+            controls[i].setBounds(cell.reduced(2,0));
+        }
+    }
+};
+
 class ModulationBadge final : public juce::Component, public juce::SettableTooltipClient {
 public:
     ~ModulationBadge() override {if(dragging)dragging->endChangeGesture();}
@@ -604,6 +658,10 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     addAndMakeVisible(analogueLabel);
     bindChoice(sampleLoop,"sampleLoop",{"Loop off","Loop on"});
     bindChoice(sampleReverse,"sampleReverse",{"Forward","Reverse"});
+    samplePitchButton.setName("Sample pitch controls");
+    samplePitchButton.setTooltip("Fine tune, pitch sweep, decay and velocity for sample playback.");
+    addAndMakeVisible(samplePitchButton);
+    samplePitchButton.onClick=[this]{openPopup(std::make_unique<SamplePitchPanel>(processor),samplePitchButton.getBounds());};
     const char* trimIds[]={"sampleStart","sampleEnd"};
     const char* trimNames[]={"Sample start","Sample end"};
     for(size_t i=0;i<sampleTrim.size();++i){
@@ -911,7 +969,7 @@ void SpaceInfinityEditor::updateSourceControls(){
     for(auto* control:std::array<juce::Component*,3>{&noiseLevel,&noiseType,&noiseMode})control->setEnabled(!sampled||layer);noiseOpen.setEnabled(!sampled||layer);
     filterRoutes[0].setButtonText(sampled?(filterRoutes[0].getWidth()<70?"S":"SMP"):"A");filterRoutes[0].setTooltip(sampled?"Route the sample through the filter. Off preserves full-range sample playback.":"Route oscillator A through the filter.");
     source.setVisible(!fxPage);layerSource.setVisible(!fxPage);sourceHeader.setVisible(false);layerSource.setItemEnabled(2,sampled);layerSource.setItemEnabled(3,sampled);layerSource.setSelectedId(!sampled||layer?1:2,juce::dontSendNotification);sampleOsc.setVisible(false);sampleGrains.setVisible(false);
-    for(auto* c:std::array<juce::Component*,4>{&sampleGainKnob,&sampleGainLabel,&samplePanKnob,&samplePanLabel}){
+    for(auto* c:std::array<juce::Component*,5>{&sampleGainKnob,&sampleGainLabel,&samplePanKnob,&samplePanLabel,&samplePitchButton}){
         c->setVisible(!fxPage&&sampled);
         if(!fxPage&&sampled)c->toFront(false);
     }
@@ -970,7 +1028,7 @@ void SpaceInfinityEditor::timerCallback(){
     if(sampleDisplay)sampleDisplay->setVisible(!fxPage&&sampled);
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled);
     if(subPanel){subPanel->setVisible(!fxPage);subPanel->setEnabled(!sampled||processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f);if(!fxPage)subPanel->toFront(false);}if(keyboard)keyboard->setVisible(!fxPage);melt.setEnabled(!sampled);
-    for(auto* c:std::array<juce::Component*,9>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&sampleLoop,&sampleReverse,&importButton,&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]}){const bool visible=!fxPage&&sampled,appearing=visible&&!c->isVisible();c->setVisible(visible);if(appearing)c->toFront(false);}
+    for(auto* c:std::array<juce::Component*,10>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&sampleLoop,&sampleReverse,&importButton,&samplerLabels[0],&samplerLabels[1],&samplerLabels[2],&samplePitchButton}){const bool visible=!fxPage&&sampled,appearing=visible&&!c->isVisible();c->setVisible(visible);if(appearing)c->toFront(false);}
     for(auto* c:std::array<juce::Component*,6>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]})c->setVisible(false);
     for(auto* c:std::array<juce::Component*,9>{&voiceMode,&portamento,&portamentoLabel,&knobs[5],&labels[5],&melt,&meltLabel,&lifeButton,&transitionButton}){c->setVisible(!fxPage);if(!fxPage)c->toFront(false);}lifeButton.setVisible(!fxPage);transitionButton.setVisible(!fxPage);transitionButton.setEnabled(!sampled);updateSamplerOctaves();
     updateSourceControls();
@@ -1019,7 +1077,7 @@ void SpaceInfinityEditor::updatePage(){
     for(auto* c:std::array<juce::Component*,8>{&motionShape,&motionBars,&lfoMode,&lfoSync,&lfoSpeed,&lfoPower,&longEnvelope,&vibratoPower})c->setVisible(false);
     for(auto* c:std::array<juce::Component*,6>{&analogueCharacter,&analogueLabel,&preDrive,&preDriveLabel,&analogueOn,&analogueLabButton})c->setVisible(!fxPage);
     if(filterEnvelope)filterEnvelope->setVisible(!fxPage);if(workbench){workbench->setVisible(!fxPage);workbench->toFront(false);}if(subPanel){subPanel->setVisible(!fxPage);subPanel->setEnabled(!sampled||processor.state.getRawParameterValue("sampleOscEnabled")->load()>.5f);if(!fxPage)subPanel->toFront(false);}if(keyboard)keyboard->setVisible(!fxPage);melt.setEnabled(!sampled);
-    for(auto* c:std::array<juce::Component*,9>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&sampleLoop,&sampleReverse,&importButton,&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]}){c->setVisible(!fxPage&&sampled);if(!fxPage&&sampled)c->toFront(false);}
+    for(auto* c:std::array<juce::Component*,10>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&sampleLoop,&sampleReverse,&importButton,&samplerLabels[0],&samplerLabels[1],&samplerLabels[2],&samplePitchButton}){c->setVisible(!fxPage&&sampled);if(!fxPage&&sampled)c->toFront(false);}
     for(auto& c:oscillatorGains)c.setVisible(!fxPage);for(auto& c:wtPositions)c.setVisible(!fxPage);for(auto& c:oscillatorPans)c.setVisible(!fxPage);for(auto& c:unisonButtons)c.setVisible(!fxPage);for(auto& c:gainLabels)c.setVisible(!fxPage);for(auto& c:filterRoutes)c.setVisible(!fxPage);
     for(auto* c:std::array<juce::Component*,6>{&sampleRoot,&sampleTrim[0],&sampleTrim[1],&samplerLabels[0],&samplerLabels[1],&samplerLabels[2]})c->setVisible(false);
     for(auto* c:std::array<juce::Component*,9>{&voiceMode,&portamento,&portamentoLabel,&knobs[5],&labels[5],&melt,&meltLabel,&lifeButton,&transitionButton}){c->setVisible(!fxPage);if(!fxPage)c->toFront(false);}lifeButton.setVisible(!fxPage);transitionButton.setVisible(!fxPage);transitionButton.setEnabled(!sampled);updateSamplerOctaves();
@@ -1619,7 +1677,9 @@ void SpaceInfinityEditor::resized(){
         sampleGainKnob.setBounds(toolsX+4,toolsY+41,42,57);
         samplePanLabel.setBounds(toolsX+52,toolsY+28,42,12);
         samplePanKnob.setBounds(toolsX+52,toolsY+41,42,57);
-        sampleLoop.setBounds(toolsX+4,toolsY+111,90,22);sampleReverse.setBounds(toolsX+4,toolsY+141,90,22);
+        sampleLoop.setBounds(toolsX+4,toolsY+101,90,21);
+        sampleReverse.setBounds(toolsX+4,toolsY+126,90,21);
+        samplePitchButton.setBounds(toolsX+4,toolsY+151,90,19);
     }
     for(int row=0;row<6;++row){
         auto region=effectRowBounds(w,h,row).reduced(9,5);

@@ -102,6 +102,42 @@ int runSamplePanSmoke(){
    need(writer->writeFromAudioSampleBuffer(source,0,source.getNumSamples()),"Cannot write the pan test tone");
   }
   need(p.importSample(sample,true).wasOk(),"Cannot load the sample pan fixture");
+  need(p.state.getRawParameterValue("samplePitchMod")->load()==1.f,"Fresh samples should follow shared pitch controls");
+  set(p,"sampleLoop",1);
+  set(p,"sampleTune",50);
+  const auto tuned=render(p);
+  need(tone(tuned[0],800*std::exp2(50./1200))>.09&&tone(tuned[0],800)<.009,"Sample fine tune did not change pitch by 50 cents");
+  set(p,"sampleTune",0);
+  set(p,"pitchEnvAmount",-12);
+  set(p,"pitchEnvAttack",0);
+  set(p,"pitchEnvDecay",1.6f);
+  const auto earlyRate=[](const std::vector<float>& audio){
+   int crossings=0;
+   for(int i=241;i<2160;++i)if(audio[size_t(i-1)]<=0&&audio[size_t(i)]>0)++crossings;
+   return crossings*48000./1920;
+  };
+  const auto swept=render(p);
+  need(earlyRate(swept[0])>320&&earlyRate(swept[0])<510,"Sample pitch envelope did not alter the note onset");
+  set(p,"samplePitchMod",0);
+  const auto linkedOff=render(p);
+  need(earlyRate(linkedOff[0])>740&&earlyRate(linkedOff[0])<850,"Sample pitch link off must preserve unmodulated playback");
+  set(p,"samplePitchMod",1);
+  set(p,"pitchEnvAmount",0);
+
+  CurveEditor lfo(p,false);
+  lfo.setSize(520,145);
+  lfopluck::shape(p,0,.002f,.18f);
+  const auto plot=lfo.plotBounds();
+  const float midpoint=plot.getX()+plot.getWidth()*.36f;
+  need(lfo.curveTimeAt(midpoint)<.65f,"Initial short LFO time view is out of range");
+  lfopluck::shape(p,0,.002f,.03f,true);
+  need(lfo.curveTimeAt(midpoint)>.99f,"Shorter LFO envelope must occupy less horizontal space");
+  set(p,"padEnvelopeRange",1);
+  set(p,"filterAttack",.75f);
+  EnvelopeView filter(p,false);
+  need(std::abs(filter.stageReadout(0).substring(2).getDoubleValue()-9)<.05,"Filter envelope graph does not respect PAD x12");
+  set(p,"padEnvelopeRange",0);
+
   set(p,"sampleLoop",1);
   set(p,"samplePan",-1);
   auto left=render(p);
@@ -119,6 +155,8 @@ int runSamplePanSmoke(){
   auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p.createEditor());
   auto* pan=named(*editor,"Sample pan");
   auto* gain=named(*editor,"Sample gain");
+  auto* pitch=named(*editor,"Sample pitch controls");
+  need(pitch&&pitch->isVisible()&&!pitch->getBoundsInParent().isEmpty(),"Pitch controls are unavailable in sample mode");
   need(pan&&gain&&pan->isVisible()&&editor->getLocalBounds().contains(pan->getBoundsInParent())
        &&!pan->getBoundsInParent().intersects(gain->getBoundsInParent()),"Sample pan is hidden or overlaps gain");
   juce::MemoryBlock session;
@@ -126,10 +164,12 @@ int runSamplePanSmoke(){
   auto legacy=juce::AudioProcessor::getXmlFromBinary(session.getData(),int(session.getSize()));
   need(bool(legacy),"Cannot build the old sample pan fixture");
   legacy->removeChildElement(legacy->getChildByAttribute("id","samplePan"),true);
+  legacy->removeChildElement(legacy->getChildByAttribute("id","samplePitchMod"),true);
   legacy->getChildByAttribute("id","osc1Pan")->setAttribute("value",.4);
   juce::AudioProcessor::copyXmlToBinary(*legacy,session);
   p.setStateInformation(session.getData(),int(session.getSize()));
   need(std::abs(p.state.getRawParameterValue("samplePan")->load()-.4f)<.001f,"Existing sample pan did not migrate");
+  need(p.state.getRawParameterValue("samplePitchMod")->load()==0.f,"Old samples must retain original pitch behaviour");
   need(p.captureWavetableFromSample().wasOk(),"The loaded sample could not become an Oscillator A wavetable");
   need(p.state.getRawParameterValue("wave")->load()==30&&p.state.getRawParameterValue("source")->load()==0
        &&p.tableFrameCount()>1,"Capture did not activate a playable multiframe Oscillator A table");
@@ -141,7 +181,7 @@ int runSamplePanSmoke(){
   const auto pitched=render(p);
   need(tone(pitched[0],261.626)>.025&&tone(pitched[0],800)<.005,"Captured oscillator does not track MIDI pitch");
   need(p.captureWavetableFromSample(sample).wasOk()&&p.tableFrameCount()>1,"Capturing a WAV from disk failed");
-  std::cout<<"Independent sample / oscillator pan, sampler layout and playable sample wavetable capture passed\n";
+  std::cout<<"Independent sample pan, pitch, LFO time axis, sampler layout and wavetable capture passed\n";
   return 0;
  }catch(const std::exception& e){std::cerr<<"Sample pan: "<<e.what()<<'\n';return 1;}
 }

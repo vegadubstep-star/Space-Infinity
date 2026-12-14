@@ -359,6 +359,8 @@ APVTS::ParameterLayout makeLayout(){
     flag("padEnvelopeRange","12 second pad envelopes",false);
     f("airHighPass","Air noise high-pass",0,14000,0);
     flag("airPink","Pink continuous noise",false);
+    f("sampleTune","Sample fine tune",-50,50,0);
+    flag("samplePitchMod","Apply pitch modulation to samples",false);
     return p;
 }
 template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
@@ -781,6 +783,8 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     airCutoffSmoothing.reset(sr,.035);
     airFilterMix.reset(sr,.025);
     pinkNoiseMix.reset(sr,.025);
+    sampleTuneRatio.reset(sr,.012);
+    sampleTuneRatio.setCurrentAndTargetValue(std::exp2(double(param("sampleTune"))/1200.));
     pinkNoiseMix.setCurrentAndTargetValue(param("airPink"));
     constexpr float pinkCutoffs[]{50,340,2200,14000};
     for(size_t i=0;i<pinkNoisePoles.size();++i)
@@ -1188,6 +1192,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float sampleLoopFade=param("sampleLoopFade"),cloudMix=param("sampleCloudMix"),sampleSmear=param("sampleSmear"),sampleDarken=param("sampleDarken"),soundLife=param("soundLife");
     const bool grainFreeze=param("grainFreeze")>.5f;
     const double sampleOctave=std::exp2(param("sampleOctave")+param("sampleSemitone")/12.0),grainOctave=std::exp2(param("grainOctave")+param("grainSemitone")/12.0);
+    const bool samplePitchMod=param("samplePitchMod")>.5f&&!sampleOriginal.load(std::memory_order_relaxed);
+    sampleTuneRatio.setTargetValue(exp2OrUnity(double(param("sampleTune"))/1200.));
     const float transitionAmount=param("oscTransition"),transitionTime=param("oscTransitionTime"),transitionCurve=param("oscTransitionCurve");
     const bool transitionReverse=param("oscTransitionDirection")>.5f;
     const bool grainReverse=param("sampleReverse")>.5f;
@@ -1393,6 +1399,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*exp2OrUnity(lfo*lfoDepth*2+movement*motionDepth*3));
         double filterInputPower=0,filterOutputPower=0;
         const float weight=lowWeight.nextAmount();
+        const double fineSampleRatio=sampleTuneRatio.getNextValue();
         for(auto& v:voices){if(v.retireRemaining>0){const float t=float(v.retireRemaining)/v.retireLength;const float fade=.5f-.5f*std::cos(juce::MathConstants<float>::pi*t);v.lastL=v.tailL*fade;v.lastR=v.tailR*fade;out+=(v.lastL+v.lastR)*.5f;side+=(v.lastL-v.lastR)*.5f;--v.retireRemaining;continue;}if(!v.active){
             if(upgraded)++v.idlePhaseSamples;
             continue;
@@ -1473,14 +1480,22 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(voiceMode==1&&!v.released){monoGlideValid=true;monoGlidePitch=v.pitch;monoGlideChannel=v.channel;monoGlideSource=v.source;}
             const auto drift=(character>0.0f||detail[0]>0||detail[5]>0||soundLife>0)?v.drift.next(driftSlew,driftInterval):std::array<float,2>{};
             const double sampleCents=v.source!=0?(soundLife*(3.5*drift[0]+2*v.calibration.tuneA)+double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale):0;
-            const double sampleGlide=v.source!=0?exp2OrUnity((v.pitch-v.note)/12.0+sampleCents/1200.0):1.;
+            const float pitchOffset=pitchAmount!=0&&(v.source==0||sampleLayer||samplePitchMod)
+                ?pitchAmount*(1-pitchVelocity+pitchVelocity*v.velocity)*v.pitchEnvelope.next(v.released,sr,pitchAttack,pitchDecay,0,.03f):0;
+            double playbackStep=0;
+            if(v.source!=0){
+                const double sampleMotion=samplePitchMod
+                    ?pitchOffset+4*(modulation[25]+movingModulation[25]):0.;
+                const double sampleGlide=exp2OrUnity((v.pitch-v.note+sampleMotion)/12.+sampleCents/1200.);
+                playbackStep=v.sampleStep*sampleOctave*sampleGlide*bendRatio*(concertPitch/440.0)*fineSampleRatio;
+            }
             float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;
             if(v.source==4&&!sampleOriginal.load(std::memory_order_relaxed)){
                 const auto& grainSample=sampleForSource(v.source,v.sampleZone);
                 if(grainFreeze&&!v.cloud.frozen)v.cloud.frozenPosition=grainPosition;v.cloud.frozen=grainFreeze;const float granularPosition=grainFreeze?float(v.cloud.frozenPosition):grainPosition;
                 const auto grains=v.granular.next(grainSample.audio->getReadPointer(0),v.sampleStart,v.sampleEnd,
-                    std::abs(v.sampleStep)*sampleOctave*grainOctave*sampleGlide*bendRatio*(concertPitch/440.0),sr,granularPosition,grainSize,grainDensity,grainSpray,grainSpread,grainReverse,sampleFidelity);
-                if(sampleStereo&&grainSample.audio->getNumChannels()>1){const auto right=v.granularRight.next(grainSample.audio->getReadPointer(1),v.sampleStart,v.sampleEnd,std::abs(v.sampleStep)*sampleOctave*grainOctave*sampleGlide*bendRatio*(concertPitch/440.0),sr,granularPosition,grainSize,grainDensity,grainSpray,grainSpread,grainReverse,sampleFidelity);raw=(grains[0]+right[1])*.5f;rawSide=(grains[0]-right[1])*.5f;}
+                    std::abs(playbackStep)*grainOctave,sr,granularPosition,grainSize,grainDensity,grainSpray,grainSpread,grainReverse,sampleFidelity);
+                if(sampleStereo&&grainSample.audio->getNumChannels()>1){const auto right=v.granularRight.next(grainSample.audio->getReadPointer(1),v.sampleStart,v.sampleEnd,std::abs(playbackStep)*grainOctave,sr,granularPosition,grainSize,grainDensity,grainSpray,grainSpread,grainReverse,sampleFidelity);raw=(grains[0]+right[1])*.5f;rawSide=(grains[0]-right[1])*.5f;}
                 else {raw=(grains[0]+grains[1])*.5f;rawSide=(grains[0]-grains[1])*.5f;}
             }else if(v.source!=0){
                 const auto& sample=sampleForSource(v.source,v.sampleZone);
@@ -1500,7 +1515,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         const auto* l=sample.audio->getReadPointer(0);const auto* r=sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1));
                         std::array<float,2> value;
                         const bool inLoop=looping&&v.samplePosition>=v.sampleLoopStart&&v.samplePosition<=v.mappedLoopEnd;
-                        const double step=std::abs(v.sampleStep*sampleOctave*sampleGlide*bendRatio*(concertPitch/440.0));
+                        const double step=std::abs(playbackStep);
                         if(refinedLoop)value=v.fidelityLoop.read(l,r,v.sampleLoopStart,v.mappedLoopEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,reverse,step);
                         else if(inLoop&&sampleLoopFade>0&&!refined)value=infinity::sampleread::loop(l,r,v.sampleLoopStart,v.mappedLoopEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,reverse);
                         else if(refined)value=infinity::sampleread::FidelityReader::stereo(l,r,v.sampleStart,v.sampleEnd,v.samplePosition,step);
@@ -1514,7 +1529,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(refined&&sampleFidelity&&v.sampleLoop){
                     const auto* l=sample.audio->getReadPointer(0);const auto* r=sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1));
                     const bool reverse=v.sampleStep<0;const int sustainStart=juce::jlimit(v.sampleStart,v.sampleEnd,v.sampleLoopStart);
-                    const double step=std::abs(v.sampleStep*sampleOctave*sampleGlide*bendRatio*(concertPitch/440.0));
+                    const double step=std::abs(playbackStep);
                     const auto value=(reverse||v.samplePosition>=sustainStart)?v.fidelityLoop.read(l,r,sustainStart,v.sampleEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,reverse,step):infinity::sampleread::FidelityReader::stereo(l,r,v.sampleStart,v.sampleEnd,v.samplePosition,step);
                     raw=(value[0]+value[1])*.5f;rawSide=(value[0]-value[1])*.5f;
                 }else if(sampleLoopFade>0&&v.sampleLoop){
@@ -1528,14 +1543,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 const auto read=[&](int channel,double position){const auto* data=sample.audio->getReadPointer(juce::jmin(channel,sample.audio->getNumChannels()-1));if(sampleFidelity)return infinity::sampleread::cubic(data,v.sampleStart,v.sampleEnd,position);const int index=juce::jlimit(v.sampleStart,v.sampleEnd-1,int(position));return data[index]+float(position-index)*(data[index+1]-data[index]);};
                 float left,right;
-                if(refined&&sampleFidelity){const auto value=infinity::sampleread::FidelityReader::stereo(sample.audio->getReadPointer(0),sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1)),v.sampleStart,v.sampleEnd,v.samplePosition,std::abs(v.sampleStep*sampleOctave*sampleGlide*bendRatio*(concertPitch/440.0)));left=value[0];right=value[1];}
+                if(refined&&sampleFidelity){const auto value=infinity::sampleread::FidelityReader::stereo(sample.audio->getReadPointer(0),sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1)),v.sampleStart,v.sampleEnd,v.samplePosition,std::abs(playbackStep));left=value[0];right=value[1];}
                 else {left=read(0,v.samplePosition);right=read(1,v.samplePosition);}
                 if(smoothLoop&&v.samplePosition>v.sampleEnd-fade){const float t=float((v.samplePosition-v.sampleEnd+fade)/fade);const double head=loopStart+v.samplePosition-v.sampleEnd+fade;left+=(read(0,head)-left)*t;right+=(read(1,head)-right)*t;}
                 raw=v.sampleFinished?0:(left+right)*.5f;rawSide=v.sampleFinished?0:(left-right)*.5f;
                 if(declick&&v.sampleLoop&&!smoothLoop){const float edge=juce::jlimit(1.0f,float(v.sampleEnd-v.sampleStart)/4,float(sample.sampleRate*.0015));const float distance=float(std::min(v.samplePosition-v.sampleStart,double(v.sampleEnd)-v.samplePosition));if(distance<edge){const float smooth=.5f-.5f*std::cos(juce::MathConstants<float>::pi*juce::jlimit(0.0f,1.0f,distance/edge));raw*=smooth;rawSide*=smooth;}}
                 }
                 }
-                v.samplePosition+=v.sampleStep*sampleOctave*sampleGlide*bendRatio*(concertPitch/440.0);
+                v.samplePosition+=playbackStep;
             }
             if(v.source!=0&&!v.sampleFinished){
                 const auto& sample=sampleForSource(v.source,v.sampleZone);
@@ -1543,7 +1558,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(grainFreeze&&!v.cloud.frozen)v.cloud.frozenPosition=juce::jlimit(0.0,1.0,(v.samplePosition-v.sampleStart)/juce::jmax(1,v.sampleEnd-v.sampleStart));
                 v.cloud.frozen=grainFreeze;
                 if(cloudMix>0||v.cloud.mix>.00001f){
-                    const auto wet=v.cloud.next(sample.audio->getReadPointer(0),sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1)),v.sampleStart,v.sampleEnd,std::abs(v.sampleStep)*sampleOctave*grainOctave*sampleGlide*bendRatio*(concertPitch/440.0),sr,grainFreeze?float(v.cloud.frozenPosition):grainPosition,grainSize,grainDensity,grainSpray,grainSpread,grainReverse,sampleFidelity);
+                    const auto wet=v.cloud.next(sample.audio->getReadPointer(0),sample.audio->getReadPointer(juce::jmin(1,sample.audio->getNumChannels()-1)),v.sampleStart,v.sampleEnd,std::abs(playbackStep)*grainOctave,sr,grainFreeze?float(v.cloud.frozenPosition):grainPosition,grainSize,grainDensity,grainSpray,grainSpread,grainReverse,sampleFidelity);
                     raw+=v.cloud.mix*((wet[0]+wet[1])*.5f-raw);rawSide+=v.cloud.mix*((wet[0]-wet[1])*.5f-rawSide);
                 }
                 if(sampleSmear>0||sampleDarken>0||v.samplePolish.smear>.00001f||v.samplePolish.dark>.00001f){const auto wet=v.samplePolish.process({raw+rawSide,raw-rawSide},sr,sampleSmear,sampleDarken);raw=(wet[0]+wet[1])*.5f;rawSide=(wet[0]-wet[1])*.5f;}
@@ -1552,7 +1567,6 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(v.source==0||sampleLayer){
             const double driftA=exp2OrUnity(soundLife*(3.5*drift[0]+2*v.calibration.tuneA)/1200.0+double(character)*(double(drift[0])*2.5+(upgraded?v.calibration.tuneA*2:0))/1200+(double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale)/1200);
             const double driftB=exp2OrUnity(soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200);
-            const float pitchOffset=pitchAmount!=0?pitchAmount*(1-pitchVelocity+pitchVelocity*v.velocity)*v.pitchEnvelope.next(v.released,sr,pitchAttack,pitchDecay,0,.03f):0;
             const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
             if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
             const double freq=concertPitch*bendRatio*v.cachedPitchRatio;
@@ -2305,6 +2319,11 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
                 ranged->setValueNotifyingHost(ranged->getDefaultValue());
     }
     restorePresetFxLayout(*xml);
+    if(!xml->getChildByAttribute("id","samplePitchMod")){
+        auto* setting=xml->createNewChildElement("PARAM");
+        setting->setAttribute("id","samplePitchMod");
+        setting->setAttribute("value",0);
+    }
     if(!xml->getChildByAttribute("id","ensembleUnison")){
         auto* setting=xml->createNewChildElement("PARAM");
         setting->setAttribute("id","ensembleUnison");
@@ -2396,7 +2415,7 @@ void SpaceInfinityProcessor::loadPreset(int index){
     const auto set=[this](const juce::String& id,float value){if(auto* p=state.getParameter(id))p->setValueNotifyingHost(p->convertTo0to1(value));};
     const auto apply=[&](const juce::var& settings){if(const auto* obj=settings.getDynamicObject())for(const auto& property:obj->getProperties())set(property.name.toString(),float(property.value));};
     apply(tranceFactoryBank()["init_settings"]);
-    if(index==0){set("ensembleUnison",1);set("tranceArpNoteMode",1);set("compMode",1);set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
+    if(index==0){set("samplePitchMod",1);set("ensembleUnison",1);set("tranceArpNoteMode",1);set("compMode",1);set("gateMode",1);set("distHot",1);set("noiseMode",1);set("chorusEngine",1);set("outputSafety",1);}
     if(index==0){
         state.state.setProperty("macroLabel0","TONE",nullptr);state.state.setProperty("macroLabel2","BODY",nullptr);
         const auto assign=[&](int source,int slot,const char* target,float amount){assignFlexibleSource(source,slot,flexibleTargetIndex(target));set(flexibleDepthId(source,slot),amount);};
