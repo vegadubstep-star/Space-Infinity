@@ -102,14 +102,14 @@ class PresetPanel final:public juce::Component,private juce::ListBoxModel {
         int count=0;
         juce::String id;
         if(result.wasOk())result=library.importBank(file,count,&id);
-        if(result.failed()){show(result,{});return;}
-        clearBrowserFilters();
+        if(result.wasOk())clearBrowserFilters();
         filters();
-        selectBank(id);
+        if(result.wasOk())selectBank(id);
         rebuild();
-        message.setText(count==0?"Bank opened. Its sounds were already installed."
-                                :"Bank loaded. "+juce::String(count)+" sounds added or updated.",
-                        juce::dontSendNotification);
+        const auto status=result.failed()?result.getErrorMessage()
+            :count==0?juce::String("Bank opened. Its sounds were already installed.")
+                     :"Bank loaded. "+juce::String(count)+" sounds added or updated.";
+        message.setText(status,juce::dontSendNotification);
         if(changed)changed();
     }
     void importPreset(bool bankOnly=false){

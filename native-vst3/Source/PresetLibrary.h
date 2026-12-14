@@ -112,8 +112,12 @@ public:
                 e.creator=node->getStringAttribute("creator");e.tags=node->getStringAttribute("tags");e.detailsEdited=node->getBoolAttribute("detailsEdited");
                 e.bankId=node->getStringAttribute("bankId").substring(0,64);
                 e.bankName=cleanName(node->getStringAttribute("bankName"));
-                if(e.bankId.isEmpty()&&e.key.startsWith("Uuser_factory60_A")){
-                    e.bankId="factory60";e.bankName="Infinity Factory 60";
+                if(e.bankId.isEmpty()&&e.factory<0){
+                    if(e.key.startsWith("Uuser_factory60_A")){
+                        e.bankId="factory60";e.bankName="Infinity Factory 60";
+                    }else if(isFactoryEntry(e)){
+                        e.bankId=padBankId;e.bankName="Space Infinity - Lift and Low End";
+                    }
                 }
                 if(e.name.isEmpty()||indexForKey(e.key)>=0)continue;
                 if(e.factory>=0){
