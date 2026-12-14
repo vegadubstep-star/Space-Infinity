@@ -13,10 +13,10 @@ The installer requires administrator access to the shared VST3 folder.
 
 YOUR FACTORY LIBRARY
 
-60 new presets are included inside the instrument: trance and Makina Leads,
-Stabs, Piano & Keys and Instruments. The 100 editable arp patterns remain
-available separately. Open the preset browser after loading the synth.
-There is no separate bank or sample-folder import step.
+Open the preset browser to find the factory leads, stabs, keys and instruments,
+plus 20 trance pads and 10 low, old-school drones. These sounds are available
+automatically. To add another Infinity preset bank, choose Load Bank and
+select its ZIP. The 100 editable arp patterns are available separately.
 
 YOUR OWN SOUNDS
 

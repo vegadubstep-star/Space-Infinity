@@ -23,4 +23,4 @@ $smoke="$root/native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfini
 if($LASTEXITCODE -ne 0){throw 'Native inventory export failed.'}
 $files+='audit/NATIVE_PARAMETER_INVENTORY.json';$files+='audit/WINDOWS_NATIVE_TESTS.txt'
 $sourceCommit=$env:GITHUB_SHA;if(-not $sourceCommit){$sourceCommit=(& git -C $root rev-parse HEAD).Trim()}
-@{version=$Version;source_commit=$sourceCommit;active_presets=60;files=$files}|ConvertTo-Json -Depth 4|Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8
+@{version=$Version;source_commit=$sourceCommit;active_presets=$(if ([version]$Version -ge [version]'0.9.17') { 90 } else { 60 });files=$files}|ConvertTo-Json -Depth 4|Set-Content "$ReleaseDir/DELIVERY_MANIFEST.json" -Encoding utf8

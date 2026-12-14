@@ -2054,12 +2054,18 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         double at=voice.samplePosition;if(voice.source==4)for(const auto& grain:voice.granular.grains)if(grain.active){const double length=juce::jmax(1,voice.sampleEnd-voice.sampleStart);double offset=std::fmod(grain.position-voice.sampleStart,length);if(offset<0)offset+=length;at=voice.sampleStart+offset;break;}
         displayedSamplePosition.store(float(at/juce::jmax(1,sample.audio->getNumSamples()-1)),std::memory_order_relaxed);break;}
 }
-juce::Result SpaceInfinityProcessor::ensureBundledPresets(){
+juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
     // Retire untouched sounds from older automatic installs; never reinstall them.
     int bytes=0;const auto* data=ExtraBankData::getNamedResource("FactoryRetirement_json",bytes);
     if(!data||bytes<=0)return juce::Result::fail("Factory retirement metadata is missing.");
     auto result=library->retireBundled(juce::JSON::parse(juce::String::fromUTF8(data,bytes)));
-    if(result.wasOk()){int size=0;const auto* bank=ExtraBankData::getNamedResource("Infinity_Factory_60_zip",size);result=bank&&size>0?library->ensureBundled("factory60",bank,size_t(size)):juce::Result::fail("Factory 60 bank is missing.");}
+    const auto install=[this,repair](const char* id,const char* resource,const char* error){
+        int size=0;
+        const auto* bank=ExtraBankData::getNamedResource(resource,size);
+        return bank&&size>0?library->ensureBundled(id,bank,size_t(size),repair):juce::Result::fail(error);
+    };
+    if(result.wasOk())result=install("factory60","Infinity_Factory_60_zip","Factory 60 bank is missing.");
+    if(result.wasOk())result=install(PresetLibrary::padBankId,"Infinity_Lift_and_Low_End_zip","Factory pads and drones are missing.");
     bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};return result;
 }
 

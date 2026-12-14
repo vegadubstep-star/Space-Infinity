@@ -80,6 +80,12 @@ try {
     if ($uninstall.ExitCode -ne 0 -or (Test-Path -LiteralPath $installedBinary)) { throw 'Uninstall did not remove the VST3.' }
     if ((Get-FileHash -LiteralPath $ownerPreset).Hash -ne $presetHash -or (Get-FileHash -LiteralPath $ownerSample).Hash -ne $sampleHash) { throw 'Uninstall altered owner presets or recordings.' }
     Write-Host '8. The uninstaller removed the installed VST3 and kept owner presets/samples.'
+    if ([version]$version -ge [version]'0.9.17') {
+        $smoke = Join-Path $root 'native-vst3/build/SpaceInfinitySmoke_artefacts/Release/SpaceInfinitySmoke.exe'
+        $retirement = Join-Path $root 'native-vst3/Presets/FactoryRetirement.json'
+        & $smoke --installed-bank-tests $retirement
+        if ($LASTEXITCODE -ne 0) { throw "Factory bank and native browser verification failed: $LASTEXITCODE" }
+    }
 } finally {
     foreach ($marker in @($ownerPreset,$ownerSample)) { if ($marker -and (Test-Path -LiteralPath $marker)) { Remove-Item -LiteralPath $marker -Force } }
     if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }

@@ -1,4 +1,4 @@
-#include "../Source/PluginProcessor.h"
+#include "../Source/PresetPanel.h"
 #include <iostream>
 #include <stdexcept>
 #include <map>
@@ -7,12 +7,29 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  const auto need=[](bool b,const char* text){if(!b)throw std::runtime_error(text);};
  const auto root=catalogue.getParentDirectory();const auto dir=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity60",{});
  struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{dir};
- auto p=std::make_unique<SpaceInfinityProcessor>(dir,true);auto& bank=p->presetBank();need(p->bundledPresetError.isEmpty()&&bank.entries().size()==62 ,"Fresh install is not Init plus 60 sounds");
- need(p->ensureBundledPresets().wasOk()&&bank.entries().size()==62 ,"Repeated startup duplicates factory sounds");
+ auto p=std::make_unique<SpaceInfinityProcessor>(dir,true);auto& bank=p->presetBank();need(p->bundledPresetError.isEmpty()&&bank.entries().size()==92 ,"Fresh install is not Init plus 91 sounds");
+ need(p->ensureBundledPresets().wasOk()&&bank.entries().size()==92 ,"Repeated startup duplicates factory sounds");
  const auto shipping=juce::JSON::parse(root.getChildFile("Factory60/Catalogue.json"));need(shipping["presets"].size()==60,"Missing 60-sound catalogue");
  std::map<juce::String,juce::var> expected;for(const auto& r:*shipping["presets"].getArray())expected[r["id"].toString()]=r;
  std::map<juce::String,int> categories;std::set<juce::String> blocks;juce::String previous;int pianos=0;
- const auto entries=bank.entries();for(size_t i=1;i<entries.size();++i){const auto& e=entries[i];if(e.name=="Ethereal Drift"&&e.factory>0){need(p->loadBankPreset(int(i)).wasOk()&&p->suiteProcessing(),"Ethereal Drift must recall the embedded rack");continue;}need(e.key.startsWith("Uuser_factory60_A"),"Retired sound remains in the fresh factory library");
+ const auto pads=root.getChildFile("LiftAndLowEnd/Infinity_Lift_and_Low_End.zip");
+ juce::ZipFile padArchive(pads);
+ std::unique_ptr<juce::InputStream> padManifest(padArchive.createStreamForEntry(padArchive.getIndexOfFileName("Bank.json")));
+ need(bool(padManifest),"Factory pad manifest missing");
+ const auto padCatalogue=juce::JSON::parse(padManifest->readEntireStreamAsString());
+ std::map<juce::String,juce::var> expectedPads;
+ for(const auto& row:*padCatalogue["presets"].getArray())expectedPads[row["id"].toString()]=row;
+ std::map<juce::String,int> padCategories;
+ const auto entries=bank.entries();for(size_t i=1;i<entries.size();++i){const auto& e=entries[i];
+ if(e.bankId==PresetLibrary::padBankId){
+  const auto row=expectedPads[e.key.fromLastOccurrenceOf("_",false,false)];
+  need(PresetLibrary::isFactoryEntry(e)&&e.name==row["name"].toString()&&e.category==row["category"].toString(),"Factory pad classification differs from the pack");
+  need(juce::SHA256(dir.getChildFile(e.file)).toHexString()==row["sha256"].toString(),"Installed factory pad bytes differ from the previously released pack");
+  need(p->loadBankPreset(int(i)).wasOk(),"Factory pad could not be recalled");
+  ++padCategories[e.category];
+  continue;
+ }
+ if(e.name=="Ethereal Drift"&&e.factory>0){need(p->loadBankPreset(int(i)).wasOk()&&p->suiteProcessing(),"Ethereal Drift must recall the embedded rack");continue;}need(e.key.startsWith("Uuser_factory60_A"),"Retired sound remains in the fresh factory library");
   ++categories[e.category];if(previous!=e.category){need(blocks.insert(e.category).second,"Category is scattered");previous=e.category;}
   const auto id=e.key.fromLastOccurrenceOf("_",false,false);const auto row=expected[id];need(e.name==row["name"].toString(),"Installed name differs from catalogue");
   need(juce::SHA256(dir.getChildFile(e.file)).toHexString()==row["sha256"].toString(),"Installed bytes differ from catalogue");
@@ -22,8 +39,47 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   if(e.category=="Piano & Keys"){++pianos;auto* map=xml->getChildByName("SAMPLE_MAP");int assets=0,regions=0;if(map)for(auto* child:map->getChildIterator()){assets+=child->hasTagName("ASSET");regions+=child->hasTagName("REGION");}const int expected=e.name=="Ivory Coastline"?11:e.name=="Rave Conservatoire"?3:33;need(map&&assets==expected&&regions==expected,"Piano is not its portable multi-zone instrument");}
  }
  need(categories["Leads"]==28&&categories["Stabs"]==8&&categories["Piano & Keys"]==5&&categories["Instruments"]==19&&pianos==5,"Wrong bank/category balance");
+ need(padCategories["Pads"]==20&&padCategories["Drones"]==10,"Factory pad bank balance is wrong");
+ {
+  PresetPanel panel(*p,[]{});
+  juce::Component* button=nullptr;
+  juce::ComboBox* filter=nullptr;
+  juce::ListBox* list=nullptr;
+  for(auto* child:panel.getChildren()){
+   if(child->getName()=="Load Bank")button=child;
+   if(child->getName()=="Preset bank filter")filter=dynamic_cast<juce::ComboBox*>(child);
+   if(auto* candidate=dynamic_cast<juce::ListBox*>(child))list=candidate;
+  }
+  need(button&&button->isVisible()&&panel.getLocalBounds().contains(button->getBounds())&&filter&&list,"Load Bank is missing from the normal preset browser");
+  const auto title=padCatalogue["name"].toString();
+  int item=-1;
+  for(int i=0;i<filter->getNumItems();++i)if(filter->getItemText(i)==title)item=i;
+  need(item>=0,"Expected the factory pads in the bank selector");
+  panel.setViewOptions(1,0);
+  filter->setSelectedItemIndex(item,juce::sendNotificationSync);
+  need(list->getModel()->getNumRows()==30,"Factory-only view cannot browse the 30 pads and drones");
+ }
+ {
+  const auto folder=dir.getChildFile("BeforeFactoryPads");
+  auto old=std::make_unique<SpaceInfinityProcessor>(folder,false);
+  auto& library=old->presetBank();
+  int count=0;
+  juce::String id;
+  need(library.importBank(pads,count,&id).wasOk()&&count==30&&id==PresetLibrary::padBankId,"Standalone ZIP import failed");
+  const auto key=juce::String("Uuser_")+PresetLibrary::padBankId+"_A01";
+  need(library.updateDetails(library.indexForKey(key),"My edited pad","Owner","Test").wasOk(),"Cannot edit an imported pad");
+  old.reset();
+  auto updated=std::make_unique<SpaceInfinityProcessor>(folder,true);
+  auto& upgraded=updated->presetBank();
+  need(updated->bundledPresetError.isEmpty()&&upgraded.entries().size()==92,"Factory startup duplicates a previously imported pad bank");
+  const int renamed=upgraded.indexForKey(key);
+  need(renamed>=0&&upgraded.entries()[size_t(renamed)].name=="My edited pad","Factory startup erased a personal pad edit");
+  need(upgraded.importBank(pads,count,&id).wasOk()&&count==0&&id==PresetLibrary::padBankId,"An already loaded ZIP must reopen without duplicates");
+  need(upgraded.remove(renamed).wasOk()&&upgraded.restoreFactory().wasOk()&&updated->ensureBundledPresets(true).wasOk()
+       &&upgraded.indexForKey(key)>=0&&upgraded.entries().size()==92,"Factory restore does not recover a removed pad");
+ }
  p->loadPreset(0);auto* cutoff=p->state.getParameter("cutoff");cutoff->setValueNotifyingHost(cutoff->convertTo0to1(1234));need(p->saveNewPreset("My saved sound").wasOk(),"Cannot save personal sound");const auto personal=p->selectedPresetKey();
- need(bank.restoreFactory().wasOk()&&bank.entries().size()==63 &&bank.indexForKey(personal)>=0,"Factory restore loses personal presets");
+ need(bank.restoreFactory().wasOk()&&bank.entries().size()==93 &&bank.indexForKey(personal)>=0,"Factory restore loses personal presets");
  // Exercise the released bytes, including local sound and metadata replacements.
  for(const auto& fixture:{"Factory400_099.zip","Factory400_0912.zip","Factory400_0913.zip"}){
   const auto folder=dir.getChildFile(fixture);auto old=std::make_unique<SpaceInfinityProcessor>(folder,false);int imported=0;
@@ -38,13 +94,13 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   // a current marker intentionally protects deliberate later bank imports.
   need(folder.getChildFile("factory_retirement.sha256").replaceWithText("prior-release-"+juce::String(fixture)),"Cannot stage prior release marker");
   auto updated=std::make_unique<SpaceInfinityProcessor>(folder,true);auto& b=updated->presetBank();need(updated->bundledPresetError.isEmpty(),"Migration failed");
-  need(b.entries().size()==64 &&b.indexForKey(remove)<0&&b.indexForKey(edit)>=0&&b.indexForKey(rename)>=0,"Old bank retirement removed an edit or retained untouched sounds");
+  need(b.entries().size()==94 &&b.indexForKey(remove)<0&&b.indexForKey(edit)>=0&&b.indexForKey(rename)>=0,"Old bank retirement removed an edit or retained untouched sounds");
   need(juce::SHA256(originalFile).toHexString()==beforeHash,"Migration modified the owner's original file");need(updated->loadBankPreset(b.indexForKey(edit)).wasOk()&&std::abs(updated->state.getRawParameterValue("cutoff")->load()-432)<.01,"Local sound edit lost");
   need(b.entries()[size_t(b.indexForKey(rename))].name=="Owner title","Owner rename lost");
   updated->setStateInformation(project.getData(),int(project.getSize()));need(std::abs(updated->state.getRawParameterValue("cutoff")->load()-432)<.01,"Old project snapshot does not recall");
-  need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==64 &&b.restoreFactory().wasOk()&&b.entries().size()==64 ,"Migration or restore is not idempotent");
+  need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==94 &&b.restoreFactory().wasOk()&&b.entries().size()==94 ,"Migration or restore is not idempotent");
   int deliberate=0;need(b.importBank(root.getSiblingFile("Tests").getChildFile("fixtures").getChildFile(fixture),deliberate).wasOk()&&deliberate==398,"Cannot deliberately restore a retired bank");
-  need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==462 ,"Startup removes a deliberate post-upgrade bank import");
+  need(updated->ensureBundledPresets().wasOk()&&b.entries().size()==492 ,"Startup removes a deliberate post-upgrade bank import");
  }
- std::cout<<"Factory 60: all shipping payloads, five multi-zone pianos, category grouping, fresh startup, personal presets, three released-library migrations, local replacements, owner names and project snapshots passed\n";return 0;
+ std::cout<<"Factory library: 30 pads and drones, Load Bank controls, standalone ZIP upgrade, all shipping payloads, five multi-zone pianos, category grouping, fresh startup, personal presets, three released-library migrations, local replacements, owner names and project snapshots passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Factory 60: "<<e.what()<<'\n';return 94;}}

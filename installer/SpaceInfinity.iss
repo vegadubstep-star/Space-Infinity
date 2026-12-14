@@ -48,7 +48,7 @@ RestartApplications=no
 WelcomeLabel1=INFINITY
 WelcomeLabel2=The Orbital Trance synthesiser.%n%n60 new factory sounds for trance, Makina and expressive instruments, ready inside the instrument.%n%nSetup replaces the previous installed version and removes its obsolete plug-in files. Your saved presets, samples and projects are kept.%n%nClose FL Studio and any other audio applications before continuing.
 FinishedHeadingLabel=Your next idea starts here.
-FinishedLabel=Infinity is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load Infinity. The 60-sound library is available automatically; no preset import is needed.
+FinishedLabel=Infinity is installed.%n%nOpen your DAW, rescan its VST3 plug-ins and load Infinity. Your factory presets, including the pads and drones, are available automatically. Use Load Bank in the preset browser to add other Infinity bank ZIPs.
 
 [InstallDelete]
 ; Delete only the managed plug-in bundle, never its parent VST3 directory or

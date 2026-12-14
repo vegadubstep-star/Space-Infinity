@@ -37,8 +37,15 @@ public:
         return juce::Result::ok();
        #endif
     }
-    struct Entry {juce::String key,name,category,file;int factory=-1;juce::String creator,tags;bool detailsEdited=false;};
-    static bool isFactoryEntry(const Entry& e){return e.factory>=0||e.key.startsWith("Uuser_factory60_A");}
+    struct Entry {juce::String key,name,category,file;int factory=-1;juce::String creator,tags;bool detailsEdited=false;juce::String bankId,bankName;};
+    static constexpr auto padBankId="OT_LIFT_LOW_END";
+    static bool isFactoryEntry(const Entry& e){
+        if(e.factory>=0||e.key.startsWith("Uuser_factory60_A"))return true;
+        const auto prefix=juce::String("Uuser_")+padBankId+"_A";
+        if(!e.key.startsWith(prefix))return false;
+        const auto slot=e.key.substring(prefix.length());
+        return slot.length()==2&&slot.containsOnly("0123456789")&&juce::isPositiveAndBelow(slot.getIntValue()-1,30);
+    }
     static bool isEditedEntry(const Entry& e){return e.detailsEdited||(!e.file.isEmpty()&&(!isFactoryEntry(e)||e.factory>=0));}
     PresetLibrary(juce::StringArray names,juce::StringArray categories,const juce::File& requested={},int retiredFactoryId=-1,int firstFactoryId=0,juce::StringArray creators={},juce::StringArray tags={},bool preserveRetiredEdits=false)
         :factoryNames(std::move(names)),factoryCategories(std::move(categories)),retiredFactory(retiredFactoryId),firstFactory(firstFactoryId),factoryCreators(std::move(creators)),factoryTags(std::move(tags)),
@@ -61,13 +68,13 @@ public:
         result=mutate([]{return juce::Result::ok();});retirements=previous;if(result.failed())return result;
         return marker.replaceWithText(hash)?juce::Result::ok():juce::Result::fail("Cannot record factory-bank retirement.");
     }
-    juce::Result ensureBundled(const juce::String& id,const void* data,size_t bytes){
+    juce::Result ensureBundled(const juce::String& id,const void* data,size_t bytes,bool repair=false){
         auto prepared=prepareProcessLock(directory,"Bundle");if(prepared.failed())return prepared;
         juce::InterProcessLock bootstrap(processLockName(directory,"Bundle"));
         if(!bootstrap.enter(5000))return juce::Result::fail("Another instance is installing the bundled banks. Reopen BANK to retry.");
         const auto result=[&]()->juce::Result{
             const auto hash=juce::SHA256(data,bytes).toHexString();const auto marker=directory.getChildFile("bundled_"+id+".sha256");
-            if(manifest().existsAsFile()&&marker.loadFileAsString().trim()==hash)return reload();
+            if(!repair&&manifest().existsAsFile()&&marker.loadFileAsString().trim()==hash)return reload();
             auto r=directory.createDirectory();if(r.failed())return r;r=reload();if(r.failed())return r;
             juce::TemporaryFile archive(directory.getNonexistentChildFile("bundled_"+id,".zip"));
             if(!archive.getFile().replaceWithData(data,bytes))return juce::Result::fail("Cannot stage bundled presets.");
@@ -103,6 +110,11 @@ public:
                 if(!node->hasTagName("PRESET"))continue;
                 Entry e{node->getStringAttribute("key"),node->getStringAttribute("name").substring(0,64),node->getStringAttribute("category").substring(0,40),node->getStringAttribute("file"),node->getIntAttribute("factory",-1)};
                 e.creator=node->getStringAttribute("creator");e.tags=node->getStringAttribute("tags");e.detailsEdited=node->getBoolAttribute("detailsEdited");
+                e.bankId=node->getStringAttribute("bankId").substring(0,64);
+                e.bankName=cleanName(node->getStringAttribute("bankName"));
+                if(e.bankId.isEmpty()&&e.key.startsWith("Uuser_factory60_A")){
+                    e.bankId="factory60";e.bankName="Infinity Factory 60";
+                }
                 if(e.name.isEmpty()||indexForKey(e.key)>=0)continue;
                 if(e.factory>=0){
                     const int previousId=e.factory;
@@ -151,7 +163,8 @@ public:
     }
     // Validate the complete archive before writing. Stable collection IDs make a
     // second import harmless and retain local edits rather than replacing them.
-    juce::Result importBank(const juce::File& file,int& imported){
+    juce::Result importBank(const juce::File& file,int& imported,juce::String* loadedBankId=nullptr){
+        if(loadedBankId)loadedBankId->clear();
         imported=0;
         if(!file.existsAsFile()||file.getSize()>256*1024*1024)return juce::Result::fail("Cannot read bank ZIP (maximum 256 MB).");
         juce::ZipFile zip(file);
@@ -170,6 +183,8 @@ public:
             for(int i=0;i<3;++i)if(!wanted[i].containsOnly("0123456789")||wanted[i].isEmpty()||wanted[i].length()>6)return juce::Result::fail("Invalid bank minimum version.");
             for(int i=0;i<3;++i){if(wanted[i].getIntValue()>current[i].getIntValue())return juce::Result::fail("This bank needs Infinity "+minimum+" or later. Update the plug-in first.");if(wanted[i].getIntValue()<current[i].getIntValue())break;}
         }
+        const auto manifestName=cleanName(metadata["name"].toString());
+        const auto bankName=manifestName.isEmpty()?id:manifestName;
         struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen;juce::int64 total=0;
         for(const auto& row:*rows.getArray()){
             const auto path=row["file"].toString(),patchId=row["id"].toString();
@@ -183,6 +198,7 @@ public:
             const auto filename="user_"+id+"_"+patchId+".sipreset";
             if(!safeFilename(filename))return juce::Result::fail("Bank ID and preset ID are too long.");
             p.entry={"U"+filename.upToLastOccurrenceOf(".",false,false),cleanName(xml->getStringAttribute("presetDisplayName")),cleanName(row["category"].toString()).substring(0,40),filename,-1,cleanName(xml->getStringAttribute("creator")),xml->getStringAttribute("tags").substring(0,512)};
+            p.entry.bankId=id;p.entry.bankName=bankName;
             if(p.entry.name.isEmpty())return juce::Result::fail("Bank contains an unnamed preset.");
             if(p.entry.category.isEmpty())p.entry.category="User";
             p.previousHash=row["previous_sha256"].toString();p.previousHashes=row["previous_sha256s"];pending.push_back(std::move(p));
@@ -193,7 +209,9 @@ public:
             if(isRetired(p.entry))continue;
             const int existing=indexForKey(p.entry.key);
             if(existing>=0){
-                const auto& old=bank[size_t(existing)];const auto target=directory.getChildFile(old.file);
+                auto& old=bank[size_t(existing)];const auto target=directory.getChildFile(old.file);
+                old.bankId=id;old.bankName=bankName;
+                // The bank name can change even when the sound itself is a local edit.
                 if(old.detailsEdited||!target.existsAsFile())continue;const auto currentHash=juce::SHA256(target).toHexString();if(currentHash==juce::SHA256(p.bytes).toHexString())continue;bool shipped=currentHash==p.previousHash&&p.previousHash.length()==64;if(const auto* history=p.previousHashes.getArray())for(const auto& hash:*history)if(hash.toString().length()==64&&hash.toString()==currentHash)shipped=true;
                 if(old.detailsEdited||!target.existsAsFile()||!shipped)continue;
                 Replaced backup{target,{}};if(!target.loadFileAsData(backup.bytes))return juce::Result::fail("Cannot back up the previous bank sound.");
@@ -203,7 +221,9 @@ public:
             }
             const auto target=directory.getChildFile(p.entry.file);if(target.existsAsFile()){if(juce::SHA256(target).toHexString()==juce::SHA256(p.bytes).toHexString()){bank.push_back(p.entry);++imported;continue;}return juce::Result::fail("A bank file already exists outside the index. Refresh or restore it before importing.");}const auto written=writeBytes(target,p.bytes);if(written.failed())return written;created.add(target);bank.push_back(p.entry);++imported;
         }return juce::Result::ok();});
-        if(result.failed()){for(const auto& target:created)target.deleteFile();bool restored=true;for(const auto& old:replaced)restored=writeBytes(old.file,old.bytes).wasOk()&&restored;imported=0;if(!restored)return juce::Result::fail("Bank update failed; restore the previous sounds from Backups.");}return result;
+        if(result.failed()){for(const auto& target:created)target.deleteFile();bool restored=true;for(const auto& old:replaced)restored=writeBytes(old.file,old.bytes).wasOk()&&restored;imported=0;if(!restored)return juce::Result::fail("Bank update failed; restore the previous sounds from Backups.");}
+        else if(loadedBankId)*loadedBankId=id;
+        return result;
     }
     juce::Result replace(int index,const juce::MemoryBlock& bytes){
         if(!valid(index))return juce::Result::fail("Select a preset to replace.");if(bank[size_t(index)].factory==0)return juce::Result::fail("Init remains the reset sound. Use Save New.");
@@ -262,7 +282,7 @@ private:
     bool valid(int index) const {return index>=0&&index<int(bank.size());}
     juce::File manifest() const {return directory.getChildFile("bank.xml");}
     static juce::String cleanName(juce::String name){return name.trim().replaceCharacters("\r\n\t","   ").substring(0,64);}
-    static bool safeFilename(const juce::String& name){return name.startsWith("user_")&&name.endsWith(".sipreset")&&name.length()<64&&name.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.");}
+    static bool safeFilename(const juce::String& name){return name.startsWith("user_")&&name.endsWith(".sipreset")&&name.length()<=111&&name.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-");}
     int factoryId(int index) const {return firstFactory+(retiredFactory>=0&&index>=retiredFactory?index+1:index);}
     juce::String creatorFor(int i)const{return i<factoryCreators.size()?factoryCreators[i]:juce::String("Orbital Audio");}
     juce::String tagsFor(int i)const{return i<factoryTags.size()?factoryTags[i]:factoryCategories[i];}
@@ -280,7 +300,8 @@ private:
         if(result.failed()){bank=previous;return result;}
         applyCuration();
         juce::XmlElement xml("SPACE_INFINITY_BANK");xml.setAttribute("revision",juce::Uuid().toString());xml.setAttribute("firstFactory",firstFactory);xml.setAttribute("factoryCount",factoryNames.size());
-        for(const auto& e:bank){auto* node=xml.createNewChildElement("PRESET");node->setAttribute("key",e.key);node->setAttribute("name",e.name);node->setAttribute("category",e.category);node->setAttribute("file",e.file);node->setAttribute("creator",e.creator);node->setAttribute("tags",e.tags);node->setAttribute("detailsEdited",e.detailsEdited);node->setAttribute("factory",e.factory>=0?factoryId(e.factory):-1);}
+        for(const auto& e:bank){auto* node=xml.createNewChildElement("PRESET");node->setAttribute("key",e.key);node->setAttribute("name",e.name);node->setAttribute("category",e.category);node->setAttribute("file",e.file);node->setAttribute("creator",e.creator);node->setAttribute("tags",e.tags);node->setAttribute("detailsEdited",e.detailsEdited);node->setAttribute("factory",e.factory>=0?factoryId(e.factory):-1);
+            if(e.bankId.isNotEmpty()){node->setAttribute("bankId",e.bankId);node->setAttribute("bankName",e.bankName);}}
         const auto text=xml.toString();juce::TemporaryFile temp(manifest());
         if(!temp.getFile().replaceWithText(text)||!temp.overwriteTargetFileWithTemporary()){bank=previous;return juce::Result::fail("Cannot save preset bank order.");}
         snapshot=text;return juce::Result::ok();

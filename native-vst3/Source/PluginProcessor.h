@@ -69,7 +69,7 @@ public:
     void syncSuiteLatency();
     PresetLibrary& presetBank() noexcept {return *library;}
     juce::Result loadBankPreset(int index);
-    juce::Result ensureBundledPresets();
+    juce::Result ensureBundledPresets(bool repair=false);
     juce::String bundledPresetError;
     juce::Result saveNewPreset(const juce::String& name);
     juce::Result replaceBankPreset(int index);
