@@ -80,3 +80,68 @@ int runSamplerHybridSmoke(){try{
  need(bank.indexForKey(keys[0])<0,"untouched retired fixture remains visible");need(bank.indexForKey(keys[1])>=0&&bank.indexForKey(keys[2])>=0,"curation removed local edits");need(bank.sortByName().wasOk()&&p->ensureBundledPresets().wasOk()&&bank.indexForKey(keys[0])<0,"startup resurrects retired fixture");
  p.reset();recalled.reset();folder.deleteRecursively();std::cout<<"Stereo bass fidelity, independent hybrid oscillator, one-shot lifetime, controls, fine portamento and bundled banks passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Sampler hybrid: "<<e.what()<<'\n';return 93;}}
+
+
+int runSamplePanSmoke(){
+ try{
+  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySamplePan",{});
+  const juce::ScopeGuard cleanup{[&]{folder.deleteRecursively();}};
+  need(folder.createDirectory().wasOk(),"Cannot create the sample pan fixture");
+  auto processor=std::make_unique<SpaceInfinityProcessor>(folder.getChildFile("Library"),false);
+  auto& p=*processor;
+  const auto sample=folder.getChildFile("Pan.wav");
+  {
+   juce::AudioBuffer<float> source(1,48000);
+   for(int i=0;i<source.getNumSamples();++i)
+    source.setSample(0,i,.10f*std::sin(float(juce::MathConstants<double>::twoPi*800*i/48000)));
+   auto stream=sample.createOutputStream();
+   juce::WavAudioFormat format;
+   auto writer=std::unique_ptr<juce::AudioFormatWriter>(format.createWriterFor(stream.get(),48000,1,24,{},0));
+   need(bool(writer),"Cannot write the sample pan fixture");
+   stream.release();
+   need(writer->writeFromAudioSampleBuffer(source,0,source.getNumSamples()),"Cannot write the pan test tone");
+  }
+  need(p.importSample(sample,true).wasOk(),"Cannot load the sample pan fixture");
+  set(p,"sampleLoop",1);
+  set(p,"samplePan",-1);
+  auto left=render(p);
+  need(tone(left[0],800)>.09&&tone(left[1],800)<.0005,"Sample pan does not reach hard left");
+  set(p,"samplePan",1);
+  auto right=render(p);
+  need(tone(right[1],800)>.09&&tone(right[0],800)<.0005,"Sample pan does not reach hard right");
+  set(p,"samplePan",-1);
+  for(auto id:{"sampleOscEnabled","osc2Enabled","manualUnison","osc2Unison","osc2PhaseReset","osc2Pan"})set(p,id,1);
+  set(p,"osc2Wave",3);set(p,"osc2Gain",0);set(p,"osc2Rand",0);set(p,"osc2Width",0);set(p,"routeB",0);
+  auto hybrid=render(p);
+  need(tone(hybrid[0],800)>.09&&tone(hybrid[1],800)<.001
+       &&tone(hybrid[1],261.626)>.025&&tone(hybrid[0],261.626)<.001,
+       "Sample and Oscillator B do not pan independently");
+  auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p.createEditor());
+  auto* pan=named(*editor,"Sample pan");
+  auto* gain=named(*editor,"Sample gain");
+  need(pan&&gain&&pan->isVisible()&&editor->getLocalBounds().contains(pan->getBoundsInParent())
+       &&!pan->getBoundsInParent().intersects(gain->getBoundsInParent()),"Sample pan is hidden or overlaps gain");
+  juce::MemoryBlock session;
+  p.getStateInformation(session);
+  auto legacy=juce::AudioProcessor::getXmlFromBinary(session.getData(),int(session.getSize()));
+  need(bool(legacy),"Cannot build the old sample pan fixture");
+  legacy->removeChildElement(legacy->getChildByAttribute("id","samplePan"),true);
+  legacy->getChildByAttribute("id","osc1Pan")->setAttribute("value",.4);
+  juce::AudioProcessor::copyXmlToBinary(*legacy,session);
+  p.setStateInformation(session.getData(),int(session.getSize()));
+  need(std::abs(p.state.getRawParameterValue("samplePan")->load()-.4f)<.001f,"Existing sample pan did not migrate");
+  need(p.captureWavetableFromSample().wasOk(),"The loaded sample could not become an Oscillator A wavetable");
+  need(p.state.getRawParameterValue("wave")->load()==30&&p.state.getRawParameterValue("source")->load()==0
+       &&p.tableFrameCount()>1,"Capture did not activate a playable multiframe Oscillator A table");
+  const auto shape=p.tableFrame(0);
+  const auto peaks=std::minmax_element(shape.begin(),shape.end());
+  need(*peaks.first<-.7f&&*peaks.second>.7f&&std::abs(shape.front()-shape.back())<.08f,
+       "Capture produced a weak or discontinuous wave");
+  set(p,"osc2Enabled",0);set(p,"osc1Pan",0);set(p,"osc1Unison",1);set(p,"osc1Gain",0);set(p,"routeA",0);
+  const auto pitched=render(p);
+  need(tone(pitched[0],261.626)>.025&&tone(pitched[0],800)<.005,"Captured oscillator does not track MIDI pitch");
+  need(p.captureWavetableFromSample(sample).wasOk()&&p.tableFrameCount()>1,"Capturing a WAV from disk failed");
+  std::cout<<"Independent sample / oscillator pan, sampler layout and playable sample wavetable capture passed\n";
+  return 0;
+ }catch(const std::exception& e){std::cerr<<"Sample pan: "<<e.what()<<'\n';return 1;}
+}

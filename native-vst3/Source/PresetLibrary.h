@@ -78,7 +78,7 @@ public:
             auto r=directory.createDirectory();if(r.failed())return r;r=reload();if(r.failed())return r;
             juce::TemporaryFile archive(directory.getNonexistentChildFile("bundled_"+id,".zip"));
             if(!archive.getFile().replaceWithData(data,bytes))return juce::Result::fail("Cannot stage bundled presets.");
-            int count=0;r=importBank(archive.getFile(),count);if(r.failed())return r;
+            int count=0;r=importBank(archive.getFile(),count,nullptr,true);if(r.failed())return r;
             if(id=="anthem400"||id=="factory60"){
                 // A revised factory sound can move from Bass to Lead while
                 // keeping its stable key. Regroup once on a bundle revision;
@@ -103,10 +103,17 @@ public:
     juce::Result reload(){
         auto file=manifest();snapshot=file.existsAsFile()?file.loadFileAsString():juce::String{};
         bank.clear();
+        deletedFactory.clear();
         if(snapshot.isNotEmpty()){
             auto xml=juce::parseXML(snapshot);
             if(!xml||!xml->hasTagName("SPACE_INFINITY_BANK"))return juce::Result::fail("Preset bank index is invalid. Restore Factory or choose a valid bank.");
             for(auto* node:xml->getChildIterator()){
+                if(node->hasTagName("DELETED_FACTORY")){
+                    const auto key=node->getStringAttribute("key");
+                    if(key.isNotEmpty()&&key.length()<=111&&key.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"))
+                        deletedFactory.addIfNotAlreadyThere(key);
+                    continue;
+                }
                 if(!node->hasTagName("PRESET"))continue;
                 Entry e{node->getStringAttribute("key"),node->getStringAttribute("name").substring(0,64),node->getStringAttribute("category").substring(0,40),node->getStringAttribute("file"),node->getIntAttribute("factory",-1)};
                 e.creator=node->getStringAttribute("creator");e.tags=node->getStringAttribute("tags");e.detailsEdited=node->getBoolAttribute("detailsEdited");
@@ -167,7 +174,7 @@ public:
     }
     // Validate the complete archive before writing. Stable collection IDs make a
     // second import harmless and retain local edits rather than replacing them.
-    juce::Result importBank(const juce::File& file,int& imported,juce::String* loadedBankId=nullptr){
+    juce::Result importBank(const juce::File& file,int& imported,juce::String* loadedBankId=nullptr,bool automaticFactoryInstall=false){
         if(loadedBankId)loadedBankId->clear();
         imported=0;
         if(!file.existsAsFile()||file.getSize()>256*1024*1024)return juce::Result::fail("Cannot read bank ZIP (maximum 256 MB).");
@@ -210,7 +217,8 @@ public:
         juce::Array<juce::File> created;
         struct Replaced {juce::File file;juce::MemoryBlock bytes;};std::vector<Replaced> replaced;
         const auto result=mutate([&]{for(auto& p:pending){
-            if(isRetired(p.entry))continue;
+            if(isRetired(p.entry)||(automaticFactoryInstall&&deletedFactory.contains(p.entry.key)))continue;
+            deletedFactory.removeString(p.entry.key);
             const int existing=indexForKey(p.entry.key);
             if(existing>=0){
                 auto& old=bank[size_t(existing)];const auto target=directory.getChildFile(old.file);
@@ -247,20 +255,31 @@ public:
     }
     juce::Result rename(int index,const juce::String& name){if(!valid(index))return juce::Result::fail("Select a preset.");const auto e=bank[size_t(index)];return updateDetails(index,name,e.creator,e.tags);}
     juce::Result remove(int index){
-        if(!valid(index))return juce::Result::fail("Select a preset.");const auto entry=bank[size_t(index)];
+        if(!canRemove(index))return juce::Result::fail("Select a preset other than Init.");
+        const auto entry=bank[size_t(index)];
+        const auto original=entry.file.isEmpty()?juce::File{}:directory.getChildFile(entry.file);
+        juce::File backup;
         const auto result=mutate([&]{
-            if(entry.factory<0){const auto trash=directory.getChildFile("Deleted");if(trash.createDirectory().failed())return juce::Result::fail("Cannot create Deleted preset folder.");
-                const auto original=directory.getChildFile(entry.file);if(original.existsAsFile()&&!original.copyFileTo(trash.getNonexistentChildFile(entry.file.upToLastOccurrenceOf(".",false,false),".sipreset")))return juce::Result::fail("Cannot retain deleted preset backup.");}
-            bank.erase(bank.begin()+index);return juce::Result::ok();
-        });
-        if(result.wasOk()&&entry.factory<0)directory.getChildFile(entry.file).deleteFile();return result;
+            if(original.existsAsFile()){
+                const auto trash=directory.getChildFile("Deleted");
+                if(trash.createDirectory().failed())return juce::Result::fail("Cannot create the Deleted preset folder.");
+                backup=trash.getNonexistentChildFile(original.getFileNameWithoutExtension(),".sipreset");
+                if(!original.copyFileTo(backup))return juce::Result::fail("Cannot back up the preset before deleting it.");
+            }
+            if(isFactoryEntry(entry))deletedFactory.addIfNotAlreadyThere(entry.key);
+            bank.erase(bank.begin()+index);
+            return juce::Result::ok();
+        },[&]{if(original.existsAsFile())original.deleteFile();});
+        if(result.failed()&&backup.existsAsFile())backup.deleteFile();
+        return result;
     }
+    bool canRemove(int index) const {return valid(index)&&bank[size_t(index)].factory!=0;}
     juce::Result move(int index,int delta){if(!valid(index)||!valid(index+delta))return juce::Result::fail("Already at the end of the list.");return mutate([&]{std::swap(bank[size_t(index)],bank[size_t(index+delta)]);return juce::Result::ok();});}
     juce::Result sortByName(){return mutate([&]{std::stable_sort(bank.begin(),bank.end(),[](const Entry& a,const Entry& b){return a.name.compareIgnoreCase(b.name)<0;});return juce::Result::ok();});}
-    juce::Result restoreFactory(){return mutate([&]{auto users=bank;defaults();for(const auto& e:users)if(e.factory<0)bank.push_back(e);return juce::Result::ok();});}
+    juce::Result restoreFactory(){return mutate([&]{auto users=bank;deletedFactory.clear();defaults();for(const auto& e:users)if(e.factory<0)bank.push_back(e);return juce::Result::ok();});}
 private:
     juce::StringArray factoryNames,factoryCategories;int retiredFactory=-1,firstFactory=0;juce::StringArray factoryCreators,factoryTags;bool preserveRetiredFactoryEdits=false;juce::File directory;juce::InterProcessLock lock;
-    std::vector<Entry> bank;juce::String snapshot;bool lastOperationRan=false;juce::var retirements;
+    std::vector<Entry> bank;juce::StringArray deletedFactory;juce::String snapshot;bool lastOperationRan=false;juce::var retirements;
     bool isRetired(const Entry& e) const {
         if(e.factory==0||e.detailsEdited)return false;
         if(const auto* rows=retirements.getArray())for(const auto& row:*rows)if(row["key"].toString()==e.key&&row["name"].toString()==e.name){
@@ -271,7 +290,7 @@ private:
             // A different version's fingerprint is not evidence of a user edit.
         }return false;
     }
-    void applyCuration(){bank.erase(std::remove_if(bank.begin(),bank.end(),[this](const Entry& e){return isRetired(e);}),bank.end());}
+    void applyCuration(){bank.erase(std::remove_if(bank.begin(),bank.end(),[this](const Entry& e){return (e.factory!=0&&deletedFactory.contains(e.key))||isRetired(e);}),bank.end());}
     juce::Result retainRetiredFactoryEdit(Entry& entry,int previousId){
         // Preserve only an actual saved replacement. Original files stay intact.
         const auto expected="factory_"+juce::String(previousId)+".sipreset";
@@ -293,21 +312,29 @@ private:
     void defaults(){bank.clear();for(int i=0;i<factoryNames.size();++i)bank.push_back({keyForFactory(i),factoryNames[i],factoryCategories[i],{},i,creatorFor(i),tagsFor(i)});}
     static juce::Result writeBytes(const juce::File& target,const juce::MemoryBlock& bytes){juce::TemporaryFile temp(target);
         if(!temp.getFile().replaceWithData(bytes.getData(),bytes.getSize())||!temp.overwriteTargetFileWithTemporary())return juce::Result::fail("Cannot write preset file.");return juce::Result::ok();}
-    juce::Result mutate(const std::function<juce::Result()>& operation){
+    juce::Result mutate(const std::function<juce::Result()>& operation,const std::function<void()>& onCommit={}){
         lastOperationRan=false;
         if(directory.createDirectory().failed())return juce::Result::fail("Preset folder is not writable.");
         if(!lock.enter(1500))return juce::Result::fail("Preset bank is busy. Try again.");
         struct Unlock {juce::InterProcessLock& l;~Unlock(){l.exit();}} unlock{lock};
         const auto current=manifest().existsAsFile()?manifest().loadFileAsString():juce::String{};
         if(current!=snapshot)return juce::Result::fail("Preset bank changed in another instance. Press Refresh and try again.");
-        const auto previous=bank;lastOperationRan=true;auto result=operation();
-        if(result.failed()){bank=previous;return result;}
+        const auto previous=bank;
+        const auto previousDeletions=deletedFactory;
+        lastOperationRan=true;auto result=operation();
+        if(result.failed()){bank=previous;deletedFactory=previousDeletions;return result;}
         applyCuration();
         juce::XmlElement xml("SPACE_INFINITY_BANK");xml.setAttribute("revision",juce::Uuid().toString());xml.setAttribute("firstFactory",firstFactory);xml.setAttribute("factoryCount",factoryNames.size());
         for(const auto& e:bank){auto* node=xml.createNewChildElement("PRESET");node->setAttribute("key",e.key);node->setAttribute("name",e.name);node->setAttribute("category",e.category);node->setAttribute("file",e.file);node->setAttribute("creator",e.creator);node->setAttribute("tags",e.tags);node->setAttribute("detailsEdited",e.detailsEdited);node->setAttribute("factory",e.factory>=0?factoryId(e.factory):-1);
             if(e.bankId.isNotEmpty()){node->setAttribute("bankId",e.bankId);node->setAttribute("bankName",e.bankName);}}
+        for(const auto& key:deletedFactory)xml.createNewChildElement("DELETED_FACTORY")->setAttribute("key",key);
         const auto text=xml.toString();juce::TemporaryFile temp(manifest());
-        if(!temp.getFile().replaceWithText(text)||!temp.overwriteTargetFileWithTemporary()){bank=previous;return juce::Result::fail("Cannot save preset bank order.");}
-        snapshot=text;return juce::Result::ok();
+        if(!temp.getFile().replaceWithText(text)||!temp.overwriteTargetFileWithTemporary()){
+            bank=previous;deletedFactory=previousDeletions;
+            return juce::Result::fail("Cannot save preset bank order.");
+        }
+        snapshot=text;
+        if(onCommit)onCommit();
+        return juce::Result::ok();
     }
 };

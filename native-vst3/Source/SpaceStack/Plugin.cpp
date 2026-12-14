@@ -315,6 +315,7 @@ struct Rack:AudioProcessor{
    parameter.setProperty("id",id,nullptr);
    parameter.setProperty("value",spec[size_t(i)].d,nullptr);
    t.appendChild(parameter,nullptr);
+   supplied[id]=true;
   }
  }
  // Older racks shared Low's four dynamics settings across all bands.

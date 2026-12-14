@@ -89,7 +89,7 @@ void showPercent(juce::Slider& slider,bool signedValue=false){
 class WarpPanel final : public juce::Component {
 public:
     WarpPanel(SpaceInfinityProcessor& processor,int oscillator)
-        : modeBinding(*processor.state.getParameter("osc"+juce::String(oscillator)+"Warp"),mode,nullptr),
+        : p(processor),isA(oscillator==1),modeBinding(*processor.state.getParameter("osc"+juce::String(oscillator)+"Warp"),mode,nullptr),
           amountBinding(processor.state,"osc"+juce::String(oscillator)+"WarpAmount",amount),
           envelopeBinding(processor.state,"osc"+juce::String(oscillator)+"WarpEnvelope",envelope),phaseBinding(processor.state,"osc"+juce::String(oscillator)+"PhaseReset",phaseReset),
           startPhaseBinding(processor.state,"osc"+juce::String(oscillator)+"Phase",startPhase){
@@ -109,10 +109,61 @@ public:
         startPhase.setTextBoxStyle(juce::Slider::TextBoxRight,false,56,22);
         startPhase.setDoubleClickReturnValue(true,0.0);
         addAndMakeVisible(startPhase);
-        setName("Oscillator "+juce::String(oscillator)+" warp settings");setSize(240,181);
+        if(isA){
+            capture.setName("Capture Oscillator A sample");
+            capture.setTooltip("Turn the loaded sample into a playable wavetable on Oscillator A.");
+            capture.onClick=[this]{
+                const juce::Component::SafePointer<WarpPanel> safe(this);
+                const auto result=p.captureWavetableFromSample();
+                if(safe)safe->finishCapture(result);
+            };
+            captureFile.setName("Capture waveform from WAV");
+            captureFile.setTooltip("Choose a WAV to capture as a playable oscillator wavetable.");
+            captureFile.onClick=[this]{
+                if(chooser)return;
+                chooser=std::make_unique<juce::FileChooser>("Capture waveform from WAV",juce::File{},"*.wav");
+                const juce::Component::SafePointer<WarpPanel> safe(this);
+                chooser->launchAsync(juce::FileBrowserComponent::openMode|juce::FileBrowserComponent::canSelectFiles,
+                    [safe](const juce::FileChooser& c){
+                        if(!safe)return;
+                        const auto selected=c.getResult();
+                        safe->chooser.reset();
+                        if(selected!=juce::File{}){
+                            const auto result=safe->p.captureWavetableFromSample(selected);
+                            if(safe)safe->finishCapture(result);
+                        }
+                    });
+            };
+            addAndMakeVisible(capture);
+            addAndMakeVisible(captureFile);
+            captureStatus.setFont(instrument::body(10));
+            addAndMakeVisible(captureStatus);
+        }
+        setName("Oscillator "+juce::String(oscillator)+" warp settings");
+        setSize(240,isA?248:181);
     }
-    void resized() override {mode.setBounds(10,9,220,26);amount.setBounds(10,43,220,25);envelope.setBounds(10,78,220,25);phaseReset.setBounds(10,113,220,25);startPhase.setBounds(10,146,220,25);}
+    void resized() override {
+        mode.setBounds(10,9,220,26);amount.setBounds(10,43,220,25);envelope.setBounds(10,78,220,25);
+        phaseReset.setBounds(10,113,220,25);startPhase.setBounds(10,146,220,25);
+        if(isA){
+            capture.setBounds(10,181,108,26);
+            captureFile.setBounds(123,181,107,26);
+            captureStatus.setBounds(10,215,220,24);
+        }
+    }
 private:
+    void finishCapture(const juce::Result& result){
+        if(result.failed()){
+            juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,"Sample wavetable",result.getErrorMessage());
+            return;
+        }
+        captureStatus.setText(juce::String(p.tableFrameCount())+" frames captured in Oscillator A",juce::dontSendNotification);
+    }
+    SpaceInfinityProcessor& p;
+    const bool isA;
+    juce::TextButton capture{"CAPTURE SAMPLE"},captureFile{"CAPTURE WAV..."};
+    juce::Label captureStatus;
+    std::unique_ptr<juce::FileChooser> chooser;
     juce::ComboBox mode;
     ModSlider amount;
     juce::ComboBox envelope;juce::ToggleButton phaseReset;juce::Slider startPhase;
@@ -353,6 +404,25 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
     sampleOsc.onClick=[this]{auto* layerParameter=processor.state.getParameter("sampleOscEnabled");layerParameter->setValueNotifyingHost(sampleOsc.getToggleState()?1.0f:0.0f);if(sampleOsc.getToggleState()){auto* a=processor.state.getParameter("osc2Enabled");a->setValueNotifyingHost(1);}closePopup();updateSourceControls();resized();};
     sampleGrains.setTooltip("Granular blend controls are available while oscillator B occupies the right panel.");sampleGrains.onClick=[this]{openPopup(std::make_unique<samplerui::Controls>(processor,true,true),sampleGrains.getBounds());};addAndMakeVisible(sampleGrains);
     sampleGainKnob.initialiseModulation(processor,"sampleGain");sampleGainKnob.setName("Sample gain");sampleGainKnob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);sampleGainKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,62,16);sampleGainKnob.setDoubleClickReturnValue(true,0);addAndMakeVisible(sampleGainKnob);sampleGainBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"sampleGain",sampleGainKnob);sampleGainKnob.textFromValueFunction=[](double value){return juce::String(value,1)+" dB";};sampleGainKnob.updateText();sampleGainLabel.setText("SAMPLE GAIN",juce::dontSendNotification);sampleGainLabel.setFont(instrument::body(9));sampleGainLabel.setJustificationType(juce::Justification::centred);addAndMakeVisible(sampleGainLabel);
+    samplePanKnob.initialiseModulation(processor,"samplePan");
+    samplePanKnob.setName("Sample pan");
+    samplePanKnob.setTooltip("Pan the sample independently of Oscillator B.");
+    samplePanKnob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
+    samplePanKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,42,16);
+    samplePanKnob.setDoubleClickReturnValue(true,0);
+    samplePanKnob.textFromValueFunction=[](double value){
+        return std::abs(value)<.005?juce::String("C"):juce::String(std::abs(value)*100,0)+(value<0?" L":" R");
+    };
+    samplePanKnob.valueFromTextFunction=[](const juce::String& text){
+        return text.containsIgnoreCase("C")?0:text.getDoubleValue()*(text.containsIgnoreCase("L")?-1:1)/100;
+    };
+    samplePanBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,"samplePan",samplePanKnob);
+    samplePanKnob.updateText();
+    addAndMakeVisible(samplePanKnob);
+    samplePanLabel.setText("PAN",juce::dontSendNotification);
+    samplePanLabel.setFont(instrument::body(9));
+    samplePanLabel.setJustificationType(juce::Justification::centred);
+    addAndMakeVisible(samplePanLabel);
     sampleRoot.initialiseModulation(processor,"sampleRoot");sampleRoot.setSliderStyle(juce::Slider::IncDecButtons);
     sampleRoot.setTextBoxStyle(juce::Slider::TextBoxLeft,false,68,24);
     sampleRoot.setTooltip("Root MIDI note for a single WAV. For an SFZ instrument, 60 keeps its mapped roots; changing this transposes the whole map.");
@@ -840,12 +910,28 @@ void SpaceInfinityEditor::updateSourceControls(){
     knobs[5].setTooltip(sampled?"Sample and Oscillator B use their independent gain controls.":"Balance oscillator A against oscillator B.");
     for(auto* control:std::array<juce::Component*,3>{&noiseLevel,&noiseType,&noiseMode})control->setEnabled(!sampled||layer);noiseOpen.setEnabled(!sampled||layer);
     filterRoutes[0].setButtonText(sampled?(filterRoutes[0].getWidth()<70?"S":"SMP"):"A");filterRoutes[0].setTooltip(sampled?"Route the sample through the filter. Off preserves full-range sample playback.":"Route oscillator A through the filter.");
-    source.setVisible(!fxPage);layerSource.setVisible(!fxPage);sourceHeader.setVisible(false);layerSource.setItemEnabled(2,sampled);layerSource.setItemEnabled(3,sampled);layerSource.setSelectedId(!sampled||layer?1:2,juce::dontSendNotification);sampleOsc.setVisible(false);sampleGrains.setVisible(false);sampleGainKnob.setVisible(!fxPage&&sampled);sampleGainLabel.setVisible(!fxPage&&sampled);if(!fxPage&&sampled){sampleGainKnob.toFront(false);sampleGainLabel.toFront(false);}
+    source.setVisible(!fxPage);layerSource.setVisible(!fxPage);sourceHeader.setVisible(false);layerSource.setItemEnabled(2,sampled);layerSource.setItemEnabled(3,sampled);layerSource.setSelectedId(!sampled||layer?1:2,juce::dontSendNotification);sampleOsc.setVisible(false);sampleGrains.setVisible(false);
+    for(auto* c:std::array<juce::Component*,4>{&sampleGainKnob,&sampleGainLabel,&samplePanKnob,&samplePanLabel}){
+        c->setVisible(!fxPage&&sampled);
+        if(!fxPage&&sampled)c->toFront(false);
+    }
     if(liveDisplay)liveDisplay->setVisible(!fxPage&&sampled&&!layer);
     for(int i=0;i<2;++i){const bool oscillator=!fxPage&&(!sampled||(i==1&&layer));
         for(auto* c:std::array<juce::Component*,13>{i==0?static_cast<juce::Component*>(&osc1):&osc2,i==0?static_cast<juce::Component*>(&warpA):&warpB,i==0?static_cast<juce::Component*>(&waveform):&waveform2,&unisonButtons[size_t(i)],&previousWave[size_t(i)],&nextWave[size_t(i)],&oscillatorSliders[size_t(i*2)],&oscillatorSliders[size_t(i*2+1)],&unisonTone[size_t(i*2)],&unisonTone[size_t(i*2+1)],&unisonSliders[size_t(i)],&wtPositions[size_t(i)],&oscillatorGains[size_t(i)]})c->setVisible(oscillator);
         oscillatorPans[size_t(i)].setVisible(oscillator);gainLabels[size_t(i)].setVisible(oscillator);
         if(samplerControls[size_t(i)])samplerControls[size_t(i)]->setVisible(!fxPage&&sampled&&(i==0||!layer));
+    }
+    if(!fxPage){
+        const auto sampleArea=mainLayout(layoutWidth(),layoutHeight()).oscillators[0];
+        const int waveRow=sampleArea.getBottom()-176;
+        if(sampled){
+            importButton.setBounds(sampleArea.getRight()-102,waveRow+3,48,18);
+            warpA.setBounds(sampleArea.getRight()-50,waveRow+3,38,18);
+            warpA.setVisible(true);
+            warpA.toFront(false);
+        }else{
+            warpA.setBounds(sampleArea.getRight()-88,waveRow,40,23);
+        }
     }
     for(int i=0;i<2;++i){octaveControls[size_t(i+1)].setVisible(!fxPage);semitoneControls[size_t(i)].setVisible(!fxPage);}
     if(subPanel){subPanel->setVisible(!fxPage&&inlineFilterSources);subPanel->setOscillatorControlsEnabled(!sampled||layer);}
@@ -1527,7 +1613,12 @@ void SpaceInfinityEditor::resized(){
         const auto sampleArea=layout.oscillators[0];const int toolsX=sampleArea.getRight()-106,toolsY=sampleArea.getY()+103+extra;
         if(samplerControls[0])samplerControls[0]->setBounds(sampleArea.getX()+7,toolsY,sampleArea.getWidth()-120,sampleArea.getHeight()-110-extra);
         importButton.setBounds(toolsX+4,toolsY+4,90,18);
-        sampleGainLabel.setBounds(toolsX+4,toolsY+28,90,12);sampleGainKnob.setBounds(toolsX+4,toolsY+41,90,57);
+        sampleGainLabel.setText("GAIN",juce::dontSendNotification);
+        sampleGainKnob.setTextBoxStyle(juce::Slider::TextBoxBelow,false,42,16);
+        sampleGainLabel.setBounds(toolsX+4,toolsY+28,42,12);
+        sampleGainKnob.setBounds(toolsX+4,toolsY+41,42,57);
+        samplePanLabel.setBounds(toolsX+52,toolsY+28,42,12);
+        samplePanKnob.setBounds(toolsX+52,toolsY+41,42,57);
         sampleLoop.setBounds(toolsX+4,toolsY+111,90,22);sampleReverse.setBounds(toolsX+4,toolsY+141,90,22);
     }
     for(int row=0;row<6;++row){

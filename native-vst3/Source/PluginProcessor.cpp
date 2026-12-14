@@ -354,6 +354,7 @@ APVTS::ParameterLayout makeLayout(){
         juce::ParameterID{"labVoiceStereo",1},"Lab Voice Stereo",0.0f,1.0f,0.0f));
     flag("softUnison","Soft unison distribution",false);
     f("lowWeight","Low Weight",0,1,0);
+    f("samplePan","Sample pan",-1,1,0);
     return p;
 }
 template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
@@ -1136,7 +1137,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     for(int i=0;i<10;++i)analogueDetails[size_t(i)].setTargetValue(analogueLab?labDetail[size_t(i)]:0);
     labMakeup.setTargetValue(analogueLab?juce::Decibels::decibelsToGain(-6.0f*param("labWarmth")):1.0f);
     labVoiceStereo.setTargetValue(analogueLab?.35f*param("labVoiceStereo"):0.0f);
-    const char* panIds[]{"osc1Pan","osc2Pan","subPan","noisePan"};for(int i=0;i<4;++i)sourcePans[size_t(i)].setTargetValue(param(panIds[i]));
+    const char* panIds[]{"osc1Pan","osc2Pan","subPan","noisePan","samplePan"};
+    for(size_t i=0;i<sourcePans.size();++i)sourcePans[i].setTargetValue(param(panIds[i]));
     const float ampHold=param("ampHold"),filterHold=param("filterHold"),concertPitch=param("concertPitch");
     const std::array<float,3> ampCurves{param("ampAttackCurve"),param("ampDecayCurve"),param("ampReleaseCurve")},filterCurves{param("filterAttackCurve"),param("filterDecayCurve"),param("filterReleaseCurve")};
     const bool ampContour=std::any_of(ampCurves.begin(),ampCurves.end(),[](float x){return x!=0;}),filterContour=std::any_of(filterCurves.begin(),filterCurves.end(),[](float x){return x!=0;});
@@ -1301,7 +1303,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         std::array<float,2> scanned{};for(int i=0;i<2;++i){auto& smoother=tableScanSmoothing[size_t(i)];const float next=smoother.getNextValue();scanned[size_t(i)]=declick&&smoother.isSmoothing()?next:scanTargets[size_t(i)];}
         const float character=analogueAmount.getNextValue(),labLevel=labMakeup.getNextValue();
         std::array<float,10> detail{};for(int i=0;i<10;++i)detail[size_t(i)]=analogueDetails[size_t(i)].getNextValue();
-        std::array<float,4> pan{};for(int i=0;i<4;++i)pan[size_t(i)]=sourcePans[size_t(i)].getNextValue();
+        std::array<float,5> pan{};for(size_t i=0;i<pan.size();++i)pan[i]=sourcePans[i].getNextValue();
         const auto panSignal=[](float& mid,float& side,float position){if(position==0)return;const float angle=(position+1)*juce::MathConstants<float>::pi*.25f;const float l=(mid+side)*(position>=1?0:std::cos(angle)*1.41421356237f),r=(mid-side)*(position<=-1?0:std::sin(angle)*1.41421356237f);mid=(l+r)*.5f;side=(l-r)*.5f;};
         const auto board=detail[1]>0?boardDrift.next(thermalSlew,thermalInterval):std::array<float,2>{};
         const float voiceStereo=labVoiceStereo.getNextValue();
@@ -1476,7 +1478,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 if(sampleSmear>0||sampleDarken>0||v.samplePolish.smear>.00001f||v.samplePolish.dark>.00001f){const auto wet=v.samplePolish.process({raw+rawSide,raw-rawSide},sr,sampleSmear,sampleDarken);raw=(wet[0]+wet[1])*.5f;rawSide=(wet[0]-wet[1])*.5f;}
             }
-            if(v.source!=0){const float scale=sampleGain*v.mappedGain*(sampleFidelity?1.0f/.14f:1.0f);raw*=scale;rawSide*=scale*sampleWidth;if(sampleFidelity)panSignal(raw,rawSide,juce::jlimit(-1.f,1.f,pan[0]+v.mappedPan));bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
+            if(v.source!=0){const float scale=sampleGain*v.mappedGain*(sampleFidelity?1.0f/.14f:1.0f);raw*=scale;rawSide*=scale*sampleWidth;panSignal(raw,rawSide,juce::jlimit(-1.f,1.f,pan[4]+(sampleFidelity?v.mappedPan:0.f)));bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
             if(v.source==0||sampleLayer){
             const double driftA=exp2OrUnity(soundLife*(3.5*drift[0]+2*v.calibration.tuneA)/1200.0+double(character)*(double(drift[0])*2.5+(upgraded?v.calibration.tuneA*2:0))/1200+(double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale)/1200);
             const double driftB=exp2OrUnity(soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200);
@@ -2150,6 +2152,20 @@ void SpaceInfinityProcessor::getStateInformation(juce::MemoryBlock& m){if(compar
     {const juce::ScopedLock lock(impulseSourceLock);if(impulseBytes.getSize())xml->setAttribute("impulseWav",impulseBytes.toBase64Encoding());}juce::MemoryBlock suite;spaceStack->save(suite);if(suite.getSize())xml->setAttribute("spaceStackRack",suite.toBase64Encoding());copyXmlToBinary(*xml,m);}
 void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto xml=getXmlFromBinary(data,size);if(!xml||!xml->hasTagName(state.state.getType()))return;
     juce::MemoryBlock suite;const auto suiteText=xml->getStringAttribute("spaceStackRack");if(suiteText.length()<720*1024*1024&&suiteText.upToFirstOccurrenceOf(".",false,false).getLargeIntValue()<=512*1024*1024)suite.fromBase64Encoding(suiteText);xml->removeAttribute("spaceStackRack");
+    if(!xml->getChildByAttribute("id","samplePan")){
+        const auto* source=xml->getChildByAttribute("id","source");
+        const auto* fidelity=xml->getChildByAttribute("id","sampleFidelity");
+        const auto* oldPan=xml->getChildByAttribute("id","osc1Pan");
+        const bool wasSample=source&&source->getDoubleAttribute("value")>.5&&fidelity&&fidelity->getDoubleAttribute("value")>.5;
+        auto* value=xml->createNewChildElement("PARAM");
+        value->setAttribute("id","samplePan");
+        value->setAttribute("value",wasSample&&oldPan?oldPan->getDoubleAttribute("value"):0.);
+        if(wasSample)
+            for(int route=0;route<10;++route)for(int slot=0;slot<16;++slot){
+                const auto destination=flexibleTargetId(route,slot);
+                if(xml->getStringAttribute(destination)=="osc1Pan")xml->setAttribute(destination,"samplePan");
+            }
+    }
     for(const auto* id:{"echoShapeMode","echoLengthL","echoLengthR","echoLengthSyncL","echoLengthSyncR","echoLengthLink","echoSoftness","sampleSemitone","grainSemitone","noiseAttackType","noisePitch","lfoBendRange0","lfoBendRange1","lfoBendRange2"})if(!xml->getChildByAttribute("id",id)){auto* a=state.getParameter(id);auto* value=xml->createNewChildElement("PARAM");value->setAttribute("id",id);value->setAttribute("value",a->convertFrom0to1(a->getDefaultValue()));}
     expressionRevision.store(xml->getIntAttribute("expressionRevision",0)>0);
     circuitVoicing.store(xml->getIntAttribute("circuitVoicingRevision",0)>0);

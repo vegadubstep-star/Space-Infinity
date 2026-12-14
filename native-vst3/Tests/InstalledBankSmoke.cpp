@@ -44,14 +44,18 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
  {
   PresetPanel panel(*p,[]{});
   juce::Component* button=nullptr;
+  juce::Component* deletePreset=nullptr;
   juce::ComboBox* filter=nullptr;
   juce::ListBox* list=nullptr;
   for(auto* child:panel.getChildren()){
    if(child->getName()=="Load Bank")button=child;
+   if(child->getName()=="Delete selected preset")deletePreset=child;
    if(child->getName()=="Preset bank filter")filter=dynamic_cast<juce::ComboBox*>(child);
    if(auto* candidate=dynamic_cast<juce::ListBox*>(child))list=candidate;
   }
   need(button&&button->isVisible()&&panel.getLocalBounds().contains(button->getBounds())&&filter&&list,"Load Bank is missing from the normal preset browser");
+  need(deletePreset&&deletePreset->isVisible()&&panel.getLocalBounds().contains(deletePreset->getBounds()),"Delete is missing from normal preset browsing");
+  need(!bank.canRemove(bank.indexForKey(bank.keyForFactory(0))),"Init must remain available");
   const auto title=padCatalogue["name"].toString();
   int item=-1;
   for(int i=0;i<filter->getNumItems();++i)if(filter->getItemText(i)==title)item=i;
@@ -76,7 +80,11 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   const int renamed=upgraded.indexForKey(key);
   need(renamed>=0&&upgraded.entries()[size_t(renamed)].name=="My edited pad","Factory startup erased a personal pad edit");
   need(upgraded.importBank(pads,count,&id).wasOk()&&count==0&&id==PresetLibrary::padBankId,"An already loaded ZIP must reopen without duplicates");
-  need(upgraded.remove(renamed).wasOk()&&upgraded.restoreFactory().wasOk()&&updated->ensureBundledPresets(true).wasOk()
+  need(upgraded.remove(renamed).wasOk()&&upgraded.reload().wasOk()&&upgraded.indexForKey(key)<0,
+       "Deleted factory preset returned after reopening the library");
+  need(updated->ensureBundledPresets(true).wasOk()&&upgraded.indexForKey(key)<0,
+       "A factory bundle reinstall brought back the deleted sound");
+  need(upgraded.restoreFactory().wasOk()&&updated->ensureBundledPresets(true).wasOk()
        &&upgraded.indexForKey(key)>=0&&upgraded.entries().size()==92,"Factory restore does not recover a removed pad");
  }
 
@@ -135,6 +143,23 @@ int runInstalledBankSmoke(const juce::File& catalogue){try{
   need(juce::SHA256(factoryFile).toHexString()==sealed,"Export modified the installed factory patch");
   need(p->loadBankPreset(bank.indexForKey(padKey)).wasOk()&&p->exportPolishedPreset().wasOk()
       &&destination.getChildFile(padKey+".sipreset").existsAsFile(),"A separate preset did not receive a separate export");
+  {
+   juce::XmlElement rack("SpaceStack");rack.setAttribute("schema",3);
+   rack.setAttribute("quality",0);rack.setAttribute("qualityLock",0);
+   auto* chain=rack.createNewChildElement("Chain");
+   for(int type:{9,10}){
+    auto* slot=chain->createNewChildElement("Slot");
+    slot->setAttribute("id",type==9?0:1);slot->setAttribute("type",type);
+   }
+   juce::MemoryBlock xml,compressed,roundTrip;
+   juce::AudioProcessor::copyXmlToBinary(rack,xml);
+   juce::MemoryOutputStream stream(compressed,false);
+   {juce::GZIPCompressorOutputStream gzip(stream,6);gzip.write(xml.getData(),xml.getSize());}
+   need(p->suiteFx().restore(compressed),"An older rack with sparse delay and reverb settings did not restore");
+   p->suiteFx().save(roundTrip);
+   need(p->suiteFx().restore(roundTrip)&&p->suiteFx().order().size()==2,
+        "Saving a rack with older time-effect settings broke its round trip");
+  }
   need(output.replaceWithText("unrelated"),"Cannot make the collision fixture");
   need(p->loadBankPreset(index).wasOk()&&p->exportPolishedPreset().failed()
       &&output.loadFileAsString()=="unrelated","An unrelated file was overwritten");

@@ -69,14 +69,163 @@ juce::Result SpaceInfinityProcessor::importWavetable(const juce::File& file,int 
         if(resampler&&double(peak)<=double(sourcePeak)*1.e-6)table.fill(0); // Do not amplify FFT residue from a rejected frame.
         else if(peak>0)for(auto& v:table)v/=peak;
     }
+    installOscillatorATable(next);
+    return juce::Result::ok();
+}
+
+void SpaceInfinityProcessor::installOscillatorATable(const infinity::Wavetable& next){
     auto quality=infinity::CustomTableQuality::build(next);
     auto display=std::make_shared<const infinity::Wavetable>(next);
-    {const juce::ScopedLock snapshotLock(mediaSnapshotLock);
-        const juce::SpinLock::ScopedLockType lock(sampleLock);wavetable=next;publishRenderTable(display,quality);++tableRevision;
-        display=std::atomic_exchange(&displayWavetable,std::move(display));}
-    auto* wave=state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));
-    state.getParameter("cleanVCO")->setValueNotifyingHost(1); // New imports use the existing quality path.
-    state.getParameter("source")->setValueNotifyingHost(0);return juce::Result::ok();
+    {
+        const juce::ScopedLock snapshotLock(mediaSnapshotLock);
+        const juce::SpinLock::ScopedLockType lock(sampleLock);
+        wavetable=next;
+        publishRenderTable(display,quality);
+        ++tableRevision;
+        display=std::atomic_exchange(&displayWavetable,std::move(display));
+    }
+    auto* wave=state.getParameter("wave");
+    wave->setValueNotifyingHost(wave->convertTo0to1(30));
+    state.getParameter("cleanVCO")->setValueNotifyingHost(1);
+    state.getParameter("source")->setValueNotifyingHost(0);
+}
+
+namespace {
+double capturePeriod(const std::vector<float>& data,double rate){
+    // Compare several pitch periods in a short, energetic part of the source.
+    const int stride=std::max(1,int(rate/12000.));
+    const int count=int(data.size())/stride;
+    const int minLag=std::max(3,int(rate/stride/2200.));
+    const int maxLag=std::min(count/3,int(rate/stride/32.));
+    if(maxLag<=minLag+2)return 0;
+    const int window=std::min(1536,count-maxLag-1);
+    int anchor=0;
+    double energy=0;
+    for(int split=0;split<=6;++split){
+        const int start=(count-maxLag-1-window)*split/6;
+        double power=0;
+        for(int i=0;i<window;++i){
+            const auto x=data[size_t((start+i)*stride)];
+            power+=double(x)*x;
+        }
+        if(power>energy){energy=power;anchor=start;}
+    }
+    if(energy<1.e-7)return 0;
+    std::vector<double> score(size_t(maxLag+1),0.);
+    for(int lag=minLag;lag<=maxLag;++lag){
+        double dot=0,other=0;
+        for(int i=0;i<window;++i){
+            const double x=data[size_t((anchor+i)*stride)];
+            const double y=data[size_t((anchor+i+lag)*stride)];
+            dot+=x*y;other+=y*y;
+        }
+        score[size_t(lag)]=dot/std::sqrt(std::max(1.e-20,energy*other));
+    }
+    const double best=*std::max_element(score.begin()+minLag,score.end());
+    const double threshold=std::max(.83,best*.97);
+    for(int lag=minLag+1;lag<maxLag;++lag){
+        const auto left=score[size_t(lag-1)],peak=score[size_t(lag)],right=score[size_t(lag+1)];
+        if(peak>=threshold&&peak>=left&&peak>=right){
+            const double curvature=2*(2*peak-left-right);
+            const double offset=curvature>1.e-9?std::clamp((right-left)/curvature,-.5,.5):0;
+            return (lag+offset)*stride;
+        }
+    }
+    return 0;
+}
+}
+
+juce::Result SpaceInfinityProcessor::captureWavetableFromSample(const juce::File& file){
+    Sample captured;
+    if(file==juce::File{}){
+        const juce::SpinLock::ScopedLockType lock(sampleLock);
+        const auto selected=int(state.getRawParameterValue("source")->load());
+        captured=sampleForSource(selected==0?3:selected);
+    }else{
+        juce::WavAudioFormat format;
+        std::unique_ptr<juce::AudioFormatReader> reader(format.createReaderFor(file.createInputStream().release(),true));
+        if(!reader||reader->numChannels<1||reader->numChannels>2||reader->sampleRate<8000||reader->sampleRate>192000)
+            return juce::Result::fail("Choose a mono or stereo WAV at 8 to 192 kHz.");
+        captured.sampleRate=reader->sampleRate;
+        const int length=int(std::min<juce::int64>(reader->lengthInSamples,juce::int64(captured.sampleRate*4)));
+        captured.audio->setSize(int(reader->numChannels),length);
+        if(length<16||!reader->read(captured.audio.get(),0,length,0,true,reader->numChannels>1))
+            return juce::Result::fail("The sample is too short or could not be decoded.");
+    }
+    const double rate=captured.sampleRate;
+    if(rate<8000||rate>192000||captured.audio->getNumChannels()<1)
+        return juce::Result::fail("Load a sample in Oscillator A or choose a WAV.");
+    const int length=std::min(captured.audio->getNumSamples(),int(rate*4));
+    if(length<16)return juce::Result::fail("The sample is too short to capture.");
+    const auto* left=captured.audio->getReadPointer(0);
+    const auto* right=captured.audio->getReadPointer(captured.audio->getNumChannels()>1?1:0);
+    std::vector<float> mono(size_t(length),0.f);
+    double sum=0,peak=0,leftPower=0,rightPower=0,monoPower=0;
+    for(int i=0;i<length;++i){
+        if(!std::isfinite(left[i])||!std::isfinite(right[i]))
+            return juce::Result::fail("The sample contains invalid audio.");
+        const float value=.5f*(left[i]+right[i]);
+        mono[size_t(i)]=value;
+        leftPower+=double(left[i])*left[i];rightPower+=double(right[i])*right[i];monoPower+=double(value)*value;
+    }
+    if(monoPower<.001*std::max(leftPower,rightPower))
+        std::copy_n(leftPower>=rightPower?left:right,length,mono.begin());
+    for(float v:mono)sum+=v;
+    const float mean=float(sum/length);
+    for(auto& v:mono){v-=mean;peak=std::max(peak,double(std::abs(v)));}
+    if(peak<.0001)return juce::Result::fail("The sample has no usable waveform.");
+
+    constexpr int points=infinity::Wavetable::points;
+    const double detected=capturePeriod(mono,rate);
+    const double period=detected>0?detected:(length<rate*.045?double(length-1):std::min(rate*.012,double(length-1)));
+    const int margin=int(std::ceil(period));
+    const int available=std::max(0,length-margin-1);
+    infinity::Wavetable next;
+    next.count=std::clamp(int(available/period)+1,1,24);
+    int frames=0;
+    for(int n=0;n<next.count;++n){
+        const double start=double(available)*n/std::max(1,next.count-1);
+        auto& frame=next.frames[size_t(frames)];
+        float average=0,max=0;
+        const auto sampleAt=[&](double pos){
+            const int i=std::clamp(int(pos),0,length-2);
+            return mono[size_t(i)]+float(pos-i)*(mono[size_t(i+1)]-mono[size_t(i)]);
+        };
+        const float seam=sampleAt(start+period)-sampleAt(start);
+        for(int i=0;i<points;++i){
+            const double phase=double(i)/points;
+            float v=sampleAt(start+phase*period)-float((phase-.5)*seam);
+            if(detected==0&&length>=rate*.045)
+                v*=float(std::min({1.,phase*12,(1-phase)*12}));
+            frame[size_t(i)]=v;
+            average+=v/points;
+        }
+        for(auto& v:frame){v-=average;max=std::max(max,std::abs(v));}
+        if(max<float(peak*.003))continue;
+        for(auto& v:frame)v*=.92f/max;
+        if(frames>0){
+            int bestShift=0;
+            double best=-1.e30;
+            const auto& previous=next.frames[size_t(frames-1)];
+            const auto compare=[&](int shift){
+                double similarity=0;
+                for(int i=0;i<points;i+=4)similarity+=previous[size_t(i)]*frame[size_t((i+shift+points)%points)];
+                if(similarity>best){best=similarity;bestShift=shift;}
+            };
+            for(int shift=0;shift<points;shift+=8)compare(shift);
+            const int coarse=bestShift;
+            for(int shift=coarse-7;shift<=coarse+7;++shift)compare(shift);
+            bestShift=(bestShift+points)%points;
+            std::rotate(frame.begin(),frame.begin()+bestShift,frame.end());
+        }
+        ++frames;
+    }
+    if(!frames)return juce::Result::fail("The sample has no usable waveform.");
+    next.count=frames;
+    installOscillatorATable(next);
+    state.getParameter("osc1Enabled")->setValueNotifyingHost(1);
+    state.getParameter("wavetableScan")->setValueNotifyingHost(0);
+    return juce::Result::ok();
 }
 juce::Result SpaceInfinityProcessor::exportWavetable(const juce::File& file){
     const auto snapshot=wavetableForDisplay();

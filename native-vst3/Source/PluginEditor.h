@@ -104,11 +104,11 @@ private:
     juce::ComboBox waveform, waveform2, source, layerSource, motionShape, motionBars;
     ModSlider motionDepth, noiseLevel, analogueCharacter;
     juce::Label analogueLabel,preDriveLabel,portamentoLabel;
-    ModSlider preDrive,portamento,sampleGainKnob;
-    juce::Label sampleGainLabel;
+    ModSlider preDrive,portamento,sampleGainKnob,samplePanKnob;
+    juce::Label sampleGainLabel,samplePanLabel;
     juce::ToggleButton sampleOsc{"+ OSC B"};
     juce::TextButton sampleGrains{"GRAINS"};
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> sampleGainBinding;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> sampleGainBinding,samplePanBinding;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> sampleOscBinding;
     juce::ComboBox analogueOn;
     juce::TextButton analogueLabButton{"LAB"},pitchSettings{"PITCH"};

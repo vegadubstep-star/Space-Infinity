@@ -135,6 +135,7 @@ public:
     juce::Result hybridisePresets(int parentA,int parentB,float blend);
     const juce::MidiBuffer& generatedNotes() const noexcept {return receivedMidi;}
     juce::Result importWavetable(const juce::File&,int frameSize);
+    juce::Result captureWavetableFromSample(const juce::File& wav={});
     juce::Result exportWavetable(const juce::File&);
     std::array<float,infinity::Wavetable::points> tableFrame(int index);
     int tableFrameCount();
@@ -242,6 +243,7 @@ private:
                             std::shared_ptr<const infinity::CustomTableQuality>&);
     uint64_t tableRevision=0;
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
+    void installOscillatorATable(const infinity::Wavetable&);
     std::atomic<bool> studioSignalFlow{true};
     std::atomic<bool> refinedSound{true};
     std::atomic<bool> circuitVoicing{true};
@@ -369,7 +371,7 @@ private:
     juce::SmoothedValue<float> globalDetuneSmoothing;
     bool detunePrimed=false;
     std::array<juce::SmoothedValue<float>,10> analogueDetails;
-    std::array<juce::SmoothedValue<float>,4> sourcePans;AnalogueDrift boardDrift;
+    std::array<juce::SmoothedValue<float>,5> sourcePans;AnalogueDrift boardDrift;
     std::atomic<bool> resetVoicesRequested{false};
     std::array<std::atomic<float>,16> arpNoteGates{};
     void retireVoice(Voice&);
