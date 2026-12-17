@@ -85,8 +85,8 @@ class ExtendedPanel final : public juce::Component,private juce::Timer {
 public:
     explicit ExtendedPanel(SpaceInfinityProcessor& p):processor(p),table(p),envelope(p),ampEnvelope(p,true){
         setSize(730,465);addAndMakeVisible(tabs);
-        const int visiblePages[]{0,3,7,8};const char* names[]{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH"};
-        for(int i=0;i<4;++i)tabs.addTab(names[i],juce::Colour(0xff2a2d31),&pages[size_t(visiblePages[i])],false);
+        const int visiblePages[]{0,3,7,8,1};const char* names[]{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH","SIGNATURE"};
+        for(int i=0;i<5;++i)tabs.addTab(names[i],juce::Colour(0xff2a2d31),&pages[size_t(visiblePages[i])],false);
         knob(0,"ampVelocity","VELOCITY TO VOLUME",30,55,300,"%");label(0,"VELOCITY TO FILTER is beside the MAIN filter response. Formant and Morph filters show their shape control there instead.",{370,55,300,115});
         label(0,"Amp/filter envelopes and contours are on MAIN. Portamento is beside the main-page voicing selector.\nConvolver controls and impulse import are in the FX rack.",{25,210,680,90});
         label(0,"OUTPUT SAFETY",{25,320,145,26});choice(0,"outputSafety",{"Soft saturation","Clean headroom"},175,320,255);
@@ -103,6 +103,13 @@ public:
         action(3,"USE ON OSC A",{15,350,155,28},[this]{auto* wave=processor.state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));processor.state.getParameter("source")->setValueNotifyingHost(0);});
         label(3,"Draw, then release to apply. Up to 64 frames, 512 points each.\nChoose Custom Wavetable on either oscillator. Saves with project.",{185,345,520,50});updateFrames();
         const auto set=[this](const char* id,float value){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};
+        action(1,"ORIGINAL",{15,16,210,30},[set]{set("signatureVoicing",0);});
+        action(1,"BALANCED",{260,16,210,30},[set]{set("engineMode",0);set("signatureVoicing",.65f);});
+        action(1,"FULL",{505,16,210,30},[set]{set("engineMode",0);set("signatureVoicing",1);});
+        knob(1,"signatureVoicing","SIGNATURE SOUND",15,84,220,"%").setTooltip("A/B the original synth tone at 0%. Balanced is 65%. Active only on synthesised voices in Analogue mode.");
+        label(1,"Warm harmonic colour, clearer bass centre and gentle resonance body.",{260,77,445,48});
+        label(1,"Subtle calibrated drift and expressive envelope contours. No extra oscillators or effects.",{260,136,445,65});
+        label(1,"Switch to Analogue mode to hear Signature. Digital mode and imported samples retain their original sound.",{15,240,690,52});
         const auto sweep=[set](float amount,float time){set("pitchEnvAmount",amount);set("pitchEnvAttack",0);set("pitchEnvDecay",time);set("pitchEnvVelocity",0);};
         action(8,"OFF",{20,15,100,28},[sweep]{sweep(0,.09f);});
         action(8,"PUNCH",{135,15,120,28},[sweep]{sweep(3,.065f);});
@@ -136,6 +143,6 @@ public:
         knob(7,"labVoiceStereo","VOICE STEREO",542,297,168,"%").onDragStart=activate;
         addAndMakeVisible(status);status.setBounds(15,433,700,27);status.setColour(juce::Label::textColourId,juce::Colour(0xffd8c8a7));startTimerHz(15);timerCallback();
     }
-    void selectTab(int index){const int pages[]{0,3,7,8};for(int i=0;i<4;++i)if(pages[i]==index){tabs.setCurrentTabIndex(i);return;}tabs.setCurrentTabIndex(0);}
+    void selectTab(int index){const int pages[]{0,3,7,8,1};for(int i=0;i<5;++i)if(pages[i]==index){tabs.setCurrentTabIndex(i);return;}tabs.setCurrentTabIndex(0);}
     void resized() override {tabs.setBounds(0,0,730,425);}
 };
