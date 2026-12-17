@@ -921,15 +921,21 @@ void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::Midi
     if(arp.enabled)if(auto* head=getPlayHead())if(auto position=head->getPosition()){if(auto ppq=position->getPpqPosition()){arpClock.known=true;arpClock.ppq=*ppq;arpClock.playing=position->getIsPlaying();}if(auto bpm=position->getBpm())arpClock.bpm=*bpm;}
     tranceArp.process(midi,arpeggiatedMidi,b.getNumSamples(),sr/processingOversampling,arp,arpClock);
     const auto& renderingMidi=arpeggiatedMidi;
+    auto renderEvent=renderingMidi.begin();
+    const auto renderEnd=renderingMidi.end();
     spaceStack->beginBlock(getPlayHead());
     // Process bounded chunks if a host supplies more samples than it announced.
     for(int offset=0;offset<b.getNumSamples();){
         const bool assigned=flexibleAssigned.load(std::memory_order_relaxed);
         const int count=std::min(assigned?juce::jmin(64,maximumHostBlock):maximumHostBlock,b.getNumSamples()-offset);
-        suiteForChunk=suiteProcessing()&&!sampleOriginal.load(std::memory_order_relaxed);sidechainHigh.clear();suiteSidechain.clear();
+        suiteForChunk=suiteProcessing()&&!sampleOriginal.load(std::memory_order_relaxed);
+        // Modulated patches can split a large host block into 64-sample chunks.
+        // Only clear the prefix read by this chunk, not the maximum-size buffers.
+        sidechainHigh.clear(0,count*processingOversampling);
+        if(suiteForChunk)suiteSidechain.clear(0,count);
         if(getBusCount(true)>0&&getBus(true,0)->isEnabled()){
             const auto input=getBusBuffer(b,true,0);
-            for(int ch=0;ch<2;++ch)if(input.getNumChannels()>0)suiteSidechain.copyFrom(ch,0,input,juce::jmin(ch,input.getNumChannels()-1),offset,count);
+            if(suiteForChunk)for(int ch=0;ch<2;++ch)if(input.getNumChannels()>0)suiteSidechain.copyFrom(ch,0,input,juce::jmin(ch,input.getNumChannels()-1),offset,count);
             for(int i=0;i<count;++i){float v=0;for(int ch=0;ch<input.getNumChannels();++ch)v+=input.getSample(ch,offset+i)/float(input.getNumChannels());
                 for(int phase=0;phase<processingOversampling;++phase)sidechainHigh.setSample(0,i*processingOversampling+phase,v);}
         }
@@ -938,10 +944,19 @@ void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::Midi
         float* channels[]{up.getChannelPointer(0),up.getChannelPointer(1)};
         juce::AudioBuffer<float> high(channels,2,int(up.getNumSamples()));
         highRateMidi.clear();
-        for(const auto event:renderingMidi)if(event.samplePosition>=offset&&event.samplePosition<offset+count)
-            highRateMidi.addEvent(event.getMessage(),(event.samplePosition-offset)*processingOversampling);
+        if(suiteForChunk)suiteMidi.clear();
+        // The input is ordered by sample position. Consume each event once,
+        // including when flexible modulation splits a block into many chunks.
+        while(renderEvent!=renderEnd&&(*renderEvent).samplePosition<offset+count){
+            const auto event=*renderEvent;
+            ++renderEvent;
+            if(event.samplePosition<offset)continue;
+            const auto message=event.getMessage();
+            highRateMidi.addEvent(message,(event.samplePosition-offset)*processingOversampling);
+            if(suiteForChunk)suiteMidi.addEvent(message,event.samplePosition-offset);
+        }
         hostChunkSeconds=double(offset)*processingOversampling/sr;renderBlock(high,highRateMidi);oversampling.processSamplesDown(output);
-        if(suiteForChunk&&!sampleOriginal.load(std::memory_order_relaxed)){float* hostChannels[]{output.getChannelPointer(0),output.getChannelPointer(1)};juce::AudioBuffer<float> hostAudio(hostChannels,2,count);suiteMidi.clear();for(const auto event:renderingMidi)if(event.samplePosition>=offset&&event.samplePosition<offset+count)suiteMidi.addEvent(event.getMessage(),event.samplePosition-offset);spaceStack->process(hostAudio,suiteSidechain,suiteMidi,offset);const float target=suiteMasterTarget;hostAudio.applyGainRamp(0,count,previousOutputGain,target);previousOutputGain=target;const float peak=hostAudio.getMagnitude(0,count);auto old=outputPeak.load();while(peak>old&&!outputPeak.compare_exchange_weak(old,peak)){} }
+        if(suiteForChunk&&!sampleOriginal.load(std::memory_order_relaxed)){float* hostChannels[]{output.getChannelPointer(0),output.getChannelPointer(1)};juce::AudioBuffer<float> hostAudio(hostChannels,2,count);spaceStack->process(hostAudio,suiteSidechain,suiteMidi,offset);const float target=suiteMasterTarget;hostAudio.applyGainRamp(0,count,previousOutputGain,target);previousOutputGain=target;const float peak=hostAudio.getMagnitude(0,count);auto old=outputPeak.load();while(peak>old&&!outputPeak.compare_exchange_weak(old,peak)){} }
         if(suiteForChunk&&param("outputSafety")<.5f)for(size_t ch=0;ch<output.getNumChannels();++ch)for(size_t n=0;n<output.getNumSamples();++n)output.setSample(int(ch),int(n),std::tanh(output.getSample(int(ch),int(n))));
         outputSafetyLimiter.process(output,param("outputSafety")>.5f);
         std::array<float,2> channelPeaks{};
