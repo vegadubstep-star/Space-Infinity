@@ -116,7 +116,8 @@ struct Face:Component,Timer,SettableTooltipClient{
  studioLayout();
  if(k==13){place(2,25,40,130,55,"Colour");place(3,166,12,117,140,"Amount");graph={302,18,281,134};}
  setScopeCapture(true);startTimerHz(k==6||k==7?50:24);}
- ~Face() override{stopTimer();setScopeCapture(false);}
+ // A single destructor releases both the active plot gesture and scope subscriber.
+ ~Face() override{stopTimer();finishGesture();setScopeCapture(false);}
  void setScopeCapture(bool requested){
   const bool capture=requested&&Module::hasScope(k);
   if(capture==capturingScope)return;

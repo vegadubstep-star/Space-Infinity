@@ -43,6 +43,14 @@ try {
                 (Get-FileHash -LiteralPath (Join-Path $installed $relative)).Hash) { throw "Missing or changed installed recording credit: $notice" }
         }
     }
+    if ([version]$version -ge [version]'0.9.23') {
+        $relative = 'Contents/Resources/Space-Infinity-Factory-Batch.zip'
+        $installedBank = Join-Path $installed $relative
+        $archiveBank = Join-Path $bundle $relative
+        if (-not (Test-Path -LiteralPath $installedBank) -or -not (Test-Path -LiteralPath $archiveBank)) { throw 'Premium factory bank is missing from installer or portable VST3.' }
+        if ((Get-FileHash -LiteralPath $installedBank).Hash -ne (Get-FileHash -LiteralPath $archiveBank).Hash) { throw 'Installed and archived premium factory banks differ.' }
+        Write-Host 'Premium factory bank matches the portable VST3.'
+    }
     $oldFactory = Join-Path $installed 'Contents/Resources/Space-Infinity-Factory-Library.zip'
     if (Test-Path -LiteralPath $oldFactory) { throw 'The installer retained the old factory sidecar.' }
     [IO.File]::WriteAllText($oldFactory, 'Previous factory library marker')

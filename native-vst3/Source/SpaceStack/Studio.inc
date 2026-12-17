@@ -127,4 +127,3 @@ void finishGesture(){
  if(second>=0)param(second)->endChangeGesture();
  drag=second=last=-1;plotGesture=false;
 }
-~Face()override{stopTimer();finishGesture();}
