@@ -132,7 +132,31 @@ inline void checkLiveUnison(SpaceInfinityProcessor& processor) {
                  <<", 16-tap p95 "<<callbackTimes[(callbackTimes.size()*95-1)/100]<<" ms\n";
     }
 }
+inline void checkPreparedLfo(){
+    for(int points:{2,5,33})for(int direction:{0,1,2})
+    for(float smooth:{0.f,12.f,90.f})for(double sr:{44100.,48000.,192000.}){
+        studio::EditableCurve curve;
+        curve.count=points;
+        for(int i=0;i<points;++i){
+            curve.x[size_t(i)]=float(i)/float(points-1);
+            curve.y[size_t(i)]=float((i*7)%11)/10.f;
+            curve.bend[size_t(i)]=float(i%5-2)/2.f;
+        }
+        studio::LfoTiming timing{.17f,.003f,.025f,smooth,direction};
+        studio::PreparedLfo prepared;prepared.prepare(curve,timing,sr);
+        float oldMemory=0,newMemory=0;
+        for(int i=0;i<8192;++i){
+            const double phase=std::fmod(double(i)*.00173,direction==2?2.:1.);
+            const auto old=timing.output(curve,phase,i/sr,sr,oldMemory);
+            const auto next=prepared.output(curve,timing,phase,i/sr,newMemory);
+            if(!std::isfinite(next)||std::abs(old-next)>2.e-6f)
+                throw std::runtime_error("Prepared LFO changed the original audio-rate modulation");
+        }
+    }
+    std::cout<<"Prepared LFO parity: curve lengths, direction, bend, rise, delay, smoothing and sample rates\n";
+}
 inline int run(){try{
+ checkPreparedLfo();
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-Unison-CPU",{});
  struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
  auto p=std::make_unique<SpaceInfinityProcessor>(folder);p->loadPreset(0);
