@@ -1,5 +1,6 @@
 #pragma once
 #include <JuceHeader.h>
+#include "DelayTailActivity.h"
 #include <array>
 #include <cmath>
 #include <vector>
@@ -30,6 +31,7 @@ public:
         attack=std::exp(-1.0f/(float(sr)*juce::jmax(.0001f,s.attack*.001f)));
         release=std::exp(-1.0f/(float(sr)*juce::jmax(.001f,s.release*.001f)));
         makeup.setTargetValue(juce::Decibels::decibelsToGain(s.gain+s.output));
+        for(size_t i=0;i<linearBandGain.size();++i)linearBandGain[i]=juce::Decibels::decibelsToGain(s.bandGain[i]);
         input={};reduction={};
     }
     std::array<float,2> process(float left,float right){
@@ -47,7 +49,7 @@ public:
             wet={left*gain,right*gain};
         }else {dry={};for(size_t i=0;i<3;++i){
             const float gain=detector(i,juce::jmax(std::abs(bands[i][0]),std::abs(bands[i][1])),s.threshold+s.offset[i])
-                *juce::Decibels::decibelsToGain(s.bandGain[i]);
+                *linearBandGain[i];
             for(size_t ch=0;ch<2;++ch){wet[ch]+=bands[i][ch]*gain;dry[ch]+=bands[i][ch];}
         }}
         const float gain=makeup.getNextValue();
@@ -69,7 +71,7 @@ private:
         return juce::Decibels::decibelsToGain(gainDb[i]);
     }
     Settings s;double sr=48000;float attack=0,release=0;bool configured=false;
-    std::array<float,3> envelope{},gainDb{};
+    std::array<float,3> envelope{},gainDb{},linearBandGain{1,1,1};
     juce::dsp::LinkwitzRileyFilter<float> lo,hi,align;
     juce::SmoothedValue<float> low,high,makeup;
 };
@@ -79,7 +81,8 @@ public:
     struct Settings {int mode=1;bool hq=true;float left=.375f,right=.375f,feedback=.35f,frequency=5700,bandwidth=.8f,output=0;};
     void prepare(double rate){
         sr=rate;configured=false;const int n=int(rate*4)+8;
-        for(auto& b:buffer)b.assign(size_t(n),0);position=0;hp={};lp={};
+        for(auto& b:buffer)b.assign(size_t(n),0);position=0;hp={};lp={};tail.prepare(size_t(n));
+        cachedFrequency=cachedBandwidth=-1.f;
         left.reset(rate,.05);right.reset(rate,.05);feedback.reset(rate,.03);output.reset(rate,.025);
         frequency.reset(rate,.03);bandwidth.reset(rate,.03);
         left.setCurrentAndTargetValue(float(rate*.375));right.setCurrentAndTargetValue(float(rate*.375));
@@ -94,27 +97,42 @@ public:
         frequency.setTargetValue(juce::jlimit(20.0f,float(sr*.4),s.frequency));bandwidth.setTargetValue(juce::jlimit(0.0f,1.0f,s.bandwidth));
     }
     std::array<float,2> process(float l,float r){
-        const float freq=frequency.getNextValue(),span=std::exp2(.15f+bandwidth.getNextValue()*6);
-        const float hc=float(1-std::exp(-juce::MathConstants<double>::twoPi*juce::jlimit(10.0f,float(sr*.4),freq/span)/sr));
-        const float lc=float(1-std::exp(-juce::MathConstants<double>::twoPi*juce::jlimit(20.0f,float(sr*.45),freq*span)/sr));
-        std::array<float,2> wet{read(0,left.getNextValue()),read(1,right.getNextValue())};
-        for(size_t ch=0;ch<2;++ch){hp[ch]+=hc*(wet[ch]-hp[ch]);lp[ch]+=lc*(wet[ch]-hp[ch]-lp[ch]);wet[ch]=lp[ch];}
-        const float fb=feedback.getNextValue();
+        const float freq=frequency.getNextValue(),bw=bandwidth.getNextValue();
+        const float timeL=left.getNextValue(),timeR=right.getNextValue(),fb=feedback.getNextValue();
+        const float gain=output.getNextValue();
+        // A full ring of quiet writes plus quiet filter memories proves there
+        // is no significant repeat waiting to emerge. Advance all smoothers
+        // and the ring clock even when the actual delay work sleeps.
+        if(tail.ringQuiet()&&tail.quiet(l)&&tail.quiet(r)&&
+           tail.quiet(hp[0])&&tail.quiet(hp[1])&&tail.quiet(lp[0])&&tail.quiet(lp[1])){
+            hp={};lp={};buffer[0][position]=buffer[1][position]=0;
+            if(++position==buffer[0].size())position=0;
+            return {};
+        }
+        if(freq!=cachedFrequency||bw!=cachedBandwidth){
+            cachedFrequency=freq;cachedBandwidth=bw;
+            const float span=std::exp2(.15f+bw*6);
+            cachedHC=float(1-std::exp(-juce::MathConstants<double>::twoPi*juce::jlimit(10.0f,float(sr*.4),freq/span)/sr));
+            cachedLC=float(1-std::exp(-juce::MathConstants<double>::twoPi*juce::jlimit(20.0f,float(sr*.45),freq*span)/sr));
+        }
+        std::array<float,2> wet{read(0,timeL),read(1,timeR)};
+        for(size_t ch=0;ch<2;++ch){hp[ch]+=cachedHC*(wet[ch]-hp[ch]);lp[ch]+=cachedLC*(wet[ch]-hp[ch]-lp[ch]);wet[ch]=lp[ch];}
         // A stereo ping-pong pair is one feedback cycle. The first right
         // repeat has unity send, so reducing Feedback does not erase it.
         if(s.mode==2){buffer[0][position]=(l+r)*.5f+wet[1]*fb*fb;buffer[1][position]=wet[0];}
         else if(s.mode==3){buffer[0][position]=(l+r)*.5f;buffer[1][position]=wet[0]+wet[1]*fb;}
         else{buffer[0][position]=l+wet[0]*fb;buffer[1][position]=r+wet[1]*fb;}
-        position=(position+1)%buffer[0].size();const float gain=output.getNextValue();
+        tail.written(buffer[0][position],buffer[1][position]);
+        if(++position==buffer[0].size())position=0;
         return {wet[0]*gain,wet[1]*gain};
     }
     std::array<float,2> timeSamples()const{return {left.getCurrentValue(),right.getCurrentValue()};}
 
 private:
     float read(size_t ch,float delay)const{
-        const auto& b=buffer[ch];double at=double(position)-delay;while(at<0)at+=double(b.size());
+        const auto& b=buffer[ch];double at=double(position)-delay;if(at<0)at+=double(b.size());
         const int a=int(at);const float t=float(at-a);
-        const auto get=[&](int n){return b[size_t((n+int(b.size()))%int(b.size()))];};
+        const auto get=[&](int n){const int size=int(b.size());if(n<0)n+=size;else if(n>=size)n-=size;return b[size_t(n)];};
         if(!s.hq)return get(a)+(get(a+1)-get(a))*t;
         const float p0=get(a-1),p1=get(a),p2=get(a+1),p3=get(a+2);
         return p1+.5f*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)));
@@ -122,6 +140,8 @@ private:
     Settings s;double sr=48000;size_t position=0;bool configured=false;
     std::array<std::vector<float>,2> buffer;
     std::array<float,2> hp{},lp{};
+    infinity::DelayTailActivity tail;
+    float cachedFrequency=-1,cachedBandwidth=-1,cachedHC=0,cachedLC=0;
     juce::SmoothedValue<float> left,right,feedback,output,frequency,bandwidth;
 };
 
