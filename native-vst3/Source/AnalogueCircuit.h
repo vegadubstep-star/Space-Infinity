@@ -9,13 +9,33 @@
 // resonance loop. All state belongs to the voice; process() allocates nothing.
 class AnalogueLadder {
 public:
+    struct Coefficients {
+        double g=0,feedback=0,a=0,inputScale=1,inverseDrive=1;
+        double previousCoefficient=-1;
+        float previousResonance=-1,previousDrive=-1,previousBass=-1;
+        void update(double coefficient,float resonance,float drive,float bassRetention) noexcept {
+            if(coefficient!=previousCoefficient){
+                previousCoefficient=coefficient;
+                g=std::clamp(double(coefficient),0.0,0.9999);a=g*g*g*g;
+            }
+            if(resonance!=previousResonance||bassRetention!=previousBass){
+                previousResonance=resonance;previousBass=bassRetention;
+                feedback=4.0f*std::clamp(resonance,0.0f,0.95f);
+                inputScale=1.0f+feedback*bassRetention;
+            }
+            if(drive!=previousDrive){previousDrive=drive;inverseDrive=1.0f/std::max(0.25f,drive);}
+        }
+    };
+    const Coefficients& prepare(double coefficient,float resonance,float drive,float bassRetention=.25f) noexcept {
+        coefficients.update(coefficient,resonance,drive,bassRetention);return coefficients;
+    }
     float process(float input,double coefficient,float resonance,float drive,float bassRetention=.25f,double residualTolerance=1.e-12) noexcept {
-        const double g=std::clamp(double(coefficient),0.0,0.9999);
-        const double feedback=4.0f*std::clamp(resonance,0.0f,0.95f);
-        const double a=g*g*g*g;
+        return processPrepared(input,prepare(coefficient,resonance,drive,bassRetention),residualTolerance);
+    }
+    float processPrepared(float input,const Coefficients& c,double residualTolerance=1.e-12) noexcept {
+        const double g=c.g,feedback=c.feedback,a=c.a,inverseDrive=c.inverseDrive;
         const double history=(1.0f-g)*(state[3]+g*(state[2]+g*(state[1]+g*state[0])));
-        const double drivenInput=input*(1.0f+feedback*bassRetention);
-        const double inverseDrive=1.0f/std::max(0.25f,drive);
+        const double drivenInput=input*c.inputScale;
         double lower=-inverseDrive,upper=inverseDrive;
         double estimate=std::clamp(previousInput,lower,upper);
         for(int iteration=0;iteration<8;++iteration){
@@ -36,10 +56,11 @@ public:
         }
         return output;
     }
-    void reset() noexcept {state={};previousInput=0.0f;}
+    void reset() noexcept {state={};previousInput=0.0f;coefficients={};}
 private:
     std::array<double,4> state{};
     double previousInput=0.0;
+    Coefficients coefficients{};
 };
 
 // Acid-voiced four-stage TPT loop: a faster first pole and a third/fourth
@@ -48,13 +69,31 @@ private:
 // from disappearing when a full-scale oscillator enters the nonlinear loop.
 class AcidResonantFilter {
 public:
+    struct Coefficients {
+        std::array<double,4> poles{};
+        double previousG=-1,feedback=0,inverseDrive=1,a=0;
+        float previousResonance=-1,previousDrive=-1;
+        void update(double g,float resonance,float drive) noexcept {
+            if(g!=previousG){
+                previousG=g;const double first=2.0*g/(1+2.0*g),other=g/(1+g);
+                poles={first,other,other,other};a=1;
+                for(double pole:poles)a*=pole;
+            }
+            if(resonance!=previousResonance){previousResonance=resonance;feedback=4.2f*std::pow(std::clamp(resonance/0.95f,0.0f,1.0f),1.25f);}
+            if(drive!=previousDrive){previousDrive=drive;inverseDrive=1/(1+1.5f*std::clamp(drive,0.0f,1.0f));}
+        }
+    };
+    const Coefficients& prepare(double g,float resonance,float drive) noexcept {
+        coefficients.update(g,resonance,drive);return coefficients;
+    }
     float process(float input,double g,float resonance,float drive) noexcept {
-        if(g!=previousG){previousG=g;const double first=2.0*g/(1+2.0*g),other=g/(1+g);coefficients={first,other,other,other};}
-        if(resonance!=previousResonance){previousResonance=resonance;feedback=4.2f*std::pow(std::clamp(resonance/0.95f,0.0f,1.0f),1.25f);}
-        if(drive!=previousDrive){previousDrive=drive;inverseDrive=1/(1+1.5f*std::clamp(drive,0.0f,1.0f));}
-        const auto& c=coefficients;
-        double a=1,history=0;
-        for(size_t i=0;i<4;++i){a*=c[i];history=c[i]*history+(1-c[i])*state[i];}
+        return processPrepared(input,prepare(g,resonance,drive));
+    }
+    float processPrepared(float input,const Coefficients& prepared) noexcept {
+        const auto& c=prepared.poles;
+        const double a=prepared.a,feedback=prepared.feedback,inverseDrive=prepared.inverseDrive;
+        double history=0;
+        for(size_t i=0;i<4;++i)history=c[i]*history+(1-c[i])*state[i];
         constexpr float headroom=.18f;
         const double source=input*headroom*(1+.5f*feedback);
         double lower=-inverseDrive,upper=inverseDrive,estimate=std::clamp(previousInput,lower,upper);
@@ -71,11 +110,10 @@ public:
         return (.65f*output+.35f*third)/headroom;
     }
     void reset() noexcept {state={};previousInput=0;}
-    void invalidateCoefficients() noexcept {previousG=-1;previousResonance=previousDrive=-1;}
+    void invalidateCoefficients() noexcept {coefficients.previousG=-1;coefficients.previousResonance=coefficients.previousDrive=-1;}
 private:
     std::array<double,4> state{};double previousInput=0;
-    std::array<double,4> coefficients{};double previousG=-1,feedback=0,inverseDrive=1;
-    float previousResonance=-1,previousDrive=-1;
+    Coefficients coefficients{};
 };
 
 // Deterministic per-voice drift avoids a shared random generator on the audio thread.
