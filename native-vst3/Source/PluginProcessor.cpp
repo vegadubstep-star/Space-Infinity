@@ -1,6 +1,7 @@
 #include "NoiseTransients.h"
 #include "ActiveVoiceWork.h"
 #include "UnisonPulseFast.h"
+#include "UnisonSmoothFast.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
 #include "SampleRead.h"
@@ -1740,6 +1741,38 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         if(infinity::advancePulsePair(positions,rates.data()+tap,geometry.spread.data()+tap,
                                                       rate,detuneOffset,edgeAmount,increments,pulses)){
                             mixTap(tap,increments[0],pulses[0]);mixTap(tap+1,increments[1],pulses[1]);
+                        }else{renderTap(tap,positions[0]);renderTap(tap+1,positions[1]);}
+                    }
+#endif
+                    for(;tap<size_t(geometry.total);++tap)renderTap(tap,extras[tap-1]);
+                    rememberWarp();
+                    return;
+                }
+                // Plain sine and legacy triangle share the same phase SIMD path.
+                // Clean band-limited triangles must keep the existing table renderer.
+                if(sharedUnison&&count>1&&(shape==2||(shape==3&&!cleanVco))&&warp==0&&scan==0
+                    &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
+                    const auto mixTap=[&](size_t tap,double increment,float sample){
+                        const float level=stackLevel*geometry.weights[tap];
+                        if(level==0||(cleanVco&&std::abs(increment)>=.5))return;
+                        raw+=sample*level;
+                        if(width>0)rawSide+=sample*level*width*geometry.stereoSpread[tap];
+                    };
+                    const auto renderTap=[&](size_t tap,double& position){
+                        const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);
+                        position+=increment;
+                        if(position<0||position>=1)position-=std::floor(position);
+                        mixTap(tap,increment,infinity::plainSmoothWave(position,shape));
+                    };
+                    renderTap(0,phase);
+                    size_t tap=1;
+#if defined(__SSE2__) || defined(_M_X64)
+                    for(;tap+1<size_t(geometry.total);tap+=2){
+                        auto* positions=extras.data()+tap-1;
+                        double increments[2];float waveSamples[2];
+                        if(infinity::advanceSmoothPair(positions,rates.data()+tap,geometry.spread.data()+tap,
+                                                      rate,detuneOffset,shape,increments,waveSamples)){
+                            mixTap(tap,increments[0],waveSamples[0]);mixTap(tap+1,increments[1],waveSamples[1]);
                         }else{renderTap(tap,positions[0]);renderTap(tap+1,positions[1]);}
                     }
 #endif
