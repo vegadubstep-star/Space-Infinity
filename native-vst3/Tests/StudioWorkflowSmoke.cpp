@@ -60,8 +60,20 @@ int runStudioWorkflowSmoke(const juce::File& previews){try{
  requireStudio(ampGraph&&filterGraph&&lfoGraph&&lfoGraphTwo,"main modulation graphs missing");
  requireStudio(ampGraph->getHeight()==filterGraph->getHeight()&&ampGraph->getHeight()==lfoGraph->getHeight()&&ampGraph->getHeight()==lfoGraphTwo->getHeight(),"main envelope and LFO graphs have unequal heights");
  for(auto* graph:{ampGraph,filterGraph,lfoGraph,lfoGraphTwo})requireStudio(graph->getWidth()>=graph->getParentComponent()->getWidth()-14,"modulation graph leaves barren side margins");
- requireStudio(filter->getHeight()==ampGraph->getHeight()&&filter->getWidth()==ampGraph->getWidth(),"filter response proportions differ from the envelope graphs");
+ // The main response now shares its filter row with a dedicated context knob
+ // (velocity, vowel or morph). It is intentionally not the size of an ADSR graph.
+ auto* tone=findStudio(*editor,"Filter shape and expression");auto* responsePlot=findStudio(*filter,"Filter response editor");
+ requireStudio(tone&&responsePlot&&tone->isVisible()&&responsePlot->isVisible(),"main response/shape pair missing");
+ requireStudio(filter->getWidth()>=240&&filter->getHeight()>=90&&filter->getWidth()>filter->getHeight()*2,
+               "main filter response no longer has a usable wide plot");
+ requireStudio(tone->getWidth()>=100&&tone->getHeight()>=70&&filter->getLocalBounds().contains(responsePlot->getBounds()),
+               "filter shape or response plot is cramped/out of bounds");
  const auto depthArea=editor->getLocalArea(envelopeDepth,envelopeDepth->getLocalBounds()),responseArea=editor->getLocalArea(filter,filter->getLocalBounds());
+ const auto toneArea=editor->getLocalArea(tone,tone->getLocalBounds());
+ requireStudio(responseArea.getRight()<=toneArea.getX()&&toneArea.getX()-responseArea.getRight()<=12
+               &&std::abs(toneArea.getCentreY()-responseArea.getCentreY())<=4
+               &&toneArea.getBottom()<filterArea.getY()&&editor->getLocalBounds().contains(responseArea.getUnion(toneArea)),
+               "filter response and context shape control no longer share a non-overlapping row");
  requireStudio(depthArea.getY()>responseArea.getBottom()&&depthArea.getBottom()<filterArea.getY()&&depthArea.getX()>=responseArea.getX()&&depthArea.getCentreX()<responseArea.getRight(),"envelope depth is not grouped with filter tone controls");
  envelopeDepth->setValue(2.25,juce::sendNotificationSync);requireStudio(std::abs(value(*p,"filterEnvAmount")-2.25f)<.001f,"relocated envelope depth lost its parameter binding");
 
@@ -83,7 +95,36 @@ int runStudioWorkflowSmoke(const juce::File& previews){try{
  for(auto name:{"Fit interface to screen","Inspect selected parameter modulation","Compare original preset","Open Sampler Assist"})requireStudio(findStudio(*editor,name),"new workflow control missing");
  {p->dropModulation("INFINITY:LFO:0","cutoff");ModulationInspector inspector(*p,"cutoff");inspector.setLookAndFeel(&editor->getLookAndFeel());requireStudio(inspector.createComponentSnapshot(inspector.getLocalBounds()).isValid(),"modulation inspector render failed");capture(inspector,"Modulation-Inspector");}
  {SampleAssistPanel assist(*p);assist.setLookAndFeel(&editor->getLookAndFeel());for(int i=0;i<30;++i){juce::Thread::sleep(10);juce::Timer::callPendingTimersSynchronously();}capture(assist,"Sampler-Assist");}
- {p->suiteFx().addEffect(0);auto view=p->suiteFx().createView();view->setLookAndFeel(&editor->getLookAndFeel());view->setSize(1200,680);view->setVisible(true);const auto findControl=[&](auto&& self,juce::Component& c)->juce::Component*{if(c.getProperties()["spaceStackParameterId"].toString()=="S1_fHz")return &c;for(auto* child:c.getChildren())if(auto* match=self(self,*child))return match;return nullptr;};auto* control=findControl(findControl,*view);requireStudio(control,"embedded filter knob binding missing");auto* drop=dynamic_cast<juce::DragAndDropTarget*>(control);requireStudio(drop,"embedded knob has no drag target");juce::DragAndDropTarget::SourceDetails source{juce::var("INFINITY:LFO:1"),nullptr,{10,10}};requireStudio(drop->isInterestedInDragSource(source),"embedded knob rejects LFO drag");drop->itemDropped(source);soundStudio(*p);requireStudio(p->modulationDepthFor("INFINITY:LFO:1","SS_S1_fHz").isNotEmpty(),"embedded knob drag did not assign");auto* inspector=findStudio(*view,"Modulation inspector");requireStudio(inspector,"embedded drop did not open its inspector");capture(*inspector,"FX-Modulation-Inspector");}
+ {
+  // Follow today's actual drag-and-drop contract: assignment does not force a
+  // popup; the explicit MOD button opens the selected destination's inspector.
+  juce::TextButton* fx=nullptr;for(auto* child:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(child);b&&b->getButtonText()=="FX"){fx=b;break;}
+  requireStudio(fx&&bool(fx->onClick),"FX navigation missing");fx->onClick();p->suiteFx().reset();p->suiteFx().addEffect(0);
+  for(int tick=0;tick<4;++tick){juce::Thread::sleep(90);juce::Timer::callPendingTimersSynchronously();}
+  auto* view=findStudio(*editor,"SpaceStack native effects suite");requireStudio(view&&view->isVisible(),"embedded FX editor missing");
+  const auto findControl=[&](auto&& self,juce::Component& c)->juce::Component*{
+   if(c.getProperties()["spaceStackParameterId"].toString()=="S1_fHz"&&c.isVisible())return &c;
+   for(auto* child:c.getChildren())if(child->isVisible())if(auto* match=self(self,*child))return match;return nullptr;
+  };
+  auto* control=findControl(findControl,*view);requireStudio(control,"embedded filter knob binding missing");
+  auto* drop=dynamic_cast<juce::DragAndDropTarget*>(control);requireStudio(drop,"embedded knob has no drag target");
+  juce::DragAndDropTarget::SourceDetails source{juce::var("INFINITY:LFO:1"),editor.get(),{10,10}};
+  const float baseCut=value(*p,"SS_S1_fHz");
+  for(int slot=0;slot<16;++slot)p->assignFlexibleSource(4,slot,-1);
+  requireStudio(p->modulationDepthFor("INFINITY:LFO:1","SS_S1_fHz").isEmpty(),"FX UI fixture inherited its LFO route");
+  requireStudio(drop->isInterestedInDragSource(source),"embedded knob rejects LFO drag");drop->itemDropped(source);
+  soundStudio(*p);requireStudio(p->modulationDepthFor("INFINITY:LFO:1","SS_S1_fHz").isNotEmpty()&&value(*p,"SS_S1_fHz")==baseCut,
+                                "embedded knob drag did not assign or changed the base");
+  requireStudio(findStudio(*editor,"Modulation inspector")==nullptr,"FX drop unexpectedly opened a popup");
+  requireStudio(editor->getTopLevelComponent()->getProperties()["inspectedParameter"].toString()=="SS_S1_fHz",
+                "FX drop did not select its actual parameter for inspection");
+  auto* mod=dynamic_cast<juce::Button*>(findStudio(*editor,"Inspect selected parameter modulation"));
+  requireStudio(mod&&bool(mod->onClick),"FX MOD inspector button missing");mod->onClick();
+  auto* inspector=findStudio(*editor,"Modulation inspector");requireStudio(inspector,"explicit FX MOD action did not open its inspector");
+  auto* owner=inspector->findParentComponentOfClass<juce::CallOutBox>();
+  requireStudio(owner&&owner->getParentComponent()==editor.get()&&owner->isAlwaysOnTop(),"FX inspector is not above the rack");
+  capture(*inspector,"FX-Modulation-Inspector");
+ }
 
  editor.reset();p.reset();folder.deleteRecursively();std::cout<<"Studio workflow: pitch/loop analysis, stale-result guard, original audition, full-preset compare/save/keep, audible suite modulation/base preservation/recall and compact UI passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Studio workflow: "<<e.what()<<'\n';return 134;}}

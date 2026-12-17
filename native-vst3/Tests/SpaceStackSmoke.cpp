@@ -44,14 +44,31 @@ int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  // Exercise the current embedded delay, not the retired legacy effect UI.
  {p->suiteFx().reset();p->suiteFx().addEffect(9);
   for(int tick=0;tick<4;++tick){juce::Thread::sleep(90);juce::Timer::callPendingTimersSynchronously();}
-  const auto knob=[&](auto&& self,juce::Component& root)->juce::Slider*{
-   if(root.getProperties()["spaceStackParameterId"].toString()=="S1_fx9p2")if(auto* k=dynamic_cast<juce::Slider*>(&root);k&&k->isVisible())return k;
-   for(auto* child:root.getChildren())if(auto* k=self(self,*child))return k;return nullptr;
+  const auto control=[&](auto&& self,juce::Component& root,const char* key)->juce::Component*{
+   if(root.getProperties()["spaceStackParameterId"].toString()==key&&root.isVisible())return &root;
+   for(auto* child:root.getChildren())if(child->isVisible())if(auto* c=self(self,*child,key))return c;return nullptr;
   };
-  auto* delay=knob(knob,*editor);auto* target=dynamic_cast<juce::DragAndDropTarget*>(delay);require(delay&&target,"actual new delay time modulation control missing");
+  auto* delay=dynamic_cast<juce::Slider*>(control(control,*editor,"S1_fx9p2"));
+  auto* target=dynamic_cast<juce::DragAndDropTarget*>(delay);require(delay&&target,"actual new delay time modulation control missing");
+  auto* sync=dynamic_cast<juce::ComboBox*>(control(control,*editor,"S1_fx9p4"));require(sync,"actual new delay left sync selector missing");
   const juce::String id="SS_S1_fx9p2";const float base=p->state.getRawParameterValue(id)->load();
   const juce::DragAndDropTarget::SourceDetails lfo("INFINITY:LFO:0",editor.get(),{}),macro("INFINITY:MACRO:0",editor.get(),{});
-  for(const auto& drag:{lfo,macro}){require(target->isInterestedInDragSource(drag),"new delay must accept LFO and macro");target->itemDropped(drag);require(p->modulationDepthFor(drag.description.toString(),id).isNotEmpty(),"embedded delay lost modulation route");}
+  // Isolate this route test from modulation state carried by previous fixtures.
+  for(int slot=0;slot<16;++slot){p->assignFlexibleSource(0,slot,-1);p->assignFlexibleSource(3,slot,-1);}
+  require(p->modulationDepthFor("INFINITY:LFO:0",id).isEmpty()&&p->modulationDepthFor("INFINITY:MACRO:0",id).isEmpty(),
+          "delay fixture inherited modulation routes");
+  // The default is tempo-synced: the millisecond knob is deliberately inactive.
+  // Test the gate, then use the real selector to enable the free-time DSP path.
+  require(p->state.getRawParameterValue("SS_S1_fx9p4")->load()==5&&sync->getSelectedItemIndex()==5,
+          "new delay left sync initial state did not reach embedded control");
+  require(!delay->isEnabled()&&!target->isInterestedInDragSource(lfo)&&!target->isInterestedInDragSource(macro),
+          "synced delay must not accept an inactive millisecond modulation target");
+  sync->setSelectedItemIndex(0,juce::sendNotificationSync);
+  for(int tick=0;tick<4;++tick){juce::Thread::sleep(90);juce::Timer::callPendingTimersSynchronously();}
+  require(p->state.getRawParameterValue("SS_S1_fx9p4")->load()==0&&delay->isEnabled(),
+          "choosing Free did not enable the left delay millisecond control");
+  require(p->state.getRawParameterValue(id)->load()==base,"switching delay sync mode changed free-time base");
+  for(const auto& drag:{lfo,macro}){require(target->isInterestedInDragSource(drag),"free delay must accept LFO and macro");target->itemDropped(drag);require(p->modulationDepthFor(drag.description.toString(),id).isNotEmpty(),"embedded delay lost modulation route");}
   const auto amount=p->modulationDepthFor("INFINITY:MACRO:0",id);set(*p,amount,.1f);const auto first=p->modulationDepthFor("INFINITY:LFO:0",id);set(*p,first,.2f);
   const auto at=delay->getLocalBounds().toFloat().getCentre();const auto to=delay->getLocalPoint(nullptr,delay->localPointToGlobal(at)+juce::Point<float>(0,-35));
   const int flags=juce::ModifierKeys::leftButtonModifier|juce::ModifierKeys::altModifier;
