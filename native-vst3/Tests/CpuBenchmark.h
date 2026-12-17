@@ -23,9 +23,9 @@ inline int run(bool economy=false){
         };
         constexpr int rate=48000,warmup=64,measured=256;
         const int chord[]{48,51,55,58,60,63,67,70};
-        const char* cases[]{"idle","lead_7x2","chord_16x2","poly_lfo_chord","modern_fx_chord","release_overlap"};
+        const char* cases[]{"idle","lead_7x2","chord_16x2","poly_lfo_chord","modern_fx_chord","release_overlap","modern_fx_idle","lush_pad","reverb_release_tail","sine_pulse_chord"};
         std::cout<<"scenario,oversampling,rate,block,mean_ms,p95_ms,p99_ms,max_ms,mean_realtime_pct,deadline_misses,peak\n";
-        for(int blockSize:{128,256})for(int scenario=0;scenario<6;++scenario){
+        for(int blockSize:{64,128,256,512})for(int scenario=0;scenario<int(sizeof(cases)/sizeof(cases[0]));++scenario){
             p->loadPreset(0);
             p->suiteFx().reset();
             for(auto id:{"compEnabled","delayEnabled","chorusEnabled","reverbEnabled","convolverEnabled","eqEnabled","gateEnabled","pumpEnabled","distEnabled","flangerEnabled","phaserEnabled","analogueLabEnabled","soundLife","noiseLevel","subEnabled"})
@@ -46,8 +46,12 @@ inline int run(bool economy=false){
                 set(SpaceInfinityProcessor::lfoParameterId(lfo,"Mono"),0);
                 set(SpaceInfinityProcessor::lfoParameterId(lfo,"Smooth"),20);
             }
-            if(scenario==4&&!p->suiteFx().loadFactory(0))
+            if((scenario==4||scenario==6||scenario==7||scenario==8)&&!p->suiteFx().loadFactory(scenario==8?14:scenario==7?9:0))
                 throw std::runtime_error("Cannot load the modern rack factory chain");
+            if(scenario==7){set("attack",.16f);set("release",1.0f);}
+            if(scenario==8){set("release",.08f);}
+            if(scenario==9){set("wave",2);set("osc2Wave",1);}
+            const bool playing=scenario!=0&&scenario!=6;
             p->prepareToPlay(rate,blockSize);
             juce::AudioBuffer<float> audio(2,blockSize);
             juce::MidiBuffer midi;midi.ensureSize(4096);
@@ -56,10 +60,11 @@ inline int run(bool economy=false){
             const double deadline=1000.*blockSize/rate;
             for(int i=0;i<warmup+measured;++i){
                 midi.clear();
-                if(i==0&&scenario>0){
+                if(i==0&&playing){
                     if(scenario==1)midi.addEvent(juce::MidiMessage::noteOn(1,60,.8f),0);
                     else for(int note:chord)midi.addEvent(juce::MidiMessage::noteOn(1,note,.7f),0);
                 }
+                if(scenario==8&&i==warmup/2)for(int note:chord)midi.addEvent(juce::MidiMessage::noteOff(1,note),0);
                 if(scenario==5&&i>0&&i%24==0){
                     for(int note:chord)midi.addEvent(juce::MidiMessage::noteOff(1,note),0);
                     for(int note:chord)midi.addEvent(juce::MidiMessage::noteOn(1,note,.7f),blockSize/2);
@@ -74,7 +79,7 @@ inline int run(bool economy=false){
                     peak=std::max(peak,std::abs(value));
                 }
             }
-            if(scenario>0&&peak<1.e-5f)throw std::runtime_error("Active benchmark produced silence");
+            if(playing&&peak<1.e-5f)throw std::runtime_error("Active benchmark produced silence");
             std::sort(times.begin(),times.end());
             const double mean=std::accumulate(times.begin(),times.end(),0.0)/times.size();
             const auto percentile=[&](int p){return times[(times.size()*size_t(p)-1)/100];};
