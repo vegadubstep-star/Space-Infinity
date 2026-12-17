@@ -29,7 +29,14 @@ with zipfile.ZipFile(portable) as z:
     assert z.testzip() is None
     base='SPACE INFINITY.vst3/Contents/'
     with z.open(base+'x86_64-win/SPACE INFINITY.vst3') as mod:pe(mod.read(4096),True)
-    assert json.loads(z.read(base+'Resources/moduleinfo.json').decode('utf-8-sig'))['Version']==version
+    # The SDK's moduleinfo writer emits trailing commas (also accepted by
+    # PowerShell ConvertFrom-Json). Strip only commas outside JSON strings.
+    manifest_text=z.read(base+'Resources/moduleinfo.json').decode('utf-8-sig')
+    manifest_text=re.sub(r'("(?:\\.|[^"\\])*")|,\s*(?=[}\]])',
+                         lambda m:m.group(1) or '',manifest_text)
+    moduleinfo=json.loads(manifest_text)
+    assert moduleinfo['Name']=='SPACE INFINITY' and moduleinfo['Version']==version
+    assert moduleinfo['Classes'] and all(c['Version']==version for c in moduleinfo['Classes'])
     assert hashlib.sha256(z.read(base+'Resources/Space-Infinity-Factory-Batch.zip')).hexdigest()==sha(bank),'Factory bank differs from source'
     for credit in ('ATTRIBUTION.md','SALAMANDER-CC-BY-3.0.txt','VSCO-CC0-1.0.txt','DIGITAL_PIANO_PROVENANCE.json','FLUTE_PROVENANCE.json'):
         assert base+'Resources/Licenses/'+credit in z.namelist()

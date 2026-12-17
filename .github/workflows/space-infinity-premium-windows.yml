@@ -53,15 +53,31 @@ jobs:
           }
           exit $code
       - name: Create one complete Windows preview ZIP
+        id: package
         env:
           NATIVE_TESTS: ${{ steps.native.outcome }}
           INSTALLER_TESTS: ${{ steps.installer.outcome }}
           FACTORY_AUDIO_AUDIT: ${{ steps.factory.outcome }}
         run: python scripts/package-premium-windows.py
       - uses: actions/upload-artifact@v4
+        id: upload
         with:
           name: Space-Infinity-0.9.23-Windows-x64-Complete
           path: release/Space-Infinity-0.9.23-Windows-x64-Complete.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Preserve compiled preview files if complete ZIP or upload fails
+        if: ${{ failure() && steps.compile.outcome == 'success' && (steps.package.outcome != 'success' || steps.upload.outcome != 'success') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Space-Infinity-0.9.23-Windows-x64-Packaging-Recovery
+          path: |
+            release/SPACE_INFINITY_0.9.23_Windows_x64_Setup.exe
+            release/SPACE_INFINITY_0.9.23_Windows_x64_VST3.zip
+            release/audit/
+            native-vst3/Presets/Space-Infinity-Factory-Batch.zip
+            native-vst3/Tests/PremiumFactoryValidation.md
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
