@@ -58,7 +58,7 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     juce_add_console_app(SpaceInfinitySmoke PRODUCT_NAME "Space Infinity Smoke")
     juce_generate_juce_header(SpaceInfinitySmoke)
     target_sources(SpaceInfinitySmoke PRIVATE Tests/Smoke.cpp Tests/BassSmoke.cpp Tests/AcidSmoke.cpp Tests/CreativeSmoke.cpp Tests/UsabilitySmoke.cpp Tests/ExtendedSmoke.cpp Tests/PresetSmoke.cpp Tests/StudioSmoke.cpp Tests/TranceBankSmoke.cpp Tests/WorkflowSmoke.cpp Tests/RhythmWorkflowSmoke.cpp Tests/DualLfoSmoke.cpp Tests/OscillatorWorkflowSmoke.cpp Tests/AnalogueExpansionSmoke.cpp Tests/NoiseModeSmoke.cpp Tests/ModulationWorkflowSmoke.cpp Tests/ChorusMeltSmoke.cpp Tests/PitchTravelSmoke.cpp Tests/SoundCharacterSmoke.cpp Tests/SamplerHybridSmoke.cpp Tests/InstalledBankSmoke.cpp Tests/LowWeightSmoke.cpp Tests/EnsembleUnisonSmoke.cpp Tests/SoundUsabilitySmoke.cpp Tests/SecondPassSmoke.cpp Tests/StudioWorkflowSmoke.cpp)
-    target_compile_definitions(SpaceInfinitySmoke PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_compile_definitions(SpaceInfinitySmoke PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 SPACE_INFINITY_TEST_PRESET_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/Presets")
     target_link_libraries(SpaceInfinitySmoke PRIVATE SpaceInfinity SpaceInfinitySamples juce::juce_audio_utils juce::juce_dsp)
     juce_add_console_app(SpaceInfinitySoundAudit PRODUCT_NAME "Infinity Sound Audit")
     juce_generate_juce_header(SpaceInfinitySoundAudit)
@@ -165,4 +165,5 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     # the native DPI/logo checks while independent DSP/state checks run in pairs.
     set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI PROPERTIES RUN_SERIAL TRUE)
 endif()
+
 

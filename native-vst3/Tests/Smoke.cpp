@@ -301,7 +301,7 @@ int main(int argc,char* argv[])
     if(argc>1&&juce::String(argv[1])=="--live-edit-tests")return liveeditchecks::run(argc>2?juce::File(argv[2]):juce::File{});
     if(argc>1&&juce::String(argv[1])=="--rhythm-workflow-tests")return runRhythmWorkflowSmoke();
     if(argc>1&&juce::String(argv[1])=="--workflow-tests")return runWorkflowSmoke();
-    if(argc>1&&juce::String(argv[1])=="--ui-only")return renderHardwarePreview();
+    if(argc>1&&juce::String(argv[1])=="--ui-only"){const auto code=renderHardwarePreview();if(code)std::cerr<<"Hardware UI failed at checkpoint "<<code<<std::endl;return code;}
     if(argc>1&&juce::String(argv[1])=="--preset-tests")return runPresetSmoke();
     if(argc>1&&juce::String(argv[1])=="--extended-tests")return runExtendedSmoke();
     if(argc>1&&juce::String(argv[1])=="--groove-tests")return runTranceBankSmoke(0);

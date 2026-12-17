@@ -28,8 +28,8 @@ public:
         return false;
     }
     explicit ModulationPopupContent(std::unique_ptr<juce::Component> content):body(std::move(content)){
-        setName(body->getName());
-        const int width=juce::jmax(598,body->getWidth()),height=body->getHeight()+32;
+        setName("Modulation source dock");
+        const int width=juce::jmax(536,body->getWidth()),height=body->getHeight()+32;
         addAndMakeVisible(*body);
         for(int i=0;i<10;++i){
             auto& source=sources[size_t(i)];
@@ -991,12 +991,11 @@ SpaceInfinityEditor::~SpaceInfinityEditor(){
 }
 void SpaceInfinityEditor::openPopup(std::unique_ptr<juce::Component> content,juce::Rectangle<int> target,bool physical){
     closePopup();
-    if(ModulationPopupContent::hasDestination(*content))content=std::make_unique<ModulationPopupContent>(std::move(content));
     const auto popupName=content->getName();
+    if(ModulationPopupContent::hasDestination(*content))content=std::make_unique<ModulationPopupContent>(std::move(content));
     const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
     popupAnchor=physical?target.toFloat().transformedBy(interfaceTransform().inverted()):target.toFloat();
-    popupContent=std::make_unique<PopupSurface>(std::move(content),getWidth()-64,getHeight()-64,[safe]{if(safe)safe->closePopup();});
-    popupContent->setName(popupName);
+    popupContent=std::make_unique<PopupSurface>(std::move(content),getWidth()-64,getHeight()-64,[safe]{if(safe)safe->closePopup();},popupName);
     popup=std::make_unique<juce::CallOutBox>(*popupContent,popupAnchor.transformedBy(interfaceTransform()).toNearestInt(),this);
     popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);
     refreshModulationIndicators();
@@ -1876,7 +1875,7 @@ void SpaceInfinityEditor::resized(){
 juce::AudioProcessorEditor* SpaceInfinityProcessor::createEditor(){return new SpaceInfinityEditor(*this);}
 
 void SpaceInfinityEditor::showPage(int page){closePopup();page=juce::jlimit(0,3,page);if(page==1)processor.replacePresetEffectsWithRack();auxiliaryPage=page>=2?page-1:0;fxPage=page!=0;updatePage();}
-void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(!fxPage||auxiliaryPage!=0)showPage(1);}else if(mainTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(fxPage)showPage(0);}else if(gateTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=1)showPage(2);}else if(arpTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=2)showPage(3);}else if(eqButton.isVisible()&&eqButton.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())&&(!popupContent||popupContent->getName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}
+void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(!fxPage||auxiliaryPage!=0)showPage(1);}else if(mainTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(fxPage)showPage(0);}else if(gateTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=1)showPage(2);}else if(arpTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=2)showPage(3);}else if(eqButton.isVisible()&&eqButton.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())&&(!popupContent||popupContent->panelName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}
 
 void SpaceInfinityEditor::fitToScreen(){
     const auto& displays=juce::Desktop::getInstance().getDisplays();auto* display=displays.getDisplayForRect(getScreenBounds());if(!display)display=displays.getPrimaryDisplay();if(!display)return;

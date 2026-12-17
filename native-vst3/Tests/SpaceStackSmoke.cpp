@@ -12,7 +12,7 @@ void capture(juce::Component& c,const juce::File& f){f.getParentDirectory().crea
 int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySuiteTest",{},false);
  auto p=std::make_unique<SpaceInfinityProcessor>(folder);auto inventory=juce::JSON::parse(legacy);auto* rows=inventory["parameters"].getArray();require(rows&&rows->size()==1248,"legacy inventory missing");
- const int suiteEnd=1248+p->suiteFx().parameterCount();require(p->getParameters().size()==suiteEnd+25,"suite/arp/repeat parameters not appended");
+ const int suiteEnd=1248+p->suiteFx().parameterCount();require(p->getParameters().size()==suiteEnd+26,"suite/arp/repeat parameters not appended");require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters().getLast())->paramID=="signatureVoicing","signature host ID must be appended");
  for(int i=0;i<1248;++i){auto* a=dynamic_cast<juce::RangedAudioParameter*>(p->getParameters()[i]);const auto& row=rows->getReference(i);require(a&&a->paramID==row["id"].toString(),"legacy parameter order changed");require(a->getName(120)==row["name"].toString(),"legacy host name changed");for(const auto& field:{juce::String("minimum"),juce::String("maximum"),juce::String("host_default")}){float actual=field=="minimum"?a->convertFrom0to1(0):field=="maximum"?a->convertFrom0to1(1):a->convertFrom0to1(a->getDefaultValue());require(std::abs(actual-float(row[juce::Identifier(field)]))<1e-5f,"legacy parameter range/default changed");}}
  for(int i=1248;i<suiteEnd;++i)require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[i])->paramID.startsWith("SS_"),"suite host prefix missing");
  const char* arpIds[]{"tranceArpEnabled","tranceArpPreset","tranceArpLatch","tranceArpClock","tranceArpSwing","tranceArpSeed","tranceArpVariation","tranceArpNoteMode","tranceArpCustom"};for(int i=0;i<9;++i)require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[suiteEnd+i])->paramID==arpIds[i],"arp tail moved legacy/suite host mappings");
@@ -40,7 +40,29 @@ int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  p->suiteFx().reset();for(int factory=0;factory<12;++factory){require(p->suiteFx().loadFactory(factory),"original factory chain unavailable");require(!p->suiteFx().order().empty(),"factory chain is empty");}require(p->suiteFx().loadFactory(0),"preview factory chain");
  auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1440,940);
  auto* fx=button(*editor,"FX");require(fx&&bool(fx->onClick),"FX navigation");fx->onClick();
- {auto* repeats=button(*editor,"REPEAT LENGTH");require(repeats&&bool(repeats->onClick),"delay repeat editor button missing");repeats->onClick();auto* panel=find(*editor,"Delay repeat length");require(panel&&panel->isVisible(),"delay repeat editor did not open");auto* callout=panel->findParentComponentOfClass<juce::CallOutBox>();require(callout&&callout->isAlwaysOnTop(),"delay repeat controls can be overtaken by rack knobs");require(callout->getWidth()<=editor->getWidth()&&callout->getHeight()<=editor->getHeight(),"delay repeat editor exceeds the window");if(pictures!=juce::File{})capture(*editor,pictures.getChildFile("FX-Delay-Repeat-Length.png"));auto* main=button(*editor,"MAIN");require(main&&bool(main->onClick),"main navigation missing");main->onClick();require(find(*editor,"Delay repeat length")==nullptr,"delay repeat knobs survive a page change");fx->onClick();const auto parameter=[&](auto&& self,juce::Component& root)->ModSlider*{if(auto* k=dynamic_cast<ModSlider*>(&root))if(k->getProperties()["modParam"].toString()=="echoTimeL")return k;for(auto* child:root.getChildren())if(auto* k=self(self,*child))return k;return nullptr;};auto* delayTime=parameter(parameter,*editor);require(delayTime,"delay time modulation control missing");delayTime->showInspector();auto* inspector=find(*editor,"Modulation inspector");require(inspector,"delay inspector missing");auto* owner=inspector->findParentComponentOfClass<juce::CallOutBox>();require(owner&&owner->getParentComponent()==editor.get(),"delay inspector is clipped inside its module");dynamic_cast<SpaceInfinityEditor*>(editor.get())->dismissPopupsFor(nullptr);}
+ // Exercise the current embedded delay, not the retired legacy effect UI.
+ {p->suiteFx().reset();p->suiteFx().addEffect(9);
+  for(int tick=0;tick<4;++tick){juce::Thread::sleep(90);juce::Timer::callPendingTimersSynchronously();}
+  const auto knob=[&](auto&& self,juce::Component& root)->juce::Slider*{
+   if(root.getProperties()["spaceStackParameterId"].toString()=="S1_fx9p2")if(auto* k=dynamic_cast<juce::Slider*>(&root);k&&k->isVisible())return k;
+   for(auto* child:root.getChildren())if(auto* k=self(self,*child))return k;return nullptr;
+  };
+  auto* delay=knob(knob,*editor);auto* target=dynamic_cast<juce::DragAndDropTarget*>(delay);require(delay&&target,"actual new delay time modulation control missing");
+  const juce::String id="SS_S1_fx9p2";const float base=p->state.getRawParameterValue(id)->load();
+  const juce::DragAndDropTarget::SourceDetails lfo("INFINITY:LFO:0",editor.get(),{}),macro("INFINITY:MACRO:0",editor.get(),{});
+  for(const auto& drag:{lfo,macro}){require(target->isInterestedInDragSource(drag),"new delay must accept LFO and macro");target->itemDropped(drag);require(p->modulationDepthFor(drag.description.toString(),id).isNotEmpty(),"embedded delay lost modulation route");}
+  const auto amount=p->modulationDepthFor("INFINITY:MACRO:0",id);set(*p,amount,.1f);const auto first=p->modulationDepthFor("INFINITY:LFO:0",id);set(*p,first,.2f);
+  const auto at=delay->getLocalBounds().toFloat().getCentre();const auto to=delay->getLocalPoint(nullptr,delay->localPointToGlobal(at)+juce::Point<float>(0,-35));
+  const int flags=juce::ModifierKeys::leftButtonModifier|juce::ModifierKeys::altModifier;
+  const auto event=[&](juce::Point<float> pos,bool dragged){auto now=juce::Time::getCurrentTime();return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),pos,juce::ModifierKeys(flags),1,0,0,0,0,delay,delay,now,at,now,1,dragged);};
+  delay->mouseDown(event(at,false));delay->mouseDrag(event(to,true));delay->mouseUp(event(to,true));
+  require(p->state.getRawParameterValue(amount)->load()>.1f&&std::abs(p->state.getRawParameterValue(first)->load()-.2f)<.0001f&&p->state.getRawParameterValue(id)->load()==base,"embedded depth drag edits selected route only");
+  auto* mod=dynamic_cast<juce::Button*>(find(*editor,"Inspect selected parameter modulation"));require(mod&&bool(mod->onClick),"MOD inspector missing");mod->onClick();
+  auto* inspector=find(*editor,"Modulation inspector");require(inspector,"new delay inspector absent");auto* owner=inspector->findParentComponentOfClass<juce::CallOutBox>();
+  require(owner&&owner->getParentComponent()==editor.get()&&owner->isAlwaysOnTop(),"delay inspector must be above rack");
+  if(pictures!=juce::File{})capture(*editor,pictures.getChildFile("FX-Delay-Modulation.png"));
+  auto* main=button(*editor,"MAIN");require(main&&bool(main->onClick),"main navigation missing");main->onClick();require(find(*editor,"Modulation inspector")==nullptr,"FX inspector survives page change");fx->onClick();}
+
 
  auto* suite=find(*editor,"SpaceStack native effects suite");require(suite,"actual source editor absent");
  for(int w:{1000,1280,1440}){editor->setSize(w,940);editor->resized();require(suite->getWidth()>100&&suite->getHeight()>100,"embedded rack has unusable bounds");}

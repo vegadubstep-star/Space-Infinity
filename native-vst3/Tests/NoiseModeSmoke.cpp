@@ -24,8 +24,8 @@ int runNoiseModeSmoke(){try{
  auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(0);need(p->state.getRawParameterValue("noiseMode")->load()==1,"fresh Init uses Free noise");set(*p,"noiseMode",2);juce::MemoryBlock saved;p->getStateInformation(saved);auto recalled=std::make_unique<SpaceInfinityProcessor>();recalled->setStateInformation(saved.getData(),int(saved.getSize()));need(recalled->state.getRawParameterValue("noiseMode")->load()==2,"noise mode saved and recalled");
  auto legacy=p->state.copyState();for(int n=legacy.getNumChildren();--n>=0;)if(legacy.getChild(n).getProperty("id").toString()=="noiseMode")legacy.removeChild(n,nullptr);juce::MemoryBlock old;juce::AudioProcessor::copyXmlToBinary(*legacy.createXml(),old);recalled->setStateInformation(old.getData(),int(old.getSize()));need(recalled->state.getRawParameterValue("noiseMode")->load()==0,"omitted legacy mode recalls Random per note");
  auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(840,540);
- juce::ComboBox* control=nullptr;for(auto* c:editor->getChildren())if(auto* box=dynamic_cast<juce::ComboBox*>(c))if(box->isVisible()&&box->getItemText(0)=="Random")control=box;
- need(control&&control->getNumItems()==3,"inline noise modes accessible at smallest size");
+ auto* noise=dynamic_cast<juce::Button*>(named(*editor,"Noise controls"));need(noise&&noise->isVisible()&&bool(noise->onClick),"compact Noise control button");noise->onClick();auto* control=dynamic_cast<juce::ComboBox*>(named(*editor,"Noise playback mode"));
+ need(control&&control->isVisible()&&control->getNumItems()==3&&control->getItemText(0)=="Random"&&control->getItemText(1)=="Free"&&control->getItemText(2)=="Retrigger","all noise modes accessible in compact popup");
  control->setSelectedId(2,juce::sendNotificationSync);need(p->state.getRawParameterValue("noiseMode")->load()==1,"compact noise choice updates audio parameter");
  need(editor->getLocalBounds().contains(editor->getLocalArea(control,control->getLocalBounds())),"noise control inside main window");
 

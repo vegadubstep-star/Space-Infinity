@@ -41,7 +41,7 @@ int runBankZipSmoke(const juce::File& archive){
     const auto invalid=folder.getChildFile("Invalid.zip");invalid.replaceWithText("not a ZIP");if(library.importBank(invalid,imported).wasOk()||imported!=0||library.entries().size()!=count+200)return 209;
     synth.reset();folder.deleteRecursively();std::cout<<"200-preset bank import, native recall, existing bank preservation, edited reimport and invalid archive rejection passed\n";return 0;
 }
-int runPresetSmoke(){
+static int runPresetSmokeImpl(){
     const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("SpaceInfinityBankTest",{},false);
     folder.createDirectory();
     // Heap allocation also exercises multiple simultaneous plugin instances without large test stack frames.
@@ -136,7 +136,7 @@ int runPresetSmoke(){
     cutoff->setValueNotifyingHost(cutoff->convertTo0to1(2345));
     if(synth->replaceBankPreset(bank.indexForKey(key)).failed())return 78;
     if(other->presetBank().reload().failed()||other->loadBankPreset(other->presetBank().indexForKey(key)).failed()||std::abs(other->state.getRawParameterValue("cutoff")->load()-2345)>.01)return 79;
-    if(bank.remove(bank.indexForKey("F1000")).failed()||bank.indexForKey("F1000")!=-1||bank.restoreFactory().failed()||bank.entries().size()!=size_t(factoryCount+1))return 80;
+    if(bank.canRemove(bank.indexForKey("F1000"))||bank.remove(bank.indexForKey("F1000")).wasOk()||bank.indexForKey("F1000")<0||bank.restoreFactory().failed()||bank.entries().size()!=size_t(factoryCount+1))return 80;
     if(bank.remove(bank.indexForKey(key)).failed()||bank.entries().size()!=size_t(factoryCount))return 81;
     if(folder.getChildFile("Deleted").findChildFiles(juce::File::findFiles,false,"*.sipreset").isEmpty())return 82;
     if(synth->replaceBankPreset(0).wasOk())return 83;
@@ -222,3 +222,5 @@ int runPresetSmoke(){
     std::cout<<"Preset save/load/replace/rename/delete/order/restore, cross-instance conflict and analogue recall passed\n";
     return 0;
 }
+
+int runPresetSmoke(){const auto code=runPresetSmokeImpl();if(code)std::cerr<<"Preset management failed at checkpoint "<<code<<std::endl;return code;}

@@ -421,7 +421,7 @@ class NoiseControlsPanel:public juce::Component,private juce::Timer {
     void timerCallback()override{pitch.setEnabled(processor.state.getRawParameterValue("noiseAttackType")->load()>0);}
 public:
     explicit NoiseControlsPanel(SpaceInfinityProcessor& p):processor(p){
-        setName("Noise controls panel");setSize(484,120);type.initialise(p);mode.addItemList({"Random","Free","Retrigger"},1);
+        setName("Noise controls panel");setSize(484,120);type.initialise(p);mode.setName("Noise playback mode");mode.addItemList({"Random","Free","Retrigger"},1);
         modeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"noiseMode",mode);
         level.initialiseModulation(p,"noiseLevel");level.setName("Noise level");level.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);level.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);levelBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noiseLevel",level);level.textFromValueFunction=[](double v){return juce::String(v*100,1)+"%";};level.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};level.updateText();level.setDoubleClickReturnValue(true,0);
         pitch.initialiseModulation(p,"noisePitch");pitch.setName("Noise pitch");pitch.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);pitch.setTextBoxStyle(juce::Slider::TextBoxBelow,false,68,18);pitchBinding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,"noisePitch",pitch);pitch.textFromValueFunction=[](double v){return (v>0?"+":"")+juce::String(v,1)+" st";};pitch.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue();};pitch.setDoubleClickReturnValue(true,0);pitch.updateText();

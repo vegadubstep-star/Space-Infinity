@@ -14,13 +14,14 @@ class PopupSurface final : public juce::Component {
     std::unique_ptr<juce::Component> body;juce::Viewport view;
     juce::Label title;juce::TextButton close{"CLOSE"};
 public:
-    PopupSurface(std::unique_ptr<juce::Component> content,int maxWidth,int maxHeight,std::function<void()> dismiss):body(std::move(content)){
+    PopupSurface(std::unique_ptr<juce::Component> content,int maxWidth,int maxHeight,std::function<void()> dismiss,juce::String panelTitle={}):body(std::move(content)){
         setName("Control panel surface");setOpaque(true);
-        title.setText(body->getName().isNotEmpty()?body->getName():"CONTROLS",juce::dontSendNotification);
+        title.setText(panelTitle.isNotEmpty()?panelTitle:body->getName().isNotEmpty()?body->getName():"CONTROLS",juce::dontSendNotification);
         title.setFont(instrumentfonts::font(12,.065f,true));title.setColour(juce::Label::textColourId,juce::Colour(0xffe8edf1));addAndMakeVisible(title);addAndMakeVisible(close);close.setName("Close control panel");close.onClick=std::move(dismiss);
         addAndMakeVisible(view);view.setViewedComponent(body.get(),false);view.setScrollBarsShown(true,true);view.setScrollBarThickness(10);
         fitWithin(maxWidth,maxHeight);
     }
+    juce::String panelName()const{return title.getText();}
     void fitWithin(int maxWidth,int maxHeight){
         // Leave room for the header, padding and a possible scrollbar.
         setSize(juce::jmin(body->getWidth()+28,juce::jmax(240,maxWidth)),

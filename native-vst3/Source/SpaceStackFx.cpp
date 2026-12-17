@@ -119,7 +119,7 @@ public:
                 native->assignFlexibleSource(source,slot,-1);getTopLevelComponent()->repaint();return;
             }
     }
-    void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);callout=std::make_unique<juce::CallOutBox>(*inspector,getLocalArea(&control,control.getLocalBounds()),this);callout->setAlwaysOnTop(true);callout->toFront(false);callout->enterModalState(false,nullptr,false);}
+    void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);auto* parent=dynamic_cast<juce::Component*>(popupHostFor(getParentComponent()));if(!parent)parent=this;callout=std::make_unique<juce::CallOutBox>(*inspector,parent->getLocalArea(&control,control.getLocalBounds()),parent);callout->setAlwaysOnTop(true);callout->toFront(false);callout->enterModalState(false,nullptr,false);}
     void visibilityChanged()override{if(!isShowing()){dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();}}
 };
 }
