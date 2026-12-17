@@ -37,7 +37,13 @@ juce::var metrics(const Audio& a){auto* m=new juce::DynamicObject;double peak=0,
  juce::Array<juce::var> spec,env;for(auto x:bands)spec.add(std::sqrt(x/std::max(1.e-30,sum)));for(int i=0;i<16;++i)env.add(rms(a,a.ch[0].size()/a.sr*i/16,a.ch[0].size()/a.sr*(i+1)/16));m->setProperty("spectrum",spec);m->setProperty("envelope",env);return juce::var(m);
 }
 void wav(const juce::File& file,const Audio& a){file.deleteFile();auto stream=file.createOutputStream();juce::WavAudioFormat format;auto writer=std::unique_ptr<juce::AudioFormatWriter>(format.createWriterFor(stream.get(),a.sr,2,24,{},0));if(!writer)throw std::runtime_error("WAV writer");stream.release();for(size_t pos=0;pos<a.ch[0].size();pos+=512){const int size=int(std::min(size_t(512),a.ch[0].size()-pos));juce::AudioBuffer<float> b(2,size);for(int c=0;c<2;++c)b.copyFrom(c,0,a.ch[size_t(c)].data()+pos,size);writer->writeFromAudioSampleBuffer(b,0,size);}}
-void clean(SpaceInfinityProcessor& p){p.loadPreset(0);for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","gateEnabled","pumpEnabled","eqEnabled","convolverEnabled","distEnabled","analogueLabEnabled","analogueUpgrade","osc2Enabled","filterInputDrive","drive","soundLife","noiseLevel","subLevel","analogueCharacter","motionDepth","lfodepth","ampVelocity","filterEnvAmount","presetTrim","presetReferenceGain","oscMelt"})put(p,id,0);
+// Disable *both* FX systems. Preset-level switches do not clear the
+// embedded rack, and a hidden rack otherwise contaminates "dry" auditions.
+void dryEffects(SpaceInfinityProcessor& p){
+ p.suiteFx().reset();
+ for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","convolverEnabled","distEnabled","eqEnabled","gateEnabled","pumpEnabled","tranceArpEnabled","patternMode"})put(p,id,0);
+}
+void clean(SpaceInfinityProcessor& p){p.loadPreset(0);dryEffects(p);for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","gateEnabled","pumpEnabled","eqEnabled","convolverEnabled","distEnabled","analogueLabEnabled","analogueUpgrade","osc2Enabled","filterInputDrive","drive","soundLife","noiseLevel","subLevel","analogueCharacter","motionDepth","lfodepth","ampVelocity","filterEnvAmount","presetTrim","presetReferenceGain","oscMelt"})put(p,id,0);
  put(p,"engineMode",1);put(p,"manualUnison",1);put(p,"osc1Unison",1);put(p,"osc1PhaseReset",1);put(p,"osc1Rand",0);put(p,"osc1Gain",0);put(p,"osc1Pan",0);put(p,"osc1Octave",0);put(p,"osc1Semitone",0);put(p,"osc1Tune",0);put(p,"osc1Width",0);put(p,"osc1Warp",0);put(p,"mix",0);put(p,"routeA",0);put(p,"ampTimed",1);put(p,"ampHold",0);put(p,"ampDecay",.3f);put(p,"ampSustain",1);put(p,"attack",.002f);put(p,"release",.02f);put(p,"gain",.65f);put(p,"cutoff",16000);put(p,"res",0);put(p,"outputSafety",1);for(int i=0;i<3;++i)put(p,p.lfoParameterId(i,"Enabled"),0);}
 int wave(SpaceInfinityProcessor& p,const juce::String& name){const auto names=p.oscillatorWaves();for(int i=0;i<names.size();++i)if(names[i].equalsIgnoreCase(name))return i;for(int i=0;i<names.size();++i)if(names[i].containsIgnoreCase(name))return i;throw std::runtime_error("Wave missing "+name.toStdString());}
 struct Report{juce::File out;juce::Array<juce::var> rows;juce::String inputHash;int failed=0;void add(int id,const juce::String& group,const juce::String& name,juce::var measurements,juce::StringArray errors={}){if(inputHash.isNotEmpty())if(auto* m=measurements.getDynamicObject())m->setProperty("native_input_sha256",inputHash);auto* r=new juce::DynamicObject;r->setProperty("id",id);r->setProperty("group",group);r->setProperty("name",name);r->setProperty("metrics",measurements);r->setProperty("passed",errors.isEmpty());juce::Array<juce::var> e;for(auto& x:errors)e.add(x);r->setProperty("failures",e);rows.add(juce::var(r));if(!errors.isEmpty())++failed;out.replaceWithText(juce::JSON::toString(rows));std::cout<<id<<" "<<group<<" "<<name<<" "<<(errors.isEmpty()?"PASS":"REVIEW: "+errors.joinIntoString("; "))<<std::endl;}};
@@ -51,12 +57,32 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;
    referenceVelocity=entry.category=="Piano & Keys"&&group=="collection-controls-max"?100:110;maximumVelocity=(group=="collection-max"||group=="collection-curation"||group=="collection-controls-max")&&referenceVelocity!=100;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
    if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");report.inputHash=juce::SHA256(runtime.getChildFile(entry.file)).toHexString();juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
+   if(group=="collection-dry"){
+    // Preserve the actual programmed envelopes, filters, oscillator mix,
+    // core colour and user gain. Audit each patch in three registers and,
+    // where appropriate, a chord, with the rack genuinely empty.
+    const auto restore=[&]{p->setStateInformation(state.getData(),int(state.getSize()));};
+    auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);
+    data->setProperty("fx_rack_bypassed",true);juce::StringArray errors;
+    measureCallback=true;
+    const auto audition=[&](const juce::String& label,std::vector<int> notes,double duration){
+     restore();dryEffects(*p);const auto rendered=render(*p,48000,256,duration,notes,duration*.7);
+     auto m=metrics(rendered);m.getDynamicObject()->setProperty("mean_callback_realtime_pct",rendered.measuredFrames>0?100*rendered.dspSeconds*48000/rendered.measuredFrames:0);
+     m.getDynamicObject()->setProperty("max_callback_ms",rendered.maxCallback*1000);
+     data->setProperty(label,m);for(const auto& e:safety(m,false))errors.add(label+": "+e);
+     if(label=="mid"&&double(m["rms"])<1.e-6)errors.add("mid: silent dry patch");
+    };
+    const double duration=pad?2.6:1.8;
+    audition("low",{juce::jmax(0,root-12)},duration);audition("mid",{root},duration);audition("high",{juce::jmin(127,root+12)},duration);
+    if(!bass&&get(*p,"voiceMode")<.5f)audition("chord",{root,root+3,root+7,root+10},duration);
+    measureCallback=false;report.add(id,"dry register and CPU audit",entry.name,juce::var(data),errors);continue;
+   }
    if(group=="collection-curation"){
     // Compare at the same played fundamental, without ambience masking a shared voice.
     const bool sampled=get(*p,"source")>.5f;const bool second=!sampled&&get(*p,"osc1Enabled")<.5f&&get(*p,"osc2Enabled")>.5f;
     const double transpose=get(*p,"masterOctave")*12+(sampled?get(*p,"sampleOctave")*12+get(*p,"sampleSemitone"):second?get(*p,"osc2Octave")*12+get(*p,"osc2Semitone"):get(*p,"osc1Octave")*12+get(*p,"osc1Semitone"));
     const int note=juce::jlimit(0,127,57-juce::roundToInt(transpose));
-    for(auto key:{"delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","compEnabled","convolverEnabled","gateEnabled","pumpEnabled","tranceArpEnabled","patternMode"})put(*p,key,0);
+    dryEffects(*p);
     put(*p,"gain",.1f);put(*p,"presetReferenceGain",0);put(*p,"presetTrim",0);
     auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("comparison_note",note);data->setProperty("primary_transpose",transpose);
     const auto dry=render(*p,48000,256,pad?2.4:1.6,{note});data->setProperty("dry",metrics(dry));

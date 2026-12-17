@@ -37,8 +37,8 @@ public:
         const double history=(1.0f-g)*(state[3]+g*(state[2]+g*(state[1]+g*state[0])));
         const double drivenInput=input*c.inputScale;
         double lower=-inverseDrive,upper=inverseDrive;
-        double estimate=std::clamp(previousInput,lower,upper);
-        for(int iteration=0;iteration<8;++iteration){
+        double estimate=feedback==0.0?std::tanh(drivenInput/inverseDrive)*inverseDrive:std::clamp(previousInput,lower,upper);
+        for(int iteration=0;feedback!=0.0&&iteration<8;++iteration){
             const double saturated=std::tanh((drivenInput-feedback*(a*estimate+history))/inverseDrive);
             const double residual=estimate-saturated*inverseDrive;
             if(std::abs(residual)<residualTolerance)break;
@@ -96,8 +96,8 @@ public:
         for(size_t i=0;i<4;++i)history=c[i]*history+(1-c[i])*state[i];
         constexpr float headroom=.18f;
         const double source=input*headroom*(1+.5f*feedback);
-        double lower=-inverseDrive,upper=inverseDrive,estimate=std::clamp(previousInput,lower,upper);
-        for(int i=0;i<8;++i){
+        double lower=-inverseDrive,upper=inverseDrive,estimate=feedback==0.0?inverseDrive*std::tanh(source/inverseDrive):std::clamp(previousInput,lower,upper);
+        for(int i=0;feedback!=0.0&&i<8;++i){
             const double t=std::tanh((source-feedback*(a*estimate+history))/inverseDrive);
             const double error=estimate-inverseDrive*t;
             if(std::abs(error)<1e-12)break;
@@ -249,4 +249,33 @@ inline std::array<float,3> analogueSvf(float input,double g,double damping,doubl
     const double low=state[1]+g*band;
     state[0]=2*band-state[0];state[1]=2*low-state[1];
     return {float(low),float(double(input)-damping*band-low),float(band)};
+}
+
+
+// Prepared linear TPT state-variable filter. The same denominator is shared
+// by mid/side and reused on held notes instead of dividing per channel.
+struct PreparedAnalogueSvf {
+    double g=0,damping=0,reciprocal=1;
+    double previousG=-1,previousDamping=-1;
+    void prepare(double nextG,double nextDamping) noexcept {
+        if(nextG==previousG&&nextDamping==previousDamping)return;
+        previousG=g=nextG;previousDamping=damping=nextDamping;
+        reciprocal=1/(1+g*(g+damping));
+    }
+    std::array<float,3> process(float input,double* state)const noexcept {
+        const double band=(state[0]+g*(double(input)-state[1]))*reciprocal;
+        const double low=state[1]+g*band;
+        state[0]=2*band-state[0];state[1]=2*low-state[1];
+        return {float(low),float(double(input)-damping*band-low),float(band)};
+    }
+};
+
+// Slow analogue drift normally spans only a few cents. The fifth-order
+// exponential is bounded to +/- 150 cents; larger values take the libm path.
+// There is no control-rate stepping, quantisation or loss of pitch motion.
+inline double finePitchRatio(double octaves) noexcept {
+    if(octaves==0.)return 1.;
+    if(std::abs(octaves)>.125||!std::isfinite(octaves))return std::exp2(octaves);
+    const double x=octaves*.69314718055994530942;
+    return 1+x*(1+x*(.5+x*(1./6+x*(1./24+x*(1./120)))));
 }

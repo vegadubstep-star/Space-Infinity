@@ -589,6 +589,15 @@ void SpaceInfinityProcessor::finishEffect(int index,juce::AudioBuffer<float>& au
     double energy=0;if(enabled&&fxCompare[size_t(index)].load())for(int ch=0;ch<2;++ch)for(int i=0;i<audio.getNumSamples();++i){const double v=audio.getSample(ch,i);energy+=v*v;}
     energy*=double(g.getTargetValue())*g.getTargetValue();
     auto& match=fxComparisons[size_t(index)];match.learn(enabled&&db>-24&&fxCompare[size_t(index)].load(),fxInputEnergy[size_t(index)],energy/juce::jmax(1,audio.getNumSamples()*2),audio.getNumSamples());
+    // A disabled, fully settled slot cannot affect audio. Avoid measuring
+    // the same dry block once per dormant effect (especially at 4x rate).
+    // Visible scopes still receive their signal, including during bypass.
+    const bool watched=effectScopeViewers[size_t(index)].load(std::memory_order_relaxed)>0;
+    if(!enabled&&!watched&&!g.isSmoothing()&&g.getCurrentValue()==1&&match.isUnity()){
+        fxPeak[size_t(index)].store(0,std::memory_order_relaxed);
+        fxClip[size_t(index)].store(false,std::memory_order_relaxed);
+        return;
+    }
     float peak=0;
     if(!g.isSmoothing()&&g.getCurrentValue()==1&&match.isUnity()){
         for(int ch=0;ch<2;++ch){

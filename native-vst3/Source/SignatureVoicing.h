@@ -13,9 +13,14 @@ namespace infinity {
 // by the whole synth. No extra oscillators, allocations or oversamplers.
 struct SignatureCoefficients {
     float lower=0,upper=0,air=0,bass=0,dc=0;
+    // Anchors are designed once at the real internal sample rate. Interpolate
+    // coefficients (not frequency-to-exp per sample) on the note's fundamental.
+    std::array<float,3> lowNote{},highNote{};
     void prepare(double sampleRate) noexcept {
         const auto pole=[&](double hz){return float(-std::expm1(-6.283185307179586*hz/std::max(1.,sampleRate)));};
         lower=pole(175);upper=pole(650);air=pole(6200);bass=pole(150);dc=pole(9);
+        lowNote={pole(105),pole(400),pole(5800)};
+        highNote={pole(330),pole(1250),pole(8200)};
     }
 };
 
@@ -32,27 +37,52 @@ inline double signatureDrift(float amount,float drift,float calibration) noexcep
     const double cents=amount*(.70*drift+.35*calibration);
     return 1.+cents*(.69314718055994530942/1200.);
 }
+// The existing three oscillator tone integrators follow the played fundamental,
+// including octave/tune and glide. Gentle emphasis follows the useful harmonic
+// region, rather than boosting one fixed frequency band on every note.
+struct SignaturePitchProfile {
+    float lower=0,upper=0,air=0,bodyGain=.095f,bassGain=.025f,airLoss=.055f;
+    float previousFrequency=-1,previousPole=-1;
+    void prepare(const SignatureCoefficients& c,double fundamental) noexcept {
+        const float candidate=float(fundamental);
+        if(candidate==previousFrequency&&c.lower==previousPole)return;
+        const float hz=std::isfinite(candidate)?std::clamp(candidate,0.f,24000.f):0.f;
+        previousFrequency=hz;previousPole=c.lower;
+        const float low=hz>0?std::clamp((220.f-hz)*(1.f/165),0.f,1.f):0.f;
+        const float high=std::clamp((hz-220.f)*(1.f/660),0.f,1.f);
+        lower=c.lower+low*(c.lowNote[0]-c.lower)+high*(c.highNote[0]-c.lower);
+        upper=c.upper+low*(c.lowNote[1]-c.upper)+high*(c.highNote[1]-c.upper);
+        air=c.air+low*(c.lowNote[2]-c.air)+high*(c.highNote[2]-c.air);
+        bodyGain=.095f+.125f*low+.095f*high;
+        bassGain=.025f+.035f*low;
+        airLoss=.055f+.025f*high;
+    }
+};
 struct SignatureVoice {
     struct Tone {
         std::array<float,4> low{},body{},air{};
-        void process(float& mid,float& side,float amount,float headroom,bool hasWidth,const SignatureCoefficients& c) noexcept {
+        SignaturePitchProfile profile;
+        void process(float& mid,float& side,float amount,float headroom,bool hasWidth,const SignatureCoefficients& c,double fundamental=0.) noexcept {
+            profile.prepare(c,fundamental);
 #if defined(__SSE2__) || defined(_M_X64)
             if(hasWidth){
                 const auto x=_mm_setr_ps(mid,side,0,0);
-                auto advance=[&] (std::array<float,4>& state,float pole){
-                    auto z=_mm_loadu_ps(state.data());z=_mm_add_ps(z,_mm_mul_ps(_mm_set1_ps(pole),_mm_sub_ps(x,z)));
+                auto advance=[&] (std::array<float,4>& state,__m128 pole){
+                    auto z=_mm_loadu_ps(state.data());z=_mm_add_ps(z,_mm_mul_ps(pole,_mm_sub_ps(x,z)));
                     _mm_storeu_ps(state.data(),z);return z;
                 };
-                const auto lo=advance(low,c.lower),hi=advance(body,c.upper),top=advance(air,c.air);
-                auto tilt=_mm_add_ps(_mm_mul_ps(_mm_set1_ps(.095f),_mm_sub_ps(hi,lo)),_mm_mul_ps(_mm_setr_ps(.025f,-.475f,.025f,.025f),lo));
-                tilt=_mm_sub_ps(tilt,_mm_mul_ps(_mm_set1_ps(.055f),_mm_sub_ps(x,top)));
+                // Side bass remains tied to the fixed centre-focus pole,
+                // irrespective of pitch; this prevents stereo width pumping.
+                const auto lo=advance(low,_mm_setr_ps(profile.lower,c.lower,0,0)),hi=advance(body,_mm_set1_ps(profile.upper)),top=advance(air,_mm_set1_ps(profile.air));
+                auto tilt=_mm_add_ps(_mm_mul_ps(_mm_set1_ps(profile.bodyGain),_mm_sub_ps(hi,lo)),_mm_mul_ps(_mm_setr_ps(profile.bassGain,-.475f,0,0),lo));
+                tilt=_mm_sub_ps(tilt,_mm_mul_ps(_mm_set1_ps(profile.airLoss),_mm_sub_ps(x,top)));
                 const auto y=_mm_mul_ps(_mm_set1_ps(headroom),_mm_add_ps(x,_mm_mul_ps(_mm_set1_ps(amount),tilt)));
                 mid=_mm_cvtss_f32(y);side=_mm_cvtss_f32(_mm_shuffle_ps(y,y,_MM_SHUFFLE(1,1,1,1)));return;
             }
 #endif
             auto run=[&](float x,std::size_t i){
-                low[i]+=c.lower*(x-low[i]);body[i]+=c.upper*(x-body[i]);air[i]+=c.air*(x-air[i]);
-                return headroom*(x+amount*(.095f*(body[i]-low[i])+(.025f-(i==1?.5f:0.f))*low[i]-.055f*(x-air[i])));
+                low[i]+=(i==1?c.lower:profile.lower)*(x-low[i]);body[i]+=profile.upper*(x-body[i]);air[i]+=profile.air*(x-air[i]);
+                return headroom*(x+amount*(profile.bodyGain*(body[i]-low[i])+(i==1?-.475f:profile.bassGain)*low[i]-profile.airLoss*(x-air[i])));
             };
             mid=run(mid,0);
             if(hasWidth)side=run(side,1);else low[1]=body[1]=air[1]=0;
@@ -87,12 +117,12 @@ struct SignatureVoice {
     std::array<Tone,2> tone{};
     Colour pre{},post{};
     std::array<float,2> filterBass{};
-    void oscillator(int oscillator,float& mid,float& side,float amount,int taps,bool hasWidth,const SignatureCoefficients& c) noexcept {
+    void oscillator(int oscillator,float& mid,float& side,float amount,int taps,bool hasWidth,const SignatureCoefficients& c,double fundamental=0.) noexcept {
         if(amount<=0.f)return;
         // Conservative peak headroom for coherent stacks (up to 0.54 dB),
         // with no gain penalty for a single oscillator.
         const float headroom=1-.06f*amount*std::clamp((taps-1)*(1.f/15),0.f,1.f);
-        tone[std::size_t(oscillator)].process(mid,side,amount,headroom,hasWidth,c);
+        tone[std::size_t(oscillator)].process(mid,side,amount,headroom,hasWidth,c,fundamental);
     }
     void preFilter(float& mid,float& side,float amount,const SignatureCoefficients& c) noexcept {
         if(amount<=0.f)return;

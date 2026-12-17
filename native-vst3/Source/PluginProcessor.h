@@ -341,6 +341,7 @@ private:
         infinity::SampleCloud cloud;infinity::SamplePolish samplePolish;
         infinity::sampleread::FidelityLoop fidelityLoop;
         infinity::VoiceFilterCoefficients filterCoefficients;
+        PreparedAnalogueSvf svf,svfCascade;
         infinity::Envelope filterEnvelope;
         AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
         VoiceCalibration calibration;
