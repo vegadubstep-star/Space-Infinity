@@ -16,22 +16,23 @@ inline void parameters(State::ParameterLayout& l,String pre){
  }else if(s.a>0&&s.b/s.a>20)range.setSkewForCentre(float(std::sqrt(s.a*s.b)));
  l.add(std::make_unique<AudioParameterFloat>(id,name,range,float(s.d)));}}}}
 struct Module{
- WetTap wetTap;State& st;Engine dsp;std::atomic<double> sr{48000};std::atomic<float> meter[6]{},ring[4][8192]{};std::atomic<float> tempo{120};std::atomic<float> position{0};std::atomic<unsigned> head{0};
+ WetTap wetTap;State& st;Engine dsp;std::atomic<double> sr{48000};std::atomic<float> meter[6]{},ring[4][8192]{};std::atomic<float> tempo{120};std::atomic<float> position{0};std::atomic<unsigned> head{0};std::atomic<int> scopeViewers{0};
+ static bool hasScope(int kind) noexcept{return kind==4||kind==5||kind==6||kind==7||kind==13;}
  State::AudioValue* raw[192]{};int count=0;
  explicit Module(State& s):st(s){}
  void prepare(int k,double hz){sr=hz;dsp.prepare(k,hz);wetTap.rate.store(hz);if(k==9||k==10)dsp.time.eq.tap=&wetTap;count=int(dsp.spec.size());for(int i=0;i<count;i++)raw[i]=st.audioRaw(key(k,i));}
  void process(AudioBuffer<float>& b,const MidiBuffer& midi,const float* a,const float* d,int offset=0){
  V p{};for(int i=0;i<count;i++)p[i]=raw[i]->load();
- auto it=midi.findNextSamplePosition(offset);auto* l=b.getWritePointer(0);auto* r=b.getWritePointer(1);unsigned h=head.load();
+ auto it=midi.findNextSamplePosition(offset);auto* l=b.getWritePointer(0);auto* r=b.getWritePointer(1);const bool capture=hasScope(dsp.type)&&scopeViewers.load(std::memory_order_relaxed)>0;unsigned h=capture?head.load(std::memory_order_relaxed):0;
  if(dsp.first)dsp.update(p);
  for(int i=0;i<b.getNumSamples();i++){
  while(it!=midi.end()&&(*it).samplePosition<=offset+i){auto m=*it;if(m.numBytes>=3&&(m.data[0]&0xf0)==0x90&&m.data[2])dsp.note(m.data[1]);++it;}
- if(dsp.type==4||dsp.type==5||dsp.type==6||dsp.type==7||dsp.type==13){ring[0][h%8192].store(l[i],std::memory_order_relaxed);ring[1][h%8192].store(r[i],std::memory_order_relaxed);}dsp.tick(l[i],r[i],p,a&&std::isfinite(a[i])?a[i]:0,d&&std::isfinite(d[i])?d[i]:0);
- if(dsp.type==4||dsp.type==5||dsp.type==6||dsp.type==7||dsp.type==13){ring[2][h%8192].store(l[i],std::memory_order_relaxed);ring[3][h%8192].store(r[i],std::memory_order_relaxed);++h;}}
- tempo.store(float(dsp.time.bpm));position.store(float(dsp.time.phase));head.store(h);for(int j=0;j<6;j++)meter[j].store(float(dsp.type==8?(j<3?dsp.simple.level[j]:dsp.simple.reduction[j-3]):dsp.gr[j]));}
+ if(capture){ring[0][h%8192].store(l[i],std::memory_order_relaxed);ring[1][h%8192].store(r[i],std::memory_order_relaxed);}dsp.tick(l[i],r[i],p,a&&std::isfinite(a[i])?a[i]:0,d&&std::isfinite(d[i])?d[i]:0);
+ if(capture){ring[2][h%8192].store(l[i],std::memory_order_relaxed);ring[3][h%8192].store(r[i],std::memory_order_relaxed);++h;}}
+ tempo.store(float(dsp.time.bpm));position.store(float(dsp.time.phase));if(capture)head.store(h,std::memory_order_release);for(int j=0;j<6;j++)meter[j].store(float(dsp.type==8?(j<3?dsp.simple.level[j]:dsp.simple.reduction[j-3]):dsp.gr[j]));}
 };
 struct Face:Component,Timer,SettableTooltipClient{
- Module& m;int k,bank=0,edit=-1,drag=-1,second=-1,last=-1;double lastY=0;
+ Module& m;bool capturingScope=false;int k,bank=0,edit=-1,drag=-1,second=-1,last=-1;double lastY=0;
  std::vector<Spec> sp;V v{};
  struct Control{Label label;ResetSlider knob;ResetChoice menu;std::unique_ptr<Bound<Tree::SliderAttachment>> sa;std::unique_ptr<Bound<Tree::ComboBoxAttachment>> ca;};
  std::vector<std::unique_ptr<Control>> controls;
@@ -114,7 +115,13 @@ struct Face:Component,Timer,SettableTooltipClient{
  if(k==7)setupFocus();
  studioLayout();
  if(k==13){place(2,25,40,130,55,"Colour");place(3,166,12,117,140,"Amount");graph={302,18,281,134};}
- startTimerHz(k==6||k==7?50:24);}
+ setScopeCapture(true);startTimerHz(k==6||k==7?50:24);}
+ ~Face() override{stopTimer();setScopeCapture(false);}
+ void setScopeCapture(bool requested){
+  const bool capture=requested&&Module::hasScope(k);
+  if(capture==capturingScope)return;
+  capturingScope=capture;if(capture)m.scopeViewers.fetch_add(1,std::memory_order_relaxed);else m.scopeViewers.fetch_sub(1,std::memory_order_relaxed);
+ }
  void place(int i,int x,int y,int w,int h,String label){
  auto& c=*controls[i];if(k!=6){label=label.toUpperCase();c.label.setFont(Hardware::type(12,.045f,true));}int top=h<48?16:21;c.label.setText(label,dontSendNotification);c.label.setBounds(x,y,w,top);c.label.setVisible(true);
  if(c.sa){c.knob.setVisible(true);c.knob.setBounds(x,y+top,w,h-top);}
@@ -122,6 +129,7 @@ struct Face:Component,Timer,SettableTooltipClient{
  #include "EqView.inc"
  Colour colour(int j){static const unsigned colours[]={0xfffa6395,0xffff9955,0xffffd45e,0xff8be272,0xff51dbca,0xff69c2ff,0xffac94ff};return Colour(colours[j]);}
  void timerCallback()override{
+ setScopeCapture(isShowing());
  values();if(k==14)markRhythm();if(k==11||k==12)controls[2]->knob.setEnabled(v[9]==0);if(k==7)refreshSwitches();if(k==9){controls[2]->knob.setEnabled(!v[4]);controls[3]->knob.setEnabled(!v[5]);}if(k==11||k==12)controls[2]->knob.setEnabled(!v[9]);if(k==3){for(int j=0;j<2;j++){ab[j].setVisible(v[2]>=11);ab[j].setButtonText(edit==j?"Done":j?"Edit B":"Edit A");}if(v[2]<11)edit=-1;}
  if(k==6)syncEq();if((k==7||k==6)&&overlay.getSelectedId()!=1)analyse();if(k==13)analyse();
  repaint();}
