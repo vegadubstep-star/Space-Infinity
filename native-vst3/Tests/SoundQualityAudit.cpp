@@ -49,21 +49,26 @@ int wave(SpaceInfinityProcessor& p,const juce::String& name){const auto names=p.
 struct Report{juce::File out;juce::Array<juce::var> rows;juce::String inputHash;int failed=0;void add(int id,const juce::String& group,const juce::String& name,juce::var measurements,juce::StringArray errors={}){if(inputHash.isNotEmpty())if(auto* m=measurements.getDynamicObject())m->setProperty("native_input_sha256",inputHash);auto* r=new juce::DynamicObject;r->setProperty("id",id);r->setProperty("group",group);r->setProperty("name",name);r->setProperty("metrics",measurements);r->setProperty("passed",errors.isEmpty());juce::Array<juce::var> e;for(auto& x:errors)e.add(x);r->setProperty("failures",e);rows.add(juce::var(r));if(!errors.isEmpty())++failed;out.replaceWithText(juce::JSON::toString(rows));std::cout<<id<<" "<<group<<" "<<name<<" "<<(errors.isEmpty()?"PASS":"REVIEW: "+errors.joinIntoString("; "))<<std::endl;}};
 juce::StringArray safety(const juce::var& m,bool audible=true){juce::StringArray errors;if(!bool(m["finite"]))errors.add("Non-finite output");if(double(m["peak"])>1.00001)errors.add("Sample peak clipping");if(double(m["true_peak_4x"])>1.002)errors.add("Reconstructed peak above 0 dBTP");if(audible&&double(m["rms"])<1.e-6)errors.add("Silent output");return errors;}
 }
-int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3)return 2;const juce::File out(argv[1]);out.createDirectory();const juce::String requestedGroup(argv[2]);forceLegacySound=requestedGroup.endsWith("-legacy");const juce::String group=forceLegacySound?requestedGroup.dropLastCharacters(7):requestedGroup;const int first=argc>3?juce::String(argv[3]).getIntValue():1,last=argc>4?juce::String(argv[4]).getIntValue():501;const bool authored=group.startsWith("collection"),shared=authored&&argc>5&&juce::File(argv[5]).isDirectory(),keep=shared||(argc>6&&juce::String(argv[6])=="keep");const auto runtime=shared?juce::File(argv[5]):out.getChildFile("Runtime_"+group+"_"+juce::String(first));struct Cleanup{juce::File path;bool keep;~Cleanup(){if(!keep)path.deleteRecursively();}} cleanup{runtime,keep};auto p=std::make_unique<SpaceInfinityProcessor>(runtime,group=="bank");Report report{out.getChildFile(requestedGroup+"_"+juce::String(first)+".json")};
+int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3)return 2;const juce::File out(argv[1]);out.createDirectory();const juce::String requestedGroup(argv[2]);forceLegacySound=requestedGroup.endsWith("-legacy");const juce::String group=forceLegacySound?requestedGroup.dropLastCharacters(7):requestedGroup;const int first=argc>3?juce::String(argv[3]).getIntValue():1,last=argc>4?juce::String(argv[4]).getIntValue():501;const bool premiumFactory=group=="collection-premium-dry";const bool authored=group.startsWith("collection"),shared=authored&&argc>5&&juce::File(argv[5]).isDirectory(),keep=shared||(argc>6&&juce::String(argv[6])=="keep");const auto runtime=shared?juce::File(argv[5]):out.getChildFile("Runtime_"+group+"_"+juce::String(first));struct Cleanup{juce::File path;bool keep;~Cleanup(){if(!keep)path.deleteRecursively();}} cleanup{runtime,keep};auto p=std::make_unique<SpaceInfinityProcessor>(runtime,group=="bank");Report report{out.getChildFile(requestedGroup+"_"+juce::String(first)+".json")};
  maximumVelocity=group=="collection-max"||group=="collection-curation"||group=="collection-controls-max";
  if(authored){
   if(argc<6)throw std::runtime_error("Collection mode needs a preset-bank ZIP or prepared runtime directory");if(!shared){int imported=0;const auto loaded=p->presetBank().importBank(juce::File(argv[5]),imported);if(loaded.failed())throw std::runtime_error(loaded.getErrorMessage().toStdString());}
   const auto focus=argc>7?juce::JSON::parse(juce::File(argv[7])):juce::var{};
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;
    referenceVelocity=entry.category=="Piano & Keys"&&group=="collection-controls-max"?100:110;maximumVelocity=(group=="collection-max"||group=="collection-curation"||group=="collection-controls-max")&&referenceVelocity!=100;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
-   if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");report.inputHash=juce::SHA256(runtime.getChildFile(entry.file)).toHexString();juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
-   if(group=="collection-dry"){
+   if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");report.inputHash=juce::SHA256(runtime.getChildFile(entry.file)).toHexString();juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass")||(premiumFactory&&entry.category=="Acid"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
+   if(group=="collection-dry"||premiumFactory){
     // Preserve the actual programmed envelopes, filters, oscillator mix,
     // core colour and user gain. Audit each patch in three registers and,
     // where appropriate, a chord, with the rack genuinely empty.
     const auto restore=[&]{p->setStateInformation(state.getData(),int(state.getSize()));};
     auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);
     data->setProperty("fx_rack_bypassed",true);juce::StringArray errors;
+    if(premiumFactory){
+     const auto signature=get(*p,"signatureVoicing"),mode=get(*p,"engineMode"),source=get(*p,"source");
+     data->setProperty("signature_strength",signature);data->setProperty("engine_mode",mode);data->setProperty("source",source);
+     if(signature<=0||mode>.5f||source>.5f)errors.add("Premium factory engine not active");
+    }
     measureCallback=true;
     const auto audition=[&](const juce::String& label,std::vector<int> notes,double duration){
      restore();dryEffects(*p);const auto rendered=render(*p,48000,256,duration,notes,duration*.7);
@@ -204,5 +209,6 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    if(i%40==1)wav(out.getChildFile("Audition_"+juce::String(i)+".wav"),a);
   }
  }
+ if(premiumFactory&&first==1&&last==501&&report.rows.size()!=119)throw std::runtime_error("Premium factory audit expected 119 patches");
  std::cout<<"Completed "<<report.rows.size()<<" cases; "<<report.failed<<" require review\n";return report.failed?1:0;
 }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 2;}}

@@ -1,10 +1,21 @@
 cmake_minimum_required(VERSION 3.22)
-project(SpaceInfinity VERSION 0.9.22 LANGUAGES C CXX)
+project(SpaceInfinity VERSION 0.9.23 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.7)
 FetchContent_MakeAvailable(juce)
 juce_add_plugin(SpaceInfinity COMPANY_NAME "Orbital Audio" BUNDLE_ID "com.orbitalaudio.spaceinfinity" PLUGIN_MANUFACTURER_CODE Orbt PLUGIN_CODE SInf FORMATS VST3 Standalone PRODUCT_NAME "SPACE INFINITY" PLUGIN_NAME "Infinity" DESCRIPTION "Infinity synthesiser" IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
+# Stage the version-compatible factory bank as a VST3 resource, not C++ data.
+# This keeps the large preset states out of the audio binary; installation uses
+# the existing safe preset migration and backup path in PresetLibrary.
+set(SPACE_INFINITY_PREMIUM_FACTORY_BANK "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Space-Infinity-Factory-Batch.zip")
+if(NOT EXISTS "${SPACE_INFINITY_PREMIUM_FACTORY_BANK}")
+    message(FATAL_ERROR "Missing 0.9.23 premium factory bank")
+endif()
+add_custom_command(TARGET SpaceInfinity_VST3 POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:SpaceInfinity_VST3>/../Resources"
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${SPACE_INFINITY_PREMIUM_FACTORY_BANK}" "$<TARGET_FILE_DIR:SpaceInfinity_VST3>/../Resources/Space-Infinity-Factory-Batch.zip"
+    VERBATIM)
 file(GLOB TRANCE_SAMPLE_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Samples/Trance/*.wav")
 juce_add_binary_data(SpaceInfinitySamples SOURCES ${TRANCE_SAMPLE_FILES}
     Samples/Orbital_Choir_Ah_Chord_F2.wav
@@ -92,6 +103,12 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     add_test(NAME SpaceInfinitySignatureHost COMMAND SpaceInfinitySmoke --signature-sound-tests)
     add_executable(SpaceInfinityPremiumDryCore Tests/PremiumDryCore.cpp)
     add_test(NAME SpaceInfinityPremiumDryCore COMMAND SpaceInfinityPremiumDryCore)
+    add_executable(SpaceInfinityPremiumFilterMotionCore Tests/PremiumFilterMotionCore.cpp)
+    add_test(NAME SpaceInfinityPremiumFilterMotionCore COMMAND SpaceInfinityPremiumFilterMotionCore)
+    # Full bank audit is opt-in because it renders all 119 sounds, including chords.
+    add_custom_target(SpaceInfinityPremiumFactoryAudit
+        COMMAND $<TARGET_FILE:SpaceInfinitySoundAudit> "${CMAKE_CURRENT_BINARY_DIR}/PremiumFactoryAudit" collection-premium-dry 1 501 "${SPACE_INFINITY_PREMIUM_FACTORY_BANK}"
+        DEPENDS SpaceInfinitySoundAudit VERBATIM)
     add_test(NAME SpaceInfinityPremiumDryHost COMMAND SpaceInfinitySmoke --premium-dry-tests)
     add_test(NAME SpaceInfinityCharacterFilterCore COMMAND SpaceInfinityCharacterFilterCore)
     if(MSVC)

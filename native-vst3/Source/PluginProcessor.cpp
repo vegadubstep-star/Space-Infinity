@@ -1535,7 +1535,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*exp2OrUnity(cutoffOctaves));
             if(v.smoothFc<=0)v.smoothFc=targetVoiceFc;else v.smoothFc+=(declick?cutoffSmoothing:1)*(targetVoiceFc-v.smoothFc);
             const float voiceFc=v.smoothFc;
-            v.filterCoefficients.update(voiceFc,sr,filterMode,stereoFilters);
+            v.filterCoefficients.update(voiceFc,sr,filterMode,stereoFilters,voiceSignature>0);
             const double voiceG=v.filterCoefficients.g;
             const float voiceOnePole=v.filterCoefficients.onePole;
             const float voiceRes=juce::jlimit(0.0f,.95f,live[9]+.4f*movingModulation[10]);
