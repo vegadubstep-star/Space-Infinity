@@ -46,17 +46,23 @@ struct CharacterFilter {
         else{cachedG=gFor(s.cutoff,s);cachedK=damping(s);}
     }
     float process(float input,const Settings& s) noexcept {
-        prepareCoefficients(s);const double g=cachedG,k=cachedK;
+        prepareCoefficients(s);
+        return processPrepared(input,s,*this);
+    }
+    // Stereo channels share the settings and derived coefficients, but their
+    // integrators and delay-ring state remain entirely independent.
+    float processPrepared(float input,const Settings& s,const CharacterFilter& prepared) noexcept {
+        const double g=prepared.cachedG,k=prepared.cachedK;
         if(s.mode==11){
-            const double fk=cachedFormantK;double out=0;constexpr double weight[]{1,.7,.35};
-            for(int i=0;i<3;++i)out+=weight[i]*fk*stages[size_t(i)].next(input,cachedFormants[size_t(i)],fk)[1];
+            const double fk=prepared.cachedFormantK;double out=0;constexpr double weight[]{1,.7,.35};
+            for(int i=0;i<3;++i)out+=weight[i]*fk*stages[size_t(i)].next(input,prepared.cachedFormants[size_t(i)],fk)[1];
             return float(out/1.35);
         }
         if(s.mode==12||s.mode==13){
-            double read=double(write)-cachedDelay;if(read<0)read+=65536;
+            double read=double(write)-prepared.cachedDelay;if(read<0)read+=65536;
             const auto a=unsigned(read),b=(a+1)&65535u;
             const auto tap=[&](unsigned index){const auto distance=(write+65536-index)&65535u;return distance>0&&distance<=filled?comb[index]:0.f;};
-            const double first=tap(a),wet=first+(tap(b)-first)*(read-a),feedback=cachedFeedback;
+            const double first=tap(a),wet=first+(tap(b)-first)*(read-a),feedback=prepared.cachedFeedback;
             const float out=float((1-feedback)*input+(s.mode==12?feedback:-feedback)*wet);
             comb[write]=std::abs(out)<1.e-20f?0:out;write=(write+1)&65535u;filled=std::min(65536u,filled+1);return out;
         }
