@@ -65,13 +65,15 @@ private:
     std::unique_ptr<filterui::FilterDisplay> filterDisplay;
     std::unique_ptr<filterui::ToneControl> filterToneControl;
     std::array<std::unique_ptr<samplerui::Controls>,2> samplerControls;
-    juce::TextButton lifeButton{"VOICE LIFE"},transitionButton{"NOTE MORPH"};
+    juce::TextButton lifeButton{"VOICE+"};
     bool sampledOctaveBindings=false,layerOctaveBindings=false;
     void updateSamplerOctaves();
     void updateSourceControls();
     std::unique_ptr<rhythmui::GatePage> gatePage;
     std::array<ModSourceButton,3> pageLfoSources;
     std::array<juce::TextButton,2> unisonButtons;
+    std::array<juce::ComboBox,2> warpModes,unisonModes;
+    std::array<ModSlider,2> warpAmounts;
     juce::TextButton gateTab{"GATE"},arpTab{"ARP"};
     std::unique_ptr<arpui::Panel> arpPanel;
     int auxiliaryPage=0;
@@ -113,10 +115,9 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> sampleOscBinding;
     juce::ComboBox analogueOn;
     juce::TextButton analogueLabButton{"LAB"},pitchSettings{"PITCH"};
-    NoiseSoundChoice noiseType;juce::ComboBox noiseMode;
+    NoiseSoundChoice noiseType;
     juce::Label noiseHeader,noiseLevelLabel;
     juce::Rectangle<int> noiseBounds;
-    bool inlineFilterSources=true;
     juce::TextButton noiseOpen{"NOISE"},subOpen{"SUB"};
     std::array<ModSlider,4> oscillatorSliders,unisonTone;
     std::array<ModSlider,3> octaveControls;

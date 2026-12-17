@@ -332,7 +332,7 @@ public:
     int panelHeight()const{return juce::jmax(180,getHeight()-116);}
     juce::Point<int> ampGraphSize()const{return amp.graphSize();}
     juce::Point<int> lfoPanelSize()const{return {lfos[0]->getWidth(),lfos[0]->getHeight()};}
-    int performanceWidth()const{return 470;}
+    int performanceWidth()const{return 372;}
     void setToneWidth(int width){toneWidth=width;resized();}
     void selectSource(int i){lfos[size_t(i==1?1:0)]->select(juce::jlimit(0,2,i));}
     MainWorkbench(SpaceInfinityProcessor& processor,decltype(open) opener):p(processor),open(std::move(opener)),amp(p,true,open){setName("Main envelopes, performance macros and LFO editor");setInterceptsMouseClicks(false,true);addAndMakeVisible(amp);addAndMakeVisible(more);more.setName("Show additional performance macros");more.onClick=[this]{allMacros=!allMacros;more.setButtonText(allMacros?"LESS":"MORE");resized();};
@@ -344,19 +344,19 @@ public:
         amp.setBounds(area.removeFromLeft(width));area.removeFromLeft(8);
         lfos[0]->setBounds(area.removeFromLeft(width));area.removeFromLeft(8);lfos[1]->setBounds(area.withWidth(width));for(auto& lfo:lfos)lfo->matchGraphHeight(amp.graphSize().y);
         macroArea={0,getHeight()-108,performanceWidth(),108};
-        const int order[]{3,5,1,2,0,4},count=allMacros?6:4;
+        const int order[]{3,4,5,0,1,2},count=allMacros?6:3;
         for(int i=0;i<6;++i){macro[size_t(i)].setVisible(false);macroLabels[size_t(i)].setVisible(false);}
         for(int n=0;n<count;++n){const int i=order[n],cellWidth=macroArea.getWidth()/count;
             auto cell=juce::Rectangle<int>(macroArea.getX()+n*cellWidth,macroArea.getY()+20,cellWidth,84);
             macroLabels[size_t(i)].setBounds(cell.removeFromTop(15).reduced(3,0));
-            macro[size_t(i)].setBounds(cell.withSizeKeepingCentre(76,69));
+            macro[size_t(i)].setBounds(cell.withSizeKeepingCentre(juce::jmin(76,cellWidth-6),69));
             macro[size_t(i)].setVisible(true);macroLabels[size_t(i)].setVisible(true);
         }
         more.setBounds(macroArea.getRight()-46,macroArea.getY()+2,40,14);
     }
     void paint(juce::Graphics& g)override{
         HardwareTheme::module(g,macroArea.toFloat());g.setColour(instrument::colour(instrument::text));g.setFont(instrument::heading(9));
-        g.drawText("PERFORMANCE",macroArea.withTrimmedLeft(7).withHeight(16).withWidth(200),juce::Justification::centredLeft);
+        g.drawText("PRESET MACROS",macroArea.withTrimmedLeft(7).withHeight(16).withWidth(200),juce::Justification::centredLeft);
     }
 
 };
@@ -516,9 +516,10 @@ public:
         auto header=area.removeFromTop(22);
         on.setBounds(header.removeFromLeft(juce::jlimit(32,51,getWidth()/4)));
         header.removeFromLeft(4);
-        wave.setBounds(header);
-        area.removeFromTop(2);
         const bool tall=getHeight()>110;
+        wave.setBounds(tall?header:header.withTrimmedRight(44));
+        pan.setVisible(tall);
+        area.removeFromTop(2);
         auto octaveArea=tall?area.removeFromTop(41):area.removeFromLeft(48);
         label.setText(tall?"OCTAVE":"OCT",juce::dontSendNotification);
         label.setBounds(octaveArea.removeFromTop(12).removeFromLeft(tall?64:48));
@@ -526,8 +527,9 @@ public:
         octaveValue.setBounds(stepper.removeFromLeft(tall?28:18));
         octave.setBounds(stepper);
         area.removeFromTop(12);
-        const int cell=area.getWidth()/3;
+        const int cell=area.getWidth()/(tall?3:2);
         for(auto* slider:{&pan,&level,&weight}){
+            if(!slider->isVisible())continue;
             auto bounds=area.removeFromLeft(cell).reduced(1,0);
             slider->setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(12,juce::jmin(48,bounds.getWidth())),12);
             slider->setBounds(bounds);
@@ -541,7 +543,7 @@ public:
             const auto bounds=slider.getBounds();
             g.drawFittedText(text,bounds.withY(bounds.getY()-12).withHeight(12),juce::Justification::centred,1,.72f);
         };
-        draw("PAN",pan);draw("LEVEL",level);draw("WEIGHT",weight);
+        if(pan.isVisible())draw("PAN",pan);draw("LEVEL",level);draw("WEIGHT",weight);
     }
 };
 class MasterReadout:public juce::Component,public juce::SettableTooltipClient {
