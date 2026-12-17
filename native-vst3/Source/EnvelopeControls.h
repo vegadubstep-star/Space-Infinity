@@ -52,8 +52,9 @@ public:
         const auto decay=juce::Rectangle<float>(point(2).x,r.getY(),juce::jmax(0.0f,point(3).x-point(2).x),r.getHeight());
         g.setColour(juce::Colour(0x2262b8e7));g.fillRect(hold);g.setColour(juce::Colour(0x2288d5ff));g.fillRect(decay);
         g.setColour(juce::Colour(0xff88d5ff));g.drawVerticalLine(juce::roundToInt(point(2).x),r.getY(),r.getBottom());g.setColour(juce::Colour(0xff88d5ff));g.drawVerticalLine(juce::roundToInt(point(3).x),r.getY(),r.getBottom());
-        const auto v=values();const float base=get("analogueUpgrade")>.5f?0:-.5f;juce::Path path;path.startNewSubPath(point(0));
-        for(int n=0;n<5;++n){const auto a=point(n),b=point(n+1);for(int i=1;i<=40;++i){const float x=float(i)/40;const int c=n==0?0:n==2?1:n==4?2:-1;const float t=c>=0?AnalogueEnvelope::charge(x,get(curveId(c))+base):x;path.lineTo(a.x+(b.x-a.x)*x,a.y+(b.y-a.y)*t);}}
+        const auto v=values();const float base=get("analogueUpgrade")>.5f?0:-.5f;
+        const float signature=get("source")<.5f&&get("engineMode")<.5f?get("signatureVoicing"):0.f;juce::Path path;path.startNewSubPath(point(0));
+        for(int n=0;n<5;++n){const auto a=point(n),b=point(n+1);for(int i=1;i<=40;++i){const float x=float(i)/40;const int c=n==0?0:n==2?1:n==4?2:-1;const float t=c>=0?AnalogueEnvelope::charge(x,infinity::signatureCurve(get(curveId(c)),base,signature,c,amp)):x;path.lineTo(a.x+(b.x-a.x)*x,a.y+(b.y-a.y)*t);}}
         auto fill=path;fill.lineTo(point(5));fill.lineTo(r.getBottomLeft());fill.closeSubPath();g.setGradientFill(juce::ColourGradient(juce::Colour(0x5588d5ff),0,r.getY(),juce::Colour(0x1088d5ff),0,r.getBottom(),false));g.fillPath(fill);HardwareTheme::signalTrace(g,path,r);for(int n:{1,2,3,5}){const auto pt=point(n);g.setColour(juce::Colour(0xff0f1112));g.fillEllipse(pt.x-4,pt.y-4,8,8);g.setColour(juce::Colour(0xffceeeff));g.fillEllipse(pt.x-2.6f,pt.y-2.6f,5.2f,5.2f);}graphui::levels(g,r);
         // Sustain is a held stage, not a fixed 400 ms note duration. Report
         // the actual per-stage values instead of labelling that visual spacer.
