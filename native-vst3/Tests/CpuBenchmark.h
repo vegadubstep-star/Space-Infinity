@@ -23,7 +23,7 @@ inline int run(bool economy=false){
         };
         constexpr int rate=48000,warmup=64,measured=256;
         const int chord[]{48,51,55,58,60,63,67,70};
-        const char* cases[]{"idle","lead_7x2","chord_16x2","poly_lfo_chord","modern_fx_chord","release_overlap","modern_fx_idle","lush_pad","reverb_release_tail","sine_pulse_chord"};
+        const char* cases[]{"idle","lead_7x2","chord_16x2","poly_lfo_chord","modern_fx_chord","release_overlap","modern_fx_idle","lush_pad","reverb_release_tail","sine_pulse_chord","dry_lead_original","dry_lead_signature","dry_chord_original","dry_chord_signature","dry_pad_original","dry_pad_signature"};
         std::cout<<"scenario,oversampling,rate,block,mean_ms,p95_ms,p99_ms,max_ms,mean_realtime_pct,deadline_misses,peak\n";
         for(int blockSize:{64,128,256,512})for(int scenario=0;scenario<int(sizeof(cases)/sizeof(cases[0]));++scenario){
             p->loadPreset(0);
@@ -51,6 +51,12 @@ inline int run(bool economy=false){
             if(scenario==7){set("attack",.16f);set("release",1.0f);}
             if(scenario==8){set("release",.08f);}
             if(scenario==9){set("wave",2);set("osc2Wave",1);}
+            // Compare the same dry patches at the same parameter values.
+            if(scenario>=10){
+                set("engineMode",0);set("signatureVoicing",scenario%2?.65f:0.f);
+                if(scenario<12){set("osc1Unison",7);set("osc2Unison",7);}
+                if(scenario>=14){set("attack",.16f);set("release",1.0f);}
+            }
             const bool playing=scenario!=0&&scenario!=6;
             p->prepareToPlay(rate,blockSize);
             juce::AudioBuffer<float> audio(2,blockSize);
@@ -61,7 +67,7 @@ inline int run(bool economy=false){
             for(int i=0;i<warmup+measured;++i){
                 midi.clear();
                 if(i==0&&playing){
-                    if(scenario==1)midi.addEvent(juce::MidiMessage::noteOn(1,60,.8f),0);
+                    if(scenario==1||scenario==10||scenario==11)midi.addEvent(juce::MidiMessage::noteOn(1,60,.8f),0);
                     else for(int note:chord)midi.addEvent(juce::MidiMessage::noteOn(1,note,.7f),0);
                 }
                 if(scenario==8&&i==warmup/2)for(int note:chord)midi.addEvent(juce::MidiMessage::noteOff(1,note),0);
