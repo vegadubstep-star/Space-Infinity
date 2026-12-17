@@ -120,6 +120,8 @@ struct Engine{
  double voiceLow[2]{},voiceTop[2]{},lowPole=0,topPole=0,colourGain[3]{1,1,1},dcPole=0,holdPeriod=1;
  double sr=48000,phase=0,slow=0,key=1,hold=0,held[2]{},dc[2]{},prev[2]{},env[6]{},gr[6]{},blend=1;
  int type=0,step=0;bool first=true;V p{};std::vector<Spec> spec;
+ double parameterSlew=0;
+ Co driveFilter{};double filterKey[3]{};bool filterValid=false;
  Delay delay[4];SV filt[2][4],eq[21][2][8],bell[2][2],det[2][2],solo[2][2];Split main[2],side[2];
  Co dynamicBell[2]{};
  double bellDb[2]{},multiGain=1;
@@ -128,7 +130,7 @@ struct Engine{
  Co widthHP{}; SV widthState{};
  double width=1,widthK=0,midPower=0,sidePower=0,powerK=0;
  bool widthInit=false;
- void prepare(int kind,double rate){*this=Engine{};sr=rate;
+ void prepare(int kind,double rate){*this=Engine{};sr=rate;parameterSlew=1-std::exp(-16/(sr*.009));
  if(kind==5){
   widthHP=co(4,220,0,.7071,sr);
   widthK=-std::expm1(-1/(sr*.008));powerK=-std::expm1(-1/(sr*.09));
@@ -145,7 +147,7 @@ struct Engine{
  void transition(){bridgeLength=std::max(1,int(.001*sr));bridgeLeft=remaining?bridgeLength:0;oldMix=voiceMix;oldVoices=activeVoices;oldPhase=phase;remaining=span=std::max(1,int(.012*sr));}
  void note(int midi){key=std::exp2((midi-60)/12.);if(type==4&&p[5]>.5){if(activeVoices>=0)transition();phase=0;}}
  void update(const V& target){
- double smooth=1-std::exp(-16/(sr*.009));
+ const double smooth=parameterSlew;
  bool changed=first;
  for(int i=0;i<int(spec.size());i++){
   double value=first||!spec[i].menu.empty()?target[i]:p[i]+smooth*(target[i]-p[i]);
@@ -179,7 +181,15 @@ struct Engine{
  if(type==6){eqSolo=-1;for(int j=0;j<21;j++){int i=2+j*7;if(p[i+6])eqSolo=j;
  ec[j].tune(p,j,sr,j==eqSolo);}}
  if(type==8)simple.tune(p,sr);if(type==7){double f[]={p[2],p[3],p[4]};std::sort(f,f+3);for(int j=0;j<3;j++)cross[j]=co(3,f[j],0,.70710678,sr);}}
- double filter(int c,double x){auto a=co(3,p[4]*(p[9]?key:1),0,p[5],sr);double u=p[6]*.02;a.l=clip(1-u);a.m=1-std::abs(u-1);a.h=clip(u-1);return a.tick(filt[c][0],x);}
+ double filter(int c,double x){
+  const double frequency=p[4]*(p[9]?key:1),q=p[5],u=p[6]*.02;
+  if(!filterValid||filterKey[0]!=frequency||filterKey[1]!=q||filterKey[2]!=u){
+   filterValid=true;filterKey[0]=frequency;filterKey[1]=q;filterKey[2]=u;
+   driveFilter=co(3,frequency,0,q,sr);
+   driveFilter.l=clip(1-u);driveFilter.m=1-std::abs(u-1);driveFilter.h=clip(u-1);
+  }
+  return driveFilter.tick(filt[c][0],x);
+ }
  void distortion(double* x,float& l,float& r){
  if(lastFactor!=factor){for(auto& ch:os){ch.outer={};ch.inner={};}lastFactor=factor;}
  double wet[2];
