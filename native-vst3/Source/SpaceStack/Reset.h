@@ -20,12 +20,13 @@ struct EmbeddedModulationHost {
  virtual bool dropModulation(const String&,RangedAudioParameter&,Component&)=0;
  virtual void inspectModulation(RangedAudioParameter&,Component&)=0;
  virtual void removeModulation(RangedAudioParameter&,RangedAudioParameter&)=0;
+ virtual void toggleModulationPolarity(RangedAudioParameter&,RangedAudioParameter&) {}
  virtual RangedAudioParameter* activeModulationAmount(RangedAudioParameter&)=0;
  virtual void selectModulationTarget(RangedAudioParameter&)=0;
 };
 template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
  using Base::Base;
- bool popup=false,modulationHover=false,modulationCancelled=false;
+ bool popup=false,modulationHover=false,modulationCancelled=false,polarityClickPending=false;
  RangedAudioParameter* modulationDrag=nullptr;float modulationStart=0,modulationOriginal=0;juce::Point<float> modulationScreen;
  EmbeddedModulationHost* modulationHost()const{for(auto* c=this->getParentComponent();c;c=c->getParentComponent())if(auto* host=dynamic_cast<EmbeddedModulationHost*>(c))return host;return nullptr;}
  bool isInterestedInDragSource(const DragAndDropTarget::SourceDetails& d)override{auto* host=modulationHost();return this->isEnabled()&&parameter&&host&&d.description.toString().startsWith("INFINITY:")&&host->acceptsModulation(*parameter);}
@@ -103,12 +104,12 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
  }
 
  void mouseDown(const MouseEvent& e)override{
-  if(!this->isEnabled())return;modulationCancelled=false;
+  if(!this->isEnabled())return;modulationCancelled=false;polarityClickPending=false;
   if(parameter)if(auto* host=modulationHost())if(host->acceptsModulation(*parameter)){
    host->selectModulationTarget(*parameter);
    auto* depth=host->activeModulationAmount(*parameter);
    if(depth&&!e.mods.isPopupMenu()&&(e.mods.isAltDown()||depthHit(e.getEventRelativeTo(this).position))){
-    popup=false;modulationDrag=depth;modulationOriginal=modulationStart=depth->convertFrom0to1(depth->getValue());
+    popup=false;modulationDrag=depth;polarityClickPending=e.mods.isShiftDown()&&e.mods.isAltDown();modulationOriginal=modulationStart=depth->convertFrom0to1(depth->getValue());
     modulationScreen=e.eventComponent->localPointToGlobal(e.position);depth->beginChangeGesture();e.source.enableUnboundedMouseMovement(true,false);this->repaint();return;
    }
    if(e.mods.isPopupMenu()){
@@ -135,7 +136,7 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
  bool keyPressed(const KeyPress& key)override{
   if(modulationDrag&&key.getKeyCode()==KeyPress::escapeKey){
    modulationDrag->setValueNotifyingHost(modulationDrag->convertTo0to1(modulationOriginal));modulationDrag->endChangeGesture();modulationDrag=nullptr;
-   Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);modulationCancelled=true;this->repaint();return true;
+   Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);modulationCancelled=true;polarityClickPending=false;this->repaint();return true;
   }
   return modulationDrag?false:Base::keyPressed(key);
  }
@@ -143,6 +144,7 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
  void mouseDrag(const MouseEvent& e)override{
   if(!this->isEnabled()||modulationCancelled)return;
   if(modulationDrag){
+   if(e.getDistanceFromDragStartX()!=0||e.getDistanceFromDragStartY()!=0)polarityClickPending=false;
    const auto screen=e.eventComponent->localPointToGlobal(e.position);
    const float pixels=float(modulationScreen.y-screen.y);
    const auto name=parameter?parameter->getName(160):String{};
@@ -157,8 +159,9 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
   }else if(!popup)Base::mouseDrag(e);
  }
  void mouseUp(const MouseEvent& e)override{
+  const bool toggle=polarityClickPending&&!e.mouseWasDraggedSinceMouseDown();polarityClickPending=false;
   if(modulationCancelled){modulationCancelled=false;popup=false;return;}
-  if(modulationDrag){e.source.enableUnboundedMouseMovement(false);modulationDrag->endChangeGesture();modulationDrag=nullptr;this->repaint();}
+  if(modulationDrag){auto* depth=modulationDrag;e.source.enableUnboundedMouseMovement(false);depth->endChangeGesture();modulationDrag=nullptr;if(toggle&&parameter)if(auto* host=modulationHost())host->toggleModulationPolarity(*parameter,*depth);this->repaint();}
   else if(!popup)Base::mouseUp(e);popup=false;
  }
  void mouseWheelMove(const MouseEvent& e,const MouseWheelDetails& wheel)override{
@@ -171,7 +174,7 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
 #endif
   Base::mouseWheelMove(e,wheel);
  }
- void enablementChanged()override{if(!this->isEnabled()&&modulationDrag){modulationDrag->endChangeGesture();modulationDrag=nullptr;modulationCancelled=true;Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}Base::enablementChanged();}
+ void enablementChanged()override{if(!this->isEnabled()&&modulationDrag){modulationDrag->endChangeGesture();modulationDrag=nullptr;modulationCancelled=true;polarityClickPending=false;Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}Base::enablementChanged();}
  ~ResetControl()override{if(modulationDrag){modulationDrag->endChangeGesture();Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}}
  void mouseDoubleClick(const MouseEvent& e)override{if(this->isEnabled()&&!e.mods.isPopupMenu()){
   if(parameter&&(e.mods.isAltDown()||depthHit(e.getEventRelativeTo(this).position)))if(auto* host=modulationHost())if(auto* depth=host->activeModulationAmount(*parameter)){
@@ -203,3 +206,4 @@ template<class Attachment>struct Bound:Attachment{
 #endif
  }
 };
+

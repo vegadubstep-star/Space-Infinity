@@ -1,5 +1,6 @@
 #pragma once
 #include "../Source/PluginEditor.h"
+#include "HostParameterInventory.h"
 #include <stdexcept>
 #include <iostream>
 namespace controlchecks {
@@ -8,14 +9,14 @@ inline juce::Component* named(juce::Component& c,const juce::String& name){if(c.
 inline juce::MouseEvent event(juce::Component& c,juce::Point<float> at,juce::Point<float> start,bool fine=false){const auto now=juce::Time::getCurrentTime();return {juce::Desktop::getInstance().getMainMouseSource(),at,juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier|(fine?juce::ModifierKeys::shiftModifier:0)),1,0,0,0,0,&c,&c,now,start,now,1,at!=start};}
 inline void run(){
  auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(0);
- int audited=0;for(auto* parameter:p->getParameters())if(auto* a=dynamic_cast<juce::RangedAudioParameter*>(parameter)){
+ const int expected=hostinventory::verify(*p);int audited=0;for(auto* parameter:p->getParameters())if(auto* a=dynamic_cast<juce::RangedAudioParameter*>(parameter)){
   const double lo=a->convertFrom0to1(0),hi=a->convertFrom0to1(1);const auto response=controlresponse::profile(a->paramID,a->getName(120),lo,hi,a->isDiscrete());double previous=lo;
   for(int n=0;n<=64;++n){const double pos=n/64.0,value=controlresponse::fromPosition(response,pos,lo,hi);
    require(std::isfinite(value)&&value>=lo-1.e-7&&value<=hi+1.e-7&&value>=previous-1.e-7,"parameter response is non-monotonic or out of range");previous=value;
    if(!a->isDiscrete())require(std::abs(controlresponse::toPosition(response,value,lo,hi)-pos)<.00001,"parameter response inverse is inconsistent");}
   ++audited;
  }
- require(audited==10556,"parameter response inventory changed");
+ require(audited==expected,"parameter response inventory changed");
  const auto drag=[&](float scale,bool fine,bool diagonal){
   juce::Component outer,parent;outer.setBounds(0,0,1800,1800);outer.addAndMakeVisible(parent);parent.setBounds(30,30,700,700);parent.setTransform(juce::AffineTransform::scale(scale));
   ModSlider knob;parent.addAndMakeVisible(knob);knob.setBounds(50,50,100,100);knob.initialiseModulation(*p,"cutoff");knob.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
@@ -38,10 +39,10 @@ inline void run(){
  PrecisionSlider pan;pan.setRange(-1,1);pan.setControlProfile("osc1Pan","Oscillator pan");pan.setValue(-.02);pan.mouseWheelMove(event(pan,start,start),wheel);require(std::abs(pan.getValue())<.000001,"pan does not snap to centre");
  ModSlider inlineValue;inlineValue.initialiseModulation(*p,"drive");inlineValue.setBounds(0,0,180,48);inlineValue.setSliderStyle(juce::Slider::RotaryVerticalDrag);inlineValue.setTextBoxStyle(juce::Slider::TextBoxRight,false,48,13);juce::AudioProcessorValueTreeState::SliderAttachment inlineBinding(p->state,"drive",inlineValue);
  require(p->dropModulation("INFINITY:LFO:1","drive"),"inline-value control refuses modulation");const auto depth=p->modulationDepthFor("INFINITY:LFO:1","drive");auto* depthParameter=p->state.getParameter(depth);depthParameter->setValueNotifyingHost(depthParameter->convertTo0to1(.2f));inlineValue.getProperties().set("selectedModSource","INFINITY:LFO:1");
- const auto plot=inlineValue.getLookAndFeel().getSliderLayout(inlineValue).sliderBounds.toFloat();const auto ring=plot.getCentre()+juce::Point<float>(instrument::knobRadius(inlineValue,plot.getWidth(),plot.getHeight())*1.13f,0),ringEnd=ring.translated(0,-35);const float baseDrive=p->state.getRawParameterValue("drive")->load();
+ const auto plot=inlineValue.getLookAndFeel().getSliderLayout(inlineValue).sliderBounds.toFloat();const auto affordance=modulationui::affordance(inlineValue,instrument::knobRadius(inlineValue,plot.getWidth(),plot.getHeight())*1.13f);const auto ring=affordance.track.getCentre().getPointOnCircumference(affordance.radius,0),ringEnd=ring.translated(0,-35);const float baseDrive=p->state.getRawParameterValue("drive")->load();
  inlineValue.mouseDown(event(inlineValue,ring,ring));inlineValue.mouseDrag(event(inlineValue,ringEnd,ring));inlineValue.mouseUp(event(inlineValue,ringEnd,ring));require(std::abs(p->state.getRawParameterValue(depth)->load()-.27f)<.0001&&p->state.getRawParameterValue("drive")->load()==baseDrive,"inline readout moves modulation ring hit target away from drawing");
  const auto put=[&](const char* id,float value){auto* a=p->state.getParameter(id);a->setValueNotifyingHost(a->convertTo0to1(value));};
- put("ampLong",1);put("attack",.5f);put("release",.8f);
+ put("padEnvelopeRange",0);put("ampLong",1);put("attack",.5f);put("release",.8f);
  EnvelopePane pane(*p,true,[](std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>){});pane.setSize(300,240);
  auto* attack=dynamic_cast<ModSlider*>(named(pane,"Amp ATTACK"));auto* release=dynamic_cast<ModSlider*>(named(pane,"Amp RELEASE"));require(attack&&release,"main envelope controls missing");
  require(std::abs(p->state.getRawParameterValue("attack")->load()-.5f)<.00001&&std::abs(p->state.getRawParameterValue("release")->load()-.8f)<.00001,"opening an envelope rewrites legacy timing");
@@ -55,6 +56,6 @@ inline void run(){
  ModSlider volume;volume.initialiseModulation(*p,"gain");volume.setRange(0,1);require(std::abs(volume.getValueFromText("-6.0206 dB")-.5)<.00001&&std::abs(volume.getValueFromText("50%")-.5)<.00001,"gain dB / old percentage text does not round trip");
  require(volume.getValueFromText("mute")==0,"mute text is not zero");
  PrecisionSlider ratio;ratio.setControlProfile("compRatio","Ratio");ratio.setRange(1,20);ratio.setValue(4);require(ratio.getTextFromValue(4)=="4.00:1"&&ratio.getValueFromText("8:2")==4&&ratio.getValueFromText("8")==8&&ratio.getValueFromText("8:0")==4,"compressor ratio text does not round trip");
- std::cout<<"Control responses: 10556 monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
+ std::cout<<"Control responses: "<<audited<<" monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
 }
 }

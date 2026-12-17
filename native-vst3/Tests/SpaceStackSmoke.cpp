@@ -1,5 +1,6 @@
 #include "../Source/PluginEditor.h"
 #include "../Source/StudioRack.h"
+#include "HostParameterInventory.h"
 #include <iostream>
 #include <stdexcept>
 namespace {
@@ -12,7 +13,7 @@ void capture(juce::Component& c,const juce::File& f){f.getParentDirectory().crea
 int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySuiteTest",{},false);
  auto p=std::make_unique<SpaceInfinityProcessor>(folder);auto inventory=juce::JSON::parse(legacy);auto* rows=inventory["parameters"].getArray();require(rows&&rows->size()==1248,"legacy inventory missing");
- const int suiteEnd=1248+p->suiteFx().parameterCount();require(p->getParameters().size()==suiteEnd+26,"suite/arp/repeat parameters not appended");require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters().getLast())->paramID=="signatureVoicing","signature host ID must be appended");
+ hostinventory::verify(*p);const int suiteEnd=1248+p->suiteFx().parameterCount();require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters().getLast())->paramID=="signatureVoicing","signature host ID must be appended");
  for(int i=0;i<1248;++i){auto* a=dynamic_cast<juce::RangedAudioParameter*>(p->getParameters()[i]);const auto& row=rows->getReference(i);require(a&&a->paramID==row["id"].toString(),"legacy parameter order changed");require(a->getName(120)==row["name"].toString(),"legacy host name changed");for(const auto& field:{juce::String("minimum"),juce::String("maximum"),juce::String("host_default")}){float actual=field=="minimum"?a->convertFrom0to1(0):field=="maximum"?a->convertFrom0to1(1):a->convertFrom0to1(a->getDefaultValue());require(std::abs(actual-float(row[juce::Identifier(field)]))<1e-5f,"legacy parameter range/default changed");}}
  for(int i=1248;i<suiteEnd;++i)require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[i])->paramID.startsWith("SS_"),"suite host prefix missing");
  const char* arpIds[]{"tranceArpEnabled","tranceArpPreset","tranceArpLatch","tranceArpClock","tranceArpSwing","tranceArpSeed","tranceArpVariation","tranceArpNoteMode","tranceArpCustom"};for(int i=0;i<9;++i)require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[suiteEnd+i])->paramID==arpIds[i],"arp tail moved legacy/suite host mappings");
@@ -54,9 +55,18 @@ int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
   const auto amount=p->modulationDepthFor("INFINITY:MACRO:0",id);set(*p,amount,.1f);const auto first=p->modulationDepthFor("INFINITY:LFO:0",id);set(*p,first,.2f);
   const auto at=delay->getLocalBounds().toFloat().getCentre();const auto to=delay->getLocalPoint(nullptr,delay->localPointToGlobal(at)+juce::Point<float>(0,-35));
   const int flags=juce::ModifierKeys::leftButtonModifier|juce::ModifierKeys::altModifier;
-  const auto event=[&](juce::Point<float> pos,bool dragged){auto now=juce::Time::getCurrentTime();return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),pos,juce::ModifierKeys(flags),1,0,0,0,0,delay,delay,now,at,now,1,dragged);};
+  const auto event=[&](juce::Point<float> pos,bool dragged,bool fine=false){auto now=juce::Time::getCurrentTime();return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),pos,juce::ModifierKeys(flags|(fine?juce::ModifierKeys::shiftModifier:0)),1,0,0,0,0,delay,delay,now,at,now,1,dragged);};
   delay->mouseDown(event(at,false));delay->mouseDrag(event(to,true));delay->mouseUp(event(to,true));
   require(p->state.getRawParameterValue(amount)->load()>.1f&&std::abs(p->state.getRawParameterValue(first)->load()-.2f)<.0001f&&p->state.getRawParameterValue(id)->load()==base,"embedded depth drag edits selected route only");
+  editor->getTopLevelComponent()->getProperties().set("selectedModSource","INFINITY:LFO:0");
+  juce::String polarity;for(int slot=0;slot<16;++slot)if(p->flexibleDepthId(3,slot)==first)polarity=SpaceInfinityProcessor::modulationPolarityId(3,slot);
+  require(polarity.isNotEmpty(),"embedded LFO polarity parameter missing");set(*p,polarity,0);
+  delay->mouseDown(event(at,false,true));delay->mouseUp(event(at,false,true));
+  require(p->state.getRawParameterValue(polarity)->load()==1&&std::abs(p->state.getRawParameterValue(first)->load()-.2f)<.0001f&&p->state.getRawParameterValue(id)->load()==base,"FX Shift-Alt-click toggles polarity only");
+  delay->mouseDown(event(at,false,true));delay->mouseDrag(event(to,true,true));delay->mouseUp(event(to,true,true));
+  require(p->state.getRawParameterValue(polarity)->load()==1&&p->state.getRawParameterValue(first)->load()>.2f&&p->state.getRawParameterValue(id)->load()==base,"FX fine depth drag preserves polarity and base");
+  delay->mouseDown(event(at,false,true));delay->mouseUp(event(at,false,true));
+  require(p->state.getRawParameterValue(polarity)->load()==0,"FX second polarity click restores original direction");
   auto* mod=dynamic_cast<juce::Button*>(find(*editor,"Inspect selected parameter modulation"));require(mod&&bool(mod->onClick),"MOD inspector missing");mod->onClick();
   auto* inspector=find(*editor,"Modulation inspector");require(inspector,"new delay inspector absent");auto* owner=inspector->findParentComponentOfClass<juce::CallOutBox>();
   require(owner&&owner->getParentComponent()==editor.get()&&owner->isAlwaysOnTop(),"delay inspector must be above rack");

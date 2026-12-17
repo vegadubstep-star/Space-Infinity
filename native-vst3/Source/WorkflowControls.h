@@ -17,14 +17,14 @@ class ModSlider:public PrecisionSlider,public juce::DragAndDropTarget {
         Amount(SpaceInfinityProcessor& p,const juce::String& id,const juce::String& caption,std::function<void()> erase){setSize(310,130);title.setText(caption,juce::dontSendNotification);title.setBounds(10,5,290,28);slider.setBounds(10,38,290,38);slider.setTextBoxStyle(juce::Slider::TextBoxRight,false,76,25);slider.setSliderStyle(juce::Slider::LinearHorizontal);binding=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,slider);slider.setName("Modulation amount");slider.setControlProfile(id,"Modulation depth");slider.setModulationAmountPrecision(caption);slider.setMouseDragSensitivity(350);slider.textFromValueFunction=[](double v){return (v>0?"+":"")+juce::String(v*100,2)+" %";};slider.valueFromTextFunction=[](const juce::String& s){return s.getDoubleValue()/100;};slider.updateText();zero.setBounds(10,89,90,27);remove.setBounds(190,89,110,27);zero.onClick=[this]{slider.setValue(0,juce::sendNotificationSync);};remove.onClick=std::move(erase);addAndMakeVisible(title);addAndMakeVisible(slider);addAndMakeVisible(zero);addAndMakeVisible(remove);}
         void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff202429));}
     };
-    SpaceInfinityProcessor* processor=nullptr;juce::String id;int target=-1,legacyTarget=-1;bool hovering=false;juce::RangedAudioParameter* draggedAmount=nullptr;float amountStart=0;juce::Point<float> amountScreen;bool amountCancelled=false;float amountOriginal=0;
+    SpaceInfinityProcessor* processor=nullptr;juce::String id;int target=-1,legacyTarget=-1;bool hovering=false;juce::RangedAudioParameter* draggedAmount=nullptr;float amountStart=0;juce::Point<float> amountScreen;bool amountCancelled=false,polarityClickPending=false;float amountOriginal=0;
     juce::RangedAudioParameter* displayedAmount=nullptr;juce::String displayedTag;
     modulationui::Affordance depthAffordance(){
         auto b=getLookAndFeel().getSliderLayout(*this).sliderBounds;
         return modulationui::affordance(*this,isRotary()?instrument::knobRadius(*this,float(b.getWidth()),float(b.getHeight()))*1.13f:-1.f);
     }
     juce::String destinationName()const{if(processor)if(auto* p=processor->state.getParameter(id))return p->getName(160);return getName();}
-    void clearGesture(){if(draggedAmount){draggedAmount->endChangeGesture();draggedAmount=nullptr;juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;}}
+    void clearGesture(){polarityClickPending=false;if(draggedAmount){draggedAmount->endChangeGesture();draggedAmount=nullptr;juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;}}
     void setDepth(const Assignment& a,float value){if(auto* p=processor->state.getParameter(a.depth)){p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(juce::jlimit(-1.f,1.f,value)));p->endChangeGesture();repaint();}}
     std::unique_ptr<juce::Component> amount;std::unique_ptr<juce::CallOutBox> popup;
     std::vector<Assignment> assignments()const{
@@ -54,7 +54,7 @@ public:
     bool keyPressed(const juce::KeyPress& key)override{
         if(draggedAmount&&key.getKeyCode()==juce::KeyPress::escapeKey){
             draggedAmount->setValueNotifyingHost(draggedAmount->convertTo0to1(amountOriginal));draggedAmount->endChangeGesture();draggedAmount=nullptr;
-            juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;repaint();return true;
+            juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;polarityClickPending=false;repaint();return true;
         }
         return draggedAmount?false:PrecisionSlider::keyPressed(key);
     }
@@ -72,27 +72,27 @@ public:
         // Keep hover help an overview; full actions remain in the right-click menu.
         text+="\nShift-drag for small changes. Right-click for options.";if(isModulationDestination())text+=" Drag an LFO, macro or AMP ENV onto this control.";
         const auto routes=assignments();
-        if(!routes.empty()){const auto a=active(routes);text+="\n"+a.title+": "+amountText(a)+". Drag the coloured ring, percentage or lit edge to change its amount.";}
+        if(!routes.empty()){const auto a=active(routes);text+="\n"+a.title+": "+amountText(a)+". Drag the coloured ring, percentage or lit edge to change its amount.";if(SpaceInfinityProcessor::modulationPolarityId(a.source,a.slot,a.legacy).isNotEmpty())text+=" Shift-Alt-click switches polarity.";}
         return text;
     }
     void closeAmountPopup(juce::Component* keep=nullptr){if(keep&&(keep==this||(popup&&popup->isParentOf(keep))))return;popup.reset();amount.reset();}
     void showInspector(){if(!processor||id.isEmpty())return;if(auto* host=popupHostFor(this))host->dismissPopupsFor(this);popup.reset();amount.reset();amount=std::make_unique<ModulationInspector>(*processor,id);auto* parent=dynamic_cast<juce::Component*>(popupHostFor(this));popup=std::make_unique<juce::CallOutBox>(*amount,parent?parent->getLocalArea(this,getLocalBounds()):getScreenBounds(),parent);popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);}
     void showAmount(const juce::String& depth,const juce::String& caption){if(!processor||depth.isEmpty())return;if(auto* host=popupHostFor(this))host->dismissPopupsFor(this);for(const auto& a:assignments())if(a.depth==depth){select(a);break;}popup.reset();amount.reset();juce::Component::SafePointer<ModSlider> safe(this);amount=std::make_unique<Amount>(*processor,depth,caption,[safe,depth]{if(safe)for(const auto& a:safe->assignments())if(a.depth==depth){safe->erase(a);break;}});auto* parent=dynamic_cast<juce::Component*>(popupHostFor(this));const auto anchor=parent?parent->getLocalArea(this,getLocalBounds()):getScreenBounds();popup=std::make_unique<juce::CallOutBox>(*amount,anchor,parent);popup->setLookAndFeel(&getLookAndFeel());popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);}
     void mouseDown(const juce::MouseEvent& e)override{
-        if(!isEnabled())return;amountCancelled=false;
+        if(!isEnabled())return;amountCancelled=false;polarityClickPending=false;
         if(processor)getTopLevelComponent()->getProperties().set("inspectedParameter",id);
         if(processor&&!e.mods.isPopupMenu()){
             const auto routes=assignments();
             if(!routes.empty()&&(e.mods.isAltDown()||modulationui::depthHit(depthAffordance(),e.getEventRelativeTo(this).position))){
-                const auto a=active(routes);select(a);draggedAmount=processor->state.getParameter(a.depth);
+                const auto a=active(routes);select(a);draggedAmount=processor->state.getParameter(a.depth);polarityClickPending=e.mods.isShiftDown()&&e.mods.isAltDown()&&SpaceInfinityProcessor::modulationPolarityId(a.source,a.slot,a.legacy).isNotEmpty();
                 amountOriginal=amountStart=draggedAmount->convertFrom0to1(draggedAmount->getValue());amountScreen=e.eventComponent->localPointToGlobal(e.position);
                 draggedAmount->beginChangeGesture();e.source.enableUnboundedMouseMovement(true,false);repaint();return;
             }
         }
         if(!processor||!e.mods.isPopupMenu()){PrecisionSlider::mouseDown(e);return;}if(auto* host=popupHostFor(this))host->dismissPopupsFor(this);closeAmountPopup();const auto routes=assignments();juce::PopupMenu menu;menu.addItem(2,"Reset control");menu.addItem(3,"Type value...");menu.addItem(4,"Copy value");menu.addItem(5,"Paste value");menu.addItem(6,"Modulation inspector...");const auto selectedDepth=routes.empty()?juce::String{}:active(routes).depth;if(selectedDepth.isNotEmpty()){menu.addItem(7,"Zero selected modulation");menu.addItem(8,"Invert selected modulation");menu.addItem(9,"Remove selected modulation");}menu.addSeparator();for(size_t i=0;i<routes.size();++i){menu.addItem(100+int(i),routes[i].title+" amount...");menu.addItem(2000+int(i),"Invert "+routes[i].title+" amount");menu.addItem(1000+int(i),"Remove "+routes[i].title);menu.addItem(4000+int(i),(processor->state.getRawParameterValue(routes[i].depth)->load()==0?"Enable ":"Bypass ")+routes[i].title);if(SpaceInfinityProcessor::modulationPolarityId(routes[i].source,routes[i].slot,routes[i].legacy).isNotEmpty())menu.addItem(3000+int(i),bipolar(routes[i])?"Use unidirectional "+routes[i].title:"Use bidirectional "+routes[i].title);}if(routes.empty())menu.addItem(1,"Drag an LFO, AMP ENV or macro here",false);juce::Component::SafePointer<ModSlider> safe(this);menu.showMenuAsync(juce::PopupMenu::Options{}.withTargetComponent(this),[safe,routes,selectedDepth,menuId=id](int action){if(!safe||safe->id!=menuId)return;if(action>=7&&action<=9){for(const auto& a:routes)if(a.depth==selectedDepth){if(action==9)safe->erase(a);else safe->setDepth(a,action==7?0.f:-safe->processor->state.getRawParameterValue(a.depth)->load());break;}return;}if(action==6){safe->showInspector();return;}if(action==3){safe->showTextBox();return;}if(action==4||action==5){safe->keyPressed(juce::KeyPress(action==4?'C':'V',juce::ModifierKeys::commandModifier,0));return;}if(action==2){auto* parameter=safe->processor->state.getParameter(safe->id);safe->setEditedValue(parameter->convertFrom0to1(parameter->getDefaultValue()));return;}if(action>=4000){const int i=action-4000;if(i<int(routes.size()))safe->bypass(routes[size_t(i)]);return;}if(action<100)return;const bool polarity=action>=3000,invert=!polarity&&action>=2000,remove=!polarity&&!invert&&action>=1000;const int i=action-(polarity?3000:invert?2000:remove?1000:100);if(i<0||i>=int(routes.size()))return;const auto a=routes[size_t(i)];safe->select(a);if(polarity)safe->togglePolarity(a);else if(invert){auto* p=safe->processor->state.getParameter(a.depth);p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(-p->convertFrom0to1(p->getValue())));p->endChangeGesture();safe->repaint();}else if(remove)safe->erase(a);else safe->showAmount(a.depth,a.title+" -> "+safe->getName());});}
     void modifierKeysChanged(const juce::ModifierKeys& modifiers)override {if(!draggedAmount)PrecisionSlider::modifierKeysChanged(modifiers);}
-    void mouseDrag(const juce::MouseEvent& e)override{if(amountCancelled||!isEnabled())return;if(draggedAmount){const auto screen=e.eventComponent->localPointToGlobal(e.position);const float value=juce::jlimit(-1.0f,1.0f,amountStart+modulationui::delta(float(amountScreen.y-screen.y),destinationName(),e.mods.isShiftDown(),amountStart));amountStart=value;amountScreen=screen;draggedAmount->setValueNotifyingHost(draggedAmount->convertTo0to1(value));repaint();}else PrecisionSlider::mouseDrag(e);}
-    void mouseUp(const juce::MouseEvent& e)override{if(amountCancelled){amountCancelled=false;return;}if(draggedAmount){e.source.enableUnboundedMouseMovement(false);draggedAmount->endChangeGesture();draggedAmount=nullptr;repaint();}else PrecisionSlider::mouseUp(e);}
+    void mouseDrag(const juce::MouseEvent& e)override{if(amountCancelled||!isEnabled())return;if(draggedAmount){if(e.getDistanceFromDragStartX()!=0||e.getDistanceFromDragStartY()!=0)polarityClickPending=false;const auto screen=e.eventComponent->localPointToGlobal(e.position);const float value=juce::jlimit(-1.0f,1.0f,amountStart+modulationui::delta(float(amountScreen.y-screen.y),destinationName(),e.mods.isShiftDown(),amountStart));amountStart=value;amountScreen=screen;draggedAmount->setValueNotifyingHost(draggedAmount->convertTo0to1(value));repaint();}else PrecisionSlider::mouseDrag(e);}
+    void mouseUp(const juce::MouseEvent& e)override{const bool toggle=polarityClickPending&&!e.mouseWasDraggedSinceMouseDown();polarityClickPending=false;if(amountCancelled){amountCancelled=false;return;}if(draggedAmount){const auto depth=draggedAmount->paramID;e.source.enableUnboundedMouseMovement(false);draggedAmount->endChangeGesture();draggedAmount=nullptr;if(toggle)for(const auto& a:assignments())if(a.depth==depth){togglePolarity(a);break;}repaint();}else PrecisionSlider::mouseUp(e);}
     void mouseDoubleClick(const juce::MouseEvent& e)override{
         if(isEnabled()&&!e.mods.isPopupMenu()){
             const auto routes=assignments();
@@ -124,7 +124,7 @@ public:
             modulationui::paintDepth(g,depthAffordance(),depth->convertFrom0to1(depth->getValue()),displayedTag,instrument::body(10),draggedAmount!=nullptr,isRotary());
         if(hovering)modulationui::paintDropHighlight(g,*this);
     }
-    void enablementChanged()override {if(isEnabled())amountCancelled=false;if(!isEnabled()&&draggedAmount){draggedAmount->endChangeGesture();draggedAmount=nullptr;juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;}PrecisionSlider::enablementChanged();}
+    void enablementChanged()override {if(isEnabled())amountCancelled=false;if(!isEnabled()&&draggedAmount){polarityClickPending=false;draggedAmount->endChangeGesture();draggedAmount=nullptr;juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;}PrecisionSlider::enablementChanged();}
     ~ModSlider()override{if(draggedAmount){draggedAmount->endChangeGesture();juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}popup.reset();amount.reset();}
 };
 class SpringPitchWheel final:public ModSlider {

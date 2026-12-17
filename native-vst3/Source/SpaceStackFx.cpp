@@ -119,6 +119,18 @@ public:
                 native->assignFlexibleSource(source,slot,-1);getTopLevelComponent()->repaint();return;
             }
     }
+    void toggleModulationPolarity(juce::RangedAudioParameter& p,juce::RangedAudioParameter& depth)override{
+        if(!native)return;const int target=targetIndex(p);if(target<0)return;
+        for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot)
+            if(native->flexibleSourceTarget(source,slot)==target&&native->flexibleDepthId(source,slot)==depth.paramID){
+                const auto id=SpaceInfinityProcessor::modulationPolarityId(source,slot);
+                if(id.isNotEmpty())if(auto* polarity=native->state.getParameter(id)){
+                    const float next=polarity->convertFrom0to1(polarity->getValue())>.5f?0.f:1.f;
+                    polarity->beginChangeGesture();polarity->setValueNotifyingHost(polarity->convertTo0to1(next));polarity->endChangeGesture();getTopLevelComponent()->repaint();
+                }
+                return;
+            }
+    }
     void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);auto* parent=dynamic_cast<juce::Component*>(popupHostFor(getParentComponent()));if(!parent)parent=this;callout=std::make_unique<juce::CallOutBox>(*inspector,parent->getLocalArea(&control,control.getLocalBounds()),parent);callout->setAlwaysOnTop(true);callout->toFront(false);callout->enterModalState(false,nullptr,false);}
     void visibilityChanged()override{if(!isShowing()){dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();}}
 };
