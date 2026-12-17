@@ -1,6 +1,9 @@
 #pragma once
 #include <array>
 #include <cmath>
+#if defined(__SSE2__) || defined(_M_X64)
+#include <emmintrin.h>
+#endif
 namespace quality {
 // 0 preserves the original midpoint shaper. 1, 2 and 4 are actual factors.
 inline int latency(int q){return q==4?48:q==2?32:0;}
@@ -17,11 +20,25 @@ inline const auto taps=[]{
  return h;
 }();
 struct History{
- double data[64]{};unsigned pos=0;
- void push(double x){data[--pos&63]=x;}
- double at(unsigned i)const{return data[(pos+i)&63];}
+ // Mirror the circular history so all FIR reads are contiguous. The
+ // taps, arithmetic order and latency remain exactly the same.
+ double data[128]{};unsigned pos=0;
+ void push(double x){pos=(pos-1)&63;data[pos]=data[pos+64]=x;}
+ double at(unsigned i)const{return data[pos+(i&63)];}
  double odd()const{
-  double y=0;for(unsigned i=0;i<16;i++)y+=taps[i]*(at(i)+at(31-i));return y;
+  const double* a=data+pos;
+  double y=0;
+#if defined(__SSE2__) || defined(_M_X64)
+  // Compute two terms at once but add each one in the original order.
+  for(unsigned i=0;i<16;i+=2){
+   const auto lo=_mm_loadu_pd(a+i),hi=_mm_loadu_pd(a+30-i);
+   const auto pair=_mm_mul_pd(_mm_loadu_pd(taps.data()+i),_mm_add_pd(lo,_mm_shuffle_pd(hi,hi,1)));
+   y+=_mm_cvtsd_f64(pair);y+=_mm_cvtsd_f64(_mm_unpackhi_pd(pair,pair));
+  }
+#else
+  for(unsigned i=0;i<16;i++)y+=taps[i]*(a[i]+a[31-i]);
+#endif
+  return y;
  }
 };
 struct Stage{
@@ -63,11 +80,21 @@ struct Stage{
 struct Channel{
  Stage outer,inner;
  History dry,held;
+ unsigned silentFrames=0;
  template<class F> double filtered(double x,int q,F f,bool dense=false){
+  // These finite FIR histories fully drain after 256 exact-zero host
+  // samples. Skip only zero-origin transfers: custom DC-generating
+  // waveshapers still run normally. Relative ring positions are irrelevant
+  // once every cell and both reconstruction memories are zero.
+  if(x==0&&f(0)==0){
+   if(silentFrames>=256)return 0;
+   ++silentFrames;
+  }else silentFrames=0;
   if(q==4)return outer.run(x,[&](double a){return inner.filtered(a,f,dense);});
   return outer.filtered(x,f,dense);
  }
  template<class F> double run(double x,int q,F f){
+  silentFrames=0;
   if(q==4)return outer.run(x,[&](double a){return inner.run(a,f);});
   if(q==2)return outer.run(x,f);
   return f(x);
