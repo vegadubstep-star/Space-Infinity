@@ -19,8 +19,20 @@ inline double gateShape(const V& p,double phase){
 inline double beats(int n){static const double b[]={0,.125,.25,.375,1./6,.5,.75,1./3,1,1.5,2./3,2,4};return b[std::clamp(n,0,12)];}
 struct Ring{
  std::vector<float> b;int pos=0;
- void init(int n){b.assign(n+8,0);}
- void put(double x){b[pos]=float(x);if(++pos==int(b.size()))pos=0;}
+ // Only suspend after every cell has been overwritten below the floor.
+ static constexpr double silenceFloor=1.e-12;
+ size_t quietWrites=0;
+ bool trackSilence=false;
+ void init(int n,bool track=false){b.assign(n+8,0);pos=0;trackSilence=track;quietWrites=b.size();}
+ static bool quiet(double x) noexcept{return std::abs(x)<=silenceFloor;}
+ bool silent() const noexcept{return quietWrites>=b.size();}
+ void put(double x){
+  b[pos]=float(x);
+  if(trackSilence){if(!quiet(b[pos]))quietWrites=0;else if(quietWrites<b.size())++quietWrites;}
+  if(++pos==int(b.size()))pos=0;
+ }
+ // Only used after silent() has established the whole ring is quiet.
+ void advanceQuiet() noexcept{b[pos]=0;if(++pos==int(b.size()))pos=0;}
  double interpolated(double samples)const{return fractionalTap(b,pos,samples);}
  // Centred 20-point Lagrange return tap keeps half-sample stereo
  // repeats balanced even when the wet path is full bandwidth.
@@ -44,7 +56,12 @@ struct Ring{
     weights[j+8]=-weights[j+9]*(j+9)*(f-j)/((11-j)*(f-j+1));
   }
   double value=0;
-  for(int j=-9;j<=10;j++){
+  // Most taps do not cross the circular boundary. Keep the exact
+  // accumulation order while eliminating per-tap wrap tests there.
+  if(base>=10&&base+9<n){
+   const float* samples=b.data()+base+9;
+   for(int j=0;j<20;++j)value+=weights[j]*samples[-j];
+  }else for(int j=-9;j<=10;j++){
    double w=weights[j+9];
    int index=base-j;if(index<0)index+=n;if(index>=n)index-=n;
    value+=w*b[index];
@@ -70,12 +87,12 @@ struct TimeFX{
   fastK=-std::expm1(-1/(.002*sr));slowK=-std::expm1(-1/(.080*sr));
   avgK=-std::expm1(-1/(.32*sr));trimK=-std::expm1(-1/(.035*sr));
   lowK=-std::expm1(-2*pi*180/sr);highK=-std::expm1(-2*pi*3400/sr);
-  if(k==9||k==12)for(int j=0;j<2;j++)lines[j].init(int(sr*(k==9?8.01:.04)));
+  if(k==9||k==12)for(int j=0;j<2;j++)lines[j].init(int(sr*(k==9?8.01:.04)),k==9);
   if(k==9||k==10){
    duckAttack=-std::expm1(-1/(.008*sr));duckRelease=-std::expm1(-1/(.16*sr));
   }
-  if(k==9){scatter[0].init(int(sr*.007));scatter[1].init(int(sr*.011));}
-  if(k==10){for(auto& d:lines)d.init(int(sr*.55));for(auto& d:scatter)d.init(int(sr*.03));}
+  if(k==9){scatter[0].init(int(sr*.007),true);scatter[1].init(int(sr*.011),true);}
+  if(k==10){for(auto& d:lines)d.init(int(sr*.55),true);for(auto& d:scatter)d.init(int(sr*.03),true);}
  }
  double pole(double x,double& z,double hz){z+=(1-std::exp(-2*pi*std::min(.475*sr,hz)/sr))*(x-z);return z;}
  double tone(int c,double x,double low,double high){return pole(x-pole(x,hp[c],low),lp[8+c],high);}
@@ -90,19 +107,48 @@ struct TimeFX{
   duckEnvelope+=(level>duckEnvelope?duckAttack:duckRelease)*(level-duckEnvelope);
   return 1-.0095*amount*clip((duckEnvelope-.015)*5);
  }
+ // Keep EQ tails, gain tracking and automation running even while the
+ // delay network sleeps. The input itself remains present in the dry mix.
+ bool echoNetworkQuiet(const double* x) const noexcept{
+  if(!Ring::quiet(x[0])||!Ring::quiet(x[1]))return false;
+  for(int c=0;c<2;++c)if(!lines[c].silent()||!scatter[c].silent()||
+    !Ring::quiet(hp[c])||!Ring::quiet(lp[8+c])||
+    !Ring::quiet(feedbackLow[c])||!Ring::quiet(feedbackHigh[c]))return false;
+  return true;
+ }
+ bool reverbNetworkQuiet(const double* x) const noexcept{
+  if(!Ring::quiet(x[0])||!Ring::quiet(x[1]))return false;
+  for(int j=0;j<10;++j)if(!lines[j].silent()||!Ring::quiet(lp[j]))return false;
+  for(int j=0;j<8;++j)if(!scatter[j].silent())return false;
+  return Ring::quiet(hp[0])&&Ring::quiet(hp[1]);
+ }
+ void echoReturn(double* x,double l,double r,const V& p){
+  eq.shape(p[16],p[17],p[18],p[19],p[20],p[21],p[22]);eq.set(p[13],p[14],p[15]);eq.tick(l,r);
+  const double duck=duckGain(x,p[24]);mix(x,l*duck,r*duck,p[10],p[11]);
+ }
  void echo(double* x,const V& p){
   if(echoSlew==0)echoSlew=-std::expm1(-1/(sr*.04));
   for(int i=0;i<2;i++)if(echoCut[i]!=p[8+i]){
    echoCut[i]=p[8+i];echoPole[i]=1-std::exp(-2*pi*std::min(.475*sr,echoCut[i])/sr);
   }
-  double y[2];for(int c=0;c<2;c++){
+  for(int c=0;c<2;++c){
    double target=sr*(p[4+c]?60/bpm*beats(int(p[4+c])):p[2+c]*.001);
    time[c]=fresh?target:time[c]+(target-time[c])*echoSlew;
+  }
+  const bool diffuse=p[23]>.5;
+  if(echoNetworkQuiet(x)){
+   for(int c=0;c<2;++c){
+    lines[c].advanceQuiet();
+    if(diffuse&&(!p[7]||c==0))scatter[c].advanceQuiet();
+    hp[c]=lp[8+c]=feedbackLow[c]=feedbackHigh[c]=0;
+   }
+   echoReturn(x,0,0,p);return;
+  }
+  double y[2];for(int c=0;c<2;c++){
    double tap=(p[7]&&c==1)?lines[c].returnTap(time[c]):lines[c].interpolated(time[c]);
    hp[c]+=echoPole[0]*(tap-hp[c]);
    double filtered=tap-(p[8]>20?hp[c]:0);lp[8+c]+=echoPole[1]*(filtered-lp[8+c]);
    y[c]=(p[7]&&c==1)?tap:(p[9]<20000?lp[8+c]:filtered);}
-  const bool diffuse=p[23]>.5;
   if(diffuse)for(int i=0;i<2;++i)if(feedbackCut[i]!=p[18+i]){
    feedbackCut[i]=p[18+i];feedbackPole[i]=-std::expm1(-2*pi*std::min(.475*sr,feedbackCut[i])/sr);
   }
@@ -125,14 +171,26 @@ struct TimeFX{
     a+=amount*(scattered-a);
    }
    lines[c].put(send+feed*(sat==0?a:(1-sat)*a+sat*std::tanh(a)));}
-  eq.shape(p[16],p[17],p[18],p[19],p[20],p[21],p[22]);eq.set(p[13],p[14],p[15]);eq.tick(y[0],y[1]);
-  const double duck=duckGain(x,p[24]);
-  mix(x,y[0]*duck,y[1]*duck,p[10],p[11]);
+  echoReturn(x,y[0],y[1],p);
  }
  // Cache only coefficients, never signal or modulation. Refresh immediately
  // when a smoothed control changes. Both loop delays contribute to decay.
  double roomKey[6]{},lengthMs[8]{},scatterSamples[8]{},loopGain[8]{},scatterGain[8]{},roomPole[3]{};
+ void reverbReturn(double* x,double l,double r,const V& p){
+  eq.shape(p[18],p[19],p[20],p[21],p[22],p[23],p[24]);eq.set(p[15],p[16],p[17]);eq.tick(l,r);
+  const double extra=std::max(0.,p[10]-110.);
+  const double width=std::min(p[10],110.)+extra/(1.+extra/22.);
+  const double duck=duckGain(x,p[25]);
+  mix(x,l*duck,r*duck,width,p[14]);phase+=p[9]/sr;
+ }
  void reverb(double* x,const V& p){
+  if(reverbNetworkQuiet(x)){
+   // All input, feedback and diffusion histories are quiet. Do not reset
+   // ring positions or phase, and never truncate any significant tail.
+   for(int j=0;j<10;++j){lines[j].advanceQuiet();lp[j]=0;}
+   for(int j=0;j<8;++j)scatter[j].advanceQuiet();
+   hp[0]=hp[1]=0;reverbReturn(x,0,0,p);return;
+  }
   const double ms[]={29.7,34.3,39.1,43.7,48.1,53.3,59.9,67.1};
   double y[8],sum=0,early[2],input[2];bool plate=p[2]==1;const double modulation=p[2]==2?1.65:1.;
   for(int c=0;c<2;c++){auto& d=lines[8+c];d.put(x[c]);input[c]=d.read(1+sr*p[3]*.001);
@@ -168,12 +226,7 @@ struct TimeFX{
    double v=sample+early[c]*p[11]*.01;
    hp[c]+=roomPole[1]*(v-hp[c]);v-=p[12]>20?hp[c]:0;lp[8+c]+=roomPole[2]*(v-lp[8+c]);return p[13]<20000?lp[8+c]:v;
   };
-  l=finish(0,l);r=finish(1,r);eq.shape(p[18],p[19],p[20],p[21],p[22],p[23],p[24]);eq.set(p[15],p[16],p[17]);eq.tick(l,r);
-  // Keep the mono sum intact. Ease only the extra side gain above 110%.
-  double extra=std::max(0.,p[10]-110.);
-  double width=std::min(p[10],110.)+extra/(1.+extra/22.);
-  const double duck=duckGain(x,p[25]);
-  mix(x,l*duck,r*duck,width,p[14]);phase+=p[9]/sr;
+  l=finish(0,l);r=finish(1,r);reverbReturn(x,l,r,p);
  }
  void flange(double* x,const V& p){
   // Sweep in octaves so comb notches move evenly through the lead register.
@@ -242,11 +295,17 @@ struct TimeFX{
   }
   power.apply(x,match*wet[0],match*wet[1],amount*(1.55-.55*amount));
  }
+ double gateKey[5]{-1,-1,-1,-1,-1},gateDuration=4,gateSlew=0,gateBassPole=0;
  void rhythm(double* x,const V& p){
-  double duration=bar*std::exp2(p[3]-2)*(p[4]==1?1.5:p[4]==2?2./3:1);
-  phase=cycle(ppq/duration);double target=1-(1-gateShape(p,phase))*.01*p[6];
-  gate+=(-std::expm1(-1/(sr*.001*p[7])))*(target-gate);
-  for(int c=0;c<2;c++){double bass=p[8]>20?pole(x[c],lp[c],p[8]):0;x[c]+=(x[c]-bass)*(gate-1)*p[9]*.01;}
+  if(gateKey[0]!=bar||gateKey[1]!=p[3]||gateKey[2]!=p[4]){
+   gateKey[0]=bar;gateKey[1]=p[3];gateKey[2]=p[4];
+   gateDuration=bar*std::exp2(p[3]-2)*(p[4]==1?1.5:p[4]==2?2./3:1);
+  }
+  if(gateKey[3]!=p[7]){gateKey[3]=p[7];gateSlew=-std::expm1(-1/(sr*.001*p[7]));}
+  if(gateKey[4]!=p[8]){gateKey[4]=p[8];gateBassPole=1-std::exp(-2*pi*std::min(.475*sr,p[8])/sr);}
+  phase=cycle(ppq/gateDuration);double target=1-(1-gateShape(p,phase))*.01*p[6];
+  gate+=gateSlew*(target-gate);
+  for(int c=0;c<2;c++){double bass=0;if(p[8]>20){lp[c]+=gateBassPole*(x[c]-lp[c]);bass=lp[c];}x[c]+=(x[c]-bass)*(gate-1)*p[9]*.01;}
  }
  void process(double* x,const V& p){
   switch(kind){case 9:echo(x,p);break;case 10:reverb(x,p);break;case 11:case 12:motion(x,p);break;case 13:enhance(x,p);break;case 14:rhythm(x,p);break;}
