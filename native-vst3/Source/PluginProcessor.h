@@ -193,6 +193,7 @@ public:
     int flexibleSourceTarget(int source,int slot)const{return flexibleRoute[size_t(flexibleRouteIndex(source,slot))].load();}
     int flexibleTargetIndex(const juce::String& id)const {for(size_t i=0;i<flexibleTargetList.size();++i)if(flexibleTargetList[i].id==id)return int(i);return -1;}
     bool dropModulation(const juce::String&,const juce::String&);
+    bool hasFlexibleModulationRoutes()const noexcept{return flexibleAssigned.load(std::memory_order_relaxed);}
     juce::String modulationDepthFor(const juce::String&,const juce::String&)const;
     int flexibleMacroTarget(int macro,int slot) const {return flexibleRoute[size_t(flexibleRouteIndex(macro,slot))].load();}
     float effectiveParameter(const char* id) const {return param(id);}

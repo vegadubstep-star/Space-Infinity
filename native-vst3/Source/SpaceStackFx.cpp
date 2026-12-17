@@ -3,6 +3,7 @@
 #include "InstrumentFonts.h"
 #include "PrecisionSlider.h"
 #include "ModulationPrecision.h"
+#include "ModulationAffordance.h"
 #include "HelpTooltipWindow.h"
 #include "TimingReadout.h"
 #include <algorithm>
@@ -95,7 +96,7 @@ public:
     bool acceptsModulation(juce::RangedAudioParameter& p)override{return targetIndex(p)>=0;}
     void selectModulationTarget(juce::RangedAudioParameter& p)override{getTopLevelComponent()->getProperties().set("inspectedParameter","SS_"+p.paramID);}
     juce::RangedAudioParameter* activeModulationAmount(juce::RangedAudioParameter& p)override{
-        const int target=targetIndex(p);if(target<0)return nullptr;
+        const int target=targetIndex(p);if(target<0||!native->hasFlexibleModulationRoutes())return nullptr;
         const int preferred=selectedSource(getTopLevelComponent()->getProperties()["selectedModSource"].toString());
         const auto find=[&](int source)->juce::RangedAudioParameter*{
             for(int slot=0;slot<16;++slot)if(native->flexibleSourceTarget(source,slot)==target)

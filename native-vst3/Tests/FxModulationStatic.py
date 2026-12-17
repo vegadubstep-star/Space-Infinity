@@ -50,7 +50,8 @@ o, step = map(int, re.search(r"const int x=(\d+)\+i\*(\d+);", editor).groups())
 lfo_x, lfo_step, lfo_w = map(int, re.search(r"pageLfoSources\[size_t\(i\)\]\.setBounds\((\d+)\+i\*(\d+),h-53,(\d+),28\)", editor).groups())
 macro_w = int(re.search(r"pageMacroSources\[size_t\(i\)\]\.setBounds\(x,h-53,(\d+),28\)",editor).group(1))
 value_x, value_w = map(int, re.search(r"pageMacroAmounts\[size_t\(i\)\]\.setBounds\(x\+(\d+),h-53,(\d+),28\)",editor).groups())
-cells = [(36,191)]
+env_x,env_w=map(int,re.search(r"pageEnvSource\.setBounds\((\d+),h-53,(\d+),28\)",editor).groups())
+cells = [(36,191),(env_x,env_x+env_w)]
 cells += [(lfo_x+i*lfo_step,lfo_x+i*lfo_step+lfo_w) for i in range(3)]
 for i in range(3):
     x=o+i*step

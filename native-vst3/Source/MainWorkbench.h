@@ -241,7 +241,7 @@ public:
     juce::Label hint;
     int referenceGraphHeight=0;
     void matchGraphHeight(int height){if(referenceGraphHeight==height)return;referenceGraphHeight=height;resized();}
-    void select(int i){selected=juce::jlimit(0,2,i);pluck.select(selected);setName("LFO "+juce::String(selected+1)+" editor");selector.setSelectedId(selected+1,juce::dontSendNotification);source.setButtonText("LFO "+juce::String(selected+1)+" +");source.description="INFINITY:LFO:"+juce::String(selected);source.setTooltip("Drag onto a knob or anywhere on SUB to modulate bass level. Ctrl-drag the graph also assigns this LFO. Adjust amount on the destination.");graph.selectLfo(selected);
+    void select(int i){selected=juce::jlimit(0,2,i);pluck.select(selected);setName("LFO "+juce::String(selected+1)+" editor");selector.setSelectedId(selected+1,juce::dontSendNotification);source.setButtonText("LFO "+juce::String(selected+1)+" +");source.description="INFINITY:LFO:"+juce::String(selected);source.setTooltip("Drag directly onto a compatible control, including SUB LEVEL. Ctrl-drag the graph also assigns this LFO. Adjust amount on the destination.");graph.selectLfo(selected);
         advancedBindings.clear();advancedButtonBindings.clear();directionBind.reset();const char* fields[]{"Phase","Delay","Rise","Smooth"};const char* toggles[]{"Mono","Triplet","Dotted","Host"};for(int n=0;n<4;++n){auto& knob=advanced[size_t(n)];const auto id=p.lfoParameterId(selected,fields[n]);knob.initialiseModulation(p,id);knob.setName("LFO "+juce::String(selected+1)+" "+fields[n]);advancedBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,knob));advancedButtonBindings.push_back(std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,p.lfoParameterId(selected,toggles[n]),advancedButtons[size_t(n)]));knob.textFromValueFunction=[n](double v){return n==0?juce::String(v*360,1)+" deg":n==3?juce::String(v,1)+" ms":timingui::duration(v);};knob.valueFromTextFunction=[n](const juce::String& text){return n==0?text.getDoubleValue()/360:n==3?text.getDoubleValue()*(text.containsIgnoreCase("ms")?1:text.trim().endsWithIgnoreCase("s")?1000:1):timingui::secondsFromText(text);};knob.updateText();}directionBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Direction"),direction);
         syncBind.reset();rateBind.reset();modeBind.reset();speedBind.reset();enabledBind.reset();
         syncBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Sync"),sync);rateBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Bars"),rate);modeBind=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,p.lfoParameterId(selected,"Mode"),mode);speedBind=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,p.lfoParameterId(selected,"Speed"),speed);enabledBind=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,p.lfoParameterId(selected,"Enabled"),enabled);speed.initialiseModulation(p,p.lfoParameterId(selected,"Speed"));speed.setName("LFO "+juce::String(selected+1)+" rate");speed.textFromValueFunction=[](double v){return juce::String(v,3)+" Hz";};speed.valueFromTextFunction=timingui::frequencyFromText;speed.updateText();resized();updateTiming();updateShape();repaint();
@@ -444,7 +444,7 @@ public:
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
 };
-class SubPanel:public juce::Component,public juce::DragAndDropTarget {
+class SubPanel:public juce::Component {
     SpaceInfinityProcessor& p;
     juce::ToggleButton on{"SUB"};
     juce::ComboBox wave;
@@ -506,10 +506,6 @@ public:
     void setOscillatorControlsEnabled(bool enabled){
         for(juce::Component* component:std::array<juce::Component*,6>{&on,&wave,&octave,&pan,&level,&octaveValue})
             component->setEnabled(enabled);
-    }
-    bool isInterestedInDragSource(const SourceDetails& details)override{return level.isInterestedInDragSource(details);}
-    void itemDropped(const SourceDetails& details)override{
-        if(level.isInterestedInDragSource(details)){p.state.getParameter("subEnabled")->setValueNotifyingHost(1);level.itemDropped(details);}
     }
     void resized()override{
         auto area=getLocalBounds().reduced(4,0);

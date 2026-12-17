@@ -73,11 +73,13 @@ private:
     struct FxSourceButton final:ModSourceButton {
         juce::String getTooltip()override{
             return description.startsWith("INFINITY:LFO:")
-                ?"Drag onto an FX knob. Click to edit this LFO shape and speed; drag the destination's coloured ring or percentage to adjust depth."
-                :"Drag onto an FX knob. Click to select this macro's assigned depths; use the adjacent slider to hear the macro.";
+                ?"Drag onto any compatible control. Click to edit this LFO; drag the destination’s coloured depth indicator to adjust depth."
+                :description=="INFINITY:ENV:0"?"Drag the amp envelope onto a compatible control. Click to edit the envelope."
+                :"Drag onto any compatible control. Click to select this macro; use the adjacent slider to hear it.";
         }
     };
     std::array<FxSourceButton,3> pageLfoSources,pageMacroSources;
+    FxSourceButton pageEnvSource;
     std::array<PrecisionSlider,3> pageMacroAmounts;
     void refreshFxSources();
     std::array<juce::TextButton,2> unisonButtons;

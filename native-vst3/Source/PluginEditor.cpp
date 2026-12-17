@@ -12,6 +12,41 @@
 #include <array>
 #include <cmath>
 #include <complex>
+// Supply the same draggable sources where a modal panel prevents access to
+// the main-page sources. Keep the panel's own controls and bindings intact.
+class ModulationPopupContent final:public juce::Component,private juce::Timer {
+    std::unique_ptr<juce::Component> body;
+    std::array<ModSourceButton,10> sources;
+    void timerCallback()override{
+        const auto selected=getTopLevelComponent()->getProperties()["selectedModSource"].toString();
+        for(auto& source:sources)source.setToggleState(selected==source.description,juce::dontSendNotification);
+    }
+public:
+    static bool hasDestination(juce::Component& c){
+        if(auto* slider=dynamic_cast<ModSlider*>(&c);slider&&slider->isModulationDestination())return true;
+        for(auto* child:c.getChildren())if(hasDestination(*child))return true;
+        return false;
+    }
+    explicit ModulationPopupContent(std::unique_ptr<juce::Component> content):body(std::move(content)){
+        setName(body->getName());
+        const int width=juce::jmax(598,body->getWidth()),height=body->getHeight()+32;
+        addAndMakeVisible(*body);
+        for(int i=0;i<10;++i){
+            auto& source=sources[size_t(i)];
+            source.description=i<3?"INFINITY:LFO:"+juce::String(i):i==3?juce::String("INFINITY:ENV:0"):i<7?"INFINITY:MACRO:"+juce::String(i-4):"INFINITY:PERFORMANCE:"+juce::String(i-7);
+            source.setButtonText(i<3?"LFO "+juce::String(i+1)+" +":i==3?juce::String("AMP ENV +"):i<7?"M"+juce::String(i-3)+" +":"P"+juce::String(i-6)+" +");
+            source.onClick=[this,i]{getTopLevelComponent()->getProperties().set("selectedModSource",sources[size_t(i)].description);timerCallback();repaint();};
+            addAndMakeVisible(source);
+        }
+        setSize(width,height);
+        startTimerHz(10);
+    }
+    void resized()override{
+        body->setTopLeftPosition((getWidth()-body->getWidth())/2,32);
+        const int width=(getWidth()-12)/10;
+        for(int i=0;i<10;++i)sources[size_t(i)].setBounds(6+i*width,3,width-3,26);
+    }
+};
 class SamplePitchPanel final : public juce::Component {
     SpaceInfinityProcessor& p;
     juce::ToggleButton linked{"Apply pitch envelope and modulation to the sample"};
@@ -837,7 +872,6 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         auto& lfo=pageLfoSources[index];
         lfo.setButtonText("LFO "+juce::String(i+1)+" +");lfo.description="INFINITY:LFO:"+juce::String(i);
         lfo.onClick=[this,i]{
-            if(auxiliaryPage!=0){showPage(0);workbench->selectSource(i);return;}
             auto editor=std::make_unique<LfoPane>(processor,i,[this](std::unique_ptr<juce::Component> c,juce::Component& anchor,juce::Rectangle<int> r){openPopup(std::move(c),getLocalArea(&anchor,r),true);});
             editor->setSize(630,445);openPopup(std::move(editor),pageLfoSources[size_t(i)].getBounds());
         };
@@ -850,10 +884,16 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
         value.setName("Preset macro "+juce::String(i+1)+" value");value.setSliderStyle(juce::Slider::LinearHorizontal);
         value.setTextBoxStyle(juce::Slider::TextBoxRight,false,44,20);value.setControlProfile(id,value.getName());
         attachments.push_back(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(processor.state,id,value));
-        showPercent(value);value.setTooltip("Audition this preset macro here. Drag its name onto an effect to assign it.");
+        showPercent(value);value.setTooltip("Audition this preset macro here. Drag its name onto a compatible control to assign it.");
         if(auto* p=processor.state.getParameter(id))value.setDoubleClickReturnValue(true,p->convertFrom0to1(p->getDefaultValue()));
         addAndMakeVisible(value);
     }
+    pageEnvSource.description="INFINITY:ENV:0";pageEnvSource.setButtonText("AMP ENV +");
+    pageEnvSource.onClick=[this]{
+        auto editor=std::make_unique<EnvelopePane>(processor,true,[this](std::unique_ptr<juce::Component> c,juce::Component& anchor,juce::Rectangle<int> r){openPopup(std::move(c),getLocalArea(&anchor,r),true);});
+        editor->setSize(540,300);openPopup(std::move(editor),pageEnvSource.getBounds());
+    };
+    addAndMakeVisible(pageEnvSource);
     sampleDisplay=std::make_unique<SamplerDisplay>(processor,false);addAndMakeVisible(*sampleDisplay);
     liveDisplay=std::make_unique<SamplerDisplay>(processor,true);addAndMakeVisible(*liveDisplay);
     title.setVisible(false);subtitle.setVisible(false);
@@ -951,9 +991,12 @@ SpaceInfinityEditor::~SpaceInfinityEditor(){
 }
 void SpaceInfinityEditor::openPopup(std::unique_ptr<juce::Component> content,juce::Rectangle<int> target,bool physical){
     closePopup();
+    if(ModulationPopupContent::hasDestination(*content))content=std::make_unique<ModulationPopupContent>(std::move(content));
+    const auto popupName=content->getName();
     const juce::Component::SafePointer<SpaceInfinityEditor> safe(this);
     popupAnchor=physical?target.toFloat().transformedBy(interfaceTransform().inverted()):target.toFloat();
     popupContent=std::make_unique<PopupSurface>(std::move(content),getWidth()-64,getHeight()-64,[safe]{if(safe)safe->closePopup();});
+    popupContent->setName(popupName);
     popup=std::make_unique<juce::CallOutBox>(*popupContent,popupAnchor.transformedBy(interfaceTransform()).toNearestInt(),this);
     popup->setAlwaysOnTop(true);popup->toFront(false);popup->enterModalState(false,nullptr,false);
     refreshModulationIndicators();
@@ -1094,8 +1137,9 @@ void SpaceInfinityEditor::updateSamplerOctaves(){
     }
 }
 void SpaceInfinityEditor::refreshFxSources(){
-    const bool rack=fxPage&&auxiliaryPage==0;
+    const bool rack=fxPage;
     const auto selected=getTopLevelComponent()->getProperties()["selectedModSource"].toString();
+    pageEnvSource.setVisible(rack);pageEnvSource.setToggleState(selected==pageEnvSource.description,juce::dontSendNotification);
     for(int i=0;i<3;++i){
         const auto index=size_t(i);
         pageLfoSources[index].setToggleState(selected==pageLfoSources[index].description,juce::dontSendNotification);
@@ -1239,6 +1283,7 @@ std::pair<juce::RangedAudioParameter*,juce::RangedAudioParameter*> SpaceInfinity
     return {nullptr,nullptr};
 }
 void SpaceInfinityEditor::refreshModulationIndicators(){
+    if(workbench){for(auto& badge:modulationBadges)if(badge&&badge->isVisible())badge->setVisible(false);return;}
     for(auto* child:getChildren())if(auto* slider=dynamic_cast<juce::Slider*>(child)){
         slider->getProperties().remove("modDepth");
         slider->getProperties().remove("modColour");
@@ -1596,7 +1641,7 @@ void SpaceInfinityEditor::paint(juce::Graphics& g){
         g.setColour(juce::Colour(0xff76ceff));
         g.drawVerticalLine(playhead,float(motionGraph.getY()),float(motionGraph.getBottom()));
         }
-        for(int target=1;target<int(modulationBadges.size());++target){
+        if(!workbench)for(int target=1;target<int(modulationBadges.size());++target){
             const auto area=targetBounds(target);
             const auto route=routeForTarget(target,false);
             if(area.isEmpty()||!route.first||routeSourceForTarget(target)!=selectedSource)continue;
@@ -1641,11 +1686,12 @@ void SpaceInfinityEditor::resized(){
     mainTab.setBounds(34,86,58,25);fxTab.setBounds(97,86,50,25);gateTab.setBounds(152,86,60,25);arpTab.setBounds(217,86,50,25);extendedButton.setBounds(272,86,78,25);
     octaveControls[0].setBounds(w-614,89,52,22);pitchWheel.setBounds(34,h-56,56,47);pitchSettings.setBounds(34,h-75,144,16);pitchLimits[0].setBounds(94,h-54,84,21);pitchLimits[1].setBounds(94,h-30,84,21);
     if(gatePage)gatePage->setBounds(28,150,w-56,h-212);if(arpPanel)arpPanel->setBounds(28,150,w-56,h-212);
+    pageEnvSource.setBounds(391,h-53,65,28);
     for(int i=0;i<3;++i){
         pageLfoSources[size_t(i)].setBounds(210+i*60,h-53,57,28);
-        const int x=402+i*273;
-        pageMacroSources[size_t(i)].setBounds(x,h-53,138,28);
-        pageMacroAmounts[size_t(i)].setBounds(x+142,h-53,121,28);
+        const int x=460+i*260;
+        pageMacroSources[size_t(i)].setBounds(x,h-53,132,28);
+        pageMacroAmounts[size_t(i)].setBounds(x+136,h-53,118,28);
     }
     if(studioRack)studioRack->setBounds(28,150,w-56,h-212);
     const auto layout=mainLayout(w,h);const int extra=layout.oscillators[0].getHeight()-280;
@@ -1830,7 +1876,7 @@ void SpaceInfinityEditor::resized(){
 juce::AudioProcessorEditor* SpaceInfinityProcessor::createEditor(){return new SpaceInfinityEditor(*this);}
 
 void SpaceInfinityEditor::showPage(int page){closePopup();page=juce::jlimit(0,3,page);if(page==1)processor.replacePresetEffectsWithRack();auxiliaryPage=page>=2?page-1:0;fxPage=page!=0;updatePage();}
-void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(!fxPage||auxiliaryPage!=0)showPage(1);}else if(mainTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(fxPage)showPage(0);}else if(gateTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=1)showPage(2);}else if(eqButton.isVisible()&&eqButton.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())&&(!popupContent||popupContent->getName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}
+void SpaceInfinityEditor::itemDragMove(const juce::DragAndDropTarget::SourceDetails& d){if(fxTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(!fxPage||auxiliaryPage!=0)showPage(1);}else if(mainTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(fxPage)showPage(0);}else if(gateTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=1)showPage(2);}else if(arpTab.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())){if(auxiliaryPage!=2)showPage(3);}else if(eqButton.isVisible()&&eqButton.getBounds().contains(toLogical(d.localPosition.toFloat()).roundToInt())&&(!popupContent||popupContent->getName()!="Seven-band EQ"))openPopup(std::make_unique<EqPanel>(processor),eqButton.getBounds());}
 
 void SpaceInfinityEditor::fitToScreen(){
     const auto& displays=juce::Desktop::getInstance().getDisplays();auto* display=displays.getDisplayForRect(getScreenBounds());if(!display)display=displays.getPrimaryDisplay();if(!display)return;
