@@ -5,6 +5,7 @@
 #include "TranceArpChecks.h"
 #include "UnisonRenderChecks.h"
 #include "CpuBenchmark.h"
+#include "SignatureHostChecks.h"
 #include "CircuitVoicingChecks.h"
 #include "LiveEditChecks.h"
 #include <cmath>
@@ -292,6 +293,7 @@ int main(int argc,char* argv[])
     if(argc>1&&juce::String(argv[1])=="--dual-lfo-tests")return runDualLfoSmoke();
     if(argc>1&&juce::String(argv[1])=="--circuit-voicing-tests")return circuitchecks::run();
     if(argc>1&&juce::String(argv[1])=="--unison-render-tests")return unisonchecks::run();
+    if(argc>1&&juce::String(argv[1])=="--signature-sound-tests")return signaturechecks::run();
     if(argc>1&&juce::String(argv[1])=="--cpu-benchmark")return cpuchecks::run();
     if(argc>1&&juce::String(argv[1])=="--cpu-benchmark-2x")return cpuchecks::run(true);
     if(argc>1&&juce::String(argv[1])=="--live-edit-tests")return liveeditchecks::run(argc>2?juce::File(argv[2]):juce::File{});
