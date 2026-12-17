@@ -9,12 +9,13 @@
 #include <vector>
 
 namespace cpuchecks {
-inline int run(){
+inline int run(bool economy=false){
     try{
         const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory)
             .getNonexistentChildFile("Infinity-CPU-Benchmark",{});
         struct Cleanup{juce::File file;~Cleanup(){file.deleteRecursively();}} cleanup{folder};
         auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
+        p->useEconomyOversamplingForTesting(economy);
         auto set=[&](const juce::String& id,float value){
             auto* parameter=p->state.getParameter(id);
             if(!parameter)throw std::runtime_error(id.toStdString());
@@ -23,7 +24,7 @@ inline int run(){
         constexpr int rate=48000,warmup=64,measured=256;
         const int chord[]{48,51,55,58,60,63,67,70};
         const char* cases[]{"idle","lead_7x2","chord_16x2","poly_lfo_chord","modern_fx_chord","release_overlap"};
-        std::cout<<"scenario,rate,block,mean_ms,p95_ms,p99_ms,max_ms,mean_realtime_pct,deadline_misses,peak\n";
+        std::cout<<"scenario,oversampling,rate,block,mean_ms,p95_ms,p99_ms,max_ms,mean_realtime_pct,deadline_misses,peak\n";
         for(int blockSize:{128,256})for(int scenario=0;scenario<6;++scenario){
             p->loadPreset(0);
             p->suiteFx().reset();
@@ -77,7 +78,7 @@ inline int run(){
             std::sort(times.begin(),times.end());
             const double mean=std::accumulate(times.begin(),times.end(),0.0)/times.size();
             const auto percentile=[&](int p){return times[(times.size()*size_t(p)-1)/100];};
-            std::cout<<cases[scenario]<<','<<rate<<','<<blockSize<<','<<mean<<','
+            std::cout<<cases[scenario]<<','<<(economy?2:4)<<','<<rate<<','<<blockSize<<','<<mean<<','
                 <<percentile(95)<<','<<percentile(99)<<','<<times.back()<<','<<100.*mean/deadline<<','<<misses<<','<<peak<<'\n';
         }
         return 0;
