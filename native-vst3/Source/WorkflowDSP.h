@@ -50,4 +50,33 @@ struct LfoTiming {
     }
 };
 
+// A block-local cache for the audio-rate LFO render. Curves and timing are
+// sampled once per render block; no control-rate approximation is introduced.
+struct PreparedLfo {
+    std::array<float,32> exponents{};
+    float start=0, smoothing=0;
+    void prepare(const EditableCurve& curve,const LfoTiming& timing,double sr) noexcept {
+        for(int i=0;i<curve.count-1;++i)
+            exponents[size_t(i)]=std::exp2(curve.bend[size_t(i)]*3);
+        start=curve.value(timing.position(0));
+        smoothing=timing.smooth>0?float(1-std::exp(-1.0/(sr*timing.smooth*.001))):0.f;
+    }
+    float value(const EditableCurve& curve,float phase) const noexcept {
+        phase=juce::jlimit(0.0f,1.0f,phase);
+        int b=1;
+        while(b<curve.count-1&&curve.x[size_t(b)]<phase)++b;
+        const int a=b-1;
+        float t=juce::jlimit(0.0f,1.0f,(phase-curve.x[size_t(a)])/juce::jmax(.0001f,curve.x[size_t(b)]-curve.x[size_t(a)]));
+        const float exponent=exponents[size_t(a)];
+        if(exponent!=1.f)t=std::pow(t,exponent);
+        return curve.y[size_t(a)]+t*(curve.y[size_t(b)]-curve.y[size_t(a)]);
+    }
+    float output(const EditableCurve& curve,const LfoTiming& timing,double cycle,double age,float& memory) const noexcept {
+        const float depth=age<timing.delay?0:timing.rise<=0?1:juce::jlimit(0.0f,1.0f,float((age-timing.delay)/timing.rise));
+        const float target=start+(value(curve,timing.position(cycle))-start)*depth;
+        if(age==0||timing.smooth<=0)memory=target;
+        else memory+=(target-memory)*smoothing;
+        return memory;
+    }
+};
 }
