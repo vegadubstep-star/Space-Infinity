@@ -2,6 +2,7 @@
 #include <SpaceStackIR.h>
 #include "InstrumentFonts.h"
 #include "PrecisionSlider.h"
+#include "ModulationPrecision.h"
 #include "HelpTooltipWindow.h"
 #include "TimingReadout.h"
 #include <algorithm>
@@ -17,6 +18,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <unordered_map>
 #define INFINITY_EMBEDDED_SUITE 1
 namespace infinity_space_stack {
 #include "SpaceStack/Plugin.cpp"
@@ -63,6 +65,23 @@ public:
 };
 class EmbeddedSuiteView final:public juce::Component,private juce::Timer,public infinity_space_stack::EmbeddedModulationHost,public PopupHost {
     SpaceInfinityProcessor* native=nullptr;std::unique_ptr<ModulationInspector> inspector;std::unique_ptr<juce::CallOutBox> callout;
+    // Target indices are immutable for the processor lifetime. Cache them on
+    // the message thread instead of scanning every rack parameter on repaint.
+    std::unordered_map<const juce::RangedAudioParameter*,int> destinationIndices;
+    int targetIndex(juce::RangedAudioParameter& parameter){
+        if(!native)return -1;
+        const auto found=destinationIndices.find(&parameter);if(found!=destinationIndices.end())return found->second;
+        const int target=native->flexibleTargetIndex("SS_"+parameter.paramID);destinationIndices.emplace(&parameter,target);return target;
+    }
+    static int selectedSource(const juce::String& description){
+        if(description=="INFINITY:ENV:0")return 9;
+        const int n=description.fromLastOccurrenceOf(":",false,false).getIntValue();
+        if(n<0||n>2)return -1;
+        if(description.startsWith("INFINITY:MACRO:"))return n;
+        if(description.startsWith("INFINITY:LFO:"))return n+3;
+        if(description.startsWith("INFINITY:PERFORMANCE:"))return n+6;
+        return -1;
+    }
     infinity_space_stack::Editor editor;juce::Component canvas;juce::Viewport viewport;float fit=1;int lastW=0,lastH=0;
     void updateCanvas(){const int w=juce::roundToInt(editor.getWidth()*fit),h=juce::roundToInt(editor.getHeight()*fit);if(w!=lastW||h!=lastH){lastW=w;lastH=h;canvas.setSize(w,h);}}
     juce::Point<int> fittedSize()const{const float zoom=editor.r.uiZoom*.01f;return {juce::roundToInt(1188*zoom),juce::roundToInt(juce::jlimit(382.f,1100.f,getHeight()/fit/zoom)*zoom)};}
@@ -73,10 +92,32 @@ public:
     ~EmbeddedSuiteView()override{callout.reset();inspector.reset();stopTimer();viewport.setViewedComponent(nullptr,false);}
     void resized()override{viewport.setBounds(getLocalBounds());fit=float(juce::jmax(1,getWidth()-12))/1188;editor.syncLayout();editor.sizing=true;const auto size=fittedSize();editor.setSize(size.x,size.y);editor.sizing=false;editor.resized();editor.hint.setBounds(36,editor.logicalHeight()/2-21,1116,42);editor.setTransform(juce::AffineTransform::scale(fit));updateCanvas();}
     void dismissPopupsFor(juce::Component* keep)override{if(!keep||!inspector||(keep!=inspector.get()&&!inspector->isParentOf(keep))){callout.reset();inspector.reset();}}
-    bool acceptsModulation(juce::RangedAudioParameter& p)override{return native&&native->flexibleTargetIndex("SS_"+p.paramID)>=0;}
+    bool acceptsModulation(juce::RangedAudioParameter& p)override{return targetIndex(p)>=0;}
     void selectModulationTarget(juce::RangedAudioParameter& p)override{getTopLevelComponent()->getProperties().set("inspectedParameter","SS_"+p.paramID);}
-    juce::RangedAudioParameter* activeModulationAmount(juce::RangedAudioParameter& p)override{if(!native)return nullptr;const auto id="SS_"+p.paramID;const auto chosen=getTopLevelComponent()->getProperties()["selectedModSource"].toString();auto depth=native->modulationDepthFor(chosen,id);if(depth.isEmpty()){const int t=native->flexibleTargetIndex(id);for(int s=0;s<10&&depth.isEmpty();++s)for(int k=0;k<16&&depth.isEmpty();++k)if(t>=0&&native->flexibleSourceTarget(s,k)==t)depth=native->flexibleDepthId(s,k);}return depth.isEmpty()?nullptr:native->state.getParameter(depth);}
-    bool dropModulation(const juce::String& source,juce::RangedAudioParameter& p,juce::Component& control)override{if(!native||!native->dropModulation(source,"SS_"+p.paramID))return false;getTopLevelComponent()->getProperties().set("selectedModSource",source);selectModulationTarget(p);inspectModulation(p,control);return true;}
+    juce::RangedAudioParameter* activeModulationAmount(juce::RangedAudioParameter& p)override{
+        const int target=targetIndex(p);if(target<0)return nullptr;
+        const int preferred=selectedSource(getTopLevelComponent()->getProperties()["selectedModSource"].toString());
+        const auto find=[&](int source)->juce::RangedAudioParameter*{
+            for(int slot=0;slot<16;++slot)if(native->flexibleSourceTarget(source,slot)==target)
+                return native->state.getParameter(native->flexibleDepthId(source,slot));
+            return nullptr;
+        };
+        if(preferred>=0)if(auto* amount=find(preferred))return amount;
+        for(int source=0;source<10;++source)if(source!=preferred)if(auto* amount=find(source))return amount;
+        return nullptr;
+    }
+    bool dropModulation(const juce::String& source,juce::RangedAudioParameter& p,juce::Component& control)override{
+        if(!native||!native->dropModulation(source,"SS_"+p.paramID))return false;
+        getTopLevelComponent()->getProperties().set("selectedModSource",source);selectModulationTarget(p);
+        dismissPopupsFor(nullptr);control.repaint();getTopLevelComponent()->repaint();return true;
+    }
+    void removeModulation(juce::RangedAudioParameter& p,juce::RangedAudioParameter& depth)override{
+        if(!native)return;const int target=targetIndex(p);if(target<0)return;
+        for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot)
+            if(native->flexibleSourceTarget(source,slot)==target&&native->flexibleDepthId(source,slot)==depth.paramID){
+                native->assignFlexibleSource(source,slot,-1);getTopLevelComponent()->repaint();return;
+            }
+    }
     void inspectModulation(juce::RangedAudioParameter& p,juce::Component& control)override{if(!native)return;dismissPopupsFor(nullptr);if(auto* host=popupHostFor(getParentComponent()))if(host!=this)host->dismissPopupsFor(this);inspector=std::make_unique<ModulationInspector>(*native,"SS_"+p.paramID);callout=std::make_unique<juce::CallOutBox>(*inspector,getLocalArea(&control,control.getLocalBounds()),this);callout->setAlwaysOnTop(true);callout->toFront(false);callout->enterModalState(false,nullptr,false);}
     void visibilityChanged()override{if(!isShowing()){dismissPopupsFor(nullptr);juce::PopupMenu::dismissAllActiveMenus();}}
 };

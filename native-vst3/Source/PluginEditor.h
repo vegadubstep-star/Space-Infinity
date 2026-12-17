@@ -70,7 +70,16 @@ private:
     void updateSamplerOctaves();
     void updateSourceControls();
     std::unique_ptr<rhythmui::GatePage> gatePage;
-    std::array<ModSourceButton,3> pageLfoSources;
+    struct FxSourceButton final:ModSourceButton {
+        juce::String getTooltip()override{
+            return description.startsWith("INFINITY:LFO:")
+                ?"Drag onto an FX knob. Click to edit this LFO shape and speed; drag the destination's coloured ring or percentage to adjust depth."
+                :"Drag onto an FX knob. Click to select this macro's assigned depths; use the adjacent slider to hear the macro.";
+        }
+    };
+    std::array<FxSourceButton,3> pageLfoSources,pageMacroSources;
+    std::array<PrecisionSlider,3> pageMacroAmounts;
+    void refreshFxSources();
     std::array<juce::TextButton,2> unisonButtons;
     std::array<juce::ComboBox,2> warpModes,unisonModes;
     std::array<ModSlider,2> warpAmounts;

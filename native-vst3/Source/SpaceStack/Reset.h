@@ -19,23 +19,96 @@ struct EmbeddedModulationHost {
  virtual bool acceptsModulation(RangedAudioParameter&)=0;
  virtual bool dropModulation(const String&,RangedAudioParameter&,Component&)=0;
  virtual void inspectModulation(RangedAudioParameter&,Component&)=0;
+ virtual void removeModulation(RangedAudioParameter&,RangedAudioParameter&)=0;
  virtual RangedAudioParameter* activeModulationAmount(RangedAudioParameter&)=0;
  virtual void selectModulationTarget(RangedAudioParameter&)=0;
 };
 template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
  using Base::Base;
- bool popup=false;RangedAudioParameter* modulationDrag=nullptr;float modulationStart=0;juce::Point<float> modulationScreen;
+ bool popup=false,modulationHover=false,modulationCancelled=false;
+ RangedAudioParameter* modulationDrag=nullptr;float modulationStart=0;juce::Point<float> modulationScreen;
  EmbeddedModulationHost* modulationHost()const{for(auto* c=this->getParentComponent();c;c=c->getParentComponent())if(auto* host=dynamic_cast<EmbeddedModulationHost*>(c))return host;return nullptr;}
- bool isInterestedInDragSource(const DragAndDropTarget::SourceDetails& d)override{auto* host=modulationHost();return parameter&&host&&d.description.toString().startsWith("INFINITY:")&&host->acceptsModulation(*parameter);}
- void itemDropped(const DragAndDropTarget::SourceDetails& d)override{if(auto* host=modulationHost())if(parameter)host->dropModulation(d.description.toString(),*parameter,*this);}
- void paintOverChildren(Graphics& g)override{if constexpr(std::is_base_of_v<Slider,Base>){if(parameter)if(auto* host=modulationHost())if(auto* depth=host->activeModulationAmount(*parameter)){auto b=this->getLookAndFeel().getSliderLayout(*this).sliderBounds.toFloat();const float radius=juce::jmin(b.getWidth(),b.getHeight())*.43f;g.setColour(Colour(0xff76ceff).withAlpha(depth->getValue()==.5f?.35f:.9f));g.drawEllipse(b.getCentreX()-radius,b.getCentreY()-radius,radius*2,radius*2,1.2f);}}}
+ bool isInterestedInDragSource(const DragAndDropTarget::SourceDetails& d)override{auto* host=modulationHost();return this->isEnabled()&&parameter&&host&&d.description.toString().startsWith("INFINITY:")&&host->acceptsModulation(*parameter);}
+ void itemDragEnter(const DragAndDropTarget::SourceDetails&)override{modulationHover=true;this->repaint();}
+ void itemDragExit(const DragAndDropTarget::SourceDetails&)override{modulationHover=false;this->repaint();}
+ void itemDropped(const DragAndDropTarget::SourceDetails& d)override{
+  modulationHover=false;if(auto* host=modulationHost())if(parameter)host->dropModulation(d.description.toString(),*parameter,*this);this->repaint();
+ }
+ Rectangle<int> depthBadgeBounds()const{
+  if constexpr(std::is_base_of_v<Slider,Base>){
+   auto b=this->getLocalBounds().reduced(2);
+   if(b.getWidth()>=28&&b.getHeight()>=24){auto top=b.removeFromTop(14);return top.removeFromRight(jmin(64,top.getWidth()));}
+  }
+  return {};
+ }
+ bool depthHit(Point<float> pos){
+  if constexpr(std::is_base_of_v<Slider,Base>){
+   if(depthBadgeBounds().contains(pos.roundToInt()))return true;
+   const auto b=this->getLookAndFeel().getSliderLayout(*this).sliderBounds.toFloat();
+   if(this->isRotary()){
+    const float radius=jmin(b.getWidth(),b.getHeight())*.43f;
+    return radius>=8.f&&std::abs(pos.getDistanceFrom(b.getCentre())-radius)<=4.f;
+   }
+   // Tiny horizontal controls cannot fit a badge: their lit top edge is
+   // still directly draggable, without stealing the numeric text box.
+   return depthBadgeBounds().isEmpty()&&b.contains(pos)&&pos.y<b.getY()+4.f;
+  }
+  return false;
+ }
+ static String depthTag(const RangedAudioParameter& depth){
+  const auto tag=[](const String& id,const char* prefix,const char* label){
+   return String(label)+String(id.substring(int(String(prefix).length())).getIntValue()+1);
+  };
+  const auto& id=depth.paramID;
+  if(id.startsWith("lfoFlexDepth"))return tag(id,"lfoFlexDepth","L");
+  if(id.startsWith("freeMacroDepth"))return tag(id,"freeMacroDepth","M");
+  if(id.startsWith("performanceFlexDepth"))return tag(id,"performanceFlexDepth","P");
+  if(id.startsWith("ampFlexDepth"))return "ENV";
+  return {};
+ }
+ void paintOverChildren(Graphics& g)override{
+  if constexpr(std::is_base_of_v<Slider,Base>){
+   if(parameter)if(auto* host=modulationHost())if(auto* depth=modulationDrag?modulationDrag:host->activeModulationAmount(*parameter)){
+    const auto ink=Colour(0xff76ceff);const float value=depth->convertFrom0to1(depth->getValue());
+    auto b=this->getLookAndFeel().getSliderLayout(*this).sliderBounds.toFloat();
+    g.setColour(ink.withAlpha(value==0.f?.4f:.95f));
+    if(this->isRotary()){
+     const float radius=jmin(b.getWidth(),b.getHeight())*.43f;
+     if(radius>=8.f)g.drawEllipse(b.getCentreX()-radius,b.getCentreY()-radius,radius*2,radius*2,1.7f);
+    }else g.drawRoundedRectangle(b.reduced(1.f),2.f,1.3f);
+    const auto badge=depthBadgeBounds();
+    if(!badge.isEmpty()){
+     g.setColour(Colour(0xf5101920));g.fillRoundedRectangle(badge.toFloat(),3.f);
+     g.setColour(ink);g.drawRoundedRectangle(badge.toFloat().reduced(.5f),3.f,.8f);
+     const auto amount=String(value>0?"+":"")+String(value*100.f,modulationDrag?1:0)+"%";
+     g.setFont(Hardware::type(10,0,false));g.drawFittedText((badge.getWidth()>=48?depthTag(*depth)+" ":String{})+amount,badge.reduced(2,0),Justification::centred,1,.72f);
+    }
+   }
+  }
+  if(modulationHover){g.setColour(Colour(0xff76ceff));g.drawRoundedRectangle(this->getLocalBounds().toFloat().reduced(1.f),4.f,2.f);}
+ }
 
  void mouseDown(const MouseEvent& e)override{
-  if(!this->isEnabled())return;
+  if(!this->isEnabled())return;modulationCancelled=false;
   if(parameter)if(auto* host=modulationHost())if(host->acceptsModulation(*parameter)){
    host->selectModulationTarget(*parameter);
-   if(e.mods.isAltDown()&&!e.mods.isPopupMenu())if(auto* depth=host->activeModulationAmount(*parameter)){modulationDrag=depth;modulationStart=depth->convertFrom0to1(depth->getValue());modulationScreen=e.eventComponent->localPointToGlobal(e.position);depth->beginChangeGesture();e.source.enableUnboundedMouseMovement(true,false);return;}
-   if(e.mods.isPopupMenu()){popup=true;PopupMenu menu;menu.addItem(1,"Modulation inspector...");menu.addItem(2,"Reset control");Component::SafePointer<ResetControl<Base>> self(this);menu.showMenuAsync(PopupMenu::Options().withTargetComponent(this),[self](int choice){if(!self||!self->parameter)return;if(choice==1){if(auto* h=self->modulationHost())h->inspectModulation(*self->parameter,*self);}else if(choice==2){if(self->customReset)self->customReset();else restoreParameter(*self->parameter,self->resetValue);}});return;}
+   auto* depth=host->activeModulationAmount(*parameter);
+   if(depth&&!e.mods.isPopupMenu()&&(e.mods.isAltDown()||depthHit(e.getEventRelativeTo(this).position))){
+    popup=false;modulationDrag=depth;modulationStart=depth->convertFrom0to1(depth->getValue());
+    modulationScreen=e.eventComponent->localPointToGlobal(e.position);depth->beginChangeGesture();e.source.enableUnboundedMouseMovement(true,false);this->repaint();return;
+   }
+   if(e.mods.isPopupMenu()){
+    popup=true;PopupMenu menu;menu.addItem(1,"Modulation inspector...");menu.addItem(2,"Reset control");
+    if(depth){menu.addItem(3,"Zero selected modulation");menu.addItem(4,"Remove selected modulation");}
+    Component::SafePointer<ResetControl<Base>> self(this);
+    menu.showMenuAsync(PopupMenu::Options().withTargetComponent(this),[self,depth](int choice){
+     if(!self||!self->parameter)return;
+     if(choice==1){if(auto* h=self->modulationHost())h->inspectModulation(*self->parameter,*self);}
+     else if(choice==2){if(self->customReset)self->customReset();else restoreParameter(*self->parameter,self->resetValue);}
+     else if(choice==3&&depth){restoreParameter(*depth,depth->convertTo0to1(0.f));self->repaint();}
+     else if(choice==4&&depth){if(auto* h=self->modulationHost())h->removeModulation(*self->parameter,*depth);self->repaint();}
+    });return;
+   }
   }
   popup=parameter&&e.mods.isPopupMenu();
   if(popup&&customReset){
@@ -45,12 +118,35 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
   }else if(popup)resetMenu(*this,{parameter},"Reset to default",resetValue);else Base::mouseDown(e);
  }
  void modifierKeysChanged(const ModifierKeys& modifiers)override{if(!modulationDrag)Base::modifierKeysChanged(modifiers);}
- void mouseDrag(const MouseEvent& e)override{if(!this->isEnabled())return;if(modulationDrag){const auto screen=e.eventComponent->localPointToGlobal(e.position);const float v=juce::jlimit(-1.f,1.f,modulationStart+float(modulationScreen.y-screen.y)/((parameter&&(parameter->getName(160).containsIgnoreCase("Freq")||parameter->getName(160).containsIgnoreCase("cutoff")||parameter->getName(160).endsWithIgnoreCase("Hz"))?1600.f:500.f)*(e.mods.isShiftDown()?10.f:1.f)));modulationStart=v;modulationScreen=screen;modulationDrag->setValueNotifyingHost(modulationDrag->convertTo0to1(v));this->repaint();}else if(!popup)Base::mouseDrag(e);}
- void mouseUp(const MouseEvent& e)override{if(modulationDrag){e.source.enableUnboundedMouseMovement(false);modulationDrag->endChangeGesture();modulationDrag=nullptr;}else if(!popup)Base::mouseUp(e);popup=false;}
+ void mouseDrag(const MouseEvent& e)override{
+  if(!this->isEnabled()||modulationCancelled)return;
+  if(modulationDrag){
+   const auto screen=e.eventComponent->localPointToGlobal(e.position);
+   const float pixels=float(modulationScreen.y-screen.y);
+   const auto name=parameter?parameter->getName(160):String{};
+#if INFINITY_EMBEDDED_SUITE
+   const float change=::modulationui::delta(pixels,name,e.mods.isShiftDown(),modulationStart);
+#else
+   const bool frequency=name.containsIgnoreCase("freq")||name.containsIgnoreCase("cutoff")||name.endsWithIgnoreCase("Hz");
+   const float change=pixels/(frequency?1600.f:500.f)*(e.mods.isShiftDown()?.1f:1.f);
+#endif
+   const float value=jlimit(-1.f,1.f,modulationStart+change);modulationStart=value;modulationScreen=screen;
+   modulationDrag->setValueNotifyingHost(modulationDrag->convertTo0to1(value));this->repaint();
+  }else if(!popup)Base::mouseDrag(e);
+ }
+ void mouseUp(const MouseEvent& e)override{
+  if(modulationCancelled){modulationCancelled=false;popup=false;return;}
+  if(modulationDrag){e.source.enableUnboundedMouseMovement(false);modulationDrag->endChangeGesture();modulationDrag=nullptr;this->repaint();}
+  else if(!popup)Base::mouseUp(e);popup=false;
+ }
  void mouseWheelMove(const MouseEvent& e,const MouseWheelDetails& wheel)override{if(!modulationDrag&&!popup&&this->isEnabled())Base::mouseWheelMove(e,wheel);}
- void enablementChanged()override{if(!this->isEnabled()&&modulationDrag){modulationDrag->endChangeGesture();modulationDrag=nullptr;Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}Base::enablementChanged();}
+ void enablementChanged()override{if(!this->isEnabled()&&modulationDrag){modulationDrag->endChangeGesture();modulationDrag=nullptr;modulationCancelled=true;Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}Base::enablementChanged();}
  ~ResetControl()override{if(modulationDrag){modulationDrag->endChangeGesture();Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);}}
  void mouseDoubleClick(const MouseEvent& e)override{if(!e.mods.isPopupMenu()){
+  if(parameter&&depthHit(e.getEventRelativeTo(this).position))if(auto* host=modulationHost())if(auto* depth=host->activeModulationAmount(*parameter)){
+   if(modulationDrag==depth)depth->setValueNotifyingHost(depth->convertTo0to1(0.f));else restoreParameter(*depth,depth->convertTo0to1(0.f));
+   this->repaint();return;
+  }
 #if INFINITY_EMBEDDED_SUITE
  if constexpr(std::is_base_of_v<Slider,Base>){if(parameter){if(customReset)customReset();else restoreParameter(*parameter,resetValue);return;}}
 #endif
