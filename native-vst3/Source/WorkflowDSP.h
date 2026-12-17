@@ -1,5 +1,6 @@
 #pragma once
 #include "StudioEQ.h"
+#include "DelayTailActivity.h"
 namespace studio {
 class WetEQ {
 public:
@@ -21,13 +22,16 @@ private:
 };
 class SmoothFlanger {
 public:
-    void prepare(double sampleRate){sr=sampleRate;for(auto& b:buffer)b.assign(size_t(sr*.05)+8,0);position=0;phase=0;for(auto* s:{&rate,&depth,&delay,&feedback,&stereo,&mix})s->reset(sr,.035);rate.setCurrentAndTargetValue(.23f);depth.setCurrentAndTargetValue(.28f);delay.setCurrentAndTargetValue(1.2f);feedback.setCurrentAndTargetValue(0);stereo.setCurrentAndTargetValue(.25f);mix.setCurrentAndTargetValue(0);}
+    void prepare(double sampleRate){sr=sampleRate;for(auto& b:buffer)b.assign(size_t(sr*.05)+8,0);position=0;phase=0;tail.prepare(buffer[0].size());for(auto* s:{&rate,&depth,&delay,&feedback,&stereo,&mix})s->reset(sr,.035);rate.setCurrentAndTargetValue(.23f);depth.setCurrentAndTargetValue(.28f);delay.setCurrentAndTargetValue(1.2f);feedback.setCurrentAndTargetValue(0);stereo.setCurrentAndTargetValue(.25f);mix.setCurrentAndTargetValue(0);}
     void configure(float hz,float amount,float milliseconds,float fb,float degrees,float wet){rate.setTargetValue(hz);depth.setTargetValue(amount);delay.setTargetValue(milliseconds);feedback.setTargetValue(juce::jlimit(-.90f,.90f,fb));stereo.setTargetValue(degrees/360);mix.setTargetValue(wet);}
     std::array<float,2> process(float l,float r){const float d=delay.getNextValue(),a=depth.getNextValue(),fb=feedback.getNextValue(),spread=stereo.getNextValue(),wet=mix.getNextValue();std::array<float,2> out{l,r};phase+=rate.getNextValue()/sr;phase-=std::floor(phase);
+        if(tail.ringQuiet()&&tail.quiet(l)&&tail.quiet(r)){
+            buffer[0][position]=buffer[1][position]=0;if(++position==buffer[0].size())position=0;return {};
+        }
         for(int ch=0;ch<2;++ch){const float modulation=.5f+.5f*std::sin(float((phase+ch*spread)*juce::MathConstants<double>::twoPi));const double samples=juce::jlimit(1.0,double(buffer[0].size()-3),sr*.001*(d+modulation*a*6));double at=double(position)-samples;if(at<0)at+=buffer[0].size();const size_t i=size_t(at);const float echo=buffer[size_t(ch)][i]+float(at-i)*(buffer[size_t(ch)][(i+1)%buffer[0].size()]-buffer[size_t(ch)][i]);buffer[size_t(ch)][position]=std::tanh(out[size_t(ch)]+echo*fb);out[size_t(ch)]=(1-wet)*out[size_t(ch)]+wet*echo;}
-        position=(position+1)%buffer[0].size();return out;}
+        tail.written(buffer[0][position],buffer[1][position]);if(++position==buffer[0].size())position=0;return out;}
 private:
-    double sr=48000,phase=0;size_t position=0;std::array<std::vector<float>,2> buffer;juce::SmoothedValue<float> rate,depth,delay,feedback,stereo,mix;
+    double sr=48000,phase=0;size_t position=0;std::array<std::vector<float>,2> buffer;infinity::DelayTailActivity tail;juce::SmoothedValue<float> rate,depth,delay,feedback,stereo,mix;
 };
 struct EditableCurve {
     int count=2;std::array<float,33> x{},y{},bend{};
