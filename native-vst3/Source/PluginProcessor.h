@@ -33,6 +33,8 @@ class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
     static constexpr int processingOversampling=4;
+    // Benchmark-only: choose before prepareToPlay. Production remains 4x.
+    void useEconomyOversamplingForTesting(bool enabled) noexcept { economyRequested=enabled; }
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
@@ -232,6 +234,10 @@ private:
     std::unique_ptr<PresetLibrary> library;
     infinity::TruePeakSafety outputSafetyLimiter;
     juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
+    std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
+    bool economyRequested=false;
+    int renderOversampling=processingOversampling;
+    juce::dsp::Oversampling<float>& activeOversampler() noexcept {return economyOversampling?*economyOversampling:oversampling;}
     juce::MidiBuffer highRateMidi;
     int maximumHostBlock=512;
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);
