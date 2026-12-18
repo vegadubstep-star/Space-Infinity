@@ -18,9 +18,22 @@ inline int verify(SpaceInfinityProcessor& p) {
         "echoLengthLink","echoSoftness","sampleSemitone","grainSemitone","noiseAttackType","noisePitch",
         "lfoBendRange0","lfoBendRange1","lfoBendRange2","labVoiceStereo","softUnison","lowWeight",
         "samplePan","ensembleUnison","padEnvelopeRange","airHighPass","airPink",
-        "sampleTune","samplePitchMod","signatureVoicing"
+        "sampleTune","samplePitchMod","signatureVoicing",
+        // 0.9.26 append-only IDs; the released prefix above is unchanged.
+        "filterKeyTrack","filter2Mode","filter2Cutoff","filter2Res",
+        "osc1LayerEnv","osc1WarpLayer","osc1LayerAttack","osc1LayerDecay",
+        "osc1LayerSustain","osc1LayerRelease","osc1DriftCents","osc1WarpEnvDepth",
+        "osc2LayerEnv","osc2WarpLayer","osc2LayerAttack","osc2LayerDecay",
+        "osc2LayerSustain","osc2LayerRelease","osc2DriftCents","osc2WarpEnvDepth",
+        "freeMacro3",
+        "freeMacroDepth3_0","freeMacroDepth3_1","freeMacroDepth3_2","freeMacroDepth3_3",
+        "freeMacroDepth3_4","freeMacroDepth3_5","freeMacroDepth3_6","freeMacroDepth3_7",
+        "freeMacroDepth3_8","freeMacroDepth3_9","freeMacroDepth3_10","freeMacroDepth3_11",
+        "freeMacroDepth3_12","freeMacroDepth3_13","freeMacroDepth3_14","freeMacroDepth3_15",
+        "bodyDensity"
     };
     constexpr int tailCount=int(sizeof(tailIds)/sizeof(tailIds[0]));
+    static_assert(tailCount==72, "Released appended host inventory must remain complete");
     const int suiteEnd=legacyCount+p.suiteFx().parameterCount(), expected=suiteEnd+tailCount;
     const auto& parameters=p.getParameters();
     if(parameters.size()!=expected) {
