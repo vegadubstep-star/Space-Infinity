@@ -9,7 +9,7 @@
 #include "ModulationAffordance.h"
 class ModSlider:public PrecisionSlider,public juce::DragAndDropTarget {
     struct Assignment {juce::String title,depth;int source,slot;bool legacy;
-        juce::String description()const{return legacy?(source==7?juce::String("INFINITY:ENV:0"):source<4?"INFINITY:PERFORMANCE:"+juce::String(source):"INFINITY:LFO:"+juce::String(source-4)):(source==9?juce::String("INFINITY:ENV:0"):source<3?"INFINITY:MACRO:"+juce::String(source):source<6?"INFINITY:LFO:"+juce::String(source-3):"INFINITY:PERFORMANCE:"+juce::String(source-6));}
+        juce::String description()const{return legacy?(source==7?juce::String("INFINITY:ENV:0"):source<4?"INFINITY:PERFORMANCE:"+juce::String(source):"INFINITY:LFO:"+juce::String(source-4)):(source==9?juce::String("INFINITY:ENV:0"):source==10?juce::String("INFINITY:MACRO:3"):source<3?"INFINITY:MACRO:"+juce::String(source):source<6?"INFINITY:LFO:"+juce::String(source-3):"INFINITY:PERFORMANCE:"+juce::String(source-6));}
     };
     struct Amount:public juce::Component {
         juce::Label title;PrecisionSlider slider;juce::TextButton zero{"ZERO"},remove{"REMOVE"};
@@ -29,7 +29,7 @@ class ModSlider:public PrecisionSlider,public juce::DragAndDropTarget {
     std::unique_ptr<juce::Component> amount;std::unique_ptr<juce::CallOutBox> popup;
     std::vector<Assignment> assignments()const{
         std::vector<Assignment> result;if(!processor||(target<0&&legacyTarget<=0))return result;
-        if(target>=0&&processor->hasFlexibleModulationRoutes())for(int s=0;s<10;++s)for(int slot=0;slot<16;++slot)if(processor->flexibleSourceTarget(s,slot)==target)result.push_back({s==9?juce::String("Amp envelope"):s>=6?processor->macroNames()[s-6]:s<3?processor->state.state.getProperty("macroLabel"+juce::String(s),"Macro "+juce::String(s+4)).toString():"LFO "+juce::String(s-2),processor->flexibleDepthId(s,slot),s,slot,false});
+        if(target>=0&&processor->hasFlexibleModulationRoutes())for(int s=0;s<11;++s)for(int slot=0;slot<16;++slot)if(processor->flexibleSourceTarget(s,slot)==target)result.push_back({s==9?juce::String("Amp envelope"):s==10?processor->state.state.getProperty("macroLabel3","Macro 4").toString():s>=6?processor->macroNames()[s-6]:s<3?processor->state.state.getProperty("macroLabel"+juce::String(s),"Macro "+juce::String(s+4)).toString():"LFO "+juce::String(s-2),processor->flexibleDepthId(s,slot),s,slot,false});
         const int legacy=legacyTarget;if(legacy>0)for(int s=0;s<8;++s)for(int slot=0;slot<3;++slot)if(int(processor->state.getRawParameterValue(processor->modulationRouteId(s,slot,false))->load())==legacy){const auto name=s<4?processor->macroNames()[s]:s==7?juce::String("Amp envelope"):"LFO "+juce::String(s-3);result.push_back({name,processor->modulationRouteId(s,slot,true),s,slot,true});}return result;
     }
     Assignment active(const std::vector<Assignment>& routes)const{const auto selected=getTopLevelComponent()->getProperties()["selectedModSource"].toString();for(const auto& a:routes)if(a.description()==selected)return a;return routes.front();}

@@ -77,8 +77,8 @@ class EmbeddedSuiteView final:public juce::Component,private juce::Timer,public 
     static int selectedSource(const juce::String& description){
         if(description=="INFINITY:ENV:0")return 9;
         const int n=description.fromLastOccurrenceOf(":",false,false).getIntValue();
-        if(n<0||n>2)return -1;
-        if(description.startsWith("INFINITY:MACRO:"))return n;
+        if(n<0||n>(description.startsWith("INFINITY:MACRO:")?3:2))return -1;
+        if(description.startsWith("INFINITY:MACRO:"))return n==3?10:n;
         if(description.startsWith("INFINITY:LFO:"))return n+3;
         if(description.startsWith("INFINITY:PERFORMANCE:"))return n+6;
         return -1;
@@ -104,7 +104,7 @@ public:
             return nullptr;
         };
         if(preferred>=0)if(auto* amount=find(preferred))return amount;
-        for(int source=0;source<10;++source)if(source!=preferred)if(auto* amount=find(source))return amount;
+        for(int source=0;source<11;++source)if(source!=preferred)if(auto* amount=find(source))return amount;
         return nullptr;
     }
     bool dropModulation(const juce::String& source,juce::RangedAudioParameter& p,juce::Component& control)override{
@@ -114,14 +114,14 @@ public:
     }
     void removeModulation(juce::RangedAudioParameter& p,juce::RangedAudioParameter& depth)override{
         if(!native)return;const int target=targetIndex(p);if(target<0)return;
-        for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot)
+        for(int source=0;source<11;++source)for(int slot=0;slot<16;++slot)
             if(native->flexibleSourceTarget(source,slot)==target&&native->flexibleDepthId(source,slot)==depth.paramID){
                 native->assignFlexibleSource(source,slot,-1);getTopLevelComponent()->repaint();return;
             }
     }
     void toggleModulationPolarity(juce::RangedAudioParameter& p,juce::RangedAudioParameter& depth)override{
         if(!native)return;const int target=targetIndex(p);if(target<0)return;
-        for(int source=0;source<10;++source)for(int slot=0;slot<16;++slot)
+        for(int source=0;source<11;++source)for(int slot=0;slot<16;++slot)
             if(native->flexibleSourceTarget(source,slot)==target&&native->flexibleDepthId(source,slot)==depth.paramID){
                 const auto id=SpaceInfinityProcessor::modulationPolarityId(source,slot);
                 if(id.isNotEmpty())if(auto* polarity=native->state.getParameter(id)){

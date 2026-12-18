@@ -1,11 +1,11 @@
-"""Assemble one private test-delivery ZIP from fresh 0.9.25 Windows artifacts."""
+"""Assemble one private test-delivery ZIP from fresh 0.9.26 Windows artifacts."""
 from pathlib import Path
 import hashlib, json, os, struct, zipfile, re, io
 root=Path(__file__).resolve().parent.parent
 release=root/'release'
 project=(root/'native-vst3/CMakeLists.txt').read_text()
 version=re.search(r'project\(SpaceInfinity VERSION (\d+\.\d+\.\d+)',project).group(1)
-assert version=='0.9.25', f'Incorrect version: {version}'
+assert version=='0.9.26', f'Incorrect version: {version}'
 prefix=f'SPACE_INFINITY_{version}_Windows_x64'
 setup=release/f'{prefix}_Setup.exe'
 portable=release/f'{prefix}_VST3.zip'
@@ -60,12 +60,12 @@ INSTALL
 
 CONTENTS
 - Fresh Windows x64 VST3 portable bundle and branded Setup.
-- Premium 119-preset factory bank with 9 original audition MIDI files and embedded validation.
+- Premium 119-preset factory bank with original audition MIDI files and embedded validation.
 - Premium engine technical notes and native build/test reports where available.
 - SHA256SUMS.txt for installer, VST3 archive, and factory bank.
 
-119 individually authored candidate A recipes, including 26 distinct pads,
-with candidate B and original-state backup supplied for comparison.
+119 replacement factory voicings with independent layers and macro 4, including 26 pads.
+Original and alternative banks are QA-only; only the replacement bank is installed.
 The accompanying QA archive contains actual audio and original test MIDI. Original factory IDs and migration history retained. This is a preview/test release,
 not a promise of track-ready audio or a particular FL Studio CPU percentage.
 Native test result: {statuses['NATIVE_TESTS']}
@@ -78,8 +78,7 @@ Real FL Studio playback / CPU and subjective listening remain to be confirmed.
 entries={setup.name:setup,portable.name:portable,'Space-Infinity-Factory-Batch.zip':bank,
          'Documentation/PremiumFactoryValidation.md':root/'native-vst3/Tests/PremiumFactoryValidation.md'}
 entries['Documentation/Factory-Design-0925.md']=root/'docs/Factory-Design-0925.md'
-entries['Backup/Factory-0924-Original.zip']=release/'qa/Factory-0924-Original.zip'
-entries['Alternate/Factory-0925-Alternative.zip']=release/'qa/Factory-0925-Alternative.zip'
+entries['Documentation/Voice-Extensions-0926.md']=root/'docs/Voice-Extensions-0926.md'
 for path in (release/'qa'/'Audition-MIDI').glob('*.mid'):entries['Audition-MIDI/'+path.name]=path
 audits=release/'audit'
 if audits.is_dir():

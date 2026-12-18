@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SpaceInfinity VERSION 0.9.25 LANGUAGES C CXX)
+project(SpaceInfinity VERSION 0.9.26 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.7)
@@ -10,13 +10,13 @@ juce_add_plugin(SpaceInfinity COMPANY_NAME "Orbital Audio" BUNDLE_ID "com.orbita
 # the existing safe preset migration and backup path in PresetLibrary.
 set(SPACE_INFINITY_PREMIUM_FACTORY_BANK "${CMAKE_CURRENT_SOURCE_DIR}/Presets/Space-Infinity-Factory-Batch.zip")
 if(NOT EXISTS "${SPACE_INFINITY_PREMIUM_FACTORY_BANK}")
-    message(FATAL_ERROR "Missing 0.9.25 premium factory bank")
+    message(FATAL_ERROR "Missing 0.9.26 premium factory bank")
 endif()
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/prepare_factory_0925.py" "${SPACE_INFINITY_PREMIUM_FACTORY_BANK}"
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/prepare_factory_0926.py" "${SPACE_INFINITY_PREMIUM_FACTORY_BANK}"
     RESULT_VARIABLE factory_result)
 if(NOT factory_result EQUAL 0)
-    message(FATAL_ERROR "0.9.25 factory generation/verification failed")
+    message(FATAL_ERROR "0.9.26 factory generation/verification failed")
 endif()
 add_custom_command(TARGET SpaceInfinity_VST3 POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:SpaceInfinity_VST3>/../Resources"
@@ -107,6 +107,8 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     add_executable(SpaceInfinitySignatureCore Tests/SignatureVoicingCore.cpp)
     add_test(NAME SpaceInfinitySignatureCore COMMAND SpaceInfinitySignatureCore)
     add_test(NAME SpaceInfinitySignatureHost COMMAND SpaceInfinitySmoke --signature-sound-tests)
+    add_executable(SpaceInfinityVoiceExtensionsCore Tests/VoiceExtensionsCore.cpp)
+    add_test(NAME SpaceInfinityVoiceExtensionsCore COMMAND SpaceInfinityVoiceExtensionsCore)
     add_executable(SpaceInfinityMusicalTailCore Tests/MusicalTailCore.cpp)
     add_test(NAME SpaceInfinityMusicalTailCore COMMAND SpaceInfinityMusicalTailCore)
     add_executable(SpaceInfinityPremiumDryCore Tests/PremiumDryCore.cpp)

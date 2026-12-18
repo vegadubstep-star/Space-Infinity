@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.25 Windows complete preview
+name: Space Infinity 0.9.26 Windows complete preview
 on:
   push:
     branches: [codex/premium-windows-0923]
@@ -25,10 +25,10 @@ jobs:
         run: python scripts/restore-native-cache-times.py
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
-      - name: Generate and verify 0.9.25 factory states
+      - name: Generate and verify 0.9.26 factory states
         shell: pwsh
         run: |
-          python scripts/prepare_factory_0925.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/prepare_factory_0926.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python scripts/make_design_midi.py release/qa/Audition-MIDI
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -76,12 +76,12 @@ jobs:
             if ($kind -eq 'calibration') {
               & $exe.FullName $out design-calibration 1 501
             } else {
-              $inputBank = if ($kind -eq 'baseline') { Join-Path $qa 'Factory-0924-Original.zip' } elseif ($kind -eq 'alternative') { Join-Path $qa 'Factory-0925-Alternative.zip' } else { $bank }
+              $inputBank = if ($kind -eq 'baseline') { Join-Path $qa 'Factory-0925-Original.zip' } elseif ($kind -eq 'alternative') { Join-Path $qa 'Factory-0926-Alternative.zip' } else { $bank }
               & $exe.FullName $out "collection-design-$kind" 1 501 $inputBank
             }
             if ($LASTEXITCODE -ne 0) { $failed = $true }
           }
-          python scripts/verify_design_0925.py release/qa $bank
+          python scripts/verify_design_0926.py release/qa $bank
           if ($LASTEXITCODE -ne 0 -or $failed) { exit 1 }
           python scripts/package_design_qa.py
           exit $LASTEXITCODE
@@ -98,16 +98,16 @@ jobs:
         id: upload
         if: steps.package.outcome == 'success'
         with:
-          name: Space-Infinity-0.9.25-Windows-x64-Complete
-          path: release/Space-Infinity-0.9.25-Windows-x64-Complete.zip
+          name: Space-Infinity-0.9.26-Windows-x64-Complete
+          path: release/Space-Infinity-0.9.26-Windows-x64-Complete.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
         if: steps.package.outcome == 'success'
         with:
-          name: Space-Infinity-0.9.25-Sound-Design-QA
-          path: release/Space-Infinity-0.9.25-Sound-Design-QA.zip
+          name: Space-Infinity-0.9.26-Sound-Design-QA
+          path: release/Space-Infinity-0.9.26-Sound-Design-QA.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
@@ -115,10 +115,10 @@ jobs:
         if: ${{ always() && steps.compile.outcome == 'success' && (steps.package.outcome != 'success' || steps.upload.outcome != 'success') }}
         uses: actions/upload-artifact@v4
         with:
-          name: Space-Infinity-0.9.25-Windows-x64-Packaging-Recovery
+          name: Space-Infinity-0.9.26-Windows-x64-Packaging-Recovery
           path: |
-            release/SPACE_INFINITY_0.9.25_Windows_x64_Setup.exe
-            release/SPACE_INFINITY_0.9.25_Windows_x64_VST3.zip
+            release/SPACE_INFINITY_0.9.26_Windows_x64_Setup.exe
+            release/SPACE_INFINITY_0.9.26_Windows_x64_VST3.zip
             release/audit/
             release/qa/*/*.json
             native-vst3/Presets/Space-Infinity-Factory-Batch.zip

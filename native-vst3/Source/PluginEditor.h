@@ -78,9 +78,9 @@ private:
                 :"Drag onto any compatible control. Click to select this macro; use the adjacent slider to hear it.";
         }
     };
-    std::array<FxSourceButton,3> pageLfoSources,pageMacroSources;
+    std::array<FxSourceButton,3> pageLfoSources;std::array<FxSourceButton,4> pageMacroSources;
     FxSourceButton pageEnvSource;
-    std::array<PrecisionSlider,3> pageMacroAmounts;
+    std::array<PrecisionSlider,4> pageMacroAmounts;
     void refreshFxSources();
     std::array<juce::TextButton,2> unisonButtons;
     std::array<juce::ComboBox,2> warpModes,unisonModes;

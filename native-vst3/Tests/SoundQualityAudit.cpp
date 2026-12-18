@@ -102,20 +102,20 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
     }
     if(group=="collection-design-candidate"){
       juce::Array<juce::var> macros;
-      for(int knob=0;knob<4;++knob){
-       restore();const auto macroId=knob<3?"freeMacro"+juce::String(knob):juce::String("macro3");
+      for(int knob=0;knob<5;++knob){
+       restore();const auto macroId=knob<4?"freeMacro"+juce::String(knob):juce::String("macro3");
        const double segment=pad?1.7:beat;
        std::vector<std::pair<double,juce::MidiMessage>> phrase;
        for(int step=0;step<5;++step){const double t=step*segment;phrase.push_back({t,juce::MidiMessage::noteOn(1,key+step%2*7,juce::uint8(110))});phrase.push_back({t+segment*.74,juce::MidiMessage::noteOff(1,key+step%2*7)});}
        int lastStep=-1;
-       auto audio=render(*p,48000,256,segment*5,{},-1,[&](double t){clock.t=t;const int step=juce::jlimit(0,4,int(t/segment));if(step!=lastStep){lastStep=step;put(*p,macroId,knob<3?float(step)*.25f:float(step)*.5f-1.f);}},phrase);
+       auto audio=render(*p,48000,256,segment*5,{},-1,[&](double t){clock.t=t;const int step=juce::jlimit(0,4,int(t/segment));if(step!=lastStep){lastStep=step;put(*p,macroId,knob<4?float(step)*.25f:float(step)*.5f-1.f);}},phrase);
        auto* row=new juce::DynamicObject;row->setProperty("parameter",macroId);
        juce::Array<juce::var> positions;
        for(int step=0;step<5;++step){
         const auto begin=std::min(audio.ch[0].size(),size_t(step*segment*audio.sr));
         const auto end=std::min(audio.ch[0].size(),size_t((step+1)*segment*audio.sr));
         Audio section{audio.sr,{}};for(int c=0;c<2;++c)section.ch[size_t(c)].assign(audio.ch[size_t(c)].begin()+begin,audio.ch[size_t(c)].begin()+end);
-        auto m=metrics(section);m.getDynamicObject()->setProperty("position",knob<3?step*.25:step*.5-1.);positions.add(m);
+        auto m=metrics(section);m.getDynamicObject()->setProperty("position",knob<4?step*.25:step*.5-1.);positions.add(m);
         for(auto e:safety(m))errors.add(macroId+" position "+juce::String(step)+": "+e);
        }
        row->setProperty("positions",positions);macros.add(juce::var(row));
@@ -262,6 +262,41 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
   for(float dbGain:{-18.f,-12.f,-6.f,0.f}){
    clean(*p);put(*p,"wave",2);put(*p,"osc1Gain",dbGain);auto m=metrics(render(*p,48000,256,.65,{60}));
    m.getDynamicObject()->setProperty("osc_gain_db",dbGain);report.add(id++,"oscillator gain calibration","gain "+juce::String(dbGain),m,safety(m,false));
+  }
+  // Engine integration for the new parameters, in addition to isolated core math.
+  for(int mode:{0,1,2,3}){
+   clean(*p);put(*p,"wave",2);put(*p,"routeA",1);put(*p,"filterMode",1);
+   put(*p,"filter2Mode",float(mode));put(*p,"filter2Cutoff",500);put(*p,"filter2Res",0);
+   auto audio=render(*p,48000,256,.65,{69},.6);auto m=metrics(audio);auto* d=m.getDynamicObject();
+   d->setProperty("secondary_mode",mode);d->setProperty("fundamental_440",tone(audio,440,0,.2,.55));
+   report.add(id++,"secondary filter integration","mode "+juce::String(mode),m,safety(m));
+  }
+  for(float sustain:{.25f,.85f}){
+   clean(*p);put(*p,"osc1LayerEnv",1);put(*p,"osc1LayerAttack",.12f);put(*p,"osc1LayerDecay",.12f);put(*p,"osc1LayerSustain",sustain);
+   put(*p,"osc1LayerRelease",.18f);auto audio=render(*p,48000,256,.85,{60},.62);auto m=metrics(audio);auto errors=safety(m);
+   const double early=rms(audio,.015,.04),late=rms(audio,.35,.55);m.getDynamicObject()->setProperty("early_rms",early);m.getDynamicObject()->setProperty("sustain_rms",late);
+   m.getDynamicObject()->setProperty("layer_sustain",sustain);if(sustain>.5f&&late<=early*1.3)errors.add("Oscillator-local attack not audible");
+   report.add(id++,"layer envelope integration","layer A sustain "+juce::String(sustain),m,errors);
+  }
+  for(float tracking:{0.f,1.f}){
+   clean(*p);put(*p,"wave",0);put(*p,"routeA",1);put(*p,"filterMode",1);put(*p,"cutoff",1000);put(*p,"filterKeyTrack",tracking);
+   auto low=render(*p,48000,256,.65,{48},.6);auto high=render(*p,48000,256,.65,{72},.6);auto m=metrics(high);
+   m.getDynamicObject()->setProperty("tracking",tracking);m.getDynamicObject()->setProperty("lower_register_centroid_hz",metrics(low)["centroid_hz"]);
+   auto errors=safety(m);for(auto e:safety(metrics(low)))errors.add(e);
+   report.add(id++,"key tracking integration","tracking "+juce::String(tracking),m,errors);
+  }
+  {
+   clean(*p);put(*p,"filterKeyTrack",.2f);juce::StringArray errors;
+   if(!p->dropModulation("INFINITY:MACRO:3","filterKeyTrack"))errors.add("Macro 4 drag route failed");
+   const auto depth=p->modulationDepthFor("INFINITY:MACRO:3","filterKeyTrack");if(depth.isEmpty())errors.add("Macro 4 route missing");else put(*p,depth,.5f);
+   put(*p,"freeMacro3",.8f);auto m=metrics(render(*p,48000,256,.5,{60},.4));
+   const float actual=p->effectiveParameter("filterKeyTrack");m.getDynamicObject()->setProperty("expected",.6f);m.getDynamicObject()->setProperty("actual",actual);
+   if(std::abs(actual-.6f)>.002f)errors.add("Macro 4 target is not modulated correctly");for(auto e:safety(m))errors.add(e);
+   juce::MemoryBlock state;p->getStateInformation(state);auto xml=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));
+   for(auto k:{"filterKeyTrack","filter2Mode","freeMacro3"})if(auto* node=xml->getChildByAttribute("id",k))xml->removeChildElement(node,true);
+   xml->removeAttribute("freeMacroTarget3_0");juce::AudioProcessor::copyXmlToBinary(*xml,state);p->setStateInformation(state.getData(),int(state.getSize()));
+   if(get(*p,"filterKeyTrack")!=0||get(*p,"freeMacro3")!=0||p->flexibleSourceTarget(10,0)>=0)errors.add("Old patch extension defaults failed");
+   report.add(id++,"macro 4 integration","drag, signed depth and legacy recall",m,errors);
   }
  }
  if(group=="sampler-spectral"){

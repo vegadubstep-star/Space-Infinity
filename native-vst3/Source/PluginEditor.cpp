@@ -16,7 +16,7 @@
 // the main-page sources. Keep the panel's own controls and bindings intact.
 class ModulationPopupContent final:public juce::Component,private juce::Timer {
     std::unique_ptr<juce::Component> body;
-    std::array<ModSourceButton,10> sources;
+    std::array<ModSourceButton,11> sources;
     void timerCallback()override{
         const auto selected=getTopLevelComponent()->getProperties()["selectedModSource"].toString();
         for(auto& source:sources)source.setToggleState(selected==source.description,juce::dontSendNotification);
@@ -29,12 +29,12 @@ public:
     }
     explicit ModulationPopupContent(std::unique_ptr<juce::Component> content):body(std::move(content)){
         setName("Modulation source dock");
-        const int width=juce::jmax(536,body->getWidth()),height=body->getHeight()+32;
+        const int width=juce::jmax(590,body->getWidth()),height=body->getHeight()+32;
         addAndMakeVisible(*body);
-        for(int i=0;i<10;++i){
+        for(int i=0;i<11;++i){
             auto& source=sources[size_t(i)];
-            source.description=i<3?"INFINITY:LFO:"+juce::String(i):i==3?juce::String("INFINITY:ENV:0"):i<7?"INFINITY:MACRO:"+juce::String(i-4):"INFINITY:PERFORMANCE:"+juce::String(i-7);
-            source.setButtonText(i<3?"LFO "+juce::String(i+1)+" +":i==3?juce::String("AMP ENV +"):i<7?"M"+juce::String(i-3)+" +":"P"+juce::String(i-6)+" +");
+            source.description=i<3?"INFINITY:LFO:"+juce::String(i):i==3?juce::String("INFINITY:ENV:0"):i<8?"INFINITY:MACRO:"+juce::String(i-4):"INFINITY:PERFORMANCE:"+juce::String(i-8);
+            source.setButtonText(i<3?"LFO "+juce::String(i+1)+" +":i==3?juce::String("AMP ENV +"):i<8?"M"+juce::String(i-3)+" +":"P"+juce::String(i-7)+" +");
             source.onClick=[this,i]{getTopLevelComponent()->getProperties().set("selectedModSource",sources[size_t(i)].description);timerCallback();repaint();};
             addAndMakeVisible(source);
         }
@@ -43,8 +43,8 @@ public:
     }
     void resized()override{
         body->setTopLeftPosition((getWidth()-body->getWidth())/2,32);
-        const int width=(getWidth()-12)/10;
-        for(int i=0;i<10;++i)sources[size_t(i)].setBounds(6+i*width,3,width-3,26);
+        const int width=(getWidth()-12)/11;
+        for(int i=0;i<11;++i)sources[size_t(i)].setBounds(6+i*width,3,width-3,26);
     }
 };
 class SamplePitchPanel final : public juce::Component {
@@ -229,16 +229,38 @@ public:
             captureStatus.setFont(instrument::body(10));
             addAndMakeVisible(captureStatus);
         }
-        setName("Oscillator "+juce::String(oscillator)+" warp settings");
-        setSize(240,isA?248:181);
+        const auto prefix="osc"+juce::String(oscillator);
+        layerEnv.setTooltip("Shape this oscillator independently inside the common amp envelope. The master envelope still governs the note lifetime.");
+        layerWarp.setTooltip("Use the oscillator's layer envelope to animate its FM, mirror or PWM amount, instead of the shared envelope choice above.");
+        addAndMakeVisible(layerEnv);addAndMakeVisible(layerWarp);
+        layerEnvBinding=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,prefix+"LayerEnv",layerEnv);
+        layerWarpBinding=std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(p.state,prefix+"WarpLayer",layerWarp);
+        const char* suffixes[]{"LayerAttack","LayerDecay","LayerSustain","LayerRelease","DriftCents","WarpEnvDepth"};
+        const char* names[]{"Layer attack","Layer decay","Layer sustain","Layer release","Voice drift","Warp envelope depth"};
+        for(size_t i=0;i<layerControls.size();++i){
+            auto& control=layerControls[i];const auto id=prefix+suffixes[i];control.setName(names[i]);control.initialiseModulation(p,id);
+            control.setSliderStyle(juce::Slider::LinearHorizontal);control.setTextBoxStyle(juce::Slider::TextBoxRight,false,72,20);
+            if(i==4)control.setTextValueSuffix(" ct");else if(i==2||i==5)showPercent(control);
+            else control.setTextValueSuffix(" s");
+            layerLabels[i].setText(names[i],juce::dontSendNotification);layerLabels[i].setFont(instrument::body(11));
+            addAndMakeVisible(layerLabels[i]);addAndMakeVisible(control);
+            layerBindings[i]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,id,control);
+        }
+        setName("Oscillator "+juce::String(oscillator)+" warp and layer settings");
+        setSize(366,isA?465:397);
     }
     void resized() override {
-        mode.setBounds(10,9,220,26);amount.setBounds(10,43,220,25);envelope.setBounds(10,78,220,25);
-        phaseReset.setBounds(10,113,220,25);startPhase.setBounds(10,146,220,25);
+        const int width=getWidth()-20;
+        mode.setBounds(10,9,width,26);amount.setBounds(10,43,width,25);envelope.setBounds(10,78,width,25);
+        phaseReset.setBounds(10,113,width,25);startPhase.setBounds(10,146,width,25);
+        layerEnv.setBounds(10,178,width,24);layerWarp.setBounds(10,204,width,24);
+        for(size_t i=0;i<layerControls.size();++i){
+            const int y=232+int(i)*25;layerLabels[i].setBounds(11,y,126,23);layerControls[i].setBounds(138,y,width-128,23);
+        }
         if(isA){
-            capture.setBounds(10,181,108,26);
-            captureFile.setBounds(123,181,107,26);
-            captureStatus.setBounds(10,215,220,24);
+            capture.setBounds(10,387,168,26);
+            captureFile.setBounds(186,387,170,26);
+            captureStatus.setBounds(10,420,width,26);
         }
     }
 private:
@@ -262,6 +284,11 @@ private:
     juce::AudioProcessorValueTreeState::ComboBoxAttachment envelopeBinding;
     juce::AudioProcessorValueTreeState::ButtonAttachment phaseBinding;
     juce::AudioProcessorValueTreeState::SliderAttachment startPhaseBinding;
+    juce::ToggleButton layerEnv{"INDEPENDENT LAYER ENVELOPE"},layerWarp{"WARP FOLLOWS LAYER ENVELOPE"};
+    std::array<ModSlider,6> layerControls;
+    std::array<juce::Label,6> layerLabels;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,6> layerBindings;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> layerEnvBinding,layerWarpBinding;
 };
 class EqPanel final : public juce::Component, private juce::Timer {
 public:
@@ -877,6 +904,8 @@ SpaceInfinityEditor::SpaceInfinityEditor(SpaceInfinityProcessor& p):AudioProcess
             editor->setSize(630,445);openPopup(std::move(editor),pageLfoSources[size_t(i)].getBounds());
         };
         addAndMakeVisible(lfo);
+    }
+    for(int i=0;i<4;++i){const auto index=size_t(i);
         auto& macro=pageMacroSources[index];
         macro.description="INFINITY:MACRO:"+juce::String(i);
         macro.onClick=[this,i]{getTopLevelComponent()->getProperties().set("selectedModSource",pageMacroSources[size_t(i)].description);repaint();};
@@ -1143,9 +1172,11 @@ void SpaceInfinityEditor::refreshFxSources(){
     for(int i=0;i<3;++i){
         const auto index=size_t(i);
         pageLfoSources[index].setToggleState(selected==pageLfoSources[index].description,juce::dontSendNotification);
+    }
+    for(int i=0;i<4;++i){const auto index=size_t(i);
         auto& source=pageMacroSources[index];source.setVisible(rack);pageMacroAmounts[index].setVisible(rack);
         if(rack){
-            const auto title=processor.state.state.getProperty("macroLabel"+juce::String(i),"Macro "+juce::String(i+4)).toString();
+            const auto title=processor.state.state.getProperty("macroLabel"+juce::String(i),"Macro "+juce::String(i+1)).toString();
             const auto caption="M"+juce::String(i+1)+" "+title+" +";
             if(source.getButtonText()!=caption)source.setButtonText(caption);
             source.setToggleState(selected==source.description,juce::dontSendNotification);
@@ -1690,9 +1721,11 @@ void SpaceInfinityEditor::resized(){
     pageEnvSource.setBounds(391,h-53,65,28);
     for(int i=0;i<3;++i){
         pageLfoSources[size_t(i)].setBounds(210+i*60,h-53,57,28);
-        const int x=460+i*260;
-        pageMacroSources[size_t(i)].setBounds(x,h-53,132,28);
-        pageMacroAmounts[size_t(i)].setBounds(x+136,h-53,118,28);
+    }
+    for(int i=0;i<4;++i){
+        const int cell=juce::jmax(120,(w-478)/4),x=460+i*cell;
+        pageMacroSources[size_t(i)].setBounds(x,h-53,cell/2+3,28);
+        pageMacroAmounts[size_t(i)].setBounds(x+cell/2+6,h-53,cell/2-11,28);
     }
     if(studioRack)studioRack->setBounds(28,150,w-56,h-212);
     const auto layout=mainLayout(w,h);const int extra=layout.oscillators[0].getHeight()-280;

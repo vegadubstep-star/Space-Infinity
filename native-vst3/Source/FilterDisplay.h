@@ -79,9 +79,37 @@ private:
 };
 class Details final : public juce::Component {
 public:
-    explicit Details(SpaceInfinityProcessor& p):plot(p){setName("Filter response detail");setLookAndFeel(&theme);addAndMakeVisible(plot);addAndMakeVisible(help);help.setText("On MAIN, the shape knob beside the response becomes VOWEL for Formant and LP / BP / HP for Morph. Other filters show velocity-to-cutoff. Drag the graph to change Cutoff / Resonance; Shift gives fine movement.",juce::dontSendNotification);help.setFont(instrument::body(12));setSize(460,300);}
-    ~Details()override{setLookAndFeel(nullptr);}void resized()override{plot.setBounds(10,10,getWidth()-20,getHeight()-90);help.setBounds(14,getHeight()-72,getWidth()-28,62);}void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff232629));}
-private:HardwareTheme theme;ResponsePlot plot;juce::Label help;
+    explicit Details(SpaceInfinityProcessor& p):plot(p){
+        setName("Filter response detail");setLookAndFeel(&theme);addAndMakeVisible(plot);
+        addAndMakeVisible(mode);mode.addItemList({"Secondary off","High-pass 12 dB","Low-pass 12 dB","Band-pass 12 dB"},1);
+        modeBinding=std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment>(p.state,"filter2Mode",mode);
+        const char* ids[]{"filterKeyTrack","filter2Cutoff","filter2Res"};
+        const char* names[]{"Key tracking (C4)","Secondary cutoff","Secondary resonance"};
+        for(size_t i=0;i<controls.size();++i){
+            auto& c=controls[i];c.setName(names[i]);c.initialiseModulation(p,ids[i]);c.setSliderStyle(juce::Slider::LinearHorizontal);
+            c.setTextBoxStyle(juce::Slider::TextBoxRight,false,78,22);
+            if(i==1)c.setTextValueSuffix(" Hz");
+            else {c.textFromValueFunction=[](double v){return juce::String(v*100,0)+"%";};c.valueFromTextFunction=[](const juce::String& t){return t.getDoubleValue()/100;};}
+            labels[i].setText(names[i],juce::dontSendNotification);labels[i].setFont(instrument::body(12));
+            addAndMakeVisible(labels[i]);addAndMakeVisible(c);
+            bindings[i]=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.state,ids[i],c);
+        }
+        help.setText("The second filter processes the main routed signal after the first. Sources bypassing MAIN stay unfiltered. The graph displays the primary response.",juce::dontSendNotification);
+        help.setFont(instrument::body(12));addAndMakeVisible(help);setSize(460,363);
+    }
+    ~Details()override{setLookAndFeel(nullptr);}
+    void resized()override{
+        plot.setBounds(10,10,getWidth()-20,191);
+        mode.setBounds(10,207,getWidth()-20,25);
+        for(size_t i=0;i<controls.size();++i){const int y=236+int(i)*27;labels[i].setBounds(12,y,142,24);controls[i].setBounds(156,y,getWidth()-168,24);}
+        help.setBounds(14,320,getWidth()-28,38);
+    }
+    void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff232629));}
+private:
+    HardwareTheme theme;ResponsePlot plot;juce::Label help;juce::ComboBox mode;
+    std::array<ModSlider,3> controls;std::array<juce::Label,3> labels;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,3> bindings;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> modeBinding;
 };
 class FilterDisplay final : public juce::Component {
 public:

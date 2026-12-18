@@ -2,6 +2,7 @@
 #include "CircuitVoicing.h"
 #include "SignatureVoicing.h"
 #include "MusicalTail.h"
+#include "VoiceExtensions.h"
 #include "TruePeakSafety.h"
 #include "SpaceStackFx.h"
 #include "FilterLevelMatch.h"
@@ -187,16 +188,16 @@ public:
     std::vector<std::pair<int,juce::String>> availableFlexibleTargets() const;
     void assignFlexibleMacro(int macro,int slot,int target);
     void assignFlexibleSource(int source,int slot,int target);
-    static int flexibleRouteIndex(int source,int slot){return source==9?144+slot:source<3?(slot<3?source*3+slot:105+source*13+slot-3):source<6?9+(source-3)*16+slot:57+(source-6)*16+slot;}
-    static juce::String flexibleDepthId(int source,int slot){if(source==9)return "ampFlexDepth_"+juce::String(slot);return juce::String(source<3?"freeMacroDepth":source<6?"lfoFlexDepth":"performanceFlexDepth")+juce::String(source<3?source:source<6?source-3:source-6)+"_"+juce::String(slot);}
-    static juce::String flexibleTargetId(int source,int slot){if(source==9)return "ampFlexTarget_"+juce::String(slot);return juce::String(source<3?"freeMacroTarget":source<6?"lfoFlexTarget":"performanceFlexTarget")+juce::String(source<3?source:source<6?source-3:source-6)+"_"+juce::String(slot);}
+    static int flexibleRouteIndex(int source,int slot){return source==10?160+slot:source==9?144+slot:source<3?(slot<3?source*3+slot:105+source*13+slot-3):source<6?9+(source-3)*16+slot:57+(source-6)*16+slot;}
+    static juce::String flexibleDepthId(int source,int slot){if(source==10)return "freeMacroDepth3_"+juce::String(slot);if(source==9)return "ampFlexDepth_"+juce::String(slot);return juce::String(source<3?"freeMacroDepth":source<6?"lfoFlexDepth":"performanceFlexDepth")+juce::String(source<3?source:source<6?source-3:source-6)+"_"+juce::String(slot);}
+    static juce::String flexibleTargetId(int source,int slot){if(source==10)return "freeMacroTarget3_"+juce::String(slot);if(source==9)return "ampFlexTarget_"+juce::String(slot);return juce::String(source<3?"freeMacroTarget":source<6?"lfoFlexTarget":"performanceFlexTarget")+juce::String(source<3?source:source<6?source-3:source-6)+"_"+juce::String(slot);}
     static juce::String modulationPolarityId(int source,int slot,bool legacy=false){if(legacy)return source>=4&&source<8?"modPolarity"+juce::String(source)+"_"+juce::String(slot):juce::String{};return source==9?"ampFlexPolarity_"+juce::String(slot):source>=3&&source<6?"lfoFlexPolarity"+juce::String(source-3)+"_"+juce::String(slot):juce::String{};}
     int flexibleSourceTarget(int source,int slot)const{return flexibleRoute[size_t(flexibleRouteIndex(source,slot))].load();}
     int flexibleTargetIndex(const juce::String& id)const {for(size_t i=0;i<flexibleTargetList.size();++i)if(flexibleTargetList[i].id==id)return int(i);return -1;}
     bool dropModulation(const juce::String&,const juce::String&);
     bool hasFlexibleModulationRoutes()const noexcept{return flexibleAssigned.load(std::memory_order_relaxed);}
     juce::String modulationDepthFor(const juce::String&,const juce::String&)const;
-    int flexibleMacroTarget(int macro,int slot) const {return flexibleRoute[size_t(flexibleRouteIndex(macro,slot))].load();}
+    int flexibleMacroTarget(int macro,int slot) const {return flexibleRoute[size_t(flexibleRouteIndex(macro==3?10:macro,slot))].load();}
     float effectiveParameter(const char* id) const {return param(id);}
     void selectGateShape(int);int gateEditorShape()const{return gateEditingSlot.load();}
     studio::EditableCurve activeGateCurve()const;juce::String gateShapeState()const;void restoreGateShapes();void resetGateShapes();std::array<studio::EditableCurve,12> gateShapesForAudio();
@@ -343,6 +344,8 @@ private:
         infinity::sampleread::FidelityLoop fidelityLoop;
         infinity::VoiceFilterCoefficients filterCoefficients;
         PreparedAnalogueSvf svf,svfCascade;
+        std::array<infinity::LayerEnvelope,2> layerEnvelope;
+        infinity::SecondaryFilter secondaryFilter;
         infinity::Envelope filterEnvelope;
         AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
         infinity::MusicalTail musicalTail;
@@ -435,15 +438,15 @@ private:
     void selectMonoNote(int source,int root,bool retrigger);
     void noteOn(int,float,int,int,int); void noteOff(int,int);
     struct FlexibleTarget {juce::String id,name;juce::RangedAudioParameter* parameter=nullptr;std::atomic<float>* raw=nullptr;std::atomic<float>* suiteOffset=nullptr;};
-    std::vector<FlexibleTarget> flexibleTargetList;std::array<std::atomic<int>,160> flexibleRoute;std::atomic<bool> flexibleAssigned{false},flexibleActive{false};
+    std::vector<FlexibleTarget> flexibleTargetList;std::array<std::atomic<int>,176> flexibleRoute;std::atomic<bool> flexibleAssigned{false},flexibleActive{false};
     // Stable pointer lookup, allocated once off the audio thread. Only active
     // routes for this parameter are walked, in the original clamp order.
     std::unordered_map<const std::atomic<float>*,std::unique_ptr<std::atomic<int>>> flexibleHeads;
-    std::array<std::atomic<int>,160> flexibleNext{};
-    std::array<std::atomic<int>*,160> changedFlexibleHeads{};int changedFlexibleCount=0;
-    struct FlexibleValue {std::atomic<int> target{-1};std::atomic<float> offset{0};};std::array<FlexibleValue,160> flexibleValue{};
-    std::array<std::atomic<float>*,160> changedSuiteOffsets{};int changedSuiteCount=0;
-    std::array<std::atomic<float>*,160> flexibleDepth{}, flexiblePolarity{};
+    std::array<std::atomic<int>,176> flexibleNext{};
+    std::array<std::atomic<int>*,176> changedFlexibleHeads{};int changedFlexibleCount=0;
+    struct FlexibleValue {std::atomic<int> target{-1};std::atomic<float> offset{0};};std::array<FlexibleValue,176> flexibleValue{};
+    std::array<std::atomic<float>*,176> changedSuiteOffsets{};int changedSuiteCount=0;
+    std::array<std::atomic<float>*,176> flexibleDepth{}, flexiblePolarity{};
     std::atomic<float> gateViewPhase{0};std::array<std::array<std::atomic<float>*,33>,3> gateCurveParameters{};
     std::array<std::array<std::atomic<float>*,9>,2> wetEQParameters{};
     std::array<std::atomic<float>*,9> fxOutputParameters{};
@@ -462,7 +465,7 @@ private:
         float value=raw->load();if(!flexibleActive.load(std::memory_order_relaxed))return value;
         const auto found=flexibleHeads.find(raw);if(found==flexibleHeads.end())return value;
         int route=found->second->load(std::memory_order_relaxed);
-        for(int visited=0;route>=0&&route<160&&visited<160;++visited){
+        for(int visited=0;route>=0&&route<176&&visited<176;++visited){
             const auto& v=flexibleValue[size_t(route)];const int index=v.target.load(std::memory_order_relaxed);
             if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){
                 if(t.suiteOffset)return t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+t.suiteOffset->load(std::memory_order_relaxed)));
