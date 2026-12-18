@@ -102,6 +102,19 @@ int runLowWeightSmoke(){
         }
         set(p,"osc1Enabled",0.f);
         require(render(p,48000,48,1.f).peak<.0001f,"Low Weight produced notes with the synth sources disabled");
+        // Sub-only tail must stay musical, rather than mute independently
+        // as soon as the MIDI note ends. Also stress a boosted mixed patch.
+        set(p,"subEnabled",1.f);set(p,"subLevel",1.f);set(p,"subWave",0.f);set(p,"subOctave",-1.f);set(p,"routeSub",0.f);
+        for(int rate:{44100,48000,96000}){
+            const auto solo=render(p,rate,48,0);
+            const double hz=juce::MidiMessage::getMidiNoteInHertz(48)/2;
+            require(tone(solo,rate,hz)>.018,"Sub-only oscillator lacks fundamental");
+            require(tone(solo,rate,hz,.84,.98)>.003,"Sub dropped out before amp release");
+            require(solo.maxStep<.045f,"Sub-only attack or release discontinuity");
+            set(p,"osc1Enabled",1.f);const auto mixed=render(p,rate,48,0);set(p,"osc1Enabled",0.f);
+            require(mixed.peak<.95f,"Boosted mixed sub clipped");
+        }
+        set(p,"subLevel",0.f);
         juce::MemoryBlock state;
         p.getStateInformation(state);
         auto xml=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));

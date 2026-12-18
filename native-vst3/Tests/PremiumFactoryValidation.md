@@ -1,3 +1,23 @@
+# 0.9.24 Trance Sound Revision
+
+The checked-in 0.9.23 bank is the input to `scripts/revoice_factory_0924.py`. The Windows preview and CMake configure generate and verify the new bank in place. Stable IDs, original MIDI, custom waves and previous SHA256 lineage are retained. All 119 states are revised, including 26 distinct pad recipes. The rack state is decoded, adjusted in physical units and re-encoded with matching outer host parameters.
+
+## Design rationale and references
+
+- Sub follows the common amp envelope; a 4 ms smoothed gain stage prevents switch discontinuities. Restrained sub-source odd harmonic adds translation on smaller monitors, with separate pre-filter carrier voltage reserve. No clipping-based loudness boost.
+- A cheap monotone polynomial amp release replaces the expensive curved envelope for Signature timed releases; captures current VCA, refreshes timing at control rate, ends smoothly, and uses a raised tolerance only for quiet Signature ladder tails. Pressure fades only released voices; long pad work budget is reduced.
+- Subtractive pads use purpose-distinct wave pairs, octave relationships, PWM, subtle FM, slow modulation, filter envelopes and independent FX choices. Low cut and controlled pre-delay/decay preserve mix clarity. No increase in aggregate configured taps.
+- Macro/LFO depth boxes are contextual, with modulation rings retained as affordances.
+
+References: Gordon Reid, Sound On Sound [PWM and String Sounds](https://www.soundonsound.com/techniques/synthesizing-strings-pwm-string-sounds); Sound On Sound [Optimising Reverb Treatments](https://www.soundonsound.com/techniques/how-optimise-your-reverb-treatments); [Creating Depth](https://www.soundonsound.com/techniques/creating-sense-depth-your-mix); [EarLevel envelope design](https://www.earlevel.com/main/2013/06/02/envelope-generators-adsr-part-3/); [JUCE ADSR](https://docs.juce.com/master/classjuce_1_1ADSR.html). These informed original recipes rather than copying proprietary presets.
+
+## Required gates
+- Full Windows regression set (including new MusicalTailCore and enhanced real host sub test).
+- Installer fresh install, upgrade, uninstall and user file retention.
+- All 119 real VST3 factory audit dry register/chord checks plus wet mid-note safety/finite/non-silent checks.
+- FL Studio manual audition and CPU profile remains a separate requirement; do not infer listening quality or real-world host performance from state and native tests.
+
+## Prior revision (historical)
 # 0.9.23 premium factory and motion revision
 
 Factory bundle: `native-vst3/Presets/Space-Infinity-Factory-Batch.zip`.

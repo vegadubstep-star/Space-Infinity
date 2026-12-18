@@ -80,7 +80,12 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
     const double duration=pad?2.6:1.8;
     audition("low",{juce::jmax(0,root-12)},duration);audition("mid",{root},duration);audition("high",{juce::jmin(127,root+12)},duration);
     if(!bass&&get(*p,"voiceMode")<.5f)audition("chord",{root,root+3,root+7,root+10},duration);
-    measureCallback=false;report.add(id,"dry register and CPU audit",entry.name,juce::var(data),errors);continue;
+    if(premiumFactory){
+        restore();const auto wet=render(*p,48000,256,duration,{root},duration*.7);auto m=metrics(wet);
+        data->setProperty("wet_mid",m);for(const auto& e:safety(m,false))errors.add("wet mid: "+e);
+        if(double(m["rms"])<1.e-6)errors.add("wet mid: silent");
+    }
+    measureCallback=false;report.add(id,"dry register, wet mid note and CPU audit",entry.name,juce::var(data),errors);continue;
    }
    if(group=="collection-curation"){
     // Compare at the same played fundamental, without ambience masking a shared voice.

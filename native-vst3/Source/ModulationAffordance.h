@@ -53,14 +53,14 @@ inline juce::String depthTag(const juce::String& id){
     return {};
 }
 inline void paintDepth(juce::Graphics& g,const Affordance& a,float amount,const juce::String& tag,
-                       const juce::Font& font,bool dragging,bool hasRangeArc=false){
+                       const juce::Font& font,bool dragging,bool hasRangeArc=false,bool showBadge=true){
     const auto ink=juce::Colour(0xff76ceff);
     // Synth controls may additionally show the actual parameter-range arc.
     // Keep that arc legible while making the entire ring a grab target.
     g.setColour(ink.withAlpha(amount==0.f?.42f:hasRangeArc?.48f:.92f));
     if(a.radius>=8.f)g.drawEllipse(a.track.getCentreX()-a.radius,a.track.getCentreY()-a.radius,a.radius*2,a.radius*2,1.5f);
     else if(!a.track.isEmpty())g.drawRoundedRectangle(a.track.reduced(.6f),2.f,1.3f);
-    if(!a.badge.isEmpty()){
+    if(showBadge&&!a.badge.isEmpty()){
         g.setColour(juce::Colour(0xf5101920));g.fillRoundedRectangle(a.badge.toFloat(),3.f);
         g.setColour(ink);g.drawRoundedRectangle(a.badge.toFloat().reduced(.5f),3.f,.8f);
         g.setFont(font);

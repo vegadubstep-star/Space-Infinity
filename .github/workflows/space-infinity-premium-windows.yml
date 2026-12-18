@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.23 Windows complete preview
+name: Space Infinity 0.9.24 Windows complete preview
 on:
   push:
     branches: [codex/premium-windows-0923]
@@ -25,6 +25,11 @@ jobs:
         run: python scripts/restore-native-cache-times.py
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
+      - name: Generate and verify 0.9.24 factory states
+        shell: pwsh
+        run: |
+          python scripts/revoice_factory_0924.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip --in-place
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Compile VST3 and build fresh Windows installer
         id: compile
         run: .\scripts\package-windows.ps1
@@ -54,6 +59,7 @@ jobs:
           exit $code
       - name: Create one complete Windows preview ZIP
         id: package
+        if: steps.native.outcome == 'success' && steps.installer.outcome == 'success' && steps.factory.outcome == 'success'
         env:
           NATIVE_TESTS: ${{ steps.native.outcome }}
           INSTALLER_TESTS: ${{ steps.installer.outcome }}
@@ -61,20 +67,21 @@ jobs:
         run: python scripts/package-premium-windows.py
       - uses: actions/upload-artifact@v4
         id: upload
+        if: steps.package.outcome == 'success'
         with:
-          name: Space-Infinity-0.9.23-Windows-x64-Complete
-          path: release/Space-Infinity-0.9.23-Windows-x64-Complete.zip
+          name: Space-Infinity-0.9.24-Windows-x64-Complete
+          path: release/Space-Infinity-0.9.24-Windows-x64-Complete.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
       - name: Preserve compiled preview files if complete ZIP or upload fails
-        if: ${{ failure() && steps.compile.outcome == 'success' && (steps.package.outcome != 'success' || steps.upload.outcome != 'success') }}
+        if: ${{ always() && steps.compile.outcome == 'success' && (steps.package.outcome != 'success' || steps.upload.outcome != 'success') }}
         uses: actions/upload-artifact@v4
         with:
-          name: Space-Infinity-0.9.23-Windows-x64-Packaging-Recovery
+          name: Space-Infinity-0.9.24-Windows-x64-Packaging-Recovery
           path: |
-            release/SPACE_INFINITY_0.9.23_Windows_x64_Setup.exe
-            release/SPACE_INFINITY_0.9.23_Windows_x64_VST3.zip
+            release/SPACE_INFINITY_0.9.24_Windows_x64_Setup.exe
+            release/SPACE_INFINITY_0.9.24_Windows_x64_VST3.zip
             release/audit/
             native-vst3/Presets/Space-Infinity-Factory-Batch.zip
             native-vst3/Tests/PremiumFactoryValidation.md
@@ -83,4 +90,4 @@ jobs:
           compression-level: 0
       - name: Report any validation failures
         if: ${{ steps.native.outcome != 'success' || steps.installer.outcome != 'success' || steps.factory.outcome != 'success' }}
-        run: throw 'One or more verification stages failed. The test ZIP, if uploaded, contains the actual results; do not mark it as production-ready.'
+        run: throw 'One or more verification stages failed. No Complete ZIP is authorized. Inspect the diagnostic logs and recovery artifact.'

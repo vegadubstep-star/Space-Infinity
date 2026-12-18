@@ -16,10 +16,12 @@ struct CircuitVoicing {
         high=-std::expm1(-2*3.141592653589793*3900/sr);
         dc=std::exp(-2*3.141592653589793*8/sr);
     }
-    float process(float input,int channel) noexcept {
+    float process(float input,int channel,float signature=0.f) noexcept {
         const auto c=size_t(channel);const double clean=input-dcIn[c]+dc*dcOut[c];dcIn[c]=input;dcOut[c]=clean;
         bass[c]+=low*(clean-bass[c]);mud[c]+=mid*(clean-mud[c]);air[c]+=high*(clean-air[c]);
-        return float(clean-.18*(mud[c]-bass[c])+.085*(clean-air[c])+.025*bass[c]);
+        // Signature retains musical lower mids instead of the original scoop.
+        const double middle=-.18+.46*signature, brilliance=.085-.11*signature;
+        return float(clean+middle*(mud[c]-bass[c])+brilliance*(clean-air[c])+.025*bass[c]);
     }
 };
 // Power balance rather than an ever-quieter arithmetic average as voices are

@@ -71,11 +71,13 @@ template<class Base>struct ResetControl:Base,ResetBinding,DragAndDropTarget{
   if(id.startsWith("ampFlexDepth"))return "ENV";
   return {};
  }
+ void mouseEnter(const MouseEvent& e)override{Base::mouseEnter(e);this->repaint();}
+ void mouseExit(const MouseEvent& e)override{Base::mouseExit(e);this->repaint();}
  void paintOverChildren(Graphics& g)override{
   if constexpr(std::is_base_of_v<Slider,Base>){
    if(parameter)if(auto* host=modulationHost())if(auto* depth=modulationDrag?modulationDrag:host->activeModulationAmount(*parameter)){
 #if INFINITY_EMBEDDED_SUITE
-    ::modulationui::paintDepth(g,::modulationui::affordance(*this),depth->convertFrom0to1(depth->getValue()),::modulationui::depthTag(depth->paramID),Hardware::type(10,0,false),modulationDrag!=nullptr);
+    ::modulationui::paintDepth(g,::modulationui::affordance(*this),depth->convertFrom0to1(depth->getValue()),::modulationui::depthTag(depth->paramID),Hardware::type(10,0,false),modulationDrag!=nullptr,false,this->isMouseOverOrDragging(true)||modulationHover||modulationDrag!=nullptr);
 #else
     const auto ink=Colour(0xff76ceff);const float value=depth->convertFrom0to1(depth->getValue());
     auto b=this->getLookAndFeel().getSliderLayout(*this).sliderBounds.toFloat();

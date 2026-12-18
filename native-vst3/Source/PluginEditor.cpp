@@ -123,6 +123,7 @@ public:
         g.strokePath(arc,juce::PathStrokeType(2));
         g.drawText(amount<0?"-":"+",getLocalBounds(),juce::Justification::centred);
     }
+    bool editing() const noexcept {return dragging!=nullptr;}
     void mouseDown(const juce::MouseEvent& event) override {
         const auto route=getRoute(true);
         if(!route.first)return;
@@ -1292,7 +1293,8 @@ void SpaceInfinityEditor::refreshModulationIndicators(){
         if(!badge)continue;
         const auto area=targetBounds(int(target));
         const auto route=routeForTarget(int(target),false);
-        const bool visible=!fxPage&&!(popup&&popup->isVisible())&&!isCurrentlyBlockedByAnotherModalComponent()&&route.first!=nullptr&&!area.isEmpty();
+        const bool contextual=draggedMacro>=0||badge->editing()||area.expanded(3).contains(toLogical(getMouseXYRelative().toFloat()).roundToInt());
+        const bool visible=contextual&&!fxPage&&!(popup&&popup->isVisible())&&!isCurrentlyBlockedByAnotherModalComponent()&&route.first!=nullptr&&!area.isEmpty();
         badge->setVisible(visible);
         if(visible){
             badge->setBounds(area.getX()+1,area.getY()+1,17,17);

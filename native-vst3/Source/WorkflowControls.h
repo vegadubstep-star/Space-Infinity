@@ -119,9 +119,13 @@ public:
         }
         PrecisionSlider::paint(g);
     }
+    void mouseEnter(const juce::MouseEvent& e)override{PrecisionSlider::mouseEnter(e);repaint();}
+    void mouseExit(const juce::MouseEvent& e)override{PrecisionSlider::mouseExit(e);repaint();}
     void paintOverChildren(juce::Graphics& g)override{
+        // Keep the modulation ring as a discoverable indicator, but the large
+        // source/percentage box is contextual, not permanent visual clutter.
         if(auto* depth=draggedAmount?draggedAmount:displayedAmount)
-            modulationui::paintDepth(g,depthAffordance(),depth->convertFrom0to1(depth->getValue()),displayedTag,instrument::body(10),draggedAmount!=nullptr,isRotary());
+            modulationui::paintDepth(g,depthAffordance(),depth->convertFrom0to1(depth->getValue()),displayedTag,instrument::body(10),draggedAmount!=nullptr,isRotary(),isMouseOverOrDragging(true)||hovering||draggedAmount!=nullptr);
         if(hovering)modulationui::paintDropHighlight(g,*this);
     }
     void enablementChanged()override {if(isEnabled())amountCancelled=false;if(!isEnabled()&&draggedAmount){polarityClickPending=false;draggedAmount->endChangeGesture();draggedAmount=nullptr;juce::Desktop::getInstance().getMainMouseSource().enableUnboundedMouseMovement(false);amountCancelled=true;}PrecisionSlider::enablementChanged();}

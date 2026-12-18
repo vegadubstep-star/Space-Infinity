@@ -1,11 +1,11 @@
-"""Assemble one private test-delivery ZIP from fresh 0.9.23 Windows artifacts."""
+"""Assemble one private test-delivery ZIP from fresh 0.9.24 Windows artifacts."""
 from pathlib import Path
 import hashlib, json, os, struct, zipfile, re, io
 root=Path(__file__).resolve().parent.parent
 release=root/'release'
 project=(root/'native-vst3/CMakeLists.txt').read_text()
 version=re.search(r'project\(SpaceInfinity VERSION (\d+\.\d+\.\d+)',project).group(1)
-assert version=='0.9.23', f'Incorrect version: {version}'
+assert version=='0.9.24', f'Incorrect version: {version}'
 prefix=f'SPACE_INFINITY_{version}_Windows_x64'
 setup=release/f'{prefix}_Setup.exe'
 portable=release/f'{prefix}_VST3.zip'
@@ -63,8 +63,8 @@ CONTENTS
 - Premium engine technical notes and native build/test reports where available.
 - SHA256SUMS.txt for installer, VST3 archive, and factory bank.
 
-The preset voicing was tuned from each original patch recipe. No added oscillator
-taps or effects were forced into these patches. This is a preview/test release,
+The presets include 26 explicitly redesigned pad recipes, refined bass/lead/pluck
+voicing and revised embedded effects. Original factory IDs and migration history retained. This is a preview/test release,
 not a promise of track-ready audio or a particular FL Studio CPU percentage.
 Native test result: {statuses['NATIVE_TESTS']}
 Installer tests: {statuses['INSTALLER_TESTS']}
@@ -83,7 +83,7 @@ with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_STORED,allowZip64=True) 
     for name,path in entries.items():z.write(path,name)
     z.writestr('READ ME FIRST.txt',readme)
     z.writestr('SHA256SUMS.txt',checks)
-    z.writestr('Validation/Build-Provenance.json',json.dumps({'source_commit':commit,'version':version,'factory_preset_count':119,'validation_status':statuses},indent=2))
+    z.writestr('Validation/Build-Provenance.json',json.dumps({'source_commit':commit,'workflow_run':os.environ.get('GITHUB_RUN_ID','local'),'version':version,'factory_preset_count':119,'validation_status':statuses},indent=2))
 with zipfile.ZipFile(output) as z:
     assert z.testzip() is None
     assert all(x in z.namelist() for x in entries)

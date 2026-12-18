@@ -1,6 +1,7 @@
 #pragma once
 #include "CircuitVoicing.h"
 #include "SignatureVoicing.h"
+#include "MusicalTail.h"
 #include "TruePeakSafety.h"
 #include "SpaceStackFx.h"
 #include "FilterLevelMatch.h"
@@ -344,6 +345,7 @@ private:
         PreparedAnalogueSvf svf,svfCascade;
         infinity::Envelope filterEnvelope;
         AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
+        infinity::MusicalTail musicalTail;
         VoiceCalibration calibration;
         double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,weightPhase=0,lifePhase=0,noteSeconds=0;
         double cachedPitchExponent=1.e99,cachedPitchRatio=1;

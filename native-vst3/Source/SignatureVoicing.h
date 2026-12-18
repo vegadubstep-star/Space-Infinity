@@ -53,9 +53,9 @@ struct SignaturePitchProfile {
         lower=c.lower+low*(c.lowNote[0]-c.lower)+high*(c.highNote[0]-c.lower);
         upper=c.upper+low*(c.lowNote[1]-c.upper)+high*(c.highNote[1]-c.upper);
         air=c.air+low*(c.lowNote[2]-c.air)+high*(c.highNote[2]-c.air);
-        bodyGain=.095f+.125f*low+.095f*high;
+        bodyGain=.17f+.13f*low+.14f*high;
         bassGain=.025f+.035f*low;
-        airLoss=.055f+.025f*high;
+        airLoss=.085f+.035f*high;
     }
 };
 struct SignatureVoice {
