@@ -8,6 +8,17 @@ namespace infinity {
 inline float filterKeyOctaves(double midiPitch,float tracking) noexcept {
     return float((midiPitch-60.0)/12.0)*std::clamp(tracking,0.f,1.f);
 }
+// A bounded approximate power-law blend; unlike linear crossfade, the
+// complementary oscillator does not disappear in the centre of the mix.
+// The correction is deliberately below equal power for coherent retriggers.
+// No square roots, additional oscillators, or per-tap work.
+struct MixerGains {float a,b;};
+inline MixerGains bodyMixer(float mix,float gainA,float gainB,float density) noexcept {
+    const float a=(1.f-mix)*gainA,b=mix*gainB;
+    if(density<=0.f||gainA<=1.e-7f||gainB<=1.e-7f)return {a,b};
+    const float correction=.65f*std::clamp(density,0.f,1.f);
+    return {a*(1.f+correction*mix),b*(1.f+correction*(1.f-mix))};
+}
 struct LayerEnvelopeSettings {
     bool enabled=false;
     float attackStep=1,decayStep=1,sustain=1,releaseMultiplier=0,slew=1;

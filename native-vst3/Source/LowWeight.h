@@ -32,10 +32,16 @@ public:
         const double hz=pitch*.5;
         const double increment=hz/rate;
         if(increment<=0||increment>=.5)return 0.f;
-        const float band=juce::jlimit(0.f,1.f,float((hz-17.0)/15.0))
-                        *juce::jlimit(0.f,1.f,float((175.0-hz)/60.0));
         phase+=increment;
         if(phase>=1)phase-=1;
+        return foundationAtPhase(pitch,phase,oscillatorLevel,existingOctaveSub,amount);
+    }
+
+    float foundationAtPhase(double pitch,double phase,float oscillatorLevel,float existingOctaveSub,float amount) const {
+        const double hz=pitch*.5;
+        if(hz<=0||hz/rate>=.5)return 0;
+        const float band=juce::jlimit(0.f,1.f,float((hz-17.0)/15.0))
+                        *juce::jlimit(0.f,1.f,float((175.0-hz)/60.0));
         const double x=phase*tableSize;
         const auto index=static_cast<size_t>(x);
         const float sample=sine[index]+float(x-index)*(sine[index+1]-sine[index]);

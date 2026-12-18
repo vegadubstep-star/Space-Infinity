@@ -103,13 +103,13 @@ public:
         action(3,"USE ON OSC A",{15,350,155,28},[this]{auto* wave=processor.state.getParameter("wave");wave->setValueNotifyingHost(wave->convertTo0to1(30));processor.state.getParameter("source")->setValueNotifyingHost(0);});
         label(3,"Draw, then release to apply. Up to 64 frames, 512 points each.\nChoose Custom Wavetable on either oscillator. Saves with project.",{185,345,520,50});updateFrames();
         const auto set=[this](const char* id,float value){auto* a=processor.state.getParameter(id);a->beginChangeGesture();a->setValueNotifyingHost(a->convertTo0to1(value));a->endChangeGesture();};
-        action(1,"ORIGINAL",{15,16,210,30},[set]{set("signatureVoicing",0);});
+        action(1,"ORIGINAL",{15,16,210,30},[set]{set("signatureVoicing",0);set("bodyDensity",0);});
         action(1,"BALANCED",{260,16,210,30},[set]{set("engineMode",0);set("signatureVoicing",.65f);});
         action(1,"FULL",{505,16,210,30},[set]{set("engineMode",0);set("signatureVoicing",1);});
         knob(1,"signatureVoicing","SIGNATURE SOUND",15,84,220,"%").setTooltip("A/B the original synth tone at 0%. Balanced is 65%. Active only on synthesised voices in Analogue mode.");
-        label(1,"Warm harmonic colour, clearer bass centre and gentle resonance body.",{260,77,445,48});
-        label(1,"Subtle calibrated drift and expressive envelope contours. No extra oscillators or effects.",{260,136,445,65});
-        label(1,"Switch to Analogue mode to hear Signature. Digital mode and imported samples retain their original sound.",{15,240,690,52});
+        knob(1,"bodyDensity","BODY DENSITY",250,84,220,"%").setTooltip("Restores the complementary oscillator's power through the mix and adds restrained low-mid weight. It leaves the sub under its shared note envelope.");
+        label(1,"Warm harmonic colour and a stronger centre. BODY DENSITY compensates the oscillator mix without extra voices.",{495,77,210,120});
+        label(1,"Signature is audible in Analogue mode. Body Density acts on synth oscillator mixing; original sample playback is unchanged.",{15,240,690,52});
         const auto sweep=[set](float amount,float time){set("pitchEnvAmount",amount);set("pitchEnvAttack",0);set("pitchEnvDecay",time);set("pitchEnvVelocity",0);};
         action(8,"OFF",{20,15,100,28},[sweep]{sweep(0,.09f);});
         action(8,"PUNCH",{135,15,120,28},[sweep]{sweep(3,.065f);});

@@ -385,6 +385,7 @@ APVTS::ParameterLayout makeLayout(){
     }
     f("freeMacro3","Assignable macro 4",0,1,0);
     for(int slot=0;slot<16;++slot)f(("freeMacroDepth3_"+juce::String(slot)).toRawUTF8(),"Assignable macro 4 depth",-1,1,1);
+    f("bodyDensity","Body Density",0,1,0);
     return p;
 }
 template<class T> T exp2OrUnity(T exponent) noexcept {return exponent==T(0)?T(1):std::exp2(exponent);}
@@ -769,6 +770,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     analogueAmount.reset(sr,0.04);
     analogueAmount.setCurrentAndTargetValue(param("engineMode")>.5f?0:param("analogueCharacter"));
     signatureCoefficients.prepare(sr);signatureAmount.reset(sr,.030);
+    bodyDensityAmount.reset(sr,.025);bodyDensityAmount.setCurrentAndTargetValue(sampleOriginal.load(std::memory_order_relaxed)?0.f:param("bodyDensity"));
     signatureAmount.setCurrentAndTargetValue(param("engineMode")>.5f||sampleOriginal.load(std::memory_order_relaxed)?0:param("signatureVoicing"));
     analogueCutoff.reset(sr,.02);
     analogueCutoff.setCurrentAndTargetValue(param("cutoff"));
@@ -1005,7 +1007,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float noiseBandwidthGain=std::sqrt(float(renderOversampling)/2);
     juce::ScopedNoDenormals noDenormals;
     b.clear(); if(b.getNumChannels()<2)return;
-    if(resetVoicesRequested.exchange(false)){signatureAmount.setCurrentAndTargetValue(param("engineMode")>.5f||sampleOriginal.load(std::memory_order_relaxed)?0:param("signatureVoicing"));tableScanPrimed=false;detunePrimed=false;for(auto& ramp:unisonRateRamps)ramp.reset();monoGlideValid=false;levelMatchActive=false;filterLevelMatch.reset();for(auto& v:voices)if(v.active)retireVoice(v);heldNotes={};sustainPedal={};pedalHeld={};noteOrder=0;}
+    if(resetVoicesRequested.exchange(false)){bodyDensityAmount.setCurrentAndTargetValue(sampleOriginal.load(std::memory_order_relaxed)?0.f:param("bodyDensity"));signatureAmount.setCurrentAndTargetValue(param("engineMode")>.5f||sampleOriginal.load(std::memory_order_relaxed)?0:param("signatureVoicing"));tableScanPrimed=false;detunePrimed=false;for(auto& ramp:unisonRateRamps)ramp.reset();monoGlideValid=false;levelMatchActive=false;filterLevelMatch.reset();for(auto& v:voices)if(v.active)retireVoice(v);heldNotes={};sustainPedal={};pedalHeld={};noteOrder=0;}
     inputMidi.clear();inputMidi.addEvents(midi,0,b.getNumSamples(),0); // Notes always come from the player / DAW.
     for(const auto event:midi)if(event.samplePosition==0&&event.getMessage().isNoteOn())for(int i=0;i<3;++i)if(designerControls[size_t(i)][3]->load()>.5f){designerPhase[size_t(i)]=0;designerAge[size_t(i)]=0;}
     updateFlexibleRoutes();
@@ -1268,6 +1270,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     lowWeight.setTarget(param("lowWeight"),sampleOriginal.load(std::memory_order_relaxed));
     const bool digital=param("engineMode")>.5f;
     signatureAmount.setTargetValue(digital||sampleOriginal.load(std::memory_order_relaxed)?0:param("signatureVoicing"));
+    bodyDensityAmount.setTargetValue(sampleOriginal.load(std::memory_order_relaxed)?0.f:param("bodyDensity"));
     const bool stereoFilters=param("stereoFilterUpgrade")>.5f,analogueLab=!digital&&param("analogueLabEnabled")>.5f;
     const char* detailIds[]{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling"};
     analogueLabRange.setTargetValue(analogueLab?param("analogueLabRange"):0);
@@ -1482,6 +1485,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         std::array<float,2> scanned{};for(int i=0;i<2;++i){auto& smoother=tableScanSmoothing[size_t(i)];const float next=smoother.getNextValue();scanned[size_t(i)]=declick&&smoother.isSmoothing()?next:scanTargets[size_t(i)];}
         const float character=analogueAmount.getNextValue(),labLevel=labMakeup.getNextValue();
         const float signatureStrength=signatureAmount.getNextValue();
+        const float density=bodyDensityAmount.getNextValue();
         // Authored curves are shared by all voices at the current control
         // frame. Only a moving Signature control changes their coefficients.
         if(signatureStrength!=previousSignatureCurveStrength){
@@ -1573,7 +1577,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float morphPosition=transitionAmount>0?std::pow(juce::jlimit(0.f,1.f,float(v.noteSeconds/transitionTime)),transitionExponent):0;
             const float voiceMix=baseMix+transitionAmount*((transitionReverse?1-morphPosition:morphPosition)-baseMix);
             v.noteSeconds+=1/sr;
-            const float baseGain1=(1.0f-voiceMix)*live[0],baseGain2=(v.source!=0&&sampleLayer?1.0f:voiceMix)*live[1];
+            const auto bodyMix=infinity::bodyMixer(voiceMix,live[0],live[1],v.source==0?density:0.f);
+            const float baseGain1=bodyMix.a,baseGain2=v.source!=0&&sampleLayer?live[1]:bodyMix.b;
             const float layerGainA=v.layerEnvelope[0].tick(layerA,v.released);
             const float layerGainB=v.layerEnvelope[1].tick(layerB,v.released);
             const float voiceGain1=baseGain1*layerGainA,voiceGain2=baseGain2*layerGainB;
@@ -1695,11 +1700,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
             if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
             const double freq=concertPitch*bendRatio*v.cachedPitchRatio;
-            if(weight>0.f&&v.source==0){
-                const float oscillatorLevel=juce::jlimit(0.f,1.f,voiceGain1+voiceGain2);
-                const float existingOctaveSub=subRatio==.5?voiceSubLevel:0.f;
-                foundation=lowWeight.addFoundation(freq,v.weightPhase,oscillatorLevel,existingOctaveSub,weight);
-            }
+            const bool shareFoundation=weight>0.f&&v.source==0&&density>0.f&&subRatio==.5;
+            // A continuously advanced virtual sub phase prevents added octave
+            // foundation from restarting out of phase as SUB is automated.
             const auto readWave=[&](double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(cleanVco?renderTable.quality->sample(phase,scan,increment,lodHint):renderTable.table->sample(phase,scan)):oscillatorFrameSample(phase,shape,scan,increment,cleanVco,force,lodHint);};
             const float scanA=juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanWithRoutes(0,scanned[0],voiceLfoValues,v.env)+modulation[23])+movingModulation[23]),scanB=independentWTPos?scanWithRoutes(1,scanned[1],voiceLfoValues,v.env):scanA;
             const auto readWarp=[&](double phase,int shape,int mode,float amount,float mod,float scan,double increment=0,bool force=false,float lodHint=-1){
@@ -1713,9 +1716,19 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             // The sub follows the same VCA as A/B throughout release.
             v.subEnvelope+=(declick?subGainSmoothing:1.f)*(voiceSubLevel-v.subEnvelope);
             if(voiceSubLevel==0&&v.subEnvelope<1.e-6f)v.subEnvelope=0;
-            if(v.subEnvelope>0||warp1==4||warp2==4){v.subPhase+=freq*subRatio/sr;if(v.subPhase>=1||v.subPhase<0)v.subPhase-=std::floor(v.subPhase);const double subIncrement=freq*subRatio/sr;subModulator=cleanVco&&subShape>=3?oscillatorFrameSample(v.subPhase,subShape,0,subIncrement,true):oscillatorSample(v.subPhase,subShape);if(cleanVco){const double increment=subIncrement;if(subShape==0)subModulator-=analoguePolyBlep(v.subPhase,increment);if(subShape==1)subModulator+=analoguePolyBlep(v.subPhase,increment)-analoguePolyBlep(v.subPhase-.48,increment);if(std::abs(increment)>=.5)subModulator=0;}
+            if(shareFoundation||v.subEnvelope>0||warp1==4||warp2==4){v.subPhase+=freq*subRatio/sr;if(v.subPhase>=1||v.subPhase<0)v.subPhase-=std::floor(v.subPhase);}
+            if(v.subEnvelope>0||warp1==4||warp2==4){const double subIncrement=freq*subRatio/sr;subModulator=cleanVco&&subShape>=3?oscillatorFrameSample(v.subPhase,subShape,0,subIncrement,true):oscillatorSample(v.subPhase,subShape);if(cleanVco){const double increment=subIncrement;if(subShape==0)subModulator-=analoguePolyBlep(v.subPhase,increment);if(subShape==1)subModulator+=analoguePolyBlep(v.subPhase,increment)-analoguePolyBlep(v.subPhase-.48,increment);if(std::abs(increment)>=.5)subModulator=0;}
                 const float carrier=juce::jlimit(0.f,1.f,baseGain1+baseGain2);
                 rawSub=infinity::subVoltage(v.subEnvelope,carrier)*infinity::subBody(subModulator);
+            }
+            if(weight>0.f&&v.source==0){
+                const float oscillatorLevel=juce::jlimit(0.f,1.f,voiceGain1+voiceGain2);
+                const float existingOctaveSub=subRatio==.5?voiceSubLevel:0.f;
+                foundation=lowWeight.addFoundation(freq,v.weightPhase,oscillatorLevel,existingOctaveSub,weight);
+                // Identical phases in normal note-on use cost nothing extra.
+                // Crossfade phase references if SUB/weight were toggled mid-note.
+                if(shareFoundation&&std::abs(v.subPhase-v.weightPhase)>1.e-10)
+                    foundation+=density*(lowWeight.foundationAtPhase(freq,v.subPhase,oscillatorLevel,existingOctaveSub,weight)-foundation);
             }
             v.idleRateA=freq*tune1*driftA/sr;v.idleRateB=freq*tune2*driftB/sr;
             const auto readModulator=[&](double phase,int shape,float scan,double increment){
@@ -2058,7 +2071,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
                 const float colouredL=v.voltageColour.process(voltageL*circuitScale,voltageColour,0)*(level/circuitScale),colouredR=v.voltageColour.process(voltageR*circuitScale,voltageColour,1)*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
-            if(voiced&&v.source==0){v.voicing.prepare(sr);voiceL=v.voicing.process(voiceL,0,voiceSignature);voiceR=v.voicing.process(voiceR,1,voiceSignature);const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
+            if(voiced&&v.source==0){v.voicing.prepare(sr);voiceL=v.voicing.process(voiceL,0,voiceSignature,density);voiceR=v.voicing.process(voiceR,1,voiceSignature,density);const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
             if(voiceSignature>0)v.signature.postVca(voiceL,voiceR,voiceSignature,signatureCoefficients);
             if(voiceStereo>0){
                 // Use a fixed offset for each allocated voice, independent of unison count.
@@ -2450,7 +2463,7 @@ void SpaceInfinityProcessor::setStateInformation(const void* data,int size){auto
     }
     // Missing extension controls must not inherit settings from the prior patch.
     const auto restoreDefault=[&](const juce::String& id){if(!xml->getChildByAttribute("id",id)){auto* a=state.getParameter(id);auto* value=xml->createNewChildElement("PARAM");value->setAttribute("id",id);value->setAttribute("value",a->convertFrom0to1(a->getDefaultValue()));}};
-    for(const auto* id:{"filterKeyTrack","filter2Mode","filter2Cutoff","filter2Res","freeMacro3"})restoreDefault(id);
+    for(const auto* id:{"filterKeyTrack","filter2Mode","filter2Cutoff","filter2Res","freeMacro3","bodyDensity"})restoreDefault(id);
     for(int i=1;i<=2;++i)for(const auto* suffix:{"LayerEnv","LayerAttack","LayerDecay","LayerSustain","LayerRelease","DriftCents","WarpEnvDepth","WarpLayer"})restoreDefault("osc"+juce::String(i)+suffix);
     for(int slot=0;slot<16;++slot)restoreDefault(flexibleDepthId(10,slot));
     expressionRevision.store(xml->getIntAttribute("expressionRevision",0)>0);

@@ -29,11 +29,12 @@ juce::var metrics(const Audio& a){auto* m=new juce::DynamicObject;double peak=0,
  soundaudit::Meter loudness;juce::dsp::Oversampling<float> oversample(2,2,juce::dsp::Oversampling<float>::filterHalfBandFIREquiripple);oversample.initProcessing(256);double tp=0;
  for(size_t pos=0;pos<a.ch[0].size();pos+=256){const int size=int(std::min(size_t(256),a.ch[0].size()-pos));juce::AudioBuffer<float> b(2,size);for(int n=0;n<size;++n){const float l=a.ch[0][pos+size_t(n)],r=a.ch[1][pos+size_t(n)];b.setSample(0,n,l);b.setSample(1,n,r);if(a.sr==48000)loudness.tick(l,r);}const auto high=oversample.processSamplesUp(juce::dsp::AudioBlock<const float>(b));for(size_t c=0;c<2;++c)for(size_t n=0;n<high.getNumSamples();++n)tp=std::max(tp,double(std::abs(high.getSample(int(c),int(n)))));}
  m->setProperty("true_peak_4x",tp);if(a.sr==48000)m->setProperty("lufs",loudness.loudness());
- juce::dsp::FFT fft(12);std::array<double,64> bands{};std::array<float,8192> scratch{};double sum=0,weighted=0,low=0,mid=0,side=0;
- for(size_t start=0;start+4096<=a.ch[0].size();start+=4096)for(int c=0;c<2;++c){for(size_t i=0;i<4096;++i)scratch[i]=a.ch[size_t(c)][start+i]*(.5f-.5f*std::cos(float(2*pi*i/4095)));fft.performFrequencyOnlyForwardTransform(scratch.data());for(int i=1;i<2048;++i){const double hz=i*a.sr/4096, e=double(scratch[size_t(i)])*scratch[size_t(i)];if(hz<20||hz>18000)continue;const int band=juce::jlimit(0,63,int(std::log(hz/20)/std::log(900.)*64));bands[size_t(band)]+=e;sum+=e;weighted+=e*hz;if(hz<180)low+=e;if(hz>=180&&hz<2000)mid+=e;}scratch.fill(0);}
+ juce::dsp::FFT fft(12);std::array<double,64> bands{};std::array<float,8192> scratch{};double sum=0,weighted=0,low=0,mid=0,side=0,subBand=0,warmBand=0,bodyBand=0,presenceBand=0,definitionBand=0,airBand=0;
+ for(size_t start=0;start+4096<=a.ch[0].size();start+=4096)for(int c=0;c<2;++c){for(size_t i=0;i<4096;++i)scratch[i]=a.ch[size_t(c)][start+i]*(.5f-.5f*std::cos(float(2*pi*i/4095)));fft.performFrequencyOnlyForwardTransform(scratch.data());for(int i=1;i<2048;++i){const double hz=i*a.sr/4096, e=double(scratch[size_t(i)])*scratch[size_t(i)];if(hz<20||hz>18000)continue;const int band=juce::jlimit(0,63,int(std::log(hz/20)/std::log(900.)*64));bands[size_t(band)]+=e;sum+=e;weighted+=e*hz;if(hz<180)low+=e;if(hz>=180&&hz<2000)mid+=e;if(hz>=40&&hz<120)subBand+=e;else if(hz>=120&&hz<350)warmBand+=e;else if(hz>=350&&hz<800)bodyBand+=e;else if(hz>=800&&hz<2000)presenceBand+=e;else if(hz>=2000&&hz<5000)definitionBand+=e;else if(hz>=5000)airBand+=e;}scratch.fill(0);}
  for(size_t n=0;n<a.ch[0].size();++n){const double x=a.ch[0][n]+a.ch[1][n],y=a.ch[0][n]-a.ch[1][n];side+=y*y;}
  m->setProperty("left_rms",std::sqrt(energyL/std::max(size_t(1),a.ch[0].size())));m->setProperty("right_rms",std::sqrt(energyR/std::max(size_t(1),a.ch[0].size())));m->setProperty("left_right_db",10*std::log10(std::max(1.e-30,energyL)/std::max(1.e-30,energyR)));m->setProperty("mono_loss_db",10*std::log10(std::max(1.e-30,.5*(energyL+energyR+2*cross))/std::max(1.e-30,energyL+energyR)));
- m->setProperty("centroid_hz",weighted/std::max(1.e-30,sum));m->setProperty("low_fraction",low/std::max(1.e-30,sum));m->setProperty("mid_fraction",mid/std::max(1.e-30,sum));m->setProperty("side_fraction",side/std::max(1.e-30,2*(energyL+energyR)));
+ m->setProperty("centroid_hz",weighted/std::max(1.e-30,sum));m->setProperty("low_fraction",low/std::max(1.e-30,sum));m->setProperty("mid_fraction",mid/std::max(1.e-30,sum));m->setProperty("side_fraction",side/std::max(1.e-30,2*(energyL+energyR)));const double denom=std::max(1.e-30,sum);m->setProperty("sub_40_120_fraction",subBand/denom);m->setProperty("warm_120_350_fraction",warmBand/denom);m->setProperty("body_350_800_fraction",bodyBand/denom);m->setProperty("presence_800_2000_fraction",presenceBand/denom);m->setProperty("definition_2000_5000_fraction",definitionBand/denom);m->setProperty("air_5000_plus_fraction",airBand/denom);
+ m->setProperty("body_to_presence_db",10*std::log10(std::max(1.e-15,warmBand+bodyBand)/std::max(1.e-15,presenceBand+definitionBand)));
  juce::Array<juce::var> spec,env;for(auto x:bands)spec.add(std::sqrt(x/std::max(1.e-30,sum)));for(int i=0;i<16;++i)env.add(rms(a,a.ch[0].size()/a.sr*i/16,a.ch[0].size()/a.sr*(i+1)/16));m->setProperty("spectrum",spec);m->setProperty("envelope",env);return juce::var(m);
 }
 void wav(const juce::File& file,const Audio& a){file.deleteFile();auto stream=file.createOutputStream();juce::WavAudioFormat format;auto writer=std::unique_ptr<juce::AudioFormatWriter>(format.createWriterFor(stream.get(),a.sr,2,24,{},0));if(!writer)throw std::runtime_error("WAV writer");stream.release();for(size_t pos=0;pos<a.ch[0].size();pos+=512){const int size=int(std::min(size_t(512),a.ch[0].size()-pos));juce::AudioBuffer<float> b(2,size);for(int c=0;c<2;++c)b.copyFrom(c,0,a.ch[size_t(c)].data()+pos,size);writer->writeFromAudioSampleBuffer(b,0,size);}}
@@ -285,6 +286,33 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    auto errors=safety(m);for(auto e:safety(metrics(low)))errors.add(e);
    report.add(id++,"key tracking integration","tracking "+juce::String(tracking),m,errors);
   }
+  // Matched-configuration tests through the actual oscillator/VCA path,
+  // not a separate approximation or a gain-only final output plugin.
+  for(int key:{48,72}){
+   clean(*p);put(*p,"engineMode",0);put(*p,"osc1Gain",-4);put(*p,"wave",0);put(*p,"osc2Enabled",1);
+   put(*p,"osc2Wave",4);put(*p,"osc2Gain",-6);put(*p,"osc2PhaseReset",1);put(*p,"osc2Rand",0);put(*p,"osc2Unison",1);
+   put(*p,"mix",.4f);put(*p,"routeA",1);put(*p,"routeB",1);put(*p,"filterMode",1);put(*p,"cutoff",7000);
+   put(*p,"subLevel",0);put(*p,"lowWeight",0);put(*p,"bodyDensity",0);
+   auto original=metrics(render(*p,48000,256,.72,{key},.65));
+   put(*p,"bodyDensity",1);auto m=metrics(render(*p,48000,256,.72,{key},.65));auto errors=safety(m);
+   for(auto e:safety(original))errors.add(e);
+   m.getDynamicObject()->setProperty("original_body_to_presence_db",original["body_to_presence_db"]);
+   m.getDynamicObject()->setProperty("original_rms",original["rms"]);
+   if(double(m["rms"])<double(original["rms"])*1.03)errors.add("Oscillator blend did not restore power");
+   if(double(m["body_to_presence_db"])<double(original["body_to_presence_db"])-.2)errors.add("Body circuit weakened lower harmonics");
+   report.add(id++,"body density integration","matched oscillator blend note "+juce::String(key),m,errors);
+  }
+  for(int key:{40,43,47}){
+   clean(*p);put(*p,"wave",0);put(*p,"masterOctave",0);put(*p,"osc1Octave",0);put(*p,"subEnabled",1);put(*p,"subWave",0);
+   put(*p,"subOctave",-1);put(*p,"routeSub",0);put(*p,"bodyDensity",.8f);put(*p,"lowWeight",.22f);
+   put(*p,"subLevel",.05f);auto original=render(*p,48000,256,.8,{key},.65);
+   put(*p,"subLevel",.30f);auto audio=render(*p,48000,256,.8,{key},.65);auto m=metrics(audio);auto errors=safety(m);
+   const double hz=220.*std::exp2((key-69.)/12.);
+   const double before=tone(original,hz,0,.18,.60),after=tone(audio,hz,0,.18,.60);
+   m.getDynamicObject()->setProperty("sub_hz",hz);m.getDynamicObject()->setProperty("sub_fundamental_before",before);m.getDynamicObject()->setProperty("sub_fundamental_boosted",after);
+   if(after<before*1.5||after<1.e-5)errors.add("Sub boost did not reinforce the fundamental");
+   report.add(id++,"protected sub integration","sub boost note "+juce::String(key),m,errors);
+  }
   {
    clean(*p);put(*p,"filterKeyTrack",.2f);juce::StringArray errors;
    if(!p->dropModulation("INFINITY:MACRO:3","filterKeyTrack"))errors.add("Macro 4 drag route failed");
@@ -293,9 +321,9 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
    const float actual=p->effectiveParameter("filterKeyTrack");m.getDynamicObject()->setProperty("expected",.6f);m.getDynamicObject()->setProperty("actual",actual);
    if(std::abs(actual-.6f)>.002f)errors.add("Macro 4 target is not modulated correctly");for(auto e:safety(m))errors.add(e);
    juce::MemoryBlock state;p->getStateInformation(state);auto xml=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));
-   for(auto k:{"filterKeyTrack","filter2Mode","freeMacro3"})if(auto* node=xml->getChildByAttribute("id",k))xml->removeChildElement(node,true);
+   for(auto k:{"filterKeyTrack","filter2Mode","freeMacro3","bodyDensity"})if(auto* node=xml->getChildByAttribute("id",k))xml->removeChildElement(node,true);
    xml->removeAttribute("freeMacroTarget3_0");juce::AudioProcessor::copyXmlToBinary(*xml,state);p->setStateInformation(state.getData(),int(state.getSize()));
-   if(get(*p,"filterKeyTrack")!=0||get(*p,"freeMacro3")!=0||p->flexibleSourceTarget(10,0)>=0)errors.add("Old patch extension defaults failed");
+   if(get(*p,"filterKeyTrack")!=0||get(*p,"freeMacro3")!=0||get(*p,"bodyDensity")!=0||p->flexibleSourceTarget(10,0)>=0)errors.add("Old patch extension defaults failed");
    report.add(id++,"macro 4 integration","drag, signed depth and legacy recall",m,errors);
   }
  }

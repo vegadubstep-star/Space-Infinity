@@ -10,17 +10,19 @@ struct CircuitVoicing {
     std::array<double,2> bass{},mud{},air{},dcIn{},dcOut{};
     double rate=0,low=0,mid=0,high=0,dc=0;
     void prepare(double sr) noexcept {
-        if(sr==rate)return;rate=sr;
+        if(sr==rate)return;
+        rate=sr;
         low=-std::expm1(-2*3.141592653589793*110/sr);
         mid=-std::expm1(-2*3.141592653589793*430/sr);
         high=-std::expm1(-2*3.141592653589793*3900/sr);
         dc=std::exp(-2*3.141592653589793*8/sr);
     }
-    float process(float input,int channel,float signature=0.f) noexcept {
+    float process(float input,int channel,float signature=0.f,float density=0.f) noexcept {
         const auto c=size_t(channel);const double clean=input-dcIn[c]+dc*dcOut[c];dcIn[c]=input;dcOut[c]=clean;
         bass[c]+=low*(clean-bass[c]);mud[c]+=mid*(clean-mud[c]);air[c]+=high*(clean-air[c]);
         // Signature retains musical lower mids instead of the original scoop.
-        const double middle=-.18+.46*signature, brilliance=.085-.11*signature;
+        // Reuse the existing states: subtle low-mid support, not a new EQ rack.
+        const double middle=-.18+.46*signature+.36*density, brilliance=.085-.11*signature-.055*density;
         return float(clean+middle*(mud[c]-bass[c])+brilliance*(clean-air[c])+.025*bass[c]);
     }
 };

@@ -423,7 +423,7 @@ private:
     double delayBpm=120;
     float midiBendPosition=0,previousOutputGain=.65f;
     juce::SmoothedValue<float> pitchBend, analogueAmount, analogueCutoff, analogueResonance,analogueLabRange,labMakeup,labVoiceStereo;
-    juce::SmoothedValue<float> signatureAmount;
+    juce::SmoothedValue<float> signatureAmount,bodyDensityAmount;
     infinity::SignatureCoefficients signatureCoefficients;
     juce::dsp::DelayLine<float,juce::dsp::DelayLineInterpolationTypes::Linear> delayL{192000},delayR{192000};
     struct HeldNote { uint64_t order=0; float velocity=0.0f; };
