@@ -13,7 +13,13 @@ void capture(juce::Component& c,const juce::File& f){f.getParentDirectory().crea
 int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySuiteTest",{},false);
  auto p=std::make_unique<SpaceInfinityProcessor>(folder);auto inventory=juce::JSON::parse(legacy);auto* rows=inventory["parameters"].getArray();require(rows&&rows->size()==1248,"legacy inventory missing");
- hostinventory::verify(*p);const int suiteEnd=1248+p->suiteFx().parameterCount();require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters().getLast())->paramID=="signatureVoicing","signature host ID must be appended");
+ hostinventory::verify(*p);const int suiteEnd=1248+p->suiteFx().parameterCount();
+ // Signature was the final 0.9.25 ID. 0.9.26 appends voice extensions after it;
+ // preserve its released index and verify the new final ID without reordering automation.
+ const auto* signature=dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[suiteEnd+33]);
+ require(signature&&signature->paramID=="signatureVoicing","released signature host ID moved");
+ const auto* last=dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters().getLast());
+ require(last&&last->paramID=="bodyDensity","0.9.26 body density host ID must be appended");
  for(int i=0;i<1248;++i){auto* a=dynamic_cast<juce::RangedAudioParameter*>(p->getParameters()[i]);const auto& row=rows->getReference(i);require(a&&a->paramID==row["id"].toString(),"legacy parameter order changed");require(a->getName(120)==row["name"].toString(),"legacy host name changed");for(const auto& field:{juce::String("minimum"),juce::String("maximum"),juce::String("host_default")}){float actual=field=="minimum"?a->convertFrom0to1(0):field=="maximum"?a->convertFrom0to1(1):a->convertFrom0to1(a->getDefaultValue());require(std::abs(actual-float(row[juce::Identifier(field)]))<1e-5f,"legacy parameter range/default changed");}}
  for(int i=1248;i<suiteEnd;++i)require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[i])->paramID.startsWith("SS_"),"suite host prefix missing");
  const char* arpIds[]{"tranceArpEnabled","tranceArpPreset","tranceArpLatch","tranceArpClock","tranceArpSwing","tranceArpSeed","tranceArpVariation","tranceArpNoteMode","tranceArpCustom"};for(int i=0;i<9;++i)require(dynamic_cast<juce::AudioProcessorParameterWithID*>(p->getParameters()[suiteEnd+i])->paramID==arpIds[i],"arp tail moved legacy/suite host mappings");
