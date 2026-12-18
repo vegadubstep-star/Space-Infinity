@@ -1,0 +1,1192 @@
+{
+  "Backroom Pressure": {
+    "sha256": "5a94e7ffa9927645f5fa4be4586e16814adad69348a9691538345ba5dd483901",
+    "lufs": -26.20108461542192,
+    "peak": 0.160075902938843,
+    "mid_fraction": 0.104640177963267,
+    "centroid_hz": 147.88556115150416,
+    "mono_loss_db": -0.007446965157777,
+    "cpu_pct": 33.93752581770325,
+    "wet_differs": false
+  },
+  "Cyclone Block": {
+    "sha256": "49cffead5b9bde0d12e2b9f8ad082c1fe1845a1c1b5f6d4cebb0d0e22011ddfe",
+    "lufs": -20.46930382310698,
+    "peak": 0.249606996774673,
+    "mid_fraction": 0.088600505873901,
+    "centroid_hz": 74.06816330042753,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 34.53325301193068,
+    "wet_differs": false
+  },
+  "Floor Current": {
+    "sha256": "7671d162a2e365c8d78c77f1919fb4cda7c1f9762eed159674ad0d4e4a946244",
+    "lufs": -20.76238838737402,
+    "peak": 0.237520799040794,
+    "mid_fraction": 0.008181532691034,
+    "centroid_hz": 46.17858951819116,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.378332616135186,
+    "wet_differs": false
+  },
+  "Gearshift Low": {
+    "sha256": "e298399a5f8c7e45e4f38bae30a47b5bc92acd09b452dabab523b49528008b9c",
+    "lufs": -19.443300232661837,
+    "peak": 0.318546056747437,
+    "mid_fraction": 0.01804038945486,
+    "centroid_hz": 65.66990836022202,
+    "mono_loss_db": -0.004078841561932,
+    "cpu_pct": 34.234795610859386,
+    "wet_differs": false
+  },
+  "Magnetic Wake": {
+    "sha256": "392d9404699c3aa982dd9d95a0dfe96bd5e05c066ed025f7001924f6d28218d9",
+    "lufs": -21.8864060744658,
+    "peak": 0.254235863685608,
+    "mid_fraction": 0.798376700997444,
+    "centroid_hz": 668.6802041985167,
+    "mono_loss_db": -0.042306011727231,
+    "cpu_pct": 32.32699440616976,
+    "wet_differs": true
+  },
+  "Piston Roll": {
+    "sha256": "7bd7d12ed6346086527318c58142ccdf86a96f496c9fc4e79aa98b48d1ed6cb3",
+    "lufs": -22.243738325738256,
+    "peak": 0.228892788290977,
+    "mid_fraction": 0.065404663102924,
+    "centroid_hz": 95.25920176391394,
+    "mono_loss_db": -0.023541705108786,
+    "cpu_pct": 29.07243330470348,
+    "wet_differs": true
+  },
+  "Pressure Buffer": {
+    "sha256": "48891b66cbb53264ef61f6c6cf8ab2c51736fbf634fd0f8ff96d86ae4a3b7735",
+    "lufs": -26.00451669825691,
+    "peak": 0.237893283367157,
+    "mid_fraction": 0.019961826636372,
+    "centroid_hz": 87.52424995112125,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.417900172036966,
+    "wet_differs": false
+  },
+  "Tunnel Runner": {
+    "sha256": "0475e2e485bd5f8ef66a10334f6132000a5ab4e78c86a2082946c70996aff408",
+    "lufs": -21.89608235176507,
+    "peak": 0.275908440351486,
+    "mid_fraction": 0.240653660998459,
+    "centroid_hz": 200.1519632684488,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.878457401052252,
+    "wet_differs": false
+  },
+  "Twin Reactors": {
+    "sha256": "a28669df98ad337c2ac1c843c61563cebbb1e412fdc075d70a911f61ced3fa06",
+    "lufs": -18.405379924617588,
+    "peak": 0.247786343097687,
+    "mid_fraction": 0.040652532992314,
+    "centroid_hz": 62.67894189750458,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 32.27563037854324,
+    "wet_differs": false
+  },
+  "Amber Squelch": {
+    "sha256": "547d3d73c2b929cb41cc376dccebe9c65d705e5bab7b364b7b1fa8ed645eb4e7",
+    "lufs": -27.839427611292653,
+    "peak": 0.225765734910965,
+    "mid_fraction": 0.013419325533405,
+    "centroid_hz": 48.81679842554717,
+    "mono_loss_db": -0.002240596403075,
+    "cpu_pct": 33.45587349407317,
+    "wet_differs": false
+  },
+  "Anode Rush": {
+    "sha256": "0bf3251a31ed33663740f617ea525a0d9492ebca42d9074d31088abf88eb5acc",
+    "lufs": -16.14309779430906,
+    "peak": 0.361427009105682,
+    "mid_fraction": 0.019793345736922,
+    "centroid_hz": 66.87462578390225,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.6071643717086,
+    "wet_differs": true
+  },
+  "Corrosive Line": {
+    "sha256": "e66ec3110bcf393eb9ad80681d2c6f779d2e4de1ba1206dc5df5df637f20e2af",
+    "lufs": -21.146909749242482,
+    "peak": 0.189272820949554,
+    "mid_fraction": 0.001445170460304,
+    "centroid_hz": 42.37247581343736,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.853401463048996,
+    "wet_differs": true
+  },
+  "Crosswired Acid": {
+    "sha256": "feff5b0c0fe4a83047526a6a8cd222fd270540155beb0b74abaec59dd997d47b",
+    "lufs": -19.57358612954646,
+    "peak": 0.409114867448807,
+    "mid_fraction": 0.024170770335227,
+    "centroid_hz": 86.72940626440028,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.427626936274102,
+    "wet_differs": true
+  },
+  "Diode Run": {
+    "sha256": "0338b31b475e57b9506cf119fb3f65e93a3b2d8fb9cb4da37472c260f1f84622",
+    "lufs": -12.67113543676834,
+    "peak": 0.377569288015366,
+    "mid_fraction": 0.00902048581393,
+    "centroid_hz": 84.02265916063705,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.47429862304005,
+    "wet_differs": true
+  },
+  "Double Voltage": {
+    "sha256": "4549477d6b4b208c950a96fa697ff464969ffd1989fd043f551c2816f8a91c32",
+    "lufs": -17.92981452478804,
+    "peak": 0.33216804265976,
+    "mid_fraction": 0.034852808049829,
+    "centroid_hz": 88.74516498586195,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.17587349399413,
+    "wet_differs": true
+  },
+  "Mercury Bend": {
+    "sha256": "83b845be4a0ab4cfd7455d532a7231b6bedd09cade61f3783022cf9e39167700",
+    "lufs": -17.091849757130156,
+    "peak": 0.31737345457077,
+    "mid_fraction": 0.000309585961436,
+    "centroid_hz": 41.417754552640524,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.79515705694164,
+    "wet_differs": true
+  },
+  "Motor Current": {
+    "sha256": "53918e540cf5305f916d9c7a9fc95cd4a5037c427edc33e932e010a4557b5a50",
+    "lufs": -17.96836891079887,
+    "peak": 0.331086605787277,
+    "mid_fraction": 0.284234879486298,
+    "centroid_hz": 148.58718846926416,
+    "mono_loss_db": -0.031674268542055,
+    "cpu_pct": 33.696809380276996,
+    "wet_differs": true
+  },
+  "Overload Transit": {
+    "sha256": "68155089debf684ff8bbe3d620b154464db79501ab4dd7670f071a75abf01abe",
+    "lufs": -20.278056416972788,
+    "peak": 0.307104974985123,
+    "mid_fraction": 0.181881056525263,
+    "centroid_hz": 167.050658033199,
+    "mono_loss_db": -0.062633468429374,
+    "cpu_pct": 34.56807444058941,
+    "wet_differs": true
+  },
+  "Relay Venom": {
+    "sha256": "bc707fed934ce2e99193cb1d76471eeaa971122cc0546455777e1b69cb28e173",
+    "lufs": -17.379283822581417,
+    "peak": 0.356689155101776,
+    "mid_fraction": 0.030922999530979,
+    "centroid_hz": 95.37950454619926,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 33.43640705679778,
+    "wet_differs": true
+  },
+  "Solar Acid": {
+    "sha256": "cacc553f5ab7dac8c28f1a6647235dabe990c7bc20a5c55c68876cc93e81bbf2",
+    "lufs": -27.880017388200063,
+    "peak": 0.293655663728714,
+    "mid_fraction": 0.035180230430181,
+    "centroid_hz": 69.97533745773706,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 33.05275172108174,
+    "wet_differs": false
+  },
+  "Violet Squelch": {
+    "sha256": "1c0b18f915b25fd3730398a44f4ef38a961be1ee8bfc0748294c621aa4d80030",
+    "lufs": -19.42252929662845,
+    "peak": 0.268388748168945,
+    "mid_fraction": 0.123728500431863,
+    "centroid_hz": 126.4441566285428,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.26269148013684,
+    "wet_differs": false
+  },
+  "Voltaic Trace": {
+    "sha256": "7099649272ed2b5a6d6cb8a25829cf72e3432e05eca1644fdf8a3fc2cd21b14a",
+    "lufs": -15.719211084715742,
+    "peak": 0.41470006108284,
+    "mid_fraction": 0.000170054222031,
+    "centroid_hz": 41.489427079949024,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.154311531645124,
+    "wet_differs": true
+  },
+  "Blade Avenue": {
+    "sha256": "8a8822f192429be714e278c6c08ae28fe3a1c082913ffe2c393e8160f7738f6d",
+    "lufs": -15.943793245701311,
+    "peak": 0.312698125839233,
+    "mid_fraction": 0.884166245262461,
+    "centroid_hz": 263.2117852557054,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 37.903844664201316,
+    "wet_differs": true
+  },
+  "Coil Relay": {
+    "sha256": "4b71379cd8ebe742c07a540c45922b7c40a527ab627d3836fcca1e10aa435ae1",
+    "lufs": -21.813269281120352,
+    "peak": 0.928063452243805,
+    "mid_fraction": 0.970578510537406,
+    "centroid_hz": 357.8905528384504,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.695398020672275,
+    "wet_differs": true
+  },
+  "Crowd Voltage": {
+    "sha256": "ce58553a1b628ff4366b963810ebc9f1ca7a58ab21caefcc46f9a6f39185ecc2",
+    "lufs": -23.211970808438462,
+    "peak": 0.641341865062714,
+    "mid_fraction": 0.816584309308757,
+    "centroid_hz": 267.0016714997696,
+    "mono_loss_db": -0.143367383758472,
+    "cpu_pct": 37.4210111875301,
+    "wet_differs": true
+  },
+  "Entry Vector": {
+    "sha256": "09a1655488465f4689175f214f6145accc4a14bd623c8c926dab7a4a71078f3d",
+    "lufs": -22.87305979291921,
+    "peak": 0.527895927429199,
+    "mid_fraction": 0.928627065243209,
+    "centroid_hz": 580.7000389428681,
+    "mono_loss_db": -0.013325842954647,
+    "cpu_pct": 30.337390275339494,
+    "wet_differs": true
+  },
+  "False Immunity": {
+    "sha256": "b7dde115bd11e67b1141d4352d3402c363dc9b6b5c4a8cb795c1d473174ee79a",
+    "lufs": -17.492107024028563,
+    "peak": 0.273024260997772,
+    "mid_fraction": 0.881322433913851,
+    "centroid_hz": 846.6123112527653,
+    "mono_loss_db": -0.595432463133023,
+    "cpu_pct": 35.569743975751884,
+    "wet_differs": true
+  },
+  "Fast Forward": {
+    "sha256": "56ff91d5b2c3fb5fc47a46a88a56cb31f9ae3e8cb577559af3f704c97079d219",
+    "lufs": -19.008229612904696,
+    "peak": 0.239736497402191,
+    "mid_fraction": 0.993023094913041,
+    "centroid_hz": 444.0280598309989,
+    "mono_loss_db": -0.39415385282742,
+    "cpu_pct": 33.416088640151045,
+    "wet_differs": true
+  },
+  "Final Beacon": {
+    "sha256": "d24fba50c06fab998c6f2c144354ffb6df5bf55801a3e2c78ae70552cf86571e",
+    "lufs": -20.991977800121965,
+    "peak": 0.201847895979881,
+    "mid_fraction": 0.926684016256604,
+    "centroid_hz": 600.5265551692472,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.393515490595178,
+    "wet_differs": true
+  },
+  "First Circuit": {
+    "sha256": "370e4d1c087a905e10ba2399354154d03a1bfca69f43d6142a420fba58299eec",
+    "lufs": -16.005908780173982,
+    "peak": 0.341528743505478,
+    "mid_fraction": 0.384916294666077,
+    "centroid_hz": 493.98671646789467,
+    "mono_loss_db": -0.104046050160501,
+    "cpu_pct": 34.65431798630689,
+    "wet_differs": true
+  },
+  "Harbour Signal": {
+    "sha256": "56ab2904a2f268bab1629cc30b2118635e71f51d7cfa9c765cce08f42f568b29",
+    "lufs": -30.354828970011837,
+    "peak": 0.236420258879662,
+    "mid_fraction": 0.845601210934997,
+    "centroid_hz": 314.1454918957665,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.039277108369095,
+    "wet_differs": true
+  },
+  "Neon Rivet": {
+    "sha256": "d3667d1b91ca0778f456e7d56ee57b11e1035f385c1b5cdaa127f36613ad0527",
+    "lufs": -16.51821327494149,
+    "peak": 0.28545019030571,
+    "mid_fraction": 0.82306895565058,
+    "centroid_hz": 1606.7796108865957,
+    "mono_loss_db": -0.111320089884481,
+    "cpu_pct": 30.993156196115144,
+    "wet_differs": true
+  },
+  "Obsidian Current": {
+    "sha256": "821ee6ac6ca87b84664d5c358b98fd489813acc351e62314deb49a627349068d",
+    "lufs": -16.63924818058985,
+    "peak": 0.759112298488617,
+    "mid_fraction": 0.93941148737692,
+    "centroid_hz": 592.5306753411594,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.67863597246106,
+    "wet_differs": true
+  },
+  "Orbit Vector": {
+    "sha256": "7c88eac8ca87ea97f23c45a88a3c903d7802c801cc6d5852a7e9bcfcd29201d9",
+    "lufs": -26.446528452051695,
+    "peak": 0.414704740047455,
+    "mid_fraction": 0.935158368834283,
+    "centroid_hz": 435.9325607190764,
+    "mono_loss_db": -0.024647887133278,
+    "cpu_pct": 31.57883390712933,
+    "wet_differs": true
+  },
+  "Parallel State": {
+    "sha256": "52a0628f5ea56dfb9abc708b8bcd6de675caf1529babc9d28aa1db634c26c54c",
+    "lufs": -10.938300547346255,
+    "peak": 0.649598896503448,
+    "mid_fraction": 0.99486246897382,
+    "centroid_hz": 327.64439752783653,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.771725473349612,
+    "wet_differs": true
+  },
+  "Pivot Point": {
+    "sha256": "c8bf74e669de8bc00b0e8ae8b73770f8be07e07fc14884b25e4f1acdb9d343cb",
+    "lufs": -20.95777579062463,
+    "peak": 0.533324658870697,
+    "mid_fraction": 0.924522647239479,
+    "centroid_hz": 554.3573428628664,
+    "mono_loss_db": -0.048608240799723,
+    "cpu_pct": 35.17827882948204,
+    "wet_differs": true
+  },
+  "Pressure Meridian": {
+    "sha256": "740bbf4ac91ce53e0a04cf350b2342d15e6e1efd0fd8da874dcb4dac5241c983",
+    "lufs": -18.233590411869358,
+    "peak": 0.73910528421402,
+    "mid_fraction": 0.946116282960317,
+    "centroid_hz": 959.6313210340116,
+    "mono_loss_db": -0.077258256347899,
+    "cpu_pct": 32.01953958682499,
+    "wet_differs": true
+  },
+  "Pulse Foundry": {
+    "sha256": "159a8d8648abd9043f15ff055a41ffcf977075ca36b76398d94f70ff75e5a259",
+    "lufs": -22.71142580089597,
+    "peak": 0.538988351821899,
+    "mid_fraction": 0.967141163126381,
+    "centroid_hz": 365.0857565994861,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 32.14452882970985,
+    "wet_differs": true
+  },
+  "Railline Spark": {
+    "sha256": "66ed3a802e529d6612699737a459ae17336904b14dc8ab059f65337420aecb93",
+    "lufs": -22.21659939544906,
+    "peak": 0.44369301199913,
+    "mid_fraction": 0.91231039900944,
+    "centroid_hz": 584.7935388590894,
+    "mono_loss_db": -0.073260940522107,
+    "cpu_pct": 34.77541523249802,
+    "wet_differs": true
+  },
+  "Rhine Voltage": {
+    "sha256": "6e8388a0f1d0ac9e53eac61d3425ba5cdc36a3ed52bc9708961920649f1e1817",
+    "lufs": -25.812953068392954,
+    "peak": 0.306888937950134,
+    "mid_fraction": 0.780012590854371,
+    "centroid_hz": 267.8322785388853,
+    "mono_loss_db": -0.227164132377437,
+    "cpu_pct": 30.858453098169992,
+    "wet_differs": true
+  },
+  "Sawline Anthem": {
+    "sha256": "de6fe6b88ff5c5f29b99175ef616d185cb027e29381d4c95b12e39a8a8ccd05e",
+    "lufs": -20.22060470243743,
+    "peak": 0.636115491390228,
+    "mid_fraction": 0.770273405247149,
+    "centroid_hz": 1684.6044718415635,
+    "mono_loss_db": -0.075180407389285,
+    "cpu_pct": 35.61504087783559,
+    "wet_differs": true
+  },
+  "Serpent Line": {
+    "sha256": "421bb600f5eb89fc6f69bfa39a4988cc122cb46345db196288418bb341b80c95",
+    "lufs": -28.459362496682136,
+    "peak": 0.464794307947159,
+    "mid_fraction": 0.601503944358537,
+    "centroid_hz": 289.2964721449352,
+    "mono_loss_db": -0.171994296287766,
+    "cpu_pct": 32.66303571430595,
+    "wet_differs": true
+  },
+  "Silver Relay": {
+    "sha256": "183d2bf696b380bcfb137b4343c2ca1e8a0c3099004a96601d3858da0cf8b105",
+    "lufs": -18.87782027615641,
+    "peak": 0.756081223487854,
+    "mid_fraction": 0.934322936816957,
+    "centroid_hz": 624.0318610716062,
+    "mono_loss_db": -0.080263032842139,
+    "cpu_pct": 33.62522375266583,
+    "wet_differs": true
+  },
+  "Single Beam": {
+    "sha256": "edad93ef94895e689a2ada71445f04a07039b3eff5cea10c3004b89715200bcb",
+    "lufs": -23.410018998169452,
+    "peak": 0.398192197084427,
+    "mid_fraction": 0.9588465956619,
+    "centroid_hz": 475.9889688719011,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 32.47728485361793,
+    "wet_differs": true
+  },
+  "Sky Furnace": {
+    "sha256": "1361e8d6793fcd0868b773061c7c5490505bef60d62d770391d2c226f08f140d",
+    "lufs": -28.755349621791165,
+    "peak": 0.275717079639435,
+    "mid_fraction": 0.930253102336163,
+    "centroid_hz": 390.02392224394634,
+    "mono_loss_db": -0.077768749330634,
+    "cpu_pct": 40.43908993111044,
+    "wet_differs": true
+  },
+  "Skyline Rotor": {
+    "sha256": "81269416ed524f5ce0da46e913759897661e6d8a9c6b2bf00d50f5192783b9ce",
+    "lufs": -19.652456480967984,
+    "peak": 0.604576230049133,
+    "mid_fraction": 0.949801203332556,
+    "centroid_hz": 659.9491411374843,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 32.35212134294734,
+    "wet_differs": true
+  },
+  "Static Teeth": {
+    "sha256": "58c48c91398efb11e188787962abab33e191ac65d5d174f9a5ceec5bd5a279e8",
+    "lufs": -22.273197665554903,
+    "peak": 0.256938308477402,
+    "mid_fraction": 0.944522373171208,
+    "centroid_hz": 499.2172748554819,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 33.552340792022,
+    "wet_differs": true
+  },
+  "Tension Bridge": {
+    "sha256": "088314fe25c806bd9cfd8c6409b01b3448c4e4b460875ac9dddbcae1dee4364e",
+    "lufs": -13.752375615181526,
+    "peak": 0.250837564468384,
+    "mid_fraction": 0.943088426283656,
+    "centroid_hz": 525.2775955936321,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.155191480173695,
+    "wet_differs": true
+  },
+  "Vapor Transit": {
+    "sha256": "7f25536fdd0949938837b4cd4b640c30944d30c447622a7d99e74b4fc23810d5",
+    "lufs": -27.98719031441695,
+    "peak": 0.206687197089195,
+    "mid_fraction": 0.946670652766567,
+    "centroid_hz": 276.67183988271773,
+    "mono_loss_db": -0.170782323845643,
+    "cpu_pct": 33.97569707408468,
+    "wet_differs": true
+  },
+  "Whiteout Signal": {
+    "sha256": "632b8749e62f233ab3c566bde956ef2fea9ffe868d6a2d93d42de30b0a13aec5",
+    "lufs": -18.563252922887145,
+    "peak": 0.87776255607605,
+    "mid_fraction": 0.663648817041073,
+    "centroid_hz": 1884.150469650147,
+    "mono_loss_db": -0.099933958959687,
+    "cpu_pct": 32.194150172235304,
+    "wet_differs": true
+  },
+  "Amber Drop": {
+    "sha256": "6e3225975a649956a323545a07a07a5e61a71775f166029d9c0f46d81ce85483",
+    "lufs": -26.978878594127572,
+    "peak": 0.571157872676849,
+    "mid_fraction": 0.942052636643973,
+    "centroid_hz": 580.279027625319,
+    "mono_loss_db": -0.469044537495141,
+    "cpu_pct": 36.59924483632029,
+    "wet_differs": true
+  },
+  "Arc Ignition": {
+    "sha256": "0d599473e8429a8f400da7247a82b31f7dbe96ed9a0bca184166171d45e3dcd3",
+    "lufs": -25.607647134704006,
+    "peak": 0.733488202095032,
+    "mid_fraction": 0.927075310464747,
+    "centroid_hz": 644.1810728019097,
+    "mono_loss_db": -0.751259191293984,
+    "cpu_pct": 33.06952022412184,
+    "wet_differs": true
+  },
+  "Copper Houses": {
+    "sha256": "1cd520d8817b200a24e43535563af082279f474c41f737904158b420e17aa4b1",
+    "lufs": -31.969385625394725,
+    "peak": 0.284011006355286,
+    "mid_fraction": 0.856846842766371,
+    "centroid_hz": 516.9420329912597,
+    "mono_loss_db": -0.112683058213528,
+    "cpu_pct": 37.101241394109195,
+    "wet_differs": true
+  },
+  "Crystalline Steps": {
+    "sha256": "47d839a90880bfb2405fffd78e62aadcf2afe1a92ae4f1d48895cad4b32af830",
+    "lufs": -24.14947941322089,
+    "peak": 0.743041574954987,
+    "mid_fraction": 0.992316832410833,
+    "centroid_hz": 293.11216137208675,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.741357573098878,
+    "wet_differs": true
+  },
+  "Dusk Arp": {
+    "sha256": "24f6caf978318dca97bb25f6b9a30034c05739611fff72b60a12aad205772865",
+    "lufs": -29.66029625006888,
+    "peak": 0.367607355117798,
+    "mid_fraction": 0.148734890563761,
+    "centroid_hz": 149.6541406076327,
+    "mono_loss_db": -0.152420115487373,
+    "cpu_pct": 34.35930077474654,
+    "wet_differs": true
+  },
+  "Empty Lantern": {
+    "sha256": "0143ec01b3fae39c418eb419e817a656856218970a268dc3565b1b37c9ca7e0b",
+    "lufs": -24.452948370080435,
+    "peak": 0.747182607650757,
+    "mid_fraction": 0.993354108598209,
+    "centroid_hz": 270.29666325934943,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.99020869200072,
+    "wet_differs": true
+  },
+  "Encoded Beacon": {
+    "sha256": "455e6f8eb91a3cbd758eb10a264f1d01282cec1dcee8a6012a4cca57d5f6ed1d",
+    "lufs": -28.04020107073778,
+    "peak": 0.540652871131897,
+    "mid_fraction": 0.988936987027602,
+    "centroid_hz": 289.76692282918253,
+    "mono_loss_db": -0.003382143544353,
+    "cpu_pct": 34.45041092957622,
+    "wet_differs": true
+  },
+  "Fifth Collision": {
+    "sha256": "7e4967c64fddcf5f6c5ca50b72b6bfee409fc57f8e3a208cb28c87abb2ac5b2b",
+    "lufs": -23.71189737811951,
+    "peak": 0.779155194759369,
+    "mid_fraction": 0.983106861249665,
+    "centroid_hz": 396.6146132886001,
+    "mono_loss_db": -0.112410042807174,
+    "cpu_pct": 28.54054647158408,
+    "wet_differs": true
+  },
+  "Ice Relay": {
+    "sha256": "fefbed9439f792f4f50c9c51c0656ad32542d19a265a23aa375185b00d594b6e",
+    "lufs": -28.703977768726105,
+    "peak": 0.270219624042511,
+    "mid_fraction": 0.081400820906887,
+    "centroid_hz": 7129.7340483025255,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 31.91494621355894,
+    "wet_differs": true
+  },
+  "Ion Striker": {
+    "sha256": "100bc521fff0dc15ab79598e1dfed64da56f1a9f8a66b0f207b4b0de1590031f",
+    "lufs": -33.88504122231561,
+    "peak": 0.514641642570496,
+    "mid_fraction": 0.839223149907912,
+    "centroid_hz": 1145.0841921144477,
+    "mono_loss_db": -0.153396503042683,
+    "cpu_pct": 28.86669320124883,
+    "wet_differs": true
+  },
+  "Needle Darts": {
+    "sha256": "b13f375a6e718415221c28ce8cbe8f706cee5fd1ad35c1bb0127972dc8ca7146",
+    "lufs": -27.623534797596054,
+    "peak": 0.425803661346436,
+    "mid_fraction": 0.935018130471799,
+    "centroid_hz": 646.3096198455772,
+    "mono_loss_db": -0.058683109328677,
+    "cpu_pct": 27.021021945357926,
+    "wet_differs": true
+  },
+  "Northern Glass": {
+    "sha256": "e67299fd3216d14dd5f42ece056563d4acd32f35fce429f2f14bbd471f173a88",
+    "lufs": -23.282048877767355,
+    "peak": 0.748195946216583,
+    "mid_fraction": 0.966549945660868,
+    "centroid_hz": 492.7993340143896,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 26.32191480190906,
+    "wet_differs": true
+  },
+  "Off Label": {
+    "sha256": "ba41c8c59dcd617c47de49b5429f81024e4b83738c215d2ebd257f8d53102abc",
+    "lufs": -25.25345923826231,
+    "peak": 0.527291238307953,
+    "mid_fraction": 0.996914040979528,
+    "centroid_hz": 269.5177921776042,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.711120912218902,
+    "wet_differs": true
+  },
+  "Saltlight Keys": {
+    "sha256": "80f663625ec3d075664dfc0d490ad1bfe5eac4410281e786d40209dc085145a9",
+    "lufs": -35.23411438183125,
+    "peak": 0.357088804244995,
+    "mid_fraction": 0.992937082116933,
+    "centroid_hz": 485.8961517052728,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.338526247494027,
+    "wet_differs": true
+  },
+  "Slate Keys": {
+    "sha256": "b6d7566da0f12a047951be3606e5618bfb8149c21106e79f5017426778329281",
+    "lufs": -25.30224499343823,
+    "peak": 0.607800126075745,
+    "mid_fraction": 0.931914986887794,
+    "centroid_hz": 700.4614026949881,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 26.491407056863228,
+    "wet_differs": true
+  },
+  "Sundial Touch": {
+    "sha256": "312f5bfe47861380453ecf05053869917b30e7ab78fe7e688090cfbca3aec079",
+    "lufs": -34.447409601837634,
+    "peak": 0.269344329833984,
+    "mid_fraction": 0.998195805923609,
+    "centroid_hz": 352.38641084659054,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.065531411473515,
+    "wet_differs": true
+  },
+  "Wire Penny": {
+    "sha256": "739e112916e952317a8043d01a0de592c081377f610f0c4aea206d15a5b35d78",
+    "lufs": -32.56644611856279,
+    "peak": 0.351381778717041,
+    "mid_fraction": 0.779283881298749,
+    "centroid_hz": 1091.8855802549099,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 26.53682659187383,
+    "wet_differs": true
+  },
+  "Chrome Siren": {
+    "sha256": "730627da30258b5790c87cd979236c04289cea8ddbcb349a07ed6da913c8a47a",
+    "lufs": -35.96262023196248,
+    "peak": 0.396325021982193,
+    "mid_fraction": 0.370800395782366,
+    "centroid_hz": 3023.21908749684,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.64484724635939,
+    "wet_differs": true
+  },
+  "Northline Chords": {
+    "sha256": "15a3edaae5424b9926540cea420bef46b35a84e98adfcd0a495b3905f8f5caec",
+    "lufs": -31.288198096449015,
+    "peak": 0.768982887268066,
+    "mid_fraction": 0.925663180156177,
+    "centroid_hz": 758.9704443706634,
+    "mono_loss_db": -0.136582983351121,
+    "cpu_pct": 30.296379087970532,
+    "wet_differs": true
+  },
+  "Loft Chords": {
+    "sha256": "ef5762f25a2e0922a24bd87147f1bb918be27395cf18f3b7e5d506cda26a8434",
+    "lufs": -30.254608911406354,
+    "peak": 0.454276949167252,
+    "mid_fraction": 0.965681672180142,
+    "centroid_hz": 532.9496375370862,
+    "mono_loss_db": -0.38816128956892,
+    "cpu_pct": 27.78138123909911,
+    "wet_differs": true
+  },
+  "Subway Relay": {
+    "sha256": "150d6798f751c525c5b7a1dcf1e32d3d16123e959e1467e6f4f4cc25e1f8a503",
+    "lufs": -32.5336157949307,
+    "peak": 0.620105445384979,
+    "mid_fraction": 0.729980369650102,
+    "centroid_hz": 1770.1183682335368,
+    "mono_loss_db": -0.252889388505254,
+    "cpu_pct": 29.04567986220028,
+    "wet_differs": true
+  },
+  "Switchyard Hit": {
+    "sha256": "933144018986a5c1f1534e3f49d69163fb2c7972d55f611737d341c95f9874d4",
+    "lufs": -34.01449765911846,
+    "peak": 0.326494574546814,
+    "mid_fraction": 0.259230195686283,
+    "centroid_hz": 221.58106903826908,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 28.156858863887706,
+    "wet_differs": true
+  },
+  "Weekend Flash": {
+    "sha256": "d200686fb86cfd9a70c396ce2a1e4a8069f11d76383d53389d9d40aebdf67216",
+    "lufs": -27.437648267252236,
+    "peak": 0.507665693759918,
+    "mid_fraction": 0.955475293379898,
+    "centroid_hz": 584.1987060430803,
+    "mono_loss_db": -0.235921586565494,
+    "cpu_pct": 30.493567125866168,
+    "wet_differs": true
+  },
+  "Afterimage Vault": {
+    "sha256": "b55012c2ee3fe4126f6df1d83d4d2d9b57a97f3e8e57a13fc68314540103ff89",
+    "lufs": -31.352818815963516,
+    "peak": 0.177147015929222,
+    "mid_fraction": 0.82643827393846,
+    "centroid_hz": 617.0498878441339,
+    "mono_loss_db": -0.151461553048061,
+    "cpu_pct": 40.2672573775407,
+    "wet_differs": true
+  },
+  "Analog Stratus": {
+    "sha256": "2cfe0ee8cda6d9b2ba5a3a1115dd5a7fd78cc6fdfb40913d8e7aefd7a4a6bb60",
+    "lufs": -26.726866760833783,
+    "peak": 0.273876994848251,
+    "mid_fraction": 0.988313013179591,
+    "centroid_hz": 417.1746463602,
+    "mono_loss_db": -0.174216566185231,
+    "cpu_pct": 42.93659335969832,
+    "wet_differs": true
+  },
+  "Convergence": {
+    "sha256": "aa7c620d174e0c55eb3a3ba3a147649df8f09eac795c91206ae3b433dc1c1243",
+    "lufs": -20.362600065482198,
+    "peak": 0.599952101707458,
+    "mid_fraction": 0.951993528837185,
+    "centroid_hz": 530.6810818872956,
+    "mono_loss_db": -0.142185472929225,
+    "cpu_pct": 39.18119608380338,
+    "wet_differs": true
+  },
+  "Crimson Orbit": {
+    "sha256": "42e951853b6c5e2f8beb27362856305b3431a372053bda87d0f6883bbefb5e88",
+    "lufs": -25.475991123793868,
+    "peak": 0.392087906599045,
+    "mid_fraction": 0.577601604882325,
+    "centroid_hz": 357.5527627364771,
+    "mono_loss_db": -0.156662062305354,
+    "cpu_pct": 39.067755391810394,
+    "wet_differs": true
+  },
+  "Eighth Light": {
+    "sha256": "de3328c1b19190e925aa673b883267cafe827ff4a5a1bcfef737db671e2a715a",
+    "lufs": -24.541683211733226,
+    "peak": 0.400773644447327,
+    "mid_fraction": 0.966083972989604,
+    "centroid_hz": 544.6141549052649,
+    "mono_loss_db": -0.31141351525543,
+    "cpu_pct": 42.28700482386675,
+    "wet_differs": true
+  },
+  "Far Meridian": {
+    "sha256": "e0800c9267f8a67b54a47929970fbf55261049a19b9f6d2b350fd0266a35db30",
+    "lufs": -24.445097924824136,
+    "peak": 0.447609663009644,
+    "mid_fraction": 0.872700885295571,
+    "centroid_hz": 524.6446258395476,
+    "mono_loss_db": -0.248186666609029,
+    "cpu_pct": 39.56183172526129,
+    "wet_differs": true
+  },
+  "First Light": {
+    "sha256": "d6b773fecb4e322f7c713f151d3f08bc378b5d5803337a1f83189ff7b2c501c9",
+    "lufs": -20.636778491539598,
+    "peak": 0.577512443065643,
+    "mid_fraction": 0.950829053596402,
+    "centroid_hz": 577.0548049987772,
+    "mono_loss_db": -0.062207238298966,
+    "cpu_pct": 38.083080306665636,
+    "wet_differs": true
+  },
+  "Fracture Choir": {
+    "sha256": "331bba4f2d882ace169ae7e26ad4a67747dae9207097a9d2cb536e66ca6094f5",
+    "lufs": -26.00319846547962,
+    "peak": 0.303712338209152,
+    "mid_fraction": 0.969570020134435,
+    "centroid_hz": 767.7029767322401,
+    "mono_loss_db": -0.222746584390748,
+    "cpu_pct": 39.2286989217818,
+    "wet_differs": true
+  },
+  "Glacial Beam": {
+    "sha256": "e3d8e93a38e06613306f8cd56d0f69b6b7ca70bd03eb0b37661123099aa031e6",
+    "lufs": -19.818461769885495,
+    "peak": 0.686550199985504,
+    "mid_fraction": 0.986975496062895,
+    "centroid_hz": 684.9672215740718,
+    "mono_loss_db": -0.301163492779954,
+    "cpu_pct": 39.10736237236623,
+    "wet_differs": true
+  },
+  "Glass Sanctuary": {
+    "sha256": "6ebae7125e2eb66714e42c7fb26a27fccde458771deefae40856f1ee21eefc17",
+    "lufs": -21.612727292932295,
+    "peak": 0.533034265041351,
+    "mid_fraction": 0.968098327330813,
+    "centroid_hz": 466.5405973862986,
+    "mono_loss_db": -0.361381871596117,
+    "cpu_pct": 41.96879965950611,
+    "wet_differs": true
+  },
+  "Ice Cathedral": {
+    "sha256": "6e2ca1d87422acde802944e731b4aab7d11fd37b5643c9d2beb14415a8301fd8",
+    "lufs": -27.456598933065646,
+    "peak": 0.282715409994125,
+    "mid_fraction": 0.756791795783216,
+    "centroid_hz": 1218.9416803811694,
+    "mono_loss_db": -0.272623028384572,
+    "cpu_pct": 39.05152525556159,
+    "wet_differs": true
+  },
+  "Living Current": {
+    "sha256": "c0a75b6f99e3b16706502068cb558e369df4d000a821fce49180f897ac313587",
+    "lufs": -18.76654277267452,
+    "peak": 0.667576670646667,
+    "mid_fraction": 0.982768391899469,
+    "centroid_hz": 481.49693510188877,
+    "mono_loss_db": -0.174246521971419,
+    "cpu_pct": 42.23494750288875,
+    "wet_differs": true
+  },
+  "Low Altitude Choir": {
+    "sha256": "6891dc87d342e92f9c4e300982ed708e4e6adda9b59e30ce49ccbdea8eca5e25",
+    "lufs": -27.245467847114963,
+    "peak": 0.287714958190918,
+    "mid_fraction": 0.732485501038878,
+    "centroid_hz": 396.4564720331399,
+    "mono_loss_db": -0.156079923652196,
+    "cpu_pct": 39.29800794567707,
+    "wet_differs": true
+  },
+  "Midnight Carrier": {
+    "sha256": "88d8d6805b458fc79bd92449b1b485e2193e2b0a6bdb9a376b697c59042eb41a",
+    "lufs": -21.80214595755896,
+    "peak": 0.522269427776337,
+    "mid_fraction": 0.518312660782025,
+    "centroid_hz": 245.4259385969772,
+    "mono_loss_db": -0.193159964011951,
+    "cpu_pct": 40.42573637863152,
+    "wet_differs": true
+  },
+  "Open Water": {
+    "sha256": "506727454135c04300351ff747a82ebe3d61cc3e0a1fc00ca0128b501ec472fc",
+    "lufs": -21.339728264971704,
+    "peak": 0.512312829494476,
+    "mid_fraction": 0.987951964761956,
+    "centroid_hz": 318.68334811654773,
+    "mono_loss_db": -0.108804425578419,
+    "cpu_pct": 41.43598042001684,
+    "wet_differs": true
+  },
+  "Quiet Parallax": {
+    "sha256": "fd6eff74f48306f357df89d6e0b2bcfc0287f48d63760d425cc064881c6b9980",
+    "lufs": -23.02743903562755,
+    "peak": 0.449719041585922,
+    "mid_fraction": 0.990179922662614,
+    "centroid_hz": 442.8261615395296,
+    "mono_loss_db": -0.351550588878037,
+    "cpu_pct": 40.81222900107136,
+    "wet_differs": true
+  },
+  "Saffron Float": {
+    "sha256": "4142bf95bcda51ea45f546489324c1a9b988b8a77708ae99cb25c0732afd7726",
+    "lufs": -28.06712598058085,
+    "peak": 0.239018887281418,
+    "mid_fraction": 0.985682645818875,
+    "centroid_hz": 348.2628677630027,
+    "mono_loss_db": -0.107632475673199,
+    "cpu_pct": 41.38679625442021,
+    "wet_differs": true
+  },
+  "Silicate Air": {
+    "sha256": "e8d1f4fb2ea824cd6929e843784bf6c0cd89155dde71142c124ebde37518fdff",
+    "lufs": -27.57843141205019,
+    "peak": 0.25985661149025,
+    "mid_fraction": 0.974230225535707,
+    "centroid_hz": 415.31749516115923,
+    "mono_loss_db": -0.383962308300786,
+    "cpu_pct": 41.059975879681524,
+    "wet_differs": true
+  },
+  "Silk Foundry": {
+    "sha256": "25d2321afeabc534dd44432272f268cf50832e75886fcd0084a778321df96c06",
+    "lufs": -19.79306727492416,
+    "peak": 0.60097473859787,
+    "mid_fraction": 0.990202446308725,
+    "centroid_hz": 383.645390889701,
+    "mono_loss_db": -0.035075150974151,
+    "cpu_pct": 42.43839245169186,
+    "wet_differs": true
+  },
+  "Soft Apparition": {
+    "sha256": "b03d55009b7baf088448f74a8c39a91e2464f3591814b4755360daa8832f20fb",
+    "lufs": -24.492500605821284,
+    "peak": 0.370481759309769,
+    "mid_fraction": 0.971355143006491,
+    "centroid_hz": 308.23301253317834,
+    "mono_loss_db": -0.396811632238706,
+    "cpu_pct": 38.44675794518662,
+    "wet_differs": true
+  },
+  "Starfield Crossing": {
+    "sha256": "c0ceb6a461e842e920366a87dd46760807201747bbaede403a22f582346843cb",
+    "lufs": -21.746637508590428,
+    "peak": 0.544601917266846,
+    "mid_fraction": 0.859414283795985,
+    "centroid_hz": 706.6275668408094,
+    "mono_loss_db": -0.059317650444982,
+    "cpu_pct": 39.11858257658812,
+    "wet_differs": true
+  },
+  "Velvet Atlas": {
+    "sha256": "039d8f5ca391142a75d32d9a4348013a51c2856996e0c39cb6d201fb73eab964",
+    "lufs": -29.594859988263106,
+    "peak": 0.183623701334,
+    "mid_fraction": 0.974662042868902,
+    "centroid_hz": 462.3893837085793,
+    "mono_loss_db": -0.136644682113777,
+    "cpu_pct": 41.75055902380585,
+    "wet_differs": true
+  },
+  "Wide Horizon": {
+    "sha256": "9a075ef8235b661ba94dc3d8055ea22a18d5a1524417bf56795ee48b7e517a35",
+    "lufs": -22.552330026632806,
+    "peak": 0.445816963911057,
+    "mid_fraction": 0.955448339523372,
+    "centroid_hz": 522.4043356936696,
+    "mono_loss_db": -0.053170846404684,
+    "cpu_pct": 40.398251986481,
+    "wet_differs": true
+  },
+  "Anthem Clock": {
+    "sha256": "5f554b179e7f484463e56622b98a612db52405cd52692264ec17637ff38e17d1",
+    "lufs": -29.591889626833325,
+    "peak": 0.52460777759552,
+    "mid_fraction": 0.994087043890615,
+    "centroid_hz": 637.0435113862851,
+    "mono_loss_db": -0.177261387318069,
+    "cpu_pct": 29.939793459325738,
+    "wet_differs": true
+  },
+  "Broken Lattice": {
+    "sha256": "105652027dcdf2a8f614ce564dcddb3880b984b819979e7d56b0fb1ea258e178",
+    "lufs": -26.626198346593238,
+    "peak": 0.491206616163254,
+    "mid_fraction": 0.990667316204088,
+    "centroid_hz": 372.2587935247394,
+    "mono_loss_db": -0.024863851591515,
+    "cpu_pct": 29.463259466317044,
+    "wet_differs": true
+  },
+  "Lantern Sequence": {
+    "sha256": "8f739ee131d567415f423c079caf95d85b3aa33a3a09bfb271a0d24bb204bdcb",
+    "lufs": -24.906984440671653,
+    "peak": 0.726326763629913,
+    "mid_fraction": 0.995338823565959,
+    "centroid_hz": 298.39670718038104,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.671413510983346,
+    "wet_differs": true
+  },
+  "Nebula Courier": {
+    "sha256": "e2a8614ccf4ad15c7fdd17be6b18e9007735fb539e088fe122cf4bc7898cd26a",
+    "lufs": -24.355235767367343,
+    "peak": 0.492890626192093,
+    "mid_fraction": 0.994481128461936,
+    "centroid_hz": 306.8166466553471,
+    "mono_loss_db": -0.904543743966133,
+    "cpu_pct": 32.822355851947826,
+    "wet_differs": true
+  },
+  "Outer Transit": {
+    "sha256": "4deb34deeb852c612c75a2b76f029d56b5d88133ef25fd935ef176e0c597a7b4",
+    "lufs": -23.622814716090023,
+    "peak": 0.418713450431824,
+    "mid_fraction": 0.990212002845123,
+    "centroid_hz": 392.7905944427368,
+    "mono_loss_db": -0.09388445500212,
+    "cpu_pct": 29.476800774756686,
+    "wet_differs": true
+  },
+  "Apex Meridian": {
+    "sha256": "8a873e54f97caaa3aabf5794f02147e10978975513bc647f4e97a3fa68209488",
+    "lufs": -19.898246287147195,
+    "peak": 0.512853443622589,
+    "mid_fraction": 0.964751779853703,
+    "centroid_hz": 518.9180670273652,
+    "mono_loss_db": -0.026254436769953,
+    "cpu_pct": 31.502413941229072,
+    "wet_differs": true
+  },
+  "Steel Horizon": {
+    "sha256": "d5e26b5cb98ec55b8cefd9a601aa8c3f4b4308fbbfc578638e1755e502d427cc",
+    "lufs": -21.49013274274041,
+    "peak": 0.169552162289619,
+    "mid_fraction": 0.953784612916402,
+    "centroid_hz": 568.7738420892227,
+    "mono_loss_db": -0.042054198512519,
+    "cpu_pct": 30.302878657366737,
+    "wet_differs": true
+  },
+  "Afterburner Signal": {
+    "sha256": "2ca01ac95f64dc70d81361fc20906984a7042084c1b47f8d73ed4d60dc282292",
+    "lufs": -21.88941782830456,
+    "peak": 0.207752823829651,
+    "mid_fraction": 0.970084303193636,
+    "centroid_hz": 576.8350222557161,
+    "mono_loss_db": -0.060058862814758,
+    "cpu_pct": 32.70182659205932,
+    "wet_differs": true
+  },
+  "Euphoric Skyline": {
+    "sha256": "7734be90b3edba566d27493c0763121718fcd5fd398aa2dc618eb970aa83aec6",
+    "lufs": -23.456228717256796,
+    "peak": 0.338142454624176,
+    "mid_fraction": 0.944332657940468,
+    "centroid_hz": 632.502199841922,
+    "mono_loss_db": -0.043867896239431,
+    "cpu_pct": 30.61882099824983,
+    "wet_differs": true
+  },
+  "Kick Pocket": {
+    "sha256": "4749a9eb6a4421c89cbd6062730a6f3bec2da17a3769765fd51b56c800dc8bb6",
+    "lufs": -31.0906038439268,
+    "peak": 0.131050169467926,
+    "mid_fraction": 0.157597865641376,
+    "centroid_hz": 119.70388395121833,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 28.46308734907933,
+    "wet_differs": false
+  },
+  "Rolling Voltage": {
+    "sha256": "8f55e1c6d688c364447d43605f46a484ecbd63d6c996fb0a9e3df3b4ac80a1b6",
+    "lufs": -33.61290142877962,
+    "peak": 0.12167003005743,
+    "mid_fraction": 0.068279333432013,
+    "centroid_hz": 77.39705982262282,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.0957659208448,
+    "wet_differs": false
+  },
+  "Reactor Reese": {
+    "sha256": "201e76455b6a66548930f7394209f403845adfe1cc1fa7d23e496ddecb943f5c",
+    "lufs": -27.69789833516041,
+    "peak": 0.125538244843483,
+    "mid_fraction": 0.101477962702783,
+    "centroid_hz": 93.38451016838131,
+    "mono_loss_db": -0.009692208518326,
+    "cpu_pct": 31.143866179051287,
+    "wet_differs": false
+  },
+  "Warehouse Motor": {
+    "sha256": "3622f91100cb12626e865fdaaf4b5d2148358de21c17420e7d9461124be38476",
+    "lufs": -28.48918218916275,
+    "peak": 0.156578794121742,
+    "mid_fraction": 0.012874453324336,
+    "centroid_hz": 48.8253718610412,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.78364888162085,
+    "wet_differs": false
+  },
+  "Corrosive Current": {
+    "sha256": "fa466958cc5ac010e48dd5d4a5e3f0b8e6e699da1bd5bce455c3d43bb7c494f7",
+    "lufs": -32.976729599636144,
+    "peak": 0.118289314210415,
+    "mid_fraction": 0.185016205915842,
+    "centroid_hz": 114.63474936008116,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 29.692964716281455,
+    "wet_differs": false
+  },
+  "Black Diode": {
+    "sha256": "d1625dce430cf53e42a6babf3cd1c7ed6b4c3532207ead40deeb6be136fb872d",
+    "lufs": -31.25103780995628,
+    "peak": 0.13934251666069,
+    "mid_fraction": 0.188442058399757,
+    "centroid_hz": 96.40897841918881,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 28.80238167006443,
+    "wet_differs": false
+  },
+  "Prism Pluck": {
+    "sha256": "d71c38b2ec570d297c52a7a9964d5b03e0c2ed1b31aa22138cde305aecb558f5",
+    "lufs": -31.292979889549553,
+    "peak": 0.275919288396835,
+    "mid_fraction": 0.977057110074723,
+    "centroid_hz": 469.20839186260355,
+    "mono_loss_db": -0.100133759801718,
+    "cpu_pct": 27.675826161674628,
+    "wet_differs": true
+  },
+  "Glass Tide": {
+    "sha256": "0ece40a0dc5f22532a321e5d3e6fa35d9498b2f00f2ea73813990df4717edd15",
+    "lufs": -27.79767203673491,
+    "peak": 0.355027049779892,
+    "mid_fraction": 0.997959015072835,
+    "centroid_hz": 273.90834695336395,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 30.111209122266107,
+    "wet_differs": true
+  },
+  "Foundry Hit": {
+    "sha256": "8c99df7a6f227b85a55bc226a24e0f669107da240b93a37d587c988fe0a72cd2",
+    "lufs": -24.951580001109768,
+    "peak": 0.576696336269379,
+    "mid_fraction": 0.997146467405225,
+    "centroid_hz": 346.4201047702752,
+    "mono_loss_db": 0.0,
+    "cpu_pct": 27.47111230650428,
+    "wet_differs": true
+  },
+  "Parallel Sparks": {
+    "sha256": "3939987cc6109269b2a2327672fc5f53965f9d2e53149419d3a8f21ca9cf1ce7",
+    "lufs": -30.491673104115538,
+    "peak": 0.347513258457184,
+    "mid_fraction": 0.962539339199551,
+    "centroid_hz": 576.4580547520054,
+    "mono_loss_db": -0.115085612024529,
+    "cpu_pct": 29.382456971038675,
+    "wet_differs": true
+  },
+  "Dub Chamber": {
+    "sha256": "2501079eef845081b89a151d38943d4408d86ef178ee976206accd1bdd59789d",
+    "lufs": -33.029089706043706,
+    "peak": 0.283665031194687,
+    "mid_fraction": 0.99963222742055,
+    "centroid_hz": 374.47393043673367,
+    "mono_loss_db": -0.095530012293398,
+    "cpu_pct": 29.9445309808174,
+    "wet_differs": true
+  },
+  "Polar Chorus": {
+    "sha256": "e8b0628943d92b57bbb62e970bedd3a8b2b3fd15a5158f473e939093a21d3095",
+    "lufs": -23.38872563011719,
+    "peak": 0.401217550039291,
+    "mid_fraction": 0.991112749892495,
+    "centroid_hz": 452.7237634962315,
+    "mono_loss_db": -0.204776147882322,
+    "cpu_pct": 42.97781782057618,
+    "wet_differs": true
+  },
+  "Lunar Choir": {
+    "sha256": "c8e77547dfc2a1c01623e736bd1c837498de1122d0c5d92102411055ab3d59da",
+    "lufs": -29.56914797458519,
+    "peak": 0.244917750358582,
+    "mid_fraction": 0.999672769863413,
+    "centroid_hz": 549.2094716590744,
+    "mono_loss_db": -0.150177396320241,
+    "cpu_pct": 39.515503689186346,
+    "wet_differs": true
+  },
+  "Nebula Strings": {
+    "sha256": "207a7522e89edd847021bb627ed3b0063a4ff99b328310f30357c43dbe4c6060",
+    "lufs": -27.33002809776402,
+    "peak": 0.31757578253746,
+    "mid_fraction": 0.884694539613119,
+    "centroid_hz": 1015.7040576533996,
+    "mono_loss_db": -0.146574924180202,
+    "cpu_pct": 39.63077043131088,
+    "wet_differs": true
+  }
+}

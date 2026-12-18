@@ -1,0 +1,120 @@
+# name|family|A wave|B wave|A octave|B octave|A taps|B taps|A cents|B cents|cut Hz|filter env oct|attack ms|decay ms|sustain|release ms|warp A mode|warp A amt|warp B mode|warp B amt|B mix|brief
+Blade Avenue|hard|0|3|0|0|3|1|8|0|1750|1.6|5|230|.78|110|0|0|0|0|.27|Focused saw melody with triangle body
+Coil Relay|hard|0|1|0|0|1|3|0|7|1350|1.7|4|190|.68|85|0|0|3|.16|.31|Tight pulse-edged German lead
+Crowd Voltage|anthem|0|47|0|0|3|5|9|20|2300|1.5|9|390|.87|220|0|0|0|0|.33|Wide chorus anthem with a steady saw
+Entry Vector|anthem|0|6|0|0|3|5|7|17|3700|.85|7|310|.87|190|0|0|0|0|.38|Rounded upper layer and defined centre
+False Immunity|makina|1|0|0|0|1|3|0|10|5100|.55|3|125|.66|68|3|.12|0|0|.35|Bright pulse-led makina hook
+Fast Forward|makina|0|4|0|1|3|1|7|0|1900|1.8|3|150|.72|65|0|0|0|0|.17|Short octave edge for rapid melodies
+Final Beacon|hard|0|50|0|0|3|1|6|0|3200|1.1|4|270|.82|115|0|0|0|0|.23|Saw anchor and FM-edge harmonics
+First Circuit|anthem|0|3|0|0|5|3|12|5|4000|.8|12|420|.88|250|0|0|0|0|.35|Open emotional saw with round lower harmonics
+Harbour Signal|hard|50|3|0|0|1|1|0|0|1600|1.45|6|240|.72|120|0|0|0|0|.35|Digital bite supported by triangle
+Neon Rivet|morph|30|3|0|0|3|1|6|0|3200|.7|7|310|.76|155|0|0|0|0|.26|Personal custom table with warm anchor
+Obsidian Current|hard|0|14|0|0|3|1|8|0|1800|1.25|4|235|.82|105|0|0|0|0|.29|Dark reed and central saw
+Orbit Vector|hard|0|1|0|0|1|3|0|9|1300|2.2|4|195|.75|80|0|0|3|.18|.31|Narrow acid-adjacent rave lead
+Parallel State|hard|3|0|0|0|1|3|0|5|2800|.8|4|160|.72|70|0|0|0|0|.40|Triangle centre and bright saw transient
+Pivot Point|anthem|0|6|0|0|3|5|11|22|5200|.7|6|370|.88|205|0|0|0|0|.34|Broad open-air saw chorus
+Pressure Meridian|morph|30|6|0|0|3|3|10|7|2600|.95|8|350|.81|190|0|0|0|0|.32|Moving custom harmonics and rounded saw reinforcement
+Pulse Foundry|makina|1|6|0|0|1|3|0|8|1250|2.5|3|140|.68|60|3|.22|0|0|.35|Retro pulse hit with sustained harmonic body
+Railline Spark|anthem|0|1|0|0|3|5|8|16|2400|1.2|5|280|.79|125|0|0|3|.09|.32|Rave saw and animated pulse halo
+Rhine Voltage|hard|0|1|0|0|3|1|7|0|1050|2.6|4|175|.73|95|0|0|3|.19|.28|1990s German lead with resonant sweep
+Sawline Anthem|anthem|0|6|0|0|5|3|16|8|6500|.6|9|400|.89|230|0|0|0|0|.36|Expansive festival chord saw without extra octave
+Serpent Line|hard|0|4|0|0|3|1|12|0|1250|1.9|5|220|.72|95|0|0|3|.13|.31|Bent nasal lead with saw core
+Silver Relay|anthem|0|5|0|0|3|5|8|21|3500|1|8|320|.83|200|0|0|3|.07|.34|Silver pulse halo around central saw
+Single Beam|hard|50|3|0|0|1|1|0|0|1550|1.5|4|230|.78|115|0|0|0|0|.32|Focused digital laser with round fundamental
+Sky Furnace|anthem|0|6|0|0|3|5|10|19|2100|1.7|7|340|.88|215|0|0|0|0|.39|Heavy euphoric chord lead
+Skyline Rotor|makina|3|0|0|1|1|3|0|9|2100|1.4|4|150|.69|75|0|0|0|0|.30|Round core and thin octave spark
+Static Teeth|makina|1|4|0|0|1|3|0|6|3900|.75|3|95|.57|58|3|.11|0|0|.30|Clipped rhythmic pulse bite
+Tension Bridge|hard|0|1|0|0|1|3|0|7|1500|1.65|5|200|.73|80|0|0|3|.15|.33|Dense single-note tension
+Vapor Transit|anthem|0|47|0|0|3|5|7|23|2200|1.6|13|410|.86|250|0|0|0|0|.33|Dreamy wide pulse halo
+Whiteout Signal|morph|30|3|0|0|3|1|13|0|4100|.6|9|290|.79|190|0|0|0|0|.24|Spectral bright custom morph with centre
+Apex Meridian|anthem|0|6|0|0|5|3|15|9|5200|.7|7|320|.88|180|0|0|0|0|.34|Flagship uplifting saw with thick mids
+Steel Horizon|hard|0|1|0|0|3|1|9|0|2900|1.3|4|190|.78|95|0|0|3|.1|.31|Driving German saw pulse
+Afterburner Signal|makina|1|0|0|1|3|1|8|0|2350|1.45|4|135|.69|70|3|.18|0|0|.2|165 BPM octave pulse hook
+Euphoric Skyline|anthem|0|3|0|0|3|5|10|21|4800|1.1|12|410|.91|230|0|0|0|0|.34|Emotional wide saw triangle rather than octave doubling
+Amber Drop|pluck|1|6|0|0|1|3|0|7|650|3.5|4|200|.10|105|3|.15|0|0|.37|Warm PWM pluck
+Arc Ignition|pluck|0|1|0|0|3|5|7|16|780|3|4|180|.08|120|0|0|3|.10|.30|Detuned rising pluck
+Copper Houses|pluck|7|3|0|0|1|1|0|0|1050|1.9|5|260|.12|145|0|0|0|0|.36|Folded sine wooden pluck
+Crystalline Steps|fmpluck|2|2|0|1|1|1|0|0|3600|.85|4|150|.05|90|1|.12|0|0|.13|Harmonic 1:2 phase modulation bell
+Dusk Arp|pluck|0|3|0|0|3|1|8|0|850|2.7|3|125|.05|70|0|0|0|0|.31|Short low-mid arpeggio
+Empty Lantern|pluck|3|25|0|0|1|1|0|0|980|2.1|5|240|.09|130|0|0|0|0|.25|Soft staircase attack over triangle
+Encoded Beacon|pluck|0|1|0|0|3|3|6|13|740|3.1|4|155|.07|90|0|0|3|.12|.34|Quick bright two-layer pluck
+Fifth Collision|pluck|0|6|0|0|3|3|11|8|930|3.1|5|220|.12|140|0|0|0|0|.30|Expanding chord pluck
+Ice Relay|fmpluck|2|20|0|1|1|1|0|0|4100|1.2|7|245|.05|175|1|.10|0|0|.16|Softened icy bell with sine anchor
+Ion Striker|morphpluck|30|3|0|0|3|1|5|0|1900|1.2|4|135|.10|95|0|0|0|0|.29|Custom wavetable rhythmic key
+Needle Darts|pluck|1|4|0|0|1|3|0|11|2900|1.0|3|85|.03|55|3|.10|0|0|.30|Sharp short makina pluck
+Northern Glass|pluck|0|3|0|0|1|3|0|5|1150|2.2|5|210|.11|135|0|0|0|0|.33|Organic saw and triangle key
+Off Label|pluck|1|0|0|0|1|1|0|0|820|2.8|3|110|.04|58|3|.20|0|0|.35|Tight syncopated pulse motif
+Saltlight Keys|fmpluck|2|2|0|0|1|1|0|0|2300|1.4|6|285|.12|150|1|.15|0|0|.12|Soft 1:1 phase-modulated key
+Slate Keys|pluck|0|5|0|0|1|3|0|6|1700|1.8|4|180|.08|100|0|0|3|.10|.32|Dry woody pulse key
+Sundial Touch|pluck|6|3|0|0|3|1|6|0|900|2.4|6|300|.17|145|0|0|0|0|.38|Rounded analogue breakdown pluck
+Wire Penny|pluck|0|4|0|1|1|1|0|0|1700|2.0|3|125|.07|65|0|0|3|.10|.17|Small bright metallic octave pluck
+Prism Pluck|pluck|0|3|0|0|3|1|8|0|1050|3.0|4|210|.09|125|0|0|0|0|.31|Melodic warm supersaw pluck
+Glass Tide|fmpluck|2|20|0|1|1|1|0|0|2600|1.0|6|260|.08|160|1|.085|0|0|.18|Ethereal bell with gently modulated fundamental
+Afterimage Vault|pad|30|3|0|0|3|1|9|0|1900|.7|680|2800|.79|3300|0|0|0|0|.37|Spectral evolving table and slow triangle bed
+Analog Stratus|pad|1|6|0|0|3|3|7|13|1250|.72|650|3300|.84|2700|3|.19|0|0|.42|Vintage PWM ensemble
+Convergence|pad|0|3|0|0|3|5|7|15|2600|.8|390|2800|.88|2900|0|0|0|0|.42|Euphoric chord swell
+Crimson Orbit|drone|46|3|-1|0|3|1|5|0|680|.45|1100|4200|.86|4100|0|0|0|0|.39|Dark low reese texture with mid-register triangle
+Eighth Light|pad|1|3|0|1|3|1|11|0|2200|.75|720|3100|.78|3150|3|.25|0|0|.24|Slow warm PWM with delicate octave triangle
+Far Meridian|drone|15|38|0|-1|3|1|6|0|930|.6|1250|4800|.87|4600|0|0|0|0|.32|Brassy distant drone
+First Light|pad|0|6|0|0|3|5|10|19|3300|.9|430|2800|.92|3000|0|0|0|0|.38|Full warm chord rise
+Fracture Choir|choir|10|12|0|0|3|1|8|0|2900|.6|1000|3600|.83|4300|0|0|0|0|.41|Ah to Ee harmonic colour
+Glacial Beam|air|19|2|0|1|3|1|11|0|4500|.4|1400|3800|.75|4200|0|0|0|0|.22|Cold glass spectrum with floating sine air
+Glass Sanctuary|air|8|19|0|0|3|1|8|0|3400|.45|850|3200|.82|3700|1|.035|0|0|.29|Soft FM glass chamber
+Ice Cathedral|choir|48|12|0|1|3|1|13|0|4600|.5|1600|4800|.81|5000|0|0|0|0|.24|String resonance with high vowel halo
+Living Current|pad|1|14|0|0|3|3|8|14|1650|.65|560|2400|.85|2850|3|.29|0|0|.39|Vibrant reed PWM ensemble
+Low Altitude Choir|choir|11|3|0|-1|3|1|6|0|1350|.5|1300|4400|.85|4700|0|0|0|0|.43|Low Oh choir with round understory
+Midnight Carrier|drone|7|3|-1|0|1|3|0|7|630|.5|1050|4300|.88|4000|2|.13|0|0|.40|Slow folded sine pressure drone
+Open Water|pad|38|6|0|0|3|3|7|17|2400|.55|940|3700|.83|4000|0|0|0|0|.41|Skew-triangle warmth and flowing saw
+Quiet Parallax|drone|1|38|0|0|3|1|8|0|1120|.6|1400|4200|.79|3650|3|.15|0|0|.38|Dark PWM harmonic orbit
+Saffron Float|pad|16|6|0|0|3|3|9|15|2600|.7|650|2500|.85|3000|0|0|0|0|.40|Soft brass and low-mid silk
+Silicate Air|air|3|8|0|1|3|1|6|0|4200|.5|1180|3800|.78|4700|0|0|0|0|.25|Airy triangle and upper double sine
+Silk Foundry|pad|6|1|0|0|3|3|7|13|1650|.75|800|3500|.9|3100|0|0|3|.24|.38|Rounded saw and breathing pulse
+Soft Apparition|choir|2|11|0|0|1|3|0|10|2250|.5|1550|5000|.8|5200|0|0|0|0|.44|Sine under whispering Oh vowel
+Starfield Crossing|air|20|3|1|0|1|3|0|9|5400|.4|760|3300|.72|3900|0|0|0|0|.59|Bell atmosphere above stable triangle
+Velvet Atlas|pad|6|16|0|0|3|3|7|12|1750|.6|1100|3700|.87|3650|0|0|0|0|.40|Velvety brass-saw midrange swell
+Wide Horizon|pad|0|1|0|0|3|5|9|23|4200|.65|460|3100|.9|3200|0|0|3|.16|.34|Wide saw/pulse horizon
+Polar Chorus|pad|1|3|0|0|3|3|10|5|1950|.62|680|3800|.87|4200|3|.21|0|0|.43|Classic PWM string quartet
+Lunar Choir|choir|10|11|0|0|3|1|7|0|2200|.55|1200|4600|.86|4900|0|0|0|0|.43|Slow Ah-Oh crossfade choir
+Nebula Strings|air|48|1|0|1|3|1|12|0|4100|.55|1000|4200|.82|4400|0|0|3|.20|.22|String resonator and upper PWM
+Backroom Pressure|bass|0|1|-1|-1|1|1|0|0|480|2.1|4|130|.55|40|0|0|3|.1|.34|Tight rolling saw pulse
+Cyclone Block|bass|1|3|-1|-1|1|1|0|0|420|1.8|4|105|.5|34|3|.12|0|0|.33|Round offbeat pulse
+Floor Current|subbass|3|1|-1|0|1|1|0|0|310|1.4|5|110|.64|40|0|0|0|0|.18|Fundamental-heavy rolling bass with audible pulse edge
+Gearshift Low|bass|0|3|-1|-1|1|1|0|0|560|1.9|4|125|.55|45|0|0|0|0|.34|Warm gearshift offbeat
+Magnetic Wake|bass|1|0|-1|0|1|1|0|0|780|1.5|4|95|.45|30|3|.17|0|0|.25|Punchy audible mid-bass
+Piston Roll|bass|0|3|-1|-1|1|1|0|0|390|2.4|4|83|.34|28|0|0|0|0|.28|Rapid warm rolling bass
+Pressure Buffer|subbass|3|6|-1|-1|1|1|0|0|340|1.6|5|120|.64|43|0|0|0|0|.34|Round deep sub bed with saw audibility
+Tunnel Runner|bass|1|6|-1|0|1|1|0|0|760|2.0|4|87|.40|30|3|.19|0|0|.25|Fast rolling pulse edge
+Twin Reactors|bass|0|1|-1|-1|1|1|0|0|530|2.1|4|115|.52|40|0|0|3|.13|.37|Two harmonically complementary bass layers
+Kick Pocket|subbass|0|3|-1|-1|1|1|0|0|630|2.5|5|140|.55|48|0|0|0|0|.32|Defined offbeat rhythm
+Rolling Voltage|bass|0|1|-1|-1|1|1|0|0|440|2.2|4|92|.34|30|0|0|3|.11|.33|Short 140-165 BPM sixteenths
+Reactor Reese|reese|0|3|-1|-1|3|1|9|0|810|1.7|6|180|.65|75|0|0|0|0|.34|Narrow reese over steady triangle
+Warehouse Motor|fmbass|2|2|-1|0|1|1|0|0|920|2.1|4|95|.38|38|1|.11|0|0|.15|1:2 phase-modulated bass with centered sub
+Amber Squelch|acid|31|32|-1|-1|1|1|0|0|280|3.1|4|110|.48|45|0|0|0|0|.18|Classic warm resonant saw
+Anode Rush|acid|32|31|-1|-1|1|1|0|0|410|2.8|4|95|.43|38|0|0|0|0|.20|Square acid snap
+Corrosive Line|acid|31|3|-1|-1|1|1|0|0|245|3.6|4|100|.43|45|0|0|0|0|.13|Dry urgent 303 saw
+Crosswired Acid|acid|33|31|-1|-1|1|1|0|0|330|3.3|4|125|.44|52|3|.12|0|0|.18|Pulse acid bite
+Diode Run|acid|32|3|-1|-1|1|1|0|0|490|2.7|4|85|.40|38|0|0|0|0|.16|Fast resonant square
+Double Voltage|acid|33|31|-1|-1|1|1|0|0|380|3.3|5|115|.51|60|3|.13|0|0|.22|Dual oscillator acid
+Mercury Bend|acid|3|31|-1|-1|1|1|0|0|340|3.4|4|130|.45|50|0|0|0|0|.55|Round triangle with acid saw
+Motor Current|acid|32|33|-1|-1|1|1|0|0|650|2.5|4|95|.46|42|0|0|3|.13|.26|Driving mid-bass acid
+Overload Transit|acid|31|33|-1|-1|1|1|0|0|860|2.1|4|105|.44|43|0|0|3|.17|.25|Aggressive dry saw sweep
+Relay Venom|acid|31|32|-1|-1|1|1|0|0|410|3.0|4|155|.49|58|0|0|0|0|.21|Longer rolling resonant line
+Solar Acid|acid|31|23|-1|-1|1|1|0|0|320|3.1|5|118|.45|45|0|0|0|0|.17|Classic acid with sync-fall colour
+Violet Squelch|acid|35|32|-1|-1|1|1|0|0|470|2.9|5|130|.49|55|0|0|0|0|.21|Vocal squelch drive
+Voltaic Trace|acid|3|31|-1|-1|1|1|0|0|320|3.5|4|102|.43|40|0|0|0|0|.54|Soft body with strong saw filter articulation
+Corrosive Current|acid|31|3|-1|-1|1|1|0|0|470|3.0|4|100|.38|43|0|0|0|0|.17|Punchy 160 BPM acid
+Black Diode|acid|32|3|-1|-1|1|1|0|0|340|3.15|4|95|.42|42|0|0|0|0|.14|Focused square accent
+Chrome Siren|morphstab|30|3|0|0|1|1|0|0|3700|.85|4|115|.1|70|0|0|0|0|.30|Custom rave siren with solid base
+Northline Chords|stab|0|17|0|0|3|1|8|0|2700|1.5|5|175|.2|105|0|0|0|0|.37|Saw and organ chord stab
+Loft Chords|stab|0|6|0|0|3|1|7|0|1600|1.8|4|135|.17|73|0|0|0|0|.34|Rounded warehouse chord
+Subway Relay|morphstab|30|3|0|0|3|1|6|0|2900|1.15|4|125|.13|85|0|0|0|0|.32|Moving spectral stab
+Switchyard Hit|stab|0|3|0|-1|1|1|0|0|1400|2.0|4|120|.1|60|0|0|0|0|.24|Thick low octave hit
+Weekend Flash|stab|0|1|0|0|3|3|7|13|3200|1.0|4|125|.12|75|0|0|3|.10|.35|Wide rave stab
+Foundry Hit|stab|1|6|0|0|1|3|0|6|1250|2.4|4|110|.08|60|3|.15|0|0|.34|Short aggressive pulse
+Parallel Sparks|stab|0|50|0|0|3|1|9|0|2400|1.1|4|120|.12|72|0|0|0|0|.23|Digital spark over solid saw
+Dub Chamber|stab|0|1|0|0|3|1|6|0|1150|2.0|5|180|.18|105|0|0|3|.13|.34|Dub chord spectrum
+Anthem Clock|arp|0|47|0|0|3|1|10|0|1450|2.1|4|148|.15|85|0|0|0|0|.29|Uplifting syncopated clock
+Broken Lattice|arp|0|1|0|0|3|3|7|13|1250|2.0|4|110|.10|60|0|0|3|.13|.33|Rhythmic PWM sequence
+Lantern Sequence|arp|25|3|0|0|1|1|0|0|2100|1.3|5|155|.15|85|0|0|0|0|.37|Stepped digital counter-melody
+Nebula Courier|arp|3|0|0|1|1|3|0|7|1550|1.75|5|145|.13|80|0|0|0|0|.23|Round arpeggio with octave spark
+Outer Transit|arp|0|6|0|0|3|3|8|15|1800|1.6|4|125|.12|70|0|0|0|0|.34|Driven hard trance sequence

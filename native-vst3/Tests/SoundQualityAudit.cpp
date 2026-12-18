@@ -57,6 +57,84 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
   const auto entries=p->presetBank().entries();int ordinal=0;for(size_t index=0;index<entries.size();++index){const auto entry=entries[index];if(entry.factory==0)continue;
    referenceVelocity=entry.category=="Piano & Keys"&&group=="collection-controls-max"?100:110;maximumVelocity=(group=="collection-max"||group=="collection-curation"||group=="collection-controls-max")&&referenceVelocity!=100;++ordinal;const int stableId=entry.key.fromLastOccurrenceOf("_A",false,false).getIntValue();const int id=stableId>0?stableId:ordinal;if(id<first||id>=last||(focus.isObject()&&!focus.hasProperty(juce::String(id))))continue;
    if(p->loadBankPreset(int(index)).failed())throw std::runtime_error("Collection preset load failure");report.inputHash=juce::SHA256(runtime.getChildFile(entry.file)).toHexString();juce::MemoryBlock state;p->getStateInformation(state);const bool bass=entry.category.containsIgnoreCase("bass")||(premiumFactory&&entry.category=="Acid"),pad=entry.category.containsIgnoreCase("pad");const int root=bass?40:60;
+   if(group.startsWith("collection-design-")){
+    const auto restore=[&]{p->setStateInformation(state.getData(),int(state.getSize()));};
+    // Keep the real host tempo available to the rack's synced effects.
+    const bool acid=entry.category=="Acid",low=bass||acid,pluck=entry.category=="Pluck",stab=entry.category=="Stabs",arp=entry.category=="Arps & Sequences";
+    const bool fast=stab||entry.name.containsIgnoreCase("Afterburner")||entry.name.containsIgnoreCase("Fast Forward")||entry.name.containsIgnoreCase("Needle");
+    const double bpm=pad?138.:acid?160.:fast?165.:low?140.:arp?150.:pluck?140.:140.;
+    struct Clock final:juce::AudioPlayHead{
+      double bpm=140.,t=0.;juce::Optional<PositionInfo> getPosition()const override{
+       PositionInfo pos;pos.setBpm(bpm);pos.setPpqPosition(t*bpm/60.);pos.setIsPlaying(true);return pos;
+      }
+    } clock;
+    clock.bpm=bpm;p->setPlayHead(&clock);
+    const double beat=60./bpm;
+    const int key=low?40:60;
+    const double duration=pad?9.5:3.4;
+    std::vector<std::pair<double,juce::MidiMessage>> events;
+    auto note=[&](int n,double on,double length,int velocity){events.push_back({on,juce::MidiMessage::noteOn(1,n,juce::uint8(velocity))});events.push_back({on+length,juce::MidiMessage::noteOff(1,n)});};
+    if(pad){for(int chord=0;chord<3;++chord){const int progression[3][4]={{0,3,7,12},{-4,0,3,7},{-5,-1,2,7}};for(int i=0;i<4;++i)note(key+progression[chord][i],chord*beat*3,beat*3.25,95+i*3);}}
+    else if(low){const int riff[]{0,0,7,0,3,0,0,5,0,0,7,0,12,7,3,0};for(int i=0;i<16;++i)note(key+riff[i],i*beat*.25,beat*.19,95+(i%4==0?24:0));}
+    else if(stab){for(int hit=0;hit<4;++hit)for(int interval:{0,3,7})note(key+interval,beat*.5+hit*beat,beat*.24,105+hit*3);}
+    else {const int phrase[]{0,7,12,10,7,3,5,7,0,0,12,10,7,3,2,0};for(int i=0;i<16;++i)note(key+phrase[i],i*beat*.25,beat*(i%4==3?.31:.19),95+(i%4==0?22:0));}
+    std::stable_sort(events.begin(),events.end(),[](const auto& a,const auto& b){return a.first<b.first;});
+    auto* data=new juce::DynamicObject;data->setProperty("key",entry.key);data->setProperty("category",entry.category);data->setProperty("bpm",bpm);juce::StringArray errors;
+    const auto auditionDir=out.getChildFile("Audio");auditionDir.createDirectory();
+    const auto filename=juce::String(id)+"_"+entry.name.replaceCharacter('/','_');
+    measureCallback=true;
+    auto clockUpdate=[&](double t){clock.t=t;};
+    for(int dry=0;dry<2;++dry){
+      restore();if(dry)dryEffects(*p);
+      auto audio=render(*p,48000,256,duration,{},-1,clockUpdate,events);
+      auto m=metrics(audio);auto* obj=m.getDynamicObject();obj->setProperty("mean_callback_realtime_pct",audio.measuredFrames>0?100*audio.dspSeconds*48000/audio.measuredFrames:0);
+      obj->setProperty("max_callback_ms",audio.maxCallback*1000.);obj->setProperty("tail_rms_last_half_second",rms(audio,duration-.5,duration));
+      obj->setProperty("render_seconds",duration);data->setProperty(dry?"dry":"wet",m);
+      for(auto e:safety(m))errors.add(juce::String(dry?"dry: ":"wet: ")+e);
+      if(group!="collection-design-alternative"||dry){
+       wav(auditionDir.getChildFile(filename+(dry?"_dry.wav":"_wet.wav")),audio);
+      }
+      // Render a mono fold-down using the actual stereo audio rather than replacing oscillators.
+      if(dry&&group=="collection-design-candidate"){
+       for(size_t i=0;i<audio.ch[0].size();++i)audio.ch[0][i]=audio.ch[1][i]=.5f*(audio.ch[0][i]+audio.ch[1][i]);
+       wav(auditionDir.getChildFile(filename+"_mono.wav"),audio);
+      }
+    }
+    if(group=="collection-design-candidate"){
+      juce::Array<juce::var> macros;
+      for(int knob=0;knob<4;++knob){
+       restore();const auto macroId=knob<3?"freeMacro"+juce::String(knob):juce::String("macro3");
+       const double segment=pad?1.7:beat;
+       std::vector<std::pair<double,juce::MidiMessage>> phrase;
+       for(int step=0;step<5;++step){const double t=step*segment;phrase.push_back({t,juce::MidiMessage::noteOn(1,key+step%2*7,juce::uint8(110))});phrase.push_back({t+segment*.74,juce::MidiMessage::noteOff(1,key+step%2*7)});}
+       int lastStep=-1;
+       auto audio=render(*p,48000,256,segment*5,{},-1,[&](double t){clock.t=t;const int step=juce::jlimit(0,4,int(t/segment));if(step!=lastStep){lastStep=step;put(*p,macroId,knob<3?float(step)*.25f:float(step)*.5f-1.f);}},phrase);
+       auto* row=new juce::DynamicObject;row->setProperty("parameter",macroId);
+       juce::Array<juce::var> positions;
+       for(int step=0;step<5;++step){
+        const auto begin=std::min(audio.ch[0].size(),size_t(step*segment*audio.sr));
+        const auto end=std::min(audio.ch[0].size(),size_t((step+1)*segment*audio.sr));
+        Audio section{audio.sr,{}};for(int c=0;c<2;++c)section.ch[size_t(c)].assign(audio.ch[size_t(c)].begin()+begin,audio.ch[size_t(c)].begin()+end);
+        auto m=metrics(section);m.getDynamicObject()->setProperty("position",knob<3?step*.25:step*.5-1.);positions.add(m);
+        for(auto e:safety(m))errors.add(macroId+" position "+juce::String(step)+": "+e);
+       }
+       row->setProperty("positions",positions);macros.add(juce::var(row));
+      }
+      data->setProperty("macros",macros);
+      // Representative extended benchmark in each category, selected by explicit name.
+      if(entry.name=="Apex Meridian"||entry.name=="Wide Horizon"||entry.name=="Rolling Voltage"||entry.name=="Black Diode"||entry.name=="Prism Pluck"||entry.name=="Chrome Siren"||entry.name=="Anthem Clock"){
+       juce::Array<juce::var> benchmarks;
+       for(double rate:{44100.,48000.,96000.})for(int block:{64,256,512})for(int taps:{1,4,8,16}){
+        restore();put(*p,"osc1Unison",float(taps));put(*p,"osc2Unison",float(taps));auto audio=render(*p,rate,block,pad?1.9:.8,low?std::vector<int>{key}:std::vector<int>{key,key+3,key+7,key+12},-1,clockUpdate);
+        auto m=metrics(audio);auto* row=m.getDynamicObject();row->setProperty("sample_rate",rate);row->setProperty("buffer",block);row->setProperty("unison_per_oscillator",taps);row->setProperty("mean_callback_realtime_pct",audio.measuredFrames?100*audio.dspSeconds*rate/audio.measuredFrames:0.);row->setProperty("max_callback_ms",1000*audio.maxCallback);benchmarks.add(m);
+        // Safety is a gate; realtime percentages are reported, not a claim about Daniel's hardware.
+        for(auto e:safety(m,false))errors.add("CPU matrix "+juce::String(rate)+" / "+juce::String(block)+" / "+juce::String(taps)+": "+e);
+       }
+       data->setProperty("cpu_matrix",benchmarks);
+      }
+    }
+    measureCallback=false;p->setPlayHead(nullptr);report.add(id,"real musical performance / native macro sweep",entry.name,juce::var(data),errors);continue;
+   }
    if(group=="collection-dry"||premiumFactory){
     // Preserve the actual programmed envelopes, filters, oscillator mix,
     // core colour and user gain. Audit each patch in three registers and,
@@ -160,6 +238,30 @@ int main(int argc,char** argv){try{juce::ScopedJuceInitialiser_GUI gui;if(argc<3
     const auto m=metrics(render(*p,48000,256,2.2,{root,root+3,root+7,root+12},1.6));const auto label="velocity127_"+parameter;data->setProperty(label,m);for(const auto& error:safety(m))errors.add(label+": "+error);
    }
    report.add(id,"authored collection",entry.name,juce::var(data),errors);if(argc>6&&juce::String(argv[6])=="preview")wav(out.getChildFile("Audition_"+juce::String(id)+".wav"),normalAudio);
+  }
+ }
+ if(group=="design-calibration"){
+  int id=1;
+  for(int mode=0;mode<5;++mode)for(float amount:{0.f,.05f,.2f,.5f,1.f})for(int key:{48,84}){
+   clean(*p);put(*p,"engineMode",0);put(*p,"cleanVCO",1);put(*p,"manualUnison",1);put(*p,"osc1Unison",1);
+   put(*p,"wave",mode==1||mode==4?2.f:1.f);put(*p,"osc2Wave",3);put(*p,"osc2Octave",1);
+   put(*p,"osc2Enabled",1);put(*p,"osc2Gain",-60);put(*p,"osc1Warp",float(mode));put(*p,"osc1WarpAmount",amount);
+   put(*p,"subLevel",0);put(*p,"subOctave",0);
+   auto audio=render(*p,48000,256,.55,{key},.5);
+   auto m=metrics(audio);auto* d=m.getDynamicObject();d->setProperty("warp_mode",mode);d->setProperty("warp_amount",amount);d->setProperty("note",key);
+   const double fundamental=440.*std::exp2((key-69.)/12.);d->setProperty("fundamental_amplitude",tone(audio,fundamental,0,.15,.45));d->setProperty("second_harmonic",tone(audio,2*fundamental,0,.15,.45));d->setProperty("third_harmonic",tone(audio,3*fundamental,0,.15,.45));
+   report.add(id++,"warp calibration","mode "+juce::String(mode)+" amount "+juce::String(amount)+" note "+juce::String(key),m,safety(m,false));
+  }
+  for(float amount:{0.f,.25f,.5f,.75f,1.f}){
+   clean(*p);put(*p,"engineMode",0);put(*p,"cleanVCO",1);put(*p,"wave",2);put(*p,"manualUnison",1);put(*p,"ensembleUnison",1);put(*p,"modernUnison",1);put(*p,"osc1Unison",3);put(*p,"osc1Range",48);put(*p,"osc1Detune",amount);put(*p,"osc1Blend",.85f);
+   auto audio=render(*p,48000,256,1.4,{69});auto m=metrics(audio);auto* d=m.getDynamicObject();
+   const double cents=48*amount*(.28+.72*amount),ratio=std::exp2(cents/1200.);
+   d->setProperty("detune_amount",amount);d->setProperty("source_predicted_edge_cents",cents);d->setProperty("central_440_amplitude",tone(audio,440,0,.25,1.35));d->setProperty("lower_edge_amplitude",tone(audio,440/ratio,0,.25,1.35));d->setProperty("upper_edge_amplitude",tone(audio,440*ratio,0,.25,1.35));
+   report.add(id++,"ensemble detune calibration","detune "+juce::String(amount),m,safety(m,false));
+  }
+  for(float dbGain:{-18.f,-12.f,-6.f,0.f}){
+   clean(*p);put(*p,"wave",2);put(*p,"osc1Gain",dbGain);auto m=metrics(render(*p,48000,256,.65,{60}));
+   m.getDynamicObject()->setProperty("osc_gain_db",dbGain);report.add(id++,"oscillator gain calibration","gain "+juce::String(dbGain),m,safety(m,false));
   }
  }
  if(group=="sampler-spectral"){

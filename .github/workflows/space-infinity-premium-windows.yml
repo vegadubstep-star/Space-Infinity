@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.24 Windows complete preview
+name: Space Infinity 0.9.25 Windows complete preview
 on:
   push:
     branches: [codex/premium-windows-0923]
@@ -11,7 +11,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-2022
-    timeout-minutes: 55
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,10 +25,12 @@ jobs:
         run: python scripts/restore-native-cache-times.py
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
-      - name: Generate and verify 0.9.24 factory states
+      - name: Generate and verify 0.9.25 factory states
         shell: pwsh
         run: |
-          python scripts/revoice_factory_0924.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip --in-place
+          python scripts/prepare_factory_0925.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/make_design_midi.py release/qa/Audition-MIDI
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Compile VST3 and build fresh Windows installer
         id: compile
@@ -57,20 +59,55 @@ jobs:
             Copy-Item -Path native-vst3/build/PremiumFactoryAudit/*.json -Destination release/audit -Force
           }
           exit $code
+      - name: Native factory redevelopment audio and control audit
+        id: design
+        if: steps.native.outcome == 'success' && steps.installer.outcome == 'success' && steps.factory.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem native-vst3/build/SpaceInfinitySoundAudit_artefacts/Release -Recurse -File -Filter '*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Missing native sound audit executable' }
+          $bank = (Resolve-Path native-vst3/Presets/Space-Infinity-Factory-Batch.zip).Path
+          $qa = (Resolve-Path release/qa).Path
+          $failed = $false
+          foreach ($kind in @('calibration','baseline','alternative','candidate')) {
+            $out = Join-Path $qa $kind
+            New-Item -ItemType Directory -Force $out | Out-Null
+            if ($kind -eq 'calibration') {
+              & $exe.FullName $out design-calibration 1 501
+            } else {
+              $inputBank = if ($kind -eq 'baseline') { Join-Path $qa 'Factory-0924-Original.zip' } elseif ($kind -eq 'alternative') { Join-Path $qa 'Factory-0925-Alternative.zip' } else { $bank }
+              & $exe.FullName $out "collection-design-$kind" 1 501 $inputBank
+            }
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+          }
+          python scripts/verify_design_0925.py release/qa $bank
+          if ($LASTEXITCODE -ne 0 -or $failed) { exit 1 }
+          python scripts/package_design_qa.py
+          exit $LASTEXITCODE
       - name: Create one complete Windows preview ZIP
         id: package
-        if: steps.native.outcome == 'success' && steps.installer.outcome == 'success' && steps.factory.outcome == 'success'
+        if: steps.native.outcome == 'success' && steps.installer.outcome == 'success' && steps.factory.outcome == 'success' && steps.design.outcome == 'success'
         env:
           NATIVE_TESTS: ${{ steps.native.outcome }}
           INSTALLER_TESTS: ${{ steps.installer.outcome }}
           FACTORY_AUDIO_AUDIT: ${{ steps.factory.outcome }}
+          DESIGN_QA: ${{ steps.design.outcome }}
         run: python scripts/package-premium-windows.py
       - uses: actions/upload-artifact@v4
         id: upload
         if: steps.package.outcome == 'success'
         with:
-          name: Space-Infinity-0.9.24-Windows-x64-Complete
-          path: release/Space-Infinity-0.9.24-Windows-x64-Complete.zip
+          name: Space-Infinity-0.9.25-Windows-x64-Complete
+          path: release/Space-Infinity-0.9.25-Windows-x64-Complete.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.package.outcome == 'success'
+        with:
+          name: Space-Infinity-0.9.25-Sound-Design-QA
+          path: release/Space-Infinity-0.9.25-Sound-Design-QA.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
@@ -78,16 +115,18 @@ jobs:
         if: ${{ always() && steps.compile.outcome == 'success' && (steps.package.outcome != 'success' || steps.upload.outcome != 'success') }}
         uses: actions/upload-artifact@v4
         with:
-          name: Space-Infinity-0.9.24-Windows-x64-Packaging-Recovery
+          name: Space-Infinity-0.9.25-Windows-x64-Packaging-Recovery
           path: |
-            release/SPACE_INFINITY_0.9.24_Windows_x64_Setup.exe
-            release/SPACE_INFINITY_0.9.24_Windows_x64_VST3.zip
+            release/SPACE_INFINITY_0.9.25_Windows_x64_Setup.exe
+            release/SPACE_INFINITY_0.9.25_Windows_x64_VST3.zip
             release/audit/
+            release/qa/*/*.json
             native-vst3/Presets/Space-Infinity-Factory-Batch.zip
             native-vst3/Tests/PremiumFactoryValidation.md
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
       - name: Report any validation failures
-        if: ${{ steps.native.outcome != 'success' || steps.installer.outcome != 'success' || steps.factory.outcome != 'success' }}
+        if: ${{ steps.native.outcome != 'success' || steps.installer.outcome != 'success' || steps.factory.outcome != 'success' || steps.design.outcome != 'success' }}
         run: throw 'One or more verification stages failed. No Complete ZIP is authorized. Inspect the diagnostic logs and recovery artifact.'
+

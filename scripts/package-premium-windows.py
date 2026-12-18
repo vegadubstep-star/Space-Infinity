@@ -1,11 +1,11 @@
-"""Assemble one private test-delivery ZIP from fresh 0.9.24 Windows artifacts."""
+"""Assemble one private test-delivery ZIP from fresh 0.9.25 Windows artifacts."""
 from pathlib import Path
 import hashlib, json, os, struct, zipfile, re, io
 root=Path(__file__).resolve().parent.parent
 release=root/'release'
 project=(root/'native-vst3/CMakeLists.txt').read_text()
 version=re.search(r'project\(SpaceInfinity VERSION (\d+\.\d+\.\d+)',project).group(1)
-assert version=='0.9.24', f'Incorrect version: {version}'
+assert version=='0.9.25', f'Incorrect version: {version}'
 prefix=f'SPACE_INFINITY_{version}_Windows_x64'
 setup=release/f'{prefix}_Setup.exe'
 portable=release/f'{prefix}_VST3.zip'
@@ -40,7 +40,8 @@ with zipfile.ZipFile(portable) as z:
     assert hashlib.sha256(z.read(base+'Resources/Space-Infinity-Factory-Batch.zip')).hexdigest()==sha(bank),'Factory bank differs from source'
     for credit in ('ATTRIBUTION.md','SALAMANDER-CC-BY-3.0.txt','VSCO-CC0-1.0.txt','DIGITAL_PIANO_PROVENANCE.json','FLUTE_PROVENANCE.json'):
         assert base+'Resources/Licenses/'+credit in z.namelist()
-statuses={name:os.environ.get(name,'not run') for name in ('NATIVE_TESTS','INSTALLER_TESTS','FACTORY_AUDIO_AUDIT')}
+statuses={name:os.environ.get(name,'not run') for name in ('NATIVE_TESTS','INSTALLER_TESTS','FACTORY_AUDIO_AUDIT','DESIGN_QA')}
+assert all(x=='success' for x in statuses.values()), statuses
 commit=os.environ.get('GITHUB_SHA','local')
 readme=f"""SPACE INFINITY {version} — WINDOWS x64 — TEST BUILD
 Orbital Trance / Orbital Audio
@@ -63,17 +64,23 @@ CONTENTS
 - Premium engine technical notes and native build/test reports where available.
 - SHA256SUMS.txt for installer, VST3 archive, and factory bank.
 
-The presets include 26 explicitly redesigned pad recipes, refined bass/lead/pluck
-voicing and revised embedded effects. Original factory IDs and migration history retained. This is a preview/test release,
+119 individually authored candidate A recipes, including 26 distinct pads,
+with candidate B and original-state backup supplied for comparison.
+The accompanying QA archive contains actual audio and original test MIDI. Original factory IDs and migration history retained. This is a preview/test release,
 not a promise of track-ready audio or a particular FL Studio CPU percentage.
 Native test result: {statuses['NATIVE_TESTS']}
 Installer tests: {statuses['INSTALLER_TESTS']}
 Factory dry audio audit: {statuses['FACTORY_AUDIO_AUDIT']}
+Design QA: {statuses['DESIGN_QA']}
 Source commit: {commit}
 Real FL Studio playback / CPU and subjective listening remain to be confirmed.
 """
 entries={setup.name:setup,portable.name:portable,'Space-Infinity-Factory-Batch.zip':bank,
          'Documentation/PremiumFactoryValidation.md':root/'native-vst3/Tests/PremiumFactoryValidation.md'}
+entries['Documentation/Factory-Design-0925.md']=root/'docs/Factory-Design-0925.md'
+entries['Backup/Factory-0924-Original.zip']=release/'qa/Factory-0924-Original.zip'
+entries['Alternate/Factory-0925-Alternative.zip']=release/'qa/Factory-0925-Alternative.zip'
+for path in (release/'qa'/'Audition-MIDI').glob('*.mid'):entries['Audition-MIDI/'+path.name]=path
 audits=release/'audit'
 if audits.is_dir():
     for path in audits.rglob('*'):
@@ -88,3 +95,4 @@ with zipfile.ZipFile(output) as z:
     assert z.testzip() is None
     assert all(x in z.namelist() for x in entries)
 print(f'Created {output.name}; {output.stat().st_size:,} bytes; SHA256 {sha(output)}')
+
