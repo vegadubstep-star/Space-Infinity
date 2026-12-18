@@ -1,0 +1,1197 @@
+{
+  "source_commit": "30e5e2c225a801a95e923417a9f9e2ecf1c76826",
+  "workflow_run": 50264745360,
+  "note": "Historical 0.9.25 render data; not measurements of 0.9.26 or 0.9.27. Used to prioritize experiments, not to certify final sound.",
+  "presets": {
+    "Backroom Pressure": {
+      "source_sha256": "6c6e49e351ed505abefd5152f3d386219a4ed3e538147b539216d6ecd9573c69",
+      "category": "Bass",
+      "dry_lufs": -26.3898,
+      "dry_cpu_pct": 23.8441,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 138.3807,
+      "dry_mid_fraction": 0.188544,
+      "wet_dry_true_peak": 0.156779
+    },
+    "Cyclone Block": {
+      "source_sha256": "c88b7d8a88504e2a1888cf0dbd5864b1208b5cf5f5a86fa187bfc49b2ac4f927",
+      "category": "Bass",
+      "dry_lufs": -23.2263,
+      "dry_cpu_pct": 24.0847,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 71.3353,
+      "dry_mid_fraction": 0.05597,
+      "wet_dry_true_peak": 0.150795
+    },
+    "Floor Current": {
+      "source_sha256": "4f18bdc586cf4b84da70c1a3a7b79f327f25b2365a334bcda283ba5a52610237",
+      "category": "Bass",
+      "dry_lufs": -24.7717,
+      "dry_cpu_pct": 24.0745,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 52.9139,
+      "dry_mid_fraction": 0.004445,
+      "wet_dry_true_peak": 0.1726
+    },
+    "Gearshift Low": {
+      "source_sha256": "ce6af1d7c14a25b24e863b1cbc21adc4a2479062078a0671ad0c777a0e4e75f5",
+      "category": "Bass",
+      "dry_lufs": -28.344,
+      "dry_cpu_pct": 23.5302,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 130.2665,
+      "dry_mid_fraction": 0.179999,
+      "wet_dry_true_peak": 0.137612
+    },
+    "Magnetic Wake": {
+      "source_sha256": "9663b9fe1d070ffd2f3bb4d0f26e43239a5ba9ae84ddd175321b726e9cf52b36",
+      "category": "Bass",
+      "dry_lufs": -18.3729,
+      "dry_cpu_pct": 23.8125,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 72.8465,
+      "dry_mid_fraction": 0.060162,
+      "wet_dry_true_peak": 0.34959
+    },
+    "Piston Roll": {
+      "source_sha256": "1305806b8c3c6fa0bb40aaeb3a4f6dd5548aa7444e36ccca3e2c5cfad4baf8ea",
+      "category": "Bass",
+      "dry_lufs": -28.2225,
+      "dry_cpu_pct": 23.645,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 118.9828,
+      "dry_mid_fraction": 0.161772,
+      "wet_dry_true_peak": 0.163071
+    },
+    "Pressure Buffer": {
+      "source_sha256": "70fa3e6024dfcc970e9658b4743783461d0c60590d6898c33f778c44483e79bf",
+      "category": "Bass",
+      "dry_lufs": -22.4592,
+      "dry_cpu_pct": 24.2735,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 52.8286,
+      "dry_mid_fraction": 0.005745,
+      "wet_dry_true_peak": 0.231181
+    },
+    "Tunnel Runner": {
+      "source_sha256": "f726cd0c869c1f1c87cabd99fc9c1565f016dd8736faa79f2c02e6e7fc71ffee",
+      "category": "Bass",
+      "dry_lufs": -18.3966,
+      "dry_cpu_pct": 24.1187,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 73.5023,
+      "dry_mid_fraction": 0.060309,
+      "wet_dry_true_peak": 0.36637
+    },
+    "Twin Reactors": {
+      "source_sha256": "be32f5bb837a3da0a6635c3e79812d72eaf4149d2a3ebabf9bdcff529d5f5e20",
+      "category": "Bass",
+      "dry_lufs": -26.0322,
+      "dry_cpu_pct": 23.6624,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 149.958,
+      "dry_mid_fraction": 0.199048,
+      "wet_dry_true_peak": 0.187911
+    },
+    "Amber Squelch": {
+      "source_sha256": "f7eca0f59cbc5a067bb02751bfc0d299eb8214b52a211b076c0505d6b47a867a",
+      "category": "Acid",
+      "dry_lufs": -20.9863,
+      "dry_cpu_pct": 23.7552,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 137.9672,
+      "dry_mid_fraction": 0.176913,
+      "wet_dry_true_peak": 0.323007
+    },
+    "Anode Rush": {
+      "source_sha256": "0c224768d7b49a856a3236137a1d65b74ebeddeb931de7f0d4dfafbb4093ecf2",
+      "category": "Acid",
+      "dry_lufs": -23.6129,
+      "dry_cpu_pct": 23.5985,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 114.0643,
+      "dry_mid_fraction": 0.132858,
+      "wet_dry_true_peak": 0.208451
+    },
+    "Corrosive Line": {
+      "source_sha256": "3254d56e1b2af703cdaab90a54a7ab32d8b2a9c0cb489e9418427fa3286d43f6",
+      "category": "Acid",
+      "dry_lufs": -26.8563,
+      "dry_cpu_pct": 23.7772,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 205.7628,
+      "dry_mid_fraction": 0.270218,
+      "wet_dry_true_peak": 0.219339
+    },
+    "Crosswired Acid": {
+      "source_sha256": "dab25309a86ddb2a2ef3adaa5d0fc7e851dc683803569e053c394dc215375405",
+      "category": "Acid",
+      "dry_lufs": -25.8619,
+      "dry_cpu_pct": 23.8237,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 202.4055,
+      "dry_mid_fraction": 0.3089,
+      "wet_dry_true_peak": 0.244467
+    },
+    "Diode Run": {
+      "source_sha256": "cefc4d16b8bfe19853441e27b439029b89fe150fb8f1adfe469f5ec5ec277483",
+      "category": "Acid",
+      "dry_lufs": -29.5993,
+      "dry_cpu_pct": 23.6876,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 119.6882,
+      "dry_mid_fraction": 0.133041,
+      "wet_dry_true_peak": 0.111558
+    },
+    "Double Voltage": {
+      "source_sha256": "d0871b1e06b61881f2eff2fa2731dea4433e1385a361e24fe5e2b59f46c1a92a",
+      "category": "Acid",
+      "dry_lufs": -25.0393,
+      "dry_cpu_pct": 23.9424,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 193.7647,
+      "dry_mid_fraction": 0.292117,
+      "wet_dry_true_peak": 0.257527
+    },
+    "Mercury Bend": {
+      "source_sha256": "67ec7f604018c16d8c004e5517e9bacc0a956b1ca1326ead552913d77d7bca95",
+      "category": "Acid",
+      "dry_lufs": -28.2791,
+      "dry_cpu_pct": 23.7831,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 87.0034,
+      "dry_mid_fraction": 0.064522,
+      "wet_dry_true_peak": 0.185006
+    },
+    "Motor Current": {
+      "source_sha256": "f69507af8c91c8601e32b3cf56a929149c3e4fe16b9b4a046e47c12c7e16b396",
+      "category": "Acid",
+      "dry_lufs": -24.0313,
+      "dry_cpu_pct": 23.7504,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 112.9879,
+      "dry_mid_fraction": 0.122445,
+      "wet_dry_true_peak": 0.178423
+    },
+    "Overload Transit": {
+      "source_sha256": "c537336ad4048d963df696685e7a56c8b2dde757e518c8b02eaa40fe1141c436",
+      "category": "Acid",
+      "dry_lufs": -21.9514,
+      "dry_cpu_pct": 23.8795,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 151.9195,
+      "dry_mid_fraction": 0.173873,
+      "wet_dry_true_peak": 0.319653
+    },
+    "Relay Venom": {
+      "source_sha256": "6494f587b5528086dc5091940e480006dbb0c9ae04841a6bfce5602ace43b648",
+      "category": "Acid",
+      "dry_lufs": -24.9989,
+      "dry_cpu_pct": 23.7096,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 144.2856,
+      "dry_mid_fraction": 0.165697,
+      "wet_dry_true_peak": 0.215046
+    },
+    "Solar Acid": {
+      "source_sha256": "55d69fe075bdf342261780f4f1d0a88e4f7866560aec10c46beaf155bc415bdc",
+      "category": "Acid",
+      "dry_lufs": -23.4782,
+      "dry_cpu_pct": 23.807,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 140.6787,
+      "dry_mid_fraction": 0.173055,
+      "wet_dry_true_peak": 0.251006
+    },
+    "Violet Squelch": {
+      "source_sha256": "e8df9ef6e7bf693e54fe11b2f9cfd2da39f06fd60774d92f3440c96624a3b14b",
+      "category": "Acid",
+      "dry_lufs": -25.2557,
+      "dry_cpu_pct": 23.7533,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 94.9872,
+      "dry_mid_fraction": 0.069862,
+      "wet_dry_true_peak": 0.187207
+    },
+    "Voltaic Trace": {
+      "source_sha256": "f6231c4fedde2cca23d8971d6936c5d4f055b90b34d11eda795e68efb543bd54",
+      "category": "Acid",
+      "dry_lufs": -27.0646,
+      "dry_cpu_pct": 23.5848,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 85.6989,
+      "dry_mid_fraction": 0.064977,
+      "wet_dry_true_peak": 0.223858
+    },
+    "Blade Avenue": {
+      "source_sha256": "7aa59f6e1c113802220ecd9e634638b4851c3e20fa5024d2a8296e2d71f53994",
+      "category": "Lead",
+      "dry_lufs": -16.3407,
+      "dry_cpu_pct": 25.0554,
+      "dry_mono_loss_db": -0.0045,
+      "dry_centroid_hz": 596.402,
+      "dry_mid_fraction": 0.962052,
+      "wet_dry_true_peak": 0.327095
+    },
+    "Coil Relay": {
+      "source_sha256": "6affb263fbbcac570ee1981c2dd0fbc06a7cc9b02726e97e32f2876702252be7",
+      "category": "Lead",
+      "dry_lufs": -20.3078,
+      "dry_cpu_pct": 31.0837,
+      "dry_mono_loss_db": -0.0505,
+      "dry_centroid_hz": 707.4547,
+      "dry_mid_fraction": 0.963677,
+      "wet_dry_true_peak": 0.315597
+    },
+    "Crowd Voltage": {
+      "source_sha256": "c3708d82c8ee2f0ed9b87cdb7e521bfea458e450e40a0f8f037be1ec755047cb",
+      "category": "Lead",
+      "dry_lufs": -14.5976,
+      "dry_cpu_pct": 41.8466,
+      "dry_mono_loss_db": -0.0537,
+      "dry_centroid_hz": 850.3116,
+      "dry_mid_fraction": 0.924622,
+      "wet_dry_true_peak": 0.634695
+    },
+    "Entry Vector": {
+      "source_sha256": "3b2eb221c9818e9cfa07058d0524f2ee3f663419f8241fc3a80996b3b0f9c2d7",
+      "category": "Lead",
+      "dry_lufs": -19.9076,
+      "dry_cpu_pct": 41.2652,
+      "dry_mono_loss_db": -0.0313,
+      "dry_centroid_hz": 618.621,
+      "dry_mid_fraction": 0.961012,
+      "wet_dry_true_peak": 0.365482
+    },
+    "False Immunity": {
+      "source_sha256": "9b401e86ee7043b2cf8e86d790082366a62794c3ae9c003d0a341cd9b1809d13",
+      "category": "Lead",
+      "dry_lufs": -18.9641,
+      "dry_cpu_pct": 27.4703,
+      "dry_mono_loss_db": -0.0025,
+      "dry_centroid_hz": 604.0446,
+      "dry_mid_fraction": 0.957311,
+      "wet_dry_true_peak": 0.31442
+    },
+    "Fast Forward": {
+      "source_sha256": "146d8b289d2c9614b8a353944258b8ef6e8b5469f0a4c17b5f54b074f40e29d0",
+      "category": "Lead",
+      "dry_lufs": -20.8338,
+      "dry_cpu_pct": 26.1478,
+      "dry_mono_loss_db": -0.0062,
+      "dry_centroid_hz": 615.0706,
+      "dry_mid_fraction": 0.966181,
+      "wet_dry_true_peak": 0.362048
+    },
+    "Final Beacon": {
+      "source_sha256": "d7c8f5d97c71c82663ad7e7d119c54c2c947caaf1fa4c621d5b1707cc3a29530",
+      "category": "Lead",
+      "dry_lufs": -21.9097,
+      "dry_cpu_pct": 24.3555,
+      "dry_mono_loss_db": -0.0052,
+      "dry_centroid_hz": 805.7029,
+      "dry_mid_fraction": 0.924877,
+      "wet_dry_true_peak": 0.193052
+    },
+    "First Circuit": {
+      "source_sha256": "9a6cb232779ed72cc663cc2f79d12cf70198f4fa931dc927938a3396b4f72ad5",
+      "category": "Lead",
+      "dry_lufs": -16.7596,
+      "dry_cpu_pct": 42.5768,
+      "dry_mono_loss_db": -0.0631,
+      "dry_centroid_hz": 585.4621,
+      "dry_mid_fraction": 0.96498,
+      "wet_dry_true_peak": 0.397782
+    },
+    "Harbour Signal": {
+      "source_sha256": "89ad9561a9929a1535e49e2c10c6571a64daa7b12d2702f543c022066bc2a67d",
+      "category": "Lead",
+      "dry_lufs": -18.6878,
+      "dry_cpu_pct": 30.3469,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 656.9155,
+      "dry_mid_fraction": 0.985073,
+      "wet_dry_true_peak": 0.461161
+    },
+    "Neon Rivet": {
+      "source_sha256": "4903ea7268eab12593e1de9fb7a917cef0f0ecde44c9fd3c3780baeb2bd72c25",
+      "category": "Lead",
+      "dry_lufs": -21.2064,
+      "dry_cpu_pct": 25.9582,
+      "dry_mono_loss_db": -0.0033,
+      "dry_centroid_hz": 1288.0175,
+      "dry_mid_fraction": 0.82907,
+      "wet_dry_true_peak": 0.175226
+    },
+    "Obsidian Current": {
+      "source_sha256": "52b8782a6f2035fe754efc3422947feff32f874dc735f5fb7f8d6c6c637811f3",
+      "category": "Lead",
+      "dry_lufs": -26.8317,
+      "dry_cpu_pct": 28.9036,
+      "dry_mono_loss_db": -0.0086,
+      "dry_centroid_hz": 877.4129,
+      "dry_mid_fraction": 0.933058,
+      "wet_dry_true_peak": 0.148989
+    },
+    "Orbit Vector": {
+      "source_sha256": "fab39c72854ff6e7a2855ec6682c4dc8167d8434adfee9c2df0de0bf34862574",
+      "category": "Lead",
+      "dry_lufs": -27.2809,
+      "dry_cpu_pct": 29.9035,
+      "dry_mono_loss_db": -0.0444,
+      "dry_centroid_hz": 870.7183,
+      "dry_mid_fraction": 0.916432,
+      "wet_dry_true_peak": 0.158002
+    },
+    "Parallel State": {
+      "source_sha256": "6decb5907f9539e2688ee6055af91f8d6e05cd2c26fec6585359102056bf7a4a",
+      "category": "Lead",
+      "dry_lufs": -14.0175,
+      "dry_cpu_pct": 24.8703,
+      "dry_mono_loss_db": -0.0135,
+      "dry_centroid_hz": 371.7383,
+      "dry_mid_fraction": 0.994944,
+      "wet_dry_true_peak": 0.405827
+    },
+    "Pivot Point": {
+      "source_sha256": "94c0a3e4bcadb059904b1506737bb4534a3e9d1afd14f9f05547f6fae00ba3fd",
+      "category": "Lead",
+      "dry_lufs": -18.2283,
+      "dry_cpu_pct": 44.0794,
+      "dry_mono_loss_db": -0.0511,
+      "dry_centroid_hz": 742.7529,
+      "dry_mid_fraction": 0.942538,
+      "wet_dry_true_peak": 0.400759
+    },
+    "Pressure Meridian": {
+      "source_sha256": "db3e884fd12b572288364062d2f723a17789893cb0582c5bdd142338f990fbb9",
+      "category": "Lead",
+      "dry_lufs": -20.8888,
+      "dry_cpu_pct": 39.4475,
+      "dry_mono_loss_db": -0.019,
+      "dry_centroid_hz": 881.6315,
+      "dry_mid_fraction": 0.897601,
+      "wet_dry_true_peak": 0.25163
+    },
+    "Pulse Foundry": {
+      "source_sha256": "6c2efb79fe5b2bea6a8146f3482b24e3a7839f6eb6c53ba72bb587728e304e55",
+      "category": "Lead",
+      "dry_lufs": -21.1502,
+      "dry_cpu_pct": 29.0872,
+      "dry_mono_loss_db": -0.0046,
+      "dry_centroid_hz": 513.9763,
+      "dry_mid_fraction": 0.974376,
+      "wet_dry_true_peak": 0.262495
+    },
+    "Railline Spark": {
+      "source_sha256": "63737f2d4f3b32eb3841ce5447670c27aa292799dd92639ba27f0407b2b55111",
+      "category": "Lead",
+      "dry_lufs": -27.0542,
+      "dry_cpu_pct": 36.5397,
+      "dry_mono_loss_db": -0.1993,
+      "dry_centroid_hz": 815.4723,
+      "dry_mid_fraction": 0.928423,
+      "wet_dry_true_peak": 0.178474
+    },
+    "Rhine Voltage": {
+      "source_sha256": "14c56ef88c5a83619a1027f8aa22295a84581fc6a951f70628e90afde63b862a",
+      "category": "Lead",
+      "dry_lufs": -31.5224,
+      "dry_cpu_pct": 28.9875,
+      "dry_mono_loss_db": -0.0125,
+      "dry_centroid_hz": 977.9525,
+      "dry_mid_fraction": 0.897016,
+      "wet_dry_true_peak": 0.093189
+    },
+    "Sawline Anthem": {
+      "source_sha256": "e0d6ae241e503f638b33cb02ab14a55fab0f1c331a43ef735534a4ed41c2166c",
+      "category": "Lead",
+      "dry_lufs": -17.8927,
+      "dry_cpu_pct": 42.0412,
+      "dry_mono_loss_db": -0.0611,
+      "dry_centroid_hz": 653.5544,
+      "dry_mid_fraction": 0.955248,
+      "wet_dry_true_peak": 0.356979
+    },
+    "Serpent Line": {
+      "source_sha256": "704a5973815be7dc670240c71ee2ff6232a8c918740bf50277075afe3a4984be",
+      "category": "Lead",
+      "dry_lufs": -18.0727,
+      "dry_cpu_pct": 29.9096,
+      "dry_mono_loss_db": -0.0058,
+      "dry_centroid_hz": 570.8248,
+      "dry_mid_fraction": 0.974753,
+      "wet_dry_true_peak": 0.400723
+    },
+    "Silver Relay": {
+      "source_sha256": "7ef11d7fc2378beae3e13d0bb939fdec72cb5f6f87e32f305290b678c8d4e047",
+      "category": "Lead",
+      "dry_lufs": -22.4405,
+      "dry_cpu_pct": 44.5579,
+      "dry_mono_loss_db": -0.0526,
+      "dry_centroid_hz": 766.2434,
+      "dry_mid_fraction": 0.936187,
+      "wet_dry_true_peak": 0.224655
+    },
+    "Single Beam": {
+      "source_sha256": "71c40fd8f5d5fdde730c6add773d288d0dba72dea4df75aa09a555954a724e76",
+      "category": "Lead",
+      "dry_lufs": -22.6414,
+      "dry_cpu_pct": 30.3366,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 738.9906,
+      "dry_mid_fraction": 0.980265,
+      "wet_dry_true_peak": 0.269808
+    },
+    "Sky Furnace": {
+      "source_sha256": "099c1b1343763e611975bde41c762a0e4f997bbfe260fc6e0214a2bf6d9ebc2d",
+      "category": "Lead",
+      "dry_lufs": -25.7237,
+      "dry_cpu_pct": 43.606,
+      "dry_mono_loss_db": -0.0304,
+      "dry_centroid_hz": 614.0503,
+      "dry_mid_fraction": 0.962895,
+      "wet_dry_true_peak": 0.15746
+    },
+    "Skyline Rotor": {
+      "source_sha256": "41400fb94e6d8a2add9b3525e39f84dac94bb1930f5e7b9d13db938c220356da",
+      "category": "Lead",
+      "dry_lufs": -25.5618,
+      "dry_cpu_pct": 27.074,
+      "dry_mono_loss_db": -0.0039,
+      "dry_centroid_hz": 398.0953,
+      "dry_mid_fraction": 0.99507,
+      "wet_dry_true_peak": 0.160381
+    },
+    "Static Teeth": {
+      "source_sha256": "4b62fe45ecff23f4392d6742e351b2afb1ea69a83a0415b6a549807e507e3548",
+      "category": "Lead",
+      "dry_lufs": -26.2897,
+      "dry_cpu_pct": 29.0923,
+      "dry_mono_loss_db": -0.0002,
+      "dry_centroid_hz": 576.5425,
+      "dry_mid_fraction": 0.964083,
+      "wet_dry_true_peak": 0.225499
+    },
+    "Tension Bridge": {
+      "source_sha256": "6b027372cd659da0b87bdc76e65a9f78c0e522bd72a7c03b5449d8e9f3800347",
+      "category": "Lead",
+      "dry_lufs": -28.2733,
+      "dry_cpu_pct": 26.18,
+      "dry_mono_loss_db": -0.0688,
+      "dry_centroid_hz": 756.4034,
+      "dry_mid_fraction": 0.947295,
+      "wet_dry_true_peak": 0.087585
+    },
+    "Vapor Transit": {
+      "source_sha256": "61abd15a94bcee9fffa18109ca75d08f425d352d7d49c6247c59bd47dfaf5df0",
+      "category": "Lead",
+      "dry_lufs": -25.0783,
+      "dry_cpu_pct": 44.4616,
+      "dry_mono_loss_db": -0.0506,
+      "dry_centroid_hz": 845.28,
+      "dry_mid_fraction": 0.926601,
+      "wet_dry_true_peak": 0.190366
+    },
+    "Whiteout Signal": {
+      "source_sha256": "255ff28dc41b6a9f47db818535e3175702248b6c60b0a2741107d05a321cbcc1",
+      "category": "Lead",
+      "dry_lufs": -23.478,
+      "dry_cpu_pct": 36.0987,
+      "dry_mono_loss_db": -0.002,
+      "dry_centroid_hz": 1418.1065,
+      "dry_mid_fraction": 0.754586,
+      "wet_dry_true_peak": 0.221897
+    },
+    "Amber Drop": {
+      "source_sha256": "fb42d91e0d15d54e2a1a4cbe5c4da0562871322529a078314c116e0bcab4956f",
+      "category": "Pluck",
+      "dry_lufs": -18.6333,
+      "dry_cpu_pct": 32.2507,
+      "dry_mono_loss_db": -0.0067,
+      "dry_centroid_hz": 517.7509,
+      "dry_mid_fraction": 0.970912,
+      "wet_dry_true_peak": 0.396054
+    },
+    "Arc Ignition": {
+      "source_sha256": "c39eddb527c3e6761e5ac4b6363afa5266d7f93f08d4c5814f83d5ab30fd1618",
+      "category": "Pluck",
+      "dry_lufs": -26.6722,
+      "dry_cpu_pct": 35.6217,
+      "dry_mono_loss_db": -0.1243,
+      "dry_centroid_hz": 878.9361,
+      "dry_mid_fraction": 0.922971,
+      "wet_dry_true_peak": 0.185181
+    },
+    "Copper Houses": {
+      "source_sha256": "d8e2223ab5b6b5ed92420b52e3501435b2a77577fce6c34a833574fe6f6a0e17",
+      "category": "Pluck",
+      "dry_lufs": -14.3036,
+      "dry_cpu_pct": 31.9225,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 467.4523,
+      "dry_mid_fraction": 0.99693,
+      "wet_dry_true_peak": 0.499168
+    },
+    "Crystalline Steps": {
+      "source_sha256": "7ccc77a9b1d3bb6ebc45d14fbbfbbd15ecded2dc7517a8d1d091a828e60ca3e1",
+      "category": "Pluck",
+      "dry_lufs": -19.2993,
+      "dry_cpu_pct": 28.6928,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 395.5023,
+      "dry_mid_fraction": 0.997904,
+      "wet_dry_true_peak": 0.19464
+    },
+    "Dusk Arp": {
+      "source_sha256": "21a10a626ffa0ad479c2c38343b5af126dd838bfc345a403180301264129f711",
+      "category": "Pluck",
+      "dry_lufs": -23.4639,
+      "dry_cpu_pct": 27.2032,
+      "dry_mono_loss_db": -0.0059,
+      "dry_centroid_hz": 559.5202,
+      "dry_mid_fraction": 0.967702,
+      "wet_dry_true_peak": 0.299318
+    },
+    "Empty Lantern": {
+      "source_sha256": "493d47b7dbaa1ca9928507b0c61406ca8677918def96fd15dcecc0c349e1f4f2",
+      "category": "Pluck",
+      "dry_lufs": -19.0995,
+      "dry_cpu_pct": 30.8954,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 365.1451,
+      "dry_mid_fraction": 0.9981,
+      "wet_dry_true_peak": 0.277994
+    },
+    "Encoded Beacon": {
+      "source_sha256": "2acca127b5c02274259d3357ff4ac20d89deb7a38c9e7aa8cc918989263696d2",
+      "category": "Pluck",
+      "dry_lufs": -28.494,
+      "dry_cpu_pct": 30.4608,
+      "dry_mono_loss_db": -0.2327,
+      "dry_centroid_hz": 997.2003,
+      "dry_mid_fraction": 0.905756,
+      "wet_dry_true_peak": 0.142141
+    },
+    "Fifth Collision": {
+      "source_sha256": "f1df376f363bbed05048f176f773163e2710a406e01771503c881833dfd99f0e",
+      "category": "Pluck",
+      "dry_lufs": -18.7007,
+      "dry_cpu_pct": 33.6539,
+      "dry_mono_loss_db": -0.0049,
+      "dry_centroid_hz": 657.3388,
+      "dry_mid_fraction": 0.957678,
+      "wet_dry_true_peak": 0.306407
+    },
+    "Ice Relay": {
+      "source_sha256": "8b730988c9898b756f98cef13a093136285c3bab3b0f7895509e5593a72548c1",
+      "category": "Pluck",
+      "dry_lufs": -11.6074,
+      "dry_cpu_pct": 35.4254,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 395.7202,
+      "dry_mid_fraction": 0.989945,
+      "wet_dry_true_peak": 0.511618
+    },
+    "Ion Striker": {
+      "source_sha256": "77c40afa6104e2cd37e32d01e18a837c796e797d107f4ac2fb2b246d2cb49ebb",
+      "category": "Pluck",
+      "dry_lufs": -25.9165,
+      "dry_cpu_pct": 29.9337,
+      "dry_mono_loss_db": -0.0032,
+      "dry_centroid_hz": 1039.6376,
+      "dry_mid_fraction": 0.860293,
+      "wet_dry_true_peak": 0.202346
+    },
+    "Needle Darts": {
+      "source_sha256": "d97b0b870d8d7956d3d756b55473932dcc50e59368cc076cdb5325f7be5538bf",
+      "category": "Pluck",
+      "dry_lufs": -20.3855,
+      "dry_cpu_pct": 26.3781,
+      "dry_mono_loss_db": -0.0006,
+      "dry_centroid_hz": 571.8255,
+      "dry_mid_fraction": 0.965955,
+      "wet_dry_true_peak": 0.240225
+    },
+    "Northern Glass": {
+      "source_sha256": "59b9bb467a4990d6a22877e0649cbfea8719408d0d6da0ad1e93a671a3ab79ef",
+      "category": "Pluck",
+      "dry_lufs": -21.9731,
+      "dry_cpu_pct": 32.3374,
+      "dry_mono_loss_db": -0.0121,
+      "dry_centroid_hz": 602.2185,
+      "dry_mid_fraction": 0.965621,
+      "wet_dry_true_peak": 0.251032
+    },
+    "Off Label": {
+      "source_sha256": "26456baa1d78130f46e0f1d1147e430cfa06526db3234bbf30aaf5bcebbec5ba",
+      "category": "Pluck",
+      "dry_lufs": -22.8129,
+      "dry_cpu_pct": 25.7496,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 555.6649,
+      "dry_mid_fraction": 0.965018,
+      "wet_dry_true_peak": 0.164566
+    },
+    "Saltlight Keys": {
+      "source_sha256": "a8ecf0a5736014e8292de4e929095a61dbc4fe00fcd8be39f024847dda22c694",
+      "category": "Pluck",
+      "dry_lufs": -22.8492,
+      "dry_cpu_pct": 32.6599,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 476.8014,
+      "dry_mid_fraction": 0.999099,
+      "wet_dry_true_peak": 0.216097
+    },
+    "Slate Keys": {
+      "source_sha256": "f148b921a628e67a39b5ca1dc3ebf765f3b10ee4e0f302ea330e9337b13c8b19",
+      "category": "Pluck",
+      "dry_lufs": -22.4688,
+      "dry_cpu_pct": 31.4875,
+      "dry_mono_loss_db": -0.0095,
+      "dry_centroid_hz": 662.9528,
+      "dry_mid_fraction": 0.953741,
+      "wet_dry_true_peak": 0.191877
+    },
+    "Sundial Touch": {
+      "source_sha256": "fe614933cad3d5212ebd68519bba5b5f74b68adf70a52c8cd6067eba65f71c9d",
+      "category": "Pluck",
+      "dry_lufs": -26.7226,
+      "dry_cpu_pct": 34.2637,
+      "dry_mono_loss_db": -0.0052,
+      "dry_centroid_hz": 530.2154,
+      "dry_mid_fraction": 0.98194,
+      "wet_dry_true_peak": 0.145975
+    },
+    "Wire Penny": {
+      "source_sha256": "b5470e9be05f9fd4ce1c2643a66bbe54c1daff2ade2a272a02d64d753190bd3f",
+      "category": "Pluck",
+      "dry_lufs": -25.9363,
+      "dry_cpu_pct": 27.3398,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 587.649,
+      "dry_mid_fraction": 0.963174,
+      "wet_dry_true_peak": 0.235204
+    },
+    "Chrome Siren": {
+      "source_sha256": "9473572bbe03ee407810f0d11d667239ad021e6dccf2afa24d5ee5c0d37b1888",
+      "category": "Stabs",
+      "dry_lufs": -28.6867,
+      "dry_cpu_pct": 24.9873,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 1964.4574,
+      "dry_mid_fraction": 0.624954,
+      "wet_dry_true_peak": 0.310308
+    },
+    "Northline Chords": {
+      "source_sha256": "3e10a235e95a54a63c44efd15be3e911c9e4a48ecb3edb2a812c91de1154ebcd",
+      "category": "Stabs",
+      "dry_lufs": -21.5175,
+      "dry_cpu_pct": 25.3309,
+      "dry_mono_loss_db": -0.0039,
+      "dry_centroid_hz": 670.9545,
+      "dry_mid_fraction": 0.960775,
+      "wet_dry_true_peak": 0.450215
+    },
+    "Loft Chords": {
+      "source_sha256": "4cce9f7ba68595bdc3ede869df44bdcb19ac6c28ff1197b2c458d2c19eb2ec5b",
+      "category": "Stabs",
+      "dry_lufs": -21.5134,
+      "dry_cpu_pct": 24.7214,
+      "dry_mono_loss_db": -0.0029,
+      "dry_centroid_hz": 579.3149,
+      "dry_mid_fraction": 0.9661,
+      "wet_dry_true_peak": 0.601306
+    },
+    "Subway Relay": {
+      "source_sha256": "07f5ca199d81ff7d3cbbb3f8260b1d5d2d2e8a87af2b677b8f066531589a708f",
+      "category": "Stabs",
+      "dry_lufs": -28.2138,
+      "dry_cpu_pct": 25.914,
+      "dry_mono_loss_db": -0.0042,
+      "dry_centroid_hz": 1287.2619,
+      "dry_mid_fraction": 0.794443,
+      "wet_dry_true_peak": 0.298961
+    },
+    "Switchyard Hit": {
+      "source_sha256": "ba7ded2a22d67f9fe99181b229e3251710d489b8ee6b95420c433e2e73df022d",
+      "category": "Stabs",
+      "dry_lufs": -28.2894,
+      "dry_cpu_pct": 22.9771,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 626.2289,
+      "dry_mid_fraction": 0.945811,
+      "wet_dry_true_peak": 0.223487
+    },
+    "Weekend Flash": {
+      "source_sha256": "a4f76be19e8f6294fcdb60f063648ffbde4262d44ee7860f6e68d2e803913c48",
+      "category": "Stabs",
+      "dry_lufs": -30.4309,
+      "dry_cpu_pct": 26.0825,
+      "dry_mono_loss_db": -0.2064,
+      "dry_centroid_hz": 1081.0089,
+      "dry_mid_fraction": 0.896077,
+      "wet_dry_true_peak": 0.218864
+    },
+    "Afterimage Vault": {
+      "source_sha256": "95494e7ae70b0c43749ee34be0f5a066b13ff043f8f85d425c763bbb2d28fe86",
+      "category": "Pads",
+      "dry_lufs": -22.1501,
+      "dry_cpu_pct": 97.4399,
+      "dry_mono_loss_db": -0.0118,
+      "dry_centroid_hz": 605.6979,
+      "dry_mid_fraction": 0.938437,
+      "wet_dry_true_peak": 0.300269
+    },
+    "Analog Stratus": {
+      "source_sha256": "d5e8a0bed7f37637cde7ec89a0e10fb8b7157bc72f9e570385235177dce33f50",
+      "category": "Pads",
+      "dry_lufs": -20.2633,
+      "dry_cpu_pct": 108.0146,
+      "dry_mono_loss_db": -0.0539,
+      "dry_centroid_hz": 398.9152,
+      "dry_mid_fraction": 0.988203,
+      "wet_dry_true_peak": 0.314574
+    },
+    "Convergence": {
+      "source_sha256": "6f4400d438053e270b7b6dcb0083da01c3bb310cbc0de6b2e817e1d2baa081af",
+      "category": "Pads",
+      "dry_lufs": -15.9541,
+      "dry_cpu_pct": 107.4863,
+      "dry_mono_loss_db": -0.0489,
+      "dry_centroid_hz": 489.1032,
+      "dry_mid_fraction": 0.97415,
+      "wet_dry_true_peak": 0.54127
+    },
+    "Crimson Orbit": {
+      "source_sha256": "3cf4b99fd193396acb44b10df057e24a25bb27dc9438cf4c84a5e55ef184210d",
+      "category": "Pads",
+      "dry_lufs": -21.2066,
+      "dry_cpu_pct": 121.0984,
+      "dry_mono_loss_db": -0.0091,
+      "dry_centroid_hz": 267.5842,
+      "dry_mid_fraction": 0.734817,
+      "wet_dry_true_peak": 0.341082
+    },
+    "Eighth Light": {
+      "source_sha256": "291fa55781d5b670db32c46e96e69cea65bddfa38d491ba5c317d2be34ef6ff5",
+      "category": "Pads",
+      "dry_lufs": -18.1599,
+      "dry_cpu_pct": 115.4468,
+      "dry_mono_loss_db": -0.0246,
+      "dry_centroid_hz": 456.3943,
+      "dry_mid_fraction": 0.977464,
+      "wet_dry_true_peak": 0.371672
+    },
+    "Far Meridian": {
+      "source_sha256": "f2facfcecb8ed50dd4f73ebf81f1b37301f5150f39429bb9cc29a2c9005d193d",
+      "category": "Pads",
+      "dry_lufs": -21.1411,
+      "dry_cpu_pct": 131.5291,
+      "dry_mono_loss_db": -0.0331,
+      "dry_centroid_hz": 402.3924,
+      "dry_mid_fraction": 0.915702,
+      "wet_dry_true_peak": 0.328186
+    },
+    "First Light": {
+      "source_sha256": "f1936482e4c6e9da3eab31ad2f05723916ceb98d3b667dfcf9e662794b4a2746",
+      "category": "Pads",
+      "dry_lufs": -17.7042,
+      "dry_cpu_pct": 109.9461,
+      "dry_mono_loss_db": -0.0539,
+      "dry_centroid_hz": 593.7043,
+      "dry_mid_fraction": 0.957417,
+      "wet_dry_true_peak": 0.401794
+    },
+    "Fracture Choir": {
+      "source_sha256": "eab5738cfdf9f6b2a04a597946bb20ec7ef0038de3194a00234b34744d7373ee",
+      "category": "Pads",
+      "dry_lufs": -19.7377,
+      "dry_cpu_pct": 123.7168,
+      "dry_mono_loss_db": -0.0359,
+      "dry_centroid_hz": 674.6923,
+      "dry_mid_fraction": 0.969664,
+      "wet_dry_true_peak": 0.333304
+    },
+    "Glacial Beam": {
+      "source_sha256": "6bd1eb86aa98c0eaaea4e174f2befd5bae1ee1343572a477c754b9049d3f9983",
+      "category": "Pads",
+      "dry_lufs": -17.863,
+      "dry_cpu_pct": 119.139,
+      "dry_mono_loss_db": -0.0366,
+      "dry_centroid_hz": 537.2374,
+      "dry_mid_fraction": 0.98563,
+      "wet_dry_true_peak": 0.425312
+    },
+    "Glass Sanctuary": {
+      "source_sha256": "1719be40ab9d6b628b42daca45e10b7c1a70ef0c630096399c81e4967e99e43f",
+      "category": "Pads",
+      "dry_lufs": -16.9342,
+      "dry_cpu_pct": 126.0493,
+      "dry_mono_loss_db": -0.0361,
+      "dry_centroid_hz": 430.3138,
+      "dry_mid_fraction": 0.992927,
+      "wet_dry_true_peak": 0.502938
+    },
+    "Ice Cathedral": {
+      "source_sha256": "bc9f5f886278d2755e8eb33c48a2fb9558856e07394e55b21b2d66a2787a6064",
+      "category": "Pads",
+      "dry_lufs": -26.1129,
+      "dry_cpu_pct": 134.9257,
+      "dry_mono_loss_db": -0.0403,
+      "dry_centroid_hz": 1106.4187,
+      "dry_mid_fraction": 0.820809,
+      "wet_dry_true_peak": 0.206416
+    },
+    "Living Current": {
+      "source_sha256": "9ff8379426608555bc460b0130139d4a484e08549cf4638e96e8871ddccee557",
+      "category": "Pads",
+      "dry_lufs": -15.6612,
+      "dry_cpu_pct": 107.5387,
+      "dry_mono_loss_db": -0.0562,
+      "dry_centroid_hz": 435.5382,
+      "dry_mid_fraction": 0.98163,
+      "wet_dry_true_peak": 0.546175
+    },
+    "Low Altitude Choir": {
+      "source_sha256": "40977406f8dea572b1ed7ed084e51050efef2b574b73127d22c81c335f7aee70",
+      "category": "Pads",
+      "dry_lufs": -23.3971,
+      "dry_cpu_pct": 130.4176,
+      "dry_mono_loss_db": -0.0258,
+      "dry_centroid_hz": 327.3729,
+      "dry_mid_fraction": 0.690632,
+      "wet_dry_true_peak": 0.273964
+    },
+    "Midnight Carrier": {
+      "source_sha256": "617edb12cf1a9095ca8017ba0d1f7d65a69af56275733f29bceeeaa0b9a332c9",
+      "category": "Pads",
+      "dry_lufs": -18.1496,
+      "dry_cpu_pct": 121.1226,
+      "dry_mono_loss_db": -0.0219,
+      "dry_centroid_hz": 204.892,
+      "dry_mid_fraction": 0.430926,
+      "wet_dry_true_peak": 0.481951
+    },
+    "Open Water": {
+      "source_sha256": "1546da54cb2fef84edfddae17eaed14980de63ca60add90488d96f5d1ec82848",
+      "category": "Pads",
+      "dry_lufs": -19.5057,
+      "dry_cpu_pct": 130.4999,
+      "dry_mono_loss_db": -0.0813,
+      "dry_centroid_hz": 384.0985,
+      "dry_mid_fraction": 0.994425,
+      "wet_dry_true_peak": 0.360743
+    },
+    "Quiet Parallax": {
+      "source_sha256": "08632aaec1e56025dbc6a54edb1518466c53a850326311d5e97c860a4b14ce63",
+      "category": "Pads",
+      "dry_lufs": -19.5676,
+      "dry_cpu_pct": 118.6634,
+      "dry_mono_loss_db": -0.0339,
+      "dry_centroid_hz": 365.6477,
+      "dry_mid_fraction": 0.991139,
+      "wet_dry_true_peak": 0.378091
+    },
+    "Saffron Float": {
+      "source_sha256": "fa8cfe93aa941a1d31d745cbb002fa5e20426066b8cea5d1e3c97ec0de7d601d",
+      "category": "Pads",
+      "dry_lufs": -23.11,
+      "dry_cpu_pct": 109.6021,
+      "dry_mono_loss_db": -0.065,
+      "dry_centroid_hz": 378.9154,
+      "dry_mid_fraction": 0.995175,
+      "wet_dry_true_peak": 0.231768
+    },
+    "Silicate Air": {
+      "source_sha256": "162f90d54b0afe04c6e7bc95c82df1942fce30f894de5f1e1c08bf492fabafb2",
+      "category": "Pads",
+      "dry_lufs": -20.597,
+      "dry_cpu_pct": 142.2555,
+      "dry_mono_loss_db": -0.0441,
+      "dry_centroid_hz": 327.6369,
+      "dry_mid_fraction": 0.997311,
+      "wet_dry_true_peak": 0.318826
+    },
+    "Silk Foundry": {
+      "source_sha256": "106be694836912dcc8f0e144e66e4968fdadc58971a11d7822e8e30557f7d34e",
+      "category": "Pads",
+      "dry_lufs": -16.8778,
+      "dry_cpu_pct": 118.5084,
+      "dry_mono_loss_db": -0.0758,
+      "dry_centroid_hz": 426.4707,
+      "dry_mid_fraction": 0.986459,
+      "wet_dry_true_peak": 0.513548
+    },
+    "Soft Apparition": {
+      "source_sha256": "cf81283d9114cb2c9973677a1cd350d42a01ce5bce2c7ecfb99358e12549d308",
+      "category": "Pads",
+      "dry_lufs": -16.6762,
+      "dry_cpu_pct": 148.2297,
+      "dry_mono_loss_db": -0.0349,
+      "dry_centroid_hz": 317.5386,
+      "dry_mid_fraction": 0.998475,
+      "wet_dry_true_peak": 0.453186
+    },
+    "Starfield Crossing": {
+      "source_sha256": "0f37742a566e6412a5ffa7660c64ff31d933e7f1de4032ad5ae690c617b9a973",
+      "category": "Pads",
+      "dry_lufs": -20.8317,
+      "dry_cpu_pct": 114.7164,
+      "dry_mono_loss_db": -0.148,
+      "dry_centroid_hz": 642.3986,
+      "dry_mid_fraction": 0.924476,
+      "wet_dry_true_peak": 0.390021
+    },
+    "Velvet Atlas": {
+      "source_sha256": "1e6309e2aeacdccd564329231a0f9e65074441ec2e6985435bc82e475941a234",
+      "category": "Pads",
+      "dry_lufs": -25.0153,
+      "dry_cpu_pct": 122.6302,
+      "dry_mono_loss_db": -0.0788,
+      "dry_centroid_hz": 423.6838,
+      "dry_mid_fraction": 0.989608,
+      "wet_dry_true_peak": 0.197933
+    },
+    "Wide Horizon": {
+      "source_sha256": "4e00c9f823b39727223e6e4fb0a17e3bbeae4df9073c022548ae574b32e4288b",
+      "category": "Pads",
+      "dry_lufs": -19.3551,
+      "dry_cpu_pct": 119.5544,
+      "dry_mono_loss_db": -0.0469,
+      "dry_centroid_hz": 555.8127,
+      "dry_mid_fraction": 0.961846,
+      "wet_dry_true_peak": 0.379834
+    },
+    "Anthem Clock": {
+      "source_sha256": "f855a290e37a60404e5f135a5f9c0c4266bc442b2dbf8cdbfb40d03eb5e005ae",
+      "category": "Arps & Sequences",
+      "dry_lufs": -25.3678,
+      "dry_cpu_pct": 27.0027,
+      "dry_mono_loss_db": -0.0074,
+      "dry_centroid_hz": 851.6101,
+      "dry_mid_fraction": 0.925752,
+      "wet_dry_true_peak": 0.175248
+    },
+    "Broken Lattice": {
+      "source_sha256": "3b21acead0610c8cb482bc1d30e1a7253916423aa8f31e74679dcddaa80f5344",
+      "category": "Arps & Sequences",
+      "dry_lufs": -30.8586,
+      "dry_cpu_pct": 27.4449,
+      "dry_mono_loss_db": -0.2226,
+      "dry_centroid_hz": 968.5732,
+      "dry_mid_fraction": 0.909686,
+      "wet_dry_true_peak": 0.102863
+    },
+    "Lantern Sequence": {
+      "source_sha256": "7eb26569080aeba7e0cf82aeb9e03ab1ede1a5573307945365caf5abb02b0c2a",
+      "category": "Arps & Sequences",
+      "dry_lufs": -28.3967,
+      "dry_cpu_pct": 27.3761,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 610.3582,
+      "dry_mid_fraction": 0.979062,
+      "wet_dry_true_peak": 0.129618
+    },
+    "Nebula Courier": {
+      "source_sha256": "03d2cff2ffc3a4543a205424de913e927134a21ed06c9cc1096d2d20b01398fd",
+      "category": "Arps & Sequences",
+      "dry_lufs": -23.8123,
+      "dry_cpu_pct": 26.7246,
+      "dry_mono_loss_db": -0.0025,
+      "dry_centroid_hz": 385.7373,
+      "dry_mid_fraction": 0.995686,
+      "wet_dry_true_peak": 0.18648
+    },
+    "Outer Transit": {
+      "source_sha256": "a42cc72ae81ab11896e8686e0feb31fc446d7294b93ce532ed059af5afe46664",
+      "category": "Arps & Sequences",
+      "dry_lufs": -27.1977,
+      "dry_cpu_pct": 27.7996,
+      "dry_mono_loss_db": -0.0049,
+      "dry_centroid_hz": 638.0943,
+      "dry_mid_fraction": 0.95822,
+      "wet_dry_true_peak": 0.132894
+    },
+    "Apex Meridian": {
+      "source_sha256": "5c48c2eda163680e3ffd4faf7bd0b2468904dd59f98f0b9874a020280c806cd2",
+      "category": "Lead",
+      "dry_lufs": -23.1125,
+      "dry_cpu_pct": 39.0657,
+      "dry_mono_loss_db": -0.1326,
+      "dry_centroid_hz": 830.0715,
+      "dry_mid_fraction": 0.926726,
+      "wet_dry_true_peak": 0.213693
+    },
+    "Steel Horizon": {
+      "source_sha256": "99903d9d5299b18eda17cb023cbe52a269b2b4611f8ef03f7ac480fab98540a1",
+      "category": "Lead",
+      "dry_lufs": -22.2904,
+      "dry_cpu_pct": 24.9038,
+      "dry_mono_loss_db": -0.0035,
+      "dry_centroid_hz": 674.7776,
+      "dry_mid_fraction": 0.93888,
+      "wet_dry_true_peak": 0.141755
+    },
+    "Afterburner Signal": {
+      "source_sha256": "64a50659e5d7f87add6147dbc6a1b9bdc48087c4cb8559ddd41164f01e973d29",
+      "category": "Lead",
+      "dry_lufs": -19.9627,
+      "dry_cpu_pct": 27.928,
+      "dry_mono_loss_db": -0.0043,
+      "dry_centroid_hz": 600.4583,
+      "dry_mid_fraction": 0.958336,
+      "wet_dry_true_peak": 0.208996
+    },
+    "Euphoric Skyline": {
+      "source_sha256": "c8d1a7513f46d6a81a0d7a0562c856bf4309e61d49068a90189557230eeeaaf5",
+      "category": "Lead",
+      "dry_lufs": -22.7434,
+      "dry_cpu_pct": 44.3915,
+      "dry_mono_loss_db": -0.0152,
+      "dry_centroid_hz": 615.6532,
+      "dry_mid_fraction": 0.958584,
+      "wet_dry_true_peak": 0.174802
+    },
+    "Kick Pocket": {
+      "source_sha256": "e4cbf32e9f2eeb2f32df1b5e8ad12c78244c1777b0dd26e3b78de0d5bd0366ea",
+      "category": "Bass",
+      "dry_lufs": -29.2912,
+      "dry_cpu_pct": 24.117,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 135.9335,
+      "dry_mid_fraction": 0.177138,
+      "wet_dry_true_peak": 0.124725
+    },
+    "Rolling Voltage": {
+      "source_sha256": "33e3c31d5e6ea54922f3e1c29ed0b203d17e2af92bce095d06b41e1dd0b79b42",
+      "category": "Bass",
+      "dry_lufs": -29.6917,
+      "dry_cpu_pct": 24.1,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 133.321,
+      "dry_mid_fraction": 0.181052,
+      "wet_dry_true_peak": 0.104593
+    },
+    "Reactor Reese": {
+      "source_sha256": "7020a8bb985a1937a4f569a2361e8a88299c9eb57a1c4b60a83d6e7b07497c34",
+      "category": "Bass",
+      "dry_lufs": -28.1484,
+      "dry_cpu_pct": 24.729,
+      "dry_mono_loss_db": -0.0018,
+      "dry_centroid_hz": 95.0652,
+      "dry_mid_fraction": 0.094474,
+      "wet_dry_true_peak": 0.089477
+    },
+    "Warehouse Motor": {
+      "source_sha256": "cf2f4c24aa10715048d94bce9b5c49f2c561b9cdbcc7f8d50cc9d0155b4461d2",
+      "category": "Bass",
+      "dry_lufs": -24.8166,
+      "dry_cpu_pct": 24.5635,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 53.0602,
+      "dry_mid_fraction": 0.00696,
+      "wet_dry_true_peak": 0.144237
+    },
+    "Corrosive Current": {
+      "source_sha256": "97b31bacde7c6d710fdd0fc7e8e28a2d3ed72978e0d8454f224b0f11a09cf360",
+      "category": "Acid",
+      "dry_lufs": -31.1865,
+      "dry_cpu_pct": 23.9255,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 149.4046,
+      "dry_mid_fraction": 0.167299,
+      "wet_dry_true_peak": 0.112667
+    },
+    "Black Diode": {
+      "source_sha256": "83165b079c94cc688406ce5541a9e1b638d79d74614f3c2af9026339d4b2e306",
+      "category": "Acid",
+      "dry_lufs": -26.5516,
+      "dry_cpu_pct": 24.2364,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 126.9185,
+      "dry_mid_fraction": 0.146191,
+      "wet_dry_true_peak": 0.132844
+    },
+    "Prism Pluck": {
+      "source_sha256": "8b55ba68b1586887c679301026163e66253a92124031960a17e7926b92fc5aef",
+      "category": "Pluck",
+      "dry_lufs": -23.481,
+      "dry_cpu_pct": 31.0585,
+      "dry_mono_loss_db": -0.0032,
+      "dry_centroid_hz": 569.656,
+      "dry_mid_fraction": 0.96731,
+      "wet_dry_true_peak": 0.153636
+    },
+    "Glass Tide": {
+      "source_sha256": "080a942ac87ed053397098dd0924c469fcbe16fa010200d7bff56b2a1fb36be2",
+      "category": "Pluck",
+      "dry_lufs": -21.8734,
+      "dry_cpu_pct": 35.6555,
+      "dry_mono_loss_db": 0.0,
+      "dry_centroid_hz": 381.2779,
+      "dry_mid_fraction": 0.995069,
+      "wet_dry_true_peak": 0.162439
+    },
+    "Foundry Hit": {
+      "source_sha256": "b7ac4629a5638a76c1edb27deec901c217ad666a0987f34de62fb3dc991ae7c5",
+      "category": "Stabs",
+      "dry_lufs": -21.9784,
+      "dry_cpu_pct": 25.1768,
+      "dry_mono_loss_db": -0.0042,
+      "dry_centroid_hz": 483.8111,
+      "dry_mid_fraction": 0.974842,
+      "wet_dry_true_peak": 0.325307
+    },
+    "Parallel Sparks": {
+      "source_sha256": "c4d4b9b80f3025aa02210cd50e35ad95649680c995c007fc235a887b162b0417",
+      "category": "Stabs",
+      "dry_lufs": -25.9264,
+      "dry_cpu_pct": 24.1722,
+      "dry_mono_loss_db": -0.0048,
+      "dry_centroid_hz": 632.1609,
+      "dry_mid_fraction": 0.965222,
+      "wet_dry_true_peak": 0.234949
+    },
+    "Dub Chamber": {
+      "source_sha256": "2e647a74bba7a3206e43db534c66e7263b12915eb01312ed17d34dce6668c73c",
+      "category": "Stabs",
+      "dry_lufs": -23.9536,
+      "dry_cpu_pct": 26.3114,
+      "dry_mono_loss_db": -0.0045,
+      "dry_centroid_hz": 626.6106,
+      "dry_mid_fraction": 0.969559,
+      "wet_dry_true_peak": 0.324019
+    },
+    "Polar Chorus": {
+      "source_sha256": "b7ee7d4696d348a8580217756a1aa120ce247b5713c164327142b3dbed222ec6",
+      "category": "Pads",
+      "dry_lufs": -18.5839,
+      "dry_cpu_pct": 147.0396,
+      "dry_mono_loss_db": -0.0467,
+      "dry_centroid_hz": 403.853,
+      "dry_mid_fraction": 0.985426,
+      "wet_dry_true_peak": 0.359772
+    },
+    "Lunar Choir": {
+      "source_sha256": "41cf8ede571326b655a52bce1084cfec8e6efa13cdb2543b22e692de65e0ab41",
+      "category": "Pads",
+      "dry_lufs": -24.0531,
+      "dry_cpu_pct": 141.4465,
+      "dry_mono_loss_db": -0.0235,
+      "dry_centroid_hz": 510.4119,
+      "dry_mid_fraction": 0.989607,
+      "wet_dry_true_peak": 0.244203
+    },
+    "Nebula Strings": {
+      "source_sha256": "3fd9496352f1dfe71c6ad178117653d03fc8d78d9cefd892995662833077330e",
+      "category": "Pads",
+      "dry_lufs": -23.612,
+      "dry_cpu_pct": 133.5304,
+      "dry_mono_loss_db": -0.0354,
+      "dry_centroid_hz": 935.4236,
+      "dry_mid_fraction": 0.878805,
+      "wet_dry_true_peak": 0.254646
+    }
+  }
+}

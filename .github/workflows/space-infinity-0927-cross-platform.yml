@@ -1,0 +1,232 @@
+name: Space Infinity 0.9.27 three-pass cross-platform
+on:
+  push:
+    branches: [codex/three-pass-0927]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: infinity-three-pass-0927-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  factory-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate one shared factory bank and all three pass inputs
+        run: |
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/input/qa
+          python scripts/make_design_midi.py release/input/qa/Audition-MIDI
+          cp native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/input/Factory.zip
+          sha256sum release/input/Factory.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinity-0927-input
+          path: release/input/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  windows:
+    needs: factory-input
+    runs-on: windows-2022
+    timeout-minutes: 220
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-input
+          path: release/input/
+      - uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: windows-juce807-v2-${{ hashFiles('native-vst3/**', 'scripts/**') }}
+          restore-keys: windows-juce807-v2-
+      - name: Preserve native compiler inputs
+        run: python scripts/restore-native-cache-times.py
+      - name: Install Inno Setup and stage shared bank
+        run: |
+          choco install innosetup --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item release/input/Factory.zip native-vst3/Presets/Space-Infinity-Factory-Batch.zip -Force
+          Copy-Item release/input/qa release/qa -Recurse -Force
+          New-Item -ItemType Directory -Force release/audit | Out-Null
+      - name: Build Windows x64 VST3 and installer
+        run: .\scripts\package-windows.ps1
+      - name: All native regressions
+        run: |
+          & ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 2>&1 | Tee-Object release/audit/NATIVE_TESTS.txt
+          exit $LASTEXITCODE
+      - name: Fresh install, protected upgrade and uninstall
+        run: |
+          & .\scripts\verify-windows-release.ps1 2>&1 | Tee-Object release/audit/INSTALLER_TESTS.txt
+          if (-not $?) { exit 1 }
+      - name: Final 119 native factory dry-register and wet note audit
+        run: |
+          & cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 2>&1 | Tee-Object release/audit/FACTORY_AUDIO_AUDIT.txt
+          $code = $LASTEXITCODE
+          Copy-Item native-vst3/build/PremiumFactoryAudit/*.json release/audit -Force
+          exit $code
+      - name: Render and verify the three successive banks
+        run: |
+          $exe = Get-ChildItem native-vst3/build/SpaceInfinitySoundAudit_artefacts/Release -Recurse -File -Filter '*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Missing sound audit' }
+          $qa = (Resolve-Path release/qa).Path
+          $bank = (Resolve-Path native-vst3/Presets/Space-Infinity-Factory-Batch.zip).Path
+          foreach ($entry in @(@('original-0926','Factory-0926-Original.zip'),@('pass-1','Factory-0927-Pass-1.zip'),@('pass-2','Factory-0927-Pass-2.zip'))) {
+            $out = Join-Path $qa $entry[0]
+            New-Item -ItemType Directory -Force $out | Out-Null
+            $in = Join-Path $qa $entry[1]
+            & $exe.FullName $out collection-premium-dry 1 501 $in
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          New-Item -ItemType Directory -Force (Join-Path $qa 'pass-3') | Out-Null
+          Copy-Item release/audit/collection-premium-dry_1.json (Join-Path $qa 'pass-3') -Force
+          python scripts/verify_refinement_passes_0927.py $qa release/audit $bank
+          exit $LASTEXITCODE
+      - name: Complete unchanged 0.9.26 design and calibration gates on new bank
+        run: |
+          $exe = Get-ChildItem native-vst3/build/SpaceInfinitySoundAudit_artefacts/Release -Recurse -File -Filter '*.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Missing native sound audit executable' }
+          $bank = (Resolve-Path native-vst3/Presets/Space-Infinity-Factory-Batch.zip).Path
+          $qa = (Resolve-Path release/qa).Path
+          $failed = $false
+          foreach ($kind in @('calibration','baseline','alternative','candidate')) {
+            $out = Join-Path $qa $kind
+            New-Item -ItemType Directory -Force $out | Out-Null
+            if ($kind -eq 'calibration') {
+              & $exe.FullName $out design-calibration 1 501
+            } else {
+              $inputBank = if ($kind -eq 'baseline') { Join-Path $qa 'Factory-0925-Original.zip' } elseif ($kind -eq 'alternative') { Join-Path $qa 'Factory-0926-Alternative.zip' } else { $bank }
+              & $exe.FullName $out "collection-design-$kind" 1 501 $inputBank
+            }
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+          }
+          python scripts/verify_design_0926.py release/qa $bank
+          if ($LASTEXITCODE -ne 0 -or $failed) { exit 1 }
+      - name: Verify exact binaries, bank and native reports
+        run: |
+          New-Item -ItemType Directory -Force release/windows | Out-Null
+          Copy-Item release/SPACE_INFINITY_0.9.27_Windows_x64_* release/windows
+          Copy-Item release/audit release/windows/audit -Recurse
+          python scripts/package_cross_platform_0927.py windows
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinity-0927-windows-verified
+          path: release/windows/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-0927-windows-diagnostics
+          path: |
+            release/audit/
+            release/qa/*/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinity-0927-level-matched-listening
+          path: release/qa/Level-Matched-Comparisons/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  macos:
+    needs: factory-input
+    runs-on: macos-15
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-input
+          path: release/input/
+      - name: Build native universal VST3 and regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp release/input/Factory.zip native-vst3/Presets/Space-Infinity-Factory-Batch.zip
+          mkdir -p release/audit
+          cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON
+          cmake --build native-vst3/build --config Release --parallel 3
+      - name: All native regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+      - name: Final 119 native dry and wet factory audits on macOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
+          cp native-vst3/build/PremiumFactoryAudit/*.json release/audit/
+      - name: Build and test macOS pkg and universal portable VST3
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/package-macos-0927.sh 2>&1 | tee release/audit/INSTALLER_TESTS.txt
+          cp -R release/audit release/macos/audit
+          python scripts/package_cross_platform_0927.py macos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinity-0927-macos-verified
+          path: release/macos/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-0927-macos-diagnostics
+          path: release/audit/
+          if-no-files-found: ignore
+          retention-days: 7
+  complete:
+    needs: [factory-input, windows, macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-input
+          path: release/input/
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified
+          path: release/windows/
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-macos-verified
+          path: release/macos/
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-level-matched-listening
+          path: release/listening/
+      - name: Verify both platform packages and create complete ZIP
+        run: python scripts/package_cross_platform_0927.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Space-Infinity-0.9.27-Windows-Mac-Complete
+          path: release/Space-Infinity-0.9.27-Windows-Mac-Complete.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
