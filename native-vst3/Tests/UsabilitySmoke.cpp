@@ -10,13 +10,42 @@ juce::Component* find(juce::Component& c,const juce::String& name){if(c.getName(
 bool hasParameter(juce::Component& c,const juce::String& id){if(c.getProperties()["modParam"].toString()==id)return true;for(auto* child:c.getChildren())if(hasParameter(*child,id))return true;return false;}
 }
 int runUsabilitySmoke(){try{
-    const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinityUsability",{},false);folder.createDirectory();struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};auto p=std::make_unique<SpaceInfinityProcessor>(folder);auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1000,790);
+    const auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinityUsability",{},false);folder.createDirectory();struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};auto p=std::make_unique<SpaceInfinityProcessor>(folder);
+    // Exact neutral round-trips must be independent of CPU arithmetic.
+    // Check both continuous signed gains and the original 0.01 dB rack grid.
+    for(auto id:{"distInput","presetReferenceGain","osc1Gain","osc2Gain","sampleGain","SS_Input","SS_Output"}){
+        auto* param=p->state.getParameter(id);need(param!=nullptr,"neutral parameter exists");
+        const auto range=param->getNormalisableRange();
+        const bool rack=juce::String(id).startsWith("SS_");
+        const float original=p->state.getRawParameterValue(id)->load();
+        const float neutral=param->getDefaultValue();
+        need(neutral==(-range.start)/(range.end-range.start),"neutral normalized host default unchanged");
+        need(range.interval==(rack?.01f:0.f),"host step metadata unchanged");
+        param->setValueNotifyingHost(neutral);
+        need(param->convertFrom0to1(neutral)==0.0f&&p->state.getRawParameterValue(id)->load()==0.0f,"neutral host reset must be exact zero");
+        const float delta=rack?.01f:.001f;
+        set(*p,id,-delta);need(p->state.getRawParameterValue(id)->load()<0.0f,"negative neighbouring host value retained");
+        set(*p,id,delta);need(p->state.getRawParameterValue(id)->load()>0.0f,"positive neighbouring host value retained");
+        set(*p,id,original);
+    }
+    p->suiteFx().reset();need(!p->suiteProcessing(),"neutral rack does not process after reset");
+    auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1000,790);
     auto* porta=dynamic_cast<ModSlider*>(find(*editor,"Portamento time"));need(porta&&porta->isVisible()&&porta->getY()>150,"portamento is prominent on MAIN beside voicing");set(*p,"voiceMode",0);porta->onDragStart();need(p->state.getRawParameterValue("voiceMode")->load()==2,"dragging portamento enables legato from poly");
     auto* wheel=dynamic_cast<SpringPitchWheel*>(find(*editor,"Pitch Wheel"));need(wheel&&wheel->getMinimum()==-24&&wheel->getMaximum()==24,"wheel range is minus/plus 24");
     const auto mouse=[&](juce::Component* component){return juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(),{12,12},juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier),1,0,0,0,0,component,component,juce::Time::getCurrentTime(),{12,12},juce::Time::getCurrentTime(),1,true);};
     for(float pitch:{-24.0f,24.0f}){wheel->mouseDown(mouse(wheel));wheel->setValue(pitch,juce::sendNotificationSync);need(p->state.getRawParameterValue("pitchBend")->load()==pitch,"wheel reaches signed endpoints");wheel->mouseUp(mouse(wheel));need(p->state.getRawParameterValue("pitchBend")->load()==0,"mouse release centres host parameter");}
     set(*p,"pitchBend",12);need(wheel->getValue()==12,"host automation is not forcibly centred");set(*p,"pitchBend",0);
     auto* sub=dynamic_cast<juce::DragAndDropTarget*>(find(*editor,"Sub level"));need(sub!=nullptr,"sub level knob accepts LFO");const float subBase=p->state.getRawParameterValue("subLevel")->load();juce::DragAndDropTarget::SourceDetails drag("INFINITY:LFO:0",editor.get(),{5,5});need(sub->isInterestedInDragSource(drag),"bass accepts LFO drag");sub->itemDropped(drag);need(p->modulationDepthFor("INFINITY:LFO:0","subLevel").isNotEmpty(),"bass drop creates adjustable level route");need(p->state.getRawParameterValue("subLevel")->load()==subBase,"drop preserves sub base level");editor.reset();
+    // Repeated editor lifetime with live LFO automation, including updates
+    // after closing; attachment teardown may not touch a destroyed slider.
+    for(int reopen=0;reopen<3;++reopen){
+        auto reopened=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());
+        reopened->setSize(1000,790);
+        const auto id=SpaceInfinityProcessor::lfoPointId(0,reopen+1);
+        const float previous=p->state.getRawParameterValue(id)->load();
+        set(*p,id,.25f);reopened.reset();
+        set(*p,id,.75f);set(*p,id,previous);
+    }
     ExtendedPanel engine(*p);juce::TabbedComponent* tabs=nullptr;for(auto* child:engine.getChildren())if(auto* t=dynamic_cast<juce::TabbedComponent*>(child))tabs=t;need(tabs&&tabs->getTabNames()==juce::StringArray{"EXPRESSION","WAVETABLE","ANALOG LAB","PITCH","SIGNATURE"},"five unique advanced engine tabs in order");
     bool grain=false,pitch=false,lab=false,signature=false;for(int tab=0;tab<tabs->getNumTabs();++tab){tabs->setCurrentTabIndex(tab);for(const char* id:{"attack","ampDecay","ampSustain","release","filterAttack","filterDecay","filterSustain","filterRelease","glideTime","subLevel","pitchBend","analogueCharacter","filterInputDrive","convolverMix","wavetableScan"})need(!hasParameter(engine,id),"engine has no repeated main/FX knobs");auto* page=tabs->getCurrentContentComponent();need(page!=nullptr,"advanced engine page missing");grain|=hasParameter(*page,"grainSize");pitch|=hasParameter(*page,"pitchEnvAmount");lab|=hasParameter(*page,"labWarmth");const bool hasSignature=hasParameter(*page,"signatureVoicing");need(hasSignature==(tab==4),"signature sound belongs only on its own tab");signature|=hasSignature;}need(!grain&&pitch&&lab&&signature,"granular duplicate removed; unique advanced controls retained");
     const auto capture=[&](bool digital,float character){p->loadPreset(0);set(*p,"engineMode",digital?1:0);set(*p,"analogueCharacter",character);set(*p,"analogueLabEnabled",1);for(const char* id:{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueVCADrive","analogueAsymmetry"})set(*p,id,character);set(*p,"attack",0);set(*p,"release",.03f);set(*p,"osc2Enabled",0);set(*p,"osc1PhaseReset",1);p->prepareToPlay(48000,256);juce::AudioBuffer<float> b(2,256);std::vector<float> result;for(int block=0;block<180;++block){juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,60,.8f),0);p->processBlock(b,midi);for(int i=0;i<256;++i)result.push_back(b.getSample(0,i));}return result;};

@@ -3,6 +3,14 @@
 #include <stdexcept>
 #include "SemitoneChecks.h"
 #include "DeepBendChecks.h"
+#if JUCE_MAC
+namespace macnativekeyboard {
+void prepareApplication();
+void showWindow(juce::Component&);
+void pump();
+void describeHit(juce::Component&, juce::Point<int>);
+}
+#endif
 namespace {
 void need(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 void set(SpaceInfinityProcessor& p,const char* id,float value){auto* a=p.state.getParameter(id);need(a!=nullptr,"pitch parameter exists");a->setValueNotifyingHost(a->convertTo0to1(value));}
@@ -19,16 +27,48 @@ int runPitchTravelSmoke(){try{
 
  const auto page=[&](const juce::String& name){for(auto* c:editor->getChildren())if(auto* b=dynamic_cast<juce::TextButton*>(c))if(b->getButtonText()==name){b->onClick();return;}throw std::runtime_error("page tab missing");};page("FX");need(!keys->isVisible()&&!sub->isVisible(),"keyboard and sub hide on FX");set(*p,"source",1);page("MAIN");auto* subLevel=named(*editor,"Sub level");auto* weight=named(*editor,"Low Weight");need(keys->isVisible()&&sub->isVisible()&&subLevel&&!subLevel->isEnabled()&&weight&&weight->isEnabled(),"sample-only disables sub oscillator but retains independent Low Weight");set(*p,"sampleOscEnabled",1);page("MAIN");need(sub->isVisible()&&subLevel->isEnabled()&&weight->isEnabled(),"sampler oscillator layer enables the relocated sub group");set(*p,"source",0);page("MAIN");need(keys->isVisible()&&sub->isVisible(),"synth page restores keyboard and sub");
  p->loadPreset(0);for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","gateEnabled","pumpEnabled","eqEnabled","convolverEnabled","distEnabled"})set(*p,id,0);set(*p,"release",.01f);p->prepareToPlay(48000,128);
- editor->setSize(1000,760);editor->setTopLeftPosition(0,0);
- editor->addToDesktop(0);editor->setVisible(true);editor->toFront(true);
+ // Exercise the real native peer with the entire window inside the usable
+ // desktop. The former 1000x760 peer was constrained by the macOS window
+ // server to 1000x678, then repositioned with the test key near its bottom.
+ // JUCE's hit test includes native top-window/NSView containment, not just
+ // the component's geometry. Give the fixture a fully visible top window.
+ const auto* display=juce::Desktop::getInstance().getDisplays().getPrimaryDisplay();
+ need(display!=nullptr,"native keyboard fixture has a display");
+ const auto userArea=display->userArea;
+ const auto safeArea=userArea.reduced(28);
+ const float scale=juce::jmin(960.f/1280.f,float(safeArea.getWidth())/1280.f,float(safeArea.getHeight())/868.f);
+ const int width=juce::roundToInt(1280.f*scale),height=juce::roundToInt(868.f*scale);
+ need(width>=640&&height>=434,"native keyboard fixture has supported usable desktop");
+ const auto placement=safeArea.withSizeKeepingCentre(width,height);
+#if JUCE_MAC
+ macnativekeyboard::prepareApplication();
+#endif
+ editor->setVisible(false);editor->setBounds(placement);
+ editor->addToDesktop(0);editor->setBounds(placement);editor->setAlwaysOnTop(true);editor->setVisible(true);editor->toFront(true);
+#if JUCE_MAC
+ macnativekeyboard::showWindow(*editor);
+#endif
+ // Native window ordering can be asynchronous. Wait for the actual hit
+ // test, not a fixed sleep, with a strict bounded failure on timeout.
  const auto key=keys->getRectangleForKey(60);const juce::Point<float> keyPosition{key.getCentreX(),float(keys->getHeight()-8)};
  const auto keyEvent=[&](bool pressed){return juce::MouseEvent{juce::Desktop::getInstance().getMainMouseSource(),keyPosition,pressed?juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier):juce::ModifierKeys(),1,0,0,0,0,keys,keys,juce::Time::getCurrentTime(),keyPosition,juce::Time::getCurrentTime(),1,false};};
- // A 760-high editor can extend behind a small CI desktop's taskbar. Put
- // the tested key, not the whole oversized window, inside the visible work area.
- const auto* display=juce::Desktop::getInstance().getDisplays().getDisplayForRect(editor->getScreenBounds());
+ const auto until=juce::Time::getMillisecondCounterHiRes()+1000.0;
+ while(keys->getNoteAndVelocityAtPosition(keyPosition).note!=60&&juce::Time::getMillisecondCounterHiRes()<until){
+#if JUCE_MAC
+     macnativekeyboard::pump();
+#else
+     juce::Thread::sleep(10);
+#endif
+     juce::Timer::callPendingTimersSynchronously();
+ }
+#if JUCE_MAC
+ macnativekeyboard::describeHit(*editor,editor->getLocalPoint(keys,keyPosition).roundToInt());
+#endif
  const auto screenKey=keys->localPointToGlobal(keyPosition.toInt());
- if(display)editor->setTopLeftPosition(editor->getPosition()+display->userArea.getCentre()-screenKey);
- std::cout<<"Keyboard native window "<<editor->getBounds().toString()<<" key "<<keyPosition.toString()<<" screen "<<keys->localPointToGlobal(keyPosition.toInt()).toString()<<std::endl;
+ auto* hit=editor->getComponentAt(editor->getLocalPoint(keys,keyPosition));
+ std::cout<<"Keyboard native window "<<editor->getScreenBounds().toString()<<" usable "<<safeArea.toString()<<" key rect "<<key.toString()<<" key "<<keyPosition.toString()<<" screen "<<screenKey.toString()<<" contains "<<keys->contains(keyPosition)<<" reallyContains "<<keys->reallyContains(keyPosition,false)<<" component "<<(hit?hit->getName():juce::String("none"))<<" note "<<keys->getNoteAndVelocityAtPosition(keyPosition).note<<std::endl;
+ need(userArea.contains(editor->getScreenBounds())&&userArea.contains(screenKey),"native keyboard window and tested point fit usable desktop");
+ need(hit==keys||keys->isParentOf(hit),"displayed note is not obscured by another editor child");
  need(keys->getNoteAndVelocityAtPosition(keyPosition).note==60,"native keyboard hit test selects the displayed key");static_cast<juce::Component*>(keys)->mouseDown(keyEvent(true));need(p->keyboardState.isNoteOn(1,60),"clicking the on-screen keyboard triggers its note");juce::AudioBuffer<float> keyboardAudio(2,128);float peak=0;for(int block=0;block<50;++block){juce::MidiBuffer midi;p->processBlock(keyboardAudio,midi);peak=juce::jmax(peak,keyboardAudio.getMagnitude(0,0,128));}need(peak>.0001f,"GUI keyboard notes reach native DSP without host MIDI");static_cast<juce::Component*>(keys)->mouseUp(keyEvent(false));need(!p->keyboardState.isNoteOn(1,60),"keyboard mouse release clears its note");for(int block=0;block<180;++block){juce::MidiBuffer midi;p->processBlock(keyboardAudio,midi);}need(keyboardAudio.getMagnitude(0,0,128)<1e-5f,"keyboard release leaves no stuck note");editor->removeFromDesktop();
  need(std::abs(pitch(12,24,24)-880)<3,"host pitch clips at selected up stop");need(std::abs(pitch(24,7,-24)-440*std::exp2(-7.0/12))<2,"host pitch clips at selected down stop");need(std::abs(pitch(7,24,0,16383)-440*std::exp2(7.0/12))<3,"MIDI up follows its own limit");need(std::abs(pitch(24,24,0,0)-110)<1,"MIDI down reaches minus24");need(std::abs(pitch(0,0,24,16383)-440)<2,"zero limits suppress host and MIDI bend");need(std::abs(pitch(12,24,0,12288,true)-880)<3,"changing limits rescales a held MIDI wheel without a new MIDI event");
  std::cout<<"Pitch travel: bottom-left placement, independent stops, centred spring return, recall, host/MIDI bounds, held-wheel rescaling and playable keyboard passed\n";return 0;

@@ -89,7 +89,30 @@ int runSoundCharacterSmoke(){try{
  std::cout<<"Sound character: granular blend and state recall"<<std::endl;
  set(*p,"sampleCloudMix",.7f);set(*p,"sampleSmear",.5f);set(*p,"sampleDarken",.4f);set(*p,"grainFreeze",1);set(*p,"grainOctave",-1);render(*p);juce::MemoryBlock saved;p->getStateInformation(saved);auto recalled=std::make_unique<SpaceInfinityProcessor>();recalled->setStateInformation(saved.getData(),int(saved.getSize()));need(recalled->state.getRawParameterValue("sampleOctave")->load()==2&&recalled->state.getRawParameterValue("grainOctave")->load()==-1,"sampler pitch state recall");render(*recalled);
  std::cout<<"Sound character: sampler editor creation"<<std::endl;
- auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());juce::Thread::sleep(45);juce::Timer::callPendingTimersSynchronously();need(named(*editor,"Sampler octave")!=nullptr&&named(*editor,"Granular layer octave")!=nullptr,"visible octave controls bind to sampler");set(*p,"source",0);juce::Thread::sleep(45);juce::Timer::callPendingTimersSynchronously();need(named(*editor,"Osc 1 octave")!=nullptr,"oscillator octave restores on synth engine");
+ auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());
+ // Source controls are refreshed by the editor timer (30 Hz). A single
+ // 45ms sleep is not a guarantee that JUCE's timer thread has queued the
+ // callback on a loaded CI runner. Pump pending timer callbacks within a
+ // bounded deadline while requiring the same actual UI bindings.
+ const auto waitForOctaves=[&](const char* first,const char* second){
+     const auto deadline=juce::Time::getMillisecondCounterHiRes()+1000.0;
+     while(juce::Time::getMillisecondCounterHiRes()<deadline){
+         if(named(*editor,first)!=nullptr&&named(*editor,second)!=nullptr)return true;
+         juce::Thread::sleep(10);juce::Timer::callPendingTimersSynchronously();
+     }
+     return named(*editor,first)!=nullptr&&named(*editor,second)!=nullptr;
+ };
+ need(waitForOctaves("Sampler octave","Granular layer octave"),"visible octave controls bind to sampler");
+ set(*p,"source",0);need(waitForOctaves("Osc 1 octave","Osc 2 octave"),"oscillator octave restores on synth engine");
+ // Verify both bindings point to the live synth parameters after switching.
+ auto* octaveA=dynamic_cast<juce::Slider*>(named(*editor,"Osc 1 octave"));
+ auto* octaveB=dynamic_cast<juce::Slider*>(named(*editor,"Osc 2 octave"));
+ need(octaveA&&octaveB,"restored oscillator octave controls are sliders");
+ const float octaveAOld=p->state.getRawParameterValue("osc1Octave")->load(),octaveBOld=p->state.getRawParameterValue("osc2Octave")->load();
+ const float probeA=octaveAOld==1?-1.f:1.f,probeB=octaveBOld==-1?1.f:-1.f;
+ octaveA->setValue(probeA,juce::sendNotificationSync);octaveB->setValue(probeB,juce::sendNotificationSync);
+ need(p->state.getRawParameterValue("osc1Octave")->load()==probeA&&p->state.getRawParameterValue("osc2Octave")->load()==probeB,"restored octave controls update both oscillator host parameters");
+ set(*p,"osc1Octave",octaveAOld);set(*p,"osc2Octave",octaveBOld);
  auto* porta=dynamic_cast<juce::Slider*>(named(*editor,"Portamento time"));need(porta&&bool(porta->onDragStart),"main portamento control exists");
  set(*p,"source",3);set(*p,"voiceMode",0);porta->onDragStart();need(p->state.getRawParameterValue("voiceMode")->load()==1,"sample portamento adjustment must select Mono from Poly");
  set(*p,"source",0);set(*p,"voiceMode",0);porta->onDragStart();need(p->state.getRawParameterValue("voiceMode")->load()==2,"oscillator portamento adjustment retains Legato workflow");

@@ -1,4 +1,5 @@
 #include "SpaceStackFx.h"
+#include "StableNeutralRange.h"
 #include <SpaceStackIR.h>
 #include "InstrumentFonts.h"
 #include "PrecisionSlider.h"
