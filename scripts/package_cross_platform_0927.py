@@ -38,6 +38,14 @@ def files(platform):
     d=R/platform
     prefix='SPACE_INFINITY_'+V+('_Windows_x64' if platform=='windows' else '_macOS_Universal')
     return d/(prefix+'_Setup.'+('exe' if platform=='windows' else 'pkg')),d/(prefix+'_VST3.zip')
+def check_native_results(native):
+    # CTest uses either success-summary spelling, depending on its version.
+    # Require every distinct test to pass as well as the exact success summary.
+    summary=[line for line in native.splitlines() if re.fullmatch(r'\s*100% tests passed(?:, 0 tests failed)? out of 55\s*',line)]
+    assert len(summary)==1,native[-2000:]
+    rows=[m.groups() for line in native.splitlines() if (m:=re.fullmatch(r'\s*(\d+)/55\s+Test\s+#\s*(\d+):\s+(\S+)\s+\.+\s+Passed\s+\d+(?:\.\d+)?\s+sec\s*',line))]
+    expected=set(range(1,56))
+    assert len(rows)==55 and {int(x[0]) for x in rows}==expected and {int(x[1]) for x in rows}==expected and len({x[2] for x in rows})==55,(len(rows),native[-2000:])
 def gate(platform):
     setup,port=files(platform)
     with setup.open('rb') as f:
@@ -46,7 +54,7 @@ def gate(platform):
     portable(port,platform)
     audit=R/platform/'audit'
     native=(audit/'NATIVE_TESTS.txt').read_text(encoding='utf-8-sig',errors='replace')
-    assert re.search(r'100% tests passed, 0 tests failed out of 55',native),native[-2000:]
+    check_native_results(native)
     factory=json.loads((audit/'collection-premium-dry_1.json').read_text())
     with zipfile.ZipFile(B) as z:hashes={r['name']:r['sha256'] for r in json.loads(z.read('Bank.json'))['presets']}
     assert len(factory)==119 and {r['name'] for r in factory}==set(hashes)
