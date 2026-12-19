@@ -29,7 +29,7 @@ int runSpaceStackSmoke(const juce::File& legacy,const juce::File& pictures){try{
  for(int block=0;block<200;++block){for(int c=0;c<2;++c)for(int n=0;n<128;++n)b.setSample(c,n,.1f);p->suiteFx().process(b,key,midi,0);}
  require(std::abs(b.getSample(0,127)-.1f*juce::Decibels::decibelsToGain(6.f))<1e-5,"host input automation does not reach suite DSP");p->suiteFx().reset();}
  juce::String direct;auto result=p->suiteFx().verifyDirectSource(direct);std::cout<<direct;require(result.wasOk(),result.getErrorMessage().toRawUTF8());
- require(!p->suiteProcessing(),"reset suite remains active");p->prepareToPlay(48000,128);const int baseline=p->getLatencySamples();
+ std::cerr << "MAC_DIAG rack reset: input=" << std::hexfloat << p->state.getRawParameterValue("SS_Input")->load() << " output=" << p->state.getRawParameterValue("SS_Output")->load() << " wet=" << p->state.getRawParameterValue("SS_Wet")->load() << " active=" << p->suiteProcessing() << std::defaultfloat << std::endl;require(!p->suiteProcessing(),"reset suite remains active");p->prepareToPlay(48000,128);const int baseline=p->getLatencySamples();
  p->suiteFx().addEffect(0);p->suiteFx().addEffect(3);set(*p,"SS_S2_fx3p7",71);p->suiteFx().addEffect(3,1);
  auto order=p->suiteFx().order();require(order.size()==3&&order[1].first==1&&order[2].first==2,"duplicate placement");require(std::abs(p->state.getRawParameterValue("SS_S3_fx3p7")->load()-71)<1e-5,"duplicated control not mirrored to host");
  p->suiteFx().moveEffect(0,2);order=p->suiteFx().order();require(order[2].first==0,"DSP order did not move stable slot");p->syncSuiteLatency();require(p->getLatencySamples()==baseline+31+64,"suite latency missing");

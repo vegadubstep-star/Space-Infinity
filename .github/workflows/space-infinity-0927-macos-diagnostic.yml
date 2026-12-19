@@ -1,0 +1,40 @@
+name: Space Infinity 0.9.27 macOS crash diagnosis
+on:
+  push:
+    branches: [codex/macos-diagnostics-0927]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: infinity-macos-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  macos-diagnostic:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile ARM64 Release regression executable with debug line tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release/audit
+          uname -m
+          xcodebuild -version
+          cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-gline-tables-only -fno-omit-frame-pointer" -DCMAKE_OBJCXX_FLAGS="-gline-tables-only -fno-omit-frame-pointer"
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 3
+      - name: Reproduce native failures, retain actual CTest failure and collect debugger traces
+        shell: bash
+        run: |
+          set -uo pipefail
+          python scripts/diagnose_macos_0927.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-0927-macos-crash-diagnostics
+          path: release/audit/
+          if-no-files-found: error
+          retention-days: 7
