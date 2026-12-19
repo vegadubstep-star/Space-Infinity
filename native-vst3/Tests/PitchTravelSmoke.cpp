@@ -3,6 +3,14 @@
 #include <stdexcept>
 #include "SemitoneChecks.h"
 #include "DeepBendChecks.h"
+#if JUCE_MAC
+namespace macnativekeyboard {
+void prepareApplication();
+void showWindow(juce::Component&);
+void pump();
+void describeHit(juce::Component&, juce::Point<int>);
+}
+#endif
 namespace {
 void need(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 void set(SpaceInfinityProcessor& p,const char* id,float value){auto* a=p.state.getParameter(id);need(a!=nullptr,"pitch parameter exists");a->setValueNotifyingHost(a->convertTo0to1(value));}
@@ -32,16 +40,30 @@ int runPitchTravelSmoke(){try{
  const int width=juce::roundToInt(1280.f*scale),height=juce::roundToInt(868.f*scale);
  need(width>=640&&height>=434,"native keyboard fixture has supported usable desktop");
  const auto placement=safeArea.withSizeKeepingCentre(width,height);
+#if JUCE_MAC
+ macnativekeyboard::prepareApplication();
+#endif
  editor->setVisible(false);editor->setBounds(placement);
  editor->addToDesktop(0);editor->setBounds(placement);editor->setAlwaysOnTop(true);editor->setVisible(true);editor->toFront(true);
+#if JUCE_MAC
+ macnativekeyboard::showWindow(*editor);
+#endif
  // Native window ordering can be asynchronous. Wait for the actual hit
  // test, not a fixed sleep, with a strict bounded failure on timeout.
  const auto key=keys->getRectangleForKey(60);const juce::Point<float> keyPosition{key.getCentreX(),float(keys->getHeight()-8)};
  const auto keyEvent=[&](bool pressed){return juce::MouseEvent{juce::Desktop::getInstance().getMainMouseSource(),keyPosition,pressed?juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier):juce::ModifierKeys(),1,0,0,0,0,keys,keys,juce::Time::getCurrentTime(),keyPosition,juce::Time::getCurrentTime(),1,false};};
  const auto until=juce::Time::getMillisecondCounterHiRes()+1000.0;
  while(keys->getNoteAndVelocityAtPosition(keyPosition).note!=60&&juce::Time::getMillisecondCounterHiRes()<until){
-     juce::Thread::sleep(10);juce::Timer::callPendingTimersSynchronously();
+#if JUCE_MAC
+     macnativekeyboard::pump();
+#else
+     juce::Thread::sleep(10);
+#endif
+     juce::Timer::callPendingTimersSynchronously();
  }
+#if JUCE_MAC
+ macnativekeyboard::describeHit(*editor,editor->getLocalPoint(keys,keyPosition).roundToInt());
+#endif
  const auto screenKey=keys->localPointToGlobal(keyPosition.toInt());
  auto* hit=editor->getComponentAt(editor->getLocalPoint(keys,keyPosition));
  std::cout<<"Keyboard native window "<<editor->getScreenBounds().toString()<<" usable "<<safeArea.toString()<<" key rect "<<key.toString()<<" key "<<keyPosition.toString()<<" screen "<<screenKey.toString()<<" contains "<<keys->contains(keyPosition)<<" reallyContains "<<keys->reallyContains(keyPosition,false)<<" component "<<(hit?hit->getName():juce::String("none"))<<" note "<<keys->getNoteAndVelocityAtPosition(keyPosition).note<<std::endl;
