@@ -1,4 +1,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
+#ifndef INFINITY_EMBEDDED_SUITE
+#include "../StableNeutralRange.h"
+#endif
 #include "Chorus.h"
 #include "Hardware.h"
 using namespace juce;
@@ -38,7 +41,9 @@ struct State{
 static const char* ids[]={"rate","depth","delay","tone","width","mix","level","cut"};
 static StringArray modes{"Classic","Tri","Silk","Lush","Infinity"},beats{"Free","4 bars","2 bars","1 bar","1/2","1/4","1/8","1/16"};
 static void addLayout(State::ParameterLayout& l,const String& ns={}){
- for(auto id:{"Input","Output"})l.add(std::make_unique<AudioParameterFloat>(ParameterID{ns+id,1},id,-36.f,18.f,0.f));
+ // The old min/max constructor used a 0.01 dB grid. Keep that grid and
+ // host range, but snap its neutral step to exact zero on all CPUs.
+ for(auto id:{"Input","Output"})l.add(std::make_unique<AudioParameterFloat>(ParameterID{ns+id,1},id,::infinity::stableNeutralRange(-36.f,18.f,.01f),0.f));
  l.add(std::make_unique<AudioParameterFloat>(ParameterID{ns+"Wet",1},"Rack mix",0.f,100.f,100.f));
  l.add(std::make_unique<AudioParameterBool>(ParameterID{ns+"Protect",1},"Sample clip protection",false));
  for(int slot=0;slot<Order::capacity;slot++){auto pre=ns+prefix(slot);

@@ -150,6 +150,9 @@ private:
     juce::Slider lfoSpeed;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> lfoBarsBinding,lfoSyncBinding,lfoModeBinding;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> lfoSpeedBinding;
+    // SliderAttachment borrows its Slider. Declare the points first so reverse
+    // member destruction detaches all listeners before destroying the controls.
+    std::array<juce::Slider,17> motionPoints;
     std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,17> lfoPointBindings;
     std::array<std::unique_ptr<ModulationBadge>,28> modulationBadges;
     void bindLfoControls();
@@ -159,7 +162,6 @@ private:
     std::pair<juce::RangedAudioParameter*,juce::RangedAudioParameter*> routeForTarget(int target,bool select);
     std::array<juce::Point<float>,3> envelopeNodes() const;
     float envelopeDuration() const;
-    std::array<juce::Slider,17> motionPoints;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> motionDepthAttachment;
     juce::ComboBox delaySync, delayMode, reverbSpace, sampleLoop, sampleReverse, filterMode, voiceMode;
     std::array<ModSlider,2> sampleTrim;

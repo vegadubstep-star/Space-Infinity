@@ -7,15 +7,20 @@ out.mkdir(parents=True,exist_ok=True)
 env=os.environ.copy()
 data=json.loads(subprocess.check_output(['ctest','--test-dir',str(build),'-C','Release','--show-only=json-v1'],text=True))
 tests={x['name']:x for x in data['tests']}
-selected=['SpaceInfinitySignatureHost','SpaceInfinityPremiumDryHost','SpaceInfinitySpaceStack','SpaceInfinityStudioWorkflow','SpaceInfinitySamplerHybrid','SpaceInfinityCreativeWorkflow','SpaceInfinityUsability','SpaceInfinityPresetFxRack','SpaceInfinitySoundCharacter','SpaceInfinityStudioSmoke','SpaceInfinitySamplePan']
-assert all(n in tests for n in selected)
+initial=['SpaceInfinitySignatureHost','SpaceInfinityPremiumDryHost','SpaceInfinitySpaceStack','SpaceInfinityStudioWorkflow','SpaceInfinitySamplerHybrid','SpaceInfinityCreativeWorkflow','SpaceInfinityUsability','SpaceInfinityPresetFxRack','SpaceInfinitySoundCharacter','SpaceInfinityStudioSmoke','SpaceInfinitySamplePan']
+assert all(n in tests for n in initial)
+# One native executable exercises all 26 previously failing CTests without
+# compiling the other tools or the universal package on the diagnostic runner.
+selected=[name for name, test in tests.items() if test.get('command') and pathlib.Path(test['command'][0]).name == 'SpaceInfinitySmoke']
+assert len(selected)>=26 and set(initial).issubset(selected), selected
 # Test under CTest exactly as in the production workflow, sequentially for clean logs.
 pattern='^('+'|'.join(selected)+')$'
 with (out/'ctest-diagnostic.txt').open('w') as f:
     p=subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure','--parallel','1','-R',pattern,'--output-junit',str(out/'ctest-diagnostic.xml')],stdout=f,stderr=subprocess.STDOUT,text=True)
 print((out/'ctest-diagnostic.txt').read_text(errors='replace'),flush=True)
 # Debug the major crash families individually; isolate processes with the original commands.
-for name in ['SpaceInfinityUsability','SpaceInfinityPresetFxRack','SpaceInfinitySoundCharacter','SpaceInfinityStudioSmoke','SpaceInfinitySamplePan']:
+failed=re.findall(r'^\s*\d+\s+-\s+(SpaceInfinity\w+)\s+\(', (out/'ctest-diagnostic.txt').read_text(errors='replace'), re.MULTILINE)
+for name in failed[:8] if failed else (initial[-5:] if p.returncode else []):
     cmd=tests[name]['command']
     args=['xcrun','lldb','--batch','-o','settings set target.disable-aslr false','-o','run','-k','thread backtrace all','-k','image list -o -f','--',*cmd]
     dst=out/(name+'-lldb.txt')

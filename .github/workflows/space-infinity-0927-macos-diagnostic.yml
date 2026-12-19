@@ -26,7 +26,7 @@ jobs:
           xcodebuild -version
           cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-gline-tables-only -fno-omit-frame-pointer" -DCMAKE_OBJCXX_FLAGS="-gline-tables-only -fno-omit-frame-pointer"
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 3
-      - name: Reproduce native failures, retain actual CTest failure and collect debugger traces
+      - name: Validate native smoke regressions and collect traces for any remaining failures
         shell: bash
         run: |
           set -uo pipefail

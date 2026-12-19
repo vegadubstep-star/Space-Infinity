@@ -4,6 +4,7 @@
 #include "UnisonSmoothFast.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
+#include "StableNeutralRange.h"
 #include "SampleRead.h"
 #include "CustomTableQuality.h"
 #include "PhysicalWaveBank.h"
@@ -76,7 +77,13 @@ inline bool advanceSawPair(double* phases,const double* rates,const double* spre
 using APVTS=juce::AudioProcessorValueTreeState;
 APVTS::ParameterLayout makeLayout(){
     APVTS::ParameterLayout p;
-    auto f=[&](const char* id,const char* label,float low,float high,float def){p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{id,1},label,juce::NormalisableRange<float>(low,high),def));};
+    auto f=[&](const char* id,const char* label,float low,float high,float def){
+        // Asymmetric bipolar zero defaults must round-trip exactly regardless
+        // of native floating-point contraction (IDs and host ranges unchanged).
+        auto range=(def==0.0f&&low<0.0f&&high>0.0f&&low!=-high)
+                    ?infinity::stableNeutralRange(low,high):juce::NormalisableRange<float>(low,high);
+        p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{id,1},label,range,def));
+    };
     f("cutoff","Filter Cutoff",80,16000,8000);f("res","Resonance",0,0.95f,0.12f);
     f("attack","Attack",0.0f,1.0f,0.01f);f("release","Release",0.0f,1.0f,0.5f);
     f("ampDecay","Amp Decay",0.005f,8.0f,0.35f);
