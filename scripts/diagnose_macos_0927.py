@@ -18,9 +18,19 @@ pattern='^('+'|'.join(selected)+')$'
 with (out/'ctest-diagnostic.txt').open('w') as f:
     p=subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure','--parallel','1','-R',pattern,'--output-junit',str(out/'ctest-diagnostic.xml')],stdout=f,stderr=subprocess.STDOUT,text=True)
 print((out/'ctest-diagnostic.txt').read_text(errors='replace'),flush=True)
+# Both formerly failing assertions must also pass three consecutive native
+# executions. Preserve failure status even when a later debugger run passes.
+repeat_result=None
+if p.returncode==0:
+    with (out/'ctest-repeat.txt').open('w') as f:
+        repeat_result=subprocess.run(['ctest','--test-dir',str(build),'-C','Release','--output-on-failure','--parallel','1','-R','^(SpaceInfinitySoundCharacter|SpaceInfinityPitchTravel)$','--repeat','until-fail:3','--output-junit',str(out/'ctest-repeat.xml')],stdout=f,stderr=subprocess.STDOUT,text=True)
+    print((out/'ctest-repeat.txt').read_text(errors='replace'),flush=True)
 # Debug the major crash families individually; isolate processes with the original commands.
 failed=re.findall(r'^\s*\d+\s+-\s+(SpaceInfinity\w+)\s+\(', (out/'ctest-diagnostic.txt').read_text(errors='replace'), re.MULTILINE)
-for name in failed[:8] if failed else (initial[-5:] if p.returncode else []):
+if repeat_result is not None and repeat_result.returncode:
+    failed+=re.findall(r'^\s*\d+\s+-\s+(SpaceInfinity\w+)\s+\(', (out/'ctest-repeat.txt').read_text(errors='replace'), re.MULTILINE)
+code=p.returncode or (repeat_result.returncode if repeat_result is not None else 0)
+for name in failed[:8] if failed else (initial[-5:] if code else []):
     cmd=tests[name]['command']
     args=['xcrun','lldb','--batch','-o','settings set target.disable-aslr false','-o','run','-k','thread backtrace all','-k','image list -o -f','--',*cmd]
     dst=out/(name+'-lldb.txt')
@@ -40,6 +50,6 @@ if crashes.is_dir():
         if f.is_file() and ('infinity' in f.name.lower() or 'smoke' in f.name.lower()) and f.suffix in ('.ips','.crash'):
             shutil.copyfile(f,out/f.name)
             print('Preserved native crash report:',f.name)
-if p.returncode:
-    print('Original CTest gate failed (diagnostic only).',flush=True)
-sys.exit(p.returncode)
+if code:
+    print('Original or repeated CTest gate failed (diagnostic only).',flush=True)
+sys.exit(code)
