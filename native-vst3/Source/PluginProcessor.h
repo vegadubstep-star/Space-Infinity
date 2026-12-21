@@ -352,6 +352,7 @@ private:
         VoiceCalibration calibration;
         double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,weightPhase=0,lifePhase=0,noteSeconds=0;
         double cachedPitchExponent=1.e99,cachedPitchRatio=1;
+        std::array<double,2> cachedLodRate{-1.,-1.},cachedBaseLod{};
         float cachedTimingExponent=std::numeric_limits<float>::infinity(),cachedTimingRatio=1;
         std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};
         float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
@@ -359,7 +360,8 @@ private:
         double samplePosition = 0, sampleStep = 0;
         double glideStart=0,glideProgress=1;
         int sampleStart = 0, sampleEnd = 0;
-        bool sampleLoop = false,sampleFinished=false;
+        bool sampleLoop = false,sampleFinished=false,sampleLockMiss=false;
+        int sampleLockFade=0;float sampleLockL=0,sampleLockR=0;
         int mappedLoopEnd=0;float mappedGain=1,mappedPan=0;
         float stereoSide=0.0f, noiseMemory=0.0f, airNoiseMemory=0.0f;
         std::array<float,4> pinkNoiseState{};
@@ -391,6 +393,7 @@ private:
     std::array<juce::SmoothedValue<float>,10> liveGains;
     std::array<juce::SmoothedValue<float>,2> tableScanSmoothing;bool tableScanPrimed=false;
     std::array<infinity::UnisonRateRamp,2> unisonRateRamps;
+    std::array<infinity::UnisonTargetCache,2> unisonTargetCaches;
     juce::SmoothedValue<float> globalDetuneSmoothing;
     bool detunePrimed=false;
     std::array<juce::SmoothedValue<float>,10> analogueDetails;

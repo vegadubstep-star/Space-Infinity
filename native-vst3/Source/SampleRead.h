@@ -14,6 +14,15 @@ inline float cubic(const float* data,int start,int end,double position,bool peri
     const float a=at(index-1),b=at(index),c=at(index+1),d=at(index+2);
     return b+.5f*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
 }
+// End-of-one-shot fade measured in output samples, independent of sample
+// pitch or host block boundaries. Smoothstep avoids a slope step at either
+// end. It affects only the final 1.5 ms of a non-looping sample, not the synth layer.
+inline float endFade(double position,int start,int end,double step,double samples) noexcept {
+    const double distance=step<0?position-start:end-position;
+    if(std::abs(step)<1.e-15||samples<=0)return 1.f;
+    const double t=std::clamp(distance/(std::abs(step)*samples),0.0,1.0);
+    return float(t*t*(3.0-2.0*t));
+}
 // A seam which already continues its local slope should not be shortened by
 // overlap. In particular this preserves the pitch of smooth periodic bass WAVs.
 inline bool smoothSeam(const float* data,int start,int end) noexcept {

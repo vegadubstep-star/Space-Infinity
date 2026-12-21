@@ -136,6 +136,21 @@ private:
     int topology = -1, remaining = 0;
 };
 
+// Exact block-level target memoization. A detune move invalidates only the
+// affected oscillator. Rebuilding the curve on each small modulation chunk
+// otherwise repeats exp2/expm1 work even on a sustained unchanged chord.
+struct UnisonTargetCache {
+    using Key = std::array<double,9>;
+    using Rates = UnisonRateRamp::Rates;
+    Key key{};
+    Rates rates{};
+    bool valid=false;
+    template<class Generate>
+    const Rates& get(const Key& next,Generate&& generate) {
+        if(!valid||key!=next){rates={};generate(rates);key=next;valid=true;}
+        return rates;
+    }
+};
 struct UnisonTopologyFade {
     void apply(int next, float beforeMid, float beforeSide, float& mid, float& side,
                int length, float inverseLength) {

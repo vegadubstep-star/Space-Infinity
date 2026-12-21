@@ -1,0 +1,74 @@
+name: Space Infinity 0.9.28 real-time investigation
+on:
+  push:
+    branches: [codex/realtime-0928]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: infinity-realtime-0928-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 220
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare unchanged 0.9.27 factory bank
+        run: |
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          mkdir -p release/realtime/{before,after} release/audit
+          python -m pip install numpy
+      - name: Configure native Release build
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON
+          else
+            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
+          fi
+      - name: Build baseline 0.9.27 with identical benchmark harness
+        run: |
+          git checkout ebf805e2f38e2148f35be90212158c2ee6ec4cd8 -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/ManualUnison.h native-vst3/Source/SampleRead.h
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+      - name: Measure baseline callbacks and render listening files
+        run: |
+          python scripts/run_realtime_0928.py before
+      - name: Build candidate native plugin and all existing tests
+        run: |
+          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/ManualUnison.h native-vst3/Source/SampleRead.h
+          cmake --build native-vst3/build --config Release --parallel 2
+      - name: Measure candidate on same runner
+        run: python scripts/run_realtime_0928.py after
+      - name: Report measured comparison
+        run: python scripts/compare_realtime_0928.py release/realtime
+      - name: Full native regression suite
+        run: |
+          set -o pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+      - name: Audit all 119 factory states with native audio
+        if: always()
+        run: |
+          set -o pipefail
+          cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
+          cp native-vst3/build/PremiumFactoryAudit/*.json release/audit/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-0928-evidence-${{ matrix.os }}
+          path: |
+            release/realtime/
+            release/audit/
+          if-no-files-found: warn
+          retention-days: 7
