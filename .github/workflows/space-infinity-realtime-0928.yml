@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 real-time investigation
+name: Space Infinity 0.9.28 real-time investigation (expanded)
 on:
   push:
     branches: [codex/realtime-0928]
@@ -41,6 +41,7 @@ jobs:
       - name: Build baseline 0.9.27 with identical benchmark harness
         run: |
           git checkout ebf805e2f38e2148f35be90212158c2ee6ec4cd8 -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/ManualUnison.h native-vst3/Source/SampleRead.h
+          python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
       - name: Measure baseline callbacks and render listening files
         run: |
@@ -48,6 +49,7 @@ jobs:
       - name: Build candidate native plugin and all existing tests
         run: |
           git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/ManualUnison.h native-vst3/Source/SampleRead.h
+          python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --parallel 2
       - name: Measure candidate on same runner
         run: python scripts/run_realtime_0928.py after
@@ -72,3 +74,4 @@ jobs:
             release/audit/
           if-no-files-found: warn
           retention-days: 7
+

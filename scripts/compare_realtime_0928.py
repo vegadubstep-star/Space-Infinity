@@ -14,10 +14,16 @@ comparisons=[]
 for a,b in zip(base,new):
     assert all(a[k]==b[k] for k in keys), (a,b)
     comparisons.append({**{k:a[k] for k in keys},
+        'before_mean_ms':float(a['mean_ms']),'after_mean_ms':float(b['mean_ms']),
+        'before_p95_ms':float(a['p95_ms']),'after_p95_ms':float(b['p95_ms']),
         'before_p99_ms':float(a['p99_ms']),'after_p99_ms':float(b['p99_ms']),
+        'before_p999_ms':float(a['p999_ms']),'after_p999_ms':float(b['p999_ms']),
         'before_max_ms':float(a['max_ms']),'after_max_ms':float(b['max_ms']),
         'deadline_ms':float(b['deadline_ms']),'before_misses':int(a['misses']),
         'after_misses':int(b['misses']),'after_callbacks':int(b['callbacks']),
+        'before_peak_active':int(a['peak_active']),'after_peak_active':int(b['peak_active']),
+        'before_peak_released':int(a['peak_released']),'after_peak_released':int(b['peak_released']),
+        'before_final_active':int(a['final_active']),'after_final_active':int(b['final_active']),
         'before_rms':float(a['rms']),'after_rms':float(b['rms']),
         'before_correlation':float(a['correlation']),'after_correlation':float(b['correlation']),
         'before_max_step':float(a['max_step']),'after_max_step':float(b['max_step'])})
@@ -43,9 +49,40 @@ for p in sorted((root/'before').glob('*.wav')):
         level_matched_error=float(rms(x-matched)), spectral_band_delta_db=list(np.array(band(matched))-np.array(band(x))),
         before_stereo_corr=float(np.corrcoef(x.T)[0,1]),after_stereo_corr=float(np.corrcoef(y.T)[0,1])))
 assert audio
+def tone_metrics(rate,data,note):
+    data=data[-rate:]
+    mono=data.mean(axis=1)
+    rms=float(np.sqrt(np.mean(data*data)))
+    assert rms>1e-6, "Silent isolated tone"
+    spec=np.abs(np.fft.rfft(mono*np.hanning(len(mono))))**2
+    hz=np.fft.rfftfreq(len(mono),1/rate)
+    expected=440*2**((note-69)/12)
+    region=np.flatnonzero((hz>=expected*.97)&(hz<=expected*1.03))
+    fund=float(hz[region[np.argmax(spec[region])]])
+    harmonics=np.zeros(len(hz),dtype=bool)
+    for h in range(1,int((rate/2)/expected)+1):
+        harmonics|=np.abs(hz-expected*h)<=max(3,expected*h*.002)
+    positive=hz>=20
+    total=float(np.sum(spec[positive]))
+    def db(frac):return float(10*np.log10(max(1e-30,frac)))
+    def band(lo,hi):return db(float(np.sum(spec[(hz>=lo)&(hz<hi)]))/max(1e-30,total))
+    return dict(rms=rms, peak=float(np.max(np.abs(data))),fundamental_hz=fund,
+        centroid_hz=float(np.sum(hz[positive]*spec[positive])/max(1e-30,total)),
+        off_harmonic_db=db(float(np.sum(spec[positive&~harmonics]))/max(1e-30,total)),
+        body_db=band(120,500),presence_db=band(2000,8000),air_db=band(8000,min(rate/2,20000)))
+tone=[]
+tone_files=sorted((root/'before'/'tone').glob('*.wav'))
+assert len(tone_files)==108,len(tone_files)
+for p in tone_files:
+    _,rate,note,shape,mode=p.stem.split('-')
+    rate0,x=read_wav(p);rate1,y=read_wav(root/'after'/'tone'/p.name)
+    assert rate0==rate1==int(rate) and x.shape==y.shape
+    a,b=tone_metrics(rate0,x,int(note)),tone_metrics(rate1,y,int(note))
+    tone.append(dict(file=p.name,mode=int(mode),shape=int(shape),note=int(note),before=a,after=b))
 report=dict(cases=len(comparisons),before_deadline_misses=sum(r['before_misses'] for r in comparisons),
  after_deadline_misses=sum(r['after_misses'] for r in comparisons),
- after_failed_cases=sum(r['after_misses']>0 for r in comparisons),rows=comparisons,audio=audio,
+ after_failed_cases=sum(r['after_misses']>0 for r in comparisons),rows=comparisons,audio=audio,tone=tone,
  note="Same CI runner sequential measurement; scheduler noise and machine differences remain. WAV level matching is RMS-only; subjective listening and FL Studio callback checks must be performed by a human. No claim of commercial readiness.")
 (root/'comparison.json').write_text(json.dumps(report,indent=2))
-print(json.dumps({k:v for k,v in report.items() if k not in ('rows','audio')},indent=2))
+print(json.dumps({k:v for k,v in report.items() if k not in ('rows','audio','tone')},indent=2))
+

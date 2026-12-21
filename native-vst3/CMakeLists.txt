@@ -77,6 +77,12 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     target_sources(SpaceInfinitySoundAudit PRIVATE Tests/SoundQualityAudit.cpp)
     target_compile_definitions(SpaceInfinitySoundAudit PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(SpaceInfinitySoundAudit PRIVATE SpaceInfinity SpaceInfinitySamples juce::juce_audio_utils juce::juce_dsp)
+    add_executable(SpaceInfinityFrameReadCore Tests/FrameReadCore.cpp)
+    add_test(NAME SpaceInfinityFrameReadCore COMMAND SpaceInfinityFrameReadCore)
+    if(APPLE)
+        add_executable(SpaceInfinityNeonParityCore Tests/NeonParityCore.cpp)
+        add_test(NAME SpaceInfinityNeonParityCore COMMAND SpaceInfinityNeonParityCore)
+    endif()
     add_executable(SpaceInfinityFourXVoiceCore Tests/FourXVoiceCore.cpp)
     add_test(NAME SpaceInfinityFourXVoiceCore COMMAND SpaceInfinityFourXVoiceCore)
     add_executable(SpaceInfinitySoundRefinementCore Tests/SoundRefinementCore.cpp)
@@ -179,8 +185,12 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     add_test(NAME SpaceInfinityAnalogueProbe COMMAND SpaceInfinityAnalogueProbe)
     # These two capture real desktop windows. Keep other windows from obscuring
     # the native DPI/logo checks while independent DSP/state checks run in pairs.
-    set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI PROPERTIES RUN_SERIAL TRUE)
+    # InstalledBank writes a synthetic sidecar in the shared Smoke executable
+    # resource directory; SamplerHybrid and other tests expect it absent.
+    # Serialize the writer against all other tests instead of weakening the checks.
+    set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI SpaceInfinityInstalledBank PROPERTIES RUN_SERIAL TRUE)
 endif()
+
 
 
 

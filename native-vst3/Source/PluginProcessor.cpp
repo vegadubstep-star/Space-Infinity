@@ -2,6 +2,8 @@
 #include "ActiveVoiceWork.h"
 #include "UnisonPulseFast.h"
 #include "UnisonSmoothFast.h"
+#include "UnisonNeonFast.h"
+#include "BuiltinFrameRead.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
 #include "StableNeutralRange.h"
@@ -419,16 +421,14 @@ float SpaceInfinityProcessor::warpedSample(double position,int shape,int mode,fl
     const double mapped=phase<split?0.5*phase/split:0.5+0.5*(phase-split)/(1.0-split);
     return oscillatorSample(mapped,shape);
 }
-float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited,bool forceTable,float lodHint){
-    wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
-    if(bandlimited&&wave>=4&&wave<=9){static const auto physical=infinity::PhysicalWaveBank::build();return physical->sample(phase,wave,position,phaseIncrement,lodHint);}
-    if(position==0&&wave<30&&!(bandlimited&&(wave>=3||forceTable)))return oscillatorSample(phase,wave);
+namespace {
+const std::vector<float>& builtinTableBank(){
     static const auto bank=[]{
         std::vector<float> data(size_t(51*17*512));
         for(int w=0;w<52;++w){if(w==30)continue;const int family=w>30?w-1:w;
             for(int frame=0;frame<17;++frame){float peak=0,mean=0;const float morph=float(frame)/16;auto* table=data.data()+(family*17+frame)*512;
                 for(int i=0;i<512;++i){const double x=double(i)/512;float sample=0;
-                    if(w<30){const double warped=x+.12*morph*std::sin(x*juce::MathConstants<double>::twoPi);sample=(1-morph*.45f)*oscillatorSample(warped,w)+morph*.45f*oscillatorSample(x*2+(w%3)*.07, (w+1)%30);}
+                    if(w<30){const double warped=x+.12*morph*std::sin(x*juce::MathConstants<double>::twoPi);sample=(1-morph*.45f)*SpaceInfinityProcessor::oscillatorSample(warped,w)+morph*.45f*SpaceInfinityProcessor::oscillatorSample(x*2+(w%3)*.07, (w+1)%30);}
                     else if(w>=37){const int type=w-37;
                         for(int h=1;h<=64;++h){const float k=float(h);float amplitude=0,shift=0;
                             switch(type){
@@ -461,6 +461,29 @@ float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float 
             }
         }return data;
     }();
+    return bank;
+}
+const std::vector<float>& builtinMipBank(){
+    const auto& bank=builtinTableBank();
+        static const auto mips=[&]{
+            std::vector<float> data(size_t(51*17*9*512));juce::dsp::FFT fft(9);
+            for(int shape=0;shape<51;++shape)for(int frame=0;frame<17;++frame){
+                std::array<float,1024> spectrum{};const auto* original=bank.data()+(shape*17+frame)*512;
+                std::copy(original,original+512,spectrum.begin());fft.performRealOnlyForwardTransform(spectrum.data());
+                for(int level=0;level<9;++level){auto filtered=spectrum;const int harmonics=256>>level;
+                    for(int bin=harmonics+1;bin<=256;++bin){filtered[size_t(bin*2)]=0;filtered[size_t(bin*2+1)]=0;}
+                    fft.performRealOnlyInverseTransform(filtered.data());auto* target=data.data()+((shape*17+frame)*9+level)*512;std::copy(filtered.begin(),filtered.begin()+512,target);
+                }
+            }return data;
+        }();
+    return mips;
+}
+}
+float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited,bool forceTable,float lodHint){
+    wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
+    if(bandlimited&&wave>=4&&wave<=9){static const auto physical=infinity::PhysicalWaveBank::build();return physical->sample(phase,wave,position,phaseIncrement,lodHint);}
+    if(position==0&&wave<30&&!(bandlimited&&(wave>=3||forceTable)))return oscillatorSample(phase,wave);
+    const auto& bank=builtinTableBank();
     const int family=wave>30?wave-1:wave;
     const float framePosition=position*16;
     const int firstFrame=juce::jmin(15,int(framePosition));
@@ -473,17 +496,7 @@ float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float 
         if(std::abs(phaseIncrement)>=.5)return 0;
         // Existing Clean VCO quality also bandlimits scanned and harmonic-rich families.
         // Raw/legacy reads remain exact when quality is disabled.
-        static const auto mips=[&]{
-            std::vector<float> data(size_t(51*17*9*512));juce::dsp::FFT fft(9);
-            for(int shape=0;shape<51;++shape)for(int frame=0;frame<17;++frame){
-                std::array<float,1024> spectrum{};const auto* original=bank.data()+(shape*17+frame)*512;
-                std::copy(original,original+512,spectrum.begin());fft.performRealOnlyForwardTransform(spectrum.data());
-                for(int level=0;level<9;++level){auto filtered=spectrum;const int harmonics=256>>level;
-                    for(int bin=harmonics+1;bin<=256;++bin){filtered[size_t(bin*2)]=0;filtered[size_t(bin*2+1)]=0;}
-                    fft.performRealOnlyInverseTransform(filtered.data());auto* target=data.data()+((shape*17+frame)*9+level)*512;std::copy(filtered.begin(),filtered.begin()+512,target);
-                }
-            }return data;
-        }();
+        const auto& mips=builtinMipBank();
         const float lod=juce::jlimit(0.0f,8.0f,lodHint>=0?lodHint:float(std::log2(juce::jmax(1.0,std::abs(phaseIncrement)*1024))));
         const int low=int(lod);
         const float lodMix=lod-low;
@@ -1125,7 +1138,19 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const int unison1=int(param("osc1Unison")),unison2=int(param("osc2Unison"));
     const float oscGainA=juce::Decibels::decibelsToGain(param("osc1Gain")),oscGainB=juce::Decibels::decibelsToGain(param("osc2Gain"));
     const bool sharedUnison=sharedUnisonReads.load(std::memory_order_relaxed);
-    const bool manualUnison=param("manualUnison")>.5f;std::array<infinity::UnisonSettings,2> unisonSettings;for(int i=0;i<2;++i){const auto prefix="osc"+juce::String(i+1);auto& u=unisonSettings[size_t(i)];u.mode=int(param((prefix+"UnisonMode").toRawUTF8()));u.stack=int(param((prefix+"Stack").toRawUTF8()));u.amount=param((prefix+"Detune").toRawUTF8());u.range=param((prefix+"Range").toRawUTF8());u.blend=param((prefix+"Blend").toRawUTF8());}
+    const bool manualUnison=param("manualUnison")>.5f;
+    std::array<infinity::UnisonSettings,2> unisonSettings;
+    // Parameter names are static; constructing juce::Strings in renderBlock
+    // would allocate/copy String storage on the real-time thread.
+    static constexpr const char* unisonIds[2][5]{
+        {"osc1UnisonMode","osc1Stack","osc1Detune","osc1Range","osc1Blend"},
+        {"osc2UnisonMode","osc2Stack","osc2Detune","osc2Range","osc2Blend"}
+    };
+    for(size_t i=0;i<2;++i){
+        const auto& ids=unisonIds[i];auto& u=unisonSettings[i];
+        u.mode=int(param(ids[0]));u.stack=int(param(ids[1]));
+        u.amount=param(ids[2]);u.range=param(ids[3]);u.blend=param(ids[4]);
+    }
     const float wtSpread[]{param("osc1WTSpread"),param("osc2WTSpread")},warpSpread[]{param("osc1WarpSpread"),param("osc2WarpSpread")};
     const bool modernUnison=param("modernUnison")>.5f;
     const bool voiced=circuitVoicing.load(std::memory_order_relaxed);
@@ -1826,12 +1851,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     };
                     renderTap(0,phase);
                     size_t tap=1;
-#if defined(__SSE2__) || defined(_M_X64)
+#if defined(__SSE2__) || defined(_M_X64) || defined(__aarch64__) || defined(_M_ARM64)
                     for(;tap+1<size_t(geometry.total);tap+=2){
                         auto* positions=extras.data()+tap-1;
                         double increments[2];
                         float saws[2];
-                        if(advanceSawPair(positions,rates.data()+tap,geometry.spread.data()+tap,
+                        #if defined(__aarch64__) || defined(_M_ARM64)
+                        if(infinity::neon::saw(
+#else
+                        if(advanceSawPair(
+#endif
+                            positions,rates.data()+tap,geometry.spread.data()+tap,
                                           rate,detuneOffset,edgeAmount,increments,saws)){
                             mixTap(tap,increments[0],saws[0]);
                             mixTap(tap+1,increments[1],saws[1]);
@@ -1865,11 +1895,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     };
                     renderTap(0,phase);
                     size_t tap=1;
-#if defined(__SSE2__) || defined(_M_X64)
+#if defined(__SSE2__) || defined(_M_X64) || defined(__aarch64__) || defined(_M_ARM64)
                     for(;tap+1<size_t(geometry.total);tap+=2){
                         auto* positions=extras.data()+tap-1;
                         double increments[2];float pulses[2];
-                        if(infinity::advancePulsePair(positions,rates.data()+tap,geometry.spread.data()+tap,
+                        #if defined(__aarch64__) || defined(_M_ARM64)
+                        if(infinity::neon::pulse(
+#else
+                        if(infinity::advancePulsePair(
+#endif
+                            positions,rates.data()+tap,geometry.spread.data()+tap,
                                                       rate,detuneOffset,edgeAmount,increments,pulses)){
                             mixTap(tap,increments[0],pulses[0]);mixTap(tap+1,increments[1],pulses[1]);
                         }else{renderTap(tap,positions[0]);renderTap(tap+1,positions[1]);}
@@ -1897,11 +1932,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     };
                     renderTap(0,phase);
                     size_t tap=1;
-#if defined(__SSE2__) || defined(_M_X64)
+#if defined(__SSE2__) || defined(_M_X64) || defined(__aarch64__) || defined(_M_ARM64)
                     for(;tap+1<size_t(geometry.total);tap+=2){
                         auto* positions=extras.data()+tap-1;
                         double increments[2];float waveSamples[2];
-                        if(infinity::advanceSmoothPair(positions,rates.data()+tap,geometry.spread.data()+tap,
+                        #if defined(__aarch64__) || defined(_M_ARM64)
+                        if(infinity::neon::smooth(
+#else
+                        if(infinity::advanceSmoothPair(
+#endif
+                            positions,rates.data()+tap,geometry.spread.data()+tap,
                                                       rate,detuneOffset,shape,increments,waveSamples)){
                             mixTap(tap,increments[0],waveSamples[0]);mixTap(tap+1,increments[1],waveSamples[1]);
                         }else{renderTap(tap,positions[0]);renderTap(tap+1,positions[1]);}
@@ -1927,6 +1967,31 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         const float weighted=frame.sampleWrapped(position,lod)*level;
                         raw+=weighted;
                         if(width>0)rawSide+=weighted*width*geometry.stereoSpread[tap];
+                    };
+                    renderTap(0,phase);
+                    for(size_t tap=1;tap<size_t(geometry.total);++tap)
+                        renderTap(tap,extras[tap-1]);
+                    rememberWarp();
+                    return;
+                }
+                // Ordinary bandlimited built-in tables share the same two
+                // immutable frame bases across an unwarped unison stack.
+                if(reuseLod&&count>1&&rate!=0.0&&std::isfinite(rate)&&std::isfinite(scan)
+                    &&(shape==3||(shape>=10&&shape<30)||shape>=31)
+                    &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
+                    const auto frame=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),
+                        shape>30?shape-1:shape,scan);
+                    const auto& logarithms=unisonRateRamps[size_t(oscillator)].logarithms;
+                    const auto renderTap=[&](size_t tap,double& position){
+                        const double increment=rate*rates[tap];
+                        position+=increment;
+                        if(position<0||position>=1)position-=std::floor(position);
+                        const float level=stackLevel*geometry.weights[tap];
+                        if(level==0||std::abs(increment)>=.5)return;
+                        const float lod=juce::jlimit(0.f,8.f,float(baseLod+logarithms[tap]));
+                        const float sample=frame.sampleWrapped(position,lod);
+                        raw+=sample*level;
+                        if(width>0)rawSide+=sample*level*width*geometry.stereoSpread[tap];
                     };
                     renderTap(0,phase);
                     for(size_t tap=1;tap<size_t(geometry.total);++tap)
@@ -2177,7 +2242,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     beginEffect(8,b);
     const bool distort=param("distEnabled")>.5f;
     distortion.beginBlock();
-    if(distort){studio::Distortion::Settings settings;settings.type=int(param("distType"));settings.inputDb=param("distInput");settings.tone=param("distTone");settings.hq=param("distHQ")>.5f;settings.hot=param("distHot")>.5f;settings.drive=param("distDrive");settings.mix=param("distMix");settings.filterPosition=int(param("distFilterPosition"));settings.frequency=param("distFrequency");if(param("distFollowCutoff")>.5f){settings.frequency=juce::jlimit(20.0f,20000.0f,visualCutoff*4);settings.filterPosition=2;settings.filterMorph=0;}settings.q=param("distQ");settings.filterMorph=param("distFollowCutoff")>.5f?0:param("distFilterMorph");for(int i=0;i<9;++i){settings.a[size_t(i)]=param(("distShape0_"+juce::String(i)).toRawUTF8());settings.b[size_t(i)]=param(("distShape1_"+juce::String(i)).toRawUTF8());}distortion.configure(settings);for(int i=0;i<b.getNumSamples();++i){const auto value=distortion.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}
+    if(distort){studio::Distortion::Settings settings;settings.type=int(param("distType"));settings.inputDb=param("distInput");settings.tone=param("distTone");settings.hq=param("distHQ")>.5f;settings.hot=param("distHot")>.5f;settings.drive=param("distDrive");settings.mix=param("distMix");settings.filterPosition=int(param("distFilterPosition"));settings.frequency=param("distFrequency");if(param("distFollowCutoff")>.5f){settings.frequency=juce::jlimit(20.0f,20000.0f,visualCutoff*4);settings.filterPosition=2;settings.filterMorph=0;}settings.q=param("distQ");settings.filterMorph=param("distFollowCutoff")>.5f?0:param("distFilterMorph");static constexpr const char* distortionShapeIds[2][9]{
+        {"distShape0_0","distShape0_1","distShape0_2","distShape0_3","distShape0_4","distShape0_5","distShape0_6","distShape0_7","distShape0_8"},
+        {"distShape1_0","distShape1_1","distShape1_2","distShape1_3","distShape1_4","distShape1_5","distShape1_6","distShape1_7","distShape1_8"}
+    };for(size_t i=0;i<9;++i){settings.a[i]=param(distortionShapeIds[0][i]);settings.b[i]=param(distortionShapeIds[1][i]);}distortion.configure(settings);for(int i=0;i<b.getNumSamples();++i){const auto value=distortion.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}
     distortion.endBlock();finishEffect(8,b,distort);
     break; }
     case 3: {
@@ -2670,3 +2738,4 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new SpaceInfinit
 
 
 void SpaceInfinityProcessor::syncSuiteLatency(){setLatencySamples(int(std::ceil(activeOversampler().getLatencyInSamples()))+outputSafetyLimiter.latencySamples()+(suiteProcessing()?spaceStack->latency():0));}
+
