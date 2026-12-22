@@ -1,0 +1,22 @@
+win 11 dual 16+16 cases
+legacy body_p05_db=-1.036 body_mid_p05_db=-1.067 body_p95_p05_db=0.665 body_side_mid_median_db=-36.789 body_side_mid_p05_db=-39.900 contrast_median_db=-18.536 contrast_p95_p05_db=3.177
+body-side-gentle body_p05_db=+0.000 body_mid_p05_db=-0.006 body_p95_p05_db=-0.000 body_side_mid_median_db=+4.595 body_side_mid_p05_db=+4.680 contrast_median_db=+0.003 contrast_p95_p05_db=-0.003
+body-side-mid body_p05_db=+0.024 body_mid_p05_db=+0.000 body_p95_p05_db=-0.001 body_side_mid_median_db=+6.680 body_side_mid_p05_db=+6.788 contrast_median_db=-0.219 contrast_p95_p05_db=+0.002
+body-side-wide body_p05_db=+0.001 body_mid_p05_db=-0.019 body_p95_p05_db=-0.001 body_side_mid_median_db=+8.811 body_side_mid_p05_db=+8.929 contrast_median_db=+0.000 contrast_p95_p05_db=-0.001
+opposite-B-side body_p05_db=-0.001 body_mid_p05_db=-0.003 body_p95_p05_db=+0.002 body_side_mid_median_db=+5.303 body_side_mid_p05_db=+3.412 contrast_median_db=-0.000 contrast_p95_p05_db=+0.004
+pair-flat-B body_p05_db=-0.007 body_mid_p05_db=-0.008 body_p95_p05_db=+0.010 body_side_mid_median_db=+7.787 body_side_mid_p05_db=+3.685 contrast_median_db=+0.028 contrast_p95_p05_db=-0.018
+pair-alternate-B body_p05_db=+0.010 body_mid_p05_db=-0.024 body_p95_p05_db=-0.015 body_side_mid_median_db=+10.013 body_side_mid_p05_db=+6.376 contrast_median_db=-0.025 contrast_p95_p05_db=-0.001
+MIDI 45 one→two oscillator body_p05_db -4.557→-4.541 body_mid_p05_db -4.577→-4.544 body_p95_p05_db 0.843→0.665 body_side_mid_median_db -29.228→-32.802 body_side_mid_p05_db -32.667→-38.075 contrast_median_db -13.319→-18.355 contrast_p95_p05_db 0.777→2.870
+MIDI 57 one→two oscillator body_p05_db -1.362→-1.036 body_mid_p05_db -1.367→-1.067 body_p95_p05_db 0.775→0.468 body_side_mid_median_db -30.651→-37.026 body_side_mid_p05_db -35.644→-40.749 contrast_median_db -13.620→-18.537 contrast_p95_p05_db 0.898→3.004
+MIDI 69 one→two oscillator body_p05_db -2.998→-1.622 body_mid_p05_db -3.148→-1.622 body_p95_p05_db 3.381→0.953 body_side_mid_median_db -29.824→-40.700 body_side_mid_p05_db -34.781→-44.237 contrast_median_db -9.294→-14.314 contrast_p95_p05_db 3.501→3.262
+mac 11 dual 16+16 cases
+legacy body_p05_db=-1.036 body_mid_p05_db=-1.067 body_p95_p05_db=0.665 body_side_mid_median_db=-36.789 body_side_mid_p05_db=-39.900 contrast_median_db=-18.536 contrast_p95_p05_db=3.177
+body-side-gentle body_p05_db=+0.000 body_mid_p05_db=-0.006 body_p95_p05_db=-0.000 body_side_mid_median_db=+4.595 body_side_mid_p05_db=+4.680 contrast_median_db=+0.003 contrast_p95_p05_db=-0.003
+body-side-mid body_p05_db=+0.024 body_mid_p05_db=+0.000 body_p95_p05_db=-0.001 body_side_mid_median_db=+6.680 body_side_mid_p05_db=+6.788 contrast_median_db=-0.219 contrast_p95_p05_db=+0.002
+body-side-wide body_p05_db=+0.001 body_mid_p05_db=-0.019 body_p95_p05_db=-0.001 body_side_mid_median_db=+8.811 body_side_mid_p05_db=+8.929 contrast_median_db=+0.000 contrast_p95_p05_db=-0.001
+opposite-B-side body_p05_db=-0.001 body_mid_p05_db=-0.003 body_p95_p05_db=+0.002 body_side_mid_median_db=+5.303 body_side_mid_p05_db=+3.412 contrast_median_db=-0.000 contrast_p95_p05_db=+0.004
+pair-flat-B body_p05_db=-0.007 body_mid_p05_db=-0.008 body_p95_p05_db=+0.010 body_side_mid_median_db=+7.787 body_side_mid_p05_db=+3.685 contrast_median_db=+0.028 contrast_p95_p05_db=-0.018
+pair-alternate-B body_p05_db=+0.010 body_mid_p05_db=-0.024 body_p95_p05_db=-0.015 body_side_mid_median_db=+10.013 body_side_mid_p05_db=+6.376 contrast_median_db=-0.025 contrast_p95_p05_db=-0.001
+MIDI 45 one→two oscillator body_p05_db -4.557→-4.541 body_mid_p05_db -4.577→-4.544 body_p95_p05_db 0.843→0.665 body_side_mid_median_db -29.228→-32.802 body_side_mid_p05_db -32.667→-38.075 contrast_median_db -13.319→-18.355 contrast_p95_p05_db 0.777→2.870
+MIDI 57 one→two oscillator body_p05_db -1.362→-1.036 body_mid_p05_db -1.367→-1.067 body_p95_p05_db 0.775→0.468 body_side_mid_median_db -30.651→-37.026 body_side_mid_p05_db -35.644→-40.749 contrast_median_db -13.620→-18.537 contrast_p95_p05_db 0.898→3.004
+MIDI 69 one→two oscillator body_p05_db -2.998→-1.622 body_mid_p05_db -3.148→-1.622 body_p95_p05_db 3.381→0.953 body_side_mid_median_db -29.824→-40.700 body_side_mid_p05_db -34.781→-44.237 contrast_median_db -9.294→-14.314 contrast_p95_p05_db 3.501→3.262
