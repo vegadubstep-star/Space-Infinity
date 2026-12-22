@@ -1,0 +1,33 @@
+targeted {'cases': 287, 'before_deadline_misses': 18103, 'after_deadline_misses': 28672, 'after_failed_cases': 175, 'median_paired_p99_improvement_percent': -72.6540032113354, 'allocation_totals': {'before_new_calls': 0, 'before_new_bytes': 0, 'before_delete_calls': 0, 'after_new_calls': 0, 'after_new_bytes': 0, 'after_delete_calls': 0}}
+ABBA fields ['baseline_sha256', 'candidate_sha256', 'sequence', 'runs', 'summary', 'warning']
+baseline_sha256 95892812dbe681acf19ae03598229d9f62529e221aa2cfa5620d655f5e717fd8
+candidate_sha256 32c001db89dc3b5c3276edf3269eb494eead7bc0aad2bf99605da93656fd5631
+warning 30 compact (including 12 detune conditions) and 2 six-second overlapping chord diagnostic cases; not pooled percentile estimates. Separate binary starts; ABBA helps identify timing drift but hosted scheduling and CPU clocks are uncontrolled. Never replaces full native/real DAW validation.
+ABBA cases 32 median gains {'mean': -15.18774453657008, 'p50': -10.02210292005039, 'p95': -45.43582468335602, 'p99': -61.81078349641794, 'p999': -53.80804887282427, 'max': -53.80804887282427} misses 7759.0 9178.0
+ABBA long overlap 48000 128 13 0 3.117895 4.25573 3.117895 4.25573 25.0 40.0 1.25555 0.5468799999999998
+ABBA long overlap 48000 128 13 37 5.9005399999999995 10.11722 5.9005399999999995 10.11722 140.0 153.0 1.0830799999999998 1.2633600000000005
+ABBA long overlap 96000 128 13 0 3.04433 5.083455000000001 3.314355 5.22569 287.0 290.0 1.43037 0.3014600000000005
+ABBA long overlap 96000 128 13 37 7.577655 9.692315 7.637585 10.27168 376.0 376.0 5.7158299999999995 4.0464400000000005
+ABBA long overlap 48000 128 23 0 4.679205 4.8795850000000005 7.57656 6.546355 882.0 1727.0 7.8712800000000005 1.9461300000000001
+ABBA long overlap 48000 128 23 37 8.924479999999999 9.376645 11.5543 11.92115 4407.0 4415.0 0.5898000000000003 3.0196999999999985
+paced before 1 0 1.97322 3.14033 4.14321 4.34767 44 1555 24 16
+paced before 1 1 1.91035 2.46492 2.54358 3.43808 1 1458 24 16
+paced before 2 0 3.79295 5.06112 5.28433 5.52129 1436 1774 24 16
+paced after 1 0 2.41818 5.76888 7.2045 11.6983 751 1701 24 16
+paced after 1 1 2.39271 4.86929 7.82062 24.3593 477 1699 24 16
+paced after 2 0 4.50915 8.85975 12.409 14.4798 1463 1785 24 16
+note_pipeline rows 8
+mode 1 rows 8 parity Counter({'1': 8}) coverage Counter({'1': 8}) mean,p50,p95,p99,p999,max medians [1.811, 0.811, 4.579, 4.279, 6.461, -3.749] misses 10491 10187 p99 min max -35.142690557030235 28.081677039916443 share 117828264 note_frames 0
+mode case 1 44100 0 0 0 0.978583 0.950541 1.532083 1.434792 5 0 8 8 14 0 1
+mode case 1 44100 37 1 1 7.762916 5.582959 10.761625 8.19125 1147 1193 24 24 12945296 0 1
+mode case 1 48000 0 1 1 3.358584 3.167375 4.020792 4.075875 540 247 24 24 14081074 0 1
+mode case 1 48000 37 1 4 9.4775 8.098583 12.446625 11.566375 1315 1314 24 24 14081074 0 1
+mode case 1 48000 0 2 1 10.84025 9.452167 14.881334 13.218958 535 545 24 24 6334390 0 1
+mode case 1 96000 0 1 4 5.168375 5.952959 6.9155 7.961458 2694 2708 24 24 28175462 0 1
+mode case 1 96000 37 1 0 5.803958 7.843625 8.475459 11.547916 2799 2731 24 24 28175462 0 1
+mode case 1 96000 37 2 1 11.517041 11.335083 16.824666 15.719125 1456 1449 24 24 14035492 0 1
+factory 119 119 119 safety 119 input same 119
+same channel hashes 1122 1122
+audit timing keys ['full_callback_timing', 'mean_callback_realtime_pct', 'max_callback_ms']
+factory nonpasses []
+native tests ['100% tests passed out of 111', 'Total Test time (real) = 177.81 sec']
