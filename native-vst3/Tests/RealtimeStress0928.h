@@ -396,6 +396,19 @@ inline int run(const juce::File& out){
             measure(48000,256,16,8,scenario,wave,.75f,true);
         for(int wave:{-1,-2})for(int scenario:{0,2})
             measure(48000,256,1,1,scenario,wave,0.f,true);
+        // Extend the diagnostic without deleting the full release grid:
+        // missing voice counts, actual 16-note held chords, 44.1 kHz and
+        // 512-sample host buffers, held vs changing detune. No extra WAVs.
+        for(int rate:{44100,48000,96000}){
+            for(int count:{2,7,12})for(int notes:{1,4,8})
+                measure(rate,128,count,notes,0,0,.75f,false);
+            for(int wave:{0,37})for(int block:{64,128,256,512})
+                measure(rate,block,16,16,0,wave,1.f,false);
+        }
+        for(int wave:{0,37})for(int block:{64,128,256,512})for(int scenario:{0,1,2})
+            measure(44100,block,16,8,scenario,wave,.75f,false);
+        for(int rate:{48000,96000})for(int wave:{0,37})for(int scenario:{0,1,2})
+            measure(rate,512,16,8,scenario,wave,.75f,false);
         paced();return 0;
     }
     for(int rate:{44100,48000,96000})for(int block:{64,128,256,512}){

@@ -17,7 +17,9 @@ def metrics(x,rate,note):
     spec=np.abs(np.fft.rfft(mono*np.hanning(len(mono))))**2;hz=np.fft.rfftfreq(len(mono),1/rate)
     positive=hz>=20;total=float(spec[positive].sum());freq=440*2**((note-69)/12)
     def band(lo,hi):return db(float(spec[(hz>=lo)&(hz<hi)].sum())/total)
-    return dict(stereo_rms=lr,stereo_corr=float(np.corrcoef(tone.T)[0,1]),mono_loss_db=20*np.log10(rms(mono)/lr),
+    ss=np.abs(np.fft.rfft((tone[:,0]-tone[:,1])*.5*np.hanning(len(mono))))**2
+    side_mid={f"side_mid_{lo}_{hi}_db":db(float(ss[(hz>=lo)&(hz<hi)].sum())/max(1e-30,float(spec[(hz>=lo)&(hz<hi)].sum()))) for lo,hi in ((120,500),(500,2000),(2000,5000),(5000,10000))}
+    return dict(**side_mid,stereo_rms=lr,stereo_corr=float(np.corrcoef(tone.T)[0,1]),mono_loss_db=20*np.log10(rms(mono)/lr),
                 centroid_hz=float((spec[positive]*hz[positive]).sum()/total),
                 body_db=band(120,500),presence_db=band(2000,8000),fundamental_band_db=band(.94*freq,1.06*freq),
                 crest_db=20*np.log10(float(abs(tone).max())/lr),peak=float(abs(x).max()),
@@ -44,7 +46,7 @@ for p in sorted(root.glob('legacy-*.wav')):
     assert len(parts)==10,parts
     _,note,shape,count,oscillators,notes,blend,width,detune,random=map(int,parts)
     a=metrics(x,rate,note)
-    for variant in ('body-side-gentle','body-side-wide','body-side-mid','opposite-B-side'):
+    for variant in ('body-side-gentle','body-side-wide','body-side-mid','opposite-B-side','pair-flat-B','pair-alternate-B'):
         r,y=read(root/(variant+'-'+key));assert r==rate and x.shape==y.shape
         b=metrics(y,rate,note)
         delta={k:b[k]-a[k] for k in a if a[k] is not None and b[k] is not None}
@@ -53,7 +55,7 @@ for p in sorted(root.glob('legacy-*.wav')):
         rows.append(dict(case=key,variant=variant,rate=rate,note=note,shape=shape,count=count,oscillators=oscillators,notes=notes,blend=blend,width=width,detune=detune,random=random,
                          legacy=a,experiment=b,delta=delta,level_match_gain_db=20*np.log10(gain),
                          harmonic_band_deltas_db=harmonic,worst_harmonic_band_delta_db=min(harmonic) if harmonic else None))
-assert len(rows)==72,len(rows)
-report=dict(cases=rows,warning="Native experimental voicings only; previous fixedphase and weight-only variants had harmonic combs; this run tests existing oscillator tone state gain and opposite-B stereo orientation with exact zero-detune guard. No production selection or subjective listening claim. RMS matched. Both oscillators follow exact same shape.")
+assert len(rows)==36,len(rows)
+report=dict(cases=rows,warning="Native experimental pan geometries only; original weights, pitch, phase, and exact zero-detune guard. Measure frequency-specific side/mid ratio without forcing stereo or EQ. No production selection or subjective listening claim. RMS matched. Both oscillators follow exact same shape.")
 (root/'warm-comparison.json').write_text(json.dumps(report,indent=2,allow_nan=False))
 print(json.dumps(report,indent=2,allow_nan=False))

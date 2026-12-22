@@ -59,19 +59,21 @@ public:
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
-    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,10,variant),std::memory_order_relaxed);}
+    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,12,variant),std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     void useSparseUnisonForTesting(bool enabled){useSparseUnison.store(enabled,std::memory_order_relaxed);sparseOscWork.rendered=0;}
     uint64_t sparseUnisonFramesForTesting() const noexcept{return sparseOscWork.rendered;}
     // Diagnostic only, selected outside the callback. 0: ordinary candidate;
     // 1: prior kernels, 2: candidate kernels with counts.
-    void useCandidate13ForTesting(int mode) noexcept {
-        candidate13Probe.store(mode,std::memory_order_relaxed);
-        candidate13StackFrames=candidate13TapFrames=0;
-    }
+    void useCandidate13ForTesting(int mode);
     std::array<uint64_t,2> candidate13CountsForTesting() const noexcept {
         return {candidate13StackFrames,candidate13TapFrames};
     }
+    std::array<uint64_t,3> candidate13FamilyCountsForTesting() const noexcept{return candidate13FamilyFrames;}
+    // Test-only mode selection (not APVTS/preset data). 0/2 packed scalar
+    // reads, 1 original adjacent table, 3 packed AVX2 gather.
+    void useCandidate14ForTesting(int mode);
+    uint64_t candidate14CountsForTesting() const noexcept{return candidate14PackedFrames;}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
@@ -400,8 +402,12 @@ private:
     std::array<float,4> pinkNoisePoles{};
     // Resident experimental phase cache; never allocated in renderBlock.
     infinity::experiments::SparseOscWork<24> sparseOscWork;
+    std::atomic<int> candidate14Mode{0};
+    const uint64_t* candidate14PackedBank=nullptr;
+    uint64_t candidate14PackedFrames=0;
     std::atomic<int> candidate13Probe{0};
     uint64_t candidate13StackFrames=0,candidate13TapFrames=0;
+    std::array<uint64_t,3> candidate13FamilyFrames{};
     std::atomic<bool> useSparseUnison{true}; // diagnostic candidate only; native parity and timing gates required
     std::array<Voice,24> voices{};
     std::array<infinity::InfinitySampleVoice,24> sampleVoiceState{};

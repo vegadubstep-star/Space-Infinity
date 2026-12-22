@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 hot/cold voice and exact eight-tap / packed-mip diagnostics
+name: Space Infinity 0.9.28 packed 16-tap table candidate 14 and ARM exact-path remediation
 on:
   push:
     branches: [codex/realtime-0928]
@@ -38,34 +38,42 @@ jobs:
           else
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
-      - name: Build measured candidate 12 baseline with identical targeted harness
+      - name: Build latest exact native baseline with identical targeted harness
         run: |
-          git checkout 9b0e1ba7aa769d36bb1584f472e65793903462ee -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
+          baseline=2bc6ab251c803c84f18798596cd4cb657231b5e3
+          if [ "$RUNNER_OS" = macOS ]; then baseline=9b0e1ba7aa769d36bb1584f472e65793903462ee; fi
+          echo "Baseline exact source: $baseline"
+          git checkout "$baseline" -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           python scripts/run_interleaved_0928.py --save-baseline
-      - name: Measure candidate 12 baseline callbacks
+      - name: Measure exact native baseline callbacks
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 13 native plugin and regressions
+      - name: Build candidate 14 native plugin and regressions
         id: build_candidate
         run: |
           git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 13 on the same runner
+      - name: Measure candidate 14 on the same runner
         id: measure_candidate
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py after
       - name: Report targeted candidate-to-candidate comparison
         run: python scripts/compare_realtime_0928.py release/realtime --targeted
+      - name: Require all 54 exact native stress WAV pairs against last exact platform baseline
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
+        run: python scripts/check_exact_candidate14_0928.py release/realtime
       - name: Compare per-callback event, overlap and full-polyphony traces
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/summarize_event_trace_0928.py release/realtime
       - name: Analyze native sample note-on, trim, reversal, looping, and stealing event windows
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/analyze_sample_event_audio_0928.py release/realtime/before release/realtime/after release/realtime/sample-event-analysis.json
-      - name: Repeat candidate 12 and candidate 13 ABBA on the same runner
+      - name: Repeat exact baseline and candidate 14 ABBA on the same runner
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/run_interleaved_0928.py
       - name: Full native regression suite including new realtime, waveform, scope and sample contention
@@ -85,7 +93,10 @@ jobs:
       - name: Same binary new kernels ON/OFF ABBA, exact PCM and tap coverage
         if: always() && steps.build_candidate.outcome == 'success'
         run: python scripts/run_realtime_0928.py kernel
-      - name: Compare native body-side and opposed-B stereo hypotheses vs legacy (no production mode)
+      - name: Native prior, packed scalar-load and gather exact ABBA (full 16+16)
+        if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'Windows'
+        run: python scripts/run_realtime_0928.py packet
+      - name: Compare native body-side, opposed-B and outer-pair stereo hypotheses vs legacy (no production mode)
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: |
           python scripts/run_realtime_0928.py warm
@@ -111,7 +122,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate13-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate14-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

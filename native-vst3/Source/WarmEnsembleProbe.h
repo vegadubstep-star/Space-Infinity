@@ -26,6 +26,18 @@ struct WarmEnsembleProbe {
         return EnsembleUnison::isCentre(tap,count)?share/2.f:(1.f-share)/float(count-2);
     }
     static float stereo(int tap,int count,int oscillator,float blend,int variant=1) noexcept {
+        // Diagnostic-only: reinforce midrange stereo via original unilateral
+        // tap positions, not output EQ, delay or polarity reversal of audio.
+        // Same original phase, gain, pitch and all taps; preserve zero-blend,
+        // zero-detune (atDetune), unsupported counts, and coherent center.
+        if((variant==11||variant==12)&&supported(count)&&blend>0.f&&!EnsembleUnison::isCentre(tap,count)){
+            const float original=EnsembleUnison::stereo(tap,count,oscillator);
+            const int radial=std::min(tap,count-1-tap);
+            const float direction=oscillator==0?1.f:-1.f;
+            const float target=variant==11?std::copysign(1.f,original)*direction:
+                original*((radial+oscillator)%2==0?1.f:-1.f);
+            return original+strength(blend)*(target-original);
+        }
         if(variant==10&&count>=8&&oscillator!=0&&blend>0.f)return -EnsembleUnison::stereo(tap,count,oscillator);
         if(variant>=6)return EnsembleUnison::stereo(tap,count,oscillator);
         if(variant>=2&&count>=8){

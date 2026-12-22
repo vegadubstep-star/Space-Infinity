@@ -1,3 +1,4 @@
+#include "PackedTable16.h"
 #include "NoiseTransients.h"
 #include "ActiveVoiceWork.h"
 #include "UnisonPulseFast.h"
@@ -478,7 +479,7 @@ const std::vector<float>& builtinMipBank(){
 #if defined(__aarch64__) || defined(_M_ARM64)
 // Shared immutable adjacent value/difference pairs for all existing mips.
  // Eagerly generated off the audio thread. No changed bandwidth or interpolation.
-const std::vector<infinity::PackedBuiltinFrame>& builtinPackedMip0Bank(){
+const std::vector<infinity::PackedBuiltinFrame>& diagnosticPackedAllBank(){
     static const auto packed=[]{
         const auto& mip=builtinMipBank();
         std::vector<infinity::PackedBuiltinFrame> frames(size_t(51*17));
@@ -487,7 +488,49 @@ const std::vector<infinity::PackedBuiltinFrame>& builtinPackedMip0Bank(){
     }();
     return packed;
 }
+// Restore exact C12 production mip-zero layout; all-mip research must
+// be explicitly initialized by the offline diagnostic setter.
+const std::vector<infinity::PackedMip0Frame>& builtinPackedMip0Bank(){
+    static const auto packed=[]{
+        const auto& mip=builtinMipBank();
+        std::vector<infinity::PackedMip0Frame> frames(size_t(51*17));
+        for(size_t i=0;i<frames.size();++i)frames[i].prepare(mip.data()+i*9*512);
+        return frames;
+    }();
+    return packed;
+}
 #endif
+#if defined(__x86_64__) || defined(_M_X64)
+const std::vector<uint64_t>& diagnosticPackedX64Bank(){
+    static const auto packed=[]{
+        const auto& mip=builtinMipBank();
+        std::vector<uint64_t> dst(mip.size());
+        for(size_t i=0;i<mip.size();++i){
+            const float a=mip[i],delta=mip[(i&~size_t(511))|((i+1)&511)]-a;
+            uint32_t x,y;std::memcpy(&x,&a,4);std::memcpy(&y,&delta,4);
+            dst[i]=uint64_t(x)|(uint64_t(y)<<32);
+        }
+        return dst;
+    }();
+    return packed;
+}
+#endif
+}
+void SpaceInfinityProcessor::useCandidate13ForTesting(int mode){
+#if defined(__aarch64__) || defined(_M_ARM64)
+    if(mode==2||mode==5)(void)diagnosticPackedAllBank(); // outside processBlock only
+#endif
+    candidate13Probe.store(mode,std::memory_order_relaxed);
+    candidate13StackFrames=candidate13TapFrames=0;candidate13FamilyFrames={};
+}
+// Diagnostic switch is called only while the processor is stopped.
+void SpaceInfinityProcessor::useCandidate14ForTesting(int mode){
+    mode=juce::jlimit(0,3,mode);
+#if defined(__x86_64__) || defined(_M_X64)
+    candidate14PackedBank=useAvx2Saw&&mode!=1?diagnosticPackedX64Bank().data():nullptr;
+#endif
+    candidate14PackedFrames=0;
+    candidate14Mode.store(mode,std::memory_order_relaxed);
 }
 float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited,bool forceTable,float lodHint){
     wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
@@ -561,6 +604,7 @@ float SpaceInfinityProcessor::oscillatorSample(double phase,int wave){
 }
 SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory,bool installIncludedBanks):juce::AudioProcessor(BusesProperties().withInput("Sidechain",juce::AudioChannelSet::stereo(),false).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,&parameterUndo,"PARAMETERS",makeLayout()){
     useAvx2Saw=infinity::sawAvx2Available();
+    useCandidate14ForTesting(0); // candidate exact packed interpolation; construction only
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -1211,8 +1255,27 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float oscGainA=juce::Decibels::decibelsToGain(param("osc1Gain")),oscGainB=juce::Decibels::decibelsToGain(param("osc2Gain"));
     const bool sharedUnison=sharedUnisonReads.load(std::memory_order_relaxed);
     const int kernelProbeMode=candidate13Probe.load(std::memory_order_relaxed);
-    const bool newKernels=kernelProbeMode!=1,trackKernels=kernelProbeMode>=2;
-    const auto countKernel=[&](int taps){if(trackKernels){++candidate13StackFrames;candidate13TapFrames+=uint64_t(taps);}};
+#if defined(__x86_64__) || defined(_M_X64)
+    const int packedMode=candidate14Mode.load(std::memory_order_relaxed);
+    const auto* packedTableBank=candidate14PackedBank;
+#endif
+    // Diagnostic isolates each kernel family. Production mode 0 retains
+    // C13 selection until actual evidence identifies which path to revert.
+    const bool trackKernels=kernelProbeMode>=2;
+#if defined(__aarch64__) || defined(_M_ARM64)
+    // Actual C13 Mac native PCM gate failed on 8-saw and table WAV pairs
+    // also differ. Keep all unverified new ARM kernel families diagnostic
+    // only, fallback to established C12 production path and full tap count.
+    const bool newSaw8=kernelProbeMode==2||kernelProbeMode==3;
+    const bool newPulse8=kernelProbeMode==2||kernelProbeMode==4;
+    const bool newPacked=kernelProbeMode==2||kernelProbeMode==5;
+#else
+    // Nine C13 native Windows ABBA cases were bit-identical, with
+    // median mean gain 11.89%; retain the verified eight-tap saw path.
+    const bool newSaw8=kernelProbeMode==0||kernelProbeMode==2||kernelProbeMode==3;
+#endif
+    const auto countKernel=[&](int taps,size_t family){if(trackKernels){++candidate13StackFrames;candidate13TapFrames+=uint64_t(taps);++candidate13FamilyFrames[family];}};
+
     const bool manualUnison=param("manualUnison")>.5f;
     std::array<infinity::UnisonSettings,2> unisonSettings;
     // Parameter names are static; constructing juce::Strings in renderBlock
@@ -2084,12 +2147,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         rate<512.*unisonRateRamps[size_t(oscillator)].topMipRateLimit()&&width>0.f&&
                         stackLevel*stackMinWeight[size_t(oscillator)]>0.f;
                     const bool positive16=geometry.total==16&&positiveBound;
-                    const bool positive8=newKernels&&geometry.total==8&&positiveBound;
+                    const bool positive8=newSaw8&&geometry.total==8&&positiveBound;
 #if defined(__x86_64__) || defined(_M_X64)
                     if(useAvx2Saw&&positive8){
                         infinity::renderPositiveSaw8(phaseBank.data(),rates.data(),geometry.weights.data(),
                             geometry.stereoSpread.data(),rate,edgeAmount,stackLevel,width,raw,rawSide);
-                        countKernel(8);rememberWarp();return;
+                        countKernel(8,0);rememberWarp();return;
                     }
                     if(useAvx2Saw&&positive16){
                         infinity::renderPositiveSaw16(phaseBank.data(),rates.data(),geometry.weights.data(),
@@ -2113,7 +2176,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     if(positive8){
                         infinity::positiveNeon::render16<false,8>(phaseBank.data(),rates.data(),geometry.weights.data(),
                             geometry.stereoSpread.data(),rate,edgeAmount,stackLevel,width,raw,rawSide);
-                        countKernel(8);rememberWarp();return;
+                        countKernel(8,0);rememberWarp();return;
                     }
                     if(positive16){
                         infinity::positiveNeon::render16<false>(phaseBank.data(),rates.data(),geometry.weights.data(),
@@ -2171,7 +2234,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         stackLevel*stackMinWeight[size_t(oscillator)]>0.f;
                     const bool positive16=geometry.total==16&&positiveBound;
 #if defined(__aarch64__) || defined(_M_ARM64)
-                    const bool positive8=newKernels&&geometry.total==8&&positiveBound;
+                    const bool positive8=newPulse8&&geometry.total==8&&positiveBound;
 #endif
 #if defined(__x86_64__) || defined(_M_X64)
                     if(useAvx2Saw&&positive16){
@@ -2195,7 +2258,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     if(positive8){
                         infinity::positiveNeon::render16<true,8>(phaseBank.data(),rates.data(),geometry.weights.data(),
                             geometry.stereoSpread.data(),rate,edgeAmount,stackLevel,width,raw,rawSide);
-                        countKernel(8);rememberWarp();return;
+                        countKernel(8,1);rememberWarp();return;
                     }
                     if(positive16){
                         infinity::positiveNeon::render16<true>(phaseBank.data(),rates.data(),geometry.weights.data(),
@@ -2327,6 +2390,24 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     // retain original path for every unsupported configuration.
                     if(useAvx2Saw&&geometry.total==16&&rate>0.&&width>0.f&&
                        rate<512.*unisonRateRamps[oscIndex].topMipRateLimit()&&stackLevel*stackMinWeight[oscIndex]>0.f){
+                        // Same exact adjacent interpolation, but read the already rounded
+                        // value/difference pair rather than load and subtract two floats.
+                        // Mode 0/2 uses scalar loads + AVX2 arithmetic; 3 uses AVX2 gather;
+                        // 1 is the exact pre-C14 path for same-binary ABBA. No change
+                        // to phase, mip selection, morph, pan, gain or accumulation.
+                        if(packedTableBank!=nullptr&&packedMode!=1){
+                            const auto* first=packedTableBank+(frame.first-builtinMipBank().data());
+                            const auto* second=packedTableBank+(frame.second-builtinMipBank().data());
+                            const infinity::PackedFrameRead packed{first,second,frame.frameMix};
+                            if(packedMode==3)
+                                infinity::renderPackedTable16(phaseBank.data(),rates.data(),logarithms.data(),geometry.weights.data(),
+                                    geometry.stereoSpread.data(),rate,baseLod,allTopMip,packed,stackLevel,width,raw,rawSide);
+                            else
+                                infinity::renderPackedTable16Scalar(phaseBank.data(),rates.data(),logarithms.data(),geometry.weights.data(),
+                                    geometry.stereoSpread.data(),rate,baseLod,allTopMip,packed,stackLevel,width,raw,rawSide);
+                            if(packedMode>=2)++candidate14PackedFrames;
+                            rememberWarp();return;
+                        }
                         infinity::renderAdjacentTable16(phaseBank.data(),rates.data(),logarithms.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),rate,baseLod,allTopMip,
                             frame,stackLevel,width,raw,rawSide);
@@ -2347,10 +2428,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         rememberWarp();return;
                     }
 #elif defined(__aarch64__) || defined(_M_ARM64)
-                    if(newKernels&&(geometry.total==8||geometry.total==16)&&rate>0.&&width>0.f&&
+                    if(newPacked&&(geometry.total==8||geometry.total==16)&&rate>0.&&width>0.f&&
                        rate<512.*unisonRateRamps[oscIndex].topMipRateLimit()&&stackLevel*stackMinWeight[oscIndex]>0.f){
                         const auto first=size_t(frame.first-builtinMipBank().data())/(9*512);
-                        const auto& packed=builtinPackedMip0Bank();
+                        const auto& packed=diagnosticPackedAllBank();
                         const auto renderPacked=[&](auto n){
                             infinity::renderPackedBuiltinPositive<decltype(n)::value>(phaseBank.data(),rates.data(),logarithms.data(),
                                 geometry.weights.data(),geometry.stereoSpread.data(),rate,baseLod,allTopMip,
@@ -2358,14 +2439,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         };
                         if(geometry.total==8)renderPacked(std::integral_constant<int,8>{});
                         else renderPacked(std::integral_constant<int,16>{});
-                        countKernel(geometry.total);rememberWarp();return;
+                        countKernel(geometry.total,2);rememberWarp();return;
                     }
                     if(allTopMip&&geometry.total==16&&rate>0.&&width>0.f&&
                        stackLevel*stackMinWeight[oscIndex]>0.f){
                         const auto first=size_t(frame.first-builtinMipBank().data())/(9*512);
                         const auto& packed=builtinPackedMip0Bank();
                         infinity::renderPackedMip0Positive16(phaseBank.data(),rates.data(),geometry.weights.data(),
-                            geometry.stereoSpread.data(),rate,packed[first].mip[0],packed[first+1].mip[0],
+                            geometry.stereoSpread.data(),rate,packed[first],packed[first+1],
                             frame.frameMix,stackLevel,width,raw,rawSide);
                         rememberWarp();return;
                     }
