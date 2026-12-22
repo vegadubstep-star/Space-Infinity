@@ -1,0 +1,50 @@
+name: Infinity rate architecture diagnostic
+on:
+  push:
+    branches: [codex/rate-architecture-0928]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: infinity-rate-architecture-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 85
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact factory inputs and test-only voice counter
+        run: |
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/instrument_realtime_counts_0928.py
+          python -m pip install numpy
+      - name: Configure native Release
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON
+          else
+            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
+          fi
+      - name: Compile native processor and real DSP harness
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+      - name: Compare unchanged 4x against explicit 2x and native rate paths
+        run: python scripts/run_rate_architecture_0928.py
+      - name: Preserve raw timing and audio evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinity-rate-architecture-${{ matrix.os }}
+          path: release/rate-architecture/
+          if-no-files-found: warn
+          retention-days: 7

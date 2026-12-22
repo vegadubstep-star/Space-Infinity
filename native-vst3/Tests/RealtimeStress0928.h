@@ -15,12 +15,13 @@
 #include <thread>
 #include <atomic>
 namespace realtime0928 {
-inline int run(const juce::File& out){
+inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=false){
  try {
     auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-RT-0928",{});
     struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
     folder.createDirectory();out.createDirectory();
     auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
+    p->useRateArchitectureForTesting(rateMultiplier);
     auto set=[&](const juce::String& id,float value){
         auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());
         par->setValueNotifyingHost(par->convertTo0to1(value));
@@ -134,8 +135,10 @@ inline int run(const juce::File& out){
                 set("analogueAsymmetry",.1f);set("analogueMemory",.2f);set("analogueCoupling",.2f);
             }
         }
-        // 4x processing quality; baseline and candidate use identical patch/MIDI.
+        // Ordinary diagnostic/release runs remain 4x. Rate architecture
+        // probes are prepared separately and never alter the active rate.
         p->prepareToPlay(rate,block);
+        if(p->rateArchitectureForTesting()!=rateMultiplier)throw std::runtime_error("wrong internal render rate");
         juce::AudioBuffer<float> audio(2,block);
         juce::MidiBuffer midi;midi.ensureSize(4096);
         int frames=(((scenario>=29&&scenario<=32)||scenario==35||scenario==36))?rate*3:scenario==23?rate*6:scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
@@ -154,7 +157,7 @@ inline int run(const juce::File& out){
         std::vector<CallbackTrace> traces;if(trace)traces.reserve(size_t(blocks));
         rtalloc::Counts allocationCounts;
         std::unique_ptr<juce::AudioFormatWriter> writer;
-        if(audioFile){const juce::String prefix=((scenario>=29&&scenario<=32)||scenario==35||scenario==36)?juce::String("render-sample-")+juce::String(rate)+"-"+juce::String(block)+"-":juce::String("render-");const auto name=prefix+juce::String(wave)+"-"+juce::String(notes)+"-"+juce::String(scenario)+".wav";auto file=out.getChildFile(name);auto stream=file.createOutputStream();juce::WavAudioFormat fmt;if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}if(!writer)throw std::runtime_error("WAV writer");}
+        if(audioFile&&(!rateArchitecture||!std::getenv("INFINITY_RATE_NO_AUDIO"))){const juce::String prefix=((scenario>=29&&scenario<=32)||scenario==35||scenario==36)?juce::String("render-sample-")+juce::String(rate)+"-"+juce::String(block)+"-":juce::String("render-");const auto name=prefix+juce::String(wave)+"-"+juce::String(notes)+"-"+juce::String(scenario)+".wav";auto file=out.getChildFile(name);auto stream=file.createOutputStream();juce::WavAudioFormat fmt;if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}if(!writer)throw std::runtime_error("WAV writer");}
         for(int i=0;i<blocks;++i){
             midi.clear();
             if(i==0)for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,scenario==32?36+n:chord[n],.8f),0);
@@ -247,6 +250,13 @@ inline int run(const juce::File& out){
             tailCsv.flush();
         }
         if(scenario==32&&peakActive!=24)throw std::runtime_error("sample steal fixture missed the voice cap");
+        if(rateArchitecture){
+            if(allocationCounts.allocations||allocationCounts.deallocations||allocationCounts.bytes)
+                throw std::runtime_error("rate architecture callback allocated");
+            if(peakActive<notes||peak<=1.e-7f)throw std::runtime_error("rate architecture voice/audio coverage");
+            if(scenario==23&&(peakActive!=24||peakReleased<16))
+                throw std::runtime_error("rate architecture full overlap coverage");
+        }
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
         csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.50)<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<deadline-percentile(.999)<<','<<deadline-times.back()<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<','<<allocationCounts.allocations<<','<<allocationCounts.bytes<<','<<allocationCounts.deallocations<<'\n';csv.flush();
     };
@@ -331,6 +341,54 @@ inline int run(const juce::File& out){
             report.flush();
         }
     };
+    // Isolated dry single-note captures: coherent one-second analysis window
+    // after the attack; output at actual host sample rates. Only native audio
+    // output is captured; no external EQ or normalization.
+    auto captureTones=[&]{
+    auto toneDir=out.getChildFile("tone");toneDir.createDirectory();
+    for(int rate:{44100,48000,96000})for(int note:{45,57,69,81})for(int shape:{0,1,3})for(int mode:{0,1,2}){
+        setup(1,shape,0.f);p->useAdaptiveReleaseBudgetForTesting(true);
+        for(auto id:{"osc2Enabled","subEnabled","noiseLevel","sampleOscEnabled","routeA","routeB","osc1Width","osc2Width",
+            "masterOctave","osc1Octave","osc1Semitone","osc1Tune","osc1DriftCents","osc2DriftCents",
+            "analogueLabEnabled","bodyDensity","lowWeight","drive","filterInputDrive","presetTrim","presetReferenceGain",
+            "filterEnvAmount","filterVelocity","ampVelocity","oscMelt","vibratoEnabled","motionDepth","soundLife","mix","osc1Pan","osc2Pan"})set(id,0);
+        set("engineMode",mode==2?0.f:1.f);set("cleanVCO",mode==1?0.f:1.f);
+        set("signatureVoicing",mode==2?.65f:0.f);set("analogueCharacter",mode==2?.35f:0.f);
+        set("outputSafety",1);set("osc1Gain",0);set("gain",.1f);set("attack",.002f);set("ampSustain",1);
+        constexpr int block=256;p->prepareToPlay(rate,block);
+        if(p->rateArchitectureForTesting()!=rateMultiplier)throw std::runtime_error("wrong tone render rate");
+        juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(2048);
+        auto file=toneDir.getChildFile("tone-"+juce::String(rate)+"-"+juce::String(note)+"-"+juce::String(shape)+"-"+juce::String(mode)+".wav");
+        auto stream=file.createOutputStream();juce::WavAudioFormat fmt;std::unique_ptr<juce::AudioFormatWriter> writer;
+        if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}
+        if(!writer)throw std::runtime_error("tone WAV writer");
+        const int frames=rate*5/4;
+        for(int start=0;start<frames;start+=block){
+            midi.clear();if(start==0)midi.addEvent(juce::MidiMessage::noteOn(1,note,.8f),0);
+            p->processBlock(audio,midi);
+            const int count=std::min(block,frames-start);
+            for(int n=0;n<count;++n)for(int c=0;c<2;++c)if(!std::isfinite(audio.getSample(c,n)))throw std::runtime_error("tone waveform nonfinite");
+            if(!writer->writeFromAudioSampleBuffer(audio,0,count))throw std::runtime_error("tone WAV write");
+        }
+    }
+    };
+    // Rate-only test: precisely the same notes, controls, waveforms,
+    // detune and full release count at each rate. Never pass release gates
+    // solely because the quicker candidate's timing is good.
+    if(rateArchitecture){
+        for(int wave:{0,37}){
+            measure(48000,128,16,8,0,wave,.75f,true);
+            measure(48000,128,16,8,2,wave,.75f,true);
+            measure(48000,128,16,8,23,wave,.75f,true);
+            measure(48000,128,16,8,20,wave,.75f,true);
+            measure(96000,128,16,8,0,wave,.75f,false);
+            measure(44100,64,16,8,13,wave,.75f,false);
+        }
+        // Stress nonlinear modes, which may need full-rate quality.
+        for(int scenario:{3,4,21,22,28})measure(48000,128,16,8,scenario,0,.75f,true);
+        for(int scenario:{0,2})measure(48000,128,1,1,scenario,-1,0.f,true);
+        if(!std::getenv("INFINITY_RATE_NO_AUDIO"))captureTones();return 0;
+    }
     // Compact repeated ABBA harness. Two separate baseline and candidate
     // binaries tested in alternating order to expose runner clock/load noise.
     if(std::getenv("INFINITY_RT_INTERLEAVE")){
@@ -416,34 +474,7 @@ inline int run(const juce::File& out){
     for(int wave:{-1,-2})for(int scenario:{0,2})measure(48000,256,1,1,scenario,wave,0.f,true);
     for(int wave:{0,37})for(int notes:{1,4,8})for(int scenario:{0,1,2})measure(48000,256,16,notes,scenario,wave,.75f,true);
     paced();
-    // Isolated dry single-note captures: coherent one-second analysis window
-    // after the attack; output at actual host sample rates. Only native audio
-    // output is captured; no external EQ or normalization.
-    auto toneDir=out.getChildFile("tone");toneDir.createDirectory();
-    for(int rate:{44100,48000,96000})for(int note:{45,57,69,81})for(int shape:{0,1,3})for(int mode:{0,1,2}){
-        setup(1,shape,0.f);p->useAdaptiveReleaseBudgetForTesting(true);
-        for(auto id:{"osc2Enabled","subEnabled","noiseLevel","sampleOscEnabled","routeA","routeB","osc1Width","osc2Width",
-            "masterOctave","osc1Octave","osc1Semitone","osc1Tune","osc1DriftCents","osc2DriftCents",
-            "analogueLabEnabled","bodyDensity","lowWeight","drive","filterInputDrive","presetTrim","presetReferenceGain",
-            "filterEnvAmount","filterVelocity","ampVelocity","oscMelt","vibratoEnabled","motionDepth","soundLife","mix","osc1Pan","osc2Pan"})set(id,0);
-        set("engineMode",mode==2?0.f:1.f);set("cleanVCO",mode==1?0.f:1.f);
-        set("signatureVoicing",mode==2?.65f:0.f);set("analogueCharacter",mode==2?.35f:0.f);
-        set("outputSafety",1);set("osc1Gain",0);set("gain",.1f);set("attack",.002f);set("ampSustain",1);
-        constexpr int block=256;p->prepareToPlay(rate,block);
-        juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(2048);
-        auto file=toneDir.getChildFile("tone-"+juce::String(rate)+"-"+juce::String(note)+"-"+juce::String(shape)+"-"+juce::String(mode)+".wav");
-        auto stream=file.createOutputStream();juce::WavAudioFormat fmt;std::unique_ptr<juce::AudioFormatWriter> writer;
-        if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}
-        if(!writer)throw std::runtime_error("tone WAV writer");
-        const int frames=rate*5/4;
-        for(int start=0;start<frames;start+=block){
-            midi.clear();if(start==0)midi.addEvent(juce::MidiMessage::noteOn(1,note,.8f),0);
-            p->processBlock(audio,midi);
-            const int count=std::min(block,frames-start);
-            for(int n=0;n<count;++n)for(int c=0;c<2;++c)if(!std::isfinite(audio.getSample(c,n)))throw std::runtime_error("tone waveform nonfinite");
-            if(!writer->writeFromAudioSampleBuffer(audio,0,count))throw std::runtime_error("tone WAV write");
-        }
-    }
+    captureTones();
     return 0;
  }catch(const std::exception& e){std::cerr<<"0928 stress: "<<e.what()<<'\n';return 1;}
 }

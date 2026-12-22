@@ -55,7 +55,13 @@ public:
     }
 
     // Benchmark-only: choose before prepareToPlay. Production remains 4x.
-    void useEconomyOversamplingForTesting(bool enabled) noexcept { economyRequested=enabled; }
+    // Diagnostic-only: choose before prepareToPlay, never during processing.
+    // The released path and all saved presets remain at 4x.
+    void useEconomyOversamplingForTesting(bool enabled) noexcept { diagnosticRenderRate=enabled?2:processingOversampling; }
+    void useRateArchitectureForTesting(int multiplier) noexcept {
+        diagnosticRenderRate=multiplier==1?1:multiplier==2?2:processingOversampling;
+    }
+    int rateArchitectureForTesting() const noexcept {return renderOversampling;}
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
@@ -272,7 +278,7 @@ private:
     infinity::TruePeakSafety outputSafetyLimiter;
     juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
-    bool economyRequested=false;
+    int diagnosticRenderRate=processingOversampling;
     int renderOversampling=processingOversampling;
     juce::dsp::Oversampling<float>& activeOversampler() noexcept {return economyOversampling?*economyOversampling:oversampling;}
     juce::MidiBuffer highRateMidi;
