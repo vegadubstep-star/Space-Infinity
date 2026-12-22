@@ -6,7 +6,11 @@
 #include "OscillatorPhaseBank.h"
 #include "CircuitVoicing.h"
 #include "SignatureVoicing.h"
+#if defined(__x86_64__) || defined(_M_X64)
+#include "PostVoiceSoA.h"
+#endif
 #include "MusicalTail.h"
+#include "SampleDirectionFade.h"
 #include "VoiceExtensions.h"
 #include "TruePeakSafety.h"
 #include "SpaceStackFx.h"
@@ -51,7 +55,7 @@ public:
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
-    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,6,variant),std::memory_order_relaxed);}
+    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,10,variant),std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
@@ -401,6 +405,7 @@ private:
         float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
         int source = 0,sampleZone=-1,sampleLoopStart=0;
         double samplePosition = 0, sampleStep = 0;
+        infinity::SampleDirectionFade sampleDirectionFade;
         double glideStart=0,glideProgress=1;
         int sampleStart = 0, sampleEnd = 0;
         bool sampleLoop = false,sampleFinished=false;
@@ -430,6 +435,9 @@ private:
     juce::SmoothedValue<double,juce::ValueSmoothingTypes::Multiplicative> sampleTuneRatio;
     std::array<float,4> pinkNoisePoles{};
     std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
+#if defined(__x86_64__) || defined(_M_X64)
+    infinity::postsoa::Bank postVoiceBank;
+#endif
     std::unique_ptr<std::array<std::array<infinity::CharacterFilter,2>,24>> characterFilters=std::make_unique<std::array<std::array<infinity::CharacterFilter,2>,24>>();
     std::atomic<float> displayedFilterCutoff{8000},displayedFilterResonance{.12f},displayedFilterVowel{0},displayedFilterMorph{0};
     std::array<juce::SmoothedValue<float>,10> liveGains;

@@ -35,6 +35,7 @@ rep('            if(v.source==0&&melt>0&&voiceGain1>0.000001f',
 rep('            float filtered;\n            float filteredSide=0.0f;',
     '            voiceProbe.mark(prof::FilterDSP);\n            float filtered;\n            float filteredSide=0.0f;')
 rep('            const float level=(1-ampVelocity','            voiceProbe.mark(prof::VcaColour);\n            const float level=(1-ampVelocity')
+rep('        if(batchPost){\n            // Deferred stage','        if(batchPost){\n            prof::Region packetProbe(profileSample,prof::VcaColour);\n            // Deferred stage')
 rep('        const float matched=studioFlow?filterLevelMatch.process','        prof::Region globalPostProbe(profileSample,prof::GlobalPost);\n        const float matched=studioFlow?filterLevelMatch.process')
 rep('    configureWetEQ();\n    for(int position=0;position<9;++position)',
     '    prof::Region rackProbe(prof::session.enabled,prof::LegacyRack);\n    configureWetEQ();\n    for(int position=0;position<9;++position)')

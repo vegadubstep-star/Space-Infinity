@@ -20,6 +20,8 @@ def events(rate,block,scenario):
   return [('initial start',0),('first release',rate//4),('retrigger #1',3*rate//4),('second release',rate),('retrigger #2',3*rate//2),('final release',2*rate)]
  if scenario==31:
   return [('initial start',0),('force trim start clamp',block*((rate//4)//block)),('force end clamp',block*((rate//2)//block)),('trim and reverse',block*((3*rate//4)//block)),('note off',rate)]
+ if scenario in (35,36):
+  return [('initial start',0),('reverse only',block*((rate//4)//block)),('return forward',block*((7*rate//20)//block)),('reverse again',block*((3*rate//4)//block)),('note off',rate)]
  assert scenario==32
  return [('first chord',0),('second chord',rate//8),('third chord',2*rate//8),('fourth chord, steal',3*rate//8),('all releases',3*rate//2)]
 def stats(y,rate,frame):
@@ -39,7 +41,7 @@ def stats(y,rate,frame):
         window_ms=[-1,10])
 def summarize(before,after):
  xfiles={p.name:p for p in before.glob('render-sample-*.wav')};yfiles={p.name:p for p in after.glob('render-sample-*.wav')}
- assert set(xfiles)==set(yfiles) and len(xfiles)==14, "expected all 14 native sample-fixture pairs"
+ assert set(xfiles)==set(yfiles) and len(xfiles)==18, "expected all 18 native sample-fixture pairs"
  rows=[]
  for name in sorted(xfiles):
   m=pat.fullmatch(name);assert m
