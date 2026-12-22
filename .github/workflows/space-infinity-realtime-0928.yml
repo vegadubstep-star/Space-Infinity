@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 packed 16-tap table candidate 14 and ARM exact-path remediation
+name: Space Infinity 0.9.28 candidate 14 native baseline build-graph remediation
 on:
   push:
     branches: [codex/realtime-0928]
@@ -13,7 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-15]
+        # Windows-only build-graph retry: C14 Mac evidence is already collected.
+        # The next production change must test both platforms; this is not release.
+        os: [windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 170
     defaults:
@@ -31,20 +33,24 @@ jobs:
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
           mkdir -p release/realtime/{before,after,warm} release/audit
           python -m pip install numpy psutil
-      - name: Configure native Release build
-        run: |
-          if [ "$RUNNER_OS" = macOS ]; then
-            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON
-          else
-            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
-          fi
       - name: Build latest exact native baseline with identical targeted harness
         run: |
           baseline=2bc6ab251c803c84f18798596cd4cb657231b5e3
           if [ "$RUNNER_OS" = macOS ]; then baseline=9b0e1ba7aa769d36bb1584f472e65793903462ee; fi
           echo "Baseline exact source: $baseline"
-          git checkout "$baseline" -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
+          # Restore the baseline's complete build graph, source and tests together.
+          # C14's Candidate13Smoke.h uses a newer diagnostic API that C13 lacks.
+          # Only the current timing harness (same on both binaries) is overlaid.
+          git checkout "$baseline" -- native-vst3/CMakeLists.txt native-vst3/Source native-vst3/Tests
+          git checkout HEAD -- native-vst3/Tests/RealtimeStress0928.h
+          git diff --exit-code "$baseline" -- native-vst3/CMakeLists.txt
+          git diff --exit-code HEAD -- native-vst3/Tests/RealtimeStress0928.h
           python scripts/instrument_realtime_counts_0928.py
+          if [ "$RUNNER_OS" = macOS ]; then
+            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON
+          else
+            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
+          fi
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           python scripts/run_interleaved_0928.py --save-baseline
       - name: Measure exact native baseline callbacks
@@ -54,8 +60,14 @@ jobs:
       - name: Build candidate 14 native plugin and regressions
         id: build_candidate
         run: |
-          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
+          git checkout HEAD -- native-vst3/CMakeLists.txt native-vst3/Source native-vst3/Tests
+          git diff --exit-code HEAD -- native-vst3/CMakeLists.txt native-vst3/Source native-vst3/Tests
           python scripts/instrument_realtime_counts_0928.py
+          if [ "$RUNNER_OS" = macOS ]; then
+            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON
+          else
+            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
+          fi
           cmake --build native-vst3/build --config Release --parallel 2
       - name: Measure candidate 14 on the same runner
         id: measure_candidate
@@ -122,7 +134,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate14-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate14b-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

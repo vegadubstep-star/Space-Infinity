@@ -34,7 +34,11 @@ inline int run(const juce::File& dir){
       for(auto id:{"compEnabled","delayEnabled","chorusEnabled","reverbEnabled","convolverEnabled","eqEnabled","gateEnabled","pumpEnabled","distEnabled","flangerEnabled","phaserEnabled","noiseLevel","subEnabled","osc1Stack","osc2Stack","osc1Warp","osc2Warp","osc1Rand","osc2Rand","osc1WTSpread","osc2WTSpread","wavetableScan","osc2WTPos","pitchEnvAmount","lfodepth","soundLife","analogueLabEnabled","analoguePulseDrift"})set(id,0);
       for(auto id:{"osc1Enabled","osc2Enabled","osc1PhaseReset","osc2PhaseReset","manualUnison","modernUnison","ensembleUnison","cleanVCO","ampTimed","padEnvelopeRange","declickEnabled"})set(id,1);
       set("source",0);set("voiceMode",0);set("engineMode",0);set("signatureVoicing",.65f);
-      set("wave",float(wave));set("osc2Wave",0); // Follow A: both waveform 37, 16 taps eachset("osc1Unison",float(taps));set("osc2Unison",float(taps));
+      set("wave",float(wave));set("osc2Wave",0); // Follow A: same waveform on both.
+      set("osc1Unison",float(taps));set("osc2Unison",float(taps));
+      if(p->state.getRawParameterValue("osc1Unison")->load()!=float(taps)||
+         p->state.getRawParameterValue("osc2Unison")->load()!=float(taps))
+        throw std::runtime_error("probe requested unison count was not applied");
       set("osc1Blend",.75f);set("osc2Blend",.75f);set("osc1Detune",.75f);set("osc2Detune",.75f);set("osc1Width",.9f);set("osc2Width",.9f);
       set("osc1Pan",-.12f);set("osc2Pan",.12f);set("mix",.5f);set("gain",.15f);
       set("attack",.025f);set("release",.65f);set("ampSustain",1);set("cutoff",12000);set("filterEnvAmount",0);set("levelMatch",0);set("filterInputDrive",0);set("ampVelocity",0);

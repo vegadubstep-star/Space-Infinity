@@ -39,6 +39,26 @@ def harmonic_band_deltas(x,y,rate,note,notes):
         region=abs(hz-centre)<min(fund*.42,max(4,centre*.018))
         values.append(db(float(sb[region].sum())/max(1e-30,float(sa[region].sum()))))
     return values
+# Mirror the exact independent source cases in WarmEnsembleSmoke.h; do not
+# accept shorter or accidentally duplicated fixture grids.
+def key(rate,note,shape,count,oscillators,notes,blend,width=90,detune=75,random=0):
+    return '-'.join(map(str,(rate,note,shape,count,oscillators,notes,blend,width,detune,random)))+'.wav'
+expected=set()
+for note in (45,57,69):
+    for oscillators in (1,2):expected.add(key(48000,note,0,16,oscillators,1,75))
+for shape in (1,37):expected.add(key(48000,57,shape,16,2,1,75))
+for count in (8,12):expected.add(key(48000,57,0,count,2,1,75))
+for blend in (0,100):expected.add(key(48000,57,0,16,2,1,blend))
+for rate in (44100,96000):expected.add(key(rate,45,0,16,2,8,75))
+expected.update((key(48000,57,0,16,2,1,75,0),
+                 key(48000,57,0,16,2,1,75,90,0),
+                 key(48000,57,0,16,2,1,75,90,100),
+                 key(48000,57,0,16,2,1,75,90,75,50)))
+variants=('body-side-gentle','body-side-wide','body-side-mid','opposite-B-side','pair-flat-B','pair-alternate-B')
+assert len(expected)==18, len(expected)
+expected_wavs={v+'-'+k for v in ('legacy',)+variants for k in expected}
+actual_wavs={p.name for p in root.glob('*.wav')}
+assert actual_wavs==expected_wavs,dict(missing=sorted(expected_wavs-actual_wavs),unexpected=sorted(actual_wavs-expected_wavs))
 rows=[]
 for p in sorted(root.glob('legacy-*.wav')):
     key=p.name.removeprefix('legacy-');rate,x=read(p)
@@ -46,7 +66,7 @@ for p in sorted(root.glob('legacy-*.wav')):
     assert len(parts)==10,parts
     _,note,shape,count,oscillators,notes,blend,width,detune,random=map(int,parts)
     a=metrics(x,rate,note)
-    for variant in ('body-side-gentle','body-side-wide','body-side-mid','opposite-B-side','pair-flat-B','pair-alternate-B'):
+    for variant in variants:
         r,y=read(root/(variant+'-'+key));assert r==rate and x.shape==y.shape
         b=metrics(y,rate,note)
         delta={k:b[k]-a[k] for k in a if a[k] is not None and b[k] is not None}
@@ -55,7 +75,7 @@ for p in sorted(root.glob('legacy-*.wav')):
         rows.append(dict(case=key,variant=variant,rate=rate,note=note,shape=shape,count=count,oscillators=oscillators,notes=notes,blend=blend,width=width,detune=detune,random=random,
                          legacy=a,experiment=b,delta=delta,level_match_gain_db=20*np.log10(gain),
                          harmonic_band_deltas_db=harmonic,worst_harmonic_band_delta_db=min(harmonic) if harmonic else None))
-assert len(rows)==36,len(rows)
+assert len(rows)==len(expected)*len(variants)==108,len(rows)
 report=dict(cases=rows,warning="Native experimental pan geometries only; original weights, pitch, phase, and exact zero-detune guard. Measure frequency-specific side/mid ratio without forcing stereo or EQ. No production selection or subjective listening claim. RMS matched. Both oscillators follow exact same shape.")
 (root/'warm-comparison.json').write_text(json.dumps(report,indent=2,allow_nan=False))
 print(json.dumps(report,indent=2,allow_nan=False))
