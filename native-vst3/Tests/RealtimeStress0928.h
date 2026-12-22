@@ -340,6 +340,10 @@ inline int run(const juce::File& out){
             measure(rate,128,16,8,13,wave,.75f,false);
         }
         for(int scenario:{3,4,18,19,24,25})measure(48000,128,16,8,scenario,scenario==18?1:scenario==19?2:0,.75f,false);
+        // Six-second repeated chords: actual 2250 callbacks at 48k/128,
+        // 24 active and >=16 releasing MIDI notes, both osc 16 taps.
+        // Retain the original 18 short cases; long tail ABBA is additive.
+        for(int wave:{0,37})measure(48000,128,16,8,23,wave,.75f,false);
         return 0;
     }
     // Explicit allocation-sensitive cases, with identical baseline/candidate harness.

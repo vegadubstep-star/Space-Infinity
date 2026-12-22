@@ -1,4 +1,4 @@
-# C15 local research — not native verified, not pushed
+# C15 local research — not native verified, draft branch only
 22 December 2026, 16:07 UTC. Source base C14 commit 8ea055107b198215a9ba116f078c71b995d5800a. C14 run 51101995287 Windows failed baseline compilation due mixed C13/C14 test headers; correction staged in ../candidate14-research/build-remediation; Mac still running. Do not dispatch duplicate workflows or package before gates.
  
 ## Cross-note SIMD transpose evidence
@@ -63,3 +63,43 @@ actual source-tap eval count halves, no proven callback gain after FIR
 and latency. Do not adopt as hidden reduction; retain full 4x for current
 release, do not select this experiment without separately versioned and
 objective/native/audible validation and Daniel's authorization.
+
+## Further evidence at 18:06 UTC
+C14b Windows native build, exact baseline and candidate timings, targeted
+comparison, all 54 default stress WAV equality, event trace, sample event
+analysis and repeated ABBA steps succeeded according to actual job status.
+CTest still running; no conclusion claimed for timing totals, factory or
+installer until the actual artifact can be downloaded. Diagnostic success
+of compare step means completed analysis, NOT zero deadline misses.
+Current C15 draft is saved on codex/realtime-0928-c15-draft only, no Actions
+push triggered; promote only after reviewing terminal C14b evidence.
+Added the two existing six-second rapid-chord fixtures (48k/128, saw and
+table, actual 16x2, 24 active/16 releasing, 2250 callbacks per trial) to
+the original 18-case ABBA. The native harness will require 20 rows, actual
+coverage and tracked allocation zero, raw per-trial stats plus total
+callbacks, misses and p99.9 trial range; unchanged targeted/full stress
+matrices. This is not a completed native test yet.
+
+### Further exact wavetable addressing research
+research/common-mip/ contains independent AVX2 probe built locally with
+-O3 -mavx2 -ffp-contract=off, actual PackedTable16Scalar source as baseline.
+For a group of 16 fractional LODs, the monotone clamp and float conversion
+of cached min/max log ratios proves when all use identical integer mip
+pair. Select common table bases once; preserve individual double phase,
+float LOD fraction, two-mip interpolation, frame interpolation, actual
+tap count and original accumulation. No quality or pitch compromise.
+At mip boundary or top mip use old implementation. Two versions each
+passed 1,000,000 exact note stacks / 16,000,000 actual phase taps
+(including 561,840 common and 438,160 fallback in randomized and exact
+boundary cases). Actual 40 local kernel combinations 8/24 notes, 5 base
+rates, held/moving pitch and 0/.37 frame morph, two ABBA repeats each.
+First wrapper median mean +11.53%, p99 +7.44%, max +9.31%; common-only
+24 rows +14.01% mean/+12.12% p99, fallback-only -7.59% mean.
+Revised caller-level direct fallback median mean +12.87%, p99 +7.33%,
+max -1.17%; common-only 24 rows +13.94% mean/+15.01% p99, max +1.82%;
+fallback-only 8 rows -2.71% mean, p99 -42.26%, highly variable host.
+No native callback evidence or production adoption; need conservative
+min/max ramp caching at actual control boundaries and repeat native
+end-to-end performance against exact C14b. Source test is GCC prototype,
+not MSVC/NEON implementation. Keep C15 production default unchanged until
+its independent native diagnostics pass. Do not stack unverified changes.

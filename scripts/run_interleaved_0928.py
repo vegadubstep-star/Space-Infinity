@@ -23,9 +23,15 @@ for ordinal,which in enumerate(('before','after','after','before')):
     directory=out/f'{ordinal}-{which}';directory.mkdir()
     exe=base if which=='before' else candidate
     start=time.monotonic()
-    subprocess.run([str(exe),'--realtime-stress-0928',str(directory)],env=env,check=True,timeout=300)
+    subprocess.run([str(exe),'--realtime-stress-0928',str(directory)],env=env,check=True,timeout=600)
     rows=list(csv.DictReader((directory/'callbacks.csv').open(newline='')))
-    assert len(rows)==18,(which,len(rows))
+    assert len(rows)==20,(which,len(rows))
+    long=[r for r in rows if int(r["scenario"])==23]
+    assert len(long)==2 and {int(r["wave"]) for r in long}=={0,37}
+    for r in long:
+        assert (int(r["rate"]),int(r["block"]),int(r["voices"]),int(r["notes"]))==(48000,128,16,8)
+        assert int(r["callbacks"])>=2250 and int(r["peak_active"])==24 and int(r["peak_released"])>=16
+        assert not any(int(r[k]) for k in ("new_calls","new_bytes","delete_calls"))
     runs.append(dict(kind=which,ordinal=ordinal,cases=rows,elapsed_seconds=time.monotonic()-start))
 keys=('rate','block','voices','notes','scenario','wave','detune')
 for t in runs:
@@ -35,13 +41,16 @@ for i,row in enumerate(runs[0]['cases']):
     record={k:row[k] for k in keys}
     for side in ('before','after'):
         observations=[r['cases'][i] for r in runs if r['kind']==side]
-        for field in ('mean_ms','p50_ms','p95_ms','p99_ms','p999_ms','max_ms','misses','p999_slack_ms','worst_slack_ms'):
+        for field in ('mean_ms','p50_ms','p95_ms','p99_ms','p999_ms','max_ms','misses','p999_slack_ms','worst_slack_ms','callbacks'):
             record[f'{side}_{field}_trials']=[float(x[field]) for x in observations]
             record[f'{side}_{field}_median']=statistics.median(record[f'{side}_{field}_trials'])
+        record[f'{side}_total_callbacks']=sum(record[f'{side}_callbacks_trials'])
+        record[f'{side}_total_misses']=sum(record[f'{side}_misses_trials'])
+        record[f'{side}_p999_trial_range_ms']=max(record[f'{side}_p999_ms_trials'])-min(record[f'{side}_p999_ms_trials'])
     for field in ('mean_ms','p50_ms','p95_ms','p99_ms','p999_ms','max_ms'):
         record[f'{field}_median_gain_percent']=100*(1-record[f'after_{field}_median']/record[f'before_{field}_median'])
     summary.append(record)
 report=dict(baseline_sha256=saved,candidate_sha256=sha(candidate),sequence=['before','after','after','before'],runs=runs,summary=summary,
-    warning='Compact diagnostic only. Separate binary starts; ABBA helps identify timing drift but hosted scheduling and CPU clocks are uncontrolled. Never replaces full native/real DAW validation.')
+    warning='18 compact and 2 six-second overlapping chord diagnostic cases; not pooled percentile estimates. Separate binary starts; ABBA helps identify timing drift but hosted scheduling and CPU clocks are uncontrolled. Never replaces full native/real DAW validation.')
 (out/'comparison.json').write_text(json.dumps(report,indent=2))
 print(json.dumps({k:v for k,v in report.items() if k!='runs'},indent=2))
