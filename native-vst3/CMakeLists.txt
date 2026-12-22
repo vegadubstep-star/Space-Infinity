@@ -145,7 +145,7 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     endif()
     add_test(NAME SpaceInfinitySineAvx2ParityCore COMMAND SpaceInfinitySineAvx2ParityCore)
     # Aligned phase state and exact finished-envelope / independent stereo kernels.
-    foreach(core OscillatorPhaseBank EnvelopeFinished StereoSvf StereoColour WarmGeometry)
+    foreach(core OscillatorPhaseBank EnvelopeFinished StereoSvf StereoColour WarmGeometry SharedVoiceControls SharedLevelScan CircuitVoicingPair WarpedBuiltinStack WarmOuterPhase SignatureNeon UnisonTableNeonProbe UnisonNeonContiguous)
         add_executable(SpaceInfinity${core}Core Tests/${core}Core.cpp)
         target_include_directories(SpaceInfinity${core}Core PRIVATE Source)
         if(MSVC)

@@ -51,7 +51,7 @@ public:
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
-    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,3,variant),std::memory_order_relaxed);}
+    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,6,variant),std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;

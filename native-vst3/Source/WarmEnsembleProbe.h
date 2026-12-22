@@ -5,14 +5,20 @@
 #include "ManualUnison.h"
 namespace infinity {
 struct WarmEnsembleProbe {
+    // Experimental only: avoid changing zero-detune output; phase remains
+    // fixed for a held note. No user state or production default changes.
+    static int atDetune(int variant,float detune) noexcept {
+        return variant>=4&&detune<=0.f?0:variant;
+    }
     static bool supported(int count) noexcept {return count>=8&&count%2==0;}
     static float strength(float blend) noexcept {return std::min(1.f,std::max(0.f,blend/.75f));}
     static float weight(int tap,int count,float blend,int variant=1) noexcept {
         // New experiments alter only balance, retaining centre phase and
         // detune. This avoids the fixed-phase comb observed in variant 1.
+        if(variant==6)return EnsembleUnison::weight(tap,count,blend);
         if(variant>=2&&count>=8){
             const int centres=EnsembleUnison::centres(count);
-            const float share=1.f-(variant==2?.64f:.78f)*blend;
+            const float share=1.f-((variant==2||variant==4)?.64f:.78f)*blend;
             return EnsembleUnison::isCentre(tap,count)?share/float(centres):(1.f-share)/float(count-centres);
         }
         if(!supported(count))return EnsembleUnison::weight(tap,count,blend);
@@ -20,16 +26,31 @@ struct WarmEnsembleProbe {
         return EnsembleUnison::isCentre(tap,count)?share/2.f:(1.f-share)/float(count-2);
     }
     static float stereo(int tap,int count,int oscillator,float blend,int variant=1) noexcept {
+        if(variant==6)return EnsembleUnison::stereo(tap,count,oscillator);
         if(variant>=2&&count>=8){
             const double x=EnsembleUnison::position(tap,count);
-            const double p=(variant==2?.55:.70)*strength(blend);
+            const double p=((variant==2||variant==4)?.55:.70)*strength(blend);
             return float(x*(1.17+p-.17*std::abs(x)-p*std::abs(x)));
         }
         if(!supported(count)||!EnsembleUnison::isCentre(tap,count))return EnsembleUnison::stereo(tap,count,oscillator);
         return (tap<count/2?-.75f:.75f)*strength(blend);
     }
     static double phaseOffset(int tap,int count,int group,int oscillator,float randomness,double randomUnit,float blend,int variant=1) noexcept {
-        if(variant>=2)return EnsembleUnison::phaseOffset(tap,count,group,oscillator,randomness,randomUnit);
+        if(variant>=2){
+            const double original=EnsembleUnison::phaseOffset(tap,count,group,oscillator,randomness,randomUnit);
+            // Test-only. Never rotate the coherent center or change pitch.
+            // A retains the old phase pattern; B gets a blend-scaled, mirrored
+            // outer pattern. Preserve exact zero-blend behavior and random term.
+            if(variant<4||oscillator==0||count<8||blend<=0||EnsembleUnison::isCentre(tap,count))return original;
+            const double x=EnsembleUnison::position(tap,count);
+            const double direction=group%2==0?1.:-1.;
+            const int radialIndex=std::min(tap,count-1-tap)+1;
+            const double position=double(radialIndex)*.6180339887498948482;
+            const double radial=(variant==4||variant==6)?.08+.32*(position-std::floor(position)):.10+.30*x*x;
+            const double target=direction*std::copysign(radial,x);
+            const double originalDeterministic=EnsembleUnison::phaseOffset(tap,count,group,oscillator,0.,0.);
+            return original+strength(blend)*(target-originalDeterministic);
+        }
         if(!supported(count)||!EnsembleUnison::isCentre(tap,count))
             return EnsembleUnison::phaseOffset(tap,count,group,oscillator,randomness,randomUnit);
         return (tap<count/2?-.016:.016)*strength(blend);

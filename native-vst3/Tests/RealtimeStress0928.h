@@ -10,6 +10,7 @@
 #include <stdexcept>
 #include <vector>
 #include <fstream>
+#include <iomanip>
 #include <future>
 #include <thread>
 #include <atomic>
@@ -47,9 +48,10 @@ inline int run(const juce::File& out){
     std::ofstream tailCsv(out.getChildFile("tail-windows.csv").getFullPathName().toStdString());
     tailCsv<<"rate,block,voices,notes,wave,window,callbacks,mean_ms,p99_ms,max_ms,deadline_ms,misses,min_active,max_active,max_released,rms\n";
     const int chord[]{48,51,55,58,60,63,67,70,36,43,72,74,75,79,82,84};
+    unsigned traceOrdinal=0;
     auto measure=[&](int rate,int block,int voices,int notes,int scenario,int wave,float detune,bool audioFile){
         setup(voices,wave<0?0:wave,detune);
-        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20);
+        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&scenario!=23);
         if(wave<0){if(p->importSample(fixture,true).failed())throw std::runtime_error("sample import");set("sampleLoop",wave==-1?1.f:0.f);set("sampleLoopFade",0);set("sampleReverse",scenario==2?1.f:0.f);set("declickEnabled",1);}
         // Supplementary tests explicitly choose one independent stress axis.
         if(wave>=0){
@@ -71,7 +73,43 @@ inline int run(const juce::File& out){
             if(scenario==17){set("wavetableScan",.35f);set("osc2Wave",38);set("independentWTPos",1);set("osc2WTPos",.67f);}
             if(scenario==18)set("osc2Wave",2); // explicit Pulse (0 means Follow A)
             if(scenario==19)set("osc2Wave",3); // explicit Sine
+            if(scenario==23){set("attack",.025f);set("release",.9f);set("osc2Wave",0);}
             if(scenario==20){set("attack",.025f);set("release",.9f);set("filterRelease",.005f);set("filterEnvAmount",.18f);set("osc2Wave",0);}
+            if(scenario==24||scenario==25){
+                // Route the original dynamic matrix, either shared free LFO
+                // or note-local retrigger + amp envelope. Clear any old route.
+                set("osc2Wave",0);
+                for(int src=4;src<8;++src)for(int slot=0;slot<3;++slot){
+                    set("modRoute"+juce::String(src)+"_"+juce::String(slot),0);
+                    set("modDepth"+juce::String(src)+"_"+juce::String(slot),0);
+                }
+                for(int lfo=0;lfo<3;++lfo){
+                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Enabled"),1);
+                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Mode"),scenario==25?1.f:0.f);
+                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Mono"),0);
+                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Sync"),0);
+                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Speed"),.7f+float(lfo)*.33f);
+                }
+                const int targets[3][3]{{2,4,9},{8,12,13},{10,15,16}};
+                for(int lfo=0;lfo<3;++lfo)for(int slot=0;slot<3;++slot){
+                    set("modRoute"+juce::String(lfo+4)+"_"+juce::String(slot),float(targets[lfo][slot]));
+                    set("modDepth"+juce::String(lfo+4)+"_"+juce::String(slot),.14f);
+                }
+                if(scenario==25){set("modRoute7_0",23);set("modDepth7_0",.18f);}
+            }
+            if(scenario==26){
+                set("wave",37);set("osc2Wave",38);set("independentWTPos",1);set("wavetableScan",.28f);set("osc2WTPos",.65f);
+                set("oscTransition",.6f);set("oscTransitionDirection",1);set("oscTransitionTime",.45f);
+                set("subEnabled",1);set("subLevel",.24f);set("noiseLevel",.19f);
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Enabled"),1);
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Mode"),0);
+                for(int slot=0;slot<4;++slot){const char* names[]{"noiseLevel","subLevel","wavetableScan","osc2WTPos"};
+                    const int target=p->flexibleTargetIndex(names[slot]);if(target<0)throw std::runtime_error("flexible route missing");
+                    p->assignFlexibleSource(3,slot,target);set(SpaceInfinityProcessor::flexibleDepthId(3,slot),.1f);
+                }
+            }
+            if(scenario==27){set("osc1Warp",2);set("osc1WarpAmount",.55f);set("osc1WarpSpread",.3f);set("osc1WTSpread",.2f);set("wavetableScan",.32f);}
+            if(scenario==28){set("osc1Warp",4);set("osc1WarpAmount",.57f);set("osc2Warp",3);set("osc2WarpAmount",.35f);set("osc2Wave",0);set("wavetableScan",.32f);}
             if(scenario==21||scenario==22){
                 set("osc2Wave",0);set("filterMode",scenario==21?1.f:4.f);set("stereoFilterUpgrade",1);
                 set("analogueLabEnabled",1);set("analogueLabRange",scenario==21?0.f:1.f);set("analogueVCADrive",.35f);
@@ -82,7 +120,7 @@ inline int run(const juce::File& out){
         p->prepareToPlay(rate,block);
         juce::AudioBuffer<float> audio(2,block);
         juce::MidiBuffer midi;midi.ensureSize(4096);
-        int frames=scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
+        int frames=scenario==23?rate*6:scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
         int blocks=(frames+block-1)/block;
         std::vector<double> times;times.reserve(size_t(blocks));
         struct TailWindow {std::vector<double> times;int misses=0,minActive=24,maxActive=0,maxReleased=0;double energy=0;uint64_t samples=0;};
@@ -90,6 +128,12 @@ inline int run(const juce::File& out){
         if(scenario==20)for(auto& w:tailWindows)w.times.reserve(size_t(blocks));
         double sumL=0,sumR=0,cross=0;float peak=0,maxStep=0,prevL=0,prevR=0;
         int misses=0,shift=0,peakActive=0,peakReleased=0;std::array<int,2> counts{};const double deadline=1000.*block/rate;
+        // Diagnostic-only callback traces. Allocation/reserve and file writes
+        // happen outside the timed processBlock; do not instrument production.
+        struct CallbackTrace {int index,eventCount,active,released;double milliseconds;};
+        const bool trace=((scenario==1||scenario==13||scenario==20)&&voices==16&&notes==8)
+            ||scenario==23;
+        std::vector<CallbackTrace> traces;if(trace)traces.reserve(size_t(blocks));
         rtalloc::Counts allocationCounts;
         std::unique_ptr<juce::AudioFormatWriter> writer;
         if(audioFile){auto file=out.getChildFile("render-"+juce::String(wave)+"-"+juce::String(notes)+"-"+juce::String(scenario)+".wav");auto stream=file.createOutputStream();juce::WavAudioFormat fmt;if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}if(!writer)throw std::runtime_error("WAV writer");}
@@ -102,12 +146,19 @@ inline int run(const juce::File& out){
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n]+shift,.8f),block/2);
             }
             if(scenario==2&&i%4==0){set("osc1Detune",float(i%32)/31.f);set("osc2Detune",1.f-float(i%32)/31.f);}
+            if(scenario==23&&i>0&&i%std::max(1,rate/(block*8))==0){
+                for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]+shift),0);
+                shift=(shift+2)%6;
+                for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n]+shift,.8f),block/2);
+            }
             if(scenario==20&&i*block<=rate/2&&rate/2<(i+1)*block)
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]),rate/2-i*block);
+            const int eventCount=trace?midi.getNumEvents():0;
             const auto begin=std::chrono::steady_clock::now();{rtalloc::Scope allocationScope(allocationCounts);p->processBlock(audio,midi);}
             const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
             times.push_back(ms);if(ms>deadline)++misses;
             counts=p->activeVoiceCountsForTesting();peakActive=std::max(peakActive,counts[0]);peakReleased=std::max(peakReleased,counts[1]);
+            if(trace)traces.push_back({i,eventCount,counts[0],counts[1],ms});
             TailWindow* window=nullptr;
             if(scenario==20){
                 const double t=double(i*block)/rate;
@@ -124,6 +175,15 @@ inline int run(const juce::File& out){
                 if(window){window->energy+=double(l)*l+double(r)*r;window->samples+=2;}
             }
             if(writer&&!writer->writeFromAudioSampleBuffer(audio,0,block))throw std::runtime_error("WAV write");
+        }
+        if(trace){
+            if(traces.size()!=size_t(blocks))throw std::runtime_error("incomplete callback traces");
+            auto traceFile=out.getChildFile("callback-trace-"+juce::String(rate)+"-"+juce::String(block)+"-"+juce::String(voices)+"-"+juce::String(notes)+"-"+juce::String(scenario)+"-"+juce::String(wave)+"-"+juce::String(audioFile?1:0)+"-"+juce::String(int(detune*1000.f))+"-"+juce::String(int(traceOrdinal++))+".csv");
+            std::ofstream log(traceFile.getFullPathName().toStdString());
+            log<<std::setprecision(17);
+            log<<"index,midi_events,active,released,milliseconds,deadline_ms\n";
+            for(const auto& c:traces)log<<c.index<<','<<c.eventCount<<','<<c.active<<','<<c.released<<','<<c.milliseconds<<','<<deadline<<'\n';
+            if(!log)throw std::runtime_error("callback trace write");
         }
         if(peak<1.e-6f)throw std::runtime_error("silent test");
         if(scenario==20){
@@ -219,6 +279,17 @@ inline int run(const juce::File& out){
             report.flush();
         }
     };
+    // Compact repeated ABBA harness. Two separate baseline and candidate
+    // binaries tested in alternating order to expose runner clock/load noise.
+    if(std::getenv("INFINITY_RT_INTERLEAVE")){
+        for(int rate:{48000,96000})for(int wave:{0,37}){
+            measure(rate,128,1,1,0,wave,.75f,false);
+            measure(rate,128,16,8,0,wave,.75f,false);
+            measure(rate,128,16,8,13,wave,.75f,false);
+        }
+        for(int scenario:{3,4,18,19,24,25})measure(48000,128,16,8,scenario,scenario==18?1:scenario==19?2:0,.75f,false);
+        return 0;
+    }
     // Explicit allocation-sensitive cases, with identical baseline/candidate harness.
     for(int scenario:{14,15,16})for(int block:{64,256})measure(48000,block,4,4,scenario,0,.5f,false);
     // Target the new pulse and upper-mip two-frame morph kernels.
@@ -234,6 +305,10 @@ inline int run(const juce::File& out){
         for(int wave:{0,37})measure(rate,128,16,8,20,wave,.75f,false);
     measure(48000,256,16,8,20,0,.75f,true);
     for(int scenario:{21,22})for(int wave:{0,37})measure(48000,256,16,8,scenario,wave,.75f,true);
+    for(int count:{8,16})for(int wave:{0,37})measure(48000,128,count,8,23,wave,.75f,false);
+    for(int scenario:{3,4,24,25,28})for(int wave:{0,37})measure(48000,256,16,8,scenario,wave,.75f,true);
+    for(int scenario:{26,27})measure(48000,256,16,8,scenario,37,.75f,true);
+
     // Quick candidate-to-candidate diagnostic; complete matrix remains the
     // required release acceptance test, without this environment setting.
     if(std::getenv("INFINITY_RT_TARGETED")){

@@ -44,7 +44,7 @@ for p in sorted(root.glob('legacy-*.wav')):
     assert len(parts)==10,parts
     _,note,shape,count,oscillators,notes,blend,width,detune,random=map(int,parts)
     a=metrics(x,rate,note)
-    for variant in ('fixedphase','balanced','wide'):
+    for variant in ('balanced-phase','wide-phase','phase-only'):
         r,y=read(root/(variant+'-'+key));assert r==rate and x.shape==y.shape
         b=metrics(y,rate,note)
         delta={k:b[k]-a[k] for k in a if a[k] is not None and b[k] is not None}
@@ -54,6 +54,6 @@ for p in sorted(root.glob('legacy-*.wav')):
                          legacy=a,experiment=b,delta=delta,level_match_gain_db=20*np.log10(gain),
                          harmonic_band_deltas_db=harmonic,worst_harmonic_band_delta_db=min(harmonic) if harmonic else None))
 assert len(rows)==54,len(rows)
-report=dict(cases=rows,warning="Native experimental voicings only; variant 1 had a strong harmonic comb in prior Windows capture. No production selection or subjective listening claim. RMS matched. Both oscillators follow exact same shape.")
+report=dict(cases=rows,warning="Native experimental voicings only; previous fixedphase and weight-only variants had harmonic combs; this run uses phase hypotheses with exact zero-detune guard. No production selection or subjective listening claim. RMS matched. Both oscillators follow exact same shape.")
 (root/'warm-comparison.json').write_text(json.dumps(report,indent=2,allow_nan=False))
 print(json.dumps(report,indent=2,allow_nan=False))

@@ -30,7 +30,7 @@ inline int run(const juce::File& dir){
         juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(4096);
         const int frames=rate*(notes>1?3:2);
         const int intervals[]{0,3,7,10,12,15,19,22};
-        const char* variantNames[]{"legacy","fixedphase","balanced","wide"};
+        const char* variantNames[]{"legacy","fixedphase","balanced","wide","balanced-phase","wide-phase","phase-only"};
         auto file=dir.getChildFile(juce::String(variantNames[variant])+"-"+juce::String(rate)+"-"+juce::String(note)+"-"+juce::String(shape)+"-"+juce::String(count)+"-"+juce::String(oscillators)+"-"+juce::String(notes)+"-"+juce::String(int(blend*100))+"-"+juce::String(int(width*100))+"-"+juce::String(int(detune*100))+"-"+juce::String(int(random*100))+".wav");
         auto stream=file.createOutputStream();juce::WavAudioFormat format;std::unique_ptr<juce::AudioFormatWriter> writer;
         if(stream){writer.reset(format.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}
@@ -47,7 +47,7 @@ inline int run(const juce::File& dir){
         }
         p->releaseResources();
     };
-    for(int variant:{0,1,2,3}){
+    for(int variant:{0,4,5,6}){
         for(int note:{45,57,69})for(int oscillators:{1,2})measure(48000,note,0,16,oscillators,1,.75f,variant);
         for(int shape:{1,37})measure(48000,57,shape,16,2,1,.75f,variant);
         for(int count:{8,12})measure(48000,57,0,count,2,1,.75f,variant);
