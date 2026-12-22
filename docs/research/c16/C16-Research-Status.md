@@ -133,3 +133,15 @@ actual per-tap counts from VST3 wrapper. Must compile/test on Windows and
 Mac, confirm all wrapper parameter names and rack empty before using as
 evidence. Add pluginval separately when available. Keep strict original
 native and release gates, no expensive duplicate run.
+
+## 19:09 UTC runner status correction
+
+Run 51141326926 remains in progress. Windows job 157937531695 completed
+baseline build and measurement and is building C15. macOS job 157937532473
+was cancelled at 19:06:57 UTC after 15 minutes queued; runner_id=0, no
+runner name or steps, and job log API returns BlobNotFound. No macOS C15
+build or result from this attempt. Cause unconfirmed. Do not duplicate the
+running Windows job. After it finishes, inspect actual evidence and latest
+pending jobs; if needed schedule only a standard macOS attempt under the
+existing public-repository/no-paid-service constraints. Never report a
+macOS pass based on the previous candidate or this cancellation.
