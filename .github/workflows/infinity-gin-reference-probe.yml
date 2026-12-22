@@ -1,0 +1,44 @@
+name: Infinity original Gin oscillator reference probe
+on:
+  push:
+    branches: [codex/gin-reference-probe]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure upstream-pinned Gin probe
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            cmake -S experiments/gin-unison -B build-gin-reference -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
+          else
+            cmake -S experiments/gin-unison -B build-gin-reference -A x64
+          fi
+      - name: Build native Release
+        run: cmake --build build-gin-reference --config Release --target InfinityGinProbe --parallel 3
+      - name: Run isolated original DSP comparison
+        run: |
+          mkdir -p release/gin-reference
+          exe=$(find build-gin-reference/InfinityGinProbe_artefacts -type f \( -name InfinityGinProbe -o -name InfinityGinProbe.exe \) | head -1)
+          test -n "$exe" && test -f "$exe"
+          "$exe" release/gin-reference/results.csv
+      - name: Verify completeness and summarize
+        run: python experiments/gin-unison/report.py release/gin-reference/results.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gin-reference-${{ matrix.os }}
+          path: release/gin-reference/
+          if-no-files-found: warn
+          retention-days: 7
