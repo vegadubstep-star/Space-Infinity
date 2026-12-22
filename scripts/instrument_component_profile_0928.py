@@ -19,7 +19,7 @@ rep('void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::
 rep('    for(int s=0;s<b.getNumSamples();++s){\n        const float smoothedDetune=globalDetuneSmoothing.getNextValue();\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)',
     '    for(int s=0;s<b.getNumSamples();++s){\n        const bool profileSample=prof::nextSample();prof::Region globalProbe(profileSample,prof::GlobalPrep);\n        const float smoothedDetune=globalDetuneSmoothing.getNextValue();\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)')
 rep('        for(size_t workSlot=0;workSlot<voiceWork.count;){','        globalProbe.stop();\n        for(size_t workSlot=0;workSlot<voiceWork.count;){\n            prof::Region voiceProbe(profileSample,prof::VoiceDispatch);')
-rep('            if(localModulation)voiceModulation=','            voiceProbe.mark(prof::VoiceMod);\n            if(localModulation)voiceModulation=')
+rep('            if(localModulation&&!voiceSpecificLfos)voiceModulation=','            voiceProbe.mark(prof::VoiceMod);\n            if(localModulation&&!voiceSpecificLfos)voiceModulation=')
 rep('            const float filterEnv=(upgraded','            voiceProbe.mark(prof::FilterControl);\n            const float filterEnv=(upgraded')
 rep('            const float voiceDetune=','            voiceProbe.mark(prof::EnvelopePitch);\n            const float voiceDetune=')
 rep('            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;',

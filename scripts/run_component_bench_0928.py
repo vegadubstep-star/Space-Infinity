@@ -3,11 +3,11 @@ import pathlib,subprocess,platform
 root=pathlib.Path("native-vst3/build")
 directory=pathlib.Path("release/realtime/components")
 directory.mkdir(parents=True,exist_ok=True)
-tests=["SharedVoiceControls","CircuitVoicingPair","WarpedBuiltinStack","SignatureNeon","DynamicBuiltinStack","DriftFast","SharedCutoffTarget"]
+tests=["SharedVoiceControls","CircuitVoicingPair","WarpedBuiltinStack","SignatureNeon","DynamicBuiltinStack","DriftFast","SharedCutoffTarget","LfoFrameMemo"]
 if platform.machine().lower() in ("amd64","x86_64"):
-    tests += ["PostVoiceSoA"]
+    tests += ["PostVoiceSoA","PositiveSaw","PositivePulse"]
 if platform.machine().lower() in ("arm64","aarch64"):
-    tests += ["UnisonTableNeonProbe","UnisonNeonContiguous"]
+    tests += ["UnisonTableNeonProbe","UnisonNeonContiguous","PositiveNeon"]
 for name in tests:
     stem="SpaceInfinity"+name+"Core"
     candidates=[p.resolve() for p in root.rglob("*") if p.is_file() and p.name in (stem,stem+".exe")]
@@ -16,3 +16,4 @@ for name in tests:
     (directory/(name+".txt")).write_text(p.stdout+"\n"+p.stderr)
     print(stem,p.stdout,p.stderr,sep="\n",flush=True)
     p.check_returncode()
+

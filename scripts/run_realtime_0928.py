@@ -7,7 +7,7 @@ assert len(candidates)==1, candidates
 kind=sys.argv[1]
 directory=pathlib.Path('release/realtime',kind).resolve()
 directory.mkdir(parents=True,exist_ok=True)
-arg='--warm-ensemble-0928' if kind=='warm' else '--realtime-stress-0928'
+arg={'warm':'--warm-ensemble-0928','sparse':'--sparse-unison-0928'}.get(kind,'--realtime-stress-0928')
 command=[str(candidates[0]),arg,str(directory)]
 start=time.monotonic()
 with subprocess.Popen(command) as child:
@@ -27,3 +27,4 @@ report=dict(machine=machine,return_code=code,elapsed_seconds=time.monotonic()-st
             note='RSS of Smoke main process sampled every 0.25 seconds (includes preset/wav data and GUI process); not a true high-water mark.')
 (directory/'process-memory.json').write_text(json.dumps(report,indent=2))
 if code: raise subprocess.CalledProcessError(code,command)
+

@@ -9,6 +9,7 @@
 #if defined(__x86_64__) || defined(_M_X64)
 #include "PostVoiceSoA.h"
 #endif
+#include "SparseOscWork.h"
 #include "MusicalTail.h"
 #include "SampleDirectionFade.h"
 #include "VoiceExtensions.h"
@@ -57,6 +58,8 @@ public:
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
     void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,10,variant),std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
+    void useSparseUnisonForTesting(bool enabled){useSparseUnison.store(enabled,std::memory_order_relaxed);sparseOscWork.rendered=0;}
+    uint64_t sparseUnisonFramesForTesting() const noexcept{return sparseOscWork.rendered;}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
@@ -434,6 +437,9 @@ private:
     juce::SmoothedValue<float> airCutoffSmoothing,airFilterMix,pinkNoiseMix;
     juce::SmoothedValue<double,juce::ValueSmoothingTypes::Multiplicative> sampleTuneRatio;
     std::array<float,4> pinkNoisePoles{};
+    // Resident experimental phase cache; never allocated in renderBlock.
+    infinity::experiments::SparseOscWork<24> sparseOscWork;
+    std::atomic<bool> useSparseUnison{true}; // diagnostic candidate only; native parity and timing gates required
     std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
 #if defined(__x86_64__) || defined(_M_X64)
     infinity::postsoa::Bank postVoiceBank;

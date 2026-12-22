@@ -100,6 +100,7 @@ struct UnisonRateRamp {
     // Conservative boundary: all currently interpolated tap LODs clamp to
     // zero below this increment. Endpoints bound the entire linear log ramp.
     double topMipRateLimit() const noexcept { return topMipLimit; }
+    bool settled() const noexcept { return remaining==0; }
 
     void prepare(const Rates& next, int count, int newTopology, int samples) {
         if (topology != newTopology) {
