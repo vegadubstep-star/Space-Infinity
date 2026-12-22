@@ -126,3 +126,38 @@ Existing .75 held rows and shared vs local modulation retained; two
 six-second rapid chord cases unchanged. Native tests pending; compact
 percentile sample size remains limited, long overlap captures 2250
 callbacks per trial. No duplicate workflow.
+
+## C14b terminal Windows evidence, 18:50 UTC, 22 December 2026
+
+Actual GitHub run 51120120440 completed success, job 157863210073.
+Downloaded artifact 17580209833; SHA256
+58d4f324e2085945ee864bcf87333ffa5813c4d0006c082e15b2d49227567586,
+verified archive CRC. Windows: 108/108 native CTest passed (316.62s);
+119/119 factory native audits, all original input SHA256 and 1122
+channel/section audio hashes identical to candidate 13. All 54 baseline
+and candidate WAV files exact. These are not performance passes.
+
+Targeted 287 rows: 176 failed callback cases, total misses 50900 -> 52190.
+Median gains mean -1.124%, p99 -0.714%, p99.9 -0.275%, max -0.400%.
+ABBA 18 rows median mean -0.162%, p99/p99.9 +8.170%. At 48k/128,
+16+16 taps, overlap scenario 1, 24 active/16 releasing, saw mean
+3.83164 -> 3.90842ms and p99 5.2328 -> 5.3344ms, 71 -> 71 misses;
+table mean 5.37731 -> 5.49564ms and p99 7.4412 -> 7.5044ms,
+86 -> 94 misses. Available callback budget 2.66667ms. These timings
+include scheduling noise; the repeated same-binary isolated mode trials
+are decisive evidence NOT to choose either packed path by default.
+
+Same-binary x64 mode 2 (packed scalar load) vs mode 1 (prior adjacent):
+9/9 PCM parity, median mean -2.298%, p99 -2.483%, p99.9 +0.837%,
+max +6.212%; total misses 11813 -> 12385. Mode 3 (packed gather):
+9/9 PCM exact, median mean -3.156%, p99 -1.080%, p99.9 -1.179%,
+max -2.996%; misses 11874 -> 12486. Explicitly restore the measured
+prior adjacent mode as production default on x64, avoid constructing
+packed bank in mode 0/1; modes 2-4 remain diagnostic only. Native C15
+same-binary packet tests now use mode 1 as baseline (plus separately
+sparse saw comparison). C15 paired baseline remains actual C14b commit
+8d7c4c1367cb39901d66d55ed31f18961f213105, whose default is packed, so
+reversion is itself measured and all default 54 files must remain exact.
+No reduction of 4x, count, release, waveform, interpolation, gain,
+width, or audio-rate modulation. ARM default untouched.
+No release or payment authorized by this diagnostic evidence.

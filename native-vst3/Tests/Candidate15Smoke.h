@@ -112,10 +112,10 @@ inline int run(const juce::File& dir){
      if(sparse&&wave!=0)continue;
      const int taps=16,notes=8,mode=4;
      const int block=rate==44100?64:rate==48000?128:256;
-     auto a=capture(rate,block,wave,taps,notes,scenario,2,sparse,true);
+     auto a=capture(rate,block,wave,taps,notes,scenario,1,sparse,true);
      auto b=capture(rate,block,wave,taps,notes,scenario,mode,false,true);
      auto b2=capture(rate,block,wave,taps,notes,scenario,mode,false,true);
-     auto a2=capture(rate,block,wave,taps,notes,scenario,2,sparse,true);
+     auto a2=capture(rate,block,wave,taps,notes,scenario,1,sparse,true);
      const auto d=difference(a,b),d2=difference(a2,b2);
      const double err=d.max,repeatErr=d2.max;
      const size_t family=wave==0?0:1;

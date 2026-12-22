@@ -527,7 +527,10 @@ void SpaceInfinityProcessor::useCandidate13ForTesting(int mode){
 void SpaceInfinityProcessor::useCandidate14ForTesting(int mode){
     mode=juce::jlimit(0,4,mode);
 #if defined(__x86_64__) || defined(_M_X64)
-    candidate14PackedBank=useAvx2Saw&&mode!=1?diagnosticPackedX64Bank().data():nullptr;
+    // Native C14b same-binary ABBA showed both packed paths slower than
+    // prior adjacent interpolation. Do not construct the packed bank for
+    // production/default mode 0. The experimental modes remain explicit.
+    candidate14PackedBank=useAvx2Saw&&mode>=2?diagnosticPackedX64Bank().data():nullptr;
 #endif
     candidate14PackedFrames=candidate15SawPacketFrames=candidate15TablePacketFrames=0;
     candidate14Mode.store(mode,std::memory_order_relaxed);
@@ -604,7 +607,7 @@ float SpaceInfinityProcessor::oscillatorSample(double phase,int wave){
 }
 SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory,bool installIncludedBanks):juce::AudioProcessor(BusesProperties().withInput("Sidechain",juce::AudioChannelSet::stereo(),false).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,&parameterUndo,"PARAMETERS",makeLayout()){
     useAvx2Saw=infinity::sawAvx2Available();
-    useCandidate14ForTesting(0); // candidate exact packed interpolation; construction only
+    useCandidate14ForTesting(0); // verified prior adjacent interpolation; no diagnostic bank
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -2626,10 +2629,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                        rate<512.*unisonRateRamps[oscIndex].topMipRateLimit()&&stackLevel*stackMinWeight[oscIndex]>0.f){
                         // Same exact adjacent interpolation, but read the already rounded
                         // value/difference pair rather than load and subtract two floats.
-                        // Mode 0/2 uses scalar loads + AVX2 arithmetic; 3 uses AVX2 gather;
-                        // 1 is the exact pre-C14 path for same-binary ABBA. No change
+                        // Modes 0/1 use prior adjacent interpolation. Mode 2/4 uses
+                        // scalar loads + AVX2 arithmetic; 3 uses AVX2 gather. No change
                         // to phase, mip selection, morph, pan, gain or accumulation.
-                        if(packedTableBank!=nullptr&&packedMode!=1){
+                        if(packedTableBank!=nullptr&&packedMode>=2){
                             const auto* first=packedTableBank+(frame.first-builtinMipBank().data());
                             const auto* second=packedTableBank+(frame.second-builtinMipBank().data());
                             const infinity::PackedFrameRead packed{first,second,frame.frameMix};
