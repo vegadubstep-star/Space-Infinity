@@ -3,9 +3,9 @@ import pathlib,subprocess,platform
 root=pathlib.Path("native-vst3/build")
 directory=pathlib.Path("release/realtime/components")
 directory.mkdir(parents=True,exist_ok=True)
-tests=["SharedVoiceControls","CircuitVoicingPair","WarpedBuiltinStack","SignatureNeon","DynamicBuiltinStack","DriftFast","SharedCutoffTarget","LfoFrameMemo"]
+tests=["SharedVoiceControls","CircuitVoicingPair","WarpedBuiltinStack","SignatureNeon","DynamicBuiltinStack","DriftFast","SharedCutoffTarget","LfoFrameMemo","PackedMip0","SampleSIMD"]
 if platform.machine().lower() in ("amd64","x86_64"):
-    tests += ["PostVoiceSoA","PositiveSaw","PositivePulse"]
+    tests += ["PostVoiceSoA","PositiveSaw","PositivePulse","AdjacentTable","VectorWarp"]
 if platform.machine().lower() in ("arm64","aarch64"):
     tests += ["UnisonTableNeonProbe","UnisonNeonContiguous","PositiveNeon"]
 for name in tests:

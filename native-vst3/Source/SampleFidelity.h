@@ -1,5 +1,10 @@
 #pragma once
 #include "SampleRead.h"
+#if defined(__SSE2__) || defined(_M_X64)
+#include <emmintrin.h>
+#elif defined(__aarch64__) || defined(_M_ARM64)
+#include <arm_neon.h>
+#endif
 
 namespace infinity::sampleread {
 // Fixed polyphase kernels. prepare() is called off the audio thread; reads do
@@ -46,10 +51,82 @@ public:
         const auto& kernels=table();const auto& a=kernels[size_t(b)][size_t(p)];const auto& c=kernels[size_t(b)][size_t(p+1)];
         const auto& d=kernels[size_t(b+1)][size_t(p)];const auto& e=kernels[size_t(b+1)][size_t(p+1)];
         const auto& full=kernels[bands][size_t(p)];const auto& fullNext=kernels[bands][size_t(p+1)];
+        // SIMD only for the full contiguous interior support. Preserve the
+        // original kernel interpolation and ordered float accumulation.
+        // Boundary, periodic wrap and every other configuration use the
+        // original path unchanged.
+#if defined(__SSE2__) || defined(_M_X64) || defined(__aarch64__) || defined(_M_ARM64)
+        if(interior){
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+            const int first=index-(taps/2-1);
+            alignas(16) float product[channels][taps];
+            const bool fullBand=step<=1;
+#if defined(__SSE2__) || defined(_M_X64)
+            const auto m=_mm_set1_ps(mix),f=_mm_set1_ps(blend);
+            auto stereoSum=_mm_setzero_ps();
+            for(int k=0;k<taps;k+=4){
+                __m128 w;
+                if(fullBand){
+                    const auto x=_mm_loadu_ps(full.data()+k);
+                    w=mix==0?x:_mm_add_ps(x,_mm_mul_ps(m,_mm_sub_ps(_mm_loadu_ps(fullNext.data()+k),x)));
+                }else{
+                    const auto x=_mm_loadu_ps(a.data()+k),y=_mm_loadu_ps(d.data()+k);
+                    const auto lo=_mm_add_ps(x,_mm_mul_ps(m,_mm_sub_ps(_mm_loadu_ps(c.data()+k),x)));
+                    const auto hi=_mm_add_ps(y,_mm_mul_ps(m,_mm_sub_ps(_mm_loadu_ps(e.data()+k),y)));
+                    w=_mm_add_ps(lo,_mm_mul_ps(f,_mm_sub_ps(hi,lo)));
+                }
+                if constexpr(channels==2){
+                    const auto l=_mm_mul_ps(w,_mm_loadu_ps(data[0]+first+k));
+                    const auto r=_mm_mul_ps(w,_mm_loadu_ps(data[1]+first+k));
+                    const auto low=_mm_unpacklo_ps(l,r),high=_mm_unpackhi_ps(l,r);
+                    stereoSum=_mm_add_ps(stereoSum,low);
+                    stereoSum=_mm_add_ps(stereoSum,_mm_movehl_ps(low,low));
+                    stereoSum=_mm_add_ps(stereoSum,high);
+                    stereoSum=_mm_add_ps(stereoSum,_mm_movehl_ps(high,high));
+                }else for(size_t ch=0;ch<channels;++ch)_mm_store_ps(product[ch]+k,_mm_mul_ps(w,_mm_loadu_ps(data[ch]+first+k)));
+            }
+            if constexpr(channels==2){alignas(16) float sums[4];_mm_store_ps(sums,stereoSum);output[0]=sums[0];output[1]=sums[1];return output;}
+#else
+            const auto m=vdupq_n_f32(mix),f=vdupq_n_f32(blend);
+            auto stereoSum=vdup_n_f32(0.f);
+            for(int k=0;k<taps;k+=4){
+                float32x4_t w;
+                if(fullBand){
+                    const auto x=vld1q_f32(full.data()+k);
+                    w=mix==0?x:vaddq_f32(x,vmulq_f32(m,vsubq_f32(vld1q_f32(fullNext.data()+k),x)));
+                }else{
+                    const auto x=vld1q_f32(a.data()+k),y=vld1q_f32(d.data()+k);
+                    const auto lo=vaddq_f32(x,vmulq_f32(m,vsubq_f32(vld1q_f32(c.data()+k),x)));
+                    const auto hi=vaddq_f32(y,vmulq_f32(m,vsubq_f32(vld1q_f32(e.data()+k),y)));
+                    w=vaddq_f32(lo,vmulq_f32(f,vsubq_f32(hi,lo)));
+                }
+                if constexpr(channels==2){
+                    const auto l=vmulq_f32(w,vld1q_f32(data[0]+first+k));
+                    const auto r=vmulq_f32(w,vld1q_f32(data[1]+first+k));
+                    const auto low=vzip1q_f32(l,r),high=vzip2q_f32(l,r);
+                    stereoSum=vadd_f32(stereoSum,vget_low_f32(low));
+                    stereoSum=vadd_f32(stereoSum,vget_high_f32(low));
+                    stereoSum=vadd_f32(stereoSum,vget_low_f32(high));
+                    stereoSum=vadd_f32(stereoSum,vget_high_f32(high));
+                }else for(size_t ch=0;ch<channels;++ch)vst1q_f32(product[ch]+k,vmulq_f32(w,vld1q_f32(data[ch]+first+k)));
+            }
+            if constexpr(channels==2){vst1_f32(output.data(),stereoSum);return output;}
+#endif
+            for(size_t ch=0;ch<channels;++ch)for(int k=0;k<taps;++k)output[ch]+=product[ch][k];
+            return output;
+        }
+#endif
         for(int tap=0;tap<taps;++tap){
             int sample=index+tap-(taps/2-1);
-            if(!interior){if(periodic){sample=start+(sample-start)%length;if(sample<start)sample+=length;}
-                else sample=std::clamp(sample,start,end);}
+            if(!interior){if(periodic){
+                // At most seven samples left/eight right of the normalized
+                // cursor. With at least a full kernel in the region, a single
+                // wrap is exactly equivalent to the original integer modulo.
+                if(length>=taps){if(sample<start)sample+=length;else if(sample>end)sample-=length;}
+                else{sample=start+(sample-start)%length;if(sample<start)sample+=length;}
+                }else sample=std::clamp(sample,start,end);}
             float weight;
             if(step<=1)weight=mix==0?full[size_t(tap)]:full[size_t(tap)]+mix*(fullNext[size_t(tap)]-full[size_t(tap)]);
             else {const float lower=a[size_t(tap)]+mix*(c[size_t(tap)]-a[size_t(tap)]);const float upper=d[size_t(tap)]+mix*(e[size_t(tap)]-d[size_t(tap)]);weight=lower+blend*(upper-lower);}
@@ -93,3 +170,4 @@ struct FidelityLoop {
     }
 };
 }
+

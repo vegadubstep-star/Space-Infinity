@@ -7,6 +7,9 @@
 #include "UnisonSawContiguous.h"
 #include "UnisonPulseContiguous.h"
 #include "UnisonTableContiguous.h"
+#include "AdjacentTable16.h"
+#include "VectorWarp16.h"
+#include "PackedMip0.h"
 #include "StereoCircuitKernels.h"
 #include "SharedVoiceControls.h"
 #include "LfoFrameMemo.h"
@@ -467,6 +470,19 @@ const std::vector<float>& builtinMipBank(){
         }();
     return mips;
 }
+#if defined(__aarch64__) || defined(_M_ARM64)
+// Shared immutable layout for scalar ARM mip-zero full 16 stacks only.
+// Constructed eagerly beside the exact existing FFT table, not in render.
+const std::vector<infinity::PackedMip0Frame>& builtinPackedMip0Bank(){
+    static const auto packed=[]{
+        const auto& mip=builtinMipBank();
+        std::vector<infinity::PackedMip0Frame> frames(size_t(51*17));
+        for(size_t i=0;i<frames.size();++i)frames[i].prepare(mip.data()+i*9*512);
+        return frames;
+    }();
+    return packed;
+}
+#endif
 }
 float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited,bool forceTable,float lodHint){
     wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
@@ -555,6 +571,9 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     oscillatorFrameSample(0.0,31,0);
     oscillatorFrameSample(0.0,4,0,.001,true); // Prepare the 102 authored basic frames before audio.
     oscillatorFrameSample(0.0,37,0,.001,true); // Prepare FFT mipmaps off the audio callback.
+#if defined(__aarch64__) || defined(_M_ARM64)
+    (void)builtinPackedMip0Bank(); // Immutable packed coefficients; off audio thread.
+#endif
     oscillatorSample(0.0,4); // Initialise lookup tables before audio processing.
     for(size_t i=0;i<macroValues.size();++i){
         const auto suffix=juce::String(int(i));
@@ -1287,10 +1306,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float width2=juce::jlimit(0.0f,1.0f,param("osc2Width")+0.5f*modulation[13]);
     const std::array<float,2> baseStackWidth{width1,width2};
     std::array<float,2> stackInverseNorm{},baseStackWidthGain{1,1},stackMinWeight{};
+#if defined(__x86_64__) || defined(_M_X64)
+    std::array<double,2> stackMaxSpread{};
+#endif
     for(size_t i=0;i<stackGeometry.size();++i){
         const auto& geometry=stackGeometry[i];
         stackInverseNorm[i]=1.f/geometry.normalisation;
         stackMinWeight[i]=*std::min_element(geometry.weights.begin(),geometry.weights.begin()+geometry.total);
+#if defined(__x86_64__) || defined(_M_X64)
+        for(int k=0;k<geometry.total;++k)stackMaxSpread[i]=std::max(stackMaxSpread[i],std::abs(geometry.spread[size_t(k)]));
+#endif
         if(voiced&&(i==0?unison1:unison2)>1)baseStackWidthGain[i]=1.f/std::sqrt(1+baseStackWidth[i]*baseStackWidth[i]*geometry.spreadPower);
     }
     const float filterScale=envelopeTimeScale(false);
@@ -2006,6 +2031,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 if(sparseEligible)sparseOscWork.flushOne(oscIndex,voiceSlot,phaseBank.data(),true);
                 const double detuneOffset=0.5198603854*spreadDelta*detuneScale;
+#if defined(__x86_64__) || defined(_M_X64)
+                // Evaluate only at table/warp dispatch. The actual tap rates
+                // are bounded by the continuous cached ratio bank and maximum
+                // current spread, with a conservative margin below Nyquist.
+                const auto canVectorWarp16=[&]{
+                    if(!useAvx2Saw||geometry.total!=16||!(rate>0.)||!(width>0.f)||
+                       !(stackLevel*stackMinWeight[oscIndex]>0.f))return false;
+                    const double offsetBound=std::abs(detuneOffset)*stackMaxSpread[oscIndex];
+                    return offsetBound<.99&&rate*(1.+offsetBound)<511.*unisonRateRamps[oscIndex].topMipRateLimit();
+                };
+#endif
                 if(sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
@@ -2234,6 +2270,15 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         shape>30?shape-1:shape,scan);
                     const auto& logarithms=unisonRateRamps[size_t(oscillator)].logarithms;
 #if defined(__x86_64__) || defined(_M_X64)
+                    // Full positive stack: same adjacent float pairs, all mips;
+                    // retain original path for every unsupported configuration.
+                    if(useAvx2Saw&&geometry.total==16&&rate>0.&&width>0.f&&
+                       rate<512.*unisonRateRamps[oscIndex].topMipRateLimit()&&stackLevel*stackMinWeight[oscIndex]>0.f){
+                        infinity::renderAdjacentTable16(phaseBank.data(),rates.data(),logarithms.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),rate,baseLod,allTopMip,
+                            frame,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     // Eight aligned phase lanes measured faster at 8+ taps,
                     // including mip-zero and single-frame interpolation.
                     if(useAvx2Saw&&geometry.total>=8&&geometry.total%8==0){
@@ -2246,6 +2291,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         infinity::renderTableAvx2(phase,extras.data(),rates.data(),logarithms.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
                             rate,baseLod,false,frame,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
+#elif defined(__aarch64__) || defined(_M_ARM64)
+                    if(allTopMip&&geometry.total==16&&rate>0.&&width>0.f&&
+                       stackLevel*stackMinWeight[oscIndex]>0.f){
+                        const auto first=size_t(frame.first-builtinMipBank().data())/(9*512);
+                        const auto& packed=builtinPackedMip0Bank();
+                        infinity::renderPackedMip0Positive16(phaseBank.data(),rates.data(),geometry.weights.data(),
+                            geometry.stereoSpread.data(),rate,packed[first],packed[first+1],
+                            frame.frameMix,stackLevel,width,raw,rawSide);
                         rememberWarp();return;
                     }
 #endif
@@ -2277,6 +2332,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     std::isfinite(rate)&&std::isfinite(scan)){
                     const auto read=infinity::WarpedFrameRead::prepare(builtinMipBank().data(),builtinTableBank().data(),
                         shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));
+#if defined(__x86_64__) || defined(_M_X64)
+                    if(canVectorWarp16()){
+                        infinity::renderVectorWarp16(phaseBank.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,
+                            0,0.f,0.f,false,0.f,0.f,read,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
+#endif
                     // Only the existing cached-LOD branch above may consume
                     // reused base LOD. If rate is zero the old reader uses raw.
                     infinity::renderDynamicBuiltinStack(phaseBank.data(),rates.data(),geometry.spread.data(),
@@ -2297,6 +2360,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     const auto index=size_t(oscillator);
                     const auto frame=infinity::WarpedFrameRead::prepare(builtinMipBank().data(),builtinTableBank().data(),
                         shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));
+#if defined(__x86_64__) || defined(_M_X64)
+                    if(canVectorWarp16()&&std::isfinite(v.priorWarpMod[index])&&std::isfinite(v.priorWarpAmount[index])){
+                        infinity::renderVectorWarp16(phaseBank.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,
+                            warp,juce::jlimit(0.f,1.f,amount),modulator,v.priorWarpMode[index]==warp,
+                            juce::jlimit(0.f,1.f,v.priorWarpAmount[index]),v.priorWarpMod[index],
+                            frame,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
+#endif
                     infinity::renderWarpedBuiltinStack(phaseBank.data(),rates.data(),geometry.spread.data(),
                         geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,detuneOffset,
                         warp,juce::jlimit(0.f,1.f,amount),modulator,v.priorWarpMode[index]==warp,
