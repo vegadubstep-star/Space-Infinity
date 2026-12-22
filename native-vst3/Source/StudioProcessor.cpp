@@ -450,14 +450,13 @@ float SpaceInfinityProcessor::nearestSampleZero(int source,float position,double
 }
 std::array<float,2> SpaceInfinityProcessor::outputScopeLevels()const{
     const unsigned end=scopeWrite.load(std::memory_order_acquire),span=juce::jlimit(32u,32768u,unsigned((getSampleRate()>0?getSampleRate():48000)*state.getRawParameterValue("scopeWindow")->load()));float peak=0;double energy=0;
-    for(unsigned i=0;i<span;++i){const auto index=size_t((end-span+i)%32768);peak=juce::jmax(peak,scopeMagnitudes[index].load(std::memory_order_relaxed));energy+=scopeEnergies[index].load(std::memory_order_relaxed);}return {peak,float(std::sqrt(energy/span))};
+    for(unsigned i=0;i<span;++i){const auto pair=scopeStereo.read(end-span+i);const auto l=pair[0],r=pair[1];peak=juce::jmax(peak,juce::jmax(std::abs(l),std::abs(r)));energy+=(l*l+r*r)*.5f;}return {peak,float(std::sqrt(energy/span))};
 }
 std::array<float,1024> SpaceInfinityProcessor::outputScope(bool fullRate,int channel)const{
     std::array<float,1024> result{};const unsigned end=scopeWrite.load(std::memory_order_acquire);
     const float hostRate=float(getSampleRate()>0?getSampleRate():48000);
     const unsigned span=fullRate?1024u:juce::jlimit(32u,32768u,unsigned(hostRate*state.getRawParameterValue("scopeWindow")->load()));
-    const auto& samples=channel==0?scopeLeft:channel==1?scopeRight:scopeSamples;
-    for(unsigned i=0;i<1024;++i)result[i]=samples[size_t((end-span+i*span/1024)%32768)].load(std::memory_order_relaxed);
+    for(unsigned i=0;i<1024;++i){const auto pair=scopeStereo.read(end-span+i*span/1024);result[i]=channel==0?pair[0]:channel==1?pair[1]:(pair[0]+pair[1])*.5f;}
     return result;
 }
 std::array<float,3> SpaceInfinityProcessor::compressorLevels()const{std::array<float,3> v{};for(size_t i=0;i<3;++i)v[i]=compLevels[i].load();return v;}
@@ -493,6 +492,11 @@ void SpaceInfinityProcessor::useGateCurveFromSteps(){
 }
 
 void SpaceInfinityProcessor::initialiseWorkflow(){
+    // Cache dynamic parameter identifiers off the audio thread.
+    for(size_t i=0;i<freeMacroParameters.size();++i)freeMacroParameters[i]=state.getRawParameterValue("freeMacro"+juce::String(int(i)));
+    const char* arpPrefixes[]{"stepPitch","stepOn","stepVelocity"};
+    for(size_t i=0;i<arpStepParameters.size();++i)for(size_t f=0;f<3;++f)
+        arpStepParameters[i][f]=state.getRawParameterValue(juce::String(arpPrefixes[f])+juce::String(int(i)));
     const char* prefixes[]{"delayWet","reverbWet"};
     const char* bands[]{"Low","Mid","High"};
     const char* fields[]{"Freq","Gain","Q"};
@@ -534,7 +538,7 @@ void SpaceInfinityProcessor::updateFlexibleRoutes(){
         flexibleActive.store(false,std::memory_order_relaxed);
         return;
     }
-    for(int i=0;i<changedSuiteCount;++i)changedSuiteOffsets[size_t(i)]->store(0,std::memory_order_relaxed);changedSuiteCount=0;bool active=false;for(int m=0;m<11;++m){const bool sourceEnabled=!sampleOriginal.load(std::memory_order_relaxed)&&(m<3||m>=6||designerEnabled[size_t(m-3)]->load()>.5f);float value=0;if(m<3||m==10)value=state.getRawParameterValue("freeMacro"+juce::String(m==10?3:m))->load();else if(m==9){for(const auto& voice:voices)if(voice.active)value=juce::jmax(value,voice.env);}else if(m>=6)value=macroValues[size_t(m-6)]->load();else if(designerEnabled[size_t(m-3)]->load()>.5f)value=designerAge[size_t(m-3)]>0?designerMemory[size_t(m-3)]:lfoCurveValue(m-3,designerPhase[size_t(m-3)]);
+    for(int i=0;i<changedSuiteCount;++i)changedSuiteOffsets[size_t(i)]->store(0,std::memory_order_relaxed);changedSuiteCount=0;bool active=false;for(int m=0;m<11;++m){const bool sourceEnabled=!sampleOriginal.load(std::memory_order_relaxed)&&(m<3||m>=6||designerEnabled[size_t(m-3)]->load()>.5f);float value=0;if(m<3||m==10)value=freeMacroParameters[size_t(m==10?3:m)]->load();else if(m==9){for(const auto& voice:voices)if(voice.active)value=juce::jmax(value,voice.env);}else if(m>=6)value=macroValues[size_t(m-6)]->load();else if(designerEnabled[size_t(m-3)]->load()>.5f)value=designerAge[size_t(m-3)]>0?designerMemory[size_t(m-3)]:lfoCurveValue(m-3,designerPhase[size_t(m-3)]);
     for(int slot=0;slot<16;++slot){const int index=flexibleRouteIndex(m,slot);auto& v=flexibleValue[size_t(index)];const auto* polarity=flexiblePolarity[size_t(index)];v.offset.store(sourceEnabled?(polarity&&polarity->load()>.5f?value*2-1:value)*flexibleDepth[size_t(index)]->load():0.f,std::memory_order_relaxed);v.target.store(flexibleRoute[size_t(index)].load(),std::memory_order_relaxed);const int target=v.target.load(std::memory_order_relaxed);active|=target>=0&&v.offset.load(std::memory_order_relaxed)!=0;if(target>=0)if(auto* offset=flexibleTargetList[size_t(target)].suiteOffset){if(std::find(changedSuiteOffsets.begin(),changedSuiteOffsets.begin()+changedSuiteCount,offset)==changedSuiteOffsets.begin()+changedSuiteCount)changedSuiteOffsets[size_t(changedSuiteCount++)]=offset;offset->store(offset->load(std::memory_order_relaxed)+v.offset.load(std::memory_order_relaxed),std::memory_order_relaxed);} }}
     for(int i=0;i<changedFlexibleCount;++i)changedFlexibleHeads[size_t(i)]->store(-1,std::memory_order_relaxed);changedFlexibleCount=0;
     for(int i=175;i>=0;--i){const int target=flexibleValue[size_t(i)].target.load(std::memory_order_relaxed);if(target<0){flexibleNext[size_t(i)].store(-1,std::memory_order_relaxed);continue;}
@@ -643,7 +647,7 @@ infinity::trancearp::Settings SpaceInfinityProcessor::arpSettings()const{
     infinity::trancearp::Settings s;s.enabled=param("tranceArpEnabled")>.5f;if(!s.enabled)return s;
     s.preset=juce::jlimit(0,99,int(param("tranceArpPreset")));s.latch=param("tranceArpLatch")>.5f;s.host=param("tranceArpClock")<.5f;s.swing=param("tranceArpSwing");s.seed=uint32_t(param("tranceArpSeed"));s.chord=param("tranceArpNoteMode")>.5f;s.pitchClassChord=circuitVoicing.load(std::memory_order_relaxed);s.custom=param("tranceArpCustom")>.5f;
     s.rate=int(param("patternRate"));s.order=int(param("arpOrder"));s.octaves=int(param("arpOctaves"));s.length=int(param("sequenceLength"));s.gate=param("patternGate");
-    for(int i=0;i<16;++i){s.phrase.notes[size_t(i)]=int(param(("stepPitch"+juce::String(i)).toRawUTF8()));s.phrase.velocity[size_t(i)]=param(("stepOn"+juce::String(i)).toRawUTF8())>.5f?param(("stepVelocity"+juce::String(i)).toRawUTF8()):0;}
+    for(int i=0;i<16;++i){s.phrase.notes[size_t(i)]=int(readParameter(arpStepParameters[size_t(i)][0]));s.phrase.velocity[size_t(i)]=readParameter(arpStepParameters[size_t(i)][1])>.5f?readParameter(arpStepParameters[size_t(i)][2]):0;}
     for(int i=0;i<16;++i)s.phrase.gates[size_t(i)]=arpNoteGate(i);
     return s;
 }
@@ -655,8 +659,9 @@ void SpaceInfinityProcessor::loadArpPattern(int index){index=juce::jlimit(0,99,i
     const auto write=[this](const char* id,float value){auto* p=state.getParameter(id);p->beginChangeGesture();p->setValueNotifyingHost(p->convertTo0to1(value));p->endChangeGesture();};
     write("tranceArpPreset",float(index));write("patternRate",float(pattern.rate));write("patternGate",pattern.gate);write("arpOrder",0);write("arpOctaves",1);write("sequenceLength",16);
 }
-void SpaceInfinityProcessor::generateArpVariation(){auto s=arpSettings();if(!s.enabled){s.preset=int(param("tranceArpPreset"));s.seed=uint32_t(param("tranceArpSeed"));s.custom=param("tranceArpCustom")>.5f;for(int i=0;i<16;++i){s.phrase.notes[size_t(i)]=int(param(("stepPitch"+juce::String(i)).toRawUTF8()));s.phrase.velocity[size_t(i)]=param(("stepOn"+juce::String(i)).toRawUTF8())>.5f?param(("stepVelocity"+juce::String(i)).toRawUTF8()):0;}}
+void SpaceInfinityProcessor::generateArpVariation(){auto s=arpSettings();if(!s.enabled){s.preset=int(param("tranceArpPreset"));s.seed=uint32_t(param("tranceArpSeed"));s.custom=param("tranceArpCustom")>.5f;for(int i=0;i<16;++i){s.phrase.notes[size_t(i)]=int(readParameter(arpStepParameters[size_t(i)][0]));s.phrase.velocity[size_t(i)]=readParameter(arpStepParameters[size_t(i)][1])>.5f?readParameter(arpStepParameters[size_t(i)][2]):0;}}
     writeArpPhrase(infinity::trancearp::variation(s.custom?s.phrase:infinity::trancearp::original(s.preset),s.preset,s.seed,param("tranceArpVariation")));
     auto* seed=state.getParameter("tranceArpSeed");seed->beginChangeGesture();seed->setValueNotifyingHost(seed->convertTo0to1(float(s.seed%65535+1)));seed->endChangeGesture();
 }
+
 

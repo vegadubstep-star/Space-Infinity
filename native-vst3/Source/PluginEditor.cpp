@@ -1184,6 +1184,7 @@ void SpaceInfinityEditor::refreshFxSources(){
     }
 }
 void SpaceInfinityEditor::timerCallback(){
+    processor.refreshKeyboardDisplay();
     if(fxPage)refreshFxSources();
     undoButton.setEnabled(processor.parameterUndo.canUndo());
     redoButton.setEnabled(processor.parameterUndo.canRedo());
@@ -1916,3 +1917,4 @@ void SpaceInfinityEditor::fitToScreen(){
     const auto& displays=juce::Desktop::getInstance().getDisplays();auto* display=displays.getDisplayForRect(getScreenBounds());if(!display)display=displays.getPrimaryDisplay();if(!display)return;
     const auto usable=display->userArea.reduced(24,40);const double scale=juce::jmin(1.0,usable.getWidth()/1280.0,usable.getHeight()/double(layoutHeight()));setSize(juce::jmax(640,juce::roundToInt(1280*scale)),juce::jmax(layoutHeight()/2,juce::roundToInt(layoutHeight()*scale)));
 }
+

@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 targeted ISA, mip and native dry tone investigation
+name: Space Infinity 0.9.28 targeted realtime safety, waveform and scope investigation
 on:
   push:
     branches: [codex/realtime-0928]
@@ -30,7 +30,7 @@ jobs:
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
           mkdir -p release/realtime/{before,after,warm} release/audit
-          python -m pip install numpy
+          python -m pip install numpy psutil
       - name: Configure native Release build
         run: |
           if [ "$RUNNER_OS" = macOS ]; then
@@ -38,30 +38,35 @@ jobs:
           else
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
-      - name: Build measured candidate 3 baseline with identical targeted harness
+      - name: Build measured candidate 4 baseline with identical targeted harness
         run: |
-          git checkout 68622520c5be5910e7aeb2b90af6939e3cd2c64e -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Tests/Smoke.cpp
+          git checkout d78226a79d66ed786b7afb6e9cd68c75850d0606 -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
-      - name: Measure candidate 3 baseline callbacks
+      - name: Measure candidate 4 baseline callbacks
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 4 native plugin and regressions
+      - name: Build candidate 5 native plugin and regressions
         run: |
-          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Tests/Smoke.cpp
+          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 4 on the same runner
+      - name: Measure candidate 5 on the same runner
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py after
       - name: Report targeted candidate-to-candidate comparison
         run: python scripts/compare_realtime_0928.py release/realtime --targeted
-      - name: Full native regression suite including AVX2, mip boundary and sample contention
+      - name: Full native regression suite including new realtime, waveform, scope and sample contention
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+      - name: Optional native ARM64 sine kernel investigation (not production)
+        if: runner.os == 'macOS'
+        run: |
+          set -o pipefail
+          native-vst3/build/SpaceInfinityNeonSineProbeCore bench | tee release/realtime/neon-sine-probe.txt
       - name: Audit all 119 factory states with native audio
         if: always()
         run: |
@@ -75,7 +80,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate4-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate5-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

@@ -1,5 +1,5 @@
 """Compare actual same-run native processor callbacks and audio. Report, do not hide, overloads."""
-import csv, json, pathlib, sys, wave
+import csv, json, pathlib, sys, wave, statistics
 import numpy as np
 root=pathlib.Path(sys.argv[1])
 targeted='--targeted' in sys.argv[2:]
@@ -27,7 +27,8 @@ for a,b in zip(base,new):
         'before_final_active':int(a['final_active']),'after_final_active':int(b['final_active']),
         'before_rms':float(a['rms']),'after_rms':float(b['rms']),
         'before_correlation':float(a['correlation']),'after_correlation':float(b['correlation']),
-        'before_max_step':float(a['max_step']),'after_max_step':float(b['max_step'])})
+        'before_max_step':float(a['max_step']),'after_max_step':float(b['max_step']),
+        **{f'{kind}_{key}':int(row[key]) for kind,row in [('before',a),('after',b)] for key in ('new_calls','new_bytes','delete_calls')}})
 def read_wav(path):
     with wave.open(str(path),'rb') as f:
         assert f.getsampwidth()==3 and f.getnchannels()==2
@@ -83,7 +84,14 @@ for p in tone_files:
 report=dict(targeted=targeted,cases=len(comparisons),before_deadline_misses=sum(r['before_misses'] for r in comparisons),
  after_deadline_misses=sum(r['after_misses'] for r in comparisons),
  after_failed_cases=sum(r['after_misses']>0 for r in comparisons),rows=comparisons,audio=audio,tone=tone,
- note="Same CI runner sequential measurement; scheduler noise and machine differences remain. WAV level matching is RMS-only; subjective listening and FL Studio callback checks must be performed by a human. No claim of commercial readiness.")
+ median_paired_p99_improvement_percent=statistics.median(100*(1-r['after_p99_ms']/max(r['before_p99_ms'],1e-9)) for r in comparisons),
+ allocation_totals={f'{kind}_{key}':sum(r[f'{kind}_{key}'] for r in comparisons)
+                    for kind in ('before','after') for key in ('new_calls','new_bytes','delete_calls')},
+ paced_host={kind:list(csv.DictReader(open(root/kind/'paced-host.csv',newline=''))) for kind in ('before','after')},
+ measured_processes={kind:json.loads((root/kind/'process-memory.json').read_text())
+                     for kind in ('before','after')},
+ note="Same CI runner sequential measurement; scheduler noise and machine differences remain. WAV level matching is RMS-only; subjective listening and FL Studio callback checks must be performed by a human. C++ new/delete counts only; direct malloc/realloc or OS allocations are not traced. Process RSS sampled externally. No claim of commercial readiness.")
+assert all(len(rows)==3 for rows in report["paced_host"].values())
 (root/'comparison.json').write_text(json.dumps(report,indent=2))
 print(json.dumps({k:v for k,v in report.items() if k not in ('rows','audio','tone')},indent=2))
 

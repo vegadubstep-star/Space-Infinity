@@ -1,5 +1,8 @@
 #pragma once
 #include "RealtimeMediaMailbox.h"
+#include "RealtimeKeyboardBridge.h"
+#include "PackedStereoScope.h"
+#include "ExactExp2Cache.h"
 #include "CircuitVoicing.h"
 #include "SignatureVoicing.h"
 #include "MusicalTail.h"
@@ -50,6 +53,7 @@ public:
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
+    void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
     explicit SpaceInfinityProcessor(const juce::File& presetDirectory={},bool installIncludedBanks=false);
     ~SpaceInfinityProcessor() override;
     bool isBusesLayoutSupported(const BusesLayout& layout) const override {
@@ -212,6 +216,7 @@ public:
     static int legacyTargetIndex(const juce::String&);
     int gateStep() const {return displayedGateStep.load();}
 private:
+    infinity::RealtimeKeyboardBridge realtimeKeyboard{keyboardState};
     std::atomic<bool> warmEnsembleProbe{false}; // native evaluation only; not persisted
     bool useAvx2Saw=false; // capability checked during construction
     std::unique_ptr<SpaceStackFx> spaceStack;bool suiteForChunk=false;float suiteMasterTarget=.65f;
@@ -238,10 +243,8 @@ private:
     std::atomic<int> displayedGateStep{0};
     juce::AudioBuffer<float> sidechainHigh;
     std::array<std::atomic<float>,3> compLevels{},compReduction{};
-    std::array<std::atomic<float>,32768> scopeSamples{};
-    std::array<std::atomic<float>,32768> scopeMagnitudes{},scopeEnergies{};
-    std::array<std::atomic<float>,32768> scopeLeft{},scopeRight{};
-    std::atomic<unsigned> scopeWrite{0};unsigned scopeCounter=0;
+    infinity::PackedStereoScope scopeStereo;
+    std::atomic<unsigned> scopeWrite{0};
     std::atomic<float> displayedSamplePosition{-1};
     juce::SmoothedValue<float> echoWet,irLevel,studioCompWet,reverbDryGain;
     std::unique_ptr<PresetLibrary> library;
@@ -391,6 +394,7 @@ private:
         double cachedPitchExponent=1.e99,cachedPitchRatio=1;
         std::array<double,2> cachedLodRate{-1.,-1.},cachedBaseLod{};
         float cachedTimingExponent=std::numeric_limits<float>::infinity(),cachedTimingRatio=1;
+        infinity::ExactExp2Cache cutoffRatio;
         std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};
         float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
         int source = 0,sampleZone=-1,sampleLoopStart=0;
@@ -446,7 +450,9 @@ private:
     std::array<double,3> designerPhase{},designerAge{};
     std::array<float,3> designerMemory{};
     std::array<std::array<std::atomic<float>*,10>,3> designerAdvanced{};
-    std::array<std::atomic<float>*,3> designerCurveEnabled{},designerCurveCount{};
+    std::array<std::atomic<float>*,3> designerCurveEnabled{},designerCurveCount{},designerBendRange{};
+    std::array<std::array<std::atomic<float>*,3>,16> arpStepParameters{};
+    std::array<std::atomic<float>*,4> freeMacroParameters{};
     std::array<std::array<std::atomic<float>*,33>,3> designerX{},designerY{},designerBend{};
     std::array<std::atomic<float>,3> displayedLfoPhase{};
     double sr=44100, lfoPhase=0, hostChunkSeconds=0; uint64_t clock=0;
