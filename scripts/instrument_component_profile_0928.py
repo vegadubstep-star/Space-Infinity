@@ -48,8 +48,19 @@ rep('            if(v.source==0&&melt>0&&voiceGain1>0.000001f',
     '            voiceProbe.mark(prof::MixerNoise);\n            if(v.source==0&&melt>0&&voiceGain1>0.000001f',2)
 rep('            float filtered;\n            float filteredSide=0.0f;',
     '            voiceProbe.mark(prof::FilterDSP);\n            float filtered;\n            float filteredSide=0.0f;',2)
-rep('            const float level=(1-ampVelocity',
-    '            voiceProbe.mark(prof::VcaColour);\n            const float level=(1-ampVelocity',2)
+rep('const auto finishNoteAfterFilter=[&](size_t voiceSlot,Voice& v,const NotePostData& data,float filtered,float filteredSide,const auto& movingModulation){',
+    'const auto finishNoteAfterFilter=[&](size_t voiceSlot,Voice& v,const NotePostData& data,float filtered,float filteredSide,const auto& movingModulation,bool profileSample){\n            prof::Region postProbe(profileSample,prof::VcaColour);')
+rep('finishNoteAfterFilter(voiceSlot,v,data,filtered,filteredSide,movingModulation);',
+    'voiceProbe.stop();\n            finishNoteAfterFilter(voiceSlot,v,data,filtered,filteredSide,movingModulation,profileSample);')
+rep('frame.audio[2*slot],frame.audio[2*slot+1],sharedMovingModulation);',
+    'frame.audio[2*slot],frame.audio[2*slot+1],sharedMovingModulation,profileSample);')
+rep('            infinity::filterbank::vector(*filterBank,frame,filterMode,signatureCoefficients);',
+    '            {prof::Region filterPacketProbe(profileSample,prof::FilterDSP);infinity::filterbank::vector(*filterBank,frame,filterMode,signatureCoefficients);}')
+a='            const float level=(1-ampVelocity'
+assert s.count(a)==2
+i=s.rfind(a)
+s=s[:i]+'            voiceProbe.mark(prof::VcaColour);\n'+s[i:]
+
 rep('        if(batchPost){\n            // Deferred stage','        if(batchPost){\n            prof::Region packetProbe(profileSample,prof::VcaColour);\n            // Deferred stage')
 rep('        const float matched=studioFlow?filterLevelMatch.process','        prof::Region globalPostProbe(profileSample,prof::GlobalPost);\n        const float matched=studioFlow?filterLevelMatch.process')
 rep('    configureWetEQ();\n    for(int position=0;position<9;++position)',

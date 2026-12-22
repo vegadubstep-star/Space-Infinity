@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 candidate 15 cross-note packet research (diagnostic only)
+name: Space Infinity 0.9.28 candidate 16 shared note-filter pipeline research (diagnostic only)
 on:
   push:
     branches: [codex/realtime-0928]
@@ -33,7 +33,7 @@ jobs:
           python -m pip install numpy psutil
       - name: Build latest exact native baseline with identical targeted harness
         run: |
-          baseline=8d7c4c1367cb39901d66d55ed31f18961f213105
+          baseline=3e6376fe04612e35037b97cb35b25bcfd53c5905
           echo "Baseline exact source: $baseline"
           # Restore the baseline's complete build graph, source and tests together.
           # Restore the complete test graph of the selected baseline.
@@ -54,7 +54,7 @@ jobs:
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 15 native plugin and regressions
+      - name: Build candidate 16 native plugin and regressions
         id: build_candidate
         run: |
           git checkout HEAD -- native-vst3/CMakeLists.txt native-vst3/Source native-vst3/Tests
@@ -66,7 +66,7 @@ jobs:
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 15 on the same runner
+      - name: Measure candidate 16 on the same runner
         id: measure_candidate
         env:
           INFINITY_RT_TARGETED: '1'
@@ -82,9 +82,12 @@ jobs:
       - name: Analyze native sample note-on, trim, reversal, looping, and stealing event windows
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/analyze_sample_event_audio_0928.py release/realtime/before release/realtime/after release/realtime/sample-event-analysis.json
-      - name: Repeat exact baseline and candidate 15 ABBA on the same runner
+      - name: Repeat exact baseline and candidate 16 ABBA on the same runner
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/run_interleaved_0928.py
+      - name: Native same-binary note filter pipeline ABBA (full 16+16)
+        if: always() && steps.build_candidate.outcome == 'success'
+        run: python scripts/run_realtime_0928.py note-pipeline
       - name: Full native regression suite including new realtime, waveform, scope and sample contention
         if: always() && steps.build_candidate.outcome == 'success'
         run: |
@@ -102,12 +105,6 @@ jobs:
       - name: Same binary new kernels ON/OFF ABBA, exact PCM and tap coverage
         if: always() && steps.build_candidate.outcome == 'success'
         run: python scripts/run_realtime_0928.py kernel
-      - name: Native prior, packed scalar-load and gather exact ABBA (full 16+16)
-        if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'Windows'
-        run: python scripts/run_realtime_0928.py packet
-      - name: Native same-binary cross-note packet ABBA (full 16+16)
-        if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'Windows'
-        run: python scripts/run_realtime_0928.py note-packet
       - name: ARM native rounding stage and four-note packet research (not production dispatch)
         if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'macOS'
         run: |
@@ -140,7 +137,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate15-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate16-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

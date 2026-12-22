@@ -11,6 +11,7 @@
 #include "Candidate13Smoke.h"
 #include "Candidate14Smoke.h"
 #include "Candidate15Smoke.h"
+#include "Candidate16Smoke.h"
 #include "MediaContentionSmoke.h"
 #include "KeyboardRealtimeSmoke.h"
 #include "SignatureHostChecks.h"
@@ -306,6 +307,7 @@ int main(int argc,char* argv[])
     if(argc>1&&juce::String(argv[1])=="--premium-dry-tests")return premiumdrychecks::run();
     if(argc>1&&juce::String(argv[1])=="--keyboard-rt-tests")return keyboardRealtime::run();
     if(argc>1&&juce::String(argv[1])=="--media-contention-tests")return mediaContention::run();
+    if(argc>2&&juce::String(argv[1])=="--candidate16-pipeline-0928")return candidate16Pipeline0928::run(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--candidate15-packet-0928")return candidate15Packet0928::run(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--candidate14-table-0928")return candidate14Table0928::run(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--candidate13-unison-0928")return candidate13Unison0928::run(juce::File(argv[2]));

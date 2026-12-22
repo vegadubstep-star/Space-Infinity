@@ -1258,6 +1258,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float oscGainA=juce::Decibels::decibelsToGain(param("osc1Gain")),oscGainB=juce::Decibels::decibelsToGain(param("osc2Gain"));
     const bool sharedUnison=sharedUnisonReads.load(std::memory_order_relaxed);
     const int kernelProbeMode=candidate13Probe.load(std::memory_order_relaxed);
+    const int notePipelineMode=candidate16Mode.load(std::memory_order_relaxed);
 #if defined(__x86_64__) || defined(_M_X64)
     const int packedMode=candidate14Mode.load(std::memory_order_relaxed);
     const auto* packedTableBank=candidate14PackedBank;
@@ -1521,6 +1522,50 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         }
     };
     auto msg=inputMidi.begin();
+#if defined(__x86_64__) || defined(_M_X64)
+    // Callback-local ownership, never persisted into user state. The old
+    // AoS is canonical at every MIDI event and on return to the caller.
+    const bool useNoteFilterBank=(notePipelineMode&2)!=0&&useAvx2Saw;
+    std::optional<infinity::filterbank::State> filterBank;
+    std::optional<infinity::filterbank::Frame> filterBankFrame;
+    uint32_t filterBankOwners=0;
+    if(useNoteFilterBank){filterBank.emplace();filterBankFrame.emplace();}
+    const auto loadFilterNote=[&](size_t slot,Voice& v){
+        const auto bit=uint32_t(1)<<slot;
+        if(filterBankOwners&bit)return;
+        auto& bank=*filterBank;
+        for(int k=0;k<2;++k){
+            const size_t j=2*slot+size_t(k);
+            bank.preDc[j]=v.signature.pre.dc[size_t(k)];
+            bank.bass[j]=v.signature.filterBass[size_t(k)];
+            bank.onePole[j]=k?v.stereoSide:v.cutoff;
+            bank.z1[j]=k?v.filterSideState[0]:v.filterState[0];
+            bank.z2[j]=k?v.filterSideState[1]:v.filterState[1];
+            bank.z3[j]=k?v.filterSideCascade[0]:v.filterCascade[0];
+            bank.z4[j]=k?v.filterSideCascade[1]:v.filterCascade[1];
+        }
+        filterBankOwners|=bit;
+    };
+    const auto flushFilterNote=[&](size_t slot,Voice& v){
+        const auto bit=uint32_t(1)<<slot;
+        if(!(filterBankOwners&bit))return;
+        const auto& bank=*filterBank;
+        for(int k=0;k<2;++k){
+            const size_t j=2*slot+size_t(k);
+            v.signature.pre.dc[size_t(k)]=bank.preDc[j];
+            v.signature.filterBass[size_t(k)]=bank.bass[j];
+            (k?v.stereoSide:v.cutoff)=bank.onePole[j];
+            (k?v.filterSideState[0]:v.filterState[0])=bank.z1[j];
+            (k?v.filterSideState[1]:v.filterState[1])=bank.z2[j];
+            (k?v.filterSideCascade[0]:v.filterCascade[0])=bank.z3[j];
+            (k?v.filterSideCascade[1]:v.filterCascade[1])=bank.z4[j];
+        }
+        filterBankOwners&=~bit;
+    };
+    const auto flushFilterBank=[&]{
+        if(filterBankOwners)for(size_t slot=0;slot<voices.size();++slot)flushFilterNote(slot,voices[slot]);
+    };
+#endif
     std::array<float,5> priorColourInputs{};bool colourPrepared=false;AnalogueColourSettings colour,voltageColour;
     float priorCharacter=-1,warmthCentre=0,warmthScale=1;
     infinity::ExactExp2Cache commonCutoffRatio;
@@ -1652,7 +1697,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float freeWhite=(float(freeNoiseState>>8)*(2.0f/16777215.0f)-1.0f)*noiseBandwidthGain;freeNoiseMemory+=noiseMemoryCoefficient*(freeWhite-freeNoiseMemory);
         const float freeNoise=noiseType==1?freeNoiseMemory*2.5f:noiseType==2?freeWhite-freeNoiseMemory:freeWhite;
         const bool midiDue=msg!=inputMidi.end()&&(*msg).samplePosition<=s;
-        if(midiDue){flushSparse(true);if(upgraded)flushIdlePhases(s);}
+        if(midiDue){
+#if defined(__x86_64__) || defined(_M_X64)
+            flushFilterBank();
+#endif
+            flushSparse(true);if(upgraded)flushIdlePhases(s);
+        }
         while(msg!=inputMidi.end()&&(*msg).samplePosition<=s){
             const auto m=(*msg).getMessage();
             ++msg;
@@ -1772,6 +1822,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
             &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
         const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
+        const bool memoFilterCoefficients=(notePipelineMode&1)!=0&&shareCutoff;
+        infinity::FilterFrameMemo filterCoefficientMemo;
         const bool sharedScan=shareControls&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
         const float commonScanA=sharedScan?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanned[0]+modulation[23])+sharedMovingModulation[23]):0.f;
         const float commonScanB=independentWTPos?scanned[1]:commonScanA;
@@ -1863,6 +1915,80 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             v.unisonFades[1].apply(unisonTopology[1],beforeB,beforeSideB,raw,rawSide,topologyFadeLength,inverseTopologyFade);
             bypass+=(raw-beforeB)*(1-live[6]);bypassSide+=(rawSide-beforeSideB)*(1-live[6]);raw=beforeB+(raw-beforeB)*live[6];rawSide=beforeSideB+(rawSide-beforeSideB)*live[6];
         };
+        // No nonlinear input stages, mono/character/acid/ladder paths,
+        // locally routed modulation or level-match global reduction are
+        // deferred. Post-VCA summing already uses canonical slot order.
+        const bool filterBatchFrame=useNoteFilterBank&&batchPost&&voiceWork.count>=8&&stereoFilters&&
+            filterMode>=0&&filterMode<=4&&character==0.f&&preFilterDrive==0.f&&!matchFilter&&!localModulation;
+        std::array<NotePostData,24> pendingFilterNotes;
+        if(useNoteFilterBank)filterBankFrame->mask=0;
+        const auto finishNoteAfterFilter=[&](size_t voiceSlot,Voice& v,const NotePostData& data,float filtered,float filteredSide,const auto& movingModulation){
+            const auto raw=data.raw,rawSide=data.rawSide,rawSub=data.rawSub,bypass=data.bypass,
+                bypassSide=data.bypassSide,foundation=data.foundation;
+            const auto voiceGain1=data.voiceGain1,voiceGain2=data.voiceGain2,voiceSubLevel=data.voiceSubLevel,
+                voiceNoise=data.voiceNoise,voiceSignature=data.voiceSignature;
+            v.secondaryFilter.process(filtered,filteredSide,secondary);
+            if(character>0.0f){
+                float channels[]{filtered+filteredSide,filtered-filteredSide};
+                for(size_t channel=0;channel<2;++channel){
+                    const float input=channels[channel];
+                    channels[channel]=input-v.dcInput[channel]+dcCoefficient*v.dcOutput[channel];
+                    v.dcInput[channel]=input;
+                    v.dcOutput[channel]=channels[channel];
+                }
+                filtered=0.5f*(channels[0]+channels[1]);
+                filteredSide=0.5f*(channels[0]-channels[1]);
+            }
+            if(movingModulation[5]!=0.0f){
+                const float ratio=(1.0f+9.0f*juce::jlimit(0.0f,1.0f,drive+.45f*movingModulation[5]))/(1.0f+9.0f*drive);
+                filtered=std::tanh(filtered*ratio);
+                filteredSide=std::tanh(filteredSide*ratio);
+            }
+            const float level=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
+            float body=filtered+rawSub+bypass;
+            if(foundation!=0)body+=foundation;
+            const float voltageL=body+filteredSide+bypassSide,voltageR=body-filteredSide-bypassSide;
+            if(matchFilter){float inputMid=raw+rawSub+bypass;if(foundation!=0)inputMid+=foundation;
+                const double powerWeight=double(level)*level;filterInputPower+=powerWeight*(inputMid*inputMid+(rawSide+bypassSide)*(rawSide+bypassSide));filterOutputPower+=powerWeight*(double(voltageL)*voltageL+double(voltageR)*voltageR)*.5;}
+            float voiceL=voltageL*level,voiceR=voltageR*level;
+            if(voltageBlend<.999999f){const auto result=infinity::colourPair(v.colour,colour,voiceL,voiceR);voiceL=result[0];voiceR=result[1];}
+            if(voltageBlend>.000001f){
+                // Fidelity samples carry the inverse VCA calibration so their
+                // clean output matches the recording. Present actual audio
+                // voltage to the colour circuit, rather than overdriving it by
+                // 7x merely because the source is a sample; restore that scale
+                // before applying the existing voice level.
+                const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
+                const auto result=infinity::colourPair(v.voltageColour,voltageColour,voltageL*circuitScale,voltageR*circuitScale);const float colouredL=result[0]*(level/circuitScale),colouredR=result[1]*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
+            }
+#if defined(__x86_64__) || defined(_M_X64)
+            if(useAvx2Saw&&v.source==0){
+                float centreWeight=0.f;
+                if(voiced){centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});}
+                if(batchPost){
+                    postFrame.audio[2*voiceSlot]=voiceL;postFrame.audio[2*voiceSlot+1]=voiceR;
+                    postFrame.centreWeight[voiceSlot]=centreWeight;
+                    postFrame.mask|=uint32_t(1)<<voiceSlot;return;
+                }
+                infinity::postsoa::scalarOne(postVoiceBank,int(voiceSlot),voiceL,voiceR,centreWeight,voiced,postControls,signatureCoefficients);
+            }else
+#endif
+            {
+            if(voiced&&v.source==0){v.voicing.prepare(sr);
+#if defined(__aarch64__) || defined(_M_ARM64)
+            // Restore the previously verified scalar ARM circuit until a
+            // native whole-callback gain is established for the NEON probe.
+            voiceL=v.voicing.process(voiceL,0,voiceSignature,density);
+            voiceR=v.voicing.process(voiceR,1,voiceSignature,density);
+#else
+            const auto pair=infinity::circuitVoicingPair(v.voicing,voiceL,voiceR,voiceSignature,density);voiceL=pair[0];voiceR=pair[1];
+#endif
+            const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
+            if(voiceSignature>0)v.signature.postVca(voiceL,voiceR,voiceSignature,signatureCoefficients);
+            }
+
+            finishVoice(v,voiceL,voiceR);sumVoice(voiceSlot,v.lastL,v.lastR);
+        };
         const auto finishNote=[&](size_t voiceSlot,Voice& v,NotePostData data,const auto& movingModulation){
             auto& raw=data.raw;auto& rawSide=data.rawSide;auto& rawSub=data.rawSub;
             auto& bypass=data.bypass;auto& bypassSide=data.bypassSide;const float foundation=data.foundation;
@@ -1899,6 +2025,28 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 float mid=(noise-airMix*v.airNoiseMemory)*voiceNoise*.5f,sidePart=0;sourcePanGains[3].apply(mid,sidePart);raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);
             }
             if(noiseAttackType)v.noisePosition=std::min(double(infinity::NoiseTransients::points),v.noisePosition+noisePitchRate*v.noiseVariation);
+            if(filterBatchFrame&&v.source==0){
+                loadFilterNote(voiceSlot,v);
+                auto& frame=*filterBankFrame;
+                const size_t j=2*voiceSlot;
+                frame.audio[j]=raw;frame.audio[j+1]=rawSide;
+                // Keep original coefficient caches updated, even when the
+                // two independent integrator histories live in the bank.
+                if(filterMode>0){
+                    v.svf.prepare(voiceG,1.4142f-voiceRes*1.34f);
+                    if(filterMode==4)v.svfCascade.prepare(voiceG,1.4142f);
+                }
+                for(size_t k=0;k<2;++k){
+                    frame.amount[j+k]=voiceSignature;frame.onePole[j+k]=voiceOnePole;
+                    frame.res[j+k]=voiceRes;frame.cutoff[j+k]=voiceFc;
+                    frame.g[j+k]=v.svf.g;frame.damp[j+k]=v.svf.damping;
+                    frame.recip[j+k]=v.svf.reciprocal;frame.cascadeRecip[j+k]=v.svfCascade.reciprocal;
+                }
+                pendingFilterNotes[voiceSlot]=data;
+                frame.mask|=uint32_t(1)<<voiceSlot;
+                return;
+            }
+            if(filterBankOwners)flushFilterNote(voiceSlot,v);
             if(voiceSignature>0)v.signature.preFilter(raw,rawSide,voiceSignature,signatureCoefficients);
             const float sourceCircuitScale=voiced&&v.source!=0&&sampleFidelity?.14f:1.f;
             if(character>0.0f){
@@ -1963,67 +2111,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 v.stereoSide+=voiceOnePole*(rawSide*(stereoFilters?1+voiceRes*.7f:1)-v.stereoSide);filteredSide=v.stereoSide;
             }
             if(voiceSignature>0)v.signature.resonanceBody(filtered,filteredSide,voiceSignature,filterMode,voiceRes,voiceFc,signatureCoefficients);
-            v.secondaryFilter.process(filtered,filteredSide,secondary);
-            if(character>0.0f){
-                float channels[]{filtered+filteredSide,filtered-filteredSide};
-                for(size_t channel=0;channel<2;++channel){
-                    const float input=channels[channel];
-                    channels[channel]=input-v.dcInput[channel]+dcCoefficient*v.dcOutput[channel];
-                    v.dcInput[channel]=input;
-                    v.dcOutput[channel]=channels[channel];
-                }
-                filtered=0.5f*(channels[0]+channels[1]);
-                filteredSide=0.5f*(channels[0]-channels[1]);
-            }
-            if(movingModulation[5]!=0.0f){
-                const float ratio=(1.0f+9.0f*juce::jlimit(0.0f,1.0f,drive+.45f*movingModulation[5]))/(1.0f+9.0f*drive);
-                filtered=std::tanh(filtered*ratio);
-                filteredSide=std::tanh(filteredSide*ratio);
-            }
-            const float level=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
-            float body=filtered+rawSub+bypass;
-            if(foundation!=0)body+=foundation;
-            const float voltageL=body+filteredSide+bypassSide,voltageR=body-filteredSide-bypassSide;
-            if(matchFilter){float inputMid=raw+rawSub+bypass;if(foundation!=0)inputMid+=foundation;
-                const double powerWeight=double(level)*level;filterInputPower+=powerWeight*(inputMid*inputMid+(rawSide+bypassSide)*(rawSide+bypassSide));filterOutputPower+=powerWeight*(double(voltageL)*voltageL+double(voltageR)*voltageR)*.5;}
-            float voiceL=voltageL*level,voiceR=voltageR*level;
-            if(voltageBlend<.999999f){const auto result=infinity::colourPair(v.colour,colour,voiceL,voiceR);voiceL=result[0];voiceR=result[1];}
-            if(voltageBlend>.000001f){
-                // Fidelity samples carry the inverse VCA calibration so their
-                // clean output matches the recording. Present actual audio
-                // voltage to the colour circuit, rather than overdriving it by
-                // 7x merely because the source is a sample; restore that scale
-                // before applying the existing voice level.
-                const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
-                const auto result=infinity::colourPair(v.voltageColour,voltageColour,voltageL*circuitScale,voltageR*circuitScale);const float colouredL=result[0]*(level/circuitScale),colouredR=result[1]*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
-            }
-#if defined(__x86_64__) || defined(_M_X64)
-            if(useAvx2Saw&&v.source==0){
-                float centreWeight=0.f;
-                if(voiced){centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});}
-                if(batchPost){
-                    postFrame.audio[2*voiceSlot]=voiceL;postFrame.audio[2*voiceSlot+1]=voiceR;
-                    postFrame.centreWeight[voiceSlot]=centreWeight;
-                    postFrame.mask|=uint32_t(1)<<voiceSlot;return;
-                }
-                infinity::postsoa::scalarOne(postVoiceBank,int(voiceSlot),voiceL,voiceR,centreWeight,voiced,postControls,signatureCoefficients);
-            }else
-#endif
-            {
-            if(voiced&&v.source==0){v.voicing.prepare(sr);
-#if defined(__aarch64__) || defined(_M_ARM64)
-            // Restore the previously verified scalar ARM circuit until a
-            // native whole-callback gain is established for the NEON probe.
-            voiceL=v.voicing.process(voiceL,0,voiceSignature,density);
-            voiceR=v.voicing.process(voiceR,1,voiceSignature,density);
-#else
-            const auto pair=infinity::circuitVoicingPair(v.voicing,voiceL,voiceR,voiceSignature,density);voiceL=pair[0];voiceR=pair[1];
-#endif
-            const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
-            if(voiceSignature>0)v.signature.postVca(voiceL,voiceR,voiceSignature,signatureCoefficients);
-            }
-
-            finishVoice(v,voiceL,voiceR);sumVoice(voiceSlot,v.lastL,v.lastR);
+            finishNoteAfterFilter(voiceSlot,v,data,filtered,filteredSide,movingModulation);
         };
 #if defined(__x86_64__) || defined(_M_X64)
         struct PendingTableNote {
@@ -2138,7 +2226,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }
             if(v.smoothFc<=0)v.smoothFc=targetVoiceFc;else v.smoothFc+=(declick?cutoffSmoothing:1)*(targetVoiceFc-v.smoothFc);
             const float voiceFc=v.smoothFc;
-            v.filterCoefficients.update(voiceFc,sr,filterMode,stereoFilters,voiceSignature>0);
+            if(memoFilterCoefficients)filterCoefficientMemo.update(v.filterCoefficients,voiceFc,sr,filterMode,stereoFilters,voiceSignature>0);
+            else v.filterCoefficients.update(voiceFc,sr,filterMode,stereoFilters,voiceSignature>0);
             const double voiceG=v.filterCoefficients.g;
             const float voiceOnePole=v.filterCoefficients.onePole;
             const float voiceRes=!shareNoteControls?juce::jlimit(0.0f,.95f,live[9]+.4f*movingModulation[10]):noteControls.resonance;
@@ -3052,6 +3141,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             finishVoice(v,voiceL,voiceR);sumVoice(voiceSlot,v.lastL,v.lastR);
 #endif
         }
+        if(memoFilterCoefficients)candidate16MemoShares+=filterCoefficientMemo.shares;
 #if defined(__x86_64__) || defined(_M_X64)
         // Canonical per-note phases are loaded/stored at each packet. A
         // note-on, voice steal or fallback never sees a deferred phase bank.
@@ -3115,6 +3205,15 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         }
 #endif
 #if defined(__x86_64__) || defined(_M_X64)
+        if(useNoteFilterBank&&filterBankFrame->mask){
+            auto& frame=*filterBankFrame;
+            infinity::filterbank::vector(*filterBank,frame,filterMode,signatureCoefficients);
+            for(size_t slot=0;slot<voices.size();++slot)if(frame.mask&(uint32_t(1)<<slot)){
+                finishNoteAfterFilter(slot,voices[slot],pendingFilterNotes[slot],
+                    frame.audio[2*slot],frame.audio[2*slot+1],sharedMovingModulation);
+                ++candidate16FilterNoteFrames;
+            }
+        }
         if(batchPost){
             // Deferred stage touches independent per-note histories only.
             // Render the exact two-channel circuit and post-signature response.
@@ -3152,6 +3251,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         }
     }
     for(size_t lfo=0;lfo<3;++lfo)if(lfoEnabled[lfo])displayedLfoPhase[lfo].store(timing[lfo].position(designerPhase[lfo]),std::memory_order_relaxed);
+#if defined(__x86_64__) || defined(_M_X64)
+    flushFilterBank();
+#endif
     flushSparse(false);
     if(upgraded)flushIdlePhases(b.getNumSamples());
     const auto oldTempo=displayedBpm.exchange(delayBpm,std::memory_order_relaxed);

@@ -25,6 +25,11 @@
 #include "SampleBlend.h"
 #include "SampleFidelity.h"
 #include "AnalogueResponse.h"
+#include "FilterFrameMemo.h"
+#include <optional>
+#if defined(__x86_64__) || defined(_M_X64)
+#include "NoteFilterBank16.h"
+#endif
 #include "SampleAssist.h"
 #include "SampleMap.h"
 #include "TranceArp.h"
@@ -75,6 +80,9 @@ public:
     void useCandidate14ForTesting(int mode);
     uint64_t candidate14CountsForTesting() const noexcept{return candidate14PackedFrames;}
     std::array<uint64_t,2> candidate15PacketCountsForTesting() const noexcept{return {candidate15SawPacketFrames,candidate15TablePacketFrames};}
+    // Diagnostic only: 0 old path, 1 coefficient cohort, 2 x64 filter bank, 3 both.
+    void useCandidate16ForTesting(int mode) noexcept {candidate16Mode.store(juce::jlimit(0,3,mode),std::memory_order_relaxed);candidate16FilterNoteFrames=candidate16MemoShares=0;}
+    std::array<uint64_t,2> candidate16CountsForTesting()const noexcept{return {candidate16MemoShares,candidate16FilterNoteFrames};}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
@@ -404,6 +412,8 @@ private:
     // Resident experimental phase cache; never allocated in renderBlock.
     infinity::experiments::SparseOscWork<24> sparseOscWork;
     std::atomic<int> candidate14Mode{0};
+    std::atomic<int> candidate16Mode{0};
+    uint64_t candidate16FilterNoteFrames=0,candidate16MemoShares=0;
     const uint64_t* candidate14PackedBank=nullptr;
     uint64_t candidate14PackedFrames=0,candidate15SawPacketFrames=0,candidate15TablePacketFrames=0;
     std::atomic<int> candidate13Probe{0};
