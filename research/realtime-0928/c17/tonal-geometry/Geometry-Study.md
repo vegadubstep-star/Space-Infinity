@@ -1,0 +1,22 @@
+# C17 independent unison geometry research (not release DSP)
+
+22 December 2026 — original dry numerical source model, not a JUCE engine render, native timing test, commercial synth comparison, or listening test. Code uses the previously source-audited centre positions, phase law, detune cents/ratio, panning and gain model in `energy_balance.py`. Seeded random offsets are model fixtures, not an assertion of equivalent native RNG. All oscillator taps retained, two oscillators, 4x source synthesis, original gain weights and symmetric pan power; no EQ, saturation, sub, filter, envelope, FX or DAW. scipy resample_poly is a model downsampler, not a claim about native filter equivalence. Reproduce with Python 3, NumPy and SciPy from this directory: `python geometry_study.py`. Decompress raw CSV with gzip; the archived CSV has 234 rows (39 fixtures × 6 variants). Original fixtures include 44.1/48/96 kHz, 7/8/16 taps, one/four/eight MIDI notes, saw/pulse, detune 0/.25/.75/1, width zero and .9, notes 36/45/57/69/72, 1.5 and 4 second windows. Some registers are necessarily outside the bass/body region. FFT energy metrics are normalized to total stereo spectral power above 20 Hz, not perceived loudness or a universal target. Relative onset peak is RMS matched over the held region. The correlation column is a mid/side energy proxy, not Pearson correlation.
+
+## Findings
+
+For full 16+16, detune >=.75, width .9 and legacy 120–500 Hz side spectrum >-90 dB (21 fixtures), the following are median deltas in dB against exactly the legacy model. A positive body-side delta is not the same as filling out the whole body. Legacy median body side is -36.06 dB relative to total stereo power, so 6–8 dB improvement remains a weak absolute component.
+
+| Variant | Body mid | Body side | Absolute body side | Total body | 2–8 kHz | Mono loss | Crest | RMS-matched onset peak |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B outer phase aligned | +.04 | +6.47 | -28.75 | +.06 | +.03 | -.01 | +.41 | +1.25 |
+| B alternating phase orientation | +.02 | +7.58 | -28.49 | +.04 | +.05 | -.01 | +.35 | +.66 |
+| B aligned, alternate pair pan | +.05 | +5.93 | -30.12 | +.06 | +.02 | 0.00 | +.40 | +.50 |
+| B aligned, curved cents | 0.00 | +6.67 | -29.49 | +.01 | +.06 | -.01 | +.38 | +1.31 |
+| B alternating, curved cents | -.04 | +8.10 | -28.03 | -.02 | +.05 | -.01 | +.29 | +.62 |
+
+The alternating phase experiment is the most promising simple geometry direction (no pitch mapping change): 8-note subset median total body +.08 dB, side body +7.58 dB, upper band +.01 dB, matched onset +.72 dB. However even this increases peaks, has no material total body/harshness improvement, and in measurable 35–120 Hz fixtures (13 with legacy bass-mid >-40 dB) median bass-mid -.264 dB, worst -.371 dB. The curved alternative moves musical detune ratios and trades -.02 dB total body for +8.10 dB side energy. Across all included single-note fixtures its largest H1 band loss was -.19 dB; alternating phase alone -.26 dB. H1–12 windows capture a nominal harmonic neighborhood, not individually resolved detuned partials. Large numerical bass deltas on high notes are dominated by spectral leakage and must NOT be interpreted as audible bass changes; use the measurable-frequency subset. Zero-detune variants can change phase correlation and crest, so a new phase law cannot be silently applied to legacy patches or reset on held notes. Width=0 cases keep side energy identically zero.
+
+## Interpretation and decision
+
+The wide ensemble's original opposite-orientation outer phases can cancel some side energy between two matched oscillators; preserving the central anchor while changing selected outer orientations partly restores the sides without material body or top-band change. It does not by itself cure metallic/glassy character, improve full-bodied tonal balance, or guarantee mono/sound-quality equivalence. Reject all five variants as the default release change. If pursuing optional voicing, validate one note-on-only profile against native oscillator-only and full engine renders with source/phase randomness, detune and width automation (no phase reset), swept pitch/warps, independent A+B pitches, complete dry/wet preset provenance, and genuinely audition loudness-matched musical clips. These are nonproduction research artifacts and do not warrant restarting current C17 performance CI. No user parameters or presets were modified.
+
