@@ -2,17 +2,18 @@
 #include "UnisonNeonContiguous.h"
 namespace infinity::positiveNeon {
 #if defined(__aarch64__) || defined(_M_ARM64)
-// Exact specialized common branch. Caller proves 16 taps, positive bound
+// Exact specialized common branch. Caller proves 8 or 16 taps, positive bound
 // .5, normalized previous phases, no local detune offset, no zero gains,
 // width>0; fallback remains original. No phase or anti-alias reduction.
-template<bool Pulse> inline void render16(double* phase,const double* rate,
+template<bool Pulse,int Count=16> inline void render16(double* phase,const double* rate,
     const float* weights,const float* stereo,double pitch,float edge,float level,
     float width,float& raw,float& side) noexcept {
 #if defined(__clang__)
 #pragma clang fp contract(off)
 #endif
+ static_assert(Count==8||Count==16);
  const auto one=vdupq_n_f64(1.),zero=vdupq_n_f64(0.),duty=vdupq_n_f64(.48);
- for(int i=0;i<16;i+=4){
+ for(int i=0;i<Count;i+=4){
   const auto sa=vmulq_n_f64(vld1q_f64(rate+i),pitch),sb=vmulq_n_f64(vld1q_f64(rate+i+2),pitch);
   auto a=vaddq_f64(vld1q_f64(phase+i),sa),b=vaddq_f64(vld1q_f64(phase+i+2),sb);
   a=vsubq_f64(a,vbslq_f64(vcgeq_f64(a,one),one,zero));

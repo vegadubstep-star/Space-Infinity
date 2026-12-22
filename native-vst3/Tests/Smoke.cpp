@@ -8,6 +8,7 @@
 #include "RealtimeStress0928.h"
 #include "WarmEnsembleSmoke.h"
 #include "SparseUnisonSmoke.h"
+#include "Candidate13Smoke.h"
 #include "MediaContentionSmoke.h"
 #include "KeyboardRealtimeSmoke.h"
 #include "SignatureHostChecks.h"
@@ -303,6 +304,7 @@ int main(int argc,char* argv[])
     if(argc>1&&juce::String(argv[1])=="--premium-dry-tests")return premiumdrychecks::run();
     if(argc>1&&juce::String(argv[1])=="--keyboard-rt-tests")return keyboardRealtime::run();
     if(argc>1&&juce::String(argv[1])=="--media-contention-tests")return mediaContention::run();
+    if(argc>2&&juce::String(argv[1])=="--candidate13-unison-0928")return candidate13Unison0928::run(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--sparse-unison-0928")return sparseUnison0928::run(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--warm-ensemble-0928")return warmEnsemble0928::run(juce::File(argv[2]));
     if(argc>2&&juce::String(argv[1])=="--realtime-stress-0928")return realtime0928::run(juce::File(argv[2]));

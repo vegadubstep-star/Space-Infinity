@@ -14,6 +14,8 @@
 #include "MusicalTail.h"
 #include "SampleDirectionFade.h"
 #include "VoiceExtensions.h"
+#include "VoiceState.h"
+#include "StackGeometryCache.h"
 #include "TruePeakSafety.h"
 #include "SpaceStackFx.h"
 #include "FilterLevelMatch.h"
@@ -61,6 +63,15 @@ public:
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     void useSparseUnisonForTesting(bool enabled){useSparseUnison.store(enabled,std::memory_order_relaxed);sparseOscWork.rendered=0;}
     uint64_t sparseUnisonFramesForTesting() const noexcept{return sparseOscWork.rendered;}
+    // Diagnostic only, selected outside the callback. 0: ordinary candidate;
+    // 1: prior kernels, 2: candidate kernels with counts.
+    void useCandidate13ForTesting(int mode) noexcept {
+        candidate13Probe.store(mode,std::memory_order_relaxed);
+        candidate13StackFrames=candidate13TapFrames=0;
+    }
+    std::array<uint64_t,2> candidate13CountsForTesting() const noexcept {
+        return {candidate13StackFrames,candidate13TapFrames};
+    }
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
@@ -344,7 +355,7 @@ private:
     juce::Result readFactorySampleMap(const juce::String&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
     juce::Result restoreSampleMap(const juce::XmlElement&,std::vector<MappedAsset>&,std::vector<infinity::samplemap::Region>&);
     static void saveSampleMap(juce::XmlElement&,const SampleArchive&);
-    struct Voice;
+    using Voice = infinity::InfinityHotVoice;
     void updateSampleVoice(Voice&);
     int factoryZoneForSource(int source,int note,float velocity,
                              const std::vector<infinity::samplemap::Region>* regions=nullptr)const;
@@ -384,60 +395,17 @@ private:
             if(selected>=0&&selected<int(factorySamples.size()))return factorySamples[size_t(selected)];}
         return source==1?choirAh:source==2?choirOoh:source>=5&&source<21?extraSamples[size_t(source-5)]:media.imported;
     }
-    struct Voice {
-        infinity::Granulator granular,granularRight;
-        infinity::SampleCloud cloud;infinity::SamplePolish samplePolish;
-        infinity::sampleread::FidelityLoop fidelityLoop;
-        infinity::VoiceFilterCoefficients filterCoefficients;
-        PreparedAnalogueSvf svf,svfCascade;
-        std::array<infinity::LayerEnvelope,2> layerEnvelope;
-        infinity::SecondaryFilter secondaryFilter;
-        infinity::Envelope filterEnvelope;
-        AnalogueEnvelope curvedAmp,curvedFilter,pitchEnvelope;
-        infinity::MusicalTail musicalTail;
-        VoiceCalibration calibration;
-        double idleRateA=0,idleRateB=0,pitch=0,subPhase=0,weightPhase=0,lifePhase=0,noteSeconds=0;
-        double cachedPitchExponent=1.e99,cachedPitchRatio=1;
-        std::array<double,2> cachedLodRate{-1.,-1.},cachedBaseLod{};
-        float cachedTimingExponent=std::numeric_limits<float>::infinity(),cachedTimingRatio=1;
-        infinity::ExactExp2Cache cutoffRatio;
-        std::array<float,2> priorWarpMod{},priorWarpAmount{},priorWarpSpread{};std::array<int,2> priorWarpMode{-1,-1};
-        float subEnvelope=0,lastL=0,lastR=0,tailL=0,tailR=0,smoothFc=0;int declickRemaining=0,declickLength=1,retireRemaining=0,retireLength=1;
-        int source = 0,sampleZone=-1,sampleLoopStart=0;
-        double samplePosition = 0, sampleStep = 0;
-        infinity::SampleDirectionFade sampleDirectionFade;
-        double glideStart=0,glideProgress=1;
-        int sampleStart = 0, sampleEnd = 0;
-        bool sampleLoop = false,sampleFinished=false;
-        int mappedLoopEnd=0;float mappedGain=1,mappedPan=0;
-        float stereoSide=0.0f, noiseMemory=0.0f, airNoiseMemory=0.0f;
-        std::array<float,4> pinkNoiseState{};
-        double noisePosition=0,noiseVariation=1;
-        float releaseStart=-1.0f;
-        double dcInput[2]{},dcOutput[2]{};
-        AnalogueDrift drift;
-        std::array<double,3> lfoPhase{},lfoAge{};
-        std::array<float,3> lfoMemory{};
-        std::array<AnalogueLadder,2> ladder;
-        std::array<AcidResonantFilter,2> acidFilter;
-
-        uint32_t noiseState=1;
-        infinity::CircuitVoicing voicing;
-        infinity::SignatureVoice signature;
-        int pressureFade=0,pressureLength=1;
-        AnalogueColour colour,voltageColour;double filterSideState[2]{},filterSideCascade[2]{};
-        infinity::OscillatorPhaseBank phaseA,phaseB;
-        std::array<infinity::UnisonTopologyFade,2> unisonFades{};
-        int idlePhaseSamples=0;
-        double filterState[2]{}, filterCascade[2]{};
-        unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; uint64_t age=0; };
     juce::SmoothedValue<float> airCutoffSmoothing,airFilterMix,pinkNoiseMix;
     juce::SmoothedValue<double,juce::ValueSmoothingTypes::Multiplicative> sampleTuneRatio;
     std::array<float,4> pinkNoisePoles{};
     // Resident experimental phase cache; never allocated in renderBlock.
     infinity::experiments::SparseOscWork<24> sparseOscWork;
+    std::atomic<int> candidate13Probe{0};
+    uint64_t candidate13StackFrames=0,candidate13TapFrames=0;
     std::atomic<bool> useSparseUnison{true}; // diagnostic candidate only; native parity and timing gates required
-    std::array<Voice,24> voices{};std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
+    std::array<Voice,24> voices{};
+    std::array<infinity::InfinitySampleVoice,24> sampleVoiceState{};
+    std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
 #if defined(__x86_64__) || defined(_M_X64)
     infinity::postsoa::Bank postVoiceBank;
 #endif
@@ -447,6 +415,7 @@ private:
     std::array<juce::SmoothedValue<float>,2> tableScanSmoothing;bool tableScanPrimed=false;
     std::array<infinity::UnisonRateRamp,2> unisonRateRamps;
     std::array<infinity::UnisonTargetCache,2> unisonTargetCaches;
+    infinity::StackGeometryBank unisonGeometry;
     juce::SmoothedValue<float> globalDetuneSmoothing;
     bool detunePrimed=false;
     std::array<juce::SmoothedValue<float>,10> analogueDetails;

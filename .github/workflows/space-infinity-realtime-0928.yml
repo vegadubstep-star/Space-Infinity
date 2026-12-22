@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 full 16-tap settled note control and lock-free IR diagnostics
+name: Space Infinity 0.9.28 hot/cold voice and exact eight-tap / packed-mip diagnostics
 on:
   push:
     branches: [codex/realtime-0928]
@@ -15,7 +15,7 @@ jobs:
       matrix:
         os: [windows-2022, macos-15]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 150
+    timeout-minutes: 170
     defaults:
       run:
         shell: bash
@@ -38,23 +38,23 @@ jobs:
           else
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
-      - name: Build measured candidate 11 baseline with identical targeted harness
+      - name: Build measured candidate 12 baseline with identical targeted harness
         run: |
-          git checkout 7af5fdfd811bc3708fec301dae3e39225250209a -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
+          git checkout 9b0e1ba7aa769d36bb1584f472e65793903462ee -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           python scripts/run_interleaved_0928.py --save-baseline
-      - name: Measure candidate 11 baseline callbacks
+      - name: Measure candidate 12 baseline callbacks
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 12 native plugin and regressions
+      - name: Build candidate 13 native plugin and regressions
         id: build_candidate
         run: |
-          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
+          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/SampleFidelity.h native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/SampleDirectionFade.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Source/PositiveNeon16.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 12 on the same runner
+      - name: Measure candidate 13 on the same runner
         id: measure_candidate
         env:
           INFINITY_RT_TARGETED: '1'
@@ -65,7 +65,7 @@ jobs:
         run: python scripts/summarize_event_trace_0928.py release/realtime
       - name: Analyze native sample note-on, trim, reversal, looping, and stealing event windows
         run: python scripts/analyze_sample_event_audio_0928.py release/realtime/before release/realtime/after release/realtime/sample-event-analysis.json
-      - name: Repeat candidate 11 and candidate 12 ABBA on the same runner
+      - name: Repeat candidate 12 and candidate 13 ABBA on the same runner
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/run_interleaved_0928.py
       - name: Full native regression suite including new realtime, waveform, scope and sample contention
@@ -82,6 +82,9 @@ jobs:
       - name: Same binary sparse path ON/OFF native ABBA with full PCM parity
         if: always() && steps.build_candidate.outcome == 'success'
         run: python scripts/run_realtime_0928.py sparse
+      - name: Same binary new kernels ON/OFF ABBA, exact PCM and tap coverage
+        if: always() && steps.build_candidate.outcome == 'success'
+        run: python scripts/run_realtime_0928.py kernel
       - name: Compare native body-side and opposed-B stereo hypotheses vs legacy (no production mode)
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: |
@@ -108,7 +111,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate12-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate13-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/
