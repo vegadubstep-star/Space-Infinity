@@ -4,8 +4,14 @@
 #include "UnisonSmoothFast.h"
 #include "UnisonNeonFast.h"
 #include "UnisonSawAvx2.h"
+#include "UnisonSawContiguous.h"
+#include "UnisonPulseContiguous.h"
+#include "UnisonTableContiguous.h"
+#include "StereoCircuitKernels.h"
 #include "UnisonPulseAvx2.h"
 #include "UnisonSineAvx2.h"
+#include "UnisonSineContiguous.h"
+#include "UnisonNeonSine.h"
 #include "UnisonTableAvx2.h"
 #include "FloatTanh.h"
 #include "UnisonSawSse2.h"
@@ -832,8 +838,8 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     scopeWrite.store(0);scopeStereo.reset();sustainPedal={};pedalHeld={};midiBendPosition=0;pitchBend.reset(sr,.006);pitchBend.setCurrentAndTargetValue(juce::jlimit(-param("pitchDownLimit"),param("pitchUpLimit"),param("pitchBend")));
     for(size_t i=0;i<voices.size();++i){auto& v=voices[i];v={};v.calibration=VoiceCalibration::forVoice(int(i));
         v.drift.reset(0x83af71u+uint32_t(i)*7193u);
-        const auto phase=[&]{return .5+.5*double(v.drift.random());};v.phase=phase();v.phase2=phase();
-        for(auto& position:v.extraPhase1)position=phase();for(auto& position:v.extraPhase2)position=phase();
+        const auto phase=[&]{return .5+.5*double(v.drift.random());};v.phaseA.main()=phase();v.phaseB.main()=phase();
+        for(auto& position:v.phaseA.extras())position=phase();for(auto& position:v.phaseB.extras())position=phase();
         v.idleRateA=v.idleRateB=220/sr;
     } lfoPhase=0; clock=0;
     for(auto& filter:*characterFilters)filter={};
@@ -853,25 +859,24 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
     const bool legatoPrevious=voiceMode==2&&found->active&&!found->released&&found->channel==channel&&found->source==source;
     const bool glideFromPrevious=(monoPrevious||legatoPrevious)&&param("glideTime")>0;
     const double retainedPitch=monoPrevious?monoGlidePitch:found->pitch;
-    const auto retainedPhase=found->phase,retainedPhase2=found->phase2;
-    const auto retainedExtraA=found->extraPhase1,retainedExtraB=found->extraPhase2;
+    const auto retainedA=found->phaseA,retainedB=found->phaseB;
+    const auto retainedPhase=retainedA.main(),retainedPhase2=retainedB.main();
     const float oldL=(found->active||found->retireRemaining>0)?found->lastL:0,oldR=(found->active||found->retireRemaining>0)?found->lastR:0;
     const auto retainedDrift=found->drift;
     const auto calibration=found->calibration;
     *found={};for(auto& filter:(*characterFilters)[size_t(found-voices.data())])filter.reset();found->calibration=calibration;
     const bool freeRunning=(source==0||param("sampleOscEnabled")>.5f)&&param("analogueUpgrade")>.5f;
-    if(freeRunning){found->phase=retainedPhase;found->phase2=retainedPhase2;
-        found->extraPhase1=retainedExtraA;found->extraPhase2=retainedExtraB;found->drift=retainedDrift;}
+    if(freeRunning){found->phaseA=retainedA;found->phaseB=retainedB;found->drift=retainedDrift;}
     if(param("declickEnabled")>.5f){found->tailL=oldL;found->tailR=oldR;found->declickLength=found->declickRemaining=juce::jmax(1,int(sr*(param("subEnabled")>.5f&&param("subLevel")>0&&(source==0||param("sampleOscEnabled")>.5f)?.004:.0015)));}
     found->active=true;found->pitch=glideFromPrevious?retainedPitch:note;found->glideStart=found->pitch;found->glideProgress=glideFromPrevious?0:1;found->note=note;found->channel=channel;found->velocity=velocity;found->age=++clock;found->noiseState=uint32_t(found->age)*747796405u+2891336453u;
     if(found->noiseState==0)found->noiseState=1;
     if(!freeRunning)found->drift.reset(found->noiseState^0x9e3779b9u);
     if(!freeRunning&&(source==0||param("sampleOscEnabled")>.5f)&&param("engineMode")<.5f&&param("analogueCharacter")>0.0f){
         const auto phase=[found]{return 0.5+0.5*double(found->drift.random());};
-        found->phase=phase();
-        found->phase2=phase();
-        for(auto& position:found->extraPhase1)position=phase();
-        for(auto& position:found->extraPhase2)position=phase();
+        found->phaseA.main()=phase();
+        found->phaseB.main()=phase();
+        for(auto& position:found->phaseA.extras())position=phase();
+        for(auto& position:found->phaseB.extras())position=phase();
     }
     if((source==0||param("sampleOscEnabled")>.5f)&&param("manualUnison")>.5f){
         static constexpr const char* oscillatorPhaseIds[2][3]{
@@ -880,19 +885,19 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
             const auto& ids=oscillatorPhaseIds[osc];if(param(ids[0])>.5f)continue;
             const double start=param(ids[1]),randomness=param(ids[2]);
             auto phase=[&]{const double x=start+randomness*(.5+.5*found->drift.random());return x-std::floor(x);};
-            (osc==0?found->phase:found->phase2)=phase();
-            auto& extras=osc==0?found->extraPhase1:found->extraPhase2;for(auto& x:extras)x=phase();
+            (osc==0?found->phaseA.main():found->phaseB.main())=phase();
+            auto extras=osc==0?found->phaseA.extras():found->phaseB.extras();for(auto& x:extras)x=phase();
         }
     }
     const auto resetOscillatorPhase=[&](const char* resetId,const char* phaseId,
-                                        double& phase,auto& extraPhases){
+                                        double& phase,auto extraPhases){
         if(param(resetId)<=.5f)return;
         const double start=param(phaseId);
         phase=start-std::floor(start);
         extraPhases.fill(phase);
     };
-    resetOscillatorPhase("osc1PhaseReset","osc1Phase",found->phase,found->extraPhase1);
-    resetOscillatorPhase("osc2PhaseReset","osc2Phase",found->phase2,found->extraPhase2);
+    resetOscillatorPhase("osc1PhaseReset","osc1Phase",found->phaseA.main(),found->phaseA.extras());
+    resetOscillatorPhase("osc2PhaseReset","osc2Phase",found->phaseB.main(),found->phaseB.extras());
     if(param("ensembleUnison")>.5f&&(source==0||param("sampleOscEnabled")>.5f)){
         const bool manual=param("manualUnison")>.5f;
         const char* counts[]{"osc1Unison","osc2Unison"};
@@ -900,14 +905,14 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
         const char* resets[]{"osc1PhaseReset","osc2PhaseReset"};
         const char* randomness[]{"osc1Rand","osc2Rand"};
         const char* blends[]{"osc1Blend","osc2Blend"};
-        const bool warmthProbe=warmEnsembleProbe.load(std::memory_order_relaxed);
+        const int warmthProbe=warmEnsembleProbe.load(std::memory_order_relaxed);
         for(int osc=0;osc<2;++osc){
             const int count=int(param(counts[osc]));
             if(count<2)continue;
             infinity::UnisonSettings settings;
             settings.stack=manual?int(param(stacks[osc])):0;
-            auto& phase=osc==0?found->phase:found->phase2;
-            auto& extras=osc==0?found->extraPhase1:found->extraPhase2;
+            auto& phase=osc==0?found->phaseA.main():found->phaseB.main();
+            auto extras=osc==0?found->phaseA.extras():found->phaseB.extras();
             const double start=freeRunning&&param(resets[osc])<=.5f
                                ?(osc==0?retainedPhase:retainedPhase2):phase;
             const float randomAmount=param(randomness[osc]),blend=param(blends[osc]);
@@ -916,7 +921,7 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
                 const int spatialTap=infinity::EnsembleUnison::tapForSlot(tap,count);
                 const double randomUnit=randomAmount>0?double(found->drift.random()):0.;
                 const double offset=warmthProbe
-                    ?infinity::WarmEnsembleProbe::phaseOffset(spatialTap,count,group,osc,randomAmount,randomUnit,blend)
+                    ?infinity::WarmEnsembleProbe::phaseOffset(spatialTap,count,group,osc,randomAmount,randomUnit,blend,warmthProbe)
                     :infinity::EnsembleUnison::phaseOffset(spatialTap,count,group,osc,randomAmount,randomUnit);
                 const double position=start+offset;
                 (slot==0?phase:extras[size_t(slot-1)])=position-std::floor(position);
@@ -1165,7 +1170,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float pitchVelocity=param("pitchEnvVelocity"),pitchAmount=param("pitchEnvAmount"),pitchAttack=param("pitchEnvAttack"),pitchDecay=param("pitchEnvDecay");
     const double glideSeconds=param("glideTime"),glideStep=glideSeconds>0?1.0/(glideSeconds*sr):1;
     const bool ensembleUnison=param("ensembleUnison")>.5f;
-    const bool warmthProbe=ensembleUnison&&warmEnsembleProbe.load(std::memory_order_relaxed);
+    const int warmthProbe=ensembleUnison?warmEnsembleProbe.load(std::memory_order_relaxed):0;
     const auto prepareStack=[&](auto& rates,int count,float amount,int oscillator){
         if(ensembleUnison){
             auto settings=unisonSettings[size_t(oscillator)];
@@ -1204,10 +1209,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             geometry.normalisation=float(manualUnison?settings.groups():1);
             for(int tap=0;tap<geometry.total;++tap){
                 const int local=infinity::EnsembleUnison::tapForSlot(tap%count,count);
-                geometry.weights[size_t(tap)]=warmthProbe?infinity::WarmEnsembleProbe::weight(local,count,blend):infinity::EnsembleUnison::weight(local,count,blend);
+                geometry.weights[size_t(tap)]=warmthProbe?infinity::WarmEnsembleProbe::weight(local,count,blend,warmthProbe):infinity::EnsembleUnison::weight(local,count,blend);
                 geometry.spread[size_t(tap)]=infinity::EnsembleUnison::position(local,count);
                 if(count==2&&oscillator!=0)geometry.spread[size_t(tap)]*=-1;
-                geometry.stereoSpread[size_t(tap)]=warmthProbe?infinity::WarmEnsembleProbe::stereo(local,count,oscillator,blend):infinity::EnsembleUnison::stereo(local,count,oscillator);
+                geometry.stereoSpread[size_t(tap)]=warmthProbe?infinity::WarmEnsembleProbe::stereo(local,count,oscillator,blend,warmthProbe):infinity::EnsembleUnison::stereo(local,count,oscillator);
             }
         }
         const float stackDetune=oscillator==0?detuneA:detuneB;
@@ -1215,7 +1220,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const auto& targets=unisonTargetCaches[size_t(oscillator)].get(key,[&](auto& next){prepareStack(next,count,stackDetune,oscillator);});
         const int pitchTopology=count+(manualUnison?32*(1+settings.stack):0);
         unisonRateRamps[size_t(oscillator)].prepare(targets,geometry.total,pitchTopology,detuneRampSamples);
-        unisonTopology[size_t(oscillator)]=pitchTopology+(softUnison?512:0)+(ensembleUnison?1024:0)+(warmthProbe?4096:0);
+        unisonTopology[size_t(oscillator)]=pitchTopology+(softUnison?512:0)+(ensembleUnison?1024:0)+(warmthProbe*4096);
     }
     if(softUnison&&!ensembleUnison)for(auto& geometry:stackGeometry){
         if(geometry.total<=2)continue;
@@ -1439,11 +1444,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(voice.idlePhaseSamples==0)continue;
             const double a=voice.idleRateA*voice.idlePhaseSamples;
             const double b=voice.idleRateB*voice.idlePhaseSamples;
-            advance(voice.phase,a);advance(voice.phase2,b);
+            advance(voice.phaseA.main(),a);advance(voice.phaseB.main(),b);
             for(int i=0;i<(manualUnison?stackGeometry[0].total-1:15);++i)
-                advance(voice.extraPhase1[size_t(i)],a);
+                advance(voice.phaseA.extras()[size_t(i)],a);
             for(int i=0;i<(manualUnison?stackGeometry[1].total-1:15);++i)
-                advance(voice.extraPhase2[size_t(i)],b);
+                advance(voice.phaseB.extras()[size_t(i)],b);
             voice.idlePhaseSamples=0;
         }
     };
@@ -1790,10 +1795,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 return value;
             };
-            const float sourceA=warp2==4?subModulator:warp2==1?readModulator(v.phase,wave,scanA,v.idleRateA*unisonRates1[0]):0.0f;
-            const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phase2,secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
-            const auto stack=[&](double& phase,auto& extras,double rate,const auto& rates,
+            const float sourceA=warp2==4?subModulator:warp2==1?readModulator(v.phaseA.main(),wave,scanA,v.idleRateA*unisonRates1[0]):0.0f;
+            const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phaseB.main(),secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
+            const auto stack=[&](infinity::OscillatorPhaseBank& phaseBank,double rate,const auto& rates,
                                   int count,int shape,float width,float gain,float /*blend*/,float detuneScale,double offset,int warp,float amount,float modulator,float scan,int oscillator){
+                auto& phase=phaseBank.main();auto extras=phaseBank.extras();
                 const auto rememberWarp=[&]{v.priorWarpMod[size_t(oscillator)]=modulator;v.priorWarpAmount[size_t(oscillator)]=amount;v.priorWarpSpread[size_t(oscillator)]=manualUnison?warpSpread[size_t(oscillator)]:0;v.priorWarpMode[size_t(oscillator)]=warp;};
                 if(gain==0.0f){
                     rememberWarp();phase+=rate*rates[0];
@@ -1825,6 +1831,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
 #if defined(__x86_64__) || defined(_M_X64)
+                    if(useAvx2Saw&&geometry.total>=16&&geometry.total%8==0){
+                        infinity::renderSawContiguous(phaseBank.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
+                            rate,detuneOffset,edgeAmount,stackLevel,width,cleanVco,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(useAvx2Saw&&geometry.total>=12){
                         infinity::renderSawAvx2(phase,extras.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
@@ -1879,6 +1891,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
 #if defined(__x86_64__) || defined(_M_X64)
+                    if(useAvx2Saw&&geometry.total>=16&&geometry.total%8==0){
+                        infinity::renderPulseContiguous(phaseBank.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
+                            rate,detuneOffset,edgeAmount,stackLevel,width,cleanVco,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(useAvx2Saw&&geometry.total>=8){
                         infinity::renderPulseAvx2(phase,extras.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
@@ -1924,6 +1942,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(sharedUnison&&count>1&&(shape==2||(shape==3&&!cleanVco))&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
 #if defined(__x86_64__) || defined(_M_X64)
+                    if(shape==2&&useAvx2Saw&&geometry.total>=16&&geometry.total%8==0){
+                        infinity::renderSineContiguous(phaseBank.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
+                            rate,detuneOffset,stackLevel,width,cleanVco,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(shape==2&&useAvx2Saw&&geometry.total>=12){
                         infinity::renderSineAvx2(phase,extras.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
@@ -1950,12 +1974,15 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         auto* positions=extras.data()+tap-1;
                         double increments[2];float waveSamples[2];
                         #if defined(__aarch64__) || defined(_M_ARM64)
-                        if(infinity::neon::smooth(
+                        if((shape==2&&geometry.total>=12)
+                            ?infinity::neon::preciseSine(positions,rates.data()+tap,geometry.spread.data()+tap,
+                                rate,detuneOffset,increments,waveSamples)
+                            :infinity::neon::smooth(positions,rates.data()+tap,geometry.spread.data()+tap,
+                                rate,detuneOffset,shape,increments,waveSamples)){
 #else
-                        if(infinity::advanceSmoothPair(
+                        if(infinity::advanceSmoothPair(positions,rates.data()+tap,geometry.spread.data()+tap,
+                                rate,detuneOffset,shape,increments,waveSamples)){
 #endif
-                            positions,rates.data()+tap,geometry.spread.data()+tap,
-                                                      rate,detuneOffset,shape,increments,waveSamples)){
                             mixTap(tap,increments[0],waveSamples[0]);mixTap(tap+1,increments[1],waveSamples[1]);
                         }else{renderTap(tap,positions[0]);renderTap(tap+1,positions[1]);}
                     }
@@ -1996,8 +2023,14 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         shape>30?shape-1:shape,scan);
                     const auto& logarithms=unisonRateRamps[size_t(oscillator)].logarithms;
 #if defined(__x86_64__) || defined(_M_X64)
-                    // Measured gather benefit is restricted to upper mips + two
-                    // frames; keep the faster scalar top-mip/single frame path.
+                    // Eight aligned phase lanes measured faster at 8+ taps,
+                    // including mip-zero and single-frame interpolation.
+                    if(useAvx2Saw&&geometry.total>=8&&geometry.total%8==0){
+                        infinity::renderTableContiguous(phaseBank.data(),rates.data(),logarithms.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
+                            rate,baseLod,allTopMip,frame,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(useAvx2Saw&&!allTopMip&&frame.frameMix!=0.f&&geometry.total>=12){
                         infinity::renderTableAvx2(phase,extras.data(),rates.data(),logarithms.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
@@ -2072,7 +2105,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 rememberWarp();
             };
             const float beforeA=raw,beforeSideA=rawSide;
-            stack(v.phase,v.extraPhase1,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,v.source==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
+            stack(v.phaseA,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,v.source==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
             if(voiceSignature>0&&voiceGain1>1.e-8f){
                 float mid=raw-beforeA,stereo=rawSide-beforeSideA;
                 v.signature.oscillator(0,mid,stereo,voiceSignature,stackGeometry[0].total,voiceWidth1>0,signatureCoefficients,freq*tune1);
@@ -2083,7 +2116,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(v.source==0)sourcePanGains[0].apply(raw,rawSide);
             if(v.source==0){bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
             const float beforeB=raw,beforeSideB=rawSide;
-            stack(v.phase2,v.extraPhase2,freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr,
+            stack(v.phaseB,freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr,
                   unisonRates2,unison2,secondWave,voiceWidth2,voiceGain2,blendB,spreadB,0.31,warp2,juce::jlimit(0.0f,1.0f,warpAmount2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB),sourceA,scanB,1);
             {float mid=raw-beforeB,sidePart=rawSide-beforeSideB;
                 if(voiceSignature>0&&voiceGain2>1.e-8f)v.signature.oscillator(1,mid,sidePart,voiceSignature,stackGeometry[1].total,voiceWidth2>0,signatureCoefficients,freq*tune2);
@@ -2164,13 +2197,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }else{
                 v.svf.prepare(voiceG,1.4142f-voiceRes*1.34f);
                 if(filterMode==4)v.svfCascade.prepare(voiceG,1.4142f);
-                const auto response=v.svf.process(raw,v.filterState);
-                filtered=filterMode==4 ? v.svfCascade.process(response[0],v.filterCascade)[0]
-                                       : response[size_t(filterMode-1)];
+                if(stereoFilters){
+                    auto response=infinity::svfStereoPair(v.svf,raw,rawSide,v.filterState,v.filterSideState,filterMode==4?0:filterMode-1);
+                    if(filterMode==4)response=infinity::svfStereoPair(v.svfCascade,response[0],response[1],v.filterCascade,v.filterSideCascade,0);
+                    filtered=response[0];filteredSide=response[1];
+                }else{
+                    const auto response=v.svf.process(raw,v.filterState);
+                    filtered=filterMode==4?v.svfCascade.process(response[0],v.filterCascade)[0]:response[size_t(filterMode-1)];
+                }
             }
-            if(filterMode<5){
-                if(!stereoFilters||filterMode==0){v.stereoSide+=voiceOnePole*(rawSide*(stereoFilters?1+voiceRes*.7f:1)-v.stereoSide);filteredSide=v.stereoSide;}
-                else{const auto response=v.svf.process(rawSide,v.filterSideState);filteredSide=filterMode==4?v.svfCascade.process(response[0],v.filterSideCascade)[0]:response[size_t(filterMode-1)];}
+            if(filterMode<5&&(!stereoFilters||filterMode==0)){
+                v.stereoSide+=voiceOnePole*(rawSide*(stereoFilters?1+voiceRes*.7f:1)-v.stereoSide);filteredSide=v.stereoSide;
             }
             if(voiceSignature>0)v.signature.resonanceBody(filtered,filteredSide,voiceSignature,filterMode,voiceRes,voiceFc,signatureCoefficients);
             v.secondaryFilter.process(filtered,filteredSide,secondary);
@@ -2197,7 +2234,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(matchFilter){float inputMid=raw+rawSub+bypass;if(foundation!=0)inputMid+=foundation;
                 const double powerWeight=double(level)*level;filterInputPower+=powerWeight*(inputMid*inputMid+(rawSide+bypassSide)*(rawSide+bypassSide));filterOutputPower+=powerWeight*(double(voltageL)*voltageL+double(voltageR)*voltageR)*.5;}
             float voiceL=voltageL*level,voiceR=voltageR*level;
-            if(voltageBlend<.999999f){voiceL=v.colour.process(voiceL,colour,0);voiceR=v.colour.process(voiceR,colour,1);}
+            if(voltageBlend<.999999f){const auto result=infinity::colourPair(v.colour,colour,voiceL,voiceR);voiceL=result[0];voiceR=result[1];}
             if(voltageBlend>.000001f){
                 // Fidelity samples carry the inverse VCA calibration so their
                 // clean output matches the recording. Present actual audio
@@ -2205,7 +2242,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // 7x merely because the source is a sample; restore that scale
                 // before applying the existing voice level.
                 const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
-                const float colouredL=v.voltageColour.process(voltageL*circuitScale,voltageColour,0)*(level/circuitScale),colouredR=v.voltageColour.process(voltageR*circuitScale,voltageColour,1)*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
+                const auto result=infinity::colourPair(v.voltageColour,voltageColour,voltageL*circuitScale,voltageR*circuitScale);const float colouredL=result[0]*(level/circuitScale),colouredR=result[1]*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
             if(voiced&&v.source==0){v.voicing.prepare(sr);voiceL=v.voicing.process(voiceL,0,voiceSignature,density);voiceR=v.voicing.process(voiceR,1,voiceSignature,density);const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
             if(voiceSignature>0)v.signature.postVca(voiceL,voiceR,voiceSignature,signatureCoefficients);

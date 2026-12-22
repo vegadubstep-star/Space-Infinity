@@ -22,13 +22,38 @@ def metrics(x,rate,note):
                 body_db=band(120,500),presence_db=band(2000,8000),fundamental_band_db=band(.94*freq,1.06*freq),
                 crest_db=20*np.log10(float(abs(tone).max())/lr),peak=float(abs(x).max()),
                 max_step=float(abs(np.diff(x,axis=0)).max()),tail_relative_db=20*np.log10(max(1e-15,rms(x[2*rate:]))/lr) if len(x)>2*rate else None)
+def harmonic_band_deltas(x,y,rate,note,notes):
+    if notes!=1:return None
+    # Measure detuned energy within a bounded harmonic neighborhood, avoiding
+    # overlap. Fixed offsets can cause a comb notch even when centroid/width
+    # appear improved; report these individual harmonic bands explicitly.
+    a=x[-rate:].mean(axis=1);b=y[-rate:].mean(axis=1)
+    window=np.hanning(rate);sa=abs(np.fft.rfft(a*window))**2;sb=abs(np.fft.rfft(b*window))**2
+    hz=np.fft.rfftfreq(rate,1/rate);fund=440*2**((note-69)/12)
+    values=[]
+    for h in range(1,31):
+        centre=fund*h
+        if centre>=rate/2:break
+        region=abs(hz-centre)<min(fund*.42,max(4,centre*.018))
+        values.append(db(float(sb[region].sum())/max(1e-30,float(sa[region].sum()))))
+    return values
 rows=[]
 for p in sorted(root.glob('legacy-*.wav')):
-    key=p.name.removeprefix('legacy-');rate,x=read(p);r,y=read(root/('warm-'+key));assert r==rate and x.shape==y.shape
-    note=int(key.split('-')[1]);a,b=metrics(x,rate,note),metrics(y,rate,note)
-    delta={k:b[k]-a[k] for k in a if a[k] is not None and b[k] is not None}
-    rows.append(dict(case=key,legacy=a,warm=b,delta=delta,level_match_gain_db=20*np.log10(a["stereo_rms"]/b["stereo_rms"])))
-assert len(rows)==14,len(rows)
-report=dict(cases=rows,warning="Native paired experiment only. Legacy/opt-in not selected or shipped. RMS match is for analysis; human listening and host playback remain mandatory.")
+    key=p.name.removeprefix('legacy-');rate,x=read(p)
+    parts=key.removesuffix('.wav').split('-')
+    assert len(parts)==10,parts
+    _,note,shape,count,oscillators,notes,blend,width,detune,random=map(int,parts)
+    a=metrics(x,rate,note)
+    for variant in ('fixedphase','balanced','wide'):
+        r,y=read(root/(variant+'-'+key));assert r==rate and x.shape==y.shape
+        b=metrics(y,rate,note)
+        delta={k:b[k]-a[k] for k in a if a[k] is not None and b[k] is not None}
+        gain=a["stereo_rms"]/b["stereo_rms"]
+        harmonic=harmonic_band_deltas(x,y*gain,rate,note,notes)
+        rows.append(dict(case=key,variant=variant,rate=rate,note=note,shape=shape,count=count,oscillators=oscillators,notes=notes,blend=blend,width=width,detune=detune,random=random,
+                         legacy=a,experiment=b,delta=delta,level_match_gain_db=20*np.log10(gain),
+                         harmonic_band_deltas_db=harmonic,worst_harmonic_band_delta_db=min(harmonic) if harmonic else None))
+assert len(rows)==54,len(rows)
+report=dict(cases=rows,warning="Native experimental voicings only; variant 1 had a strong harmonic comb in prior Windows capture. No production selection or subjective listening claim. RMS matched. Both oscillators follow exact same shape.")
 (root/'warm-comparison.json').write_text(json.dumps(report,indent=2,allow_nan=False))
 print(json.dumps(report,indent=2,allow_nan=False))

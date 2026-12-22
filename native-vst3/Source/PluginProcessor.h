@@ -3,6 +3,7 @@
 #include "RealtimeKeyboardBridge.h"
 #include "PackedStereoScope.h"
 #include "ExactExp2Cache.h"
+#include "OscillatorPhaseBank.h"
 #include "CircuitVoicing.h"
 #include "SignatureVoicing.h"
 #include "MusicalTail.h"
@@ -49,7 +50,8 @@ public:
     void useEconomyOversamplingForTesting(bool enabled) noexcept { economyRequested=enabled; }
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
-    void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled,std::memory_order_relaxed);}
+    void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
+    void useWarmEnsembleVariantForTesting(int variant) noexcept {warmEnsembleProbe.store(juce::jlimit(0,3,variant),std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
@@ -217,7 +219,7 @@ public:
     int gateStep() const {return displayedGateStep.load();}
 private:
     infinity::RealtimeKeyboardBridge realtimeKeyboard{keyboardState};
-    std::atomic<bool> warmEnsembleProbe{false}; // native evaluation only; not persisted
+    std::atomic<int> warmEnsembleProbe{0}; // native evaluation only; not persisted
     bool useAvx2Saw=false; // capability checked during construction
     std::unique_ptr<SpaceStackFx> spaceStack;bool suiteForChunk=false;float suiteMasterTarget=.65f;
     juce::AudioBuffer<float> suiteSidechain;juce::MidiBuffer suiteMidi;
@@ -419,11 +421,11 @@ private:
         infinity::SignatureVoice signature;
         int pressureFade=0,pressureLength=1;
         AnalogueColour colour,voltageColour;double filterSideState[2]{},filterSideCascade[2]{};
-        std::array<double,127> extraPhase1{}, extraPhase2{};
+        infinity::OscillatorPhaseBank phaseA,phaseB;
         std::array<infinity::UnisonTopologyFade,2> unisonFades{};
         int idlePhaseSamples=0;
         double filterState[2]{}, filterCascade[2]{};
-        unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; double phase=0, phase2=0; uint64_t age=0; };
+        unsigned sampleRevision = 0; bool active=false, released=false, decaying=false; int note=-1, channel=1; float velocity=0, env=0, cutoff=0; uint64_t age=0; };
     juce::SmoothedValue<float> airCutoffSmoothing,airFilterMix,pinkNoiseMix;
     juce::SmoothedValue<double,juce::ValueSmoothingTypes::Multiplicative> sampleTuneRatio;
     std::array<float,4> pinkNoisePoles{};

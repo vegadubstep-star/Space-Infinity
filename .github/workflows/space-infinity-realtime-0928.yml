@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 targeted realtime safety, waveform and scope investigation
+name: Space Infinity 0.9.28 targeted contiguous oscillator, release and stereo filter investigation
 on:
   push:
     branches: [codex/realtime-0928]
@@ -38,21 +38,21 @@ jobs:
           else
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
-      - name: Build measured candidate 4 baseline with identical targeted harness
+      - name: Build measured candidate 5 baseline with identical targeted harness
         run: |
-          git checkout d78226a79d66ed786b7afb6e9cd68c75850d0606 -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Tests/Smoke.cpp
+          git checkout 57cb989625b7fd10ac0fd86749569ae23991e8f3 -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
-      - name: Measure candidate 4 baseline callbacks
+      - name: Measure candidate 5 baseline callbacks
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 5 native plugin and regressions
+      - name: Build candidate 6 native plugin and regressions
         run: |
-          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Tests/Smoke.cpp
+          git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 5 on the same runner
+      - name: Measure candidate 6 on the same runner
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py after
@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
-      - name: Optional native ARM64 sine kernel investigation (not production)
+      - name: Native ARM64 sine numerical and component benchmark
         if: runner.os == 'macOS'
         run: |
           set -o pipefail
@@ -73,14 +73,30 @@ jobs:
           set -o pipefail
           cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
           cp native-vst3/build/PremiumFactoryAudit/*.json release/audit/
-      - name: Compare native dry warm ensemble hypothesis (not a production mode)
+      - name: Compare four native dry ensemble hypotheses (no production mode)
         run: |
           python scripts/run_realtime_0928.py warm
           python scripts/analyze_warm_ensemble_0928.py release/realtime/warm
+      - name: Native isolated component benchmarks (not callback acceptance)
+        run: python scripts/run_component_bench_0928.py
+      - name: Sampled component profiling (separate diagnostic build, not callback acceptance)
+        run: |
+          cp native-vst3/Source/PluginProcessor.cpp "$RUNNER_TEMP/infinity-profile-processor.cpp"
+          cp native-vst3/Tests/RealtimeStress0928.h "$RUNNER_TEMP/infinity-profile-harness.h"
+          restore_profile_sources() {
+            cp "$RUNNER_TEMP/infinity-profile-processor.cpp" native-vst3/Source/PluginProcessor.cpp
+            cp "$RUNNER_TEMP/infinity-profile-harness.h" native-vst3/Tests/RealtimeStress0928.h
+          }
+          trap restore_profile_sources EXIT
+          python scripts/instrument_component_profile_0928.py native-vst3/Source/PluginProcessor.cpp
+          python scripts/instrument_profile_harness_0928.py native-vst3/Tests/RealtimeStress0928.h
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+          python scripts/run_realtime_0928.py profile
+          python scripts/summarize_component_profile_0928.py release/realtime/profile
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate5-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate6-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

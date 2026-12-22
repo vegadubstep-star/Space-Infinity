@@ -200,7 +200,7 @@ struct AnalogueEnvelope {
     }
     float next(bool released,double sr,float attack,float decay,float sustain,float release,float hold=0,float attackCurve=0,float decayCurve=0,float releaseCurve=0) noexcept {
         if(released&&stage!=3){stage=3;phase=0;releaseLevel=level;}
-        if(stage==3){const double step=1/std::max(1.0,double(release)*sr);phase+=step;level=releaseLevel*(1-advanceCharge(phase,releaseCurve,step));if(phase>=1)level=0;}
+        if(stage==3){const double step=1/std::max(1.0,double(release)*sr);phase+=step;if(phase>=1){level=0;return level;}level=releaseLevel*(1-advanceCharge(phase,releaseCurve,step));}
         else if(stage==0){const double step=1/std::max(1.0,double(attack)*sr);phase+=step;level=advanceCharge(phase,attackCurve,step);if(phase>=1){level=1;stage=hold>0?4:1;phase=0;decayLevel=1;}}
         else if(stage==4){level=1;phase+=1/std::max(1.0,double(hold)*sr);if(phase>=1){stage=1;phase=0;}}
         else if(stage==1){const double step=1/std::max(1.0,double(decay)*sr);phase+=step;level=sustain+(decayLevel-sustain)*(1-advanceCharge(phase,decayCurve,step));if(phase>=1){stage=2;level=sustain;}}

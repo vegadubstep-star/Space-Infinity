@@ -88,10 +88,12 @@ report=dict(targeted=targeted,cases=len(comparisons),before_deadline_misses=sum(
  allocation_totals={f'{kind}_{key}':sum(r[f'{kind}_{key}'] for r in comparisons)
                     for kind in ('before','after') for key in ('new_calls','new_bytes','delete_calls')},
  paced_host={kind:list(csv.DictReader(open(root/kind/'paced-host.csv',newline=''))) for kind in ('before','after')},
+ tail_windows={kind:list(csv.DictReader(open(root/kind/'tail-windows.csv',newline=''))) for kind in ('before','after')},
  measured_processes={kind:json.loads((root/kind/'process-memory.json').read_text())
                      for kind in ('before','after')},
  note="Same CI runner sequential measurement; scheduler noise and machine differences remain. WAV level matching is RMS-only; subjective listening and FL Studio callback checks must be performed by a human. C++ new/delete counts only; direct malloc/realloc or OS allocations are not traced. Process RSS sampled externally. No claim of commercial readiness.")
 assert all(len(rows)==3 for rows in report["paced_host"].values())
+assert all(len(rows)==15 for rows in report["tail_windows"].values())
 (root/'comparison.json').write_text(json.dumps(report,indent=2))
 print(json.dumps({k:v for k,v in report.items() if k not in ('rows','audio','tone')},indent=2))
 

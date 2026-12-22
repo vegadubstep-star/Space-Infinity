@@ -44,10 +44,12 @@ inline int run(const juce::File& out){
     };
     std::ofstream csv(out.getChildFile("callbacks.csv").getFullPathName().toStdString());
     csv<<"rate,block,voices,notes,scenario,wave,detune,mean_ms,p95_ms,p99_ms,p999_ms,max_ms,deadline_ms,misses,callbacks,rms,peak,correlation,max_step,peak_active,peak_released,final_active,final_released,new_calls,new_bytes,delete_calls\n";
+    std::ofstream tailCsv(out.getChildFile("tail-windows.csv").getFullPathName().toStdString());
+    tailCsv<<"rate,block,voices,notes,wave,window,callbacks,mean_ms,p99_ms,max_ms,deadline_ms,misses,min_active,max_active,max_released,rms\n";
     const int chord[]{48,51,55,58,60,63,67,70,36,43,72,74,75,79,82,84};
     auto measure=[&](int rate,int block,int voices,int notes,int scenario,int wave,float detune,bool audioFile){
         setup(voices,wave<0?0:wave,detune);
-        p->useAdaptiveReleaseBudgetForTesting(scenario!=13);
+        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20);
         if(wave<0){if(p->importSample(fixture,true).failed())throw std::runtime_error("sample import");set("sampleLoop",wave==-1?1.f:0.f);set("sampleLoopFade",0);set("sampleReverse",scenario==2?1.f:0.f);set("declickEnabled",1);}
         // Supplementary tests explicitly choose one independent stress axis.
         if(wave>=0){
@@ -69,14 +71,23 @@ inline int run(const juce::File& out){
             if(scenario==17){set("wavetableScan",.35f);set("osc2Wave",38);set("independentWTPos",1);set("osc2WTPos",.67f);}
             if(scenario==18)set("osc2Wave",2); // explicit Pulse (0 means Follow A)
             if(scenario==19)set("osc2Wave",3); // explicit Sine
+            if(scenario==20){set("attack",.025f);set("release",.9f);set("filterRelease",.005f);set("filterEnvAmount",.18f);set("osc2Wave",0);}
+            if(scenario==21||scenario==22){
+                set("osc2Wave",0);set("filterMode",scenario==21?1.f:4.f);set("stereoFilterUpgrade",1);
+                set("analogueLabEnabled",1);set("analogueLabRange",scenario==21?0.f:1.f);set("analogueVCADrive",.35f);
+                set("analogueAsymmetry",.1f);set("analogueMemory",.2f);set("analogueCoupling",.2f);
+            }
         }
         // 4x processing quality; baseline and candidate use identical patch/MIDI.
         p->prepareToPlay(rate,block);
         juce::AudioBuffer<float> audio(2,block);
         juce::MidiBuffer midi;midi.ensureSize(4096);
-        int frames=scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
+        int frames=scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
         int blocks=(frames+block-1)/block;
         std::vector<double> times;times.reserve(size_t(blocks));
+        struct TailWindow {std::vector<double> times;int misses=0,minActive=24,maxActive=0,maxReleased=0;double energy=0;uint64_t samples=0;};
+        std::array<TailWindow,3> tailWindows;
+        if(scenario==20)for(auto& w:tailWindows)w.times.reserve(size_t(blocks));
         double sumL=0,sumR=0,cross=0;float peak=0,maxStep=0,prevL=0,prevR=0;
         int misses=0,shift=0,peakActive=0,peakReleased=0;std::array<int,2> counts{};const double deadline=1000.*block/rate;
         rtalloc::Counts allocationCounts;
@@ -91,18 +102,39 @@ inline int run(const juce::File& out){
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n]+shift,.8f),block/2);
             }
             if(scenario==2&&i%4==0){set("osc1Detune",float(i%32)/31.f);set("osc2Detune",1.f-float(i%32)/31.f);}
+            if(scenario==20&&i*block<=rate/2&&rate/2<(i+1)*block)
+                for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]),rate/2-i*block);
             const auto begin=std::chrono::steady_clock::now();{rtalloc::Scope allocationScope(allocationCounts);p->processBlock(audio,midi);}
             const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
             times.push_back(ms);if(ms>deadline)++misses;
             counts=p->activeVoiceCountsForTesting();peakActive=std::max(peakActive,counts[0]);peakReleased=std::max(peakReleased,counts[1]);
+            TailWindow* window=nullptr;
+            if(scenario==20){
+                const double t=double(i*block)/rate;
+                // Before release, after the short filter envelope has ended,
+                // and during a much later still-audible amp release.
+                int wi=(t>=.3&&t<.48)?0:(t>=.75&&t<1.25)?1:(t>=3&&t<4)?2:-1;
+                if(wi>=0){window=&tailWindows[size_t(wi)];window->times.push_back(ms);window->misses+=ms>deadline;
+                    window->minActive=std::min(window->minActive,counts[0]);window->maxActive=std::max(window->maxActive,counts[0]);window->maxReleased=std::max(window->maxReleased,counts[1]);}
+            }
             for(int n=0;n<block;++n){const float l=audio.getSample(0,n),r=audio.getSample(1,n);
                 if(!std::isfinite(l)||!std::isfinite(r))throw std::runtime_error("nonfinite audio");
                 peak=std::max({peak,std::abs(l),std::abs(r)});maxStep=std::max({maxStep,std::abs(l-prevL),std::abs(r-prevR)});
                 prevL=l;prevR=r;sumL+=double(l)*l;sumR+=double(r)*r;cross+=double(l)*r;
+                if(window){window->energy+=double(l)*l+double(r)*r;window->samples+=2;}
             }
             if(writer&&!writer->writeFromAudioSampleBuffer(audio,0,block))throw std::runtime_error("WAV write");
         }
         if(peak<1.e-6f)throw std::runtime_error("silent test");
+        if(scenario==20){
+            constexpr const char* labels[]{"sustain","filter-finished","late-amp-tail"};
+            for(size_t wi=0;wi<tailWindows.size();++wi){
+                auto& w=tailWindows[wi];if(w.times.empty()||!w.samples||w.minActive!=notes||w.energy<=1.e-12)throw std::runtime_error("tail window not audible/full polyphony");
+                std::sort(w.times.begin(),w.times.end());
+                tailCsv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<wave<<','<<labels[wi]<<','<<w.times.size()<<','<<std::accumulate(w.times.begin(),w.times.end(),0.)/w.times.size()<<','<<w.times[size_t(std::ceil(.99*w.times.size()))-1]<<','<<w.times.back()<<','<<deadline<<','<<w.misses<<','<<w.minActive<<','<<w.maxActive<<','<<w.maxReleased<<','<<std::sqrt(w.energy/w.samples)<<'\n';
+            }
+            tailCsv.flush();
+        }
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
         csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<','<<allocationCounts.allocations<<','<<allocationCounts.bytes<<','<<allocationCounts.deallocations<<'\n';csv.flush();
     };
@@ -198,6 +230,10 @@ inline int run(const juce::File& out){
     measure(48000,256,16,8,18,1,.75f,true);
     measure(48000,256,16,8,17,37,.75f,true);
     measure(48000,256,16,8,19,2,.75f,true);
+    for(int rate:{48000,96000})
+        for(int wave:{0,37})measure(rate,128,16,8,20,wave,.75f,false);
+    measure(48000,256,16,8,20,0,.75f,true);
+    for(int scenario:{21,22})for(int wave:{0,37})measure(48000,256,16,8,scenario,wave,.75f,true);
     // Quick candidate-to-candidate diagnostic; complete matrix remains the
     // required release acceptance test, without this environment setting.
     if(std::getenv("INFINITY_RT_TARGETED")){

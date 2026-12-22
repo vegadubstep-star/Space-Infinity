@@ -12,15 +12,17 @@ inline int run(const juce::File& dir){
     folder.createDirectory();dir.createDirectory();
     auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
     auto set=[&](const char* id,float value){auto* q=p->state.getParameter(id);if(!q)throw std::runtime_error(id);q->setValueNotifyingHost(q->convertTo0to1(value));};
-    auto measure=[&](int rate,int note,int shape,int count,int oscillators,int notes,float blend,bool warm){
-        p->loadPreset(0);p->suiteFx().reset();p->useWarmEnsembleForTesting(warm);
+    auto measure=[&](int rate,int note,int shape,int count,int oscillators,int notes,float blend,int variant,float width=.9f,float detune=.75f,float random=0.f){
+        p->loadPreset(0);p->suiteFx().reset();p->useWarmEnsembleVariantForTesting(variant);
         for(auto id:{"compEnabled","delayEnabled","chorusEnabled","reverbEnabled","convolverEnabled","eqEnabled","gateEnabled","pumpEnabled","distEnabled","flangerEnabled","phaserEnabled","noiseLevel","subEnabled","osc1Stack","osc2Stack","osc1Warp","osc2Warp","osc1Rand","osc2Rand","osc1WTSpread","osc2WTSpread","wavetableScan","osc2WTPos","pitchEnvAmount","lfodepth","soundLife","vibratoEnabled","lowWeight","bodyDensity","oscMelt","osc1DriftCents","osc2DriftCents","masterOctave","osc1Octave","osc2Octave","osc1Semitone","osc2Semitone","osc1Tune","osc2Tune","osc1Pan","osc2Pan","filterEnvAmount","filterVelocity","ampVelocity","presetTrim","presetReferenceGain","drive","filterInputDrive"})set(id,0);
         for(auto id:{"osc1Enabled","osc1PhaseReset","osc2PhaseReset","manualUnison","modernUnison","ensembleUnison","cleanVCO","ampTimed","padEnvelopeRange","declickEnabled"})set(id,1);
         set("osc2Enabled",oscillators==2?1:0);set("mix",oscillators==2?.5f:0.f);
         set("source",0);set("voiceMode",0);set("engineMode",0);set("signatureVoicing",.65f);
-        set("wave",float(shape));set("osc2Wave",float(shape));set("osc1Unison",float(count));set("osc2Unison",float(count));
-        for(auto id:{"osc1Detune","osc2Detune"})set(id,.75f);
-        for(auto id:{"osc1Width","osc2Width"})set(id,.9f);
+        set("wave",float(shape));set("osc2Wave",0); // Follow A: both oscillators use the same selected shape.
+        set("osc1Unison",float(count));set("osc2Unison",float(count));
+        for(auto id:{"osc1Detune","osc2Detune"})set(id,detune);
+        for(auto id:{"osc1Width","osc2Width"})set(id,width);
+        for(auto id:{"osc1Rand","osc2Rand"})set(id,random);
         for(auto id:{"osc1Blend","osc2Blend"})set(id,blend);
         for(auto id:{"osc1Range","osc2Range"})set(id,36.f);
         set("gain",.12f);set("attack",.025f);set("release",.65f);set("ampSustain",1);set("cutoff",12000);
@@ -28,7 +30,8 @@ inline int run(const juce::File& dir){
         juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(4096);
         const int frames=rate*(notes>1?3:2);
         const int intervals[]{0,3,7,10,12,15,19,22};
-        auto file=dir.getChildFile(juce::String(warm?"warm":"legacy")+"-"+juce::String(rate)+"-"+juce::String(note)+"-"+juce::String(shape)+"-"+juce::String(count)+"-"+juce::String(oscillators)+"-"+juce::String(notes)+"-"+juce::String(int(blend*100))+".wav");
+        const char* variantNames[]{"legacy","fixedphase","balanced","wide"};
+        auto file=dir.getChildFile(juce::String(variantNames[variant])+"-"+juce::String(rate)+"-"+juce::String(note)+"-"+juce::String(shape)+"-"+juce::String(count)+"-"+juce::String(oscillators)+"-"+juce::String(notes)+"-"+juce::String(int(blend*100))+"-"+juce::String(int(width*100))+"-"+juce::String(int(detune*100))+"-"+juce::String(int(random*100))+".wav");
         auto stream=file.createOutputStream();juce::WavAudioFormat format;std::unique_ptr<juce::AudioFormatWriter> writer;
         if(stream){writer.reset(format.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}
         if(!writer)throw std::runtime_error("warm probe writer");
@@ -44,12 +47,17 @@ inline int run(const juce::File& dir){
         }
         p->releaseResources();
     };
-    for(bool warm:{false,true}){
-        for(int note:{45,57,69})for(int oscillators:{1,2})measure(48000,note,0,16,oscillators,1,.75f,warm);
-        for(int shape:{1,37})measure(48000,57,shape,16,2,1,.75f,warm);
-        for(int count:{8,12})measure(48000,57,0,count,2,1,.75f,warm);
-        for(float blend:{0.f,1.f})measure(48000,57,0,16,2,1,blend,warm);
-        for(int rate:{44100,96000})measure(rate,45,0,16,2,8,.75f,warm);
+    for(int variant:{0,1,2,3}){
+        for(int note:{45,57,69})for(int oscillators:{1,2})measure(48000,note,0,16,oscillators,1,.75f,variant);
+        for(int shape:{1,37})measure(48000,57,shape,16,2,1,.75f,variant);
+        for(int count:{8,12})measure(48000,57,0,count,2,1,.75f,variant);
+        for(float blend:{0.f,1.f})measure(48000,57,0,16,2,1,blend,variant);
+        for(int rate:{44100,96000})measure(rate,45,0,16,2,8,.75f,variant);
+        // Additional mono collapse, no/max detune and randomized phase checks.
+        measure(48000,57,0,16,2,1,.75f,variant,0.f);
+        measure(48000,57,0,16,2,1,.75f,variant,.9f,0.f);
+        measure(48000,57,0,16,2,1,.75f,variant,.9f,1.f);
+        measure(48000,57,0,16,2,1,.75f,variant,.9f,.75f,.5f);
     }
     p->useWarmEnsembleForTesting(false);
     return 0;
