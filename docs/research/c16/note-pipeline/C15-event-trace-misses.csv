@@ -1,0 +1,13 @@
+scenario,category,baseline_misses,baseline_callbacks,candidate_misses,candidate_callbacks
+1,max_polyphony,2074,2078,2071,2078
+1,note_events,70,116,66,116
+1,overlap_no_events,2694,3031,2685,3031
+1,steady_no_events,2908,4032,2860,4032
+13,max_polyphony,988,988,987,988
+13,note_events,37,48,34,48
+13,overlap_no_events,1368,1448,1368,1448
+13,steady_no_events,1540,1926,1536,1926
+23,max_polyphony,4316,4316,4316,4316
+23,note_events,94,98,94,98
+23,overlap_no_events,4276,4312,4267,4312
+23,steady_no_events,4276,4402,4267,4402
