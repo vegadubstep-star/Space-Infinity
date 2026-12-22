@@ -1,0 +1,6 @@
+Arps & Sequences 5 median mean % 54.01769793498621 warm max over 5.333 ms 1 mean > deadline 0 lowest body (3.45502125492252, 'Broken Lattice')
+Lead 26 median mean % 64.03060456115324 warm max over 5.333 ms 10 mean > deadline 0 lowest body (3.35855904648236, 'Whiteout Signal')
+Pads 26 median mean % 90.37005178744391 warm max over 5.333 ms 19 mean > deadline 3 lowest body (0.937902952761498, 'Nebula Strings')
+Pluck 19 median mean % 57.02738597229272 warm max over 5.333 ms 2 mean > deadline 0 lowest body (-0.410872484985303, 'Ion Striker')
+Stabs 9 median mean % 55.94481067135271 warm max over 5.333 ms 0 mean > deadline 0 lowest body (-0.592821555579937, 'Chrome Siren')
+Total sections 561 audio hashes 1122

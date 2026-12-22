@@ -10,20 +10,58 @@ bool forceLegacySound=false,measureCallback=false,maximumVelocity=false;int refe
 void selectLegacy(SpaceInfinityProcessor& p){if(!forceLegacySound||!p.refinedSoundEnabled())return;juce::MemoryBlock state;p.getStateInformation(state);auto xml=juce::AudioProcessor::getXmlFromBinary(state.getData(),int(state.getSize()));xml->setAttribute("soundQualityRevision",0);juce::AudioProcessor::copyXmlToBinary(*xml,state);p.setStateInformation(state.getData(),int(state.getSize()));}
 void put(SpaceInfinityProcessor& p,const juce::String& id,float value){auto* a=p.state.getParameter(id);if(!a)throw std::runtime_error("Missing parameter "+id.toStdString());a->setValueNotifyingHost(a->convertTo0to1(value));}
 float get(SpaceInfinityProcessor& p,const char* id){return p.state.getRawParameterValue(id)->load();}
-struct Audio {double sr;std::array<std::vector<float>,2> ch;double preSafetyPeak=0,dspSeconds=0,maxCallback=0;int measuredFrames=0;};
+struct Audio {
+ double sr;std::array<std::vector<float>,2> ch;
+ double preSafetyPeak=0,dspSeconds=0,maxCallback=0;int measuredFrames=0;
+ // Full start-inclusive factory timing, distinct from the original
+ // post-.25s mean and max. Preallocate before entering render loop.
+ std::vector<double> callbackMs,slackMs;
+ int deadlineMisses=0,eventCallbacks=0,eventMisses=0,steadyMisses=0;
+ double minBudgetMs=1.e30,maxBudgetMs=0;
+};
 Audio render(SpaceInfinityProcessor& p,double sr,int block,double seconds,const std::vector<int>& notes,double off=-1,std::function<void(double)> automation={},std::vector<std::pair<double,juce::MidiMessage>> extra={}){
  selectLegacy(p);p.prepareToPlay(sr,block);p.takeOutputPeak();Audio a{sr,{}};const int frames=int(sr*seconds);for(auto& c:a.ch)c.reserve(size_t(frames));
+ if(measureCallback){const auto count=size_t((frames+block-1)/block);a.callbackMs.reserve(count);a.slackMs.reserve(count);}
  for(int pos=0;pos<frames;pos+=block){const int size=std::min(block,frames-pos);juce::AudioBuffer<float> b(2,size);juce::MidiBuffer midi;
   if(!pos)for(int n:notes)midi.addEvent(juce::MidiMessage::noteOn(1,n,juce::uint8(maximumVelocity?127:referenceVelocity)),0);
   if(off>=0&&int(off*sr)>=pos&&int(off*sr)<pos+size)for(int n:notes)midi.addEvent(juce::MidiMessage::noteOff(1,n),int(off*sr)-pos);
   for(const auto& event:extra)if(int(event.first*sr)>=pos&&int(event.first*sr)<pos+size){auto message=event.second;if(maximumVelocity&&message.isNoteOn())message.setVelocity(1.f);midi.addEvent(message,int(event.first*sr)-pos);}
-  if(automation)automation(pos/sr);const double began=measureCallback?juce::Time::getMillisecondCounterHiRes():0;p.processBlock(b,midi);if(measureCallback&&pos>=int(sr*.25)){const double elapsed=(juce::Time::getMillisecondCounterHiRes()-began)*.001;a.dspSeconds+=elapsed;a.maxCallback=std::max(a.maxCallback,elapsed);a.measuredFrames+=size;}a.preSafetyPeak=std::max(a.preSafetyPeak,double(p.takeOutputPeak()));for(int n=0;n<size;++n)for(int c=0;c<2;++c)a.ch[size_t(c)].push_back(b.getSample(c,n));
+  if(automation)automation(pos/sr);
+  const bool eventCallback=measureCallback&&!midi.isEmpty();
+  const double began=measureCallback?juce::Time::getMillisecondCounterHiRes():0;
+  p.processBlock(b,midi);
+  if(measureCallback){
+   const double elapsedMs=juce::Time::getMillisecondCounterHiRes()-began,budgetMs=1000.*size/sr;
+   a.callbackMs.push_back(elapsedMs);a.slackMs.push_back(budgetMs-elapsedMs);
+   a.minBudgetMs=std::min(a.minBudgetMs,budgetMs);a.maxBudgetMs=std::max(a.maxBudgetMs,budgetMs);
+   a.eventCallbacks+=eventCallback;
+   if(elapsedMs>budgetMs){++a.deadlineMisses;if(eventCallback)++a.eventMisses;else ++a.steadyMisses;}
+   // Preserve the original warm-region fields unchanged for comparisons.
+   if(pos>=int(sr*.25)){const double elapsed=elapsedMs*.001;a.dspSeconds+=elapsed;a.maxCallback=std::max(a.maxCallback,elapsed);a.measuredFrames+=size;}
+  }a.preSafetyPeak=std::max(a.preSafetyPeak,double(p.takeOutputPeak()));for(int n=0;n<size;++n)for(int c=0;c<2;++c)a.ch[size_t(c)].push_back(b.getSample(c,n));
  }return a;
 }
 double rms(const Audio& a,double begin=0,double end=-1){double sum=0;const int first=std::min(int(a.ch[0].size()),int(begin*a.sr)),last=end<0?int(a.ch[0].size()):std::min(int(a.ch[0].size()),int(end*a.sr));for(int n=first;n<last;++n)for(int c=0;c<2;++c)sum+=double(a.ch[size_t(c)][size_t(n)])*a.ch[size_t(c)][size_t(n)];return std::sqrt(sum/std::max(1,2*(last-first)));}
 double tone(const Audio& a,double hz,int ch,double begin=.15,double end=.55){double re=0,im=0;const int first=int(begin*a.sr),last=std::min(int(a.ch[0].size()),int(end*a.sr));for(int n=first;n<last;++n){const double phase=2*pi*hz*n/a.sr;re+=a.ch[size_t(ch)][size_t(n)]*std::cos(phase);im+=a.ch[size_t(ch)][size_t(n)]*std::sin(phase);}return 2*std::hypot(re,im)/std::max(1,last-first);}
 double db(double x){return 20*std::log10(std::max(1.e-12,x));}
-juce::var metrics(const Audio& a){auto* m=new juce::DynamicObject;double peak=0,energyL=0,energyR=0,cross=0,dc=0,maxStep=0,lowL=0,lowR=0,lowLL=0,lowRR=0,lowLR=0;const double lowPole=1-std::exp(-2*pi*160/a.sr);bool finite=true;
+juce::var metrics(const Audio& a){auto* m=new juce::DynamicObject;
+ if(!a.callbackMs.empty()){
+  auto* t=new juce::DynamicObject;
+  auto durations=a.callbackMs,slack=a.slackMs;
+  std::sort(durations.begin(),durations.end());
+  std::sort(slack.begin(),slack.end());
+  const auto quantile=[](const std::vector<double>& values,double q){return values[std::min(values.size()-1,size_t(std::ceil(q*values.size()))-1)];};
+  double sum=0;for(double ms:durations)sum+=ms;
+  t->setProperty("count",int(durations.size()));t->setProperty("mean_ms",sum/durations.size());
+  t->setProperty("p50_ms",quantile(durations,.5));t->setProperty("p95_ms",quantile(durations,.95));
+  t->setProperty("p99_ms",quantile(durations,.99));t->setProperty("p999_ms",quantile(durations,.999));t->setProperty("max_ms",durations.back());
+  t->setProperty("minimum_budget_ms",a.minBudgetMs);t->setProperty("maximum_budget_ms",a.maxBudgetMs);
+  t->setProperty("worst_slack_ms",slack.front());
+  t->setProperty("deadline_misses",a.deadlineMisses);t->setProperty("event_callbacks",a.eventCallbacks);
+  t->setProperty("event_misses",a.eventMisses);t->setProperty("steady_misses",a.steadyMisses);
+  t->setProperty("includes_startup",true);t->setProperty("uses_actual_block_size",true);
+  m->setProperty("full_callback_timing",juce::var(t));
+ }double peak=0,energyL=0,energyR=0,cross=0,dc=0,maxStep=0,lowL=0,lowR=0,lowLL=0,lowRR=0,lowLR=0;const double lowPole=1-std::exp(-2*pi*160/a.sr);bool finite=true;
  for(size_t n=0;n<a.ch[0].size();++n){const double l=a.ch[0][n],r=a.ch[1][n];if(!std::isfinite(l)||!std::isfinite(r)){finite=false;continue;}peak=std::max({peak,std::abs(l),std::abs(r)});energyL+=l*l;energyR+=r*r;cross+=l*r;dc+=l+r;lowL+=lowPole*(l-lowL);lowR+=lowPole*(r-lowR);lowLL+=lowL*lowL;lowRR+=lowR*lowR;lowLR+=lowL*lowR;if(n)maxStep=std::max({maxStep,std::abs(l-a.ch[0][n-1]),std::abs(r-a.ch[1][n-1])});}
  m->setProperty("pre_safety_peak",a.preSafetyPeak);m->setProperty("audio_left_sha256",juce::SHA256(a.ch[0].data(),a.ch[0].size()*sizeof(float)).toHexString());m->setProperty("audio_right_sha256",juce::SHA256(a.ch[1].data(),a.ch[1].size()*sizeof(float)).toHexString());m->setProperty("finite",finite);m->setProperty("peak",peak);m->setProperty("rms",rms(a));m->setProperty("dc",dc/std::max(size_t(1),2*a.ch[0].size()));m->setProperty("max_sample_step",maxStep);m->setProperty("low_band_correlation",lowLR/std::sqrt(std::max(1.e-30,lowLL*lowRR)));m->setProperty("correlation",cross/std::sqrt(std::max(1.e-30,energyL*energyR)));
  soundaudit::Meter loudness;juce::dsp::Oversampling<float> oversample(2,2,juce::dsp::Oversampling<float>::filterHalfBandFIREquiripple);oversample.initProcessing(256);double tp=0;
