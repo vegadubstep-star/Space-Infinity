@@ -1,0 +1,50 @@
+2026-12-22T20:43:01.9469000Z Native default exact pairs: 54/54; expected 54; changed=[]
+2026-12-22T20:49:32.8577540Z 100% tests passed out of 111
+2026-12-22T20:49:32.8578700Z Total Test time (real) = 177.81 sec
+2026-12-22T20:58:41.9610590Z Kernel gate FAILURE rate=44100 wave=0 taps=8 scenario=0 mode=3 coverage=1 parity=0 max_abs=2.23517e-08 repeat_max_abs=2.23517e-08 first=222 null_rms=3.1177e-09 family_counts=1413120/0/0
+2026-12-22T20:58:49.9492230Z Kernel gate FAILURE rate=44100 wave=0 taps=8 scenario=1 mode=3 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=221 null_rms=7.09916e-09 family_counts=14827520/0/0
+2026-12-22T20:58:58.5852520Z Kernel gate FAILURE rate=44100 wave=0 taps=8 scenario=2 mode=3 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=221 null_rms=6.40026e-09 family_counts=10221208/0/0
+2026-12-22T20:59:00.0316000Z Kernel gate FAILURE rate=44100 wave=1 taps=8 scenario=0 mode=4 coverage=1 parity=0 max_abs=2.23517e-08 repeat_max_abs=2.23517e-08 first=272 null_rms=3.08878e-09 family_counts=0/1413120/0
+2026-12-22T20:59:08.4375330Z Kernel gate FAILURE rate=44100 wave=1 taps=8 scenario=1 mode=4 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=260 null_rms=7.8247e-09 family_counts=0/14827520/0
+2026-12-22T20:59:17.1445670Z Kernel gate FAILURE rate=44100 wave=1 taps=8 scenario=2 mode=4 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=260 null_rms=6.86592e-09 family_counts=0/10221208/0
+2026-12-22T20:59:18.6460300Z Kernel gate FAILURE rate=44100 wave=37 taps=8 scenario=0 mode=5 coverage=1 parity=0 max_abs=2.23517e-08 repeat_max_abs=2.23517e-08 first=214 null_rms=3.47358e-09 family_counts=0/0/1413120
+2026-12-22T20:59:28.3089340Z Kernel gate FAILURE rate=44100 wave=37 taps=8 scenario=1 mode=5 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=215 null_rms=7.07539e-09 family_counts=0/0/14827520
+2026-12-22T20:59:39.3883570Z Kernel gate FAILURE rate=44100 wave=37 taps=8 scenario=2 mode=5 coverage=1 parity=0 max_abs=7.45058e-08 repeat_max_abs=7.45058e-08 first=214 null_rms=6.41201e-09 family_counts=0/0/12101272
+2026-12-22T20:59:52.3339520Z Kernel gate FAILURE rate=44100 wave=37 taps=16 scenario=1 mode=5 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=214 null_rms=6.49228e-09 family_counts=0/0/14827520
+2026-12-22T21:00:06.0084420Z Kernel gate FAILURE rate=44100 wave=37 taps=16 scenario=2 mode=5 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=223 null_rms=6.43892e-09 family_counts=0/0/12101272
+2026-12-22T21:00:07.5320550Z Kernel gate FAILURE rate=48000 wave=0 taps=8 scenario=0 mode=3 coverage=1 parity=0 max_abs=2.23517e-08 repeat_max_abs=2.23517e-08 first=222 null_rms=3.09978e-09 family_counts=1536000/0/0
+2026-12-22T21:00:16.8960780Z Kernel gate FAILURE rate=48000 wave=0 taps=8 scenario=1 mode=3 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=221 null_rms=6.88369e-09 family_counts=16130048/0/0
+2026-12-22T21:00:26.5432540Z Kernel gate FAILURE rate=48000 wave=0 taps=8 scenario=2 mode=3 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=221 null_rms=6.24484e-09 family_counts=11117032/0/0
+2026-12-22T21:00:28.0402720Z Kernel gate FAILURE rate=48000 wave=1 taps=8 scenario=0 mode=4 coverage=1 parity=0 max_abs=2.23517e-08 repeat_max_abs=2.23517e-08 first=260 null_rms=3.12897e-09 family_counts=0/1536000/0
+2026-12-22T21:00:37.4172030Z Kernel gate FAILURE rate=48000 wave=1 taps=8 scenario=1 mode=4 coverage=1 parity=0 max_abs=8.9407e-08 repeat_max_abs=8.9407e-08 first=236 null_rms=7.74467e-09 family_counts=0/16130048/0
+2026-12-22T21:00:47.1099920Z Kernel gate FAILURE rate=48000 wave=1 taps=8 scenario=2 mode=4 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=236 null_rms=6.91719e-09 family_counts=0/11117032/0
+2026-12-22T21:00:48.6452000Z Kernel gate FAILURE rate=48000 wave=37 taps=8 scenario=0 mode=5 coverage=1 parity=0 max_abs=2.98023e-08 repeat_max_abs=2.98023e-08 first=222 null_rms=3.47e-09 family_counts=0/0/1536000
+2026-12-22T21:00:59.5512370Z Kernel gate FAILURE rate=48000 wave=37 taps=8 scenario=1 mode=5 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=230 null_rms=7.0075e-09 family_counts=0/0/16130048
+2026-12-22T21:01:11.0061910Z Kernel gate FAILURE rate=48000 wave=37 taps=8 scenario=2 mode=5 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=221 null_rms=6.33383e-09 family_counts=0/0/13156840
+2026-12-22T21:01:25.2458650Z Kernel gate FAILURE rate=48000 wave=37 taps=16 scenario=1 mode=5 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=222 null_rms=6.34777e-09 family_counts=0/0/16130048
+2026-12-22T21:01:39.7430740Z Kernel gate FAILURE rate=48000 wave=37 taps=16 scenario=2 mode=5 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=221 null_rms=6.41056e-09 family_counts=0/0/13156840
+2026-12-22T21:01:42.7030870Z Kernel gate FAILURE rate=96000 wave=0 taps=8 scenario=0 mode=3 coverage=1 parity=0 max_abs=2.98023e-08 repeat_max_abs=2.98023e-08 first=319 null_rms=3.09371e-09 family_counts=3072000/0/0
+2026-12-22T21:02:00.8702070Z Kernel gate FAILURE rate=96000 wave=0 taps=8 scenario=1 mode=3 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=317 null_rms=6.89845e-09 family_counts=32260096/0/0
+2026-12-22T21:02:19.8497540Z Kernel gate FAILURE rate=96000 wave=0 taps=8 scenario=2 mode=3 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=317 null_rms=6.19122e-09 family_counts=22234088/0/0
+2026-12-22T21:02:22.9286190Z Kernel gate FAILURE rate=96000 wave=1 taps=8 scenario=0 mode=4 coverage=1 parity=0 max_abs=2.98023e-08 repeat_max_abs=2.98023e-08 first=316 null_rms=3.0329e-09 family_counts=0/3072000/0
+2026-12-22T21:02:43.2837010Z Kernel gate FAILURE rate=96000 wave=1 taps=8 scenario=1 mode=4 coverage=1 parity=0 max_abs=7.45058e-08 repeat_max_abs=7.45058e-08 first=320 null_rms=7.66609e-09 family_counts=0/32260096/0
+2026-12-22T21:03:02.5780590Z Kernel gate FAILURE rate=96000 wave=1 taps=8 scenario=2 mode=4 coverage=1 parity=0 max_abs=8.9407e-08 repeat_max_abs=8.9407e-08 first=320 null_rms=6.83089e-09 family_counts=0/22234088/0
+2026-12-22T21:03:05.4677570Z Kernel gate FAILURE rate=96000 wave=37 taps=8 scenario=0 mode=5 coverage=1 parity=0 max_abs=2.98023e-08 repeat_max_abs=2.98023e-08 first=317 null_rms=3.48861e-09 family_counts=0/0/3072000
+2026-12-22T21:03:26.4134750Z Kernel gate FAILURE rate=96000 wave=37 taps=8 scenario=1 mode=5 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=320 null_rms=7.04679e-09 family_counts=0/0/32260096
+2026-12-22T21:03:49.5972300Z Kernel gate FAILURE rate=96000 wave=37 taps=8 scenario=2 mode=5 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=316 null_rms=6.35383e-09 family_counts=0/0/26313704
+2026-12-22T21:04:11.8196280Z Kernel gate FAILURE rate=96000 wave=37 taps=16 scenario=1 mode=5 coverage=1 parity=0 max_abs=5.96046e-08 repeat_max_abs=5.96046e-08 first=96607 null_rms=3.75048e-09 family_counts=0/0/32260096
+2026-12-22T21:04:39.8843610Z Kernel gate FAILURE rate=96000 wave=37 taps=16 scenario=2 mode=5 coverage=1 parity=0 max_abs=4.47035e-08 repeat_max_abs=4.47035e-08 first=316 null_rms=6.23858e-09 family_counts=0/0/26313704
+2026-12-22T21:04:40.5329700Z arm_note_packet_stage,shape,notes,frames,phase_discrepancies,phase_max,raw_discrepancies,raw_max,side_discrepancies,side_max
+2026-12-22T21:04:40.5330210Z parity,0,4,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5350610Z parity,0,8,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5430330Z parity,0,13,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5529440Z parity,0,24,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5562690Z parity,1,4,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5603070Z parity,1,8,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5669010Z parity,1,13,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5810700Z parity,1,24,8192,0,0,0,0,0,0
+2026-12-22T21:04:40.5838920Z parity,2,4,8192,145604,1.22124532709e-15,0,0,10609,7.45058059692e-09
+2026-12-22T21:04:40.5898980Z parity,2,8,8192,353707,1.22124532709e-15,0,0,19100,7.45058059692e-09
+2026-12-22T21:04:40.5996420Z parity,2,13,8192,626293,1.22124532709e-15,0,0,24523,1.49011611938e-08
+2026-12-22T21:04:40.6179770Z parity,2,24,8192,1588898,2.33146835171e-15,0,0,34854,1.49011611938e-08
+2026-12-22T21:04:40.6535670Z packet_exact_all=0 (research only; non-exact kernels must not be selected)
