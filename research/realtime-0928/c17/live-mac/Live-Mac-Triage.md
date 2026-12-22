@@ -1,0 +1,23 @@
+# C17 macOS native in-progress evidence (not artifact finalization)
+
+23:07 UTC, 22 Dec 2026, native run 51181380336, macOS job 158076506407, branch codex/realtime-0928 commit be585dbe24f5682df3053c4e16d3aecc3b652519. Extracted actual live job logs after the timing, parity, regression, audit and experimental kernel steps. The full artifact has not yet uploaded and the Windows job log endpoint still returns BlobNotFound; do not substitute estimates for its actual evidence. The main branch was not altered. No release.
+
+Observed 287 targeted cases (not full release matrix). Comparison: 19,238→19,524 compute deadline misses; 148 candidate cases failed deadlines; sequential paired p99 median gain −8.2785%. Tracked C++ new/delete counts 0 before/after, direct malloc or host/OS allocation not proven. Exact native default pairs 54/54. All 113 native CTests passed. Native factory audit completed all 119 cases, 0 require review. These safety passes do not mean all preset timings meet deadlines. The actual final audit JSON and PCM hashes await artifact download.
+
+32-row repeated cross-binary ABBA (B,C,C,B), actual binary SHA256s retained in abba-summary.json. Median across per-case median gains: mean +16.37%, p50 +5.43%, p95 +41.80%, p99 +44.13%, p99.9 +44.35%, max +44.35%. Positive values are faster. Many short cases have identical p99/p99.9/max because only 94 callbacks per trial. The two trials have substantially different timings, so these improvement medians are not robust universal speedup claims. 7,910→7,260 ABBA deadline misses total; 20 of 32 rows still have at least one miss in candidate trials.
+
+At 48 kHz, 128 samples (2.66667 ms available), scenario 23 six seconds rapidly changing chords, 4,500 callbacks per two arms:
+| both oscillators Follow A | before→after p50 ms | before→after p99 ms | before→after p99.9 ms | candidate individual max trials ms | misses before→after |
+|---|---:|---:|---:|---:|---:|
+| saw | 2.4069→2.3870 | 4.5823→4.3931 | 6.5414→5.9969 | 8.4936 / 5.1395 | 532→484 |
+| Parabolic table | 4.3866→4.2842 | 8.5185→8.9958 | 12.3976→12.7367 | 15.2178 / 13.2168 | 4,406→4,406 |
+
+Table workload misses 97.91% of callbacks in both repeated candidate arms; candidate p50 alone exceeds deadline so scheduling noise is not the whole explanation. Long saw candidate p99.9 is over 2x deadline. Adequate improvement requires actual end-to-end architectural gain and the full 4x/16+16 workload, not an average or short-case speedup. Do not cut audible release tails or reduce taps/quality. Against this actual observed p99.9, reaching just compute deadline requires ~55.5%/79.1% whole callback reduction (saw/table); half deadline ~77.8%/89.5%, not a promise or projected hardware gain.
+
+Detune at 48k128, 16+16 eight notes, scenario0 hold .0/.75/1, scenario2 automated .75. Saw candidate p50 1.0129/.9834/1.0081 ms, automation 1.2102 ms. Scenario0 wave37 historically means Parabolic A **and sine B** (not both Parabolic), candidate p50 1.7077/1.7636/1.7024 ms, automation 1.7224 ms. A held detune value is not the same as local/audio-rate or rapidly automated detune. See all actual per-trial quantiles in ABBA JSON; short p99 extremes have high scheduler variance (e.g. saw .75 current p99.9 range 5.33 ms). The isolated tap-census experiment in adjacent research branch adds explicit both-follow scenarios without relabeling historical rows.
+
+Paced host simulation, 1800 callbacks each at 48k128: one instance no editor 122→202 compute misses; one with offscreen editor 91→79; two instances 1433→1439. Peak active 24/released 16. These are simulated host processing, not real DAW playback. The 48k128 late audible 8-note release saw retains identical RMS .0179745 and 0 misses before/after in its window; dual Parabolic late tail same RMS .0200245 and 42→41 misses. Do not shorten these tails.
+
+Experimental ARM kernel exact parity gate still fails with actual dispatch coverage: 33 deterministic failure rows, mode 3=9, mode 4=9, mode 5=15. Max differences are tiny but nonzero, repeated (mode 4 up to 8.94e-8). Retain old production dispatch and independent exact default regressions. The successful later rounding research step is not permission to promote these failing modes.
+
+Native specialization ABBA step succeeded its parity and coverage requirements, but exact performance CSV is not printed there; waiting for actual artifact before comparing same-binary generic vs specialization. Current macOS still working on the 88-pair sample pitch experimental seam test and subsequent component/profile. We must inspect both entire final artifacts, not launch another duplicate workflow or release on this live excerpt. No real DAW testing or human listening performed. No paid services.
