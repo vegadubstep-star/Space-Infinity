@@ -1,0 +1,8 @@
+48000  0  0 active  8, osc 29.2%, note-other 60.9%, p99 2.218 / 2.667, reduction 0.0%, ideal oscillator-zero 1.570, 2x both 1.218
+48000  0 37 active  8, osc 41.7%, note-other 50.3%, p99 3.429 / 2.667, reduction 22.2%, ideal oscillator-zero 1.998, 2x both 1.852
+48000  1  0 active 24, osc 30.4%, note-other 62.3%, p99 5.334 / 2.667, reduction 50.0%, ideal oscillator-zero 3.714, 2x both 2.863
+48000 20  0 active  8, osc 29.0%, note-other 61.1%, p99 2.410 / 2.667, reduction 0.0%, ideal oscillator-zero 1.710, 2x both 1.323
+96000  0  0 active  8, osc 28.9%, note-other 60.7%, p99 2.186 / 1.333, reduction 39.0%, ideal oscillator-zero 1.554, 2x both 1.206
+96000  0 37 active  8, osc 40.4%, note-other 51.1%, p99 2.806 / 1.333, reduction 52.5%, ideal oscillator-zero 1.671, 2x both 1.521
+96000  1  0 active 24, osc 29.7%, note-other 62.4%, p99 5.449 / 1.333, reduction 75.5%, ideal oscillator-zero 3.830, 2x both 2.940
+96000 20  0 active  8, osc 28.8%, note-other 61.3%, p99 2.399 / 1.333, reduction 44.4%, ideal oscillator-zero 1.707, 2x both 1.318

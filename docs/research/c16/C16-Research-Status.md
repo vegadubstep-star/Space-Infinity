@@ -145,3 +145,39 @@ running Windows job. After it finishes, inspect actual evidence and latest
 pending jobs; if needed schedule only a standard macOS attempt under the
 existing public-repository/no-paid-service constraints. Never report a
 macOS pass based on the previous candidate or this cancellation.
+
+## Callback budget sensitivity: why the oscillator alone cannot solve this
+
+New `callback_budget.py` joins the native C14b actual uninstrumented
+targeted comparison with the same-key sampled-region profile, matching
+rate, buffer, note count, tap count, scenario, wave, and .75 detune (28
+unambiguous cases). See C14b-callback-budget.csv/.log. Amdahl sensitivity
+uses instrumented shares as an *illustrative* weighting, not p99 stage-time
+measurements; clock overhead, sampling, and scheduler variation bias the
+shares. It demonstrates why the next architecture experiment has to cover
+the note-level graph.
+
+* 48k/128, 16+16 saw, 8 triggered/24 active during long release: actual
+  p99 5.3344ms vs 2.66667ms deadline: about 50% cost reduction required.
+  The sampled oscillator A/B regions are just 30.4%, other note regions
+  62.3%. Even zero oscillator cost would imply 3.714ms on the simple
+  weighting; 2x both grouped note regions and oscillators implies 2.863ms.
+* 96k/128 same scenario: p99 5.449ms vs 1.33333ms, about 75.5% reduction
+  required. Approximate shares oscillator 29.7%, other note 62.4%.
+* 48k/128 held 8-note 16+16 table: p99 3.429ms; oscillator 41.7%, other
+  note 50.3%, 22.2% reduction required. 96k held case needs 52.5%.
+
+These data argue for a wider, exact cross-note hot-state pipeline, rather
+than repeating another speculative oscillator-only optimisation. Current
+source already shares common controls, caches local controls, prepared
+kinetics and exact LFO cohorts. Candidate 15 note packets are *not yet
+proved*. Next code experiments should stage bounded contiguous note
+coefficients and state: exact filter cutoff/coefficient cache for
+synchronous equal-key states, stereo SVF/filter across notes, envelope
+kinetic and VCA per-note hot SoA, mask/retire transition state, and
+specialised common flat-control topology preserving the actual state
+updates and full subvoices. Match per-note calibration, filter envelope,
+drift, float evaluation order and final voice summing before performance
+promotion. Keep stateful bypass dependencies and per-note trajectories.
+No estimate in this section is a measured candidate improvement, or
+permission to weaken the original 4x/tap/release quality gates.
