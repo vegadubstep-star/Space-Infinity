@@ -74,6 +74,7 @@ public:
     // reads, 1 original adjacent table, 3 packed AVX2 gather.
     void useCandidate14ForTesting(int mode);
     uint64_t candidate14CountsForTesting() const noexcept{return candidate14PackedFrames;}
+    std::array<uint64_t,2> candidate15PacketCountsForTesting() const noexcept{return {candidate15SawPacketFrames,candidate15TablePacketFrames};}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
@@ -404,7 +405,7 @@ private:
     infinity::experiments::SparseOscWork<24> sparseOscWork;
     std::atomic<int> candidate14Mode{0};
     const uint64_t* candidate14PackedBank=nullptr;
-    uint64_t candidate14PackedFrames=0;
+    uint64_t candidate14PackedFrames=0,candidate15SawPacketFrames=0,candidate15TablePacketFrames=0;
     std::atomic<int> candidate13Probe{0};
     uint64_t candidate13StackFrames=0,candidate13TapFrames=0;
     std::array<uint64_t,3> candidate13FamilyFrames{};

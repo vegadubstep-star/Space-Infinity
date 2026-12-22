@@ -1,0 +1,55 @@
+(44100, 1, 'saw', 'held', 'linear') -45.31 0.008 -0.204
+(44100, 1, 'saw', 'held', 'nonlinear') -48.3 0.004 -0.107
+(44100, 1, 'pulse', 'held', 'linear') -47.08 0.006 -0.209
+(44100, 1, 'pulse', 'held', 'nonlinear') -47.89 0.003 -0.104
+(44100, 1, 'synthetic_mip', 'held', 'linear') -36.14 0.005 -0.171
+(44100, 1, 'synthetic_mip', 'held', 'nonlinear') -40.53 0.005 -0.17
+(44100, 8, 'saw', 'held', 'linear') -48.44 0.004 -0.198
+(44100, 8, 'saw', 'held', 'nonlinear') -51.58 0.002 -0.107
+(44100, 8, 'pulse', 'held', 'linear') -49.69 0.003 -0.199
+(44100, 8, 'pulse', 'held', 'nonlinear') -50.58 0.002 -0.105
+(44100, 8, 'synthetic_mip', 'held', 'linear') -41.48 0.001 -0.08
+(44100, 8, 'synthetic_mip', 'held', 'nonlinear') -44.43 0.002 -0.125
+(48000, 1, 'saw', 'held', 'linear') -46.1 0.007 -0.174
+(48000, 1, 'saw', 'held', 'nonlinear') -49.28 0.003 -0.089
+(48000, 1, 'pulse', 'held', 'linear') -47.87 0.005 -0.179
+(48000, 1, 'pulse', 'held', 'nonlinear') -48.83 0.003 -0.086
+(48000, 1, 'synthetic_mip', 'held', 'linear') -39.26 0.004 -0.124
+(48000, 1, 'synthetic_mip', 'held', 'nonlinear') -42.53 0.004 -0.117
+(48000, 8, 'saw', 'held', 'linear') -49.03 0.003 -0.171
+(48000, 8, 'saw', 'held', 'nonlinear') -51.91 0.002 -0.086
+(48000, 8, 'pulse', 'held', 'linear') -50.28 0.003 -0.172
+(48000, 8, 'pulse', 'held', 'nonlinear') -50.89 0.001 -0.084
+(48000, 8, 'synthetic_mip', 'held', 'linear') -42.81 0.001 -0.051
+(48000, 8, 'synthetic_mip', 'held', 'nonlinear') -45.75 0.002 -0.087
+(96000, 1, 'saw', 'held', 'linear') -53.17 0.002 -0.044
+(96000, 1, 'saw', 'held', 'nonlinear') -58.03 0.001 -0.019
+(96000, 1, 'pulse', 'held', 'linear') -54.97 0.002 -0.045
+(96000, 1, 'pulse', 'held', 'nonlinear') -57.2 0.001 -0.019
+(96000, 1, 'synthetic_mip', 'held', 'linear') -46.23 0.001 0.001
+(96000, 1, 'synthetic_mip', 'held', 'nonlinear') -49.56 0.0 0.006
+(96000, 8, 'saw', 'held', 'linear') -56.17 0.001 -0.043
+(96000, 8, 'saw', 'held', 'nonlinear') -60.75 0.0 -0.019
+(96000, 8, 'pulse', 'held', 'linear') -57.36 0.001 -0.043
+(96000, 8, 'pulse', 'held', 'nonlinear') -59.19 0.0 -0.019
+(96000, 8, 'synthetic_mip', 'held', 'linear') -53.8 0.0 0.0
+(96000, 8, 'synthetic_mip', 'held', 'nonlinear') -56.36 0.0 0.002
+(48000, 8, 'saw', 'automated_detune', 'nonlinear') -51.88 0.002 -0.086
+(48000, 8, 'saw', 'fast_pitch', 'nonlinear') -51.85 0.002 -0.087
+(48000, 8, 'pulse', 'automated_detune', 'nonlinear') -50.9 0.001 -0.084
+(48000, 8, 'pulse', 'fast_pitch', 'nonlinear') -50.74 0.001 -0.084
+(48000, 8, 'synthetic_mip', 'automated_detune', 'nonlinear') -45.68 0.002 -0.088
+(48000, 8, 'synthetic_mip', 'fast_pitch', 'nonlinear') -45.1 0.002 -0.101
+(48000, 24, 'saw', 'automated_detune', 'nonlinear') -51.3 0.002 -0.091
+(48000, 24, 'saw', 'fast_pitch', 'nonlinear') -51.18 0.002 -0.09
+(48000, 24, 'pulse', 'automated_detune', 'nonlinear') -50.61 0.001 -0.087
+(48000, 24, 'pulse', 'fast_pitch', 'nonlinear') -50.31 0.001 -0.085
+(48000, 24, 'synthetic_mip', 'automated_detune', 'nonlinear') -44.73 0.002 -0.098
+(48000, 24, 'synthetic_mip', 'fast_pitch', 'nonlinear') -44.39 0.002 -0.1
+(48000, 24, 'saw', 'held', 'nonlinear') -51.32 0.002 -0.091
+(48000, 24, 'pulse', 'held', 'nonlinear') -50.6 0.001 -0.087
+(48000, 24, 'synthetic_mip', 'held', 'nonlinear') -44.75 0.002 -0.098
+rows 51
+saw [('relative_null_db', np.float64(-51.3237), np.float64(-60.7503), np.float64(-45.3094)), ('body_delta_db', np.float64(0.0018), np.float64(0.0004), np.float64(0.0085)), ('air_delta_db', np.float64(-0.0899), np.float64(-0.2043), np.float64(-0.0188)), ('side_body_delta_db', np.float64(0.0021), np.float64(-0.0), np.float64(0.0132)), ('crest_delta_db', np.float64(-0.0119), np.float64(-0.1446), np.float64(0.0077)), ('high_rate_residual_db', np.float64(-44.23), np.float64(-55.5943), np.float64(-37.1993))]
+pulse [('relative_null_db', np.float64(-50.6031), np.float64(-59.1863), np.float64(-47.0773)), ('body_delta_db', np.float64(0.0014), np.float64(0.0003), np.float64(0.0055)), ('air_delta_db', np.float64(-0.0862), np.float64(-0.2093), np.float64(-0.0186)), ('side_body_delta_db', np.float64(0.034), np.float64(-0.0001), np.float64(0.0749)), ('crest_delta_db', np.float64(-0.0123), np.float64(-0.0622), np.float64(0.0018)), ('high_rate_residual_db', np.float64(-44.0163), np.float64(-54.9052), np.float64(-39.0084))]
+synthetic_mip [('relative_null_db', np.float64(-44.7267), np.float64(-56.3642), np.float64(-36.1407)), ('body_delta_db', np.float64(0.0019), np.float64(0.0), np.float64(0.005)), ('air_delta_db', np.float64(-0.0983), np.float64(-0.1711), np.float64(0.0059)), ('side_body_delta_db', np.float64(0.0024), np.float64(-0.0015), np.float64(0.0192)), ('crest_delta_db', np.float64(-0.0082), np.float64(-0.2748), np.float64(0.1188)), ('high_rate_residual_db', np.float64(-39.4201), np.float64(-52.475), np.float64(-32.7085))]

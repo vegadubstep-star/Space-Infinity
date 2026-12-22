@@ -7,7 +7,7 @@ assert len(candidates)==1, candidates
 kind=sys.argv[1]
 directory=pathlib.Path('release/realtime',kind).resolve()
 directory.mkdir(parents=True,exist_ok=True)
-arg={'warm':'--warm-ensemble-0928','sparse':'--sparse-unison-0928','kernel':'--candidate13-unison-0928','packet':'--candidate14-table-0928'}.get(kind,'--realtime-stress-0928')
+arg={'warm':'--warm-ensemble-0928','sparse':'--sparse-unison-0928','kernel':'--candidate13-unison-0928','packet':'--candidate14-table-0928','note-packet':'--candidate15-packet-0928'}.get(kind,'--realtime-stress-0928')
 command=[str(candidates[0]),arg,str(directory)]
 start=time.monotonic()
 with subprocess.Popen(command) as child:

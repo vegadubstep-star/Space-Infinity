@@ -5,10 +5,10 @@ Exact source anchors deliberately fail when implementation changes.
 import pathlib, sys
 p=pathlib.Path(sys.argv[1])
 s=p.read_text()
-def rep(a,b):
+def rep(a,b,expected=1):
     global s
     n=s.count(a)
-    if n!=1: raise ValueError((a,n))
+    if n!=expected: raise ValueError((a,n,expected))
     s=s.replace(a,b)
 rep('#include "PluginProcessor.h"','#include "PluginProcessor.h"\n#include "RealtimeComponentProfile.h"')
 rep('void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){',
@@ -27,14 +27,29 @@ rep('            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundatio
 rep('            if(v.source==0||sampleLayer){\n            const auto driftRatios=',
     '            voiceProbe.mark(prof::SynthPrep);\n            if(v.source==0||sampleLayer){\n            const auto driftRatios=')
 rep('            const float beforeA=raw,beforeSideA=rawSide;',
-    '            voiceProbe.mark(prof::OscA);\n            const float beforeA=raw,beforeSideA=rawSide;')
+    '            voiceProbe.mark(prof::OscA);\n            const float beforeA=raw,beforeSideA=rawSide;',2)
 rep('            const float beforeB=raw,beforeSideB=rawSide;',
-    '            voiceProbe.mark(prof::OscB);\n            const float beforeB=raw,beforeSideB=rawSide;')
+    '            voiceProbe.mark(prof::OscB);\n            const float beforeB=raw,beforeSideB=rawSide;',2)
+# In the x64 split continuation, measure the actual helper region. ARM retains
+# the original inline path and uses the same mark at the equivalent point.
+rep('const auto finishNote=[&](size_t voiceSlot,Voice& v,NotePostData data,const auto& movingModulation){',
+    'const auto finishNote=[&](size_t voiceSlot,Voice& v,NotePostData data,const auto& movingModulation,bool profileSample){\n            prof::Region voiceProbe(profileSample,prof::MixerNoise);')
+rep('voiceRes,voiceOnePole,voiceG},movingModulation);',
+    'voiceRes,voiceOnePole,voiceG},movingModulation,profileSample);')
+rep('            finishNote(voiceSlot,v,',
+    '            voiceProbe.stop();\n            finishNote(voiceSlot,v,')
+rep('finishNote(item.slot,voices[item.slot],item.post,sharedMovingModulation);',
+    'finishNote(item.slot,voices[item.slot],item.post,sharedMovingModulation,profileSample);')
+# Packet timing is not counted per pending voice. Include its oscillator
+# continuation, if a future diagnostic harness explicitly enables mode 4.
+rep('                for(size_t osc=0;osc<2;++osc){\n                    alignas(32) double rates',
+    '                for(size_t osc=0;osc<2;++osc){\n                    prof::Region oscPacketProbe(profileSample,osc==0?prof::OscA:prof::OscB);\n                    alignas(32) double rates')
 rep('            if(v.source==0&&melt>0&&voiceGain1>0.000001f',
-    '            voiceProbe.mark(prof::MixerNoise);\n            if(v.source==0&&melt>0&&voiceGain1>0.000001f')
+    '            voiceProbe.mark(prof::MixerNoise);\n            if(v.source==0&&melt>0&&voiceGain1>0.000001f',2)
 rep('            float filtered;\n            float filteredSide=0.0f;',
-    '            voiceProbe.mark(prof::FilterDSP);\n            float filtered;\n            float filteredSide=0.0f;')
-rep('            const float level=(1-ampVelocity','            voiceProbe.mark(prof::VcaColour);\n            const float level=(1-ampVelocity')
+    '            voiceProbe.mark(prof::FilterDSP);\n            float filtered;\n            float filteredSide=0.0f;',2)
+rep('            const float level=(1-ampVelocity',
+    '            voiceProbe.mark(prof::VcaColour);\n            const float level=(1-ampVelocity',2)
 rep('        if(batchPost){\n            // Deferred stage','        if(batchPost){\n            prof::Region packetProbe(profileSample,prof::VcaColour);\n            // Deferred stage')
 rep('        const float matched=studioFlow?filterLevelMatch.process','        prof::Region globalPostProbe(profileSample,prof::GlobalPost);\n        const float matched=studioFlow?filterLevelMatch.process')
 rep('    configureWetEQ();\n    for(int position=0;position<9;++position)',

@@ -55,7 +55,7 @@ juce_add_binary_data(SpaceInfinityArtwork HEADER_NAME Artwork.h NAMESPACE Artwor
 file(GLOB SPACE_STACK_IMPULSES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Samples/SpaceStackIR/*.wav")
 juce_add_binary_data(SpaceStackIR HEADER_NAME SpaceStackIR.h NAMESPACE SpaceStackIRData SOURCES ${SPACE_STACK_IMPULSES})
 target_link_libraries(SpaceInfinity PRIVATE SpaceStackIR)
-target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp Source/UnisonSawCpu.cpp Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/PackedTable16.cpp Source/PackedTable16Scalar.cpp Source/VectorWarp16.cpp Source/UnisonSineContiguous.cpp Source/PluginProcessor.cpp Source/MappedSamples.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp Source/SpaceStackFx.cpp)
+target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp Source/UnisonSawCpu.cpp Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/PackedTable16.cpp Source/PackedTable16Scalar.cpp Source/PackedNotePacket8.cpp Source/VectorWarp16.cpp Source/UnisonSineContiguous.cpp Source/PluginProcessor.cpp Source/MappedSamples.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp Source/SpaceStackFx.cpp)
 # Isolate ISA-specific code. The detector and all other sources remain at the
 # platform baseline ISA, including machines with no AVX OS context support.
 if(MSVC)
@@ -137,12 +137,21 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
         endif()
         add_test(NAME ${target} COMMAND ${target})
     endforeach()
+    if(APPLE)
+        # Separate actual native ARM rounding/packet experiment. Compile
+        # with native default contraction like the processor, not the cores'
+        # forced strict mode. Never dispatch this path in the plugin.
+        add_executable(SpaceInfinityArmNotePacketResearch Tests/ArmNotePacketResearch.cpp)
+        target_include_directories(SpaceInfinityArmNotePacketResearch PRIVATE Source)
+    endif()
+    add_executable(SpaceInfinityPositiveSawPacketCore Tests/PositiveSawPacketCore.cpp Source/PositiveSaw.cpp Source/PackedNotePacket8.cpp Source/UnisonSawCpu.cpp)
+    target_include_directories(SpaceInfinityPositiveSawPacketCore PRIVATE Source)
     add_executable(SpaceInfinityPackedNotePacketCore Tests/PackedNotePacketCore.cpp Source/AdjacentTable16.cpp Source/PackedTable16.cpp Source/PackedTable16Scalar.cpp Source/PackedNotePacket8.cpp Source/UnisonSawCpu.cpp)
     target_include_directories(SpaceInfinityPackedNotePacketCore PRIVATE Source)
     add_executable(SpaceInfinityPositiveSaw8Core Tests/PositiveSaw8Core.cpp Source/PositiveSaw8.cpp Source/UnisonSawCpu.cpp)
     add_executable(SpaceInfinityPackedBuiltinMipsCore Tests/PackedBuiltinMipsCore.cpp)
     add_executable(SpaceInfinityStackGeometryCacheCore Tests/StackGeometryCacheCore.cpp)
-    foreach(target SpaceInfinityPackedNotePacketCore SpaceInfinityPositiveSaw8Core SpaceInfinityPackedBuiltinMipsCore SpaceInfinityStackGeometryCacheCore)
+    foreach(target SpaceInfinityPositiveSawPacketCore SpaceInfinityPackedNotePacketCore SpaceInfinityPositiveSaw8Core SpaceInfinityPackedBuiltinMipsCore SpaceInfinityStackGeometryCacheCore)
         target_include_directories(${target} PRIVATE Source)
         if(MSVC)
             target_compile_options(${target} PRIVATE /fp:precise)

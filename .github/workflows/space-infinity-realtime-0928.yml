@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 candidate 14 native baseline build-graph remediation
+name: Space Infinity 0.9.28 candidate 15 cross-note packet research (diagnostic only)
 on:
   push:
     branches: [codex/realtime-0928]
@@ -13,9 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Windows-only build-graph retry: C14 Mac evidence is already collected.
-        # The next production change must test both platforms; this is not release.
-        os: [windows-2022]
+        os: [windows-2022, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 170
     defaults:
@@ -35,11 +33,10 @@ jobs:
           python -m pip install numpy psutil
       - name: Build latest exact native baseline with identical targeted harness
         run: |
-          baseline=2bc6ab251c803c84f18798596cd4cb657231b5e3
-          if [ "$RUNNER_OS" = macOS ]; then baseline=9b0e1ba7aa769d36bb1584f472e65793903462ee; fi
+          baseline=8d7c4c1367cb39901d66d55ed31f18961f213105
           echo "Baseline exact source: $baseline"
           # Restore the baseline's complete build graph, source and tests together.
-          # C14's Candidate13Smoke.h uses a newer diagnostic API that C13 lacks.
+          # Restore the complete test graph of the selected baseline.
           # Only the current timing harness (same on both binaries) is overlaid.
           git checkout "$baseline" -- native-vst3/CMakeLists.txt native-vst3/Source native-vst3/Tests
           git checkout HEAD -- native-vst3/Tests/RealtimeStress0928.h
@@ -57,7 +54,7 @@ jobs:
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 14 native plugin and regressions
+      - name: Build candidate 15 native plugin and regressions
         id: build_candidate
         run: |
           git checkout HEAD -- native-vst3/CMakeLists.txt native-vst3/Source native-vst3/Tests
@@ -69,7 +66,7 @@ jobs:
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 14 on the same runner
+      - name: Measure candidate 15 on the same runner
         id: measure_candidate
         env:
           INFINITY_RT_TARGETED: '1'
@@ -85,7 +82,7 @@ jobs:
       - name: Analyze native sample note-on, trim, reversal, looping, and stealing event windows
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/analyze_sample_event_audio_0928.py release/realtime/before release/realtime/after release/realtime/sample-event-analysis.json
-      - name: Repeat exact baseline and candidate 14 ABBA on the same runner
+      - name: Repeat exact baseline and candidate 15 ABBA on the same runner
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/run_interleaved_0928.py
       - name: Full native regression suite including new realtime, waveform, scope and sample contention
@@ -108,6 +105,15 @@ jobs:
       - name: Native prior, packed scalar-load and gather exact ABBA (full 16+16)
         if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'Windows'
         run: python scripts/run_realtime_0928.py packet
+      - name: Native same-binary cross-note packet ABBA (full 16+16)
+        if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'Windows'
+        run: python scripts/run_realtime_0928.py note-packet
+      - name: ARM native rounding stage and four-note packet research (not production dispatch)
+        if: always() && steps.build_candidate.outcome == 'success' && runner.os == 'macOS'
+        run: |
+          set -o pipefail
+          test "$(uname -m)" = arm64
+          arch -arm64 native-vst3/build/SpaceInfinityArmNotePacketResearch | tee release/audit/ARM_NOTE_PACKET_RESEARCH.csv
       - name: Compare native body-side, opposed-B and outer-pair stereo hypotheses vs legacy (no production mode)
         if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: |
@@ -134,7 +140,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate14b-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate15-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

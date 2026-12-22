@@ -3,11 +3,30 @@
 #include <immintrin.h>
 namespace infinity::packednotepacket {
 struct alignas(32) Bank8 {double phases[16][8];};
-inline void load(Bank8& bank,double* const* phases) noexcept {
-    for(int t=0;t<16;++t)for(int n=0;n<8;++n)bank.phases[t][n]=phases[n][t];
+#if defined(_MSC_VER)
+#define INFINITY_PACKET_INLINE __forceinline
+#else
+#define INFINITY_PACKET_INLINE __attribute__((target("avx2"),always_inline)) inline
+#endif
+INFINITY_PACKET_INLINE void transpose4(const double* a,const double* b,const double* c,const double* d,
+                       double* x,double* y,double* z,double* w) noexcept {
+ const auto A=_mm256_load_pd(a), B=_mm256_load_pd(b), C=_mm256_load_pd(c),D=_mm256_load_pd(d);
+ const auto ac=_mm256_unpacklo_pd(A,B),bd=_mm256_unpackhi_pd(A,B);
+ const auto eg=_mm256_unpacklo_pd(C,D),fh=_mm256_unpackhi_pd(C,D);
+ _mm256_store_pd(x,_mm256_permute2f128_pd(ac,eg,0x20));
+ _mm256_store_pd(z,_mm256_permute2f128_pd(ac,eg,0x31));
+ _mm256_store_pd(y,_mm256_permute2f128_pd(bd,fh,0x20));
+ _mm256_store_pd(w,_mm256_permute2f128_pd(bd,fh,0x31));
 }
-inline void store(const Bank8& bank,double* const* phases) noexcept {
-    for(int t=0;t<16;++t)for(int n=0;n<8;++n)phases[n][t]=bank.phases[t][n];
+INFINITY_PACKET_INLINE void load(Bank8& out,double* const* src) noexcept {
+ for(int n=0;n<8;n+=4)for(int t=0;t<16;t+=4)
+   transpose4(src[n]+t,src[n+1]+t,src[n+2]+t,src[n+3]+t,
+              out.phases[t]+n,out.phases[t+1]+n,out.phases[t+2]+n,out.phases[t+3]+n);
+}
+INFINITY_PACKET_INLINE void store(const Bank8& in,double* const* dst) noexcept {
+ for(int n=0;n<8;n+=4)for(int t=0;t<16;t+=4)
+   transpose4(in.phases[t]+n,in.phases[t+1]+n,in.phases[t+2]+n,in.phases[t+3]+n,
+              dst[n]+t,dst[n+1]+t,dst[n+2]+t,dst[n+3]+t);
 }
 #if !defined(_MSC_VER)
 __attribute__((target("avx2"),always_inline))
@@ -79,6 +98,39 @@ inline void table(Bank8& bank,const double* rates,const double* logs,const float
     }
     _mm256_storeu_ps(raw,mid);_mm256_storeu_ps(rawSide,sideAcc);
 }
+INFINITY_PACKET_INLINE void saw(Bank8& bank,const double* rates,const float* weights,const float* stereo,
+    const double* pitch,float edge,const float* level,const float* width,float* raw,float* side) noexcept {
+    const auto one=_mm256_set1_pd(1.),pitchA=_mm256_loadu_pd(pitch),pitchB=_mm256_loadu_pd(pitch+4);
+    const auto gain8=_mm256_loadu_ps(level),width8=_mm256_loadu_ps(width),oneF=_mm256_set1_ps(1.f),edge8=_mm256_set1_ps(edge);
+    const auto lowW=_mm256_set1_ps(.0000001f),highW=_mm256_set1_ps(.49f);
+    auto mid=_mm256_loadu_ps(raw),sides=_mm256_loadu_ps(side);
+    for(int tap=0;tap<16;++tap){
+        const auto rate=_mm256_set1_pd(rates[tap]);
+        const auto da=_mm256_mul_pd(pitchA,rate),db=_mm256_mul_pd(pitchB,rate);
+        auto a=_mm256_add_pd(_mm256_load_pd(bank.phases[tap]),da),b=_mm256_add_pd(_mm256_load_pd(bank.phases[tap]+4),db);
+        a=_mm256_sub_pd(a,_mm256_and_pd(_mm256_cmp_pd(a,one,_CMP_GE_OQ),one));
+        b=_mm256_sub_pd(b,_mm256_and_pd(_mm256_cmp_pd(b,one,_CMP_GE_OQ),one));
+        _mm256_store_pd(bank.phases[tap],a);_mm256_store_pd(bank.phases[tap]+4,b);
+        auto wave=adjTableConcatPs(_mm256_cvtpd_ps(_mm256_sub_pd(_mm256_add_pd(a,a),one)),_mm256_cvtpd_ps(_mm256_sub_pd(_mm256_add_pd(b,b),one)));
+        if(edge!=0.f){
+            const auto pos=adjTableConcatPs(_mm256_cvtpd_ps(a),_mm256_cvtpd_ps(b));
+            const auto w=_mm256_max_ps(lowW,_mm256_min_ps(adjTableConcatPs(_mm256_cvtpd_ps(da),_mm256_cvtpd_ps(db)),highW));
+            const auto rise=_mm256_cmp_ps(pos,w,_CMP_LT_OQ),fall=_mm256_cmp_ps(pos,_mm256_sub_ps(oneF,w),_CMP_GT_OQ);
+            if(_mm256_movemask_ps(_mm256_or_ps(rise,fall))){
+                const auto x=_mm256_div_ps(_mm256_sub_ps(pos,_mm256_and_ps(fall,oneF)),w);
+                const auto sq=_mm256_mul_ps(x,x);
+                const auto start=_mm256_sub_ps(_mm256_sub_ps(_mm256_add_ps(x,x),sq),oneF);
+                const auto end=_mm256_add_ps(_mm256_add_ps(_mm256_add_ps(sq,x),x),oneF);
+                wave=_mm256_sub_ps(wave,_mm256_mul_ps(edge8,_mm256_or_ps(_mm256_and_ps(rise,start),_mm256_and_ps(fall,end))));
+            }
+        }
+        const auto levelTap=_mm256_mul_ps(wave,_mm256_mul_ps(gain8,_mm256_set1_ps(weights[tap])));
+        const auto sideTap=_mm256_mul_ps(_mm256_mul_ps(levelTap,width8),_mm256_set1_ps(stereo[tap]));
+        mid=_mm256_add_ps(mid,levelTap);sides=_mm256_add_ps(sides,sideTap);
+    }
+    _mm256_storeu_ps(raw,mid);_mm256_storeu_ps(side,sides);
+}
+
 }
 
 namespace infinity {
@@ -96,5 +148,19 @@ void renderPackedNotePacket8(double* const phases[8],const double* rates,const d
     packednotepacket::table(bank,rates,logs,weights,stereo,pitch,baseLod,allTopMip,frame,level,width,raw,rawSide);
     packednotepacket::store(bank,phases);
 }
+#if defined(_MSC_VER)
+__declspec(noinline)
+#else
+__attribute__((target("avx2"),noinline))
+#endif
+void renderPositiveSawNotePacket8(double* const phases[8],const double* ratios,
+    const float* weights,const float* stereo,const double* pitch,const float* level,
+    const float* width,float* raw,float* rawSide) noexcept {
+    packednotepacket::Bank8 bank;
+    packednotepacket::load(bank,phases);
+    packednotepacket::saw(bank,ratios,weights,stereo,pitch,1.f,level,width,raw,rawSide);
+    packednotepacket::store(bank,phases);
+}
+
 }
 #endif
