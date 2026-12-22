@@ -97,25 +97,37 @@ struct UnisonRateRamp {
     using Rates = std::array<double, 128>;
     Rates rates{}, logarithms{};
     void reset() noexcept { topology = -1; }
+    // Conservative boundary: all currently interpolated tap LODs clamp to
+    // zero below this increment. Endpoints bound the entire linear log ramp.
+    double topMipRateLimit() const noexcept { return topMipLimit; }
 
     void prepare(const Rates& next, int count, int newTopology, int samples) {
         if (topology != newTopology) {
             topology = newTopology;
             remaining = 0;
             target = rates = next;
-            for (int tap = 0; tap < count; ++tap)
+            double bound=-1.e30;
+            for (int tap = 0; tap < count; ++tap){
                 logarithms[tap] = targetLogs[tap] = std::log2(next[tap]);
+                bound=std::max(bound,targetLogs[tap]);
+            }
+            targetTopMipLimit=topMipLimit=mipLimit(bound);
             return;
         }
         if (std::equal(next.begin(), next.begin() + count, target.begin())) return;
 
         remaining = samples;
+        double bound=-1.e30,targetBound=-1.e30;
         for (int tap = 0; tap < count; ++tap) {
             target[tap] = next[tap];
             targetLogs[tap] = std::log2(next[tap]);
             rateStep[tap] = (target[tap] - rates[tap]) / samples;
             logStep[tap] = (targetLogs[tap] - logarithms[tap]) / samples;
+            bound=std::max(bound,std::max(logarithms[tap],targetLogs[tap]));
+            targetBound=std::max(targetBound,targetLogs[tap]);
         }
+        topMipLimit=mipLimit(bound);
+        targetTopMipLimit=mipLimit(targetBound);
     }
 
     void advance(int count) {
@@ -123,6 +135,7 @@ struct UnisonRateRamp {
         if (--remaining == 0) {
             rates = target;
             logarithms = targetLogs;
+            topMipLimit=targetTopMipLimit;
             return;
         }
         for (int tap = 0; tap < count; ++tap) {
@@ -132,6 +145,11 @@ struct UnisonRateRamp {
     }
 
 private:
+    // Margin covers roundoff in logarithm evaluation and linear log ramps.
+    static double mipLimit(double maximumLog) noexcept {
+        return std::exp2(-maximumLog-1.e-8)/1024.;
+    }
+    double topMipLimit=0,targetTopMipLimit=0;
     Rates target{}, targetLogs{}, rateStep{}, logStep{};
     int topology = -1, remaining = 0;
 };
@@ -179,3 +197,4 @@ private:
     float previousMid = 0, previousSide = 0, offsetMid = 0, offsetSide = 0;
 };
 }
+

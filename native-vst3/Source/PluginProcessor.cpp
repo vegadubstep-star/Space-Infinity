@@ -3,6 +3,9 @@
 #include "UnisonPulseFast.h"
 #include "UnisonSmoothFast.h"
 #include "UnisonNeonFast.h"
+#include "UnisonSawAvx2.h"
+#include "UnisonSawSse2.h"
+#include "WarmEnsembleProbe.h"
 #include "BuiltinFrameRead.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
@@ -39,43 +42,7 @@ float sawEdgeCorrection(double wrappedPhase,double increment) noexcept {
     }
     return 0.0f;
 }
-#if defined(__SSE2__) || defined(_M_X64)
-inline bool advanceSawPair(double* phases,const double* rates,const double* spread,
-                           double rate,double detuneOffset,float edgeAmount,
-                           double* increments,float* saws) noexcept {
-    const auto one=_mm_set1_pd(1.0);
-    const auto detune=_mm_add_pd(one,_mm_mul_pd(_mm_set1_pd(detuneOffset),_mm_loadu_pd(spread)));
-    const auto step=_mm_mul_pd(_mm_mul_pd(_mm_set1_pd(rate),_mm_loadu_pd(rates)),detune);
-    const auto next=_mm_add_pd(_mm_loadu_pd(phases),step);
-    // One correction is sufficient in this range. Larger steps use the scalar phase wrap.
-    if(_mm_movemask_pd(_mm_and_pd(_mm_cmpge_pd(next,_mm_set1_pd(-1.0)),
-                                 _mm_cmplt_pd(next,_mm_set1_pd(2.0))))!=3)return false;
-    const auto wrapped=_mm_add_pd(_mm_sub_pd(next,_mm_and_pd(_mm_cmpge_pd(next,one),one)),
-                                  _mm_and_pd(_mm_cmplt_pd(next,_mm_setzero_pd()),one));
-    _mm_storeu_pd(phases,wrapped);
-    _mm_storeu_pd(increments,step);
-    auto saw=_mm_cvtpd_ps(_mm_sub_pd(_mm_add_pd(wrapped,wrapped),one));
-    if(edgeAmount!=0.f){
-        const auto position=_mm_cvtpd_ps(wrapped);
-        const auto oneFloat=_mm_set1_ps(1.f);
-        const auto absoluteStep=_mm_andnot_pd(_mm_set1_pd(-0.0),step);
-        const auto width=_mm_max_ps(_mm_set1_ps(.0000001f),_mm_min_ps(_mm_cvtpd_ps(absoluteStep),_mm_set1_ps(.49f)));
-        const auto rising=_mm_cmplt_ps(position,width);
-        const auto falling=_mm_cmpgt_ps(position,_mm_sub_ps(oneFloat,width));
-        if((_mm_movemask_ps(_mm_or_ps(rising,falling))&3)!=0){
-            const auto numerator=_mm_sub_ps(position,_mm_and_ps(falling,oneFloat));
-            const auto x=_mm_div_ps(numerator,width);
-            const auto square=_mm_mul_ps(x,x);
-            const auto start=_mm_sub_ps(_mm_sub_ps(_mm_add_ps(x,x),square),oneFloat);
-            const auto end=_mm_add_ps(_mm_add_ps(_mm_add_ps(square,x),x),oneFloat);
-            const auto correction=_mm_or_ps(_mm_and_ps(rising,start),_mm_and_ps(falling,end));
-            saw=_mm_sub_ps(saw,_mm_mul_ps(_mm_set1_ps(edgeAmount),correction));
-        }
-    }
-    _mm_storel_epi64(reinterpret_cast<__m128i*>(saws),_mm_castps_si128(saw));
-    return true;
-}
-#endif
+
 using APVTS=juce::AudioProcessorValueTreeState;
 APVTS::ParameterLayout makeLayout(){
     APVTS::ParameterLayout p;
@@ -550,6 +517,7 @@ float SpaceInfinityProcessor::oscillatorSample(double phase,int wave){
     return table[left]+(table[(left+1)&511]-table[left])*float(index-std::floor(index));
 }
 SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory,bool installIncludedBanks):juce::AudioProcessor(BusesProperties().withInput("Sidechain",juce::AudioChannelSet::stereo(),false).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,&parameterUndo,"PARAMETERS",makeLayout()){
+    useAvx2Saw=infinity::sawAvx2Available();
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -926,6 +894,8 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
         const char* stacks[]{"osc1Stack","osc2Stack"};
         const char* resets[]{"osc1PhaseReset","osc2PhaseReset"};
         const char* randomness[]{"osc1Rand","osc2Rand"};
+        const char* blends[]{"osc1Blend","osc2Blend"};
+        const bool warmthProbe=warmEnsembleProbe.load(std::memory_order_relaxed);
         for(int osc=0;osc<2;++osc){
             const int count=int(param(counts[osc]));
             if(count<2)continue;
@@ -935,12 +905,14 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
             auto& extras=osc==0?found->extraPhase1:found->extraPhase2;
             const double start=freeRunning&&param(resets[osc])<=.5f
                                ?(osc==0?retainedPhase:retainedPhase2):phase;
-            const float randomAmount=param(randomness[osc]);
+            const float randomAmount=param(randomness[osc]),blend=param(blends[osc]);
             for(int group=0;group<settings.groups();++group)for(int tap=0;tap<count;++tap){
                 const int slot=group*count+tap;
                 const int spatialTap=infinity::EnsembleUnison::tapForSlot(tap,count);
-                const double offset=infinity::EnsembleUnison::phaseOffset(spatialTap,count,group,osc,
-                    randomAmount,randomAmount>0?double(found->drift.random()):0.);
+                const double randomUnit=randomAmount>0?double(found->drift.random()):0.;
+                const double offset=warmthProbe
+                    ?infinity::WarmEnsembleProbe::phaseOffset(spatialTap,count,group,osc,randomAmount,randomUnit,blend)
+                    :infinity::EnsembleUnison::phaseOffset(spatialTap,count,group,osc,randomAmount,randomUnit);
                 const double position=start+offset;
                 (slot==0?phase:extras[size_t(slot-1)])=position-std::floor(position);
             }
@@ -1188,6 +1160,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const float pitchVelocity=param("pitchEnvVelocity"),pitchAmount=param("pitchEnvAmount"),pitchAttack=param("pitchEnvAttack"),pitchDecay=param("pitchEnvDecay");
     const double glideSeconds=param("glideTime"),glideStep=glideSeconds>0?1.0/(glideSeconds*sr):1;
     const bool ensembleUnison=param("ensembleUnison")>.5f;
+    const bool warmthProbe=ensembleUnison&&warmEnsembleProbe.load(std::memory_order_relaxed);
     const auto prepareStack=[&](auto& rates,int count,float amount,int oscillator){
         if(ensembleUnison){
             auto settings=unisonSettings[size_t(oscillator)];
@@ -1226,10 +1199,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             geometry.normalisation=float(manualUnison?settings.groups():1);
             for(int tap=0;tap<geometry.total;++tap){
                 const int local=infinity::EnsembleUnison::tapForSlot(tap%count,count);
-                geometry.weights[size_t(tap)]=infinity::EnsembleUnison::weight(local,count,blend);
+                geometry.weights[size_t(tap)]=warmthProbe?infinity::WarmEnsembleProbe::weight(local,count,blend):infinity::EnsembleUnison::weight(local,count,blend);
                 geometry.spread[size_t(tap)]=infinity::EnsembleUnison::position(local,count);
                 if(count==2&&oscillator!=0)geometry.spread[size_t(tap)]*=-1;
-                geometry.stereoSpread[size_t(tap)]=infinity::EnsembleUnison::stereo(local,count,oscillator);
+                geometry.stereoSpread[size_t(tap)]=warmthProbe?infinity::WarmEnsembleProbe::stereo(local,count,oscillator,blend):infinity::EnsembleUnison::stereo(local,count,oscillator);
             }
         }
         const float stackDetune=oscillator==0?detuneA:detuneB;
@@ -1237,7 +1210,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const auto& targets=unisonTargetCaches[size_t(oscillator)].get(key,[&](auto& next){prepareStack(next,count,stackDetune,oscillator);});
         const int pitchTopology=count+(manualUnison?32*(1+settings.stack):0);
         unisonRateRamps[size_t(oscillator)].prepare(targets,geometry.total,pitchTopology,detuneRampSamples);
-        unisonTopology[size_t(oscillator)]=pitchTopology+(softUnison?512:0)+(ensembleUnison?1024:0);
+        unisonTopology[size_t(oscillator)]=pitchTopology+(softUnison?512:0)+(ensembleUnison?1024:0)+(warmthProbe?4096:0);
     }
     if(softUnison&&!ensembleUnison)for(auto& geometry:stackGeometry){
         if(geometry.total<=2)continue;
@@ -1828,8 +1801,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // precomputed detune logarithm instead of calling log2 for
                 // every voice. FM/PWM and moving spread retain the full path.
                 const bool reuseLod=sharedUnison&&cleanVco&&warp==0&&spreadDelta==0&&(shape>=3||scan>0||(manualUnison&&wtSpread[size_t(oscillator)]>0));
+                // When all tap bandwidths are inside mip zero, the cached
+                // continuous ramp bound proves the exact existing LOD result.
+                const bool allTopMip=reuseLod&&std::abs(rate)<unisonRateRamps[size_t(oscillator)].topMipRateLimit();
                 double baseLod=0;
-                if(reuseLod){
+                if(reuseLod&&!allTopMip){
                     const auto index=size_t(oscillator);
                     if(rate!=v.cachedLodRate[index]){
                         v.cachedLodRate[index]=rate;
@@ -1843,6 +1819,15 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
+#if defined(__x86_64__) || defined(_M_X64)
+                    if(useAvx2Saw&&geometry.total>=12){
+                        infinity::renderSawAvx2(phase,extras.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
+                            rate,detuneOffset,edgeAmount,stackLevel,width,cleanVco,raw,rawSide);
+                        rememberWarp();
+                        return;
+                    }
+#endif
                     const auto mixTap=[&](size_t tap,double increment,float sample){
                         const float level=stackLevel*geometry.weights[tap];
                         if(level==0||(cleanVco&&std::abs(increment)>=.5))return;
@@ -1970,7 +1955,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         if(position<0||position>=1)position-=std::floor(position);
                         const float level=stackLevel*geometry.weights[tap];
                         if(level==0||std::abs(increment)>=.5)return;
-                        const float lod=juce::jlimit(0.f,8.f,float(baseLod+logarithms[tap]));
+                        const float lod=allTopMip?0.f:juce::jlimit(0.f,8.f,float(baseLod+logarithms[tap]));
                         const float weighted=frame.sampleWrapped(position,lod)*level;
                         raw+=weighted;
                         if(width>0)rawSide+=weighted*width*geometry.stereoSpread[tap];
@@ -1995,8 +1980,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         if(position<0||position>=1)position-=std::floor(position);
                         const float level=stackLevel*geometry.weights[tap];
                         if(level==0||std::abs(increment)>=.5)return;
-                        const float lod=juce::jlimit(0.f,8.f,float(baseLod+logarithms[tap]));
-                        const float sample=frame.sampleWrapped(position,lod);
+                        const float sample=allTopMip?frame.sampleMip0Wrapped(position):
+                            frame.sampleWrapped(position,juce::jlimit(0.f,8.f,float(baseLod+logarithms[tap])));
                         raw+=sample*level;
                         if(width>0)rawSide+=sample*level*width*geometry.stereoSpread[tap];
                     };
@@ -2009,7 +1994,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 for(int i=0;i<geometry.total;++i){
                     auto& position=i==0?phase:extras[size_t(i-1)];
                     const double spread=geometry.spread[size_t(i)];
-                    const float knownLod=reuseLod?juce::jlimit(0.f,8.f,float(baseLod+unisonRateRamps[size_t(oscillator)].logarithms[size_t(i)])):-1.f;
+                    const float knownLod=reuseLod?(allTopMip?0.f:juce::jlimit(0.f,8.f,float(baseLod+unisonRateRamps[size_t(oscillator)].logarithms[size_t(i)]))):-1.f;
                     const float level=stackLevel*geometry.weights[size_t(i)];
                     const double increment=rate*rates[size_t(i)]*(1.0+detuneOffset*spread);
                     position+=increment;

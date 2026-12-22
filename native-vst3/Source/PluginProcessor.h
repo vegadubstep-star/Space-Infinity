@@ -46,6 +46,7 @@ public:
     void useEconomyOversamplingForTesting(bool enabled) noexcept { economyRequested=enabled; }
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
+    void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled,std::memory_order_relaxed);}
     void useSharedUnisonReadsForTesting(bool enabled){sharedUnisonReads.store(enabled,std::memory_order_relaxed);}
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
@@ -211,6 +212,8 @@ public:
     static int legacyTargetIndex(const juce::String&);
     int gateStep() const {return displayedGateStep.load();}
 private:
+    std::atomic<bool> warmEnsembleProbe{false}; // native evaluation only; not persisted
+    bool useAvx2Saw=false; // capability checked during construction
     std::unique_ptr<SpaceStackFx> spaceStack;bool suiteForChunk=false;float suiteMasterTarget=.65f;
     juce::AudioBuffer<float> suiteSidechain;juce::MidiBuffer suiteMidi;
     juce::File lastPresetExportFolder;

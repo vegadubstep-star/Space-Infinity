@@ -8,6 +8,16 @@ struct BuiltinFrameRead {
     const float* first=nullptr;
     const float* second=nullptr;
     float frameMix=0;
+    // Exact mip-0 interpolation. Caller has proven every relevant tap LOD
+    // clamps to zero; no mip is skipped at the transition boundary.
+    float sampleMip0Wrapped(double phase) const noexcept{
+        const double x=phase*512;
+        const int index=int(x),i=index&511,j=(i+1)&511;
+        const float phaseMix=float(x-index);
+        const auto sampleTable=[&](const float* table){return table[i]+phaseMix*(table[j]-table[i]);};
+        const float a=sampleTable(first);
+        return frameMix==0.f?a:a+(sampleTable(second)-a)*frameMix;
+    }
     float sampleWrapped(double phase,float lod) const noexcept{
         const double x=phase*512;
         const int index=int(x),i=index&511,j=(i+1)&511;
