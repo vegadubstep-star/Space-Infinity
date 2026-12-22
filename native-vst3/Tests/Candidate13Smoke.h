@@ -25,7 +25,7 @@ inline int run(const juce::File& dir){
     auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinityCandidate13",{});
     struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
     folder.createDirectory();dir.createDirectory();
-    auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
+    auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);p->useCandidate17ForTesting(1); // isolate the original research mode
     auto set=[&](const juce::String& id,float value){auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());par->setValueNotifyingHost(par->convertTo0to1(value));};
     std::ofstream csv(dir.getChildFile("kernel-native.csv").getFullPathName().toStdString());
     csv<<std::setprecision(12)<<"rate,block,wave,taps_per_osc,notes,scenario,prior_mean_ms,new_mean_ms,prior_p50_ms,new_p50_ms,prior_p95_ms,new_p95_ms,prior_p99_ms,new_p99_ms,prior_p999_ms,new_p999_ms,prior_max_ms,new_max_ms,prior_misses,new_misses,deadline_ms,prior_active,new_active,prior_released,new_released,processed_stack_frames,processed_tap_frames,prior_min_slack_ms,new_min_slack_ms,max_abs_error,repeat_max_abs_error,saw8_frames,pulse8_frames,packed_frames,coverage_ok,parity_ok,first_mismatch_sample_channel,null_rms\n";

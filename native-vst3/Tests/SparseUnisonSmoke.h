@@ -23,7 +23,7 @@ inline int run(const juce::File& dir){
     auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinitySparseUnison",{});
     struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
     folder.createDirectory();dir.createDirectory();
-    auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
+    auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);p->useCandidate17ForTesting(1); // isolate the original research mode
     auto set=[&](const juce::String& id,float value){auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());par->setValueNotifyingHost(par->convertTo0to1(value));};
     std::ofstream csv(dir.getChildFile("sparse-native.csv").getFullPathName().toStdString());
     csv<<std::setprecision(12)<<"rate,block,wave,notes,scenario,baseline_p99_ms,sparse_p99_ms,baseline_mean_ms,sparse_mean_ms,baseline_max_ms,sparse_max_ms,baseline_misses,sparse_misses,deadline_ms,baseline_active,sparse_active,processed_stack_frames,max_abs_error,error_relative_db,max_step_error,peak_change_db\n";

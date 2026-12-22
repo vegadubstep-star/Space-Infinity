@@ -24,7 +24,7 @@ inline int run(const juce::File& dir){
     dir.createDirectory();
     auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("InfinityCandidate16",{});
     struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{folder};
-    folder.createDirectory();auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
+    folder.createDirectory();auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);p->useCandidate17ForTesting(1); // isolate the original research mode
     const auto set=[&](const juce::String& id,float x){auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());par->setValueNotifyingHost(par->convertTo0to1(x));};
     std::ofstream csv(dir.getChildFile("note-pipeline-native.csv").getFullPathName().toStdString());
     if(!csv)throw std::runtime_error("Cannot create pipeline report");

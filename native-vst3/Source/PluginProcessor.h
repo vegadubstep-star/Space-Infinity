@@ -1,4 +1,5 @@
 #pragma once
+#include "RenderDispatchPolicy.h"
 #include "RealtimeMediaMailbox.h"
 #include "LatestMoveMailbox.h"
 #include "RealtimeKeyboardBridge.h"
@@ -83,6 +84,20 @@ public:
     // Diagnostic only: 0 old path, 1 coefficient cohort, 2 x64 filter bank, 3 both.
     void useCandidate16ForTesting(int mode) noexcept {candidate16Mode.store(juce::jlimit(0,3,mode),std::memory_order_relaxed);candidate16FilterNoteFrames=candidate16MemoShares=0;}
     std::array<uint64_t,2> candidate16CountsForTesting()const noexcept{return {candidate16MemoShares,candidate16FilterNoteFrames};}
+    // Offline diagnostics only; no saved state or user parameter. Counts
+    // internal-rate frames, not tap advances. Mode 1 forces the generic
+    // reference, mode 2 enables guarded specialization and tracks coverage.
+    void useCandidate17ForTesting(int mode) noexcept {
+        candidate17Mode.store(juce::jlimit(0,2,mode),std::memory_order_relaxed);
+        candidate17SpecializedFrames=candidate17GenericFrames=0;
+    }
+    void useCandidate17SampleSeamForTesting(bool enabled) noexcept {
+        candidate17SampleSeamMode.store(enabled,std::memory_order_relaxed);candidate17WideSeamFrames=0;
+    }
+    uint64_t candidate17WideSeamFramesForTesting() const noexcept {return candidate17WideSeamFrames;}
+    std::array<uint64_t,2> candidate17CountsForTesting()const noexcept {
+        return {candidate17SpecializedFrames,candidate17GenericFrames};
+    }
     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
     juce::MidiKeyboardState keyboardState;
     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
@@ -289,6 +304,8 @@ private:
     juce::MidiBuffer highRateMidi;
     int maximumHostBlock=512;
     void renderBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&);
+    template<bool SynthOnly> void renderBlockImpl(juce::AudioBuffer<float>&,juce::MidiBuffer&,
+                                                   const infinity::renderdispatch::Snapshot&);
     infinity::Wavetable wavetable;
     std::shared_ptr<const infinity::Wavetable> displayWavetable;
     struct TableRenderState {
@@ -413,6 +430,10 @@ private:
     infinity::experiments::SparseOscWork<24> sparseOscWork;
     std::atomic<int> candidate14Mode{0};
     std::atomic<int> candidate16Mode{0};
+    std::atomic<int> candidate17Mode{0};
+    std::atomic<bool> candidate17SampleSeamMode{false};
+    uint64_t candidate17WideSeamFrames=0;
+    uint64_t candidate17SpecializedFrames=0,candidate17GenericFrames=0;
     uint64_t candidate16FilterNoteFrames=0,candidate16MemoShares=0;
     const uint64_t* candidate14PackedBank=nullptr;
     uint64_t candidate14PackedFrames=0,candidate15SawPacketFrames=0,candidate15TablePacketFrames=0;

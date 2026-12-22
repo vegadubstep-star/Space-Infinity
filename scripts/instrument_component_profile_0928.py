@@ -13,8 +13,8 @@ def rep(a,b,expected=1):
 rep('#include "PluginProcessor.h"','#include "PluginProcessor.h"\n#include "RealtimeComponentProfile.h"')
 rep('void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){',
     'void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){\n    namespace prof=infinity::rtprofile;prof::Region callbackProbe(prof::session.enabled,prof::Callback);')
-rep('void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){',
-    'void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){\n    namespace prof=infinity::rtprofile;prof::Region renderProbe(prof::session.enabled,prof::Render);')
+rep('const infinity::renderdispatch::Snapshot& dispatch){',
+    'const infinity::renderdispatch::Snapshot& dispatch){\n    namespace prof=infinity::rtprofile;prof::Region renderProbe(prof::session.enabled,prof::Render);')
 # Only the main voice loop has the unison ramp advance immediately after the loop entry.
 rep('    for(int s=0;s<b.getNumSamples();++s){\n        const auto& scalar=scalarFrame.next(readScalarFrame);\n        const float smoothedDetune=scalar.detune;\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)',
     '    for(int s=0;s<b.getNumSamples();++s){\n        const bool profileSample=prof::nextSample();prof::Region globalProbe(profileSample,prof::GlobalPrep);\n        const auto& scalar=scalarFrame.next(readScalarFrame);\n        const float smoothedDetune=scalar.detune;\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)')
@@ -24,8 +24,8 @@ rep('            const float filterEnv=(upgraded','            voiceProbe.mark(p
 rep('            const float voiceDetune=','            voiceProbe.mark(prof::EnvelopePitch);\n            const float voiceDetune=')
 rep('            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;',
     '            voiceProbe.mark(prof::SampleRead);\n            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;')
-rep('            if(v.source==0||sampleLayer){\n            const auto driftRatios=',
-    '            voiceProbe.mark(prof::SynthPrep);\n            if(v.source==0||sampleLayer){\n            const auto driftRatios=')
+rep('            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0||sampleLayer){\n            const auto driftRatios=',
+    '            voiceProbe.mark(prof::SynthPrep);\n            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0||sampleLayer){\n            const auto driftRatios=')
 rep('            const float beforeA=raw,beforeSideA=rawSide;',
     '            voiceProbe.mark(prof::OscA);\n            const float beforeA=raw,beforeSideA=rawSide;',2)
 rep('            const float beforeB=raw,beforeSideB=rawSide;',
@@ -44,8 +44,8 @@ rep('finishNote(item.slot,voices[item.slot],item.post,sharedMovingModulation);',
 # continuation, if a future diagnostic harness explicitly enables mode 4.
 rep('                for(size_t osc=0;osc<2;++osc){\n                    alignas(32) double rates',
     '                for(size_t osc=0;osc<2;++osc){\n                    prof::Region oscPacketProbe(profileSample,osc==0?prof::OscA:prof::OscB);\n                    alignas(32) double rates')
-rep('            if(v.source==0&&melt>0&&voiceGain1>0.000001f',
-    '            voiceProbe.mark(prof::MixerNoise);\n            if(v.source==0&&melt>0&&voiceGain1>0.000001f',2)
+rep('            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&melt>0&&voiceGain1>0.000001f',
+    '            voiceProbe.mark(prof::MixerNoise);\n            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&melt>0&&voiceGain1>0.000001f',2)
 rep('            float filtered;\n            float filteredSide=0.0f;',
     '            voiceProbe.mark(prof::FilterDSP);\n            float filtered;\n            float filteredSide=0.0f;',2)
 rep('const auto finishNoteAfterFilter=[&](size_t voiceSlot,Voice& v,const NotePostData& data,float filtered,float filteredSide,const auto& movingModulation){',
