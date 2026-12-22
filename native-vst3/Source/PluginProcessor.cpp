@@ -10,6 +10,9 @@
 #include "StereoCircuitKernels.h"
 #include "SharedVoiceControls.h"
 #include "WarpedBuiltinStack.h"
+#include "DynamicBuiltinStack.h"
+#include "DriftFast.h"
+#include "SharedCutoffTarget.h"
 #include "UnisonTableNeonProbe.h"
 #include "UnisonNeonContiguous.h"
 #include "CircuitVoicingPair.h"
@@ -1414,6 +1417,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     auto msg=inputMidi.begin();
     std::array<float,5> priorColourInputs{};bool colourPrepared=false;AnalogueColourSettings colour,voltageColour;
     float priorCharacter=-1,warmthCentre=0,warmthScale=1;
+    infinity::ExactExp2Cache commonCutoffRatio;
     double cachedBendExponent=std::numeric_limits<double>::infinity(),cachedBendRatio=1;
     // All voices see the same four oscillator/noise pan controls. Cache the
     // exact equal-power coefficients, updating only on a new smoothed value.
@@ -1562,6 +1566,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const float range=analogueLabRange.getNextValue(),voltageBlend=juce::jlimit(0.0f,1.0f,range);
         const auto ranged=[range](float calibrated,float studio,float vintage){return range<=1?calibrated+(studio-calibrated)*range:studio+(vintage-studio)*(range-1);};
         const float wanderScale=ranged(7,14,24),thermalScale=ranged(3,6,12),voicePitchScale=ranged(3,8,14),filterSpreadScale=ranged(.12f,.5f,1),envSpreadScale=ranged(.2f,.45f,.9f),voiceLevelScale=ranged(.08f,.16f,.28f),pulseDriftScale=ranged(.035f,.16f,.28f);
+        const infinity::DriftControls driftControls{extensionDriftA,extensionDriftB,soundLife,character,
+            detail[0],detail[1],detail[4],wanderScale,thermalScale,voicePitchScale,upgraded};
+        const bool signatureOnlyDrift=driftControls.signatureOnly();
+        const float commonTiming=(upgraded?character*.10f:0)+detail[3]*envSpreadScale;
         const std::array<float,5> colourInputs{detail[6],detail[7],detail[8],detail[9],range};
         if(!colourPrepared||colourInputs!=priorColourInputs){colour=AnalogueColourSettings::make(detail[6],detail[7],detail[8],detail[9],sr);voltageColour=AnalogueColourSettings::voltage(detail[6],detail[7],detail[8],detail[9],sr,range);priorColourInputs=colourInputs;colourPrepared=true;}
 
@@ -1586,6 +1594,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             smoothedDetune,live[2],width1,width2,live[9],live[0],live[1],density,sr};
         const auto common=!shareControls?infinity::SharedVoiceControls{}:
             infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
+        const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
+            &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
+        const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
         const bool sharedScan=shareControls&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
         const float commonScanA=sharedScan?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanned[0]+modulation[23])+sharedMovingModulation[23]):0.f;
         const float commonScanB=independentWTPos?scanned[1]:commonScanA;
@@ -1620,7 +1631,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceAttackStep=!shareControls?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):common.attackStep;
             const float voiceSustain=!shareControls?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):common.sustain;
             const float voiceDecayStep=!shareControls?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):common.decayStep;
-            const float timingExponent=v.calibration.timing*((upgraded?character*.10f:0)+detail[3]*envSpreadScale);
+            const float timingExponent=v.calibration.timing*commonTiming;
             if(timingExponent!=v.cachedTimingExponent){v.cachedTimingExponent=timingExponent;v.cachedTimingRatio=std::exp2(timingExponent);}
             const float timing=v.cachedTimingRatio;
             // The source synth only: faithful imported samples retain their
@@ -1630,17 +1641,20 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const auto& voiceFilterCurves=voiceSignature>0?signatureFilterCurves:originalFilterCurves;
             const float filterEnv=(upgraded||filterHold>0||filterContour)?v.curvedFilter.next(v.released,sr,juce::jmin(filterScale,filterA*timing),filterD*timing,filterS,juce::jmin(filterScale,filterR*timing),filterHold*timing,voiceFilterCurves[0],voiceFilterCurves[1],voiceFilterCurves[2]):
                 v.filterEnvelope.next(v.released,sr,filterA,filterD,filterS,filterR);
-            float voiceBaseFc=fc;
             v.lifePhase+=1.7/sr;if(v.lifePhase>juce::MathConstants<double>::twoPi)v.lifePhase-=juce::MathConstants<double>::twoPi;
-            float cutoffOctaves=(soundLife==0?0.f:soundLife*.07f*float(std::sin(v.lifePhase+v.calibration.cutoff*3)+v.calibration.cutoff))+movingModulation[1]*2+filterEnv*filterAmount+(v.velocity-(modernExpression?1.f:.5f))*filterVelocity+(upgraded?v.calibration.cutoff*character*.09f:0)+v.calibration.cutoff*detail[2]*filterSpreadScale;
-            if(filterKeyTrack>0)cutoffOctaves+=infinity::filterKeyOctaves(v.pitch,filterKeyTrack);
-            if(filterMode==6){
-                const float ceiling=juce::jmin(18000.0f,float(sr*.4));voiceBaseFc=juce::jmin(fc,ceiling);
-                // Compress positive envelope excursion into the available octave
-                // headroom instead of pinning note attacks at a hard frequency cap.
-                if(cutoffOctaves>0){const float room=std::log2(ceiling/voiceBaseFc);cutoffOctaves=room>0?room*std::tanh(cutoffOctaves/room):0;}
+            float targetVoiceFc=commonCutoff;
+            if(!shareCutoff){
+                float voiceBaseFc=fc;
+                float cutoffOctaves=(soundLife==0?0.f:soundLife*.07f*float(std::sin(v.lifePhase+v.calibration.cutoff*3)+v.calibration.cutoff))+movingModulation[1]*2+filterEnv*filterAmount+(v.velocity-(modernExpression?1.f:.5f))*filterVelocity+(upgraded?v.calibration.cutoff*character*.09f:0)+v.calibration.cutoff*detail[2]*filterSpreadScale;
+                if(filterKeyTrack>0)cutoffOctaves+=infinity::filterKeyOctaves(v.pitch,filterKeyTrack);
+                if(filterMode==6){
+                    const float ceiling=juce::jmin(18000.0f,float(sr*.4));voiceBaseFc=juce::jmin(fc,ceiling);
+                    // Compress positive envelope excursion into the available octave
+                    // headroom instead of pinning note attacks at a hard frequency cap.
+                    if(cutoffOctaves>0){const float room=std::log2(ceiling/voiceBaseFc);cutoffOctaves=room>0?room*std::tanh(cutoffOctaves/room):0;}
+                }
+                targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*v.cutoffRatio.get(cutoffOctaves));
             }
-            const float targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*v.cutoffRatio.get(cutoffOctaves));
             if(v.smoothFc<=0)v.smoothFc=targetVoiceFc;else v.smoothFc+=(declick?cutoffSmoothing:1)*(targetVoiceFc-v.smoothFc);
             const float voiceFc=v.smoothFc;
             v.filterCoefficients.update(voiceFc,sr,filterMode,stereoFilters,voiceSignature>0);
@@ -1774,8 +1788,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }
             if(v.source!=0){const float scale=sampleEndGain*sampleGain*v.mappedGain*(sampleFidelity?1.0f/.14f:1.0f);raw*=scale;rawSide*=scale*sampleWidth;panSignal(raw,rawSide,juce::jlimit(-1.f,1.f,pan[4]+(sampleFidelity?v.mappedPan:0.f)));bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
             if(v.source==0||sampleLayer){
-            const double driftA=finePitchRatio(double(drift[0])*extensionDriftA/1200.0+soundLife*(3.5*drift[0]+2*v.calibration.tuneA)/1200.0+double(character)*(double(drift[0])*2.5+(upgraded?v.calibration.tuneA*2:0))/1200+(double(drift[0])*detail[0]*wanderScale+board[0]*detail[1]*thermalScale+v.calibration.tuneA*detail[4]*voicePitchScale)/1200)*(voiceSignature>0?infinity::signatureDrift(voiceSignature,drift[0],v.calibration.tuneA):1.);
-            const double driftB=finePitchRatio(double(drift[1])*extensionDriftB/1200.0+soundLife*(3.5*drift[1]+2*v.calibration.tuneB)/1200.0+double(character)*(double(drift[1])*2.5+(upgraded?v.calibration.tuneB*2:0))/1200+(double(drift[1])*detail[0]*wanderScale+(board[0]*.8+board[1]*.2)*detail[1]*thermalScale+v.calibration.tuneB*detail[4]*voicePitchScale)/1200)*(voiceSignature>0?infinity::signatureDrift(voiceSignature,drift[1],v.calibration.tuneB):1.);
+            const auto driftRatios=driftControls.ratios(drift,board,v.calibration,voiceSignature,signatureOnlyDrift);
+            const double driftA=driftRatios[0],driftB=driftRatios[1];
             const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
             if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
             const double freq=concertPitch*bendRatio*v.cachedPitchRatio;
@@ -1868,13 +1882,6 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         rememberWarp();
                         return;
                     }
-#elif defined(__aarch64__) || defined(_M_ARM64)
-                    if(geometry.total>=16&&geometry.total%4==0){
-                        infinity::contiguousneon::render<false>(phaseBank.data(),rates.data(),geometry.spread.data(),
-                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
-                            rate,detuneOffset,edgeAmount,stackLevel,width,cleanVco,raw,rawSide);
-                        rememberWarp();return;
-                    }
 #endif
                     const auto mixTap=[&](size_t tap,double increment,float sample){
                         const float level=stackLevel*geometry.weights[tap];
@@ -1930,13 +1937,6 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     }
                     if(useAvx2Saw&&geometry.total>=8){
                         infinity::renderPulseAvx2(phase,extras.data(),rates.data(),geometry.spread.data(),
-                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
-                            rate,detuneOffset,edgeAmount,stackLevel,width,cleanVco,raw,rawSide);
-                        rememberWarp();return;
-                    }
-#elif defined(__aarch64__) || defined(_M_ARM64)
-                    if(geometry.total>=16&&geometry.total%4==0){
-                        infinity::contiguousneon::render<true>(phaseBank.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
                             rate,detuneOffset,edgeAmount,stackLevel,width,cleanVco,raw,rawSide);
                         rememberWarp();return;
@@ -2055,7 +2055,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // Ordinary bandlimited built-in tables share the same two
                 // immutable frame bases across an unwarped unison stack.
                 if(reuseLod&&count>1&&rate!=0.0&&std::isfinite(rate)&&std::isfinite(scan)
-                    &&(shape==3||(shape>=10&&shape<30)||shape>=31)
+                    &&((shape>=0&&shape<=2&&scan>0)||shape==3||(shape>=10&&shape<30)||shape>=31)
+                    &&(shape!=1||detail[5]==0.f)
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const auto frame=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),
                         shape>30?shape-1:shape,scan);
@@ -2075,16 +2076,6 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                             rate,baseLod,false,frame,stackLevel,width,raw,rawSide);
                         rememberWarp();return;
                     }
-#elif defined(__aarch64__) || defined(_M_ARM64)
-                    // Native candidate 7 diagnosis: four phase/table lanes,
-                    // scalar indexed loads and exact ordered mix. The native
-                    // parity and per-mode component tests gate retention.
-                    if(geometry.total>=8&&geometry.total%4==0){
-                        infinity::tableprobe::neon(phaseBank.data(),rates.data(),logarithms.data(),
-                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,
-                            rate,baseLod,allTopMip,frame,stackLevel,width,raw,rawSide);
-                        rememberWarp();return;
-                    }
 #endif
                     const auto renderTap=[&](size_t tap,double& position){
                         const double increment=rate*rates[tap];
@@ -2102,6 +2093,24 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         renderTap(tap,extras[tap-1]);
                     rememberWarp();
                     return;
+                }
+                // Voice-local detune/scan (including scanned classic
+                // waveforms) must not force generic frame selection per tap.
+                // Reuse the uniform exact frame view, but use each actual
+                // increment for the original unquantized LOD/zero-rate path.
+                if(sharedUnison&&cleanVco&&count>1&&warp==0&&
+                    ((shape>=0&&shape<=2&&scan>0)||shape==3||(shape>=10&&shape<30)||(shape>=31&&shape<=51))&&
+                    (shape!=1||detail[5]==0.f)&&
+                    (!manualUnison||wtSpread[size_t(oscillator)]==0.f)&&
+                    std::isfinite(rate)&&std::isfinite(scan)){
+                    const auto read=infinity::WarpedFrameRead::prepare(builtinMipBank().data(),builtinTableBank().data(),
+                        shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));
+                    // Only the existing cached-LOD branch above may consume
+                    // reused base LOD. If rate is zero the old reader uses raw.
+                    infinity::renderDynamicBuiltinStack(phaseBank.data(),rates.data(),geometry.spread.data(),
+                        geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,detuneOffset,
+                        read,stackLevel,width,raw,rawSide);
+                    rememberWarp();return;
                 }
                 // Native profile: warp is the dominant oscillator cost. With a
                 // uniform warp/scan, a clean built-in frame and the same prior
@@ -2319,7 +2328,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
                 const auto result=infinity::colourPair(v.voltageColour,voltageColour,voltageL*circuitScale,voltageR*circuitScale);const float colouredL=result[0]*(level/circuitScale),colouredR=result[1]*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
-            if(voiced&&v.source==0){v.voicing.prepare(sr);const auto pair=infinity::circuitVoicingPair(v.voicing,voiceL,voiceR,voiceSignature,density);voiceL=pair[0];voiceR=pair[1];const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
+            if(voiced&&v.source==0){v.voicing.prepare(sr);
+#if defined(__aarch64__) || defined(_M_ARM64)
+            // Restore the previously verified scalar ARM circuit until a
+            // native whole-callback gain is established for the NEON probe.
+            voiceL=v.voicing.process(voiceL,0,voiceSignature,density);
+            voiceR=v.voicing.process(voiceR,1,voiceSignature,density);
+#else
+            const auto pair=infinity::circuitVoicingPair(v.voicing,voiceL,voiceR,voiceSignature,density);voiceL=pair[0];voiceR=pair[1];
+#endif
+            const float centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});const float lowSide=float((v.voicing.bass[0]-v.voicing.bass[1])*(.175*centreWeight));voiceL-=lowSide;voiceR+=lowSide;}
             if(voiceSignature>0)v.signature.postVca(voiceL,voiceR,voiceSignature,signatureCoefficients);
             if(voiceStereo>0){
                 // Use a fixed offset for each allocated voice, independent of unison count.

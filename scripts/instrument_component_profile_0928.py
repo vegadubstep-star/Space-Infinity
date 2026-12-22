@@ -24,8 +24,8 @@ rep('            const float filterEnv=(upgraded','            voiceProbe.mark(p
 rep('            const float voiceDetune=','            voiceProbe.mark(prof::EnvelopePitch);\n            const float voiceDetune=')
 rep('            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;',
     '            voiceProbe.mark(prof::SampleRead);\n            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;')
-rep('            if(v.source==0||sampleLayer){\n            const double driftA=',
-    '            voiceProbe.mark(prof::SynthPrep);\n            if(v.source==0||sampleLayer){\n            const double driftA=')
+rep('            if(v.source==0||sampleLayer){\n            const auto driftRatios=',
+    '            voiceProbe.mark(prof::SynthPrep);\n            if(v.source==0||sampleLayer){\n            const auto driftRatios=')
 rep('            const float beforeA=raw,beforeSideA=rawSide;',
     '            voiceProbe.mark(prof::OscA);\n            const float beforeA=raw,beforeSideA=rawSide;')
 rep('            const float beforeB=raw,beforeSideB=rawSide;',

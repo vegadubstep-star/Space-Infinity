@@ -1,8 +1,8 @@
-#include "SignatureVoicing.h"
+#include "SignatureNeonProbe.h"
 #include <random>
 #include <iostream>
 #include <chrono>
-using namespace infinity;
+using namespace infinity::signatureprobe;
 void originalTone(SignatureVoice::Tone& v,float& m,float& s,float amount,float headroom,bool hasWidth,const SignatureCoefficients& c,double fundamental) noexcept{
  v.profile.prepare(c,fundamental);auto& p=v.profile;
  auto run=[&](float x,size_t i){

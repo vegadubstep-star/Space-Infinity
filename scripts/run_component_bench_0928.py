@@ -3,7 +3,7 @@ import pathlib,subprocess,platform
 root=pathlib.Path("native-vst3/build")
 directory=pathlib.Path("release/realtime/components")
 directory.mkdir(parents=True,exist_ok=True)
-tests=["SharedVoiceControls","CircuitVoicingPair","WarpedBuiltinStack","SignatureNeon"]
+tests=["SharedVoiceControls","CircuitVoicingPair","WarpedBuiltinStack","SignatureNeon","DynamicBuiltinStack","DriftFast","SharedCutoffTarget"]
 if platform.machine().lower() in ("arm64","aarch64"):
     tests += ["UnisonTableNeonProbe","UnisonNeonContiguous"]
 for name in tests:

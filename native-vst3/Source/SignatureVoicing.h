@@ -5,8 +5,6 @@
 #include <cstddef>
 #if defined(__SSE2__) || defined(_M_X64)
 #include <emmintrin.h>
-#elif defined(__aarch64__) || defined(_M_ARM64)
-#include <arm_neon.h>
 #endif
 
 namespace infinity {
@@ -81,23 +79,6 @@ struct SignatureVoice {
                 const auto y=_mm_mul_ps(_mm_set1_ps(headroom),_mm_add_ps(x,_mm_mul_ps(_mm_set1_ps(amount),tilt)));
                 mid=_mm_cvtss_f32(y);side=_mm_cvtss_f32(_mm_shuffle_ps(y,y,_MM_SHUFFLE(1,1,1,1)));return;
             }
-#elif defined(__aarch64__) || defined(_M_ARM64)
-            if(hasWidth){
-#if defined(__clang__)
-#pragma clang fp contract(off)
-#endif
-                const float values[]{mid,side},lowPoles[]{profile.lower,c.lower};
-                const auto x=vld1_f32(values);
-                auto advance=[&](std::array<float,4>& state,float32x2_t pole){
-                    auto z=vld1_f32(state.data());z=vadd_f32(z,vmul_f32(pole,vsub_f32(x,z)));vst1_f32(state.data(),z);return z;
-                };
-                const auto lo=advance(low,vld1_f32(lowPoles)),hi=advance(body,vdup_n_f32(profile.upper)),top=advance(air,vdup_n_f32(profile.air));
-                const float bassGains[]{profile.bassGain,-.475f};
-                auto tilt=vadd_f32(vmul_n_f32(vsub_f32(hi,lo),profile.bodyGain),vmul_f32(vld1_f32(bassGains),lo));
-                tilt=vsub_f32(tilt,vmul_n_f32(vsub_f32(x,top),profile.airLoss));
-                const auto y=vmul_n_f32(vadd_f32(x,vmul_n_f32(tilt,amount)),headroom);
-                mid=vget_lane_f32(y,0);side=vget_lane_f32(y,1);return;
-            }
 #endif
             auto run=[&](float x,std::size_t i){
                 low[i]+=(i==1?c.lower:profile.lower)*(x-low[i]);body[i]+=profile.upper*(x-body[i]);air[i]+=profile.air*(x-air[i]);
@@ -124,20 +105,6 @@ struct SignatureVoice {
             const auto correction=_mm_add_ps(_mm_sub_ps(delta,z),_mm_mul_ps(_mm_set1_ps(makeup),x));
             const auto y=_mm_add_ps(dry,_mm_mul_ps(_mm_set1_ps(wet),correction));
             l=_mm_cvtss_f32(y);r=_mm_cvtss_f32(_mm_shuffle_ps(y,y,_MM_SHUFFLE(1,1,1,1)));
-#elif defined(__aarch64__) || defined(_M_ARM64)
-            {
-#if defined(__clang__)
-#pragma clang fp contract(off)
-#endif
-            const float inputs[]{l,r};const auto dry=vld1_f32(inputs),x=vmul_n_f32(dry,scale);
-            const auto t=vmax_f32(vdup_n_f32(-4.f),vmin_f32(vdup_n_f32(4.f),x)),sq=vmul_f32(t,t);
-            const auto delta=vdiv_f32(vmul_f32(sq,vsub_f32(vdup_n_f32(asym),vmul_n_f32(t,odd))),
-                vadd_f32(vdup_n_f32(1.f),vmul_n_f32(sq,.45f)));
-            auto z=vld1_f32(dc.data());z=vadd_f32(z,vmul_n_f32(vsub_f32(delta,z),c.dc));vst1_f32(dc.data(),z);
-            const auto correction=vadd_f32(vsub_f32(delta,z),vmul_n_f32(x,makeup));
-            const auto y=vadd_f32(dry,vmul_n_f32(correction,wet));
-            l=vget_lane_f32(y,0);r=vget_lane_f32(y,1);
-            }
 #else
             auto run=[&](float& dry,std::size_t i){
                 const float x=dry*scale,t=std::clamp(x,-4.f,4.f),sq=t*t,delta=sq*(asym-odd*t)/(1+.45f*sq);
@@ -179,4 +146,3 @@ struct SignatureVoice {
     }
 };
 }
-

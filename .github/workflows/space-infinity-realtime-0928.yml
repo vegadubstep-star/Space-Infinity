@@ -1,4 +1,4 @@
-name: Space Infinity 0.9.28 targeted shared controls, warped tables, ARM SIMD and interleaved diagnostics
+name: Space Infinity 0.9.28 exact scanned frames, neutral drift/cutoff and native sample event diagnostics
 on:
   push:
     branches: [codex/realtime-0928]
@@ -38,22 +38,24 @@ jobs:
           else
             cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON
           fi
-      - name: Build measured candidate 6 baseline with identical targeted harness
+      - name: Build measured candidate 7 baseline with identical targeted harness
         run: |
-          git checkout 7663be625b0b9d4c5699dd8648c739c2bef257ce -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
+          git checkout 534e2c8b2ce16882e518c93ec512020fc40be105 -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           python scripts/run_interleaved_0928.py --save-baseline
-      - name: Measure candidate 6 baseline callbacks
+      - name: Measure candidate 7 baseline callbacks
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py before
-      - name: Build candidate 7 native plugin and regressions
+      - name: Build candidate 8 native plugin and regressions
+        id: build_candidate
         run: |
           git checkout HEAD -- native-vst3/Source/PluginProcessor.cpp native-vst3/Source/PluginProcessor.h native-vst3/Source/PluginEditor.cpp native-vst3/Source/MappedSamples.cpp native-vst3/Source/ExtendedProcessor.cpp native-vst3/Source/StudioProcessor.cpp native-vst3/Source/ManualUnison.h native-vst3/Source/BuiltinFrameRead.h native-vst3/Source/AnalogueCircuit.h native-vst3/Source/SignatureVoicing.h native-vst3/Source/WarmEnsembleProbe.h native-vst3/Tests/WarmEnsembleSmoke.h native-vst3/Tests/Smoke.cpp
           python scripts/instrument_realtime_counts_0928.py
           cmake --build native-vst3/build --config Release --parallel 2
-      - name: Measure candidate 7 on the same runner
+      - name: Measure candidate 8 on the same runner
+        id: measure_candidate
         env:
           INFINITY_RT_TARGETED: '1'
         run: python scripts/run_realtime_0928.py after
@@ -61,25 +63,32 @@ jobs:
         run: python scripts/compare_realtime_0928.py release/realtime --targeted
       - name: Compare per-callback event, overlap and full-polyphony traces
         run: python scripts/summarize_event_trace_0928.py release/realtime
-      - name: Repeat candidate 6 and candidate 7 ABBA on the same runner
+      - name: Analyze native sample note-on, trim, reversal, looping, and stealing event windows
+        run: python scripts/analyze_sample_event_audio_0928.py release/realtime/before release/realtime/after release/realtime/sample-event-analysis.json
+      - name: Repeat candidate 7 and candidate 8 ABBA on the same runner
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/run_interleaved_0928.py
       - name: Full native regression suite including new realtime, waveform, scope and sample contention
+        if: always() && steps.build_candidate.outcome == 'success'
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
       - name: Audit all 119 factory states with native audio
-        if: always()
+        if: always() && steps.build_candidate.outcome == 'success'
         run: |
           set -o pipefail
           cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
           cp native-vst3/build/PremiumFactoryAudit/*.json release/audit/
       - name: Compare three additional native phase hypotheses vs legacy (no production mode)
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: |
           python scripts/run_realtime_0928.py warm
           python scripts/analyze_warm_ensemble_0928.py release/realtime/warm
       - name: Native isolated component benchmarks (not callback acceptance)
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: python scripts/run_component_bench_0928.py
       - name: Sampled component profiling (separate diagnostic build, not callback acceptance)
+        if: always() && steps.build_candidate.outcome == 'success' && steps.measure_candidate.outcome == 'success'
         run: |
           cp native-vst3/Source/PluginProcessor.cpp "$RUNNER_TEMP/infinity-profile-processor.cpp"
           cp native-vst3/Tests/RealtimeStress0928.h "$RUNNER_TEMP/infinity-profile-harness.h"
@@ -96,7 +105,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-0928-candidate7-evidence-${{ matrix.os }}
+          name: infinity-0928-candidate8-evidence-${{ matrix.os }}
           path: |
             release/realtime/
             release/audit/

@@ -51,8 +51,19 @@ inline int run(const juce::File& out){
     unsigned traceOrdinal=0;
     auto measure=[&](int rate,int block,int voices,int notes,int scenario,int wave,float detune,bool audioFile){
         setup(voices,wave<0?0:wave,detune);
-        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&scenario!=23);
+        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&scenario!=23&&scenario!=32);
         if(wave<0){if(p->importSample(fixture,true).failed())throw std::runtime_error("sample import");set("sampleLoop",wave==-1?1.f:0.f);set("sampleLoopFade",0);set("sampleReverse",scenario==2?1.f:0.f);set("declickEnabled",1);}
+        // Additional sample click diagnostics; no change to the original
+        // four archived fixtures or production controls. Explicitly exercise
+        // the accurate sample playback mode with nonzero trimmed endpoints.
+        if(wave<0&&scenario>=29&&scenario<=32){
+            set("sampleFidelity",1);set("sampleStart",.13f);set("sampleEnd",.85f);
+            set("sampleReverse",scenario==30?1.f:0.f);
+            set("sampleLoop",scenario>=31?1.f:wave==-1?1.f:0.f);
+            set("sampleLoopFade",0);set("attack",.001f);
+            set("release",scenario==32?.6f:.035f);
+            set("sampleGain",scenario==32?-24.f:-6.f);
+        }
         // Supplementary tests explicitly choose one independent stress axis.
         if(wave>=0){
             if(scenario==3){set("osc1Warp",1);set("osc1WarpAmount",.4f);}
@@ -75,7 +86,7 @@ inline int run(const juce::File& out){
             if(scenario==19)set("osc2Wave",3); // explicit Sine
             if(scenario==23){set("attack",.025f);set("release",.9f);set("osc2Wave",0);}
             if(scenario==20){set("attack",.025f);set("release",.9f);set("filterRelease",.005f);set("filterEnvAmount",.18f);set("osc2Wave",0);}
-            if(scenario==24||scenario==25){
+            if(scenario==24||scenario==25||scenario==34){
                 // Route the original dynamic matrix, either shared free LFO
                 // or note-local retrigger + amp envelope. Clear any old route.
                 set("osc2Wave",0);
@@ -85,7 +96,7 @@ inline int run(const juce::File& out){
                 }
                 for(int lfo=0;lfo<3;++lfo){
                     set(SpaceInfinityProcessor::lfoParameterId(lfo,"Enabled"),1);
-                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Mode"),scenario==25?1.f:0.f);
+                    set(SpaceInfinityProcessor::lfoParameterId(lfo,"Mode"),scenario==25||scenario==34?1.f:0.f);
                     set(SpaceInfinityProcessor::lfoParameterId(lfo,"Mono"),0);
                     set(SpaceInfinityProcessor::lfoParameterId(lfo,"Sync"),0);
                     set(SpaceInfinityProcessor::lfoParameterId(lfo,"Speed"),.7f+float(lfo)*.33f);
@@ -95,7 +106,13 @@ inline int run(const juce::File& out){
                     set("modRoute"+juce::String(lfo+4)+"_"+juce::String(slot),float(targets[lfo][slot]));
                     set("modDepth"+juce::String(lfo+4)+"_"+juce::String(slot),.14f);
                 }
-                if(scenario==25){set("modRoute7_0",23);set("modDepth7_0",.18f);}
+                if(scenario==25||scenario==34){set("modRoute7_0",23);set("modDepth7_0",.18f);}
+            }
+            if(scenario==33||scenario==34){
+                // Scanned classic saw/pulse/sine with two independent
+                // frame positions: static vs voice-local detune and scan.
+                set("osc2Wave",0);
+                set("independentWTPos",1);set("wavetableScan",.35f);set("osc2WTPos",.67f);
             }
             if(scenario==26){
                 set("wave",37);set("osc2Wave",38);set("independentWTPos",1);set("wavetableScan",.28f);set("osc2WTPos",.65f);
@@ -120,7 +137,7 @@ inline int run(const juce::File& out){
         p->prepareToPlay(rate,block);
         juce::AudioBuffer<float> audio(2,block);
         juce::MidiBuffer midi;midi.ensureSize(4096);
-        int frames=scenario==23?rate*6:scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
+        int frames=(scenario>=29&&scenario<=32)?rate*3:scenario==23?rate*6:scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
         int blocks=(frames+block-1)/block;
         std::vector<double> times;times.reserve(size_t(blocks));
         struct TailWindow {std::vector<double> times;int misses=0,minActive=24,maxActive=0,maxReleased=0;double energy=0;uint64_t samples=0;};
@@ -132,14 +149,14 @@ inline int run(const juce::File& out){
         // happen outside the timed processBlock; do not instrument production.
         struct CallbackTrace {int index,eventCount,active,released;double milliseconds;};
         const bool trace=((scenario==1||scenario==13||scenario==20)&&voices==16&&notes==8)
-            ||scenario==23;
+            ||scenario==23||(scenario>=29&&scenario<=32);
         std::vector<CallbackTrace> traces;if(trace)traces.reserve(size_t(blocks));
         rtalloc::Counts allocationCounts;
         std::unique_ptr<juce::AudioFormatWriter> writer;
-        if(audioFile){auto file=out.getChildFile("render-"+juce::String(wave)+"-"+juce::String(notes)+"-"+juce::String(scenario)+".wav");auto stream=file.createOutputStream();juce::WavAudioFormat fmt;if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}if(!writer)throw std::runtime_error("WAV writer");}
+        if(audioFile){const juce::String prefix=scenario>=29&&scenario<=32?juce::String("render-sample-")+juce::String(rate)+"-"+juce::String(block)+"-":juce::String("render-");const auto name=prefix+juce::String(wave)+"-"+juce::String(notes)+"-"+juce::String(scenario)+".wav";auto file=out.getChildFile(name);auto stream=file.createOutputStream();juce::WavAudioFormat fmt;if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}if(!writer)throw std::runtime_error("WAV writer");}
         for(int i=0;i<blocks;++i){
             midi.clear();
-            if(i==0)for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n],.8f),0);
+            if(i==0)for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,scenario==32?36+n:chord[n],.8f),0);
             if((scenario==1||scenario==6||scenario==13)&&i>0&&(i==blocks/4||i==blocks/2||i==blocks*3/4)){
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]+shift),0);
                 shift=(shift+2)%6;
@@ -153,6 +170,32 @@ inline int run(const juce::File& out){
             }
             if(scenario==20&&i*block<=rate/2&&rate/2<(i+1)*block)
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]),rate/2-i*block);
+            if(wave<0&&scenario>=29&&scenario<=32){
+                const auto at=[&](int frame){return i*block<=frame&&frame<(i+1)*block;};
+                const auto offset=[&](int frame){return frame-i*block;};
+                if(scenario==29||scenario==30){
+                    for(int event:{rate/4,3*rate/4,rate,3*rate/2,2*rate}){
+                        if(!at(event))continue;
+                        const bool on=event==3*rate/4||event==3*rate/2;
+                        for(int n=0;n<notes;++n){
+                            if(on)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n],.8f),offset(event));
+                            else midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]),offset(event));
+                        }
+                    }
+                }else if(scenario==31){
+                    // Trim edits force a live cursor clamp and crossfade, not
+                    // merely another repetition of natural looping seams.
+                    if(i==(rate/4)/block)set("sampleStart",.65f);
+                    if(i==(rate/2)/block){set("sampleStart",.13f);set("sampleEnd",.33f);}
+                    if(i==(rate*3/4)/block){set("sampleEnd",.85f);set("sampleReverse",1);}
+                    if(at(rate))for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]),offset(rate));
+                }else{
+                    // 32 note-ons with no note-offs until after the fourth
+                    // chord; genuine stealing at the 24-note cap.
+                    for(int group=1;group<=3;++group){const int frame=group*rate/8;if(at(frame))for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,36+group*8+n,.8f),offset(frame));}
+                    if(at(rate*3/2))for(int group=0;group<=3;++group)for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,36+group*8+n),offset(rate*3/2));
+                }
+            }
             const int eventCount=trace?midi.getNumEvents():0;
             const auto begin=std::chrono::steady_clock::now();{rtalloc::Scope allocationScope(allocationCounts);p->processBlock(audio,midi);}
             const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
@@ -195,6 +238,7 @@ inline int run(const juce::File& out){
             }
             tailCsv.flush();
         }
+        if(scenario==32&&peakActive!=24)throw std::runtime_error("sample steal fixture missed the voice cap");
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
         csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<','<<allocationCounts.allocations<<','<<allocationCounts.bytes<<','<<allocationCounts.deallocations<<'\n';csv.flush();
     };
@@ -308,6 +352,21 @@ inline int run(const juce::File& out){
     for(int count:{8,16})for(int wave:{0,37})measure(48000,128,count,8,23,wave,.75f,false);
     for(int scenario:{3,4,24,25,28})for(int wave:{0,37})measure(48000,256,16,8,scenario,wave,.75f,true);
     for(int scenario:{26,27})measure(48000,256,16,8,scenario,37,.75f,true);
+
+    for(int rate:{48000,96000})for(int scenario:{33,34})for(int wave:{0,1,2})
+        measure(rate,256,16,8,scenario,wave,.75f,rate==48000);
+
+    // Extra sample start, release, looping/trim/reversal and actual
+    // stealing cases. Run native with identical baseline/candidate harness;
+    // output filenames encode rate and buffer. 48k/128 renders plus
+    // one-shot/loop note-off at the 44.1/96k extremes.
+    for(int rate:{44100,48000,96000}){
+        const int block=rate==44100?64:rate==96000?256:128;
+        for(int scenario:{29,30})for(int wave:{-1,-2})
+            measure(rate,block,1,1,scenario,wave,0.f,true);
+    }
+    measure(48000,128,1,1,31,-1,0.f,true);
+    measure(48000,128,1,8,32,-1,0.f,true);
 
     // Quick candidate-to-candidate diagnostic; complete matrix remains the
     // required release acceptance test, without this environment setting.
