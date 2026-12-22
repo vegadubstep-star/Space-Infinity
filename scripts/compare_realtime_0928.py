@@ -2,6 +2,7 @@
 import csv, json, pathlib, sys, wave
 import numpy as np
 root=pathlib.Path(sys.argv[1])
+targeted='--targeted' in sys.argv[2:]
 def load(kind):
     rows=list(csv.DictReader(open(root/kind/'callbacks.csv',newline='')))
     keys=['rate','block','voices','notes','scenario','wave','detune']
@@ -9,7 +10,7 @@ def load(kind):
     return rows,keys
 base,keys=load('before')
 new,_=load('after')
-assert len(base)==len(new) and len(base)>500, (len(base),len(new))
+assert len(base)==len(new) and len(base)>(100 if targeted else 500), (len(base),len(new))
 comparisons=[]
 for a,b in zip(base,new):
     assert all(a[k]==b[k] for k in keys), (a,b)
@@ -72,14 +73,14 @@ def tone_metrics(rate,data,note):
         body_db=band(120,500),presence_db=band(2000,8000),air_db=band(8000,min(rate/2,20000)))
 tone=[]
 tone_files=sorted((root/'before'/'tone').glob('*.wav'))
-assert len(tone_files)==108,len(tone_files)
+assert len(tone_files)==(0 if targeted else 108),len(tone_files)
 for p in tone_files:
     _,rate,note,shape,mode=p.stem.split('-')
     rate0,x=read_wav(p);rate1,y=read_wav(root/'after'/'tone'/p.name)
     assert rate0==rate1==int(rate) and x.shape==y.shape
     a,b=tone_metrics(rate0,x,int(note)),tone_metrics(rate1,y,int(note))
     tone.append(dict(file=p.name,mode=int(mode),shape=int(shape),note=int(note),before=a,after=b))
-report=dict(cases=len(comparisons),before_deadline_misses=sum(r['before_misses'] for r in comparisons),
+report=dict(targeted=targeted,cases=len(comparisons),before_deadline_misses=sum(r['before_misses'] for r in comparisons),
  after_deadline_misses=sum(r['after_misses'] for r in comparisons),
  after_failed_cases=sum(r['after_misses']>0 for r in comparisons),rows=comparisons,audio=audio,tone=tone,
  note="Same CI runner sequential measurement; scheduler noise and machine differences remain. WAV level matching is RMS-only; subjective listening and FL Studio callback checks must be performed by a human. No claim of commercial readiness.")

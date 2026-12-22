@@ -7,10 +7,11 @@ std::array<float,infinity::Wavetable::points> SpaceInfinityProcessor::tableFrame
 }
 int SpaceInfinityProcessor::tableFrameCount(){return wavetableForDisplay()->count;}
 void SpaceInfinityProcessor::publishRenderTable(std::shared_ptr<const infinity::Wavetable> table,
-                                                  std::shared_ptr<const infinity::CustomTableQuality>& quality){
-    pendingRenderTable.table=std::move(table);
-    pendingRenderTable.quality.swap(quality);
-    renderTablePending=true;
+                                                  std::shared_ptr<const infinity::CustomTableQuality>& quality,
+                                                  bool samplesChanged){
+    writerRenderTable.table=std::move(table);
+    writerRenderTable.quality.swap(quality);
+    publishMediaSnapshot(samplesChanged);
 }
 void SpaceInfinityProcessor::modifyTable(const std::function<bool(infinity::Wavetable&)>& edit){
     uint64_t revision=0;
@@ -366,3 +367,4 @@ bool SpaceInfinityProcessor::compareOriginalPreset(bool original){
     return true;
 }
 void SpaceInfinityProcessor::keepComparedPreset(){comparisonOriginal=false;captureComparisonBaseline();}
+

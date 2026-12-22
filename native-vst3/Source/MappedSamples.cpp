@@ -111,9 +111,9 @@ juce::Result SpaceInfinityProcessor::restoreSampleMap(const juce::XmlElement& ma
     return regions.empty()?juce::Result::fail("Empty sample map."):juce::Result::ok();
 }
 void SpaceInfinityProcessor::updateSampleVoice(Voice& voice){
-    const auto& sample=sampleForSource(voice.source,voice.sampleZone);
+    const auto& sample=audioSampleForSource(voice.source,voice.sampleZone);
     const bool mapped=userSample(voice.source)&&voice.sampleZone>=0;
-    if(mapped){const auto& r=importedRegions[size_t(voice.sampleZone)];
+    if(mapped){const auto& r=renderMedia->sample->regions[size_t(voice.sampleZone)];
         const int length=r.end-r.offset;
         voice.sampleStart=juce::jlimit(r.offset,r.end-1,r.offset+int(param("sampleStart")*length));
         voice.sampleEnd=juce::jlimit(voice.sampleStart+1,r.end,r.offset+int(param("sampleEnd")*length));
@@ -131,3 +131,4 @@ void SpaceInfinityProcessor::updateSampleVoice(Voice& voice){
         voice.mappedGain=1;voice.mappedPan=0;
     }
 }
+

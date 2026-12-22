@@ -415,7 +415,7 @@ void SpaceInfinityProcessor::rebuildImpulse(){
         for(int bin=0;bin<512;++bin){const int begin=bin*delayed.getNumSamples()/512,end=juce::jmax(begin+1,(bin+1)*delayed.getNumSamples()/512);float high=0;
             for(int ch=0;ch<delayed.getNumChannels();++ch)for(int i=begin;i<juce::jmin(end,delayed.getNumSamples());++i)high=juce::jmax(high,std::abs(delayed.getSample(ch,i)));
             displayedImpulse[size_t(bin)].store(high,std::memory_order_relaxed);}
-        {const juce::SpinLock::ScopedLockType lock(sampleLock);pendingImpulse=std::move(delayed);pendingImpulseRate=rate;impulsePending=true;}
+        {const juce::SpinLock::ScopedLockType lock(impulseQueueLock);pendingImpulse=std::move(delayed);pendingImpulseRate=rate;impulsePending=true;}
         impulseCompleted.store(request,std::memory_order_release);
     }
     irBusy.store(false,std::memory_order_relaxed);
@@ -659,3 +659,4 @@ void SpaceInfinityProcessor::generateArpVariation(){auto s=arpSettings();if(!s.e
     writeArpPhrase(infinity::trancearp::variation(s.custom?s.phrase:infinity::trancearp::original(s.preset),s.preset,s.seed,param("tranceArpVariation")));
     auto* seed=state.getParameter("tranceArpSeed");seed->beginChangeGesture();seed->setValueNotifyingHost(seed->convertTo0to1(float(s.seed%65535+1)));seed->endChangeGesture();
 }
+

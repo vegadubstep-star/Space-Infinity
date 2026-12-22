@@ -2,6 +2,7 @@
 #include "../Source/PluginProcessor.h"
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <cmath>
 #include <iostream>
 #include <numeric>
@@ -92,6 +93,25 @@ inline int run(const juce::File& out){
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
         csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<'\n';csv.flush();
     };
+    // Quick candidate-to-candidate diagnostic; complete matrix remains the
+    // required release acceptance test, without this environment setting.
+    if(std::getenv("INFINITY_RT_TARGETED")){
+        for(int rate:{48000,96000})for(int block:{64,128,256}){
+            for(int wave:{0,37})for(int count:{1,16})for(int notes:{1,8})
+                measure(rate,block,count,notes,0,wave,.75f,false);
+            for(int wave:{0,37})for(int scenario:{1,2,13})
+                measure(rate,block,16,8,scenario,wave,.75f,false);
+        }
+        for(int wave:{0,1,37})for(int scenario:{0,1,2,3,4,5,11,12})
+            measure(48000,256,16,8,scenario,wave,.75f,false);
+        for(int scenario:{7,8,9,10})measure(48000,128,16,8,scenario,0,.75f,false);
+        for(int wave:{0,37})measure(48000,256,16,8,6,wave,.75f,false);
+        for(int wave:{0,37})for(int scenario:{0,1,2})
+            measure(48000,256,16,8,scenario,wave,.75f,true);
+        for(int wave:{-1,-2})for(int scenario:{0,2})
+            measure(48000,256,1,1,scenario,wave,0.f,true);
+        return 0;
+    }
     for(int rate:{44100,48000,96000})for(int block:{64,128,256,512}){
         for(int count:{1,2,4,7,8,12,16})for(int notes:{1,4,8})for(float detune:{0.f,.75f})
             measure(rate,block,count,notes,0,0,detune,false);

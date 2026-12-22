@@ -79,6 +79,13 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     target_link_libraries(SpaceInfinitySoundAudit PRIVATE SpaceInfinity SpaceInfinitySamples juce::juce_audio_utils juce::juce_dsp)
     add_executable(SpaceInfinityFrameReadCore Tests/FrameReadCore.cpp)
     add_test(NAME SpaceInfinityFrameReadCore COMMAND SpaceInfinityFrameReadCore)
+    add_executable(SpaceInfinityRealtimeMediaMailboxCore Tests/RealtimeMediaMailboxCore.cpp)
+    target_include_directories(SpaceInfinityRealtimeMediaMailboxCore PRIVATE Source)
+    find_package(Threads REQUIRED)
+    target_link_libraries(SpaceInfinityRealtimeMediaMailboxCore PRIVATE Threads::Threads)
+    add_test(NAME SpaceInfinityRealtimeMediaMailboxCore COMMAND SpaceInfinityRealtimeMediaMailboxCore)
+    add_test(NAME SpaceInfinityMediaContention COMMAND SpaceInfinitySmoke --media-contention-tests)
+
     if(APPLE)
         add_executable(SpaceInfinityNeonParityCore Tests/NeonParityCore.cpp)
         add_test(NAME SpaceInfinityNeonParityCore COMMAND SpaceInfinityNeonParityCore)
@@ -188,7 +195,7 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     # InstalledBank writes a synthetic sidecar in the shared Smoke executable
     # resource directory; SamplerHybrid and other tests expect it absent.
     # Serialize the writer against all other tests instead of weakening the checks.
-    set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI SpaceInfinityInstalledBank PROPERTIES RUN_SERIAL TRUE)
+    set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI SpaceInfinityInstalledBank SpaceInfinityMediaContention PROPERTIES RUN_SERIAL TRUE)
 endif()
 
 

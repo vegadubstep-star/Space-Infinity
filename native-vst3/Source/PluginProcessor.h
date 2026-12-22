@@ -1,4 +1,5 @@
 #pragma once
+#include "RealtimeMediaMailbox.h"
 #include "CircuitVoicing.h"
 #include "SignatureVoicing.h"
 #include "MusicalTail.h"
@@ -36,6 +37,11 @@ class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
     static constexpr int processingOversampling=4;
+    // Native regression only; holds the non-audio media writer lock.
+    template<class F> void withSampleLockForTesting(F&& function){
+        const juce::SpinLock::ScopedLockType lock(sampleLock);function();
+    }
+
     // Benchmark-only: choose before prepareToPlay. Production remains 4x.
     void useEconomyOversamplingForTesting(bool enabled) noexcept { economyRequested=enabled; }
     // Native regression harness: not a plug-in parameter or saved setting.
@@ -251,10 +257,10 @@ private:
         std::shared_ptr<const infinity::Wavetable> table;
         std::shared_ptr<const infinity::CustomTableQuality> quality;
     };
-    TableRenderState renderTable, pendingRenderTable;
-    bool renderTablePending=false; // Protected by sampleLock.
+    TableRenderState writerRenderTable; // Non-audio; serialized by sampleLock.
     void publishRenderTable(std::shared_ptr<const infinity::Wavetable>,
-                            std::shared_ptr<const infinity::CustomTableQuality>&);
+                            std::shared_ptr<const infinity::CustomTableQuality>&,
+                            bool samplesChanged=false);
     uint64_t tableRevision=0;
     void modifyTable(const std::function<bool(infinity::Wavetable&)>&);
     void installOscillatorATable(const infinity::Wavetable&);
@@ -325,7 +331,8 @@ private:
     static void saveSampleMap(juce::XmlElement&,const SampleArchive&);
     struct Voice;
     void updateSampleVoice(Voice&);
-    int factoryZoneForSource(int source,int note,float velocity)const;
+    int factoryZoneForSource(int source,int note,float velocity,
+                             const std::vector<infinity::samplemap::Region>* regions=nullptr)const;
     int rootForSource(int source,int zone,int importedRoot)const;
     const Sample& sampleForSource(int source,int zone=-1) const {
         if(userSample(source)&&!importedRegions.empty()){const int selected=zone>=0?zone:juce::jmax(0,infinity::samplemap::select(importedRegions,60,.7f));if(selected<int(importedRegions.size()))return importedAssets[size_t(importedRegions[size_t(selected)].asset)].sample;}
@@ -337,7 +344,34 @@ private:
     // Project saves take only this lock. Audio never waits for serialization.
     juce::CriticalSection mediaSnapshotLock;
     mutable juce::SpinLock sampleLock;
-    unsigned sampleRevision = 0;
+    unsigned sampleRevision = 0; // Non-audio, protected by sampleLock.
+    struct SampleRenderState {
+        Sample imported;
+        std::vector<MappedAsset> assets;
+        std::vector<infinity::samplemap::Region> regions;
+        unsigned revision=0;
+    };
+    struct MediaRenderState {
+        std::shared_ptr<const SampleRenderState> sample;
+        TableRenderState table;
+    };
+    std::shared_ptr<const SampleRenderState> writerSampleMedia;
+    std::unique_ptr<infinity::RealtimeMediaMailbox<MediaRenderState>> mediaMailbox;
+    const MediaRenderState* renderMedia=nullptr; // Audio thread exclusively.
+    void publishMediaSnapshot(bool samplesChanged);
+    const Sample& audioSampleForSource(int source,int zone=-1) const {
+        const auto& media=*renderMedia->sample;
+        if(userSample(source)&&!media.regions.empty()){
+            const int selected=zone>=0?zone:juce::jmax(0,infinity::samplemap::select(media.regions,60,.7f));
+            if(selected<int(media.regions.size()))return media.assets[size_t(media.regions[size_t(selected)].asset)].sample;
+        }
+        if(source>=21){const int selected=zone>=0?zone:factoryZoneForSource(source,60,.7f,&media.regions);
+            if(selected>=0&&selected<int(factorySamples.size()))return factorySamples[size_t(selected)];}
+        return source==1?choirAh:source==2?choirOoh:source>=5&&source<21?extraSamples[size_t(source-5)]:media.imported;
+    }
+    // IR queue is separate: a bulk sample or table edit cannot delay it,
+    // and the audio path only attempts its try-lock once per rack chunk.
+    juce::SpinLock impulseQueueLock;
     struct Voice {
         infinity::Granulator granular,granularRight;
         infinity::SampleCloud cloud;infinity::SamplePolish samplePolish;
@@ -360,8 +394,7 @@ private:
         double samplePosition = 0, sampleStep = 0;
         double glideStart=0,glideProgress=1;
         int sampleStart = 0, sampleEnd = 0;
-        bool sampleLoop = false,sampleFinished=false,sampleLockMiss=false;
-        int sampleLockFade=0;float sampleLockL=0,sampleLockR=0;
+        bool sampleLoop = false,sampleFinished=false;
         int mappedLoopEnd=0;float mappedGain=1,mappedPan=0;
         float stereoSide=0.0f, noiseMemory=0.0f, airNoiseMemory=0.0f;
         std::array<float,4> pinkNoiseState{};
@@ -478,4 +511,5 @@ private:
     }
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SpaceInfinityProcessor)
 };
+
 
