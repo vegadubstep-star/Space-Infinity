@@ -338,6 +338,11 @@ inline int run(const juce::File& out){
             measure(rate,128,1,1,0,wave,.75f,false);
             measure(rate,128,16,8,0,wave,.75f,false);
             measure(rate,128,16,8,13,wave,.75f,false);
+            // Separate a held detune position (0/.75/1) from repeated
+            // host-parameter detune updates, matched notes/taps/buffer.
+            measure(rate,128,16,8,0,wave,0.f,false);
+            measure(rate,128,16,8,0,wave,1.f,false);
+            measure(rate,128,16,8,2,wave,.75f,false);
         }
         for(int scenario:{3,4,18,19,24,25})measure(48000,128,16,8,scenario,scenario==18?1:scenario==19?2:0,.75f,false);
         // Six-second repeated chords: actual 2250 callbacks at 48k/128,

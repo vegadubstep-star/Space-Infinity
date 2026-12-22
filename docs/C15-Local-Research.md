@@ -103,3 +103,26 @@ min/max ramp caching at actual control boundaries and repeat native
 end-to-end performance against exact C14b. Source test is GCC prototype,
 not MSVC/NEON implementation. Keep C15 production default unchanged until
 its independent native diagnostics pass. Do not stack unverified changes.
+
+### Held detune is not the same as automated detune or note overlap
+Actual original archived full native comparisons, 12 matched rate/buffer
+conditions at 8 MIDI notes, dry saw with 16 requested taps on both:
+initial baseline fixed .75 vs zero detune median mean change +0.28% Windows,
+-0.01% macOS; in second full comparison baseline -0.05% Windows, +0.16%
+macOS. Older candidates respectively -0.07/+0.01% and +0.02/+0.92%.
+These sequential hosted measurements are not new C14 or C15 results; the
+small mean difference in these tests does not support a general claim that
+a held detune position itself causes a huge cost increase.
+Actual C14 Mac 48k/128 six-second scenario23: 49 callbacks with MIDI events,
+2201 steady no-event, 2156 overlapping no-event. Saw 513 after misses
+without events vs 16 on event callbacks; table 2156 after misses without
+events vs 47 on events. All 2158 after full-polyphony wavetable callbacks
+missed. Sustained full note load, not just reset or MIDI scheduling, is a
+demonstrated bottleneck. No hidden voice/tail cuts.
+C15 ABBA expanded from 20 to 32 cases: adds 12 short matched conditions
+at 48/96k, 128 buffer, eight held MIDI notes and 16+16 taps: detune zero,
+maximum, and repeated host parameter automation for both saw and table.
+Existing .75 held rows and shared vs local modulation retained; two
+six-second rapid chord cases unchanged. Native tests pending; compact
+percentile sample size remains limited, long overlap captures 2250
+callbacks per trial. No duplicate workflow.

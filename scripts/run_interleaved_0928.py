@@ -25,7 +25,13 @@ for ordinal,which in enumerate(('before','after','after','before')):
     start=time.monotonic()
     subprocess.run([str(exe),'--realtime-stress-0928',str(directory)],env=env,check=True,timeout=600)
     rows=list(csv.DictReader((directory/'callbacks.csv').open(newline='')))
-    assert len(rows)==20,(which,len(rows))
+    assert len(rows)==32,(which,len(rows))
+    for rate in (48000,96000):
+        for wave in (0,37):
+            conditions={(int(r["scenario"]),float(r["detune"])) for r in rows if
+                int(r["rate"])==rate and int(r["wave"])==wave and int(r["block"])==128 and
+                int(r["voices"])==16 and int(r["notes"])==8}
+            assert {(0,0.),(0,.75),(0,1.),(2,.75),(13,.75)} <= conditions
     long=[r for r in rows if int(r["scenario"])==23]
     assert len(long)==2 and {int(r["wave"]) for r in long}=={0,37}
     for r in long:
@@ -51,6 +57,6 @@ for i,row in enumerate(runs[0]['cases']):
         record[f'{field}_median_gain_percent']=100*(1-record[f'after_{field}_median']/record[f'before_{field}_median'])
     summary.append(record)
 report=dict(baseline_sha256=saved,candidate_sha256=sha(candidate),sequence=['before','after','after','before'],runs=runs,summary=summary,
-    warning='18 compact and 2 six-second overlapping chord diagnostic cases; not pooled percentile estimates. Separate binary starts; ABBA helps identify timing drift but hosted scheduling and CPU clocks are uncontrolled. Never replaces full native/real DAW validation.')
+    warning='30 compact (including 12 detune conditions) and 2 six-second overlapping chord diagnostic cases; not pooled percentile estimates. Separate binary starts; ABBA helps identify timing drift but hosted scheduling and CPU clocks are uncontrolled. Never replaces full native/real DAW validation.')
 (out/'comparison.json').write_text(json.dumps(report,indent=2))
 print(json.dumps({k:v for k,v in report.items() if k!='runs'},indent=2))
