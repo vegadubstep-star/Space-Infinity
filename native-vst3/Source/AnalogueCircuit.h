@@ -198,14 +198,31 @@ struct AnalogueEnvelope {
         }else recurrenceValue*=recurrenceFactor;
         recurrencePhase=t;return float((1-recurrenceValue)/cachedDenominator);
     }
-    float next(bool released,double sr,float attack,float decay,float sustain,float release,float hold=0,float attackCurve=0,float decayCurve=0,float releaseCurve=0) noexcept {
+    struct PreparedTimes {
+        double attackStep=1,decayStep=1,releaseStep=1,holdStep=1;
+        bool hasHold=false;
+        static PreparedTimes make(double sr,float attack,float decay,float release,float hold) noexcept {
+            const auto step=[sr](float seconds){return 1/std::max(1.0,double(seconds)*sr);};
+            return {step(attack),step(decay),step(release),step(hold),hold>0};
+        }
+    };
+    template<class Steps>
+    float advance(bool released,double sr,float sustain,bool hasHold,float attackCurve,float decayCurve,float releaseCurve,const Steps& steps) noexcept {
         if(released&&stage!=3){stage=3;phase=0;releaseLevel=level;}
-        if(stage==3){const double step=1/std::max(1.0,double(release)*sr);phase+=step;if(phase>=1){level=0;return level;}level=releaseLevel*(1-advanceCharge(phase,releaseCurve,step));}
-        else if(stage==0){const double step=1/std::max(1.0,double(attack)*sr);phase+=step;level=advanceCharge(phase,attackCurve,step);if(phase>=1){level=1;stage=hold>0?4:1;phase=0;decayLevel=1;}}
-        else if(stage==4){level=1;phase+=1/std::max(1.0,double(hold)*sr);if(phase>=1){stage=1;phase=0;}}
-        else if(stage==1){const double step=1/std::max(1.0,double(decay)*sr);phase+=step;level=sustain+(decayLevel-sustain)*(1-advanceCharge(phase,decayCurve,step));if(phase>=1){stage=2;level=sustain;}}
+        if(stage==3){const double step=steps(3);phase+=step;if(phase>=1){level=0;return level;}level=releaseLevel*(1-advanceCharge(phase,releaseCurve,step));}
+        else if(stage==0){const double step=steps(0);phase+=step;level=advanceCharge(phase,attackCurve,step);if(phase>=1){level=1;stage=hasHold?4:1;phase=0;decayLevel=1;}}
+        else if(stage==4){level=1;phase+=steps(4);if(phase>=1){stage=1;phase=0;}}
+        else if(stage==1){const double step=steps(1);phase+=step;level=sustain+(decayLevel-sustain)*(1-advanceCharge(phase,decayCurve,step));if(phase>=1){stage=2;level=sustain;}}
         else {if(sustainRate!=sr){sustainRate=sr;sustainSlew=float(-std::expm1(-1/(std::max(1.0,sr)*.001)));}level+=sustainSlew*(sustain-level);}
         return level;
+    }
+    float next(bool released,double sr,float attack,float decay,float sustain,float release,float hold=0,float attackCurve=0,float decayCurve=0,float releaseCurve=0) noexcept {
+        const auto steps=[&](int stage){const float seconds=stage==0?attack:stage==1?decay:stage==3?release:hold;return 1/std::max(1.0,double(seconds)*sr);};
+        return advance(released,sr,sustain,hold>0,attackCurve,decayCurve,releaseCurve,steps);
+    }
+    float nextPrepared(bool released,double sr,float sustain,float attackCurve,float decayCurve,float releaseCurve,const PreparedTimes& t) noexcept {
+        const auto steps=[&](int stage){return stage==0?t.attackStep:stage==1?t.decayStep:stage==3?t.releaseStep:t.holdStep;};
+        return advance(released,sr,sustain,t.hasHold,attackCurve,decayCurve,releaseCurve,steps);
     }
 };
 struct VoiceCalibration {

@@ -16,8 +16,8 @@ rep('void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce:
 rep('void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){',
     'void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){\n    namespace prof=infinity::rtprofile;prof::Region renderProbe(prof::session.enabled,prof::Render);')
 # Only the main voice loop has the unison ramp advance immediately after the loop entry.
-rep('    for(int s=0;s<b.getNumSamples();++s){\n        const float smoothedDetune=globalDetuneSmoothing.getNextValue();\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)',
-    '    for(int s=0;s<b.getNumSamples();++s){\n        const bool profileSample=prof::nextSample();prof::Region globalProbe(profileSample,prof::GlobalPrep);\n        const float smoothedDetune=globalDetuneSmoothing.getNextValue();\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)')
+rep('    for(int s=0;s<b.getNumSamples();++s){\n        const auto& scalar=scalarFrame.next(readScalarFrame);\n        const float smoothedDetune=scalar.detune;\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)',
+    '    for(int s=0;s<b.getNumSamples();++s){\n        const bool profileSample=prof::nextSample();prof::Region globalProbe(profileSample,prof::GlobalPrep);\n        const auto& scalar=scalarFrame.next(readScalarFrame);\n        const float smoothedDetune=scalar.detune;\n        for(size_t osc=0;osc<unisonRateRamps.size();++osc)')
 rep('        for(size_t workSlot=0;workSlot<voiceWork.count;){','        globalProbe.stop();\n        for(size_t workSlot=0;workSlot<voiceWork.count;){\n            prof::Region voiceProbe(profileSample,prof::VoiceDispatch);')
 rep('            if(localModulation&&!voiceSpecificLfos)voiceModulation=','            voiceProbe.mark(prof::VoiceMod);\n            if(localModulation&&!voiceSpecificLfos)voiceModulation=')
 rep('            const float filterEnv=(upgraded','            voiceProbe.mark(prof::FilterControl);\n            const float filterEnv=(upgraded')

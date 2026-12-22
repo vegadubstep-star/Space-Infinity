@@ -16,10 +16,12 @@ for a,b in zip(base,new):
     assert all(a[k]==b[k] for k in keys), (a,b)
     comparisons.append({**{k:a[k] for k in keys},
         'before_mean_ms':float(a['mean_ms']),'after_mean_ms':float(b['mean_ms']),
+        'before_p50_ms':float(a['p50_ms']),'after_p50_ms':float(b['p50_ms']),
         'before_p95_ms':float(a['p95_ms']),'after_p95_ms':float(b['p95_ms']),
         'before_p99_ms':float(a['p99_ms']),'after_p99_ms':float(b['p99_ms']),
         'before_p999_ms':float(a['p999_ms']),'after_p999_ms':float(b['p999_ms']),
         'before_max_ms':float(a['max_ms']),'after_max_ms':float(b['max_ms']),
+        **{f'{kind}_{key}':float(row[key]) for kind,row in [('before',a),('after',b)] for key in ('p999_slack_ms','worst_slack_ms')},
         'deadline_ms':float(b['deadline_ms']),'before_misses':int(a['misses']),
         'after_misses':int(b['misses']),'after_callbacks':int(b['callbacks']),
         'before_peak_active':int(a['peak_active']),'after_peak_active':int(b['peak_active']),

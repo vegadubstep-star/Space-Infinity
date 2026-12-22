@@ -35,10 +35,10 @@ for i,row in enumerate(runs[0]['cases']):
     record={k:row[k] for k in keys}
     for side in ('before','after'):
         observations=[r['cases'][i] for r in runs if r['kind']==side]
-        for field in ('mean_ms','p99_ms','max_ms','misses'):
+        for field in ('mean_ms','p50_ms','p95_ms','p99_ms','p999_ms','max_ms','misses','p999_slack_ms','worst_slack_ms'):
             record[f'{side}_{field}_trials']=[float(x[field]) for x in observations]
             record[f'{side}_{field}_median']=statistics.median(record[f'{side}_{field}_trials'])
-    for field in ('mean_ms','p99_ms'):
+    for field in ('mean_ms','p50_ms','p95_ms','p99_ms','p999_ms','max_ms'):
         record[f'{field}_median_gain_percent']=100*(1-record[f'after_{field}_median']/record[f'before_{field}_median'])
     summary.append(record)
 report=dict(baseline_sha256=saved,candidate_sha256=sha(candidate),sequence=['before','after','after','before'],runs=runs,summary=summary,

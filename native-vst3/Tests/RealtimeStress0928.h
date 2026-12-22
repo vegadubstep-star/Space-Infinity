@@ -44,7 +44,7 @@ inline int run(const juce::File& out){
         for(int lfo=0;lfo<3;++lfo)set(SpaceInfinityProcessor::lfoParameterId(lfo,"Enabled"),0);
     };
     std::ofstream csv(out.getChildFile("callbacks.csv").getFullPathName().toStdString());
-    csv<<"rate,block,voices,notes,scenario,wave,detune,mean_ms,p95_ms,p99_ms,p999_ms,max_ms,deadline_ms,misses,callbacks,rms,peak,correlation,max_step,peak_active,peak_released,final_active,final_released,new_calls,new_bytes,delete_calls\n";
+    csv<<"rate,block,voices,notes,scenario,wave,detune,mean_ms,p50_ms,p95_ms,p99_ms,p999_ms,max_ms,deadline_ms,p999_slack_ms,worst_slack_ms,misses,callbacks,rms,peak,correlation,max_step,peak_active,peak_released,final_active,final_released,new_calls,new_bytes,delete_calls\n";
     std::ofstream tailCsv(out.getChildFile("tail-windows.csv").getFullPathName().toStdString());
     tailCsv<<"rate,block,voices,notes,wave,window,callbacks,mean_ms,p99_ms,max_ms,deadline_ms,misses,min_active,max_active,max_released,rms\n";
     const int chord[]{48,51,55,58,60,63,67,70,36,43,72,74,75,79,82,84};
@@ -248,14 +248,14 @@ inline int run(const juce::File& out){
         }
         if(scenario==32&&peakActive!=24)throw std::runtime_error("sample steal fixture missed the voice cap");
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
-        csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<','<<allocationCounts.allocations<<','<<allocationCounts.bytes<<','<<allocationCounts.deallocations<<'\n';csv.flush();
+        csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.50)<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<deadline-percentile(.999)<<','<<deadline-times.back()<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<','<<allocationCounts.allocations<<','<<allocationCounts.bytes<<','<<allocationCounts.deallocations<<'\n';csv.flush();
     };
     // Paced native callback experiment, separate from offline compute timing.
     // A closed editor, a live offscreen-painted editor, and two serial instances
     // exercise sustained chords and overlapping tails; no audio device or DAW.
     auto paced=[&]{
         std::ofstream report(out.getChildFile("paced-host.csv").getFullPathName().toStdString());
-        report<<"rate,block,instances,offscreen_editor,paint_frames,callbacks,mean_ms,p95_ms,p99_ms,p999_ms,max_ms,deadline_ms,compute_misses,late_start,late_completion,peak_active,peak_released,new_calls,new_bytes,delete_calls\n";
+        report<<"rate,block,instances,offscreen_editor,paint_frames,callbacks,mean_ms,p50_ms,p95_ms,p99_ms,p999_ms,max_ms,deadline_ms,p999_slack_ms,worst_slack_ms,compute_misses,late_start,late_completion,peak_active,peak_released,new_calls,new_bytes,delete_calls\n";
         constexpr int rate=48000,block=128,blocks=1800;
         const auto period=std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(double(block)/rate));
         const double deadline=1000.*block/rate;
@@ -327,7 +327,7 @@ inline int run(const juce::File& out){
             p->releaseResources();
             if(!(power>1e-9)||times.size()!=blocks||(mode==1&&painted==0))throw std::runtime_error("paced evidence incomplete");
             std::sort(times.begin(),times.end());auto percentile=[&](double q){return times[size_t(std::ceil(q*times.size()))-1];};
-            report<<rate<<','<<block<<','<<(mode==2?2:1)<<','<<(mode==1?1:0)<<','<<painted<<','<<times.size()<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<misses<<','<<lateStart<<','<<lateCompletion<<','<<peakActive<<','<<peakReleased<<','<<alloc.allocations<<','<<alloc.bytes<<','<<alloc.deallocations<<'\n';
+            report<<rate<<','<<block<<','<<(mode==2?2:1)<<','<<(mode==1?1:0)<<','<<painted<<','<<times.size()<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.50)<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<deadline-percentile(.999)<<','<<deadline-times.back()<<','<<misses<<','<<lateStart<<','<<lateCompletion<<','<<peakActive<<','<<peakReleased<<','<<alloc.allocations<<','<<alloc.bytes<<','<<alloc.deallocations<<'\n';
             report.flush();
         }
     };

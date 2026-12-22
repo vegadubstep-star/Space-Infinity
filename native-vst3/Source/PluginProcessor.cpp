@@ -12,6 +12,8 @@
 #include "PackedMip0.h"
 #include "StereoCircuitKernels.h"
 #include "SharedVoiceControls.h"
+#include "SettledRenderFrame.h"
+#include "PreparedNoteKinetics.h"
 #include "LfoFrameMemo.h"
 #include "PositiveSaw.h"
 #include "SparseOscWork.h"
@@ -1553,17 +1555,52 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             voice.idlePhaseSamples=0;
         }
     };
+    const auto settledArray=[](const auto& a){
+        return std::all_of(a.begin(),a.end(),[](const auto& value){return !value.isSmoothing();});
+    };
+    const bool fixedScalarFrame=!globalDetuneSmoothing.isSmoothing()&&!oscillatorMeltAmount.isSmoothing()
+        &&!airCutoffSmoothing.isSmoothing()&&!airFilterMix.isSmoothing()&&!pinkNoiseMix.isSmoothing()
+        &&!inputDriveSmoothing.isSmoothing()&&settledArray(liveGains)&&settledArray(tableScanSmoothing)
+        &&!analogueAmount.isSmoothing()&&!labMakeup.isSmoothing()&&!signatureAmount.isSmoothing()
+        &&!bodyDensityAmount.isSmoothing()&&settledArray(analogueDetails)&&settledArray(sourcePans)
+        &&!labVoiceStereo.isSmoothing()&&!analogueLabRange.isSmoothing()&&!analogueCutoff.isSmoothing()
+        &&!analogueResonance.isSmoothing()&&!sampleTuneRatio.isSmoothing()&&!coreDrive.isSmoothing();
+    const auto readScalarFrame=[&](infinity::RenderScalarFrame& frame){
+        frame.detune=globalDetuneSmoothing.getNextValue();frame.melt=oscillatorMeltAmount.getNextValue();
+        frame.airCoefficient=airCutoffSmoothing.getNextValue();frame.airMix=airFilterMix.getNextValue();
+        frame.pinkMix=pinkNoiseMix.getNextValue();frame.inputDrive=inputDriveSmoothing.getNextValue();
+        for(int i=0;i<10;++i){const float next=liveGains[size_t(i)].getNextValue();frame.live[size_t(i)]=declick?next:gainTargets[i];}
+        for(int i=0;i<2;++i){auto& smoother=tableScanSmoothing[size_t(i)];const float next=smoother.getNextValue();frame.scanned[size_t(i)]=declick&&smoother.isSmoothing()?next:scanTargets[size_t(i)];}
+        frame.character=analogueAmount.getNextValue();frame.labLevel=labMakeup.getNextValue();
+        frame.signature=signatureAmount.getNextValue();frame.density=bodyDensityAmount.getNextValue();
+        for(int i=0;i<10;++i)frame.detail[size_t(i)]=analogueDetails[size_t(i)].getNextValue();
+        for(size_t i=0;i<frame.pan.size();++i)frame.pan[i]=sourcePans[i].getNextValue();
+        frame.stereo=labVoiceStereo.getNextValue();frame.range=analogueLabRange.getNextValue();
+        frame.cutoff=analogueCutoff.getNextValue();frame.resonance=analogueResonance.getNextValue();
+        frame.fineSampleRatio=sampleTuneRatio.getNextValue();frame.coreDrive=coreDrive.getNextValue();
+        frame.derive(upgraded);
+    };
+    infinity::SettledBlockFrame<infinity::RenderScalarFrame> scalarFrame;
+    scalarFrame.begin(fixedScalarFrame,readScalarFrame);
+    const bool localModulation=voiceSpecificLfos||timeRouteCount[3]!=0;
+    const bool staticNoteControls=fixedScalarFrame&&!localModulation&&
+        (!lfoEnabled[0]||timeRouteCount[0]==0)&&(!lfoEnabled[1]||timeRouteCount[1]==0)&&(!lfoEnabled[2]||timeRouteCount[2]==0);
+    infinity::SharedVoiceControls stableCommon{};
+    bool stableCommonReady=false;
+    std::array<infinity::PreparedNoteKinetics,std::tuple_size<decltype(voices)>::value> preparedNoteKinetics;
+    uint32_t preparedNoteMask=0;
     for(int s=0;s<b.getNumSamples();++s){
-        const float smoothedDetune=globalDetuneSmoothing.getNextValue();
+        const auto& scalar=scalarFrame.next(readScalarFrame);
+        const float smoothedDetune=scalar.detune;
         for(size_t osc=0;osc<unisonRateRamps.size();++osc)
             unisonRateRamps[osc].advance(stackGeometry[osc].total);
         if(voiceMode==1){if(voices.front().active&&!voices.front().released)monoGlideIdle=0;else{monoGlideIdle+=1/sr;if(monoGlideIdle>juce::jmax(.25,glideSeconds*2))monoGlideValid=false;}}
-        const float melt=oscillatorMeltAmount.getNextValue();
+        const float melt=scalar.melt;
         // A separate generator runs even between notes. It never consumes a
         // voice's RNG or changes the legacy random-per-note signal.
         freeNoiseState^=freeNoiseState<<13;freeNoiseState^=freeNoiseState>>17;freeNoiseState^=freeNoiseState<<5;
-        const float airCoefficient=airCutoffSmoothing.getNextValue(),airMix=airFilterMix.getNextValue();
-        const float pinkMix=pinkNoiseMix.getNextValue();
+        const float airCoefficient=scalar.airCoefficient,airMix=scalar.airMix;
+        const float pinkMix=scalar.pinkMix;
         const float freeWhite=(float(freeNoiseState>>8)*(2.0f/16777215.0f)-1.0f)*noiseBandwidthGain;freeNoiseMemory+=noiseMemoryCoefficient*(freeWhite-freeNoiseMemory);
         const float freeNoise=noiseType==1?freeNoiseMemory*2.5f:noiseType==2?freeWhite-freeNoiseMemory:freeWhite;
         const bool midiDue=msg!=inputMidi.end()&&(*msg).samplePosition<=s;
@@ -1606,7 +1643,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
             }
         }
-        if(midiDue)rebuildVoiceWork(s);
+        if(midiDue){rebuildVoiceWork(s);preparedNoteMask=0;}
         if(limitReleaseWork&&(s==0||midiDue))fadeOverBudgetReleases();
         lfoPhase+=lfoRate/sr;if(lfoPhase>=1)lfoPhase-=1;
         std::array<float,3> lfoValues{};
@@ -1625,9 +1662,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         std::array<float,28> sharedMovingModulation{};
         if(!voiceSpecificLfos)for(size_t lfo=0;lfo<3;++lfo)if(lfoEnabled[lfo])routeDynamic(sharedMovingModulation,lfo,lfoValues[lfo]);
         const float movement=lfoValues[0];
-        const float smoothedInputDrive=inputDriveSmoothing.getNextValue();
+        const float smoothedInputDrive=scalar.inputDrive;
         const float preFilterDrive=(studioFlow||declick)&&!originalSample?juce::jlimit(0.f,1.f,smoothedInputDrive+inputDriveModulation):inputDriveTarget;
-        if(refined)inputColour.configure(preFilterDrive,18);
+        if(refined){if(!fixedScalarFrame||s==0)inputColour.configure(preFilterDrive,18);}
         else if(preFilterDrive>0&&filterMode!=6&&preFilterDrive!=priorInputDrive){
             legacyInputGain=1+12*preFilterDrive;
             const float legacyNormalisation=1/std::tanh(legacyInputGain);
@@ -1635,11 +1672,9 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             priorInputDrive=preFilterDrive;
         }
         float out=0, side=0;const float lfo=lfoDepth==0.f?0.f:std::sin(float(juce::MathConstants<double>::twoPi*lfoPhase));
-        std::array<float,10> live{};for(int i=0;i<10;++i){const float next=liveGains[size_t(i)].getNextValue();live[size_t(i)]=declick?next:gainTargets[i];}
-        std::array<float,2> scanned{};for(int i=0;i<2;++i){auto& smoother=tableScanSmoothing[size_t(i)];const float next=smoother.getNextValue();scanned[size_t(i)]=declick&&smoother.isSmoothing()?next:scanTargets[size_t(i)];}
-        const float character=analogueAmount.getNextValue(),labLevel=labMakeup.getNextValue();
-        const float signatureStrength=signatureAmount.getNextValue();
-        const float density=bodyDensityAmount.getNextValue();
+        const auto& live=scalar.live;const auto& scanned=scalar.scanned;
+        const float character=scalar.character,labLevel=scalar.labLevel;
+        const float signatureStrength=scalar.signature,density=scalar.density;
         // Authored curves are shared by all voices at the current control
         // frame. Only a moving Signature control changes their coefficients.
         if(signatureStrength!=previousSignatureCurveStrength){
@@ -1649,43 +1684,43 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 signatureFilterCurves[size_t(i)]=infinity::signatureCurve(filterCurves[size_t(i)],curveBase,signatureStrength,i,false);
             }
         }
-        std::array<float,10> detail{};for(int i=0;i<10;++i)detail[size_t(i)]=analogueDetails[size_t(i)].getNextValue();
-        std::array<float,5> pan{};for(size_t i=0;i<pan.size();++i)pan[i]=sourcePans[i].getNextValue();
+        const auto& detail=scalar.detail;const auto& pan=scalar.pan;
         const auto panSignal=[](float& mid,float& side,float position){if(position==0)return;const float angle=(position+1)*juce::MathConstants<float>::pi*.25f;const float l=(mid+side)*(position>=1?0:std::cos(angle)*1.41421356237f),r=(mid-side)*(position<=-1?0:std::sin(angle)*1.41421356237f);mid=(l+r)*.5f;side=(l-r)*.5f;};
-        for(size_t i=0;i<sourcePanGains.size();++i)sourcePanGains[i].update(pan[i]);
+        if(!fixedScalarFrame||s==0)for(size_t i=0;i<sourcePanGains.size();++i)sourcePanGains[i].update(pan[i]);
         const auto board=detail[1]>0?boardDrift.next(thermalSlew,thermalInterval):std::array<float,2>{};
-        const float voiceStereo=labVoiceStereo.getNextValue();
-        const float range=analogueLabRange.getNextValue(),voltageBlend=juce::jlimit(0.0f,1.0f,range);
-        const auto ranged=[range](float calibrated,float studio,float vintage){return range<=1?calibrated+(studio-calibrated)*range:studio+(vintage-studio)*(range-1);};
-        const float wanderScale=ranged(7,14,24),thermalScale=ranged(3,6,12),voicePitchScale=ranged(3,8,14),filterSpreadScale=ranged(.12f,.5f,1),envSpreadScale=ranged(.2f,.45f,.9f),voiceLevelScale=ranged(.08f,.16f,.28f),pulseDriftScale=ranged(.035f,.16f,.28f);
+        const float voiceStereo=scalar.stereo,range=scalar.range,voltageBlend=scalar.voltageBlend;
+        const float wanderScale=scalar.wanderScale,thermalScale=scalar.thermalScale,voicePitchScale=scalar.voicePitchScale,
+            filterSpreadScale=scalar.filterSpreadScale,voiceLevelScale=scalar.voiceLevelScale,pulseDriftScale=scalar.pulseDriftScale;
         const infinity::DriftControls driftControls{extensionDriftA,extensionDriftB,soundLife,character,
             detail[0],detail[1],detail[4],wanderScale,thermalScale,voicePitchScale,upgraded};
         const bool signatureOnlyDrift=driftControls.signatureOnly();
-        const float commonTiming=(upgraded?character*.10f:0)+detail[3]*envSpreadScale;
+        const float commonTiming=scalar.commonTiming;
         const std::array<float,5> colourInputs{detail[6],detail[7],detail[8],detail[9],range};
-        if(!colourPrepared||colourInputs!=priorColourInputs){colour=AnalogueColourSettings::make(detail[6],detail[7],detail[8],detail[9],sr);voltageColour=AnalogueColourSettings::voltage(detail[6],detail[7],detail[8],detail[9],sr,range);priorColourInputs=colourInputs;colourPrepared=true;}
+        if((!fixedScalarFrame||s==0)&&(!colourPrepared||colourInputs!=priorColourInputs)){colour=AnalogueColourSettings::make(detail[6],detail[7],detail[8],detail[9],sr);voltageColour=AnalogueColourSettings::voltage(detail[6],detail[7],detail[8],detail[9],sr,range);priorColourInputs=colourInputs;colourPrepared=true;}
 
-        const float circuitDrive=1.0f+character*3.0f;
-        const float warmthDrive=1.0f+character*1.8f;
-        const float warmthBias=character*0.07f;
+        const float circuitDrive=scalar.circuitDrive,warmthDrive=scalar.warmthDrive,warmthBias=scalar.warmthBias;
         if(character!=priorCharacter){warmthCentre=std::tanh(warmthBias);warmthScale=1.0f/std::tanh(warmthDrive);priorCharacter=character;}
         const double bendExponent=masterOctave+pitchBend.getNextValue()/12.0;if(bendExponent!=cachedBendExponent){cachedBendExponent=bendExponent;cachedBendRatio=exp2OrUnity(bendExponent);}const double bendRatio=cachedBendRatio;
-        const float circuitCutoff=analogueCutoff.getNextValue();
-        const float circuitResonance=analogueResonance.getNextValue();
+        const float circuitCutoff=scalar.cutoff;
+        const float circuitResonance=scalar.resonance;
         const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*exp2OrUnity(lfo*lfoDepth*2+movement*motionDepth*3));
         double filterInputPower=0,filterOutputPower=0;
         const float weight=lowWeight.nextAmount();
-        const double fineSampleRatio=sampleTuneRatio.getNextValue();
+        const double fineSampleRatio=scalar.fineSampleRatio;
         // No moving-envelope route or polyphonic LFO means these expressions
         // are exactly identical for every note. Compute once per internal
         // sample, not at reduced control rate. Local modulation retains the
         // original per-note expressions and stereo/filter/phase state.
-        const bool localModulation=voiceSpecificLfos||timeRouteCount[3]!=0;
         const bool shareControls=voiceWork.count>=4&&!localModulation;
         const infinity::VoiceControlInputs controlInputs{attack,release,ampScale,attackStep,sustain,decayStep,
             smoothedDetune,live[2],width1,width2,live[9],live[0],live[1],density,sr};
-        const auto common=!shareControls?infinity::SharedVoiceControls{}:
+        if(staticNoteControls&&shareControls&&!stableCommonReady){
+            stableCommon=infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
+            stableCommonReady=true;
+        }
+        const auto currentCommon=!shareControls||staticNoteControls?infinity::SharedVoiceControls{}:
             infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
+        const auto& common=staticNoteControls?stableCommon:currentCommon;
         const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
             &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
         const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
@@ -1782,15 +1817,28 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceAttackStep=!shareNoteControls?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):noteControls.attackStep;
             const float voiceSustain=!shareNoteControls?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):noteControls.sustain;
             const float voiceDecayStep=!shareNoteControls?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):noteControls.decayStep;
-            const float timingExponent=v.calibration.timing*commonTiming;
-            if(timingExponent!=v.cachedTimingExponent){v.cachedTimingExponent=timingExponent;v.cachedTimingRatio=std::exp2(timingExponent);}
-            const float timing=v.cachedTimingRatio;
+            const bool usePreparedKinetics=staticNoteControls&&voiceWork.count>=4;
+            const auto noteBit=uint32_t(1)<<voiceSlot;
+            const bool preparedAlready=usePreparedKinetics&&(preparedNoteMask&noteBit)!=0;
+            if(!preparedAlready){
+                const float timingExponent=v.calibration.timing*commonTiming;
+                if(timingExponent!=v.cachedTimingExponent){v.cachedTimingExponent=timingExponent;v.cachedTimingRatio=std::exp2(timingExponent);}
+                if(usePreparedKinetics){
+                    preparedNoteKinetics[voiceSlot]=infinity::PreparedNoteKinetics::make(sr,v.cachedTimingRatio,
+                        attack,release,ampScale,decayStep,ampHold,declick,filterScale,filterA,filterD,filterR,filterHold);
+                    preparedNoteMask|=noteBit;
+                }
+            }
+            const auto& kinetics=preparedNoteKinetics[voiceSlot];
+            const float timing=usePreparedKinetics?kinetics.timing:v.cachedTimingRatio;
             // The source synth only: faithful imported samples retain their
             // original gain and waveform, as does Digital mode.
             const float voiceSignature=v.source==0?signatureStrength:0.f;
             const auto& voiceAmpCurves=voiceSignature>0?signatureAmpCurves:originalAmpCurves;
             const auto& voiceFilterCurves=voiceSignature>0?signatureFilterCurves:originalFilterCurves;
-            const float filterEnv=(upgraded||filterHold>0||filterContour)?v.curvedFilter.next(v.released,sr,juce::jmin(filterScale,filterA*timing),filterD*timing,filterS,juce::jmin(filterScale,filterR*timing),filterHold*timing,voiceFilterCurves[0],voiceFilterCurves[1],voiceFilterCurves[2]):
+            const float filterEnv=(upgraded||filterHold>0||filterContour)?
+                (usePreparedKinetics?v.curvedFilter.nextPrepared(v.released,sr,filterS,voiceFilterCurves[0],voiceFilterCurves[1],voiceFilterCurves[2],kinetics.filter):
+                v.curvedFilter.next(v.released,sr,juce::jmin(filterScale,filterA*timing),filterD*timing,filterS,juce::jmin(filterScale,filterR*timing),filterHold*timing,voiceFilterCurves[0],voiceFilterCurves[1],voiceFilterCurves[2])):
                 v.filterEnvelope.next(v.released,sr,filterA,filterD,filterS,filterR);
             v.lifePhase+=1.7/sr;if(v.lifePhase>juce::MathConstants<double>::twoPi)v.lifePhase-=juce::MathConstants<double>::twoPi;
             float targetVoiceFc=commonCutoff;
@@ -1827,9 +1875,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceWidth2=!shareNoteControls?juce::jlimit(0.0f,1.0f,width2+.5f*movingModulation[13]):noteControls.widthB;
 
             if(v.released&&declick&&(v.musicalTail.active||(voiceSignature>0&&timedEnvelope))){
-                v.env=v.musicalTail.next(v.env,juce::jmax(voiceHasSub?.006f:.0015f,juce::jmin(ampScale,voiceRelease*timing)),sr,voiceAmpCurves[2]);
+                v.env=v.musicalTail.next(v.env,usePreparedKinetics?kinetics.tailRelease[size_t(voiceHasSub)]:juce::jmax(voiceHasSub?.006f:.0015f,juce::jmin(ampScale,voiceRelease*timing)),sr,voiceAmpCurves[2]);
             }else if((timedEnvelope||ampHold>0||ampContour)&&(upgraded||ampHold>0||ampContour)){
-                v.env=v.curvedAmp.next(v.released,sr,juce::jmin(ampScale,voiceAttack*timing),juce::jlimit(.005f,8.0f,float(1.0/(voiceDecayStep*sr))*timing),voiceSustain,juce::jmin(ampScale,voiceRelease*timing),ampHold*timing,voiceAmpCurves[0],voiceAmpCurves[1],voiceAmpCurves[2]);
+                v.env=usePreparedKinetics?v.curvedAmp.nextPrepared(v.released,sr,voiceSustain,voiceAmpCurves[0],voiceAmpCurves[1],voiceAmpCurves[2],kinetics.amp[size_t(voiceHasSub)]):
+                    v.curvedAmp.next(v.released,sr,juce::jmin(ampScale,voiceAttack*timing),juce::jlimit(.005f,8.0f,float(1.0/(voiceDecayStep*sr))*timing),voiceSustain,juce::jmin(ampScale,voiceRelease*timing),ampHold*timing,voiceAmpCurves[0],voiceAmpCurves[1],voiceAmpCurves[2]);
             }else if(timedEnvelope){
                 advanceTimedEnvelope(v.env,v.decaying,v.releaseStart,v.released,voiceAttackStep,
                     voiceDecayStep,voiceSustain,float(voiceRelease*sr));
@@ -2635,8 +2684,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
 #endif
         const float matched=studioFlow?filterLevelMatch.process(matchFilter,filterInputPower,filterOutputPower):1;
         out*=matched;side*=matched;
-        const float smoothedCoreDrive=coreDrive.getNextValue(),actualDrive=originalSample?drive:(studioFlow||declick?smoothedCoreDrive:drive),driveGain=1+actualDrive*9;
-        if(refined)outputColour.configure(actualDrive);
+        const float smoothedCoreDrive=scalar.coreDrive,actualDrive=originalSample?drive:(studioFlow||declick?smoothedCoreDrive:drive),driveGain=1+actualDrive*9;
+        if(refined&&(!fixedScalarFrame||s==0))outputColour.configure(actualDrive);
         const auto saturate=[&](float x){if(refined)return outputColour.process(x);if(studioFlow)return std::tanh(x*driveGain)+(x-std::tanh(x))*(1-actualDrive);return source!=0&&sampleFidelity&&drive==0?x:std::tanh(x*driveGain);};
         const float dryLeft=out+side,dryRight=out-side;
         const float minimumGain=refined?1/(1-outputColour.wet+outputColour.wet*outputColour.gain*outputColour.normalisation):1;
@@ -2833,13 +2882,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     break; }
     case 2: {
     beginEffect(2,b);
-    {
-    const juce::SpinLock::ScopedTryLockType impulseGuard(impulseQueueLock);
-    if(impulseGuard.isLocked()&&impulsePending){
-        convolver.loadImpulseResponse(std::move(pendingImpulse),pendingImpulseRate,juce::dsp::Convolution::Stereo::yes,juce::dsp::Convolution::Trim::no,juce::dsp::Convolution::Normalise::no);
-        impulsePending=false;
-    }
-    }
+    // Consume newest worker-prepared IR without acquiring a lock or
+    // copying its audio. JUCE's buffer overload takes ownership and queues
+    // convolution-engine construction away from process().
+    impulseMailbox.consumeLatest([&](PreparedImpulse& pending){
+        convolver.loadImpulseResponse(std::move(pending.audio),pending.sampleRate,juce::dsp::Convolution::Stereo::yes,juce::dsp::Convolution::Trim::no,juce::dsp::Convolution::Normalise::no);
+    });
     const bool enabled=param("convolverEnabled")>.5f;
     convolutionWet.setTargetValue(enabled?param("convolverMix"):0.0f);
     irLevel.setTargetValue(juce::Decibels::decibelsToGain(param("irOutput")));

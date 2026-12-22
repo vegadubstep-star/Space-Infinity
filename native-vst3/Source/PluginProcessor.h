@@ -1,5 +1,6 @@
 #pragma once
 #include "RealtimeMediaMailbox.h"
+#include "LatestMoveMailbox.h"
 #include "RealtimeKeyboardBridge.h"
 #include "PackedStereoScope.h"
 #include "ExactExp2Cache.h"
@@ -299,9 +300,8 @@ private:
     juce::SmoothedValue<float> convolutionWet;
     bool convolutionHasHistory=false;
     juce::MemoryBlock impulseBytes;
-    juce::AudioBuffer<float> pendingImpulse;
-    double pendingImpulseRate=44100;
-    bool impulsePending=false;
+    struct PreparedImpulse {juce::AudioBuffer<float> audio;double sampleRate=44100;};
+    infinity::LatestMoveMailbox<PreparedImpulse> impulseMailbox;
     juce::Result queueImpulse(const juce::MemoryBlock&);
     struct EqState { float z1=0.0f,z2=0.0f; };
     std::array<std::array<std::array<EqState,4>,7>,2> eqState{};
@@ -384,9 +384,6 @@ private:
             if(selected>=0&&selected<int(factorySamples.size()))return factorySamples[size_t(selected)];}
         return source==1?choirAh:source==2?choirOoh:source>=5&&source<21?extraSamples[size_t(source-5)]:media.imported;
     }
-    // IR queue is separate: a bulk sample or table edit cannot delay it,
-    // and the audio path only attempts its try-lock once per rack chunk.
-    juce::SpinLock impulseQueueLock;
     struct Voice {
         infinity::Granulator granular,granularRight;
         infinity::SampleCloud cloud;infinity::SamplePolish samplePolish;
