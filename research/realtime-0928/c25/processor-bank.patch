@@ -1,0 +1,79 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -48,6 +48,9 @@
+ #include "BuiltinFrameRead.h"
+ #include "TranceArpLegacyGates.h"
+ #include "PluginProcessor.h"
++#if defined(INFINITY_C25_PHASE_MAJOR_RESEARCH)
++#include "PhaseMajor25.h"
++#endif
+ #include "RenderDispatchPolicy.h"
+ #include "SampleWideSeamResearch.h"
+ #include "StableNeutralRange.h"
+@@ -486,6 +489,23 @@
+         }();
+     return mips;
+ }
++#if defined(INFINITY_C25_PHASE_MAJOR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
++const std::vector<infinity::phase25::CompactPair>& diagnosticCompactPairBank25(){
++    // Called only by stopped-host offline setter. Original 17-frame bank
++    // remains untouched, its 16 neighbouring pairs are immutable.
++    static const auto packed=[]{
++        juce::ScopedNoDenormals noDenormals;
++        const auto& mip=builtinMipBank();
++        std::vector<infinity::phase25::CompactPair> pairs(size_t(51*16));
++        for(int shape=0;shape<51;++shape)for(int f=0;f<16;++f){
++            const auto* a=mip.data()+(shape*17+f)*9*512;
++            pairs[size_t(shape*16+f)].prepare(a,a+9*512);
++        }
++        return pairs;
++    }();
++    return packed;
++}
++#endif
+ #if defined(__aarch64__) || defined(_M_ARM64)
+ // Shared immutable adjacent value/difference pairs for all existing mips.
+  // Eagerly generated off the audio thread. No changed bandwidth or interpolation.
+@@ -524,6 +544,14 @@
+     }();
+     return packed;
+ }
++#endif
++}
++void SpaceInfinityProcessor::useCandidate25ForTesting(bool enabled){
++    candidate25StackFrames=0;
++#if defined(INFINITY_C25_PHASE_MAJOR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
++    candidate25Bank=enabled?diagnosticCompactPairBank25().data():nullptr;
++#else
++    (void)enabled;candidate25Bank=nullptr;
+ #endif
+ }
+ void SpaceInfinityProcessor::useCandidate13ForTesting(int mode){
+@@ -1829,7 +1857,26 @@
+         auto& v=voices[slot];
+         candidate24Counters[3]+=uint64_t(count);
+         if(count==8)candidate24Counters[4]+=8;
+-        infinity::tile23::renderPreparedPair(v,count,tileStackBank,notes,
++        auto stackBank=tileStackBank;
++#if defined(INFINITY_C25_PHASE_MAJOR_RESEARCH)
++        if(candidate25Bank!=nullptr&&count==8){
++            const auto* mip=builtinMipBank().data();
++            for(size_t osc=0;osc<2;++osc){
++                auto& bank=stackBank[osc];
++                if(bank.saw||bank.frame.frameMix==0.f)continue;
++                bool mixedLod=false;
++                for(int t=0;t<count;++t)mixedLod=mixedLod||!notes[t].top[osc];
++                if(!mixedLod)continue;
++                const auto frameIndex=size_t(bank.frame.first-mip)/(9*512);
++                const auto family=frameIndex/17,frame=frameIndex%17;
++                // Original frame view indexes 0..15 for first frame.
++                if(family>=51||frame>=16)continue;
++                bank.compact=candidate25Bank+family*16+frame;
++                candidate25StackFrames+=uint64_t(count);
++            }
++        }
++#endif
++        infinity::tile23::renderPreparedPair(v,count,stackBank,notes,
+             [&](size_t osc,int,TileNote& item,float before,float beforeSide){
+                 auto& d=item.post;
+                 v.priorWarpMod[osc]=0.f;v.priorWarpAmount[osc]=item.amount[osc];

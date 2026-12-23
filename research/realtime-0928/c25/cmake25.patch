@@ -1,0 +1,24 @@
+--- a/native-vst3/CMakeLists.txt
++++ b/native-vst3/CMakeLists.txt
+@@ -74,6 +74,21 @@
+         endif()
+     elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+         set_source_files_properties(Source/PositivePair23.cpp Source/TableTime21.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
++    endif()
++endif()
++option(INFINITY_C25_PHASE_MAJOR_RESEARCH "Build C25 immutable phase-major table diagnostic, default OFF" OFF)
++if(INFINITY_C25_PHASE_MAJOR_RESEARCH)
++    if(NOT INFINITY_C24_TEMPORAL_RESEARCH)
++        message(FATAL_ERROR "C25 requires C24 temporal diagnostic")
++    endif()
++    target_sources(SpaceInfinity PRIVATE Source/PhaseMajor25.cpp)
++    target_compile_definitions(SpaceInfinity PRIVATE INFINITY_C25_PHASE_MAJOR_RESEARCH=1)
++    if(MSVC)
++        if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND NOT CMAKE_GENERATOR_PLATFORM MATCHES "ARM" AND NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
++            set_source_files_properties(Source/PhaseMajor25.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2;/fp:precise")
++        endif()
++    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
++        set_source_files_properties(Source/PhaseMajor25.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+     endif()
+ endif()
+ # Isolate ISA-specific code. The detector and all other sources remain at the

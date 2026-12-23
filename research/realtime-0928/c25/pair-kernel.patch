@@ -1,0 +1,23 @@
+--- a/native-vst3/Source/PositivePair23.cpp
++++ b/native-vst3/Source/PositivePair23.cpp
+@@ -2,6 +2,9 @@
+ #if defined(__x86_64__) || defined(_M_X64)
+ #include "AdjacentTable16.h"
+ #include "TableTime21.h"
++#if defined(INFINITY_C25_PHASE_MAJOR_RESEARCH)
++#include "PhaseMajor25.h"
++#endif
+ #include "TransposeTime20.h"
+ #include "PositiveSaw.h"
+ namespace infinity::tile23 {
+@@ -16,6 +19,10 @@
+             level[t]=f.stackLevel[osc];width[t]=f.width[osc];
+         }
+         if(b.saw)temporal::transposeGroupSaw8<8>(phases,b.ratios,b.weights,b.stereo,rate,1.f,level,width,raw,side);
++#if defined(INFINITY_C25_PHASE_MAJOR_RESEARCH)
++        else if(b.compact)phase25::table8<4>(phases,b.ratios,b.logs,b.weights,b.stereo,rate,lod,top,b.frame,
++            nullptr,nullptr,nullptr,b.compact,level,width,raw,side);
++#endif
+         else tableTime8<false>(phases,b.ratios,b.logs,b.weights,b.stereo,rate,lod,top,b.frame,level,width,raw,side);
+         for(int t=0;t<count;++t){
+             auto& f=frames[t];f.post.raw=raw[t];f.post.rawSide=side[t];

@@ -1,0 +1,22 @@
+--- a/native-vst3/Source/PluginProcessor.h
++++ b/native-vst3/Source/PluginProcessor.h
+@@ -110,6 +110,10 @@
+     // full eight-frame pair note frames, fallback notes, retire stops,
+     // immediate frames, peak actually sounding note count in a tile frame.
+     std::array<uint64_t,9> candidate24CountsForTesting() const noexcept {return candidate24Counters;}
++    // OFF by default. Only set with rendering stopped. Builds immutable
++    // compact coefficients before publication; no lazy initialization in RT.
++    void useCandidate25ForTesting(bool enabled);
++    uint64_t candidate25StackFramesForTesting() const noexcept {return candidate25StackFrames;}
+     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
+     juce::MidiKeyboardState keyboardState;
+     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
+@@ -443,6 +447,8 @@
+     std::atomic<int> candidate14Mode{0};
+     std::atomic<int> candidate16Mode{0};
+     std::atomic<int> candidate17Mode{0};
++    const infinity::phase25::CompactPair* candidate25Bank=nullptr;
++    uint64_t candidate25StackFrames=0;
+     std::atomic<bool> candidate24Mode{false};
+     std::array<uint64_t,9> candidate24Counters{};
+     // Allocated in prepareToPlay only when C24 research is compiled.

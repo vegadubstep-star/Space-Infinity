@@ -1,0 +1,14 @@
+--- a/native-vst3/Source/TableTime21.h
++++ b/native-vst3/Source/TableTime21.h
+@@ -3,6 +3,10 @@
+ namespace infinity {
+ #if defined(__x86_64__) || defined(_M_X64)
+ void renderDirectTable16(double*,const double*,const double*,const float*,const float*,double,double,bool,const BuiltinFrameRead&,float,float,float&,float&) noexcept;
+-template<bool Scalar> void tableTime8(double*,const double*,const double*,const float*,const float*,const double*,const double*,const bool*,const BuiltinFrameRead&,const float*,const float*,float*,float*) noexcept;
++template<bool Scalar>
++#if !defined(_MSC_VER)
++__attribute__((target("avx2")))
++#endif
++void tableTime8(double*,const double*,const double*,const float*,const float*,const double*,const double*,const bool*,const BuiltinFrameRead&,const float*,const float*,float*,float*) noexcept;
+ #endif
+ }

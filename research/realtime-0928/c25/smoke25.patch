@@ -1,0 +1,18 @@
+--- a/native-vst3/Tests/Smoke.cpp
++++ b/native-vst3/Tests/Smoke.cpp
+@@ -13,6 +13,7 @@
+ #include "Candidate15Smoke.h"
+ #include "Candidate16Smoke.h"
+ #include "Candidate17Smoke.h"
++#include "Candidate25Smoke.h"
+ #include "NativeSamplePitchStress17.h"
+ #include "MediaContentionSmoke.h"
+ #include "KeyboardRealtimeSmoke.h"
+@@ -310,6 +311,7 @@
+     if(argc>1&&juce::String(argv[1])=="--keyboard-rt-tests")return keyboardRealtime::run();
+     if(argc>1&&juce::String(argv[1])=="--media-contention-tests")return mediaContention::run();
+     if(argc>2&&juce::String(argv[1])=="--candidate17-sample-pitch-0928")return samplePitch17::run(juce::File(argv[2]));
++    if(argc>2&&juce::String(argv[1])=="--candidate25-temporal-0928")return candidate25Diagnostic0928::run(juce::File(argv[2]));
+     if(argc>2&&juce::String(argv[1])=="--candidate17-specialization-0928")return candidate17Dispatch0928::run(juce::File(argv[2]));
+     if(argc>2&&juce::String(argv[1])=="--candidate16-pipeline-0928")return candidate16Pipeline0928::run(juce::File(argv[2]));
+     if(argc>2&&juce::String(argv[1])=="--candidate15-packet-0928")return candidate15Packet0928::run(juce::File(argv[2]));

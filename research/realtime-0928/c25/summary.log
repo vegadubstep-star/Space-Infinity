@@ -1,0 +1,23 @@
+deep-compact4.csv 2 cases 8000 blocks per method; misses 5996 4106 cases with candidate misses 2
+median paired p50/p95/p99/p999/max gains 18.92 18.13 19.53 3.96 23.49
+48000 2.666 2.16 3.0 2.375 3.908 2.912 4.69 5.083 6.108 5.575 1996 106 -8.87
+96000 2.695 2.19 3.009 2.488 3.965 3.138 5.723 4.719 7.202 4.943 4000 4000 -6.596
+raw per-callback workload parity passed
+matrix-compact4.csv 12 cases 7200 blocks per method; misses 3864 2590 cases with candidate misses 12
+median paired p50/p95/p99/p999/max gains 18.43 17.24 15.82 11.45 11.45
+raw per-callback workload parity passed
+pilot-compact.csv 2 cases 1600 blocks per method; misses 1143 835 cases with candidate misses 2
+median paired p50/p95/p99/p999/max gains 20.41 13.74 -30.56 -69.9 -69.9
+raw per-callback workload parity passed
+pilot-compact4.csv 2 cases 1600 blocks per method; misses 1372 850 cases with candidate misses 2
+median paired p50/p95/p99/p999/max gains 19.11 18.33 24.82 31.64 31.64
+raw per-callback workload parity passed
+pilot-pair.csv 2 cases 1600 blocks per method; misses 1138 829 cases with candidate misses 2
+median paired p50/p95/p99/p999/max gains 20.73 16.58 -18.9 -41.16 -41.16
+raw per-callback workload parity passed
+pilot-phase.csv 2 cases 1600 blocks per method; misses 1308 864 cases with candidate misses 2
+median paired p50/p95/p99/p999/max gains 12.31 14.25 6.69 4.21 4.21
+raw per-callback workload parity passed
+pilot-time.csv 2 cases 1600 blocks per method; misses 1166 1594 cases with candidate misses 2
+median paired p50/p95/p99/p999/max gains -7.62 10.26 -26.95 -30.92 -30.92
+raw per-callback workload parity passed

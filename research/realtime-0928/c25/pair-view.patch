@@ -1,0 +1,18 @@
+--- a/native-vst3/Source/PositivePair23.h
++++ b/native-vst3/Source/PositivePair23.h
+@@ -4,6 +4,7 @@
+ #include <array>
+ #include <cstddef>
+ #include <cassert>
++namespace infinity::phase25 { struct CompactPair; }
+ namespace infinity::tile23 {
+ struct PreparedPositivePair {
+     size_t slot;
+@@ -20,6 +21,7 @@
+     const float* stereo;
+     BuiltinFrameRead frame;
+     bool saw;
++    const phase25::CompactPair* compact=nullptr;
+ };
+ // Every frame and both stacks must already have passed the C17 positive
+ // 16-tap guard. The two stacks retain different histories. No change to
