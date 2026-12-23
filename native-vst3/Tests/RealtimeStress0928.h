@@ -14,7 +14,18 @@
 #include <future>
 #include <thread>
 #include <atomic>
+#if defined(__APPLE__)
+#include <time.h>
+#endif
 namespace realtime0928 {
+// CPU time on the benchmark thread (Mac only). Wall-clock misses remain the
+// required release criterion, even if another process preempted the runner.
+inline double callbackThreadCpuMs() noexcept {
+#if defined(__APPLE__) && defined(CLOCK_THREAD_CPUTIME_ID)
+    struct timespec t{};if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t)==0)return 1000.*double(t.tv_sec)+double(t.tv_nsec)*1.e-6;
+#endif
+    return -1.;
+}
 inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=false){
  try {
     auto folder=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-RT-0928",{});
@@ -22,6 +33,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     folder.createDirectory();out.createDirectory();
     auto p=std::make_unique<SpaceInfinityProcessor>(folder,false);
     p->useRateArchitectureForTesting(rateMultiplier);
+    const bool nativeEdgeExperiment=rateArchitecture&&std::getenv("INFINITY_EDGE_EXPERIMENT")!=nullptr;
+    p->useNativeEdgeQualityForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_EDGE_HQ")!=nullptr);
     auto set=[&](const juce::String& id,float value){
         auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());
         par->setValueNotifyingHost(par->convertTo0to1(value));
@@ -52,7 +65,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     unsigned traceOrdinal=0;
     auto measure=[&](int rate,int block,int voices,int notes,int scenario,int wave,float detune,bool audioFile){
         setup(voices,wave<0?0:wave,detune);
-        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&scenario!=23&&scenario!=32);
+        const bool overlap=scenario==23||scenario==37||scenario==38;
+        p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&!overlap&&scenario!=32);
         if(wave<0){if(p->importSample(fixture,true).failed())throw std::runtime_error("sample import");set("sampleLoop",wave==-1?1.f:0.f);set("sampleLoopFade",0);set("sampleReverse",scenario==2?1.f:0.f);set("declickEnabled",1);}
         // Additional sample click diagnostics; no change to the original
         // four archived fixtures or production controls. Explicitly exercise
@@ -86,7 +100,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             if(scenario==17){set("wavetableScan",.35f);set("osc2Wave",38);set("independentWTPos",1);set("osc2WTPos",.67f);}
             if(scenario==18)set("osc2Wave",2); // explicit Pulse (0 means Follow A)
             if(scenario==19)set("osc2Wave",3); // explicit Sine
-            if(scenario==23){set("attack",.025f);set("release",.9f);set("osc2Wave",0);}
+            if(overlap){set("attack",.025f);set("release",.9f);set("osc2Wave",0);}
+            if(scenario==37||scenario==38){set("masterOctave",1);if(scenario==38)set("cleanVCO",0);}
             if(scenario==20){set("attack",.025f);set("release",.9f);set("filterRelease",.005f);set("filterEnvAmount",.18f);set("osc2Wave",0);}
             if(scenario==24||scenario==25||scenario==34){
                 // Route the original dynamic matrix, either shared free LFO
@@ -141,7 +156,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         if(p->rateArchitectureForTesting()!=rateMultiplier)throw std::runtime_error("wrong internal render rate");
         juce::AudioBuffer<float> audio(2,block);
         juce::MidiBuffer midi;midi.ensureSize(4096);
-        int frames=(((scenario>=29&&scenario<=32)||scenario==35||scenario==36))?rate*3:scenario==23?rate*6:scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
+        int frames=(((scenario>=29&&scenario<=32)||scenario==35||scenario==36))?rate*3:overlap?rate*6:scenario==20?rate*5:scenario==6?rate*12:audioFile?rate*3:std::max(rate/4,block*48);
         int blocks=(frames+block-1)/block;
         std::vector<double> times;times.reserve(size_t(blocks));
         struct TailWindow {std::vector<double> times;int misses=0,minActive=24,maxActive=0,maxReleased=0;double energy=0;uint64_t samples=0;};
@@ -151,9 +166,9 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         int misses=0,shift=0,peakActive=0,peakReleased=0;std::array<int,2> counts{};const double deadline=1000.*block/rate;
         // Diagnostic-only callback traces. Allocation/reserve and file writes
         // happen outside the timed processBlock; do not instrument production.
-        struct CallbackTrace {int index,eventCount,active,released;double milliseconds;};
-        const bool trace=((scenario==1||scenario==13||scenario==20)&&voices==16&&notes==8)
-            ||scenario==23||(((scenario>=29&&scenario<=32)||scenario==35||scenario==36));
+        struct CallbackTrace {int index,eventCount,active,released;double milliseconds,threadCpuMs;};
+        const bool trace=nativeEdgeExperiment||((scenario==1||scenario==13||scenario==20)&&voices==16&&notes==8)
+            ||overlap||(((scenario>=29&&scenario<=32)||scenario==35||scenario==36));
         std::vector<CallbackTrace> traces;if(trace)traces.reserve(size_t(blocks));
         rtalloc::Counts allocationCounts;
         std::unique_ptr<juce::AudioFormatWriter> writer;
@@ -167,7 +182,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n]+shift,.8f),block/2);
             }
             if(scenario==2&&i%4==0){set("osc1Detune",float(i%32)/31.f);set("osc2Detune",1.f-float(i%32)/31.f);}
-            if(scenario==23&&i>0&&i%std::max(1,rate/(block*8))==0){
+            if(overlap&&i>0&&i%std::max(1,rate/(block*8))==0){
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]+shift),0);
                 shift=(shift+2)%6;
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n]+shift,.8f),block/2);
@@ -208,11 +223,14 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
                 }
             }
             const int eventCount=trace?midi.getNumEvents():0;
+            const double cpuBegin=nativeEdgeExperiment?callbackThreadCpuMs():-1.;
             const auto begin=std::chrono::steady_clock::now();{rtalloc::Scope allocationScope(allocationCounts);p->processBlock(audio,midi);}
             const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
+            const double cpuEnd=nativeEdgeExperiment?callbackThreadCpuMs():-1.;
+            const double cpuMs=cpuBegin>=0&&cpuEnd>=cpuBegin?cpuEnd-cpuBegin:-1.;
             times.push_back(ms);if(ms>deadline)++misses;
             counts=p->activeVoiceCountsForTesting();peakActive=std::max(peakActive,counts[0]);peakReleased=std::max(peakReleased,counts[1]);
-            if(trace)traces.push_back({i,eventCount,counts[0],counts[1],ms});
+            if(trace)traces.push_back({i,eventCount,counts[0],counts[1],ms,cpuMs});
             TailWindow* window=nullptr;
             if(scenario==20){
                 const double t=double(i*block)/rate;
@@ -235,8 +253,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             auto traceFile=out.getChildFile("callback-trace-"+juce::String(rate)+"-"+juce::String(block)+"-"+juce::String(voices)+"-"+juce::String(notes)+"-"+juce::String(scenario)+"-"+juce::String(wave)+"-"+juce::String(audioFile?1:0)+"-"+juce::String(int(detune*1000.f))+"-"+juce::String(int(traceOrdinal++))+".csv");
             std::ofstream log(traceFile.getFullPathName().toStdString());
             log<<std::setprecision(17);
-            log<<"index,midi_events,active,released,milliseconds,deadline_ms\n";
-            for(const auto& c:traces)log<<c.index<<','<<c.eventCount<<','<<c.active<<','<<c.released<<','<<c.milliseconds<<','<<deadline<<'\n';
+            log<<"index,midi_events,active,released,milliseconds,deadline_ms,thread_cpu_ms\n";
+            for(const auto& c:traces)log<<c.index<<','<<c.eventCount<<','<<c.active<<','<<c.released<<','<<c.milliseconds<<','<<deadline<<','<<c.threadCpuMs<<'\n';
             if(!log)throw std::runtime_error("callback trace write");
         }
         if(peak<1.e-6f)throw std::runtime_error("silent test");
@@ -384,6 +402,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             measure(96000,128,16,8,0,wave,.75f,false);
             measure(44100,64,16,8,13,wave,.75f,false);
         }
+        // High-register dense sustained/releasing chords, clean saw and raw pulse.
+        if(nativeEdgeExperiment){measure(48000,128,16,8,37,0,.75f,true);measure(48000,128,16,8,38,1,.75f,true);}
         // Stress nonlinear modes, which may need full-rate quality.
         for(int scenario:{3,4,21,22,28})measure(48000,128,16,8,scenario,0,.75f,true);
         for(int scenario:{0,2})measure(48000,128,1,1,scenario,-1,0.f,true);

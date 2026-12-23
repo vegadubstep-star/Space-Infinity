@@ -1,0 +1,163 @@
+"""Same-binary native oscillator quality comparison. Diagnostic only."""
+import csv, json, math, os, pathlib, platform, subprocess, sys, wave
+import numpy as np
+
+root = pathlib.Path("native-vst3/build/SpaceInfinitySmoke_artefacts")
+names = {"Space Infinity Smoke", "SpaceInfinitySmoke", "Space Infinity Smoke.exe", "SpaceInfinitySmoke.exe"}
+executables = [p.resolve() for p in root.rglob("*") if p.is_file() and p.name in names]
+assert len(executables) == 1, executables
+out = pathlib.Path("release/native-edge-quality").resolve()
+out.mkdir(parents=True, exist_ok=True)
+order = ["4x", "1x", "1x-hq", "1x-hq", "1x", "4x"]  # mirrored order
+cases = {}
+first = {}
+for index, factor in enumerate(order):
+    folder = out / f"pass{index}-{factor}"
+    folder.mkdir(exist_ok=True)
+    env = os.environ.copy()
+    env["INFINITY_EDGE_EXPERIMENT"] = "1"
+    if factor == "1x-hq": env["INFINITY_EDGE_HQ"] = "1"
+    else: env.pop("INFINITY_EDGE_HQ",None)
+    if factor in first:
+        env["INFINITY_RATE_NO_AUDIO"] = "1"
+    else:
+        env.pop("INFINITY_RATE_NO_AUDIO", None)
+        first[factor] = folder
+    subprocess.run([str(executables[0]), "--rate-architecture-0928", str(folder), "4" if factor=="4x" else "1"], check=True, env=env)
+    with (folder / "callbacks.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 21, (factor, len(rows))
+    for row in rows:
+        key = tuple(row[k] for k in ("rate", "block", "voices", "notes", "scenario", "wave", "detune"))
+        cases.setdefault(key, {}).setdefault(factor, []).append(row)
+
+def db(x):
+    return 10 * math.log10(max(float(x), 1e-30))
+
+summary = []
+for key, by_factor in sorted(cases.items()):
+    assert set(by_factor) == {"4x","1x","1x-hq"} and all(len(v) == 2 for v in by_factor.values()), key
+    values = {}
+    for factor, rows in by_factor.items():
+        values[factor] = {
+            "mean_ms": float(np.mean([float(r["mean_ms"]) for r in rows])),
+            "worst_repeat_p99_ms": max(float(r["p99_ms"]) for r in rows),
+            "worst_repeat_p999_ms": max(float(r["p999_ms"]) for r in rows),
+            "maximum_ms": max(float(r["max_ms"]) for r in rows),
+            "misses": sum(int(r["misses"]) for r in rows),
+            "callbacks": sum(int(r["callbacks"]) for r in rows),
+            "peak_active": [int(r["peak_active"]) for r in rows],
+            "peak_released": [int(r["peak_released"]) for r in rows],
+            "deadline_ms": float(rows[0]["deadline_ms"]),
+            "tracked_allocations": sum(int(r["new_calls"]) + int(r["delete_calls"]) for r in rows),
+        }
+        values[factor]["deadline_pass"] = values[factor]["misses"] == 0
+        values[factor]["headroom_pass"] = values[factor]["worst_repeat_p999_ms"] <= 0.5 * values[factor]["deadline_ms"]
+    for factor, value in values.items():
+        assert value["callbacks"]==values["4x"]["callbacks"], (key,factor)
+        assert value["tracked_allocations"]==0, (key,factor,"tracked allocations")
+    if key[4] in ("23","37","38"):
+        for factor,value in values.items():
+            assert value["peak_active"]==[24,24] and value["peak_released"]==[16,16], (key,factor,"polyphony")
+    summary.append(dict(zip(("rate","block","voices","notes","scenario","wave","detune"), key), factors=values))
+
+def pcm(path):
+    with wave.open(str(path), "rb") as f:
+        assert f.getsampwidth() == 3, path
+        channels = f.getnchannels()
+        rate = f.getframerate()
+        raw = np.frombuffer(f.readframes(f.getnframes()), dtype=np.uint8).reshape(-1,3).astype(np.int32)
+    data = raw[:,0] | (raw[:,1] << 8) | (raw[:,2] << 16)
+    data = ((data ^ 0x800000) - 0x800000).astype(np.float64).reshape(-1, channels) / 8388608
+    return rate, data
+
+def audio_metrics(path):
+    rate, x = pcm(path)
+    if path.parent.name == "tone":
+        x = x[-rate:]
+    assert x.shape[1] == 2 and len(x) > 0
+    l, r = x.T
+    mid, side = (l+r)/2, (l-r)/2
+    power = np.mean(x*x)
+    assert power > 1e-16, path
+    length = min(len(x), rate)
+    window = np.hanning(length)
+    z = np.fft.rfft(x[:length] * window[:,None], axis=0)
+    bins = np.fft.rfftfreq(length, 1/rate)
+    spec = np.sum(abs(z)**2, axis=1)
+    total = max(float(spec.sum()), 1e-30)
+    bands = {}
+    for lo, hi in [(20,120),(120,500),(500,2000),(2000,8000),(8000,16000),(16000,24000)]:
+        bands[f"{lo}-{hi}"] = db(spec[(bins>=lo)&(bins<hi)].sum()/total)
+    result = {"rms_dbfs": db(power), "peak_dbfs": db(np.max(x*x)),
+            "mono_energy_relative_db": db(np.mean(mid*mid)/power),
+            "side_energy_relative_db": db(np.mean(side*side)/power),
+            "stereo_corr": float(np.dot(l,r)/max(np.linalg.norm(l)*np.linalg.norm(r),1e-30)),
+            "centroid_hz": float(np.dot(bins,spec)/total), "relative_band_db": bands,
+            "max_sample_step": float(np.max(abs(np.diff(x,axis=0))))}
+    # Coherent one-second deterministic dry fixtures: evaluate the energy
+    # below the fundamental and outside its harmonic neighborhoods. In the
+    # character mode, modulation/drift can also contribute, so this is a
+    # nonharmonic-energy proxy, not a universal alias measurement.
+    if path.parent.name == "tone":
+        _, expected_rate, note, shape, mode = path.stem.split("-")
+        assert rate == int(expected_rate)
+        freq = 440*2**((int(note)-69)/12)
+        harmonic_distance = np.abs(bins - np.round(bins/freq)*freq)
+        residual = (bins>20)&(harmonic_distance>3)
+        result["nonharmonic_relative_db"] = db(spec[residual].sum()/total)
+        result["subfundamental_relative_db"] = db(spec[(bins>=20)&(bins<.8*freq)].sum()/total)
+    return result
+
+audio = []
+files = sorted(p.relative_to(first["4x"]) for p in first["4x"].rglob("*.wav"))
+assert len(files)==125, (len(files),"missing reference WAVs")
+for factor in ("1x","1x-hq"):
+    assert sorted(p.relative_to(first[factor]) for p in first[factor].rglob("*.wav")) == files
+for file in files:
+    ref = audio_metrics(first["4x"]/file)
+    alternatives = {}
+    for factor in ("1x","1x-hq"):
+        cur = audio_metrics(first[factor]/file)
+        deltas = {k:cur[k]-ref[k] for k in ("rms_dbfs","peak_dbfs","mono_energy_relative_db","stereo_corr","centroid_hz","max_sample_step")}
+        deltas["relative_band_db"] = {k:cur["relative_band_db"][k]-v for k,v in ref["relative_band_db"].items()}
+        # Flag changes, not perceptual acceptance. High-rate reference is
+        # not ground truth for every waveform; listening is still necessary.
+        flags = []
+        if abs(deltas["rms_dbfs"])>1: flags.append("level")
+        if abs(deltas["mono_energy_relative_db"])>1: flags.append("mono")
+        if abs(deltas["stereo_corr"])>.08: flags.append("stereo")
+        if abs(deltas["relative_band_db"]["120-500"])>1: flags.append("body")
+        if abs(deltas["relative_band_db"]["2000-8000"])>1: flags.append("presence")
+        alternatives[factor] = {"metrics":cur,"delta_from_4x":deltas,"review_flags":flags}
+    audio.append({"file":str(file),"reference_4x":ref,"alternatives":alternatives})
+
+# Outlier attribution: on Mac compare wall time with the current audio
+# thread's CPU time. Do not excuse wall-time deadline misses as harmless.
+outliers = []
+for index, factor in enumerate(order):
+    folder = out / f"pass{index}-{factor}"
+    for path in sorted(folder.glob("callback-trace-*.csv")):
+        with path.open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                wall = float(row["milliseconds"])
+                deadline = float(row["deadline_ms"])
+                cpu = float(row["thread_cpu_ms"])
+                if wall > deadline:
+                    outliers.append({"factor":factor,"repeat":index,"case":path.name,"index":int(row["index"]),
+                                     "wall_ms":wall,"thread_cpu_ms":cpu,"deadline_ms":deadline,
+                                     "midi_events":int(row["midi_events"]),"active":int(row["active"]),
+                                     "released":int(row["released"]),
+                                     "cpu_below_deadline":None if cpu<0 else cpu<deadline})
+report = {"diagnostic_only":True,"outliers":outliers,"machine":platform.platform(),"processor":platform.processor(),
+          "order":order,"cases":summary,"audio":audio,
+          "limitations":["Hosted CPU timing is not a studio baseline.",
+                         "Relative spectral band metrics are not aliasing measurements or human listening.",
+                         "1x-hq changes only the plain saw/pulse oscillator, not the final selective nonlinear DSP architecture.",
+                         "No rate mode is approved for release by this script."]}
+(out/"rate-report.json").write_text(json.dumps(report,indent=2), encoding="utf-8")
+for factor in ("4x","1x","1x-hq"):
+    print(f"{factor}: deadline-passing cases {sum(row['factors'][factor]['deadline_pass'] for row in summary)}/{len(summary)}; "
+          f"headroom cases {sum(row['factors'][factor]['headroom_pass'] for row in summary)}/{len(summary)}; "
+          f"misses {sum(row['factors'][factor]['misses'] for row in summary)}")
+print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq")})

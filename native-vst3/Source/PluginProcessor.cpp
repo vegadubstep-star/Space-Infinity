@@ -37,6 +37,7 @@
 #include "UnisonSawSse2.h"
 #include "WarmEnsembleProbe.h"
 #include "BuiltinFrameRead.h"
+#include "NativeEdgeQuality.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
 #include "StableNeutralRange.h"
@@ -561,6 +562,11 @@ float SpaceInfinityProcessor::oscillatorSample(double phase,int wave){
 }
 SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory,bool installIncludedBanks):juce::AudioProcessor(BusesProperties().withInput("Sidechain",juce::AudioChannelSet::stereo(),false).withOutput("Output",juce::AudioChannelSet::stereo(),true)),state(*this,&parameterUndo,"PARAMETERS",makeLayout()){
     useAvx2Saw=infinity::sawAvx2Available();
+#if defined(INFINITY_QA_NATIVE_EDGE_DEFAULT)
+    // Only the dedicated QA configuration enables this candidate by default.
+    // The same-binary rate harness still explicitly selects 4x/1x/reference.
+    diagnosticRenderRate=1;diagnosticNativeEdges=true;
+#endif
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -787,6 +793,8 @@ juce::Result SpaceInfinityProcessor::importSample(const juce::File& file,bool cl
 }
 void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     renderOversampling=diagnosticRenderRate;
+    // Eager immutable step table: never initialize it in an audio callback.
+    if(renderOversampling==1&&diagnosticNativeEdges)infinity::nativeedge::prepare();
     if(renderOversampling==2){if(!economyOversampling)economyOversampling=std::make_unique<juce::dsp::Oversampling<float>>(2,1,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true);}
     else economyOversampling.reset();
     saturationLevelMatch.prepare(renderOversampling*sampleRate);repeatShaper.prepare(renderOversampling*sampleRate);
@@ -1362,6 +1370,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const double filterVowel=param("filterVowel"),filterMorph=param("filterMorph");
     float visualCutoff=cutoff,visualResonance=res;
     const bool cleanVco=param("cleanVCO")>.5f;
+    const bool nativeEdgeQuality=renderOversampling==1&&diagnosticNativeEdges;
     lowWeight.setTarget(param("lowWeight"),originalSample);
     const bool digital=param("engineMode")>.5f;
     signatureAmount.setTargetValue(digital||originalSample?0:param("signatureVoicing"));
@@ -2027,7 +2036,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 auto& phase=phaseBank.main();auto extras=phaseBank.extras();
                 const auto rememberWarp=[&]{v.priorWarpMod[size_t(oscillator)]=modulator;v.priorWarpAmount[size_t(oscillator)]=amount;v.priorWarpSpread[size_t(oscillator)]=manualUnison?warpSpread[size_t(oscillator)]:0;v.priorWarpMode[size_t(oscillator)]=warp;};
                 const auto oscIndex=size_t(oscillator);
-                const bool sparseEligible=sparseEligibleBlock[oscIndex]&&
+                // Native-rate quality probe only for plain, unscanned waves.
+                // FM/mirror/PWM paths retain their established renderer until
+                // separate antialiasing and modulation tests have passed.
+                const bool plainEdgeCandidate=nativeEdgeQuality&&warp1==0&&warp2==0&&warp==0&&scan==0&&
+                    (shape==0||shape==1)&&(!manualUnison||wtSpread[oscIndex]==0);
+                float nativeEdgeMix=0.f;
+                if(plainEdgeCandidate){
+                    if(!cleanVco||count==1||std::abs(rate)>=.014)nativeEdgeMix=1.f;
+                    else if(std::abs(rate)>.007){const float x=juce::jlimit(0.f,1.f,float((std::abs(rate)-.007)/.007));nativeEdgeMix=x*x*(3.f-2.f*x);}
+                }
+                const bool sparseEligible=nativeEdgeMix==0.f&&sparseEligibleBlock[oscIndex]&&
                     count==16&&warp==0&&scan==0&&(!manualUnison||wtSpread[oscIndex]==0)&&
                     (shape==0||(shape==1&&detail[5]==0.f))&&width>0.f&&gain>0.f&&
                     voiceDetune==smoothedDetune&&rate>0.&&rate<(shape==0?.006:.004)&&
@@ -2078,7 +2097,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     return offsetBound<.99&&rate*(1.+offsetBound)<511.*unisonRateRamps[oscIndex].topMipRateLimit();
                 };
 #endif
-                if(sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
+                if(nativeEdgeMix==0.f&&sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
                     // The ramp's conservative maximum ratio bounds every tap.
@@ -2167,7 +2186,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // The common unwarped pulse stack uses the same ordered mix
                 // and BLEP correction as the scalar path, two taps per SSE2
                 // operation. Pulse drift, scan and PWM keep the full path.
-                if(sharedUnison&&count>1&&shape==1&&warp==0&&scan==0&&detail[5]==0.f
+                if(nativeEdgeMix==0.f&&sharedUnison&&count>1&&shape==1&&warp==0&&scan==0&&detail[5]==0.f
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;
                     const bool positiveBound=detuneOffset==0.&&rate>0.&&
@@ -2463,6 +2482,15 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     // waveform from the corrected carrier and reintroduces aliases.
                     const auto stereoTap=[&](double tapPhase,float tapAmount,float tapFrame){
                         if(cleanVco&&std::abs(increment)>=.5)return 0.0f;
+                        if(nativeEdgeMix>0.f&&tapFrame==0.f){
+                            const auto wrapped=infinity::nativeedge::wrap(tapPhase);
+                            const double duty=.48+detail[5]*drift[1]*pulseDriftScale;
+                            const auto enhanced=shape==0?infinity::nativeedge::saw(wrapped,increment):infinity::nativeedge::pulse(wrapped,increment,duty);
+                            if(nativeEdgeMix>=1.f)return enhanced;
+                            const float correction=shape==0?-analoguePolyBlep(wrapped,increment):analoguePolyBlep(wrapped,increment)-analoguePolyBlep(wrapped-duty,increment);
+                            const float original=(shape==0?float(2*wrapped-1):(wrapped<duty?1.f:-1.f))+(cleanVco?1.f:character)*correction;
+                            return original+nativeEdgeMix*(enhanced-original);
+                        }
                         double qualityRate=std::abs(increment);
                         if(cleanVco&&warp!=0){
                             if((warp==1||warp==4)&&v.priorWarpMode[size_t(oscillator)]==warp){const float priorAmount=juce::jlimit(0.f,1.f,v.priorWarpAmount[size_t(oscillator)]+float(spread)*v.priorWarpSpread[size_t(oscillator)]);qualityRate=std::abs(increment+1.5*(double(tapAmount)*modulator-double(priorAmount)*v.priorWarpMod[size_t(oscillator)]));}

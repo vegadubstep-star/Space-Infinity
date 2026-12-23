@@ -62,6 +62,8 @@ public:
         diagnosticRenderRate=multiplier==1?1:multiplier==2?2:processingOversampling;
     }
     int rateArchitectureForTesting() const noexcept {return renderOversampling;}
+    // Test-only, set before prepare; not a host or preset parameter.
+    void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
@@ -278,6 +280,7 @@ private:
     infinity::TruePeakSafety outputSafetyLimiter;
     juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
+    bool diagnosticNativeEdges=false;
     int diagnosticRenderRate=processingOversampling;
     int renderOversampling=processingOversampling;
     juce::dsp::Oversampling<float>& activeOversampler() noexcept {return economyOversampling?*economyOversampling:oversampling;}
