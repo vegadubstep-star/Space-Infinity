@@ -2143,9 +2143,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         const int mode=shape==0?(rate<.5*maxExtentRate?0:rate<maxExtentRate?3:-1):
                             (disjointPulse?2:(duty>0.&&duty<1.&&rate<maxExtentRate*(std::min)(duty,1.-duty)?1:-1));
                         if(mode>=0){
-                            infinity::nativeedge::renderPreparedStack16Avx2(edgeTable,phaseBank.data(),rates.data(),
-                                edgeInverseRates[oscIndex].data(),geometry.weights.data(),geometry.stereoSpread.data(),
-                                rate,duty,stackLevel,width,mode,raw,rawSide);
+                            // Only a sufficiently occupied native edge takes the
+                            // exact adjacent-load kernel. Sparse low pitches and
+                            // all unproven periodic overlaps keep the prior path.
+                            if(diagnosticAdjacentNativeEdge&&rate*edgeTable.radius>=.08)
+                                infinity::nativeedge::renderAdjacentPreparedStack16Avx2(edgeTable,phaseBank.data(),rates.data(),
+                                    edgeInverseRates[oscIndex].data(),geometry.weights.data(),geometry.stereoSpread.data(),
+                                    rate,duty,stackLevel,width,mode,raw,rawSide);
+                            else
+                                infinity::nativeedge::renderPreparedStack16Avx2(edgeTable,phaseBank.data(),rates.data(),
+                                    edgeInverseRates[oscIndex].data(),geometry.weights.data(),geometry.stereoSpread.data(),
+                                    rate,duty,stackLevel,width,mode,raw,rawSide);
                             rememberWarp();return;
                         }
                     }

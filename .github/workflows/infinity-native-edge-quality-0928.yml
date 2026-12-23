@@ -74,6 +74,7 @@ jobs:
           "$exe" > release/native-edge-quality/positive-stack-paired.csv
           "$exe" --disjoint > release/native-edge-quality/disjoint-pulse-paired.csv
           "$exe" --prepared > release/native-edge-quality/prepared-avx2-paired.csv
+          "$exe" --adjacent > release/native-edge-quality/adjacent-avx2-paired.csv
 
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'

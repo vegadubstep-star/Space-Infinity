@@ -19,8 +19,11 @@ for index, factor in enumerate(order):
     env["INFINITY_EDGE_EXPERIMENT"] = "1"
     if factor in ("1x-hq-prev","1x-hq"): env["INFINITY_EDGE_HQ"] = "1"
     else: env.pop("INFINITY_EDGE_HQ",None)
-    if factor=="1x-hq-prev": env["INFINITY_EDGE_PREVIOUS"]="1"
-    else: env.pop("INFINITY_EDGE_PREVIOUS",None)
+    # Compare against the already verified prepared AVX2 candidate,
+    # not the older division-heavy stack. Prepared stays enabled in both.
+    env.pop("INFINITY_EDGE_PREVIOUS",None)
+    if factor=="1x-hq-prev": env["INFINITY_EDGE_LOOKUP_PREVIOUS"]="1"
+    else: env.pop("INFINITY_EDGE_LOOKUP_PREVIOUS",None)
     if factor in first:
         env["INFINITY_RATE_NO_AUDIO"] = "1"
     else:

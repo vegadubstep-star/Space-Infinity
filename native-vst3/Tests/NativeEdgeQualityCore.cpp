@@ -100,7 +100,8 @@ int main(int argc,char** argv){
             const bool positive=argc>=6&&std::string(argv[5])=="positive";
             const bool disjoint=argc>=6&&(std::string(argv[5])=="disjoint"||std::string(argv[5])=="disjoint-vector");
             const bool disjointVector=argc>=6&&std::string(argv[5])=="disjoint-vector";
-            const bool prepared=argc>=6&&std::string(argv[5])=="prepared";
+            const bool adjacent=argc>=6&&std::string(argv[5])=="adjacent";
+            const bool prepared=argc>=6&&(std::string(argv[5])=="prepared"||adjacent);
             const bool clean=argc==7;
             const auto& t=infinity::nativeedge::table(clean);
             const bool vectorAvailable=infinity::sawAvx2Available();
@@ -114,7 +115,9 @@ int main(int argc,char** argv){
                     if(vectorAvailable){
                         const double extent=d*t.radius;
                         const int mode=shape==0?(extent<.5?0:extent<1.?3:-1):(extent<.24?2:extent<.48?1:-1);
-                        if(mode>=0)
+                        if(mode>=0&&adjacent)
+                            infinity::nativeedge::renderAdjacentPreparedStack16Avx2(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,mode,a,side);
+                        else if(mode>=0)
                             infinity::nativeedge::renderPreparedStack16Avx2(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,mode,a,side);
                         else
                             infinity::nativeedge::renderStackAvx2(t,phases.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,shape==1,a,side);
@@ -289,21 +292,23 @@ int main(int argc,char** argv){
                 const double pitch=bound/(t.radius*maxRate)*(trial%4==0?.999999999:.001+.998*uniform(random));
                 const float width=trial%7==0?0.f:.9f;
                 const bool pulse=mode==1||mode==2;
-                auto x=phase,y=phase;
-                float m=0,s=0,rm=0,rs=0;
+                auto x=phase,y=phase,z=phase;
+                float m=0,s=0,rm=0,rs=0,zmid=0,zside=0;
+                infinity::nativeedge::renderAdjacentPreparedStack16Avx2(t,z.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,mode,zmid,zside);
                 infinity::nativeedge::renderPreparedStack16Avx2(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,mode,m,s);
                 infinity::nativeedge::renderStackAvx2(t,y.data(),rates.data(),weights.data(),pan.data(),pitch,duty,.12f,width,pulse,rm,rs);
                 preparedMid=(std::max)(preparedMid,std::abs(m-rm));preparedSide=(std::max)(preparedSide,std::abs(s-rs));
                 require(x==y&&std::abs(m-rm)<1.e-6f&&std::abs(s-rs)<1.e-6f,"prepared AVX2 phase/mix parity");
+                require(x==z&&m==zmid&&s==zside,"adjacent AVX2 exact phase/mix parity");
             }
             // Moving pitch/ratio/duty and stereo, with actual persistent
             // phases across all dispatch boundaries and fallback. Preserve
             // phase even when a tap gain is zero.
             for(bool clean:{false,true})for(bool pulse:{false,true}){
                 const auto& t=infinity::nativeedge::table(clean);
-                std::array<double,16> x{},y{},rates{},inverse{};
+                std::array<double,16> x{},y{},z{},rates{},inverse{};
                 std::array<float,16> weights{},pan{};
-                for(int i=0;i<16;++i){x[i]=y[i]=uniform(random);pan[i]=float(2*uniform(random)-1);}
+                for(int i=0;i<16;++i){x[i]=y[i]=z[i]=uniform(random);pan[i]=float(2*uniform(random)-1);}
                 for(int n=0;n<10000;++n){
                     const double pitch=.0005+.065*(.5+.5*std::sin(.007*n));
                     const double duty=.05+.9*(.5+.5*std::sin(.0023*n));
@@ -321,12 +326,20 @@ int main(int argc,char** argv){
                         infinity::nativeedge::renderPreparedStack16Avx2(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,mode,m,s);
                     else
                         infinity::nativeedge::renderStackAvx2(t,x.data(),rates.data(),weights.data(),pan.data(),pitch,duty,.12f,width,pulse,m,s);
+                    float zm=0,zs=0;
+                    if(mode>=0&&pitch*t.radius>=.08)
+                        infinity::nativeedge::renderAdjacentPreparedStack16Avx2(t,z.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,mode,zm,zs);
+                    else if(mode>=0)
+                        infinity::nativeedge::renderPreparedStack16Avx2(t,z.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,mode,zm,zs);
+                    else
+                        infinity::nativeedge::renderStackAvx2(t,z.data(),rates.data(),weights.data(),pan.data(),pitch,duty,.12f,width,pulse,zm,zs);
+                    require(x==z&&m==zm&&s==zs,"moving adjacent AVX2 exact phase/mix parity");
                     infinity::nativeedge::renderStackAvx2(t,y.data(),rates.data(),weights.data(),pan.data(),pitch,duty,.12f,width,pulse,rm,rs);
                     preparedMid=(std::max)(preparedMid,std::abs(m-rm));preparedSide=(std::max)(preparedSide,std::abs(s-rs));
                     require(x==y&&std::abs(m-rm)<1.e-6f&&std::abs(s-rs)<1.e-6f,"moving prepared AVX2 phase/mix parity");
                 }
             }
-            std::cout<<"Prepared AVX2 120000 randomized stacks + 40000 moving frames max mix error "<<preparedMid<<" / "<<preparedSide<<'\n';
+            std::cout<<"Prepared and adjacent AVX2 120000 randomized stacks + 40000 moving frames; adjacent exact; prepared max mix error "<<preparedMid<<" / "<<preparedSide<<'\n';
         }
 #endif
 

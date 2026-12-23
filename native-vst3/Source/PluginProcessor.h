@@ -65,6 +65,7 @@ public:
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
+    void useAdjacentNativeEdgeForTesting(bool enabled) noexcept {diagnosticAdjacentNativeEdge=enabled;}
     bool nativeEdgeQualityRequestedForTesting() const noexcept {return diagnosticRenderRate==1&&diagnosticNativeEdges;}
     // QA: compare placement of the same onset ramp before prepareToPlay.
     void useCircuitOnsetForTesting(bool enabled) noexcept {diagnosticCircuitOnset=enabled;}
@@ -286,6 +287,7 @@ private:
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
     bool diagnosticNativeEdges=false;
     bool diagnosticPreparedNativeEdge=true;
+    bool diagnosticAdjacentNativeEdge=true;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;
     int renderOversampling=processingOversampling;
