@@ -2041,11 +2041,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // separate antialiasing and modulation tests have passed.
                 const bool plainEdgeCandidate=nativeEdgeQuality&&warp1==0&&warp2==0&&warp==0&&scan==0&&
                     (shape==0||shape==1)&&(!manualUnison||wtSpread[oscIndex]==0);
-                float nativeEdgeMix=0.f;
-                if(plainEdgeCandidate){
-                    if(!cleanVco||count==1||std::abs(rate)>=.014)nativeEdgeMix=1.f;
-                    else if(std::abs(rate)>.007){const float x=juce::jlimit(0.f,1.f,float((std::abs(rate)-.007)/.007));nativeEdgeMix=x*x*(3.f-2.f*x);}
-                }
+                // Diagnostic full-quality plain oscillator only. The old
+                // pitch-dependent blend into native PolyBLEP was never
+                // established as equivalent to 4x. Test the proper edge at
+                // every pitch/tap; no hidden quality change on production 4x.
+                const float nativeEdgeMix=plainEdgeCandidate?1.f:0.f;
                 const bool sparseEligible=nativeEdgeMix==0.f&&sparseEligibleBlock[oscIndex]&&
                     count==16&&warp==0&&scan==0&&(!manualUnison||wtSpread[oscIndex]==0)&&
                     (shape==0||(shape==1&&detail[5]==0.f))&&width>0.f&&gain>0.f&&
@@ -2102,7 +2102,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // original accumulation order remain. Legacy single-note
                 // phase-offset stereo and transition mixes stay generic.
                 if(nativeEdgeMix==1.f&&sharedUnison&&count>1){
-                    const auto& edgeTable=infinity::nativeedge::table();
+                    const auto& edgeTable=infinity::nativeedge::table(cleanVco);
                     const double duty=.48+detail[5]*drift[1]*pulseDriftScale;
 #if defined(__x86_64__) || defined(_M_X64)
                     if(useAvx2Saw&&geometry.total==16&&rate>0&&detuneOffset==0.){
@@ -2505,7 +2505,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         if(nativeEdgeMix>0.f&&tapFrame==0.f){
                             const auto wrapped=infinity::nativeedge::wrap(tapPhase);
                             const double duty=.48+detail[5]*drift[1]*pulseDriftScale;
-                            const auto enhanced=shape==0?infinity::nativeedge::saw(wrapped,increment):infinity::nativeedge::pulse(wrapped,increment,duty);
+                            const auto& edgeTable=infinity::nativeedge::table(cleanVco);
+                            const auto enhanced=shape==0?infinity::nativeedge::sawWith(edgeTable,wrapped,increment):infinity::nativeedge::pulseWith(edgeTable,wrapped,increment,duty);
                             if(nativeEdgeMix>=1.f)return enhanced;
                             const float correction=shape==0?-analoguePolyBlep(wrapped,increment):analoguePolyBlep(wrapped,increment)-analoguePolyBlep(wrapped-duty,increment);
                             const float original=(shape==0?float(2*wrapped-1):(wrapped<duty?1.f:-1.f))+(cleanVco?1.f:character)*correction;

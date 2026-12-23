@@ -24,7 +24,7 @@ void require(bool pass,const char* what){if(!pass)throw std::runtime_error(what)
 int main(int argc,char** argv){
     try{
         infinity::nativeedge::prepare();
-        if(argc==5||argc==6){
+        if(argc>=5&&argc<=7){
 #ifdef _WIN32
             _setmode(_fileno(stdout),_O_BINARY);
 #endif
@@ -35,15 +35,16 @@ int main(int argc,char** argv){
             std::array<double,16> phases{},rates{},spreads{};
             phases.fill(offset);rates.fill(1.);
             std::array<float,16> weights{},pan{};weights[0]=1.f;
-            const auto& t=infinity::nativeedge::table();
-            const bool stack=argc==6;
+            const bool stack=argc>=6&&std::string(argv[5])=="stack";
+            const bool clean=argc==7;
+            const auto& t=infinity::nativeedge::table(clean);
             const bool vectorAvailable=infinity::sawAvx2Available();
             for(int i=0;i<sr;++i){
                 phase=infinity::nativeedge::wrap(phase+d);
                 const float raw=shape==0?float(2*phase-1):(phase<.48?1.f:-1.f);
                 const float p=shape==0?raw-blep(phase,d):raw+blep(phase,d)-blep(phase-.48,d);
                 float a=0,side=0;
-                if(!stack)a=shape==0?infinity::nativeedge::saw(phase,d):infinity::nativeedge::pulse(phase,d);
+                if(!stack)a=shape==0?infinity::nativeedge::sawWith(t,phase,d):infinity::nativeedge::pulseWith(t,phase,d);
                 else{
 #if defined(__x86_64__) || defined(_M_X64)
                     if(vectorAvailable)infinity::nativeedge::renderStackAvx2(t,phases.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,shape==1,a,side);
@@ -63,7 +64,8 @@ int main(int argc,char** argv){
         std::mt19937_64 random(928);
         std::uniform_real_distribution<double> uniform(0,1);
         float maxMid=0,maxSide=0;
-        for(int trial=0;trial<30000;++trial){
+        for(bool clean:{false,true})for(int trial=0;trial<30000;++trial){
+            const auto& t=infinity::nativeedge::table(clean);
             std::array<double,16> phase{},rates{},spread{};
             std::array<float,16> weights{},pan{};
             const auto pitch=.000001+.399*uniform(random);
@@ -74,11 +76,10 @@ int main(int argc,char** argv){
                 auto x=phase,y=phase;float mid=0,side=0,refMid=0,refSide=0;
                 for(int i=0;i<16;++i){
                     const double step=pitch*rates[i];y[i]=infinity::nativeedge::wrap(y[i]+step);
-                    const float v=std::abs(step)>=.5?0.f:pulse?(y[i]<duty?1.f:-1.f)+infinity::nativeedge::correction(y[i],step)-infinity::nativeedge::correction(infinity::nativeedge::wrap(y[i]-duty),step)
-                       :float(2*y[i]-1)-infinity::nativeedge::correction(y[i],step);
+                    const float v=std::abs(step)>=.5?0.f:pulse?(y[i]<duty?1.f:-1.f)+infinity::nativeedge::correction(y[i],step,t)-infinity::nativeedge::correction(infinity::nativeedge::wrap(y[i]-duty),step,t)
+                       :float(2*y[i]-1)-infinity::nativeedge::correction(y[i],step,t);
                     const float gain=.12f*weights[i];refMid+=v*gain;refSide+=v*gain*.9f*pan[i];
                 }
-                const auto& t=infinity::nativeedge::table();
                 if(pulse)infinity::nativeedge::renderStack<true>(t,x.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0,duty,.12f,.9f,mid,side);
                 else infinity::nativeedge::renderStack<false>(t,x.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0,duty,.12f,.9f,mid,side);
                 require(x==y&&std::abs(mid-refMid)<1.e-6f&&std::abs(side-refSide)<1.e-6f,"portable stack parity");
@@ -95,18 +96,19 @@ int main(int argc,char** argv){
         }
         std::cout<<"Native edge stack maximum SIMD mix error "<<maxMid<<" / "<<maxSide<<'\n';
 
-        for(double increment:{.0001,.001,.01,.05,.125,.25,.499}){
+        for(bool clean:{false,true})for(double increment:{.0001,.001,.01,.05,.125,.25,.499}){
+            const auto& t=infinity::nativeedge::table(clean);
             for(int i=0;i<10000;++i){
                 const double phase=double(i)/10000;
-                const auto a=infinity::nativeedge::saw(phase,increment),b=infinity::nativeedge::pulse(phase,increment);
+                const auto a=infinity::nativeedge::sawWith(t,phase,increment),b=infinity::nativeedge::pulseWith(t,phase,increment);
                 require(std::isfinite(a)&&std::isfinite(b)&&std::abs(a)<3&&std::abs(b)<3,"finite bounded");
             }
             constexpr double eps=1.e-10;
-            require(std::abs(infinity::nativeedge::saw(0,increment)-infinity::nativeedge::saw(1-eps,increment))<1.e-4,"saw wrap");
-            require(std::abs(infinity::nativeedge::pulse(0,increment)-infinity::nativeedge::pulse(1-eps,increment))<1.e-4,"pulse wrap");
-            require(std::abs(infinity::nativeedge::pulse(.48,increment)-infinity::nativeedge::pulse(.48-eps,increment))<1.e-4,"pulse duty");
+            require(std::abs(infinity::nativeedge::sawWith(t,0,increment)-infinity::nativeedge::sawWith(t,1-eps,increment))<1.e-4,"saw wrap");
+            require(std::abs(infinity::nativeedge::pulseWith(t,0,increment)-infinity::nativeedge::pulseWith(t,1-eps,increment))<1.e-4,"pulse wrap");
+            require(std::abs(infinity::nativeedge::pulseWith(t,.48,increment)-infinity::nativeedge::pulseWith(t,.48-eps,increment))<1.e-4,"pulse duty");
         }
-        require(infinity::nativeedge::saw(.15,.5)==0&&infinity::nativeedge::pulse(.15,.5)==0,"Nyquist rejection");
+        for(bool clean:{false,true})require(infinity::nativeedge::sawWith(infinity::nativeedge::table(clean),.15,.5)==0&&infinity::nativeedge::pulseWith(infinity::nativeedge::table(clean),.15,.5)==0,"Nyquist rejection");
         std::cout<<"NativeEdgeQualityCore passed\n";
         return 0;
     }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

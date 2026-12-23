@@ -16,6 +16,11 @@
 #include <atomic>
 #if defined(__APPLE__)
 #include <time.h>
+#elif defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
 #endif
 namespace realtime0928 {
 // CPU time on the benchmark thread (Mac only). Wall-clock misses remain the
@@ -25,6 +30,15 @@ inline double callbackThreadCpuMs() noexcept {
     struct timespec t{};if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t)==0)return 1000.*double(t.tv_sec)+double(t.tv_nsec)*1.e-6;
 #endif
     return -1.;
+}
+// Windows reports scheduled-thread cycles (not elapsed milliseconds). Keep
+// these raw, as varying clock frequencies make a conversion unreliable.
+inline int64_t callbackThreadCycles() noexcept {
+#if defined(_WIN32)
+    ULONG64 cycles=0;
+    if(QueryThreadCycleTime(GetCurrentThread(),&cycles))return static_cast<int64_t>(cycles);
+#endif
+    return -1;
 }
 inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=false){
  try {
@@ -166,7 +180,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         int misses=0,shift=0,peakActive=0,peakReleased=0;std::array<int,2> counts{};const double deadline=1000.*block/rate;
         // Diagnostic-only callback traces. Allocation/reserve and file writes
         // happen outside the timed processBlock; do not instrument production.
-        struct CallbackTrace {int index,eventCount,active,released;double milliseconds,threadCpuMs;};
+        struct CallbackTrace {int index,eventCount,active,released;double milliseconds,threadCpuMs;int64_t threadCycles;};
         const bool trace=nativeEdgeExperiment||((scenario==1||scenario==13||scenario==20)&&voices==16&&notes==8)
             ||overlap||(((scenario>=29&&scenario<=32)||scenario==35||scenario==36));
         std::vector<CallbackTrace> traces;if(trace)traces.reserve(size_t(blocks));
@@ -224,13 +238,16 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             }
             const int eventCount=trace?midi.getNumEvents():0;
             const double cpuBegin=nativeEdgeExperiment?callbackThreadCpuMs():-1.;
+            const auto cycleBegin=nativeEdgeExperiment?callbackThreadCycles():-1;
             const auto begin=std::chrono::steady_clock::now();{rtalloc::Scope allocationScope(allocationCounts);p->processBlock(audio,midi);}
             const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
+            const auto cycleEnd=nativeEdgeExperiment?callbackThreadCycles():-1;
+            const auto cycles=cycleBegin>=0&&cycleEnd>=cycleBegin?cycleEnd-cycleBegin:-1;
             const double cpuEnd=nativeEdgeExperiment?callbackThreadCpuMs():-1.;
             const double cpuMs=cpuBegin>=0&&cpuEnd>=cpuBegin?cpuEnd-cpuBegin:-1.;
             times.push_back(ms);if(ms>deadline)++misses;
             counts=p->activeVoiceCountsForTesting();peakActive=std::max(peakActive,counts[0]);peakReleased=std::max(peakReleased,counts[1]);
-            if(trace)traces.push_back({i,eventCount,counts[0],counts[1],ms,cpuMs});
+            if(trace)traces.push_back({i,eventCount,counts[0],counts[1],ms,cpuMs,cycles});
             TailWindow* window=nullptr;
             if(scenario==20){
                 const double t=double(i*block)/rate;
@@ -253,8 +270,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             auto traceFile=out.getChildFile("callback-trace-"+juce::String(rate)+"-"+juce::String(block)+"-"+juce::String(voices)+"-"+juce::String(notes)+"-"+juce::String(scenario)+"-"+juce::String(wave)+"-"+juce::String(audioFile?1:0)+"-"+juce::String(int(detune*1000.f))+"-"+juce::String(int(traceOrdinal++))+".csv");
             std::ofstream log(traceFile.getFullPathName().toStdString());
             log<<std::setprecision(17);
-            log<<"index,midi_events,active,released,milliseconds,deadline_ms,thread_cpu_ms\n";
-            for(const auto& c:traces)log<<c.index<<','<<c.eventCount<<','<<c.active<<','<<c.released<<','<<c.milliseconds<<','<<deadline<<','<<c.threadCpuMs<<'\n';
+            log<<"index,midi_events,active,released,milliseconds,deadline_ms,thread_cpu_ms,thread_cycles\n";
+            for(const auto& c:traces)log<<c.index<<','<<c.eventCount<<','<<c.active<<','<<c.released<<','<<c.milliseconds<<','<<deadline<<','<<c.threadCpuMs<<','<<c.threadCycles<<'\n';
             if(!log)throw std::runtime_error("callback trace write");
         }
         if(peak<1.e-6f)throw std::runtime_error("silent test");

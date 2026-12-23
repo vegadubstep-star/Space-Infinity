@@ -8,6 +8,8 @@ output.parent.mkdir(parents=True, exist_ok=True)
 subprocess.run([str(exe)], check=True)
 records = []
 stack_records = []
+clean_records = []
+clean_stack_records = []
 for sr in (44100,48000,96000):
     for f in (110,220,440,880,1760,3520,7040):
         for shape in (0,1):
@@ -32,6 +34,20 @@ for sr in (44100,48000,96000):
                 fd=10*np.log10(yv[f,2]/yv[f,0])
                 assert av[2]<=-80 and av[2]<=av[1]-25 and abs(fd)<=.1,(sr,f,shape,offset,av,fd)
                 stack_records.append((sr,f,shape,offset,*av,fd))
+                for mode, target in (("scalar",clean_records),("stack",clean_stack_records)):
+                    raw_clean=subprocess.check_output([str(exe),str(sr),str(f),str(shape),str(offset),mode,"clean"])
+                    xc=np.frombuffer(raw_clean,dtype="<f4").reshape(-1,3)
+                    assert len(xc)==sr and np.isfinite(xc).all()
+                    yc=np.abs(np.fft.rfft(xc,axis=0))**2
+                    ac=10*np.log10(np.maximum(1.e-30,yc[z].sum(0))/yc[1:].sum(0))
+                    fc=10*np.log10(yc[f,2]/yc[f,0])
+                    assert ac[2]<=-80 and ac[2]<=ac[1]-25 and abs(fc)<=.1,(sr,f,shape,offset,ac,fc)
+                    # Improved clean rejection; raw remains unmodified, the
+                    # original kernel's performance and spectral gates intact.
+                    assert ac[2]<alias[2]+10*np.log10(.65),(sr,f,shape,offset,alias,ac)
+                    if mode=="scalar":clean_scalar=xc[:,2].copy()
+                    else:assert np.max(abs(xc[:,2]-clean_scalar))<=1.e-6,(sr,f,shape,offset,"clean stack parity")
+                    target.append((sr,f,shape,offset,*ac,fc))
 with output.open('w',newline='') as file:
     writer=csv.writer(file)
     writer.writerow(("rate","frequency","shape","phase","raw_nh_dbc","polyblep_nh_dbc","new_nh_dbc","fundamental_delta_db"))
@@ -43,3 +59,10 @@ with output.with_name(output.stem+"-stack.csv").open('w',newline='') as file:
     writer.writerow(("rate","frequency","shape","phase","raw_nh_dbc","polyblep_nh_dbc","new_nh_dbc","fundamental_delta_db"))
     writer.writerows(stack_records)
 print(f"PASS {len(stack_records)} dispatched stack Fourier cases; worst candidate nonharmonic {max(x[6] for x in stack_records):.2f} dBc")
+
+for suffix,rows in (("-clean",clean_records),("-clean-stack",clean_stack_records)):
+    with output.with_name(output.stem+suffix+".csv").open('w',newline='') as file:
+        writer=csv.writer(file)
+        writer.writerow(("rate","frequency","shape","phase","raw_nh_dbc","polyblep_nh_dbc","new_nh_dbc","fundamental_delta_db"))
+        writer.writerows(rows)
+    print(f"PASS {len(rows)} {suffix} cases; worst candidate nonharmonic {max(x[6] for x in rows):.2f} dBc")

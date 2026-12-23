@@ -12,17 +12,42 @@ namespace infinity::nativeedge {
 // plus the rising-edge correction minus the falling-edge correction.
 class StepTable {
 public:
-    static constexpr int radius=16, resolution=256, points=radius*resolution;
-    StepTable() noexcept {
+    static constexpr int resolution=256, rawRadius=16, cleanRadius=24;
+    explicit StepTable(bool clean=false) noexcept
+        : radius(clean?cleanRadius:rawRadius),points(radius*resolution) {
+
         constexpr double pi=3.1415926535897932384626433832795, fc=.42;
         auto impulse=[&](double t){
             const double sinc=t==0?2*fc:std::sin(2*pi*fc*t)/(pi*t);
-            const double window=.42+.5*std::cos(pi*t/radius)+.08*std::cos(2*pi*t/radius);
+            // Raw retains the established 32-sample edge. Clean uses a
+            // 48-sample four-term Blackman-Harris window, same cutoff,
+            // giving a deeper stopband without a blanket EQ.
+            const double a=pi*t/radius;
+            const double window=clean?.35875+.48829*std::cos(a)+.14128*std::cos(2*a)+.01168*std::cos(3*a)
+                                     :.42+.5*std::cos(a)+.08*std::cos(2*a);
             return sinc*window;
         };
-        std::array<double,points+1> area{};
+        std::array<double,cleanRadius*resolution+1> area{};
+        std::array<double,cleanRadius*resolution+1> h{};
+        for(int i=0;i<=points;++i)h[size_t(i)]=impulse(double(i)/resolution);
+        // The legacy clean VCO applies a PolyBLEP at 4x; its continuous
+        // triangular smoothing has a quarter-host-sample half-width.
+        // Convolution of the clean sinc with that normalized triangle
+        // retains this actual harmonic-shaping principle at native rate.
+        if(clean){
+            auto source=h;
+            constexpr int half=resolution/4;
+            for(int i=0;i<=points;++i){
+                double sum=0;
+                for(int j=-half+1;j<half;++j){
+                    const int k=std::abs(i+j);
+                    if(k<=points)sum+=source[size_t(k)]*double(half-std::abs(j));
+                }
+                h[size_t(i)]=sum/double(half*half);
+            }
+        }
         for(int i=points-1;i>=0;--i)
-            area[size_t(i)]=area[size_t(i+1)]+.5*(impulse(double(i)/resolution)+impulse(double(i+1)/resolution))/resolution;
+            area[size_t(i)]=area[size_t(i+1)]+.5*(h[size_t(i)]+h[size_t(i+1)])/resolution;
         const double norm=2*area[0];
         for(int i=0;i<=points;++i)tail[size_t(i)]=float(-area[size_t(i)]/norm);
         tail[0]=-.5f;tail[points]=0;
@@ -34,23 +59,26 @@ public:
         return tail[size_t(i)]+f*(tail[size_t(i+1)]-tail[size_t(i)]);
     }
     const float* data() const noexcept{return tail.data();}
+    const int radius,points;
 private:
-    std::array<float,points+2> tail{};
+    std::array<float,cleanRadius*resolution+2> tail{};
 };
-inline const StepTable& table() noexcept {static const StepTable instance;return instance;}
-inline void prepare() noexcept{(void)table();}
+inline const StepTable& table(bool clean=false) noexcept {
+    static const StepTable raw(false),filtered(true);
+    return clean?filtered:raw;
+}
+inline void prepare() noexcept{(void)table(false);(void)table(true);}
 inline double wrap(double phase) noexcept{
     return phase>=0&&phase<1?phase:phase-std::floor(phase);
 }
 // All nearby periodic discontinuities are included (even when the correction
 // spans multiple periods). The number of iterations is bounded by radius/2
 // at every valid sub-Nyquist increment. Exact zero incurs no correction.
-inline float correction(double wrapped,double increment) noexcept{
+inline float correction(double wrapped,double increment,const StepTable& t=table()) noexcept{
     const double step=std::abs(increment);
     if(!(step>0&&step<.5))return 0;
-    const double extent=StepTable::radius*step;
+    const double extent=t.radius*step;
     if(wrapped>=extent&&1-wrapped>=extent)return 0;
-    const auto& t=table();
     const double inv=1/step;
     float result=0;
     for(double d=wrapped;d<extent;d+=1)result+=t.at(d*inv);
@@ -65,7 +93,7 @@ struct EdgeLookup {
     double extent, inv;
     bool valid;
     EdgeLookup(const StepTable& table, double increment) noexcept
-        : t(table), extent(StepTable::radius*std::abs(increment)),
+        : t(table), extent(table.radius*std::abs(increment)),
           inv(increment!=0?1/std::abs(increment):0),
           valid(std::abs(increment)>0&&std::abs(increment)<.5) {}
     float at(double wrapped) const noexcept {

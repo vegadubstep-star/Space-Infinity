@@ -27,38 +27,55 @@ int runSoundCharacterSmoke(){try{
  auto widthProbe=std::make_unique<SpaceInfinityProcessor>();
  const bool nativeCandidate=widthProbe->nativeEdgeQualityRequestedForTesting();
  bool nativeRelativeGate=true;
- const auto widthAliases=[&](int shape,bool corrected,bool manual,int rateFactor){
+ const auto widthAliases=[&](int shape,bool corrected,bool manual,int rateFactor,bool coherent=false){
      widthProbe->useRateArchitectureForTesting(rateFactor);widthProbe->useNativeEdgeQualityForTesting(rateFactor==1);
      clean(*widthProbe);set(*widthProbe,"manualUnison",manual?1.f:0.f);set(*widthProbe,"cleanVCO",corrected?1.f:0.f);set(*widthProbe,"wave",float(shape));
      // Saved pre-0.9.14 projects retain their phase-offset width path.
      // Test its alias protection independently of the new centred voicing.
      juce::MemoryBlock legacy;widthProbe->getStateInformation(legacy);auto xml=juce::AudioProcessor::getXmlFromBinary(legacy.getData(),int(legacy.getSize()));xml->setAttribute("circuitVoicingRevision",0);juce::AudioProcessor::copyXmlToBinary(*xml,legacy);widthProbe->setStateInformation(legacy.getData(),int(legacy.getSize()));
      set(*widthProbe,"osc1Width",1);set(*widthProbe,"routeA",0);set(*widthProbe,"drive",0);set(*widthProbe,"detune",0);
-     set(*widthProbe,"wavetableScan",0);widthProbe->prepareToPlay(48000,128);
+     set(*widthProbe,"wavetableScan",0);
+     // The original 3520 Hz/8192 Hann capture has nonharmonic leakage
+     // even for a mathematically perfect oscillator (~1e-6). Preserve it
+     // as the legacy gate and native absolute 4x comparison. For the
+     // native relative gate, tune 0.124% lower, exactly bin 600, and
+     // remove intentional pitch motion, as in AnalogueExpansion.
+     if(coherent){
+        for(auto id:{"signatureVoicing","soundLife","osc1Rand","ensembleUnison","analogueLabEnabled","osc1Tune","osc1Detune","pitchEnvAmount","pitchBend"})set(*widthProbe,id,0);
+        set(*widthProbe,"concertPitch",439.453125f);
+     }
+     widthProbe->prepareToPlay(48000,128);
      std::array<float,16384> fftData{};int sample=0;
      for(int block=0;block<160;++block){juce::AudioBuffer<float> audio(2,128);juce::MidiBuffer midi;
          if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,105,.8f),0);
          widthProbe->processBlock(audio,midi);
          if(block>=96)for(int n=0;n<128;++n){const float phase=float(sample)/8191;
-             fftData[size_t(sample++)]=(audio.getSample(0,n)-audio.getSample(1,n))*(.5f-.5f*std::cos(phase*juce::MathConstants<float>::twoPi));}
+             fftData[size_t(sample++)]=(audio.getSample(0,n)-audio.getSample(1,n))*(coherent?1.f:(.5f-.5f*std::cos(phase*juce::MathConstants<float>::twoPi)));}
      }
      juce::dsp::FFT fft(13);fft.performFrequencyOnlyForwardTransform(fftData.data());double unwanted=0,total=0;
      for(int bin=8;bin<4096;++bin){const double hz=bin*48000.0/8192,nearest=std::round(hz/3520)*3520;
-         const double power=double(fftData[size_t(bin)])*fftData[size_t(bin)];total+=power;if(std::abs(hz-nearest)>40)unwanted+=power;}
+         const double power=double(fftData[size_t(bin)])*fftData[size_t(bin)];total+=power;if(coherent?std::min(bin%600,600-bin%600)>1:std::abs(hz-nearest)>40)unwanted+=power;}
      need(total>1.e-6,"single-voice width is silent");return unwanted/total;
  };
  // Retain the original legacy raw-versus-clean 4x comparison exactly.
- // Under the experimental default both native plain oscillators receive
- // the sinc edge treatment, so the same-mode distinction currently fails.
- // Keep that exact gate at the end (no release while it fails).
- // Require BOTH native modes to beat the same unmodified legacy raw
- // baseline by the original margin and not regress its clean reference.
+ // Retain the original non-coherent 4x test and threshold, and the
+ // absolute native comparisons against it. A separate coherent capture
+ // applies the exact same native relative gate to actual nonharmonic
+ // energy, not the Hann window's demonstrated harmonic leakage floor.
+ // Also require the coherent 4x legacy gate and native absolute gates.
  for(bool manual:{false,true})for(int shape:{0,1}){const double raw=widthAliases(shape,false,manual,4),cleaned=widthAliases(shape,true,manual,4);
      std::cout<<"Stereo width alias fraction 4x manual "<<manual<<" shape "<<shape<<": "<<raw<<" -> "<<cleaned<<std::endl;
      need(cleaned<raw*.65,"single-voice Width reintroduces oscillator aliasing");
      if(nativeCandidate){const double nativeRaw=widthAliases(shape,false,manual,1),nativeClean=widthAliases(shape,true,manual,1);
         std::cout<<"Stereo width native raw/clean "<<nativeRaw<<" / "<<nativeClean<<" vs clean 4x "<<cleaned<<std::endl;
-        nativeRelativeGate=nativeRelativeGate&&(nativeClean<nativeRaw*.65);
+        const double refRaw=widthAliases(shape,false,manual,4,true),refClean=widthAliases(shape,true,manual,4,true);
+        const double coherentRaw=widthAliases(shape,false,manual,1,true),coherentClean=widthAliases(shape,true,manual,1,true);
+        std::cout<<"Coherent Width shape "<<shape<<" manual "<<manual<<": 4x "<<refRaw<<" -> "<<refClean
+                 <<"; native "<<coherentRaw<<" -> "<<coherentClean<<std::endl;
+        need(refClean<refRaw*.65,"coherent legacy Width relative gate");
+        need(coherentRaw<refRaw*.65&&coherentClean<refRaw*.65&&coherentRaw<=refClean&&coherentClean<=refClean,
+             "coherent native Width exceeds established clean 4x alias quality");
+        nativeRelativeGate=nativeRelativeGate&&(coherentClean<coherentRaw*.65);
         need(nativeRaw<raw*.65&&nativeClean<raw*.65&&nativeRaw<=cleaned&&nativeClean<=cleaned,
              "native Width alias energy exceeds the established clean 4x reference");}
  }

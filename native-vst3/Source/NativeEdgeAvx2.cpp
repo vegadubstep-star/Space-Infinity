@@ -8,19 +8,35 @@ namespace infinity::nativeedge {
 #define EDGE_AVX2 __attribute__((target("avx2")))
 #endif
 namespace {
-// All four lanes are proven positive with increment <= 1/radius.
+// All four lanes are proven positive with increment <= 2/radius.
 // Both distances may contribute; clamp to the zero guard sample.
-EDGE_AVX2 inline __m128 lookup(const float* table,__m256d distance,__m256d inv) noexcept{
-    const auto x=_mm256_cvtpd_ps(_mm256_min_pd(_mm256_mul_pd(distance,inv),_mm256_set1_pd(StepTable::points)));
+EDGE_AVX2 inline __m128 lookup(const float* table,__m256d distance,__m256d inv,__m256d limit) noexcept{
+    const auto coordinate=_mm256_mul_pd(distance,inv);
+    if(_mm256_movemask_pd(_mm256_cmp_pd(coordinate,limit,_CMP_LT_OQ))==0)return _mm_setzero_ps();
+    const auto x=_mm256_cvtpd_ps(_mm256_min_pd(coordinate,limit));
     const auto index=_mm_cvttps_epi32(x);
     const auto f=_mm_sub_ps(x,_mm_cvtepi32_ps(index));
     const auto a=_mm_i32gather_ps(table,index,4);
     const auto b=_mm_i32gather_ps(table,_mm_add_epi32(index,_mm_set1_epi32(1)),4);
     return _mm_add_ps(a,_mm_mul_ps(f,_mm_sub_ps(b,a)));
 }
-EDGE_AVX2 inline __m128 edge(const float* table,__m256d phase,__m256d inv) noexcept{
+EDGE_AVX2 inline __m128 edge(const float* table,__m256d phase,__m256d inv,__m256d limit,bool nearest,bool twoPeriods) noexcept{
     const auto one=_mm256_set1_pd(1.);
-    return _mm_mul_ps(_mm_set1_ps(2.f),_mm_sub_ps(lookup(table,phase,inv),lookup(table,_mm256_sub_pd(one,phase),inv)));
+    const auto opposite=_mm256_sub_pd(one,phase);
+    if(nearest){
+        // Nonoverlap is proven for every lane. One gather pair rather than
+        // two; the opposite edge is exactly zero even at the midpoint.
+        const auto near=_mm256_min_pd(phase,opposite);
+        const auto polarity=_mm256_cvtpd_ps(_mm256_blendv_pd(_mm256_set1_pd(2.),_mm256_set1_pd(-2.),
+            _mm256_cmp_pd(phase,_mm256_set1_pd(.5),_CMP_GT_OQ)));
+        return _mm_mul_ps(polarity,lookup(table,near,inv,limit));
+    }
+    auto positive=lookup(table,phase,inv,limit),negative=lookup(table,opposite,inv,limit);
+    if(twoPeriods){
+        positive=_mm_add_ps(positive,lookup(table,_mm256_add_pd(phase,one),inv,limit));
+        negative=_mm_add_ps(negative,lookup(table,_mm256_add_pd(opposite,one),inv,limit));
+    }
+    return _mm_mul_ps(_mm_set1_ps(2.f),_mm_sub_ps(positive,negative));
 }
 template<bool Pulse>
 EDGE_AVX2 void render(const StepTable& t,double* phases,const double* rates,const float* weights,
@@ -29,12 +45,12 @@ EDGE_AVX2 void render(const StepTable& t,double* phases,const double* rates,cons
     const auto one=_mm256_set1_pd(1.),zero=_mm256_setzero_pd();
     const auto pitch4=_mm256_set1_pd(pitch),duty4=_mm256_set1_pd(duty);
     const auto* table=t.data();
-    const auto scale=_mm256_set1_pd(StepTable::resolution);
+    const auto scale=_mm256_set1_pd(StepTable::resolution),limit=_mm256_set1_pd(t.points);
     for(int i=0;i<16;i+=4){
         const auto step=_mm256_mul_pd(pitch4,_mm256_loadu_pd(rates+i));
         const auto original=_mm256_loadu_pd(phases+i);
         if(_mm256_movemask_pd(_mm256_and_pd(_mm256_and_pd(_mm256_cmp_pd(step,zero,_CMP_GT_OQ),
-            _mm256_cmp_pd(step,_mm256_set1_pd(1./StepTable::radius),_CMP_LE_OQ)),
+            _mm256_cmp_pd(step,_mm256_set1_pd(2./t.radius),_CMP_LE_OQ)),
             _mm256_and_pd(_mm256_cmp_pd(original,zero,_CMP_GE_OQ),_mm256_cmp_pd(original,one,_CMP_LT_OQ))))!=15){
             // Unsupported pitch/phase bounds: keep all periodic overlaps.
             for(int j=i;j<i+4;++j){
@@ -51,7 +67,9 @@ EDGE_AVX2 void render(const StepTable& t,double* phases,const double* rates,cons
         const auto phase=_mm256_sub_pd(next,_mm256_and_pd(_mm256_cmp_pd(next,one,_CMP_GE_OQ),one));
         _mm256_storeu_pd(phases+i,phase);
         const auto inv=_mm256_div_pd(scale,step);
-        const auto correction=edge(table,phase,inv);
+        const bool nearest=_mm256_movemask_pd(_mm256_cmp_pd(step,_mm256_set1_pd(.5/t.radius),_CMP_LE_OQ))==15;
+        const bool twoPeriods=_mm256_movemask_pd(_mm256_cmp_pd(step,_mm256_set1_pd(1./t.radius),_CMP_GT_OQ))!=0;
+        const auto correction=edge(table,phase,inv,limit,nearest,twoPeriods);
         __m128 wave;
         if constexpr(Pulse){
             const auto delta=_mm256_sub_pd(phase,duty4);
@@ -60,7 +78,7 @@ EDGE_AVX2 void render(const StepTable& t,double* phases,const double* rates,cons
             // in determining the discontinuity polarity.
             const int mask=_mm256_movemask_pd(_mm256_cmp_pd(phase,duty4,_CMP_LT_OQ));
             const auto raw=_mm_set_ps(mask&8?1.f:-1.f,mask&4?1.f:-1.f,mask&2?1.f:-1.f,mask&1?1.f:-1.f);
-            wave=_mm_sub_ps(_mm_add_ps(raw,correction),edge(table,falling,inv));
+            wave=_mm_sub_ps(_mm_add_ps(raw,correction),edge(table,falling,inv,limit,nearest,twoPeriods));
         }else{
             wave=_mm_sub_ps(_mm256_cvtpd_ps(_mm256_sub_pd(_mm256_add_pd(phase,phase),one)),correction);
         }

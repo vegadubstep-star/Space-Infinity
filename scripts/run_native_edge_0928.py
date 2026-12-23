@@ -143,9 +143,10 @@ for index, factor in enumerate(order):
                 wall = float(row["milliseconds"])
                 deadline = float(row["deadline_ms"])
                 cpu = float(row["thread_cpu_ms"])
+                cycles = int(row.get("thread_cycles", -1))
                 if wall > deadline:
                     outliers.append({"factor":factor,"repeat":index,"case":path.name,"index":int(row["index"]),
-                                     "wall_ms":wall,"thread_cpu_ms":cpu,"deadline_ms":deadline,
+                                     "wall_ms":wall,"thread_cpu_ms":cpu,"thread_cycles":cycles,"deadline_ms":deadline,
                                      "midi_events":int(row["midi_events"]),"active":int(row["active"]),
                                      "released":int(row["released"]),
                                      "cpu_below_deadline":None if cpu<0 else cpu<deadline})
@@ -153,7 +154,7 @@ report = {"diagnostic_only":True,"outliers":outliers,"machine":platform.platform
           "order":order,"cases":summary,"audio":audio,
           "limitations":["Hosted CPU timing is not a studio baseline.",
                          "Relative spectral band metrics are not aliasing measurements or human listening.",
-                         "1x-hq changes only the plain saw/pulse oscillator, not the final selective nonlinear DSP architecture.",
+                         "1x-hq changes only the plain saw/pulse oscillator, not the final selective nonlinear DSP architecture. Windows thread cycles are raw diagnostic data, not time or an excuse for deadline misses.",
                          "No rate mode is approved for release by this script."]}
 (out/"rate-report.json").write_text(json.dumps(report,indent=2), encoding="utf-8")
 for factor in ("4x","1x","1x-hq"):
