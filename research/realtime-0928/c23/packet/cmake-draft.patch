@@ -1,0 +1,22 @@
+--- a/native-vst3/CMakeLists.txt
++++ b/native-vst3/CMakeLists.txt
+@@ -56,6 +56,19 @@
+ juce_add_binary_data(SpaceStackIR HEADER_NAME SpaceStackIR.h NAMESPACE SpaceStackIRData SOURCES ${SPACE_STACK_IMPULSES})
+ target_link_libraries(SpaceInfinity PRIVATE SpaceStackIR)
+ target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp Source/UnisonSawCpu.cpp Source/PostVoiceSoAAvx2.cpp Source/NoteFilterBank16.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/PackedTable16.cpp Source/PackedTable16Scalar.cpp Source/PackedNotePacket8.cpp Source/VectorWarp16.cpp Source/UnisonSineContiguous.cpp Source/PluginProcessor.cpp Source/MappedSamples.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp Source/SpaceStackFx.cpp)
++# Disabled by default: source scheduling research only, not a release mode.
++option(INFINITY_C23_POSITIVE_PAIR_RESEARCH "Exercise C23 one-frame positive pair continuation" OFF)
++if(INFINITY_C23_POSITIVE_PAIR_RESEARCH)
++    target_sources(SpaceInfinity PRIVATE Source/PositivePair23.cpp Source/TableTime21.cpp)
++    target_compile_definitions(SpaceInfinity PRIVATE INFINITY_C23_POSITIVE_PAIR_RESEARCH=1)
++    if(MSVC)
++        if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND NOT CMAKE_GENERATOR_PLATFORM MATCHES "ARM" AND NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
++            set_source_files_properties(Source/PositivePair23.cpp Source/TableTime21.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2;/fp:precise")
++        endif()
++    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
++        set_source_files_properties(Source/PositivePair23.cpp Source/TableTime21.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
++    endif()
++endif()
+ # Isolate ISA-specific code. The detector and all other sources remain at the
+ # platform baseline ISA, including machines with no AVX OS context support.
+ if(MSVC)

@@ -1,0 +1,73 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -2039,13 +2039,12 @@
+ 
+             finishVoice(v,voiceL,voiceR);sumVoice(voiceSlot,v.lastL,v.lastR);
+         };
+-        const auto finishNote=[&](size_t voiceSlot,Voice& v,NotePostData data,const auto& movingModulation){
++        // Note-local mixer. The global RNG's actual values are explicit
++        // inputs so temporal staging cannot use the end-of-tile noise.
++        const auto prepareNoteMixer=[&](Voice& v,NotePostData& data,float frameFreeNoise,float frameFreeWhite){
+             auto& raw=data.raw;auto& rawSide=data.rawSide;auto& rawSub=data.rawSub;
+-            auto& bypass=data.bypass;auto& bypassSide=data.bypassSide;const float foundation=data.foundation;
+-            const auto voiceGain1=data.voiceGain1,voiceGain2=data.voiceGain2,voiceSubLevel=data.voiceSubLevel,
+-                       voiceNoise=data.voiceNoise,voiceSignature=data.voiceSignature,voiceFc=data.voiceFc,
+-                       voiceRes=data.voiceRes,voiceOnePole=data.voiceOnePole;
+-            const double voiceG=data.voiceG;
++            auto& bypass=data.bypass;auto& bypassSide=data.bypassSide;
++            const auto voiceGain1=data.voiceGain1,voiceGain2=data.voiceGain2,voiceNoise=data.voiceNoise;
+             if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&melt>0&&voiceGain1>0.000001f&&voiceGain2>0.000001f){const auto filtered=studio::oscillatorMelt(raw,rawSide,melt),direct=studio::oscillatorMelt(bypass,bypassSide,melt);raw=filtered[0];rawSide=filtered[1];bypass=direct[0];bypassSide=direct[1];}
+             // Reserve mixer headroom before either filter path. Never attenuate
+             // a sub-only patch or change the phase-modulation source.
+@@ -2059,9 +2058,9 @@
+                 rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;
+                 const float white=(float(rng>>8)*(2.0f/16777215.0f)-1.0f)*noiseBandwidthGain;
+                 v.noiseMemory+=noiseMemoryCoefficient*(white-v.noiseMemory);
+-                float noise=noiseAttackType?noiseAttacks.sample(noiseAttackType,v.noisePosition):noiseMode==1?freeNoise:noiseType==1?v.noiseMemory*2.5f:noiseType==2?white-v.noiseMemory:white;
++                float noise=noiseAttackType?noiseAttacks.sample(noiseAttackType,v.noisePosition):noiseMode==1?frameFreeNoise:noiseType==1?v.noiseMemory*2.5f:noiseType==2?white-v.noiseMemory:white;
+                 if(pinkMix>0.f&&noiseAttackType==0){
+-                    const float excitation=noiseMode==1?freeWhite:white;
++                    const float excitation=noiseMode==1?frameFreeWhite:white;
+                     constexpr float pinkGains[]{3.9f,1.52f,.6f,.24f};
+                     float pink=0;
+                     for(size_t band=0;band<pinkNoisePoles.size();++band){
+@@ -2075,9 +2074,14 @@
+                 float mid=(noise-airMix*v.airNoiseMemory)*voiceNoise*.5f,sidePart=0;sourcePanGains[3].apply(mid,sidePart);raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);
+             }
+             if(noiseAttackType)v.noisePosition=std::min(double(infinity::NoiseTransients::points),v.noisePosition+noisePitchRate*v.noiseVariation);
+-            if(filterBatchFrame&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0){
+-                loadFilterNote(voiceSlot,v);
+-                auto& frame=*filterBankFrame;
++        };
++        // No filter history is run here. Ownership load/flush and actual
++        // integration remain in chronological replay; this packs the
++        // original per-note coefficients and input into its destination.
++        const auto packFilterInput=[&](size_t voiceSlot,Voice& v,const NotePostData& data,auto& frame){
++            const auto raw=data.raw,rawSide=data.rawSide,voiceSignature=data.voiceSignature,
++                voiceFc=data.voiceFc,voiceRes=data.voiceRes,voiceOnePole=data.voiceOnePole;
++            const double voiceG=data.voiceG;
+                 const size_t j=2*voiceSlot;
+                 frame.audio[j]=raw;frame.audio[j+1]=rawSide;
+                 // Keep original coefficient caches updated, even when the
+@@ -2092,8 +2096,20 @@
+                     frame.g[j+k]=v.svf.g;frame.damp[j+k]=v.svf.damping;
+                     frame.recip[j+k]=v.svf.reciprocal;frame.cascadeRecip[j+k]=v.svfCascade.reciprocal;
+                 }
++        };
++        const auto finishNote=[&](size_t voiceSlot,Voice& v,NotePostData data,const auto& movingModulation){
++            auto& raw=data.raw;auto& rawSide=data.rawSide;auto& rawSub=data.rawSub;
++            auto& bypass=data.bypass;auto& bypassSide=data.bypassSide;const float foundation=data.foundation;
++            const auto voiceGain1=data.voiceGain1,voiceGain2=data.voiceGain2,voiceSubLevel=data.voiceSubLevel,
++                       voiceNoise=data.voiceNoise,voiceSignature=data.voiceSignature,voiceFc=data.voiceFc,
++                       voiceRes=data.voiceRes,voiceOnePole=data.voiceOnePole;
++            const double voiceG=data.voiceG;
++            prepareNoteMixer(v,data,freeNoise,freeWhite);
++            if(filterBatchFrame&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0){
++                loadFilterNote(voiceSlot,v);
++                packFilterInput(voiceSlot,v,data,*filterBankFrame);
+                 pendingFilterNotes[voiceSlot]=data;
+-                frame.mask|=uint32_t(1)<<voiceSlot;
++                filterBankFrame->mask|=uint32_t(1)<<voiceSlot;
+                 return;
+             }
+             if(filterBankOwners)flushFilterNote(voiceSlot,v);

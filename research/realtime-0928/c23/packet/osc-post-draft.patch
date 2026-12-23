@@ -1,0 +1,107 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -10,6 +10,7 @@
+ #include "UnisonTableContiguous.h"
+ #include "AdjacentTable16.h"
+ #include "NoteContinuation22.h"
++#include "OscPost23.h"
+ #include <tuple>
+ #include "VectorWarp16.h"
+ #include "PackedMip0.h"
+@@ -1944,45 +1945,25 @@
+             }
+             v.lastL=voiceL;v.lastR=voiceR;
+         };
+-#if defined(__x86_64__) || defined(_M_X64)
+-        // Note-local continuation. The original math is kept in shared
+-        // scalar stages; only exact positive built-in table work may defer
+-        // across independent notes. Global sums still use original slot order.
+-        using NotePostData=infinity::tile22::NoteContinuation;
++        const std::array<infinity::tile23::OscPostControls,2> oscillatorPostControls{{
++            {stackGeometry[0].total,unisonTopology[0],topologyFadeLength,inverseTopologyFade,bodyProbeA,midProbeA,live[5],tune1},
++            {stackGeometry[1].total,unisonTopology[1],topologyFadeLength,inverseTopologyFade,bodyProbeB,midProbeB,live[6],tune2}
++        }};
+         const auto finishOscA=[&](Voice& v,float& raw,float& rawSide,float& bypass,float& bypassSide,
+                                   float beforeA,float beforeSideA,float voiceSignature,
+                                   float voiceGain1,float voiceWidth1,double freq){
+-            if(voiceSignature>0&&voiceGain1>1.e-8f){
+-                float mid=raw-beforeA,stereo=rawSide-beforeSideA;
+-                v.signature.oscillator(0,mid,stereo,voiceSignature,stackGeometry[0].total,voiceWidth1>0,signatureCoefficients,freq*tune1);
+-                if(bodyProbeA>0.f){
+-                    const auto& t=v.signature.tone[0];
+-                    const float h=1-.06f*voiceSignature*std::clamp((stackGeometry[0].total-1)*(1.f/15),0.f,1.f);
+-                    if(voiceWidth1>0.f)stereo+=h*voiceSignature*bodyProbeA*(t.body[1]-t.low[1]);
+-                    if(midProbeA>0.f)mid+=h*voiceSignature*midProbeA*(t.body[0]-t.low[0]);
+-                }
+-                raw=beforeA+mid;rawSide=beforeSideA+stereo;
+-            }
+-            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0)
+-                v.unisonFades[0].apply(unisonTopology[0],beforeA,beforeSideA,raw,rawSide,topologyFadeLength,inverseTopologyFade);
+-            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0)sourcePanGains[0].apply(raw,rawSide);
+-            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0){bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
++            infinity::tile23::finishA(v,raw,rawSide,bypass,bypassSide,beforeA,beforeSideA,voiceSignature,
++                voiceGain1,voiceWidth1,freq,infinity::renderdispatch::sourceOf<SynthOnly>(v)==0,
++                oscillatorPostControls[0],sourcePanGains[0],signatureCoefficients);
+         };
+         const auto finishOscB=[&](Voice& v,float& raw,float& rawSide,float& bypass,float& bypassSide,
+                                   float beforeB,float beforeSideB,float voiceSignature,
+                                   float voiceGain2,float voiceWidth2,double freq){
+-            {float mid=raw-beforeB,sidePart=rawSide-beforeSideB;
+-                if(voiceSignature>0&&voiceGain2>1.e-8f)v.signature.oscillator(1,mid,sidePart,voiceSignature,stackGeometry[1].total,voiceWidth2>0,signatureCoefficients,freq*tune2);
+-                if(bodyProbeB>0.f&&voiceSignature>0&&voiceGain2>1.e-8f){
+-                    const auto& t=v.signature.tone[1];
+-                    const float h=1-.06f*voiceSignature*std::clamp((stackGeometry[1].total-1)*(1.f/15),0.f,1.f);
+-                    if(voiceWidth2>0.f)sidePart+=h*voiceSignature*bodyProbeB*(t.body[1]-t.low[1]);
+-                    if(midProbeB>0.f)mid+=h*voiceSignature*midProbeB*(t.body[0]-t.low[0]);
+-                }
+-                sourcePanGains[1].apply(mid,sidePart);raw=beforeB+mid;rawSide=beforeSideB+sidePart;}
+-            v.unisonFades[1].apply(unisonTopology[1],beforeB,beforeSideB,raw,rawSide,topologyFadeLength,inverseTopologyFade);
+-            bypass+=(raw-beforeB)*(1-live[6]);bypassSide+=(rawSide-beforeSideB)*(1-live[6]);raw=beforeB+(raw-beforeB)*live[6];rawSide=beforeSideB+(rawSide-beforeSideB)*live[6];
++            infinity::tile23::finishB(v,raw,rawSide,bypass,bypassSide,beforeB,beforeSideB,voiceSignature,
++                voiceGain2,voiceWidth2,freq,oscillatorPostControls[1],sourcePanGains[1],signatureCoefficients);
+         };
++#if defined(__x86_64__) || defined(_M_X64)
++        using NotePostData=infinity::tile22::NoteContinuation;
+         // No nonlinear input stages, mono/character/acid/ladder paths,
+         // locally routed modulation or level-match global reduction are
+         // deferred. Post-VCA summing already uses canonical slot order.
+@@ -3111,35 +3092,13 @@
+ #else
+             const float beforeA=raw,beforeSideA=rawSide;
+             stack(v.phaseA,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,infinity::renderdispatch::sourceOf<SynthOnly>(v)==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
+-            if(voiceSignature>0&&voiceGain1>1.e-8f){
+-                float mid=raw-beforeA,stereo=rawSide-beforeSideA;
+-                v.signature.oscillator(0,mid,stereo,voiceSignature,stackGeometry[0].total,voiceWidth1>0,signatureCoefficients,freq*tune1);
+-                if(bodyProbeA>0.f){
+-                    const auto& t=v.signature.tone[0];
+-                    const float h=1-.06f*voiceSignature*std::clamp((stackGeometry[0].total-1)*(1.f/15),0.f,1.f);
+-                    if(voiceWidth1>0.f)stereo+=h*voiceSignature*bodyProbeA*(t.body[1]-t.low[1]);
+-                    if(midProbeA>0.f)mid+=h*voiceSignature*midProbeA*(t.body[0]-t.low[0]);
+-                }
+-                raw=beforeA+mid;rawSide=beforeSideA+stereo;
+-            }
+-            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0)
+-                v.unisonFades[0].apply(unisonTopology[0],beforeA,beforeSideA,raw,rawSide,topologyFadeLength,inverseTopologyFade);
+-            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0)sourcePanGains[0].apply(raw,rawSide);
+-            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0){bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
++            finishOscA(v,raw,rawSide,bypass,bypassSide,beforeA,beforeSideA,
++                       voiceSignature,voiceGain1,voiceWidth1,freq);
+             const float beforeB=raw,beforeSideB=rawSide;
+             stack(v.phaseB,freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr,
+                   unisonRates2,unison2,secondWave,voiceWidth2,voiceGain2,blendB,spreadB,0.31,warp2,juce::jlimit(0.0f,1.0f,warpAmount2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB),sourceA,scanB,1);
+-            {float mid=raw-beforeB,sidePart=rawSide-beforeSideB;
+-                if(voiceSignature>0&&voiceGain2>1.e-8f)v.signature.oscillator(1,mid,sidePart,voiceSignature,stackGeometry[1].total,voiceWidth2>0,signatureCoefficients,freq*tune2);
+-                if(bodyProbeB>0.f&&voiceSignature>0&&voiceGain2>1.e-8f){
+-                    const auto& t=v.signature.tone[1];
+-                    const float h=1-.06f*voiceSignature*std::clamp((stackGeometry[1].total-1)*(1.f/15),0.f,1.f);
+-                    if(voiceWidth2>0.f)sidePart+=h*voiceSignature*bodyProbeB*(t.body[1]-t.low[1]);
+-                    if(midProbeB>0.f)mid+=h*voiceSignature*midProbeB*(t.body[0]-t.low[0]);
+-                }
+-                sourcePanGains[1].apply(mid,sidePart);raw=beforeB+mid;rawSide=beforeSideB+sidePart;}
+-            v.unisonFades[1].apply(unisonTopology[1],beforeB,beforeSideB,raw,rawSide,topologyFadeLength,inverseTopologyFade);
+-            bypass+=(raw-beforeB)*(1-live[6]);bypassSide+=(rawSide-beforeSideB)*(1-live[6]);raw=beforeB+(raw-beforeB)*live[6];rawSide=beforeSideB+(rawSide-beforeSideB)*live[6];
++            finishOscB(v,raw,rawSide,bypass,bypassSide,beforeB,beforeSideB,
++                       voiceSignature,voiceGain2,voiceWidth2,freq);
+             }
+             if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&melt>0&&voiceGain1>0.000001f&&voiceGain2>0.000001f){const auto filtered=studio::oscillatorMelt(raw,rawSide,melt),direct=studio::oscillatorMelt(bypass,bypassSide,melt);raw=filtered[0];rawSide=filtered[1];bypass=direct[0];bypassSide=direct[1];}
+             // Reserve mixer headroom before either filter path. Never attenuate

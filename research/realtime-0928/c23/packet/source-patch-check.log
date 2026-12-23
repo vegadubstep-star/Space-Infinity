@@ -1,0 +1,11 @@
+a9354b25b14365293db3903a67765c8bd0361a74
+applied ../../../candidate22/packet/continuation-draft.patch
+applied ../../../candidate22/packet/frame-stage-draft.patch
+applied ../../../candidate22/packet/note-stage-draft.patch
+applied ../prefix-stage-draft.patch
+applied ../osc-post-draft.patch
+applied ../positive-pair-draft.patch
+applied ../mixer-stage-draft.patch
+eaf9f24f0187fda23cdf129277fbe0083cf0eb83
+identical
+CMake draft applies cleanly; not configured/compiled

@@ -1,0 +1,128 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -2371,6 +2371,66 @@
+             }
+             setup={voiceLfoValues, movingModulation, voiceSubLevel, voiceSignature, filterEnv, voiceFc, voiceG, voiceOnePole, voiceRes, voiceDetune, baseGain1, baseGain2, layerGainA, layerGainB, voiceGain1, voiceGain2, voiceWidth1, voiceWidth2, drift, pitchOffset, playbackStep};
+             return true;
++        };
++        // Exact source prefix: advances note-local pitch, sub and foundation
++        // once; rawSub/foundation retain the current source's semantics.
++        struct SynthPrefix {double freq,driftA,driftB;float scanA,scanB,sourceA,sourceB;};
++        const auto readWaveForDrift=[&](const std::array<float,2>& drift,double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(cleanVco?renderTable.quality->sample(phase,scan,increment,lodHint):renderTable.table->sample(phase,scan)):oscillatorFrameSample(phase,shape,scan,increment,cleanVco,force,lodHint);};
++        const auto prepareSynthPrefix=[&](Voice& v,const NoteSetup& setup,float& rawSub,float& foundation){
++            const auto& voiceLfoValues=setup.voiceLfoValues;
++            const auto& movingModulation=setup.movingModulation;
++            const auto& voiceSubLevel=setup.voiceSubLevel;
++            const auto& voiceSignature=setup.voiceSignature;
++            const auto& baseGain1=setup.baseGain1;
++            const auto& baseGain2=setup.baseGain2;
++            const auto& voiceGain1=setup.voiceGain1;
++            const auto& voiceGain2=setup.voiceGain2;
++            const auto& drift=setup.drift;
++            const auto& pitchOffset=setup.pitchOffset;
++            const auto driftRatios=driftControls.ratios(drift,board,v.calibration,voiceSignature,signatureOnlyDrift);
++            const double driftA=driftRatios[0],driftB=driftRatios[1];
++            const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
++            if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
++            const double freq=concertPitch*bendRatio*v.cachedPitchRatio;
++            const bool shareFoundation=weight>0.f&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&density>0.f&&subRatio==.5;
++            // A continuously advanced virtual sub phase prevents added octave
++            // foundation from restarting out of phase as SUB is automated.
++            const auto readWave=[&](double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){
++                return readWaveForDrift(drift,phase,shape,scan,increment,force,lodHint);
++            };
++            const float scanA=sharedScan?commonScanA:juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanWithRoutes(0,scanned[0],voiceLfoValues,v.env)+modulation[23])+movingModulation[23]),scanB=sharedScan?commonScanB:independentWTPos?scanWithRoutes(1,scanned[1],voiceLfoValues,v.env):scanA;
++            float subModulator=0;
++            // Sub phase and the FM source stay independent of its audible gain.
++            // The sub follows the same VCA as A/B throughout release.
++            v.subEnvelope+=(declick?subGainSmoothing:1.f)*(voiceSubLevel-v.subEnvelope);
++            if(voiceSubLevel==0&&v.subEnvelope<1.e-6f)v.subEnvelope=0;
++            if(shareFoundation||v.subEnvelope>0||warp1==4||warp2==4){v.subPhase+=freq*subRatio/sr;if(v.subPhase>=1||v.subPhase<0)v.subPhase-=std::floor(v.subPhase);}
++            if(v.subEnvelope>0||warp1==4||warp2==4){const double subIncrement=freq*subRatio/sr;subModulator=cleanVco&&subShape>=3?oscillatorFrameSample(v.subPhase,subShape,0,subIncrement,true):oscillatorSample(v.subPhase,subShape);if(cleanVco){const double increment=subIncrement;if(subShape==0)subModulator-=analoguePolyBlep(v.subPhase,increment);if(subShape==1)subModulator+=analoguePolyBlep(v.subPhase,increment)-analoguePolyBlep(v.subPhase-.48,increment);if(std::abs(increment)>=.5)subModulator=0;}
++                const float carrier=juce::jlimit(0.f,1.f,baseGain1+baseGain2);
++                rawSub=infinity::subVoltage(v.subEnvelope,carrier)*infinity::subBody(subModulator);
++            }
++            if(weight>0.f&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0){
++                const float oscillatorLevel=juce::jlimit(0.f,1.f,voiceGain1+voiceGain2);
++                const float existingOctaveSub=subRatio==.5?voiceSubLevel:0.f;
++                foundation=lowWeight.addFoundation(freq,v.weightPhase,oscillatorLevel,existingOctaveSub,weight);
++                // Identical phases in normal note-on use cost nothing extra.
++                // Crossfade phase references if SUB/weight were toggled mid-note.
++                if(shareFoundation&&std::abs(v.subPhase-v.weightPhase)>1.e-10)
++                    foundation+=density*(lowWeight.foundationAtPhase(freq,v.subPhase,oscillatorLevel,existingOctaveSub,weight)-foundation);
++            }
++            v.idleRateA=freq*tune1*driftA/sr;v.idleRateB=freq*tune2*driftB/sr;
++            const auto readModulator=[&](double phase,int shape,float scan,double increment){
++                if(cleanVco&&std::abs(increment)>=.5)return 0.f;
++                float value=readWave(phase,shape,scan,increment);
++                if(cleanVco&&scan==0){
++                    if(shape==0)value-=analoguePolyBlep(phase,increment);
++                    if(shape==1)value+=analoguePolyBlep(phase,increment)-analoguePolyBlep(phase-(.48+detail[5]*drift[1]*pulseDriftScale),increment);
++                }
++                return value;
++            };
++            const float sourceA=warp2==4?subModulator:warp2==1?readModulator(v.phaseA.main(),wave,scanA,v.idleRateA*unisonRates1[0]):0.0f;
++            const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phaseB.main(),secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
++            return SynthPrefix{freq,driftA,driftB,scanA,scanB,sourceA,sourceB};
+         };
+         for(size_t workSlot=0;workSlot<voiceWork.count;){
+             const auto voiceSlot=voiceWork.indices[workSlot];
+@@ -2492,53 +2552,17 @@
+             }
+             if(infinity::renderdispatch::sourceOf<SynthOnly>(v)!=0){const float scale=sampleEndGain*sampleGain*v.mappedGain*(sampleFidelity?1.0f/.14f:1.0f);raw*=scale;rawSide*=scale*sampleWidth;panSignal(raw,rawSide,juce::jlimit(-1.f,1.f,pan[4]+(sampleFidelity?v.mappedPan:0.f)));if(!declick)v.sampleDirectionFade.resetFade();v.sampleDirectionFade.process(raw,rawSide);bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
+             if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0||sampleLayer){
+-            const auto driftRatios=driftControls.ratios(drift,board,v.calibration,voiceSignature,signatureOnlyDrift);
+-            const double driftA=driftRatios[0],driftB=driftRatios[1];
+-            const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
+-            if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
+-            const double freq=concertPitch*bendRatio*v.cachedPitchRatio;
+-            const bool shareFoundation=weight>0.f&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&density>0.f&&subRatio==.5;
+-            // A continuously advanced virtual sub phase prevents added octave
+-            // foundation from restarting out of phase as SUB is automated.
+-            const auto readWave=[&](double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){if(shape==1&&detail[5]>0){const double x=phase-std::floor(phase),split=.48+detail[5]*drift[1]*pulseDriftScale;phase=x<split?.48*x/split:.48+.52*(x-split)/(1-split);}return shape==30?(cleanVco?renderTable.quality->sample(phase,scan,increment,lodHint):renderTable.table->sample(phase,scan)):oscillatorFrameSample(phase,shape,scan,increment,cleanVco,force,lodHint);};
+-            const float scanA=sharedScan?commonScanA:juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanWithRoutes(0,scanned[0],voiceLfoValues,v.env)+modulation[23])+movingModulation[23]),scanB=sharedScan?commonScanB:independentWTPos?scanWithRoutes(1,scanned[1],voiceLfoValues,v.env):scanA;
++            const auto synth=prepareSynthPrefix(v,setup,rawSub,foundation);
++            const auto [freq,driftA,driftB,scanA,scanB,sourceA,sourceB]=synth;
++            const auto readWave=[&](double phase,int shape,float scan,double increment=0,bool force=false,float lodHint=-1){
++                return readWaveForDrift(drift,phase,shape,scan,increment,force,lodHint);
++            };
+             const auto readWarp=[&](double phase,int shape,int mode,float amount,float mod,float scan,double increment=0,bool force=false,float lodHint=-1){
+                 if(mode==1||mode==4)phase+=mod*amount*1.5;
+                 else if(mode==2){const double t=phase-std::floor(phase);phase=cleanVco?(t<.5?t*(1+amount):.5*(1+amount)+(t-.5)*(1-amount)):t+((1-std::abs(t*2-1))-t)*amount;}
+                 else if(mode==3){const double t=phase-std::floor(phase),split=.5+.45*amount;phase=t<split?.5*t/split:.5+.5*(t-split)/(1-split);}
+                 return readWave(phase,shape,scan,increment,force,lodHint);
+             };
+-            float subModulator=0;
+-            // Sub phase and the FM source stay independent of its audible gain.
+-            // The sub follows the same VCA as A/B throughout release.
+-            v.subEnvelope+=(declick?subGainSmoothing:1.f)*(voiceSubLevel-v.subEnvelope);
+-            if(voiceSubLevel==0&&v.subEnvelope<1.e-6f)v.subEnvelope=0;
+-            if(shareFoundation||v.subEnvelope>0||warp1==4||warp2==4){v.subPhase+=freq*subRatio/sr;if(v.subPhase>=1||v.subPhase<0)v.subPhase-=std::floor(v.subPhase);}
+-            if(v.subEnvelope>0||warp1==4||warp2==4){const double subIncrement=freq*subRatio/sr;subModulator=cleanVco&&subShape>=3?oscillatorFrameSample(v.subPhase,subShape,0,subIncrement,true):oscillatorSample(v.subPhase,subShape);if(cleanVco){const double increment=subIncrement;if(subShape==0)subModulator-=analoguePolyBlep(v.subPhase,increment);if(subShape==1)subModulator+=analoguePolyBlep(v.subPhase,increment)-analoguePolyBlep(v.subPhase-.48,increment);if(std::abs(increment)>=.5)subModulator=0;}
+-                const float carrier=juce::jlimit(0.f,1.f,baseGain1+baseGain2);
+-                rawSub=infinity::subVoltage(v.subEnvelope,carrier)*infinity::subBody(subModulator);
+-            }
+-            if(weight>0.f&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0){
+-                const float oscillatorLevel=juce::jlimit(0.f,1.f,voiceGain1+voiceGain2);
+-                const float existingOctaveSub=subRatio==.5?voiceSubLevel:0.f;
+-                foundation=lowWeight.addFoundation(freq,v.weightPhase,oscillatorLevel,existingOctaveSub,weight);
+-                // Identical phases in normal note-on use cost nothing extra.
+-                // Crossfade phase references if SUB/weight were toggled mid-note.
+-                if(shareFoundation&&std::abs(v.subPhase-v.weightPhase)>1.e-10)
+-                    foundation+=density*(lowWeight.foundationAtPhase(freq,v.subPhase,oscillatorLevel,existingOctaveSub,weight)-foundation);
+-            }
+-            v.idleRateA=freq*tune1*driftA/sr;v.idleRateB=freq*tune2*driftB/sr;
+-            const auto readModulator=[&](double phase,int shape,float scan,double increment){
+-                if(cleanVco&&std::abs(increment)>=.5)return 0.f;
+-                float value=readWave(phase,shape,scan,increment);
+-                if(cleanVco&&scan==0){
+-                    if(shape==0)value-=analoguePolyBlep(phase,increment);
+-                    if(shape==1)value+=analoguePolyBlep(phase,increment)-analoguePolyBlep(phase-(.48+detail[5]*drift[1]*pulseDriftScale),increment);
+-                }
+-                return value;
+-            };
+-            const float sourceA=warp2==4?subModulator:warp2==1?readModulator(v.phaseA.main(),wave,scanA,v.idleRateA*unisonRates1[0]):0.0f;
+-            const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phaseB.main(),secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
+             const auto stack=[&](infinity::OscillatorPhaseBank& phaseBank,double rate,const auto& rates,
+                                   int count,int shape,float width,float gain,float /*blend*/,float detuneScale,double offset,int requestedWarp,float amount,float modulator,float scan,int oscillator){
+                 const int warp=SynthOnly?0:requestedWarp;

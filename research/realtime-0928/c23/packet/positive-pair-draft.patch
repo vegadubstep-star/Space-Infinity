@@ -1,0 +1,190 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -11,6 +11,7 @@
+ #include "AdjacentTable16.h"
+ #include "NoteContinuation22.h"
+ #include "OscPost23.h"
++#include "PositivePair23.h"
+ #include <tuple>
+ #include "VectorWarp16.h"
+ #include "PackedMip0.h"
+@@ -2163,14 +2164,7 @@
+             finishNoteAfterFilter(voiceSlot,v,data,filtered,filteredSide,movingModulation);
+         };
+ #if defined(__x86_64__) || defined(_M_X64)
+-        struct PendingTableNote {
+-            size_t slot;
+-            NotePostData post;
+-            double freq;
+-            std::array<double,2> rate,lod;
+-            std::array<float,2> stackLevel,width,amount;
+-            std::array<bool,2> top;
+-        };
++        using PendingTableNote=infinity::tile23::PreparedPositivePair;
+         std::array<PendingTableNote,24> tableNotes;
+         size_t tableCount=0;
+         const auto tableShape=[](int shape,float scan){
+@@ -2181,7 +2175,12 @@
+         // local modulation, all warp/FM, filter level-match accumulation,
+         // and uncommon topologies on their original path.
+         const std::array<bool,2> packetSaw{wave==0&&commonScanA==0.f,secondWave==0&&commonScanB==0.f};
+-        const bool packetTableFrame=packedMode==4&&packedTableBank!=nullptr&&batchPost&&voiceMode==0&&voiceWork.count>=8&&!matchFilter&&!localModulation&&preFilterDrive==0.f&&
++        const bool pairDispatchRequested=(packedMode==4&&packedTableBank!=nullptr)
++#if defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH)
++            ||(packedMode<2&&useAvx2Saw)
++#endif
++            ;
++        const bool positivePairFrame=pairDispatchRequested&&batchPost&&voiceMode==0&&voiceWork.count>=8&&!matchFilter&&!localModulation&&preFilterDrive==0.f&&
+             sharedScan&&sharedUnison&&cleanVco&&warp1==0&&warp2==0&&
+             !sparseEligibleBlock[0]&&!sparseEligibleBlock[1]&&unison1>1&&unison2>1&&
+             stackGeometry[0].total==16&&stackGeometry[1].total==16&&
+@@ -2189,6 +2188,19 @@
+             (packetSaw[0]||tableShape(wave,commonScanA))&&(packetSaw[1]||tableShape(secondWave,commonScanB))&&
+             (wave!=1||detail[5]==0.f)&&(secondWave!=1||detail[5]==0.f)&&
+             std::isfinite(commonScanA)&&std::isfinite(commonScanB);
++        const bool packetTableFrame=packedMode==4&&packedTableBank!=nullptr&&positivePairFrame;
++#if defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH)
++        const bool adjacentPairFrame=packedMode<2&&positivePairFrame&&useAvx2Saw;
++        std::array<infinity::tile23::PositiveStackView,2> adjacentPairBank{};
++        if(adjacentPairFrame)for(size_t osc=0;osc<2;++osc){
++            const auto& ratios=osc==0?unisonRates1:unisonRates2;
++            const auto& geometry=stackGeometry[osc];
++            const int shape=osc==0?wave:secondWave;
++            adjacentPairBank[osc]={ratios.data(),unisonRateRamps[osc].logarithms.data(),geometry.weights.data(),
++                geometry.stereoSpread.data(),infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),
++                    shape>30?shape-1:shape,osc==0?commonScanA:commonScanB),packetSaw[osc]};
++        }
++#endif
+ #endif
+ #endif
+         // Prepare one note through the envelope, coefficient, layer,
+@@ -2413,6 +2425,67 @@
+             const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phaseB.main(),secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
+             return SynthPrefix{freq,driftA,driftB,scanA,scanB,sourceA,sourceB};
+         };
++#if defined(__x86_64__) || defined(_M_X64)
++        const auto preparePositivePair=[&](Voice& v,size_t voiceSlot,const NoteSetup& setup,const SynthPrefix& synth,
++            float raw,float rawSide,float rawSub,float bypass,float bypassSide,float foundation,const auto& levelForVoice,
++            PendingTableNote& item){
++            const auto& voiceDetune=setup.voiceDetune;
++            const auto& voiceGain1=setup.voiceGain1;
++            const auto& voiceGain2=setup.voiceGain2;
++            const auto& voiceWidth1=setup.voiceWidth1;
++            const auto& voiceWidth2=setup.voiceWidth2;
++            const auto& movingModulation=setup.movingModulation;
++            const auto& filterEnv=setup.filterEnv;
++            const auto& layerGainA=setup.layerGainA;
++            const auto& layerGainB=setup.layerGainB;
++            const auto& voiceSubLevel=setup.voiceSubLevel;
++            const auto& voiceSignature=setup.voiceSignature;
++            const auto& voiceFc=setup.voiceFc;
++            const auto& voiceRes=setup.voiceRes;
++            const auto& voiceOnePole=setup.voiceOnePole;
++            const auto& voiceG=setup.voiceG;
++
++            const auto [freq,driftA,driftB,scanA,scanB,sourceA,sourceB]=synth;
++            (void)sourceA;(void)sourceB;
++            if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&voiceDetune==smoothedDetune&&voiceGain1>0.f&&voiceGain2>0.f&&
++               voiceWidth1>0.f&&voiceWidth2>0.f&&scanA==commonScanA&&scanB==commonScanB){
++                const std::array<double,2> packetRates{freq*tune1*driftA/sr,
++                    freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr};
++                const std::array<float,2> packetWidths{voiceWidth1,voiceWidth2};
++                const std::array<float,2> packetGains{voiceGain1,voiceGain2};
++                std::array<float,2> packetLevels{};
++                bool packetPositive=true;
++                for(size_t osc=0;osc<2;++osc){
++                    const auto& geometry=stackGeometry[osc];
++                    const auto width=packetWidths[osc];
++                    const float widthBalance=voiced?(width==baseStackWidth[osc]?baseStackWidthGain[osc]:
++                        1/std::sqrt(1+width*width*geometry.spreadPower)):1.f;
++                    packetLevels[osc]=packetGains[osc]*widthBalance*stackInverseNorm[osc];
++                    packetPositive=packetPositive&&packetRates[osc]>0.&&std::isfinite(packetRates[osc])&&
++                        packetRates[osc]<512.*unisonRateRamps[osc].topMipRateLimit()&&packetLevels[osc]*stackMinWeight[osc]>0.f;
++                }
++                if(packetPositive){
++                    item.slot=voiceSlot;item.freq=freq;item.rate=packetRates;item.stackLevel=packetLevels;item.width=packetWidths;
++                    item.amount={juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),
++                                 juce::jlimit(0.0f,1.0f,warpAmount2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB)};
++                    for(size_t osc=0;osc<2;++osc){
++                        item.top[osc]=std::abs(packetRates[osc])<unisonRateRamps[osc].topMipRateLimit();
++                        if(!packetSaw[osc]&&!item.top[osc]){
++                            if(packetRates[osc]!=v.cachedLodRate[osc]){
++                                v.cachedLodRate[osc]=packetRates[osc];v.cachedBaseLod[osc]=std::log2(std::max(1.e-30,std::abs(packetRates[osc])*1024));
++                            }
++                            item.lod[osc]=v.cachedBaseLod[osc];
++                        }else item.lod[osc]=-1024.; // exact zero clamp for mixed-mip lanes.
++                    }
++                    const float packetNoise=sharedNoise?commonNoise:juce::jlimit(0.0f,1.0f,levelForVoice(0,live[3])+.5f*movingModulation[11]);
++                    item.post={raw,rawSide,rawSub,bypass,bypassSide,foundation,voiceGain1,voiceGain2,
++                        voiceSubLevel,packetNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG,v.env,v.subEnvelope,v.musicalTail.active};
++                    return true;
++                }
++            }
++            return false;
++        };
++#endif
+         for(size_t workSlot=0;workSlot<voiceWork.count;){
+             const auto voiceSlot=voiceWork.indices[workSlot];
+             auto& v=voices[voiceSlot];
+@@ -3038,43 +3111,27 @@
+             };
+ #if defined(__x86_64__) || defined(_M_X64)
+ #if defined(__x86_64__) || defined(_M_X64)
+-            if(packetTableFrame&&infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&voiceDetune==smoothedDetune&&voiceGain1>0.f&&voiceGain2>0.f&&
+-               voiceWidth1>0.f&&voiceWidth2>0.f&&scanA==commonScanA&&scanB==commonScanB){
+-                const std::array<double,2> packetRates{freq*tune1*driftA/sr,
+-                    freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr};
+-                const std::array<float,2> packetWidths{voiceWidth1,voiceWidth2};
+-                const std::array<float,2> packetGains{voiceGain1,voiceGain2};
+-                std::array<float,2> packetLevels{};
+-                bool packetPositive=true;
+-                for(size_t osc=0;osc<2;++osc){
+-                    const auto& geometry=stackGeometry[osc];
+-                    const auto width=packetWidths[osc];
+-                    const float widthBalance=voiced?(width==baseStackWidth[osc]?baseStackWidthGain[osc]:
+-                        1/std::sqrt(1+width*width*geometry.spreadPower)):1.f;
+-                    packetLevels[osc]=packetGains[osc]*widthBalance*stackInverseNorm[osc];
+-                    packetPositive=packetPositive&&packetRates[osc]>0.&&std::isfinite(packetRates[osc])&&
+-                        packetRates[osc]<512.*unisonRateRamps[osc].topMipRateLimit()&&packetLevels[osc]*stackMinWeight[osc]>0.f;
+-                }
+-                if(packetPositive){
+-                    auto& item=tableNotes[tableCount++];
+-                    item.slot=voiceSlot;item.freq=freq;item.rate=packetRates;item.stackLevel=packetLevels;item.width=packetWidths;
+-                    item.amount={juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),
+-                                 juce::jlimit(0.0f,1.0f,warpAmount2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB)};
+-                    for(size_t osc=0;osc<2;++osc){
+-                        item.top[osc]=std::abs(packetRates[osc])<unisonRateRamps[osc].topMipRateLimit();
+-                        if(!packetSaw[osc]&&!item.top[osc]){
+-                            if(packetRates[osc]!=v.cachedLodRate[osc]){
+-                                v.cachedLodRate[osc]=packetRates[osc];v.cachedBaseLod[osc]=std::log2(std::max(1.e-30,std::abs(packetRates[osc])*1024));
+-                            }
+-                            item.lod[osc]=v.cachedBaseLod[osc];
+-                        }else item.lod[osc]=-1024.; // exact zero clamp for mixed-mip lanes.
+-                    }
+-                    const float packetNoise=sharedNoise?commonNoise:juce::jlimit(0.0f,1.0f,levelForVoice(0,live[3])+.5f*movingModulation[11]);
+-                    item.post={raw,rawSide,rawSub,bypass,bypassSide,foundation,voiceGain1,voiceGain2,
+-                        voiceSubLevel,packetNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG,v.env,v.subEnvelope,v.musicalTail.active};
++            if(packetTableFrame&&preparePositivePair(v,voiceSlot,setup,synth,raw,rawSide,rawSub,bypass,bypassSide,foundation,
++                levelForVoice,tableNotes[tableCount])){++tableCount;continue;}
++#if defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH)
++            if(adjacentPairFrame){
++                PendingTableNote item;
++                if(preparePositivePair(v,voiceSlot,setup,synth,raw,rawSide,rawSub,bypass,bypassSide,foundation,levelForVoice,item)){
++                    infinity::tile23::renderPreparedPair(v,1,adjacentPairBank,&item,
++                        [&](size_t osc,int,PendingTableNote& prepared,float prior,float priorSide){
++                            auto& data=prepared.post;
++                            v.priorWarpMod[osc]=0.f;v.priorWarpAmount[osc]=prepared.amount[osc];
++                            v.priorWarpSpread[osc]=manualUnison?warpSpread[osc]:0;v.priorWarpMode[osc]=0;
++                            if(osc==0)finishOscA(v,data.raw,data.rawSide,data.bypass,data.bypassSide,prior,priorSide,
++                                data.voiceSignature,data.voiceGain1,prepared.width[0],prepared.freq);
++                            else finishOscB(v,data.raw,data.rawSide,data.bypass,data.bypassSide,prior,priorSide,
++                                data.voiceSignature,data.voiceGain2,prepared.width[1],prepared.freq);
++                        });
++                    finishNote(voiceSlot,v,item.post,movingModulation);
+                     continue;
+                 }
+             }
++#endif
+ #endif
+             const float beforeA=raw,beforeSideA=rawSide;
+             stack(v.phaseA,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,infinity::renderdispatch::sourceOf<SynthOnly>(v)==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
