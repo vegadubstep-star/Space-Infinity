@@ -1,0 +1,94 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -2210,13 +2210,34 @@
+             std::isfinite(commonScanA)&&std::isfinite(commonScanB);
+ #endif
+ #endif
+-        for(size_t workSlot=0;workSlot<voiceWork.count;){
+-            const auto voiceSlot=voiceWork.indices[workSlot];
+-            auto& v=voices[voiceSlot];
+-            if(!v.active&&v.retireRemaining<=0){voiceWork.retire(workSlot,s);continue;}
+-            ++workSlot;
+-            if(v.retireRemaining>0){const float t=float(v.retireRemaining)/v.retireLength;const float fade=.5f-.5f*std::cos(juce::MathConstants<float>::pi*t);v.lastL=v.tailL*fade;v.lastR=v.tailR*fade;sumVoice(voiceSlot,v.lastL,v.lastR);--v.retireRemaining;continue;}
+-            if(userSample(infinity::renderdispatch::sourceOf<SynthOnly>(v)) && v.sampleRevision!=renderMedia->sample->revision){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
++        // Prepare one note through the envelope, coefficient, layer,
++        // glide and drift stages. Retirement is a decision only. The
++        // caller commits retireVoice after previous frame output is
++        // canonical; this preserves the existing immediate path.
++        struct NoteSetup {
++            std::array<float,3> voiceLfoValues;
++            std::array<float,28> movingModulation;
++            float voiceSubLevel;
++            float voiceSignature;
++            float filterEnv;
++            float voiceFc;
++            double voiceG;
++            float voiceOnePole;
++            float voiceRes;
++            float voiceDetune;
++            float baseGain1;
++            float baseGain2;
++            float layerGainA;
++            float layerGainB;
++            float voiceGain1;
++            float voiceGain2;
++            float voiceWidth1;
++            float voiceWidth2;
++            std::array<float,2> drift;
++            float pitchOffset;
++            double playbackStep;
++        };
++        const auto prepareNote=[&](size_t voiceSlot,Voice& v,NoteSetup& setup){
+             if(localModulation&&!voiceSpecificLfos)voiceModulation=sharedMovingModulation;
+             auto voiceLfoValues=lfoValues;
+             bool memoHit=false;
+@@ -2333,7 +2354,7 @@
+                 v.env=std::min(1.0f,v.env+voiceAttackStep);
+                 v.decaying=v.env>=1.0f;
+             }else v.env+=juce::jlimit(-voiceDecayStep,voiceDecayStep,voiceSustain-v.env);
+-            if(v.released&&v.env<(v.musicalTail.active?.0003f:.0001f)){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
++            if(v.released&&v.env<(v.musicalTail.active?.0003f:.0001f))return false;
+             if(glideSeconds<=0||v.glideProgress>=1){v.pitch=v.note;v.glideProgress=1;}
+             else {v.glideProgress=juce::jmin(1.0,v.glideProgress+glideStep);const double t=v.glideProgress;v.pitch=v.glideStart+(v.note-v.glideStart)*(t*t*(3-2*t));}
+             if(voiceMode==1&&!v.released){monoGlideValid=true;monoGlidePitch=v.pitch;monoGlideChannel=v.channel;monoGlideSource=infinity::renderdispatch::sourceOf<SynthOnly>(v);}
+@@ -2348,6 +2369,40 @@
+                 const double sampleGlide=exp2OrUnity((v.pitch-v.note+sampleMotion)/12.+sampleCents/1200.);
+                 playbackStep=v.sampleStep*sampleOctave*sampleGlide*bendRatio*(concertPitch/440.0)*fineSampleRatio;
+             }
++            setup={voiceLfoValues, movingModulation, voiceSubLevel, voiceSignature, filterEnv, voiceFc, voiceG, voiceOnePole, voiceRes, voiceDetune, baseGain1, baseGain2, layerGainA, layerGainB, voiceGain1, voiceGain2, voiceWidth1, voiceWidth2, drift, pitchOffset, playbackStep};
++            return true;
++        };
++        for(size_t workSlot=0;workSlot<voiceWork.count;){
++            const auto voiceSlot=voiceWork.indices[workSlot];
++            auto& v=voices[voiceSlot];
++            if(!v.active&&v.retireRemaining<=0){voiceWork.retire(workSlot,s);continue;}
++            ++workSlot;
++            if(v.retireRemaining>0){const float t=float(v.retireRemaining)/v.retireLength;const float fade=.5f-.5f*std::cos(juce::MathConstants<float>::pi*t);v.lastL=v.tailL*fade;v.lastR=v.tailR*fade;sumVoice(voiceSlot,v.lastL,v.lastR);--v.retireRemaining;continue;}
++            if(userSample(infinity::renderdispatch::sourceOf<SynthOnly>(v)) && v.sampleRevision!=renderMedia->sample->revision){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
++            NoteSetup setup;
++            if(!prepareNote(voiceSlot,v,setup)){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
++            const auto& voiceLfoValues=setup.voiceLfoValues;
++            const auto& movingModulation=setup.movingModulation;
++            const auto& voiceSubLevel=setup.voiceSubLevel;
++            const auto& voiceSignature=setup.voiceSignature;
++            const auto& filterEnv=setup.filterEnv;
++            const auto& voiceFc=setup.voiceFc;
++            const auto& voiceG=setup.voiceG;
++            const auto& voiceOnePole=setup.voiceOnePole;
++            const auto& voiceRes=setup.voiceRes;
++            const auto& voiceDetune=setup.voiceDetune;
++            const auto& baseGain1=setup.baseGain1;
++            const auto& baseGain2=setup.baseGain2;
++            const auto& layerGainA=setup.layerGainA;
++            const auto& layerGainB=setup.layerGainB;
++            const auto& voiceGain1=setup.voiceGain1;
++            const auto& voiceGain2=setup.voiceGain2;
++            const auto& voiceWidth1=setup.voiceWidth1;
++            const auto& voiceWidth2=setup.voiceWidth2;
++            const auto& drift=setup.drift;
++            const auto& pitchOffset=setup.pitchOffset;
++            const auto& playbackStep=setup.playbackStep;
++            const auto levelForVoice=[&](int which,float base){float value=base;for(int i=0;i<levelRouteCounts[size_t(which)];++i){const auto& route=levelRoutes[size_t(which)][size_t(i)];if(!route.enabled)continue;const float source=route.source==9?v.env:voiceLfoValues[size_t(route.source-3)];value+=route.depth*(route.bipolar?2*source-1:source);}return juce::jlimit(0.f,1.f,value);};
+             float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;
+             float sampleEndGain=1.f;
+             const auto readRefinedLoop=[&](auto& loop,const float* l,const float* r,int start,int end,double& pos,

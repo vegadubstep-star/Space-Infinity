@@ -1,0 +1,66 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -1487,7 +1487,7 @@
+     pitchBend.setTargetValue(juce::jlimit(-downLimit,upLimit,hostBend+midiBendValue()));
+     for(auto& voice:voices)if(voice.active&&infinity::renderdispatch::sourceOf<SynthOnly>(voice)!=0){
+         if(userSample(infinity::renderdispatch::sourceOf<SynthOnly>(voice))&&voice.sampleRevision!=renderMedia->sample->revision)continue;
+-        const int oldStart=voice.sampleStart,oldEnd=voice.sampleEnd;
++        const int oldStart=voice.sampleStart,oldEnd=voice.sampleEnd,oldLoopStart=voice.sampleLoopStart,oldLoopEnd=voice.mappedLoopEnd;
+         const double previousStep=voice.sampleStep;
+         updateSampleVoice(voice);
+         const bool reversed=(previousStep<0)!=(voice.sampleStep<0);
+@@ -1505,6 +1505,8 @@
+         // Native candidate9 still showed trim/reversal transients. Smooth
+         // only the sample source, preserving the separate synth oscillator
+         // and VCA. A simultaneous trim+reverse starts one bounded fade.
++        if(reversed||oldStart!=voice.sampleStart||oldEnd!=voice.sampleEnd||oldLoopStart!=voice.sampleLoopStart||oldLoopEnd!=voice.mappedLoopEnd)
++            sampleVoiceState[size_t(&voice-voices.data())].sustainLoopExit.reset();
+         if(declick&&(reversed||clampedWithFade))voice.sampleDirectionFade.begin(sr);
+     }
+ 
+@@ -2338,6 +2340,8 @@
+                         double x=std::fmod(v.samplePosition-v.sampleLoopStart,length);if(x<0)x+=length;v.samplePosition=v.sampleLoopStart+x;
+                     }
+                     const bool refinedLoop=refined&&looping&&(reverse?v.samplePosition<=v.mappedLoopEnd:v.samplePosition>=v.sampleLoopStart);
++                    const bool smoothSustainExit=refined&&declick&&!originalSample&&!wideSampleSeamResearch&&region.loop==2&&v.sampleLoop;
++                    if(!smoothSustainExit)sampleState.sustainLoopExit.reset();
+                     if(!refinedLoop&&(v.samplePosition<v.sampleStart||v.samplePosition>v.sampleEnd)){
+                         v.sampleFinished=true;if(!sampleLayer){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
+                     }
+@@ -2350,6 +2354,18 @@
+                         else if(inLoop&&sampleLoopFade>0&&!refined)value=infinity::sampleread::loop(l,r,v.sampleLoopStart,v.mappedLoopEnd,v.samplePosition,sampleLoopFade*sample.sampleRate*.001,reverse);
+                         else if(refined)value=infinity::sampleread::FidelityReader::stereo(l,r,v.sampleStart,v.sampleEnd,v.samplePosition,step);
+                         else value={infinity::sampleread::cubic(l,v.sampleStart,v.sampleEnd,v.samplePosition),infinity::sampleread::cubic(r,v.sampleStart,v.sampleEnd,v.samplePosition)};
++                        if(smoothSustainExit){
++                            if(refinedLoop)sampleState.sustainLoopExit.remember(true);
++                            else if(v.released){
++                                // Only the new one-shot trajectory gets its natural
++                                // end fade, before bridging the release discontinuity.
++                                const float endGain=infinity::sampleread::endFade(v.samplePosition,v.sampleStart,v.sampleEnd,playbackStep,sr*.0015);
++                                value[0]*=endGain;value[1]*=endGain;
++                                const double fade=juce::jmax(sampleLoopFade,1.5f)*sample.sampleRate*.001;
++                                value=sampleState.sustainLoopExit.release(sampleState.fidelityLoop,l,r,v.sampleLoopStart,v.mappedLoopEnd,
++                                    v.samplePosition,fade,reverse,playbackStep,sr,value,v.sampleStart,v.sampleEnd);
++                            }else sampleState.sustainLoopExit.remember(false);
++                        }
+                         raw=(value[0]+value[1])*.5f;rawSide=(value[0]-value[1])*.5f;
+                     }
+                 }else{
+--- a/native-vst3/Source/VoiceState.h
++++ b/native-vst3/Source/VoiceState.h
+@@ -5,6 +5,7 @@
+ #include "ExtendedEngine.h"
+ #include "SampleBlend.h"
+ #include "SampleFidelity.h"
++#include "SustainLoopExit22.h"
+ #include "SampleDirectionFade.h"
+ #include "ExactExp2Cache.h"
+ #include "OscillatorPhaseBank.h"
+@@ -21,6 +22,7 @@
+         infinity::Granulator granular,granularRight;
+         infinity::SampleCloud cloud;infinity::SamplePolish samplePolish;
+         infinity::sampleread::FidelityLoop fidelityLoop;
++        infinity::sampleread::SustainLoopExit sustainLoopExit;
+ };
+     struct InfinityHotVoice {
+         infinity::VoiceFilterCoefficients filterCoefficients;

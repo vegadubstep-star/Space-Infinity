@@ -1,0 +1,230 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -10,6 +10,7 @@
+ #include "UnisonTableContiguous.h"
+ #include "AdjacentTable16.h"
+ #include "NoteContinuation22.h"
++#include <tuple>
+ #include "VectorWarp16.h"
+ #include "PackedMip0.h"
+ #include "StereoCircuitKernels.h"
+@@ -1709,6 +1710,95 @@
+     bool stableCommonReady=false;
+     std::array<infinity::PreparedNoteKinetics,std::tuple_size<decltype(voices)>::value> preparedNoteKinetics;
+     uint32_t preparedNoteMask=0;
++    // Extract only post-MIDI control preparation. Existing single-frame
++    // invocation is deliberately unchanged; future bounded tiles may use
++    // this only when the global coefficient mutation and work-count
++    // dependencies satisfy the stricter temporal eligibility contract.
++    const auto captureRenderFrame=[&](int s,const infinity::RenderScalarFrame& scalar){
++        const float smoothedDetune=scalar.detune;
++        lfoPhase+=lfoRate/sr;if(lfoPhase>=1)lfoPhase-=1;
++        std::array<float,3> lfoValues{};
++        for(size_t lfo=0;lfo<3;++lfo){
++            if(!lfoEnabled[lfo])continue;
++            lfoValues[lfo]=preparedLfos[lfo].output(curves[lfo],timing[lfo],designerPhase[lfo],designerAge[lfo],designerMemory[lfo]);designerAge[lfo]+=1/sr;
++            advanceLfo(lfo,designerPhase[lfo]);
++        }
++        // Free/mono LFO routing is identical for every voice. Evaluate it once
++        // in the original summation order; poly retrigger modes retain their
++        // per-voice path, followed by the voice's own amp-envelope routes.
++        std::array<float,28> sharedMovingModulation{};
++        if(!voiceSpecificLfos)for(size_t lfo=0;lfo<3;++lfo)if(lfoEnabled[lfo])routeDynamic(sharedMovingModulation,lfo,lfoValues[lfo]);
++        const float movement=lfoValues[0];
++        const float smoothedInputDrive=scalar.inputDrive;
++        const float preFilterDrive=(studioFlow||declick)&&!originalSample?juce::jlimit(0.f,1.f,smoothedInputDrive+inputDriveModulation):inputDriveTarget;
++        if(refined){if(!fixedScalarFrame||s==0)inputColour.configure(preFilterDrive,18);}
++        else if(preFilterDrive>0&&filterMode!=6&&preFilterDrive!=priorInputDrive){
++            legacyInputGain=1+12*preFilterDrive;
++            const float legacyNormalisation=1/std::tanh(legacyInputGain);
++            legacyInputNormalisation=studioFlow?1+preFilterDrive*(legacyNormalisation-1):legacyNormalisation;
++            priorInputDrive=preFilterDrive;
++        }
++        const float lfo=lfoDepth==0.f?0.f:std::sin(float(juce::MathConstants<double>::twoPi*lfoPhase));
++        const auto& live=scalar.live;const auto& scanned=scalar.scanned;
++        const float character=scalar.character,labLevel=scalar.labLevel;
++        const float signatureStrength=scalar.signature,density=scalar.density;
++        // Authored curves are shared by all voices at the current control
++        // frame. Only a moving Signature control changes their coefficients.
++        if(signatureStrength!=previousSignatureCurveStrength){
++            previousSignatureCurveStrength=signatureStrength;
++            for(int i=0;i<3;++i){
++                signatureAmpCurves[size_t(i)]=infinity::signatureCurve(ampCurves[size_t(i)],curveBase,signatureStrength,i,true);
++                signatureFilterCurves[size_t(i)]=infinity::signatureCurve(filterCurves[size_t(i)],curveBase,signatureStrength,i,false);
++            }
++        }
++        const auto& detail=scalar.detail;const auto& pan=scalar.pan;
++        if(!fixedScalarFrame||s==0)for(size_t i=0;i<sourcePanGains.size();++i)sourcePanGains[i].update(pan[i]);
++        const auto board=detail[1]>0?boardDrift.next(thermalSlew,thermalInterval):std::array<float,2>{};
++        const float voiceStereo=scalar.stereo,range=scalar.range,voltageBlend=scalar.voltageBlend;
++        const float wanderScale=scalar.wanderScale,thermalScale=scalar.thermalScale,voicePitchScale=scalar.voicePitchScale,
++            filterSpreadScale=scalar.filterSpreadScale,voiceLevelScale=scalar.voiceLevelScale,pulseDriftScale=scalar.pulseDriftScale;
++        const infinity::DriftControls driftControls{extensionDriftA,extensionDriftB,soundLife,character,
++            detail[0],detail[1],detail[4],wanderScale,thermalScale,voicePitchScale,upgraded};
++        const bool signatureOnlyDrift=driftControls.signatureOnly();
++        const float commonTiming=scalar.commonTiming;
++        const std::array<float,5> colourInputs{detail[6],detail[7],detail[8],detail[9],range};
++        if((!fixedScalarFrame||s==0)&&(!colourPrepared||colourInputs!=priorColourInputs)){colour=AnalogueColourSettings::make(detail[6],detail[7],detail[8],detail[9],sr);voltageColour=AnalogueColourSettings::voltage(detail[6],detail[7],detail[8],detail[9],sr,range);priorColourInputs=colourInputs;colourPrepared=true;}
++
++        const float circuitDrive=scalar.circuitDrive,warmthDrive=scalar.warmthDrive,warmthBias=scalar.warmthBias;
++        if(character!=priorCharacter){warmthCentre=std::tanh(warmthBias);warmthScale=1.0f/std::tanh(warmthDrive);priorCharacter=character;}
++        const double bendExponent=masterOctave+pitchBend.getNextValue()/12.0;if(bendExponent!=cachedBendExponent){cachedBendExponent=bendExponent;cachedBendRatio=exp2OrUnity(bendExponent);}const double bendRatio=cachedBendRatio;
++        const float circuitCutoff=scalar.cutoff;
++        const float circuitResonance=scalar.resonance;
++        const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*exp2OrUnity(lfo*lfoDepth*2+movement*motionDepth*3));
++        const float weight=lowWeight.nextAmount();
++        const double fineSampleRatio=scalar.fineSampleRatio;
++        // No moving-envelope route or polyphonic LFO means these expressions
++        // are exactly identical for every note. Compute once per internal
++        // sample, not at reduced control rate. Local modulation retains the
++        // original per-note expressions and stereo/filter/phase state.
++        const bool shareControls=voiceWork.count>=4&&!localModulation;
++        const infinity::VoiceControlInputs controlInputs{attack,release,ampScale,attackStep,sustain,decayStep,
++            smoothedDetune,live[2],width1,width2,live[9],live[0],live[1],density,sr};
++        if(staticNoteControls&&shareControls&&!stableCommonReady){
++            stableCommon=infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
++            stableCommonReady=true;
++        }
++        const auto currentCommon=!shareControls||staticNoteControls?infinity::SharedVoiceControls{}:
++            infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
++        const auto& common=staticNoteControls?stableCommon:currentCommon;
++        const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
++            &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
++        const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
++        const bool memoFilterCoefficients=(notePipelineMode&1)!=0&&shareCutoff;
++        const bool sharedScan=shareControls&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
++        const float commonScanA=sharedScan?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanned[0]+modulation[23])+sharedMovingModulation[23]):0.f;
++        const float commonScanB=independentWTPos?scanned[1]:commonScanA;
++        const bool sharedSub=voiceWork.count>=4&&levelRouteCounts[1]==0;
++        const float commonSub=sharedSub?infinity::subGainTarget(juce::jlimit(0.f,1.f,live[4]),subEnabled):0.f;
++        const bool sharedNoise=shareControls&&levelRouteCounts[0]==0;
++        const float commonNoise=sharedNoise?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,live[3])+.5f*sharedMovingModulation[11]):0.f;
++        return std::tuple{lfoValues, sharedMovingModulation, preFilterDrive, lfo, board, driftControls, signatureOnlyDrift, bendRatio, fc, weight, shareControls, controlInputs, common, shareCutoff, commonCutoff, memoFilterCoefficients, sharedScan, commonScanA, commonScanB, sharedSub, commonSub, sharedNoise, commonNoise};
++    };
+     for(int s=0;s<b.getNumSamples();++s){
+         const auto& scalar=scalarFrame.next(readScalarFrame);
+         const float smoothedDetune=scalar.detune;
+@@ -1770,94 +1860,49 @@
+         }
+         if(midiDue){rebuildVoiceWork(s);preparedNoteMask=0;}
+         if(limitReleaseWork&&(s==0||midiDue))fadeOverBudgetReleases();
+-        lfoPhase+=lfoRate/sr;if(lfoPhase>=1)lfoPhase-=1;
+-        std::array<float,3> lfoValues{};
++        const auto frameValues=captureRenderFrame(s,scalar);
++        const auto& lfoValues=std::get<0>(frameValues);
++        const auto& sharedMovingModulation=std::get<1>(frameValues);
++        const auto& preFilterDrive=std::get<2>(frameValues);
++        const auto& lfo=std::get<3>(frameValues);
++        const auto& board=std::get<4>(frameValues);
++        const auto& driftControls=std::get<5>(frameValues);
++        const auto& signatureOnlyDrift=std::get<6>(frameValues);
++        const auto& bendRatio=std::get<7>(frameValues);
++        const auto& fc=std::get<8>(frameValues);
++        const auto& weight=std::get<9>(frameValues);
++        const auto& shareControls=std::get<10>(frameValues);
++        const auto& controlInputs=std::get<11>(frameValues);
++        const auto& common=std::get<12>(frameValues);
++        const auto& shareCutoff=std::get<13>(frameValues);
++        const auto& commonCutoff=std::get<14>(frameValues);
++        const auto& memoFilterCoefficients=std::get<15>(frameValues);
++        const auto& sharedScan=std::get<16>(frameValues);
++        const auto& commonScanA=std::get<17>(frameValues);
++        const auto& commonScanB=std::get<18>(frameValues);
++        const auto& sharedSub=std::get<19>(frameValues);
++        const auto& commonSub=std::get<20>(frameValues);
++        const auto& sharedNoise=std::get<21>(frameValues);
++        const auto& commonNoise=std::get<22>(frameValues);
++        float out=0,side=0;
+         std::array<float,28> voiceModulation; // initialized only for voice-local routes
+         infinity::LfoFrameMemo lfoMemo;
+         infinity::SharedVoiceControls localControls;
+         bool localControlsValid=false;
+-        for(size_t lfo=0;lfo<3;++lfo){
+-            if(!lfoEnabled[lfo])continue;
+-            lfoValues[lfo]=preparedLfos[lfo].output(curves[lfo],timing[lfo],designerPhase[lfo],designerAge[lfo],designerMemory[lfo]);designerAge[lfo]+=1/sr;
+-            advanceLfo(lfo,designerPhase[lfo]);
+-        }
+-        // Free/mono LFO routing is identical for every voice. Evaluate it once
+-        // in the original summation order; poly retrigger modes retain their
+-        // per-voice path, followed by the voice's own amp-envelope routes.
+-        std::array<float,28> sharedMovingModulation{};
+-        if(!voiceSpecificLfos)for(size_t lfo=0;lfo<3;++lfo)if(lfoEnabled[lfo])routeDynamic(sharedMovingModulation,lfo,lfoValues[lfo]);
+-        const float movement=lfoValues[0];
+-        const float smoothedInputDrive=scalar.inputDrive;
+-        const float preFilterDrive=(studioFlow||declick)&&!originalSample?juce::jlimit(0.f,1.f,smoothedInputDrive+inputDriveModulation):inputDriveTarget;
+-        if(refined){if(!fixedScalarFrame||s==0)inputColour.configure(preFilterDrive,18);}
+-        else if(preFilterDrive>0&&filterMode!=6&&preFilterDrive!=priorInputDrive){
+-            legacyInputGain=1+12*preFilterDrive;
+-            const float legacyNormalisation=1/std::tanh(legacyInputGain);
+-            legacyInputNormalisation=studioFlow?1+preFilterDrive*(legacyNormalisation-1):legacyNormalisation;
+-            priorInputDrive=preFilterDrive;
+-        }
+-        float out=0, side=0;const float lfo=lfoDepth==0.f?0.f:std::sin(float(juce::MathConstants<double>::twoPi*lfoPhase));
++        double filterInputPower=0,filterOutputPower=0;
++        infinity::FilterFrameMemo filterCoefficientMemo;
++        const auto panSignal=[](float& mid,float& side,float position){if(position==0)return;const float angle=(position+1)*juce::MathConstants<float>::pi*.25f;const float l=(mid+side)*(position>=1?0:std::cos(angle)*1.41421356237f),r=(mid-side)*(position<=-1?0:std::sin(angle)*1.41421356237f);mid=(l+r)*.5f;side=(l-r)*.5f;};
+         const auto& live=scalar.live;const auto& scanned=scalar.scanned;
+         const float character=scalar.character,labLevel=scalar.labLevel;
+         const float signatureStrength=scalar.signature,density=scalar.density;
+-        // Authored curves are shared by all voices at the current control
+-        // frame. Only a moving Signature control changes their coefficients.
+-        if(signatureStrength!=previousSignatureCurveStrength){
+-            previousSignatureCurveStrength=signatureStrength;
+-            for(int i=0;i<3;++i){
+-                signatureAmpCurves[size_t(i)]=infinity::signatureCurve(ampCurves[size_t(i)],curveBase,signatureStrength,i,true);
+-                signatureFilterCurves[size_t(i)]=infinity::signatureCurve(filterCurves[size_t(i)],curveBase,signatureStrength,i,false);
+-            }
+-        }
+         const auto& detail=scalar.detail;const auto& pan=scalar.pan;
+-        const auto panSignal=[](float& mid,float& side,float position){if(position==0)return;const float angle=(position+1)*juce::MathConstants<float>::pi*.25f;const float l=(mid+side)*(position>=1?0:std::cos(angle)*1.41421356237f),r=(mid-side)*(position<=-1?0:std::sin(angle)*1.41421356237f);mid=(l+r)*.5f;side=(l-r)*.5f;};
+-        if(!fixedScalarFrame||s==0)for(size_t i=0;i<sourcePanGains.size();++i)sourcePanGains[i].update(pan[i]);
+-        const auto board=detail[1]>0?boardDrift.next(thermalSlew,thermalInterval):std::array<float,2>{};
+-        const float voiceStereo=scalar.stereo,range=scalar.range,voltageBlend=scalar.voltageBlend;
++        const float voiceStereo=scalar.stereo,voltageBlend=scalar.voltageBlend;
+         const float wanderScale=scalar.wanderScale,thermalScale=scalar.thermalScale,voicePitchScale=scalar.voicePitchScale,
+             filterSpreadScale=scalar.filterSpreadScale,voiceLevelScale=scalar.voiceLevelScale,pulseDriftScale=scalar.pulseDriftScale;
+-        const infinity::DriftControls driftControls{extensionDriftA,extensionDriftB,soundLife,character,
+-            detail[0],detail[1],detail[4],wanderScale,thermalScale,voicePitchScale,upgraded};
+-        const bool signatureOnlyDrift=driftControls.signatureOnly();
+         const float commonTiming=scalar.commonTiming;
+-        const std::array<float,5> colourInputs{detail[6],detail[7],detail[8],detail[9],range};
+-        if((!fixedScalarFrame||s==0)&&(!colourPrepared||colourInputs!=priorColourInputs)){colour=AnalogueColourSettings::make(detail[6],detail[7],detail[8],detail[9],sr);voltageColour=AnalogueColourSettings::voltage(detail[6],detail[7],detail[8],detail[9],sr,range);priorColourInputs=colourInputs;colourPrepared=true;}
+-
+         const float circuitDrive=scalar.circuitDrive,warmthDrive=scalar.warmthDrive,warmthBias=scalar.warmthBias;
+-        if(character!=priorCharacter){warmthCentre=std::tanh(warmthBias);warmthScale=1.0f/std::tanh(warmthDrive);priorCharacter=character;}
+-        const double bendExponent=masterOctave+pitchBend.getNextValue()/12.0;if(bendExponent!=cachedBendExponent){cachedBendExponent=bendExponent;cachedBendRatio=exp2OrUnity(bendExponent);}const double bendRatio=cachedBendRatio;
+-        const float circuitCutoff=scalar.cutoff;
+         const float circuitResonance=scalar.resonance;
+-        const float fc=juce::jlimit(20.0f,float(sr*0.4),(filterMode>=5?circuitCutoff:cutoff)*exp2OrUnity(lfo*lfoDepth*2+movement*motionDepth*3));
+-        double filterInputPower=0,filterOutputPower=0;
+-        const float weight=lowWeight.nextAmount();
+         const double fineSampleRatio=scalar.fineSampleRatio;
+-        // No moving-envelope route or polyphonic LFO means these expressions
+-        // are exactly identical for every note. Compute once per internal
+-        // sample, not at reduced control rate. Local modulation retains the
+-        // original per-note expressions and stereo/filter/phase state.
+-        const bool shareControls=voiceWork.count>=4&&!localModulation;
+-        const infinity::VoiceControlInputs controlInputs{attack,release,ampScale,attackStep,sustain,decayStep,
+-            smoothedDetune,live[2],width1,width2,live[9],live[0],live[1],density,sr};
+-        if(staticNoteControls&&shareControls&&!stableCommonReady){
+-            stableCommon=infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
+-            stableCommonReady=true;
+-        }
+-        const auto currentCommon=!shareControls||staticNoteControls?infinity::SharedVoiceControls{}:
+-            infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
+-        const auto& common=staticNoteControls?stableCommon:currentCommon;
+-        const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
+-            &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
+-        const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
+-        const bool memoFilterCoefficients=(notePipelineMode&1)!=0&&shareCutoff;
+-        infinity::FilterFrameMemo filterCoefficientMemo;
+-        const bool sharedScan=shareControls&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
+-        const float commonScanA=sharedScan?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanned[0]+modulation[23])+sharedMovingModulation[23]):0.f;
+-        const float commonScanB=independentWTPos?scanned[1]:commonScanA;
+-        const bool sharedSub=voiceWork.count>=4&&levelRouteCounts[1]==0;
+-        const float commonSub=sharedSub?infinity::subGainTarget(juce::jlimit(0.f,1.f,live[4]),subEnabled):0.f;
+-        const bool sharedNoise=shareControls&&levelRouteCounts[0]==0;
+-        const float commonNoise=sharedNoise?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,live[3])+.5f*sharedMovingModulation[11]):0.f;
+ #if defined(__x86_64__) || defined(_M_X64)
+         const infinity::postsoa::Controls postControls(signatureStrength,density);
+         // Dense packets amortise the extra dispatch and staging. Sparse,

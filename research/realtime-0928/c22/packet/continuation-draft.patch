@@ -1,0 +1,72 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -9,6 +9,7 @@
+ #include "UnisonPulseContiguous.h"
+ #include "UnisonTableContiguous.h"
+ #include "AdjacentTable16.h"
++#include "NoteContinuation22.h"
+ #include "VectorWarp16.h"
+ #include "PackedMip0.h"
+ #include "StereoCircuitKernels.h"
+@@ -1902,11 +1903,7 @@
+         // Note-local continuation. The original math is kept in shared
+         // scalar stages; only exact positive built-in table work may defer
+         // across independent notes. Global sums still use original slot order.
+-        struct NotePostData {
+-            float raw,rawSide,rawSub,bypass,bypassSide,foundation;
+-            float voiceGain1,voiceGain2,voiceSubLevel,voiceNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole;
+-            double voiceG;
+-        };
++        using NotePostData=infinity::tile22::NoteContinuation;
+         const auto finishOscA=[&](Voice& v,float& raw,float& rawSide,float& bypass,float& bypassSide,
+                                   float beforeA,float beforeSideA,float voiceSignature,
+                                   float voiceGain1,float voiceWidth1,double freq){
+@@ -1970,7 +1967,7 @@
+                 filtered=std::tanh(filtered*ratio);
+                 filteredSide=std::tanh(filteredSide*ratio);
+             }
+-            const float level=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
++            const float level=(1-ampVelocity+ampVelocity*v.velocity)*data.envelope*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
+             float body=filtered+rawSub+bypass;
+             if(foundation!=0)body+=foundation;
+             const float voltageL=body+filteredSide+bypassSide,voltageR=body-filteredSide-bypassSide;
+@@ -2025,8 +2022,8 @@
+             if(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0&&melt>0&&voiceGain1>0.000001f&&voiceGain2>0.000001f){const auto filtered=studio::oscillatorMelt(raw,rawSide,melt),direct=studio::oscillatorMelt(bypass,bypassSide,melt);raw=filtered[0];rawSide=filtered[1];bypass=direct[0];bypassSide=direct[1];}
+             // Reserve mixer headroom before either filter path. Never attenuate
+             // a sub-only patch or change the phase-modulation source.
+-            if(v.subEnvelope>0.f&&(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0||sampleLayer)){
+-                const float headroom=infinity::mainVoltageHeadroom(v.subEnvelope,juce::jlimit(0.f,1.f,voiceGain1+voiceGain2));
++            if(data.subEnvelope>0.f&&(infinity::renderdispatch::sourceOf<SynthOnly>(v)==0||sampleLayer)){
++                const float headroom=infinity::mainVoltageHeadroom(data.subEnvelope,juce::jlimit(0.f,1.f,voiceGain1+voiceGain2));
+                 raw*=headroom;rawSide*=headroom;bypass*=headroom;bypassSide*=headroom;
+             }
+             float subSide=0;sourcePanGains[2].apply(rawSub,subSide);raw+=rawSub*live[7];rawSide+=subSide*live[7];bypassSide+=subSide*(1-live[7]);rawSub*=1-live[7];
+@@ -2106,8 +2103,8 @@
+                 const double coefficient=voiceG/(1.0+voiceG);
+                 const float preDrive=upgraded?1+character*(.6f+drive*1.5f):1;
+                 const auto& coefficients=v.ladder[0].prepare(coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive,refined?.4f:.25f);
+-                const float left=v.ladder[0].processPrepared((raw+rawSide)*preDrive,coefficients,(v.musicalTail.active&&v.env<.055f)?2.e-6:(voiced?1.e-10:1.e-12));
+-                const float right=v.ladder[1].processPrepared((raw-rawSide)*preDrive,coefficients,(v.musicalTail.active&&v.env<.055f)?2.e-6:(voiced?1.e-10:1.e-12));
++                const float left=v.ladder[0].processPrepared((raw+rawSide)*preDrive,coefficients,(data.musicalTailActive&&data.envelope<.055f)?2.e-6:(voiced?1.e-10:1.e-12));
++                const float right=v.ladder[1].processPrepared((raw-rawSide)*preDrive,coefficients,(data.musicalTailActive&&data.envelope<.055f)?2.e-6:(voiced?1.e-10:1.e-12));
+                 filtered=0.5f*(left+right);
+                 filteredSide=0.5f*(left-right);
+             }else if(filterMode==0){
+@@ -2969,7 +2966,7 @@
+                     }
+                     const float packetNoise=sharedNoise?commonNoise:juce::jlimit(0.0f,1.0f,levelForVoice(0,live[3])+.5f*movingModulation[11]);
+                     item.post={raw,rawSide,rawSub,bypass,bypassSide,foundation,voiceGain1,voiceGain2,
+-                        voiceSubLevel,packetNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG};
++                        voiceSubLevel,packetNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG,v.env,v.subEnvelope,v.musicalTail.active};
+                     continue;
+                 }
+             }
+@@ -2986,7 +2983,7 @@
+             }
+             const float voiceNoise=sharedNoise?commonNoise:juce::jlimit(0.0f,1.0f,levelForVoice(0,live[3])+.5f*movingModulation[11]);
+             finishNote(voiceSlot,v,{raw,rawSide,rawSub,bypass,bypassSide,foundation,voiceGain1,voiceGain2,
+-                voiceSubLevel,voiceNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG},movingModulation);
++                voiceSubLevel,voiceNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG,v.env,v.subEnvelope,v.musicalTail.active},movingModulation);
+ #else
+             const float beforeA=raw,beforeSideA=rawSide;
+             stack(v.phaseA,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,infinity::renderdispatch::sourceOf<SynthOnly>(v)==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
