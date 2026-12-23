@@ -1,0 +1,6 @@
+variant,cases,affected,worse_channels,native_affected,native_worse_channels,max_accel_db,native_max_accel_db,max_step_db,max_delta
+shadow-result,22680,12852,1648,1428,124,21.5904,21.5904,13.3048,1.2120256
+residual-ungated,22680,12852,486,1428,66,9.30242,9.30242,7.68763,1.4270454
+residual-gated,22680,7829,17,1021,1,1.63698,0.252081,3.35831,1.4270454
+shadow-gated,22680,7829,42,1021,1,3.06143,0.252081,8.43824,1.2120256
+sustain-exit,22680,7829,18,1021,1,1.89986,0.252081,3.23224,1.1893876

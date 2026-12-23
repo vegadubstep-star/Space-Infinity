@@ -1,0 +1,1 @@
+lifecycle cases=240; 512 frames each; reset, trim change, short region, EOF/reverse; finite and exact after retirement/reset
