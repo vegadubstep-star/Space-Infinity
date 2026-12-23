@@ -64,6 +64,7 @@ public:
     int rateArchitectureForTesting() const noexcept {return renderOversampling;}
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
+    void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
     bool nativeEdgeQualityRequestedForTesting() const noexcept {return diagnosticRenderRate==1&&diagnosticNativeEdges;}
     // QA: compare placement of the same onset ramp before prepareToPlay.
     void useCircuitOnsetForTesting(bool enabled) noexcept {diagnosticCircuitOnset=enabled;}
@@ -284,6 +285,7 @@ private:
     juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
     bool diagnosticNativeEdges=false;
+    bool diagnosticPreparedNativeEdge=true;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;
     int renderOversampling=processingOversampling;

@@ -8,7 +8,8 @@ executables = [p.resolve() for p in root.rglob("*") if p.is_file() and p.name in
 assert len(executables) == 1, executables
 out = pathlib.Path("release/native-edge-quality").resolve()
 out.mkdir(parents=True, exist_ok=True)
-order = ["4x", "1x", "1x-hq", "1x-hq", "1x", "4x"]  # mirrored order
+order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
+factors = ("4x", "1x", "1x-hq-prev", "1x-hq")
 cases = {}
 first = {}
 for index, factor in enumerate(order):
@@ -16,8 +17,10 @@ for index, factor in enumerate(order):
     folder.mkdir(exist_ok=True)
     env = os.environ.copy()
     env["INFINITY_EDGE_EXPERIMENT"] = "1"
-    if factor == "1x-hq": env["INFINITY_EDGE_HQ"] = "1"
+    if factor in ("1x-hq-prev","1x-hq"): env["INFINITY_EDGE_HQ"] = "1"
     else: env.pop("INFINITY_EDGE_HQ",None)
+    if factor=="1x-hq-prev": env["INFINITY_EDGE_PREVIOUS"]="1"
+    else: env.pop("INFINITY_EDGE_PREVIOUS",None)
     if factor in first:
         env["INFINITY_RATE_NO_AUDIO"] = "1"
     else:
@@ -36,7 +39,7 @@ def db(x):
 
 summary = []
 for key, by_factor in sorted(cases.items()):
-    assert set(by_factor) == {"4x","1x","1x-hq"} and all(len(v) == 2 for v in by_factor.values()), key
+    assert set(by_factor) == set(factors) and all(len(v) == 2 for v in by_factor.values()), key
     values = {}
     for factor, rows in by_factor.items():
         values[factor] = {
@@ -112,12 +115,12 @@ def audio_metrics(path):
 audio = []
 files = sorted(p.relative_to(first["4x"]) for p in first["4x"].rglob("*.wav"))
 assert len(files)==125, (len(files),"missing reference WAVs")
-for factor in ("1x","1x-hq"):
+for factor in ("1x","1x-hq-prev","1x-hq"):
     assert sorted(p.relative_to(first[factor]) for p in first[factor].rglob("*.wav")) == files
 for file in files:
     ref = audio_metrics(first["4x"]/file)
     alternatives = {}
-    for factor in ("1x","1x-hq"):
+    for factor in ("1x","1x-hq-prev","1x-hq"):
         cur = audio_metrics(first[factor]/file)
         deltas = {k:cur[k]-ref[k] for k in ("rms_dbfs","peak_dbfs","mono_energy_relative_db","stereo_corr","centroid_hz","max_sample_step")}
         deltas["relative_band_db"] = {k:cur["relative_band_db"][k]-v for k,v in ref["relative_band_db"].items()}
@@ -131,6 +134,22 @@ for file in files:
         if abs(deltas["relative_band_db"]["2000-8000"])>1: flags.append("presence")
         alternatives[factor] = {"metrics":cur,"delta_from_4x":deltas,"review_flags":flags}
     audio.append({"file":str(file),"reference_4x":ref,"alternatives":alternatives})
+
+# Actual aligned processor render parity: a specialization must not silently
+# change oscillator character, phase, width or tails versus previous HQ.
+# Preserve every fixture, not just spectral summaries or a quiet section.
+hq_parity=[]
+for file in files:
+    rate, old=pcm(first["1x-hq-prev"]/file)
+    rate2, cur=pcm(first["1x-hq"]/file)
+    assert rate==rate2 and old.shape==cur.shape, file
+    diff=cur-old
+    rms=db(np.mean(diff*diff)/max(np.mean(old*old),1e-30))
+    peak=float(np.max(abs(diff)))
+    hq_parity.append({"file":str(file),"relative_null_db":rms,"peak_abs":peak})
+    hq_parity[-1]["pass"]=rms<=-90 and peak<=2.e-5
+(out/"prepared-hq-parity.json").write_text(json.dumps(hq_parity,indent=2),encoding="utf-8")
+print(f"Previous/new HQ aligned parity: {len(hq_parity)} fixtures, worst null {max(x['relative_null_db'] for x in hq_parity):.2f} dB, max difference {max(x['peak_abs'] for x in hq_parity):.8g}")
 
 # Outlier attribution: on Mac compare wall time with the current audio
 # thread's CPU time. Do not excuse wall-time deadline misses as harmless.
@@ -174,8 +193,10 @@ report = {"diagnostic_only":True,"outliers":outliers,"thread_summary":thread_sum
                          "1x-hq changes only the plain saw/pulse oscillator, not the final selective nonlinear DSP architecture. Windows thread cycles are raw diagnostic data, not time or an excuse for deadline misses.",
                          "No rate mode is approved for release by this script."]}
 (out/"rate-report.json").write_text(json.dumps(report,indent=2), encoding="utf-8")
-for factor in ("4x","1x","1x-hq"):
+for factor in factors:
     print(f"{factor}: deadline-passing cases {sum(row['factors'][factor]['deadline_pass'] for row in summary)}/{len(summary)}; "
           f"headroom cases {sum(row['factors'][factor]['headroom_pass'] for row in summary)}/{len(summary)}; "
           f"misses {sum(row['factors'][factor]['misses'] for row in summary)}")
-print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq")})
+print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq")})
+
+assert all(x["pass"] for x in hq_parity), [x for x in hq_parity if not x["pass"]]

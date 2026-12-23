@@ -49,6 +49,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     p->useRateArchitectureForTesting(rateMultiplier);
     const bool nativeEdgeExperiment=rateArchitecture&&std::getenv("INFINITY_EDGE_EXPERIMENT")!=nullptr;
     p->useNativeEdgeQualityForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_EDGE_HQ")!=nullptr);
+    p->usePreparedNativeEdgeForTesting(std::getenv("INFINITY_EDGE_PREVIOUS")==nullptr);
     auto set=[&](const juce::String& id,float value){
         auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());
         par->setValueNotifyingHost(par->convertTo0to1(value));

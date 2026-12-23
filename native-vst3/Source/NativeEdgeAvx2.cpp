@@ -120,6 +120,60 @@ EDGE_AVX2 void renderDisjointPulse16Avx2(const StepTable& t,double* phases,const
         for(int j=0;j<4;++j){mid+=a[j];if(width>0.f)side+=b[j];}
     }
 }
+// Caller proves normalized phases, positive steps and a conservative maximum
+// edge extent. Share the reciprocal pitch across the 16 taps; inverse ratios
+// were computed once for the entire oscillator bank, not per note/sample.
+// Mode 0: nearest saw; 1: adjacent pulse (overlap allowed); 2: disjoint pulse;
+// 3: saw with both same-period edges. All other pitches retain old renderer.
+template<int Mode>
+EDGE_AVX2 void renderPrepared(const StepTable& t,double* phases,const double* rates,
+    const double* inverseRates,const float* weights,const float* stereo,double pitch,
+    double duty,float level,float width,float& mid,float& side) noexcept{
+    const auto one=_mm256_set1_pd(1.),zero=_mm256_setzero_pd();
+    const auto pitch4=_mm256_set1_pd(pitch),duty4=_mm256_set1_pd(duty);
+    const auto inversePitch=_mm256_set1_pd(double(StepTable::resolution)/pitch);
+    const auto limit=_mm256_set1_pd(t.points);
+    const auto level4=_mm_set1_ps(level),width4=_mm_set1_ps(width);
+    const auto two=_mm_set1_ps(2.f);
+    for(int i=0;i<16;i+=4){
+        const auto step=_mm256_mul_pd(pitch4,_mm256_loadu_pd(rates+i));
+        const auto next=_mm256_add_pd(_mm256_loadu_pd(phases+i),step);
+        const auto phase=_mm256_sub_pd(next,_mm256_and_pd(_mm256_cmp_pd(next,one,_CMP_GE_OQ),one));
+        _mm256_storeu_pd(phases+i,phase);
+        const auto inv=_mm256_mul_pd(inversePitch,_mm256_loadu_pd(inverseRates+i));
+        __m128 wave;
+        if constexpr(Mode==1||Mode==2){
+            const auto high=_mm256_cmp_pd(phase,duty4,_CMP_LT_OQ);
+            const auto raw=_mm256_cvtpd_ps(_mm256_blendv_pd(_mm256_set1_pd(-1.),one,high));
+            const auto sign=_mm_add_ps(raw,raw);
+            const auto rise=_mm256_blendv_pd(_mm256_sub_pd(one,phase),phase,high);
+            const auto fall=_mm256_andnot_pd(_mm256_set1_pd(-0.),_mm256_sub_pd(phase,duty4));
+            if constexpr(Mode==2){
+                wave=_mm_add_ps(raw,_mm_mul_ps(sign,lookup(t.data(),_mm256_min_pd(rise,fall),inv,limit)));
+            }else{
+                // Keep rise then fall accumulation; both supports may be
+                // active. No discarded correction or approximation.
+                wave=_mm_add_ps(_mm_add_ps(raw,_mm_mul_ps(sign,lookup(t.data(),rise,inv,limit))),
+                    _mm_mul_ps(sign,lookup(t.data(),fall,inv,limit)));
+            }
+        }else{
+            wave=_mm_sub_ps(_mm256_cvtpd_ps(_mm256_sub_pd(_mm256_add_pd(phase,phase),one)),
+                edge(t.data(),phase,inv,limit,Mode==0,false));
+        }
+        const auto m=_mm_mul_ps(wave,_mm_mul_ps(level4,_mm_loadu_ps(weights+i)));
+        const auto s=_mm_mul_ps(_mm_mul_ps(m,width4),_mm_loadu_ps(stereo+i));
+        float a[4],b[4];_mm_storeu_ps(a,m);_mm_storeu_ps(b,s);
+        for(int j=0;j<4;++j){mid+=a[j];if(width>0.f)side+=b[j];}
+    }
+}
+EDGE_AVX2 void renderPreparedStack16Avx2(const StepTable& t,double* phases,const double* rates,
+    const double* inverseRates,const float* weights,const float* stereo,double pitch,double duty,
+    float level,float width,int mode,float& mid,float& side) noexcept{
+    if(mode==0)renderPrepared<0>(t,phases,rates,inverseRates,weights,stereo,pitch,duty,level,width,mid,side);
+    else if(mode==1)renderPrepared<1>(t,phases,rates,inverseRates,weights,stereo,pitch,duty,level,width,mid,side);
+    else if(mode==2)renderPrepared<2>(t,phases,rates,inverseRates,weights,stereo,pitch,duty,level,width,mid,side);
+    else renderPrepared<3>(t,phases,rates,inverseRates,weights,stereo,pitch,duty,level,width,mid,side);
+}
 EDGE_AVX2 void renderStackAvx2(const StepTable& t,double* phases,const double* rates,const float* weights,
                      const float* stereo,double pitch,double duty,float level,float width,
                      bool pulse,float& mid,float& side) noexcept{

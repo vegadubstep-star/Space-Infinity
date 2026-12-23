@@ -295,6 +295,11 @@ inline void renderPositive16(const StepTable& t,double* phases,const double* rat
 void renderDisjointPulse16Avx2(const StepTable&,double* phases,const double* rates,const float* weights,
                      const float* stereo,double pitch,double duty,float level,float width,
                      float& mid,float& side) noexcept;
+// Mode selection requires a full-stack upper extent proof; callers fall
+// back to the generic renderer for unsupported cases.
+void renderPreparedStack16Avx2(const StepTable&,double* phases,const double* rates,const double* inverseRates,
+    const float* weights,const float* stereo,double pitch,double duty,float level,float width,
+    int mode,float& mid,float& side) noexcept;
 void renderStackAvx2(const StepTable&,double* phases,const double* rates,const float* weights,
                      const float* stereo,double pitch,double duty,float level,float width,
                      bool pulse,float& mid,float& side) noexcept;

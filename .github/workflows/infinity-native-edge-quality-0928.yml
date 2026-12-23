@@ -13,12 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Recovery of missing ARM evidence for the exact DSP source in
-        # 84beb481: Windows completed every test; 3 consecutive macos-26
-        # allocations cancelled before runner assignment. One alternate
-        # standard public ARM64 label; no duplicate Windows workload.
-        # Restore paired Windows/Mac matrix for the next DSP code change.
-        os: [macos-15]
+        # Daniel requested independent Windows progression; ARM recovery
+        # cancelled before assignment on four attempts. No redundant job.
+        # Restore a standard free Mac label when available.
+        os: [windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     defaults:
@@ -57,6 +55,7 @@ jobs:
           test -n "$exe" && test -f "$exe"
           "$exe" > release/native-edge-quality/positive-stack-paired.csv
           "$exe" --disjoint > release/native-edge-quality/disjoint-pulse-paired.csv
+          "$exe" --prepared > release/native-edge-quality/prepared-avx2-paired.csv
 
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && steps.compile.outcome == 'success'

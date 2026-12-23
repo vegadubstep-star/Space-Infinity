@@ -1593,7 +1593,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         nativeEdgeQuality&&sharedUnison&&warp1==0&&warp2==0&&wave>=0&&wave<=1&&unison1>1,
         nativeEdgeQuality&&sharedUnison&&warp1==0&&warp2==0&&secondWave>=0&&secondWave<=1&&unison2>1};
 #if defined(__x86_64__) || defined(_M_X64)
-    if(useAvx2Saw)for(size_t osc=0;osc<2;++osc)
+    if(useAvx2Saw&&!diagnosticPreparedNativeEdge)for(size_t osc=0;osc<2;++osc)
         if(stackGeometry[osc].total==16)edgeInverseNeeded[osc]=false;
 #endif
     for(int s=0;s<b.getNumSamples();++s){
@@ -2133,6 +2133,22 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     const bool disjointPulse=shape==1&&geometry.total==16&&rate>0.&&detuneOffset==0.&&duty>0.&&duty<1.&&
                         rate<512.*rampLimit*(std::min)(duty,1.-duty)/edgeTable.radius;
 #if defined(__x86_64__) || defined(_M_X64)
+                    // Native-HQ diagnostic only. Prove the bound over the
+                    // entire ramp and reuse the shared inverse ratio bank.
+                    // The previous renderer remains selectable before prepare
+                    // for a same-binary, full-processor ABBA comparison.
+                    if(useAvx2Saw&&diagnosticPreparedNativeEdge&&edgeInverseNeeded[oscIndex]&&
+                        geometry.total==16&&rate>0.&&detuneOffset==0.){
+                        const double maxExtentRate=1024.*rampLimit/edgeTable.radius;
+                        const int mode=shape==0?(rate<.5*maxExtentRate?0:rate<maxExtentRate?3:-1):
+                            (disjointPulse?2:(duty>0.&&duty<1.&&rate<maxExtentRate*(std::min)(duty,1.-duty)?1:-1));
+                        if(mode>=0){
+                            infinity::nativeedge::renderPreparedStack16Avx2(edgeTable,phaseBank.data(),rates.data(),
+                                edgeInverseRates[oscIndex].data(),geometry.weights.data(),geometry.stereoSpread.data(),
+                                rate,duty,stackLevel,width,mode,raw,rawSide);
+                            rememberWarp();return;
+                        }
+                    }
                     if(useAvx2Saw&&disjointPulse){
                         infinity::nativeedge::renderDisjointPulse16Avx2(edgeTable,phaseBank.data(),rates.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,raw,rawSide);
