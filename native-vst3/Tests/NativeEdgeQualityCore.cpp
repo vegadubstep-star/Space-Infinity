@@ -1,5 +1,7 @@
 #include "../Source/NativeEdgeQuality.h"
 #include "../Source/UnisonSawAvx2.h"
+#include "../Source/CircuitVoicing.h"
+#include "../Source/VoiceOnsetFade.h"
 #include <random>
 #include <limits>
 #include <cstdio>
@@ -20,10 +22,68 @@ float blep(double t,double d){
     return 0;
 }
 void require(bool pass,const char* what){if(!pass)throw std::runtime_error(what);}
+void testCircuitOnset(){
+    using infinity::VoiceOnsetFade;
+    // Ramp semantics, including old output tail, no second new-signal fade,
+    // and disabled de-click. Identity circuit: exact legacy mix.
+    for(int length:{72,192}){
+        int before=length,legacy=length;
+        for(int frame=0;frame<=length;++frame){
+            float l=.3f,r=-.17f,oldL=l,oldR=r;
+            VoiceOnsetFade::beforeCircuit(l,r,before,length,true);
+            VoiceOnsetFade::finish(l,r,.11f,-.09f,before,length,true);
+            VoiceOnsetFade::beforeCircuit(oldL,oldR,legacy,length,false);
+            VoiceOnsetFade::finish(oldL,oldR,.11f,-.09f,legacy,length,false);
+            require(std::abs(l-oldL)<=1.e-7f&&std::abs(r-oldR)<=1.e-7f&&before==legacy,"onset identity/voice-steal tail");
+            if(frame==0)require(l==.11f&&r==-.09f,"first sample exact old output");
+            if(frame==length)require(l==.3f&&r==-.17f,"fade reaches full signal");
+        }
+    }
+    // Exact native StepTable + actual CircuitVoicing; stationary waveform
+    // repeats every 2048 samples. Nonperiodic difference in the early window
+    // isolates circuit state settling, rather than stationary folded energy.
+    constexpr double step=150./4096.;
+    double sumOld=0,sumNew=0;
+    for(int length:{72,192})for(bool clean:{false,true})for(double initial:{0.,.25,.5,.75}){
+        infinity::CircuitVoicing oldCircuit,newCircuit;
+        oldCircuit.prepare(48000);newCircuit.prepare(48000);
+        int remainingOld=length,remainingNew=length;
+        double phase=initial;
+        std::array<float,2048> oldHistory{},newHistory{};
+        double oldResidual=0,newResidual=0,lateDelta=0;
+        for(int n=0;n<32768;++n){
+            phase=infinity::nativeedge::wrap(phase+step);
+            const float sample=.14f*infinity::nativeedge::sawWith(infinity::nativeedge::table(clean),phase,step);
+            float a=sample,b=sample,c=sample,d=sample;
+            VoiceOnsetFade::beforeCircuit(a,b,remainingOld,length,false);
+            VoiceOnsetFade::beforeCircuit(c,d,remainingNew,length,true);
+            a=oldCircuit.process(a,0);b=oldCircuit.process(b,1);
+            c=newCircuit.process(c,0);d=newCircuit.process(d,1);
+            VoiceOnsetFade::finish(a,b,0,0,remainingOld,length,false);
+            VoiceOnsetFade::finish(c,d,0,0,remainingNew,length,true);
+            const int j=n%2048;
+            if(n>=6144&&n<8192){
+                const double x=a-oldHistory[size_t(j)],y=c-newHistory[size_t(j)];
+                oldResidual+=x*x;newResidual+=y*y;
+            }
+            oldHistory[size_t(j)]=a;newHistory[size_t(j)]=c;
+            if(n>=24576)lateDelta=(std::max)(lateDelta,std::abs(double(c)-a));
+            require(std::isfinite(c)&&c==d,"symmetric finite circuit onset");
+        }
+        std::cout<<"Circuit onset length "<<length<<" clean "<<clean<<" phase "<<initial
+                 <<" early period residual "<<oldResidual<<" -> "<<newResidual<<" settled max delta "<<lateDelta<<'\n';
+        // Measured phase sweep; DC protection and stable waveform preserved.
+        sumOld+=oldResidual;sumNew+=newResidual;
+        require(newResidual<1.e-9,"bounded early circuit settling memory");
+        require(lateDelta<=1.e-6,"settled circuit sound unchanged");
+    }
+    require(sumNew<sumOld*.1,"phase sweep aggregate circuit settling reduction");
+}
 }
 int main(int argc,char** argv){
     try{
         infinity::nativeedge::prepare();
+        if(argc==1)testCircuitOnset();
         if(argc>=5&&argc<=7){
 #ifdef _WIN32
             _setmode(_fileno(stdout),_O_BINARY);

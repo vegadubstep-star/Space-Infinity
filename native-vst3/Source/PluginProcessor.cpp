@@ -38,6 +38,7 @@
 #include "WarmEnsembleProbe.h"
 #include "BuiltinFrameRead.h"
 #include "NativeEdgeQuality.h"
+#include "VoiceOnsetFade.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
 #include "StableNeutralRange.h"
@@ -1371,6 +1372,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     float visualCutoff=cutoff,visualResonance=res;
     const bool cleanVco=param("cleanVCO")>.5f;
     const bool nativeEdgeQuality=renderOversampling==1&&diagnosticNativeEdges;
+    const bool nativeCircuitOnset=nativeEdgeQuality&&voiced&&diagnosticCircuitOnset;
     lowWeight.setTarget(param("lowWeight"),originalSample);
     const bool digital=param("engineMode")>.5f;
     signatureAmount.setTargetValue(digital||originalSample?0:param("signatureVoicing"));
@@ -1771,7 +1773,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 voiceL*=1-balance;
                 voiceR*=1+balance;
             }
-            if(v.declickRemaining>0){const float t=1-float(v.declickRemaining)/float(v.declickLength);voiceL=voiceL*t+v.tailL*(1-t);voiceR=voiceR*t+v.tailR*(1-t);--v.declickRemaining;}
+            if(v.declickRemaining>0){
+                if(nativeCircuitOnset&&v.source==0)
+                    infinity::VoiceOnsetFade::finish(voiceL,voiceR,v.tailL,v.tailR,v.declickRemaining,v.declickLength,true);
+                else {const float t=1-float(v.declickRemaining)/float(v.declickLength);voiceL=voiceL*t+v.tailL*(1-t);voiceR=voiceR*t+v.tailR*(1-t);--v.declickRemaining;}
+            }
             if(v.pressureFade>0){
                 const float fade=infinity::pressureFadeGain(v.pressureFade,v.pressureLength);
                 voiceL*=fade;
@@ -2745,6 +2751,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 const float circuitScale=v.source!=0&&voltageColour.active?.14f:1.f;
                 const auto result=infinity::colourPair(v.voltageColour,voltageColour,voltageL*circuitScale,voltageR*circuitScale);const float colouredL=result[0]*(level/circuitScale),colouredR=result[1]*(level/circuitScale);voiceL+=voltageBlend*(colouredL-voiceL);voiceR+=voltageBlend*(colouredR-voiceR);
             }
+            // Feed the existing onset ramp to the memory-bearing note
+            // circuit (including the deferred x86 SoA bank). Both channels
+            // are faded together. finishVoice adds the old processed tail.
+            if(nativeCircuitOnset&&v.declickRemaining>0&&v.source==0)
+                infinity::VoiceOnsetFade::beforeCircuit(voiceL,voiceR,v.declickRemaining,v.declickLength,true);
 #if defined(__x86_64__) || defined(_M_X64)
             if(useAvx2Saw&&v.source==0){
                 float centreWeight=0.f;

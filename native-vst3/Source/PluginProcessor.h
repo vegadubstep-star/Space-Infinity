@@ -65,6 +65,8 @@ public:
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     bool nativeEdgeQualityRequestedForTesting() const noexcept {return diagnosticRenderRate==1&&diagnosticNativeEdges;}
+    // QA: compare placement of the same onset ramp before prepareToPlay.
+    void useCircuitOnsetForTesting(bool enabled) noexcept {diagnosticCircuitOnset=enabled;}
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}
@@ -282,6 +284,7 @@ private:
     juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
     bool diagnosticNativeEdges=false;
+    bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;
     int renderOversampling=processingOversampling;
     juce::dsp::Oversampling<float>& activeOversampler() noexcept {return economyOversampling?*economyOversampling:oversampling;}
