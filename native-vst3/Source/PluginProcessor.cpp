@@ -2129,6 +2129,23 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     }
 #endif
                     if(edgeInverseNeeded[oscIndex]&&rate>0&&detuneOffset==0.){
+                        // The complete ramp bound proves all rates are
+                        // positive and sub-Nyquist; pulse also proves
+                        // correction support is inside the adjacent plateau.
+                        const double rampLimit=unisonRateRamps[oscIndex].topMipRateLimit();
+                        const bool fixedPositive=geometry.total==16&&width>0.f&&stackLevel*stackMinWeight[oscIndex]>0.f
+                            &&rate<512.*rampLimit;
+                        if(fixedPositive&&shape==0){
+                            infinity::nativeedge::renderPositive16<false>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
+                                geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,raw,rawSide);
+                            rememberWarp();return;
+                        }
+                        if(fixedPositive&&shape==1&&duty>0.&&duty<1.&&
+                            rate<1024.*rampLimit*(std::min)(duty,1.-duty)/edgeTable.radius){
+                            infinity::nativeedge::renderPositive16<true>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
+                                geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,raw,rawSide);
+                            rememberWarp();return;
+                        }
                         if(shape==0)infinity::nativeedge::renderSharedStack<false>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,duty,stackLevel,width,raw,rawSide);
                         else infinity::nativeedge::renderSharedStack<true>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),

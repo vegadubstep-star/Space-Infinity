@@ -12,6 +12,8 @@ clean_records = []
 clean_stack_records = []
 shared_records = []
 clean_shared_records = []
+positive_records = []
+clean_positive_records = []
 for sr in (44100,48000,96000):
     for f in (110,220,440,880,1760,3520,7040):
         for shape in (0,1):
@@ -43,7 +45,14 @@ for sr in (44100,48000,96000):
                 fs=10*np.log10(ys[f,2]/ys[f,0])
                 assert ash[2]<=-80 and ash[2]<=ash[1]-25 and abs(fs)<=.1,(sr,f,shape,offset,ash,fs)
                 shared_records.append((sr,f,shape,offset,*ash,fs))
-                for mode, target in (("scalar",clean_records),("stack",clean_stack_records),("shared",clean_shared_records)):
+                positive=np.frombuffer(subprocess.check_output([str(exe),str(sr),str(f),str(shape),str(offset),"positive"]),dtype="<f4").reshape(-1,3)
+                assert np.max(abs(positive[:,2]-x[:,2]))<=1.e-6,(sr,f,shape,offset,"positive parity")
+                yp=np.abs(np.fft.rfft(positive,axis=0))**2
+                ap=10*np.log10(np.maximum(1.e-30,yp[z].sum(0))/yp[1:].sum(0))
+                fp=10*np.log10(yp[f,2]/yp[f,0])
+                assert ap[2]<=-80 and ap[2]<=ap[1]-25 and abs(fp)<=.1,(sr,f,shape,offset,ap,fp)
+                positive_records.append((sr,f,shape,offset,*ap,fp))
+                for mode, target in (("scalar",clean_records),("stack",clean_stack_records),("shared",clean_shared_records),("positive",clean_positive_records)):
                     raw_clean=subprocess.check_output([str(exe),str(sr),str(f),str(shape),str(offset),mode,"clean"])
                     xc=np.frombuffer(raw_clean,dtype="<f4").reshape(-1,3)
                     assert len(xc)==sr and np.isfinite(xc).all()
@@ -69,7 +78,7 @@ with output.with_name(output.stem+"-stack.csv").open('w',newline='') as file:
     writer.writerows(stack_records)
 print(f"PASS {len(stack_records)} dispatched stack Fourier cases; worst candidate nonharmonic {max(x[6] for x in stack_records):.2f} dBc")
 
-for suffix,rows in (("-clean",clean_records),("-clean-stack",clean_stack_records),("-shared",shared_records),("-clean-shared",clean_shared_records)):
+for suffix,rows in (("-clean",clean_records),("-clean-stack",clean_stack_records),("-shared",shared_records),("-clean-shared",clean_shared_records),("-positive",positive_records),("-clean-positive",clean_positive_records)):
     with output.with_name(output.stem+suffix+".csv").open('w',newline='') as file:
         writer=csv.writer(file)
         writer.writerow(("rate","frequency","shape","phase","raw_nh_dbc","polyblep_nh_dbc","new_nh_dbc","fundamental_delta_db"))

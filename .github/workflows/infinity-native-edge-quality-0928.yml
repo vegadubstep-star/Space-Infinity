@@ -39,12 +39,19 @@ jobs:
           fi
       - name: Compile real processor and oscillator quality core
         id: compile
-        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore --parallel 2
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench --parallel 2
       - name: Native isolated oscillator Fourier quality gate
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgeCore -o -name SpaceInfinityNativeEdgeCore.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
           python scripts/verify_native_edge_core_0928.py "$exe" release/native-edge-quality/isolated-edge-spectrum.csv
+      - name: Bounded positive stack paired scalar benchmark on actual architecture
+        if: always() && steps.compile.outcome == 'success'
+        run: |
+          exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
+          test -n "$exe" && test -f "$exe"
+          "$exe" > release/native-edge-quality/positive-stack-paired.csv
+
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && steps.compile.outcome == 'success'
         run: python scripts/run_native_edge_0928.py

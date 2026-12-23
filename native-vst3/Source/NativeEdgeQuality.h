@@ -65,6 +65,12 @@ public:
         const int i=int(x);const float f=float(x-i);
         return tail[size_t(i)]+f*(tail[size_t(i+1)]-tail[size_t(i)]);
     }
+    // Use phase-domain reciprocal already scaled to table coordinates.
+    // The caller clamps or proves the distance is inside support.
+    float coordinate(double x) const noexcept{
+        const int i=int(x);const float f=float(x-i);
+        return tail[size_t(i)]+f*(tail[size_t(i+1)]-tail[size_t(i)]);
+    }
     const float* data() const noexcept{return tail.data();}
     const int radius,points;
 private:
@@ -178,6 +184,28 @@ inline float positiveWave(const StepTable& t,double phase,double step,double dut
         return raw-edgePositive(t,phase,extent,preparedInv>0?preparedInv:1./step);
     }
 }
+// Positive-rate pulse common case: each raw/clean discontinuity's support
+// is disjoint if 2*extent <= min(duty,1-duty). One correction lookup rather
+// than two edge dispatches. Even when supports overlap, use a single scaled
+// coordinate reciprocal and bounded nearest-phase correction; no edge cut.
+inline float pulsePlateau(const StepTable& t,double phase,double step,double duty,double inv) noexcept {
+    const double extent=t.radius*step;
+    // Within either plateau, only its two bounding discontinuities are in
+    // support if extent <= both plateau lengths. Their corrections point
+    // toward the opposite level. When supports are disjoint use one lookup.
+    const bool high=phase<duty;
+    const double fromRise=high?phase:1.-phase;
+    const double fromFall=high?duty-phase:phase-duty;
+    const double near=(std::min)(fromRise,fromFall);
+    const float raw=high?1.f:-1.f;
+    if(near>=extent)return raw;
+    const double scale=inv*StepTable::resolution,limit=double(t.points);
+    const float sign=high?2.f:-2.f;
+    if((std::max)(fromRise,fromFall)>=extent)
+        return raw+sign*t.coordinate((std::min)(near*scale,limit));
+    return (raw+sign*t.coordinate((std::min)(fromRise*scale,limit)))
+               +sign*t.coordinate((std::min)(fromFall*scale,limit));
+}
 // The contiguous stack path is eligible only for plain, unwarped
 // unscanned poly-unison. A separate generic path retains legacy stereo offset.
 template<bool Pulse>
@@ -216,6 +244,29 @@ inline void renderSharedStack(const StepTable& t,double* phases,const double* ra
             (Pulse?pulseWith(t,phase,step,duty):sawWith(t,phase,step));
         mid+=enhanced*gain;
         if(width>0)side+=enhanced*gain*width*stereo[i];
+    }
+}
+// Fixed-count, positive and normalized stack. All gains are active and
+// all increments below Nyquist, as proven by the caller's ramp bound.
+// For pulse the bound also proves each correction cannot reach beyond
+// its adjacent plateau. More extreme pitch/duty uses renderSharedStack.
+// This removes generic per-tap fallback checks on ARM and scalar targets.
+template<bool Pulse>
+inline void renderPositive16(const StepTable& t,double* phases,const double* rates,
+                            const double* inverseRates,const float* weights,const float* stereo,
+                            double pitch,double duty,float level,float width,float& mid,float& side) noexcept {
+    const double invPitch=1./pitch;
+    for(int i=0;i<16;++i){
+        const double step=pitch*rates[i];
+        double phase=phases[i]+step;
+        if(phase>=1.)phase-=1.;
+        phases[i]=phase;
+        const float gain=level*weights[i];
+        const double inv=invPitch*inverseRates[i];
+        const float v=Pulse?pulsePlateau(t,phase,step,duty,inv):positiveWave<false>(t,phase,step,duty,inv);
+        const float m=v*gain;
+        mid+=m;
+        if(width>0.f)side+=m*width*stereo[i];
     }
 }
 #if defined(__x86_64__) || defined(_M_X64)

@@ -36,7 +36,8 @@ int main(int argc,char** argv){
             phases.fill(offset);rates.fill(1.);
             std::array<float,16> weights{},pan{};weights[0]=1.f;
             const bool stack=argc>=6&&std::string(argv[5])=="stack";
-            const bool shared=argc>=6&&std::string(argv[5])=="shared";
+            const bool shared=argc>=6&&(std::string(argv[5])=="shared"||std::string(argv[5])=="positive");
+            const bool positive=argc>=6&&std::string(argv[5])=="positive";
             const bool clean=argc==7;
             const auto& t=infinity::nativeedge::table(clean);
             const bool vectorAvailable=infinity::sawAvx2Available();
@@ -45,7 +46,10 @@ int main(int argc,char** argv){
                 const float raw=shape==0?float(2*phase-1):(phase<.48?1.f:-1.f);
                 const float p=shape==0?raw-blep(phase,d):raw+blep(phase,d)-blep(phase-.48,d);
                 float a=0,side=0;
-                if(shared){
+                if(positive&&(shape==0||d*t.radius<.48)){
+                    if(shape==0)infinity::nativeedge::renderPositive16<false>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,a,side);
+                    else infinity::nativeedge::renderPositive16<true>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,a,side);
+                }else if(shared){
                     if(shape==0)infinity::nativeedge::renderSharedStack<false>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
                     else infinity::nativeedge::renderSharedStack<true>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
                 }else if(!stack)a=shape==0?infinity::nativeedge::sawWith(t,phase,d):infinity::nativeedge::pulseWith(t,phase,d);
@@ -95,6 +99,16 @@ int main(int argc,char** argv){
                 require(x==y,"shared reciprocal phase parity");
                 maxSharedMid=std::max(maxSharedMid,std::abs(mid-refMid));maxSharedSide=std::max(maxSharedSide,std::abs(side-refSide));
                 require(maxSharedMid<1.e-6f&&maxSharedSide<1.e-6f,"shared reciprocal sinc edge stack parity");
+                // Test actual optimized full 16 stack only when its
+                // production eligibility bounds hold, including arbitrary
+                // duty and all overlapping edges within each plateau.
+                const double maxStep=pitch*(*std::max_element(rates.begin(),rates.end()));
+                if(maxStep<.5&&(!pulse||maxStep*t.radius<(std::min)(duty,1.-duty))){
+                    x=phase;mid=side=0;
+                    if(pulse)infinity::nativeedge::renderPositive16<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,.9f,mid,side);
+                    else infinity::nativeedge::renderPositive16<false>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,.9f,mid,side);
+                    require(x==y&&std::abs(mid-refMid)<1.e-6f&&std::abs(side-refSide)<1.e-6f,"fixed positive stack phase/mix parity");
+                }
 #if defined(__x86_64__) || defined(_M_X64)
                 if(infinity::sawAvx2Available()){
                     x=phase;mid=side=0;
@@ -123,10 +137,12 @@ int main(int argc,char** argv){
                 for(int i=0;i<16;++i){rates[i]=std::exp2(detune*spread[i]);inverse[i]=1./rates[i];}
                 float m=0,s=0,refM=0,refS=0;
                 if(pulse){
-                    infinity::nativeedge::renderSharedStack<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,m,s);
+                    if(pitch*(*std::max_element(rates.begin(),rates.end()))*t.radius<(std::min)(duty,1.-duty))
+                        infinity::nativeedge::renderPositive16<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,.9f,m,s);
+                    else infinity::nativeedge::renderSharedStack<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,m,s);
                     infinity::nativeedge::renderStack<true>(t,y.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0.,duty,.12f,.9f,refM,refS);
                 }else{
-                    infinity::nativeedge::renderSharedStack<false>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,m,s);
+                    infinity::nativeedge::renderPositive16<false>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,.9f,m,s);
                     infinity::nativeedge::renderStack<false>(t,y.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0.,duty,.12f,.9f,refM,refS);
                 }
                 require(x==y&&std::abs(m-refM)<1.e-6f&&std::abs(s-refS)<1.e-6f,"moving shared pitch/detune/duty parity");
