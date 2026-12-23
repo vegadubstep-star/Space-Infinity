@@ -1,0 +1,49 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -1,3 +1,4 @@
++#include "KineticsDependencies19.h"
+ #include "PackedTable16.h"
+ #include "NoiseTransients.h"
+ #include "ActiveVoiceWork.h"
+@@ -1684,6 +1685,12 @@
+         &&!bodyDensityAmount.isSmoothing()&&settledArray(analogueDetails)&&settledArray(sourcePans)
+         &&!labVoiceStereo.isSmoothing()&&!analogueLabRange.isSmoothing()&&!analogueCutoff.isSmoothing()
+         &&!analogueResonance.isSmoothing()&&!sampleTuneRatio.isSmoothing()&&!coreDrive.isSmoothing();
++    // The derived scalar values use only character, range and detail[3].
++    // An unrelated moving gain, detune, pan or scan must still update at
++    // each sample, but need not recompute these invariant derived controls.
++    const bool fixedDerivedScalar=!analogueAmount.isSmoothing()&&!analogueLabRange.isSmoothing()
++        &&!analogueDetails[3].isSmoothing();
++    bool derivedScalarReady=false;
+     const auto readScalarFrame=[&](infinity::RenderScalarFrame& frame){
+         frame.detune=globalDetuneSmoothing.getNextValue();frame.melt=oscillatorMeltAmount.getNextValue();
+         frame.airCoefficient=airCutoffSmoothing.getNextValue();frame.airMix=airFilterMix.getNextValue();
+@@ -1697,13 +1704,18 @@
+         frame.stereo=labVoiceStereo.getNextValue();frame.range=analogueLabRange.getNextValue();
+         frame.cutoff=analogueCutoff.getNextValue();frame.resonance=analogueResonance.getNextValue();
+         frame.fineSampleRatio=sampleTuneRatio.getNextValue();frame.coreDrive=coreDrive.getNextValue();
+-        frame.derive(upgraded);
++        if(!derivedScalarReady||!fixedDerivedScalar){frame.derive(upgraded);derivedScalarReady=true;}
+     };
+     infinity::SettledBlockFrame<infinity::RenderScalarFrame> scalarFrame;
+     scalarFrame.begin(fixedScalarFrame,readScalarFrame);
+     const bool localModulation=voiceSpecificLfos||timeRouteCount[3]!=0;
+     const bool staticNoteControls=fixedScalarFrame&&!localModulation&&
+         (!lfoEnabled[0]||timeRouteCount[0]==0)&&(!lfoEnabled[1]||timeRouteCount[1]==0)&&(!lfoEnabled[2]||timeRouteCount[2]==0);
++    // The duration packet is independent from detune/scan/pan/gain and
++    // all routes except the three amp duration destinations. Sustain,
++    // curve and sub presence stay live at full internal sample rate.
++    const bool staticKinetics=fixedDerivedScalar&&
++        !infinity::c19::durationModulates(timeRoutes,timeRouteCount,lfoEnabled);
+     infinity::SharedVoiceControls stableCommon{};
+     bool stableCommonReady=false;
+     std::array<infinity::PreparedNoteKinetics,std::tuple_size<decltype(voices)>::value> preparedNoteKinetics;
+@@ -2213,7 +2225,7 @@
+             const float voiceAttackStep=!shareNoteControls?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):noteControls.attackStep;
+             const float voiceSustain=!shareNoteControls?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):noteControls.sustain;
+             const float voiceDecayStep=!shareNoteControls?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):noteControls.decayStep;
+-            const bool usePreparedKinetics=staticNoteControls&&voiceWork.count>=4;
++            const bool usePreparedKinetics=staticKinetics&&voiceWork.count>=4;
+             const auto noteBit=uint32_t(1)<<voiceSlot;
+             const bool preparedAlready=usePreparedKinetics&&(preparedNoteMask&noteBit)!=0;
+             if(!preparedAlready){
