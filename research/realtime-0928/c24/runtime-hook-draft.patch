@@ -1,0 +1,201 @@
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -14,6 +14,7 @@
+ #include "PositivePair23.h"
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+ #include "FrameTile24.h"
++#include <type_traits>
+ #endif
+ #include <tuple>
+ #include "VectorWarp16.h"
+@@ -842,6 +843,10 @@
+     return juce::Result::ok();
+ }
+ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
++#if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
++    if(!candidate24Tile)candidate24Tile=std::make_unique<infinity::tile24::Tile<infinity::tile23::PreparedPositivePair>>();
++#endif
++
+     renderOversampling=economyRequested?2:processingOversampling;
+     if(economyRequested){if(!economyOversampling)economyOversampling=std::make_unique<juce::dsp::Oversampling<float>>(2,1,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true);}
+     else economyOversampling.reset();
+@@ -1813,7 +1818,8 @@
+         decltype(captureRenderFrame(0,scalarFrame.next(readScalarFrame))) control;
+         float white,noise;
+     };
+-    infinity::tile24::Tile<TileNote> temporalTile;
++    auto* temporalTile=candidate24Tile.get();
++    const bool temporalRequested=temporalTile!=nullptr&&candidate24Mode.load(std::memory_order_relaxed);
+     std::array<std::optional<CapturedFrame>,8> tileFrames;
+     std::array<infinity::tile23::PositiveStackView,2> tileStackBank{};
+     std::array<infinity::tile23::OscPostControls,2> tilePostControls{};
+@@ -1821,6 +1827,8 @@
+     // Bank pointers refer to immutable builtin mip storage and stable ratios.
+     const auto renderTileRun=[&](size_t slot,int count,TileNote* notes,int){
+         auto& v=voices[slot];
++        candidate24Counters[3]+=uint64_t(count);
++        if(count==8)candidate24Counters[4]+=8;
+         infinity::tile23::renderPreparedPair(v,count,tileStackBank,notes,
+             [&](size_t osc,int,TileNote& item,float before,float beforeSide){
+                 auto& d=item.post;
+@@ -1902,7 +1910,8 @@
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+         return CapturedFrame{scalar,frameValues,freeWhite,freeNoise};
+     };
+-    const auto frameCore=[&](int s,const CapturedFrame& captured,TileStage stage,int k){
++    const auto frameCore=[&](int s,const CapturedFrame& captured,auto stageTag,int k){
++        constexpr TileStage stage=decltype(stageTag)::value;
+         const auto& scalar=captured.scalar;
+         const auto& frameValues=captured.control;
+         const float smoothedDetune=scalar.detune,melt=scalar.melt;
+@@ -2560,7 +2569,7 @@
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+             if(stage==TileStage::replay){
+                 ++workSlot;
+-                const auto status=temporalTile.work[voiceSlot][size_t(k)];
++                const auto status=temporalTile->work[voiceSlot][size_t(k)];
+                 if(status==TileWork::retire){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
+                 if(status==TileWork::tail){
+                     const float t=float(v.retireRemaining)/v.retireLength;
+@@ -2571,14 +2580,14 @@
+                 // All pairs are consumed before replay; retained records
+                 // hold the original envelope, sub and tail snapshots.
+                 jassert(status==TileWork::ready);
+-                if(status==TileWork::ready)finishNote(voiceSlot,v,temporalTile.notes[voiceSlot][size_t(k)].post,sharedMovingModulation);
++                if(status==TileWork::ready)finishNote(voiceSlot,v,temporalTile->notes[voiceSlot][size_t(k)].post,sharedMovingModulation);
+                 continue;
+             }
+ #endif
+             if(!v.active&&v.retireRemaining<=0){voiceWork.retire(workSlot,s);continue;}
+             ++workSlot;
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+-            if(stage==TileStage::prepare&&v.retireRemaining>0){temporalTile.mark(voiceSlot,k,TileWork::tail);continue;}
++            if(stage==TileStage::prepare&&v.retireRemaining>0){temporalTile->mark(voiceSlot,k,TileWork::tail);continue;}
+ #endif
+             if(v.retireRemaining>0){const float t=float(v.retireRemaining)/v.retireLength;const float fade=.5f-.5f*std::cos(juce::MathConstants<float>::pi*t);v.lastL=v.tailL*fade;v.lastR=v.tailR*fade;sumVoice(voiceSlot,v.lastL,v.lastR);--v.retireRemaining;continue;}
+             if(userSample(infinity::renderdispatch::sourceOf<SynthOnly>(v)) && v.sampleRevision!=renderMedia->sample->revision){retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;}
+@@ -2587,7 +2596,7 @@
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+                 // The tile stops at this frame; prior outputs must be
+                 // committed before retireVoice captures their lastL/R.
+-                if(stage==TileStage::prepare){temporalTile.mark(voiceSlot,k,TileWork::retire);continue;}
++                if(stage==TileStage::prepare){temporalTile->mark(voiceSlot,k,TileWork::retire);continue;}
+ #endif
+                 retireVoice(v);sumVoice(voiceSlot,v.lastL,v.lastR);continue;
+             }
+@@ -3209,15 +3218,16 @@
+ #if defined(__x86_64__) || defined(_M_X64)
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+             if(stage==TileStage::prepare){
+-                auto& item=temporalTile.notes[voiceSlot][size_t(k)];
++                auto& item=temporalTile->notes[voiceSlot][size_t(k)];
+                 if(adjacentPairFrame&&preparePositivePair(v,voiceSlot,setup,synth,raw,rawSide,rawSub,bypass,bypassSide,foundation,levelForVoice,item)){
+-                    temporalTile.mark(voiceSlot,k,TileWork::pendingPair);
++                    temporalTile->mark(voiceSlot,k,TileWork::pendingPair);
+                     continue;
+                 }
+                 // Never roll back or repeat envelope/phase work. A failed
+                 // per-note pair guard falls through to the exact original
+                 // scalar/general oscillator path on committed phases.
+-                temporalTile.flush(voiceSlot,k,renderTileRun);
++                ++candidate24Counters[5];
++                temporalTile->flush(voiceSlot,k,renderTileRun);
+             }else
+ #endif
+             if(packetTableFrame&&preparePositivePair(v,voiceSlot,setup,synth,raw,rawSide,rawSub,bypass,bypassSide,foundation,
+@@ -3257,8 +3267,8 @@
+                 voiceSubLevel,voiceNoise,voiceSignature,voiceFc,voiceRes,voiceOnePole,voiceG,v.env,v.subEnvelope,v.musicalTail.active};
+ #if defined(INFINITY_C24_TEMPORAL_RESEARCH) && defined(INFINITY_C23_POSITIVE_PAIR_RESEARCH) && (defined(__x86_64__) || defined(_M_X64))
+             if(stage==TileStage::prepare){
+-                temporalTile.notes[voiceSlot][size_t(k)].post=continuation;
+-                temporalTile.mark(voiceSlot,k,TileWork::ready);continue;
++                temporalTile->notes[voiceSlot][size_t(k)].post=continuation;
++                temporalTile->mark(voiceSlot,k,TileWork::ready);continue;
+             }
+ #endif
+             finishNote(voiceSlot,v,continuation,movingModulation);
+@@ -3548,7 +3558,7 @@
+     // existing full scalar/ARM/sample/warp/modulated routes stay intact.
+     const auto temporalEligible=[&](int s){
+         if constexpr(!SynthOnly)return false;
+-        if(s==0||b.getNumSamples()-s<8||!staticNoteControls||!sharedUnison||!cleanVco||
++        if(!temporalRequested||s==0||b.getNumSamples()-s<8||!staticNoteControls||!sharedUnison||!cleanVco||
+             !useAvx2Saw||!voiced||source!=0||voiceMode!=0||warp1!=0||warp2!=0||
+             !declick||limitReleaseWork||sparseAny||matchFilter||filterMode<0||filterMode>4||
+             stackGeometry[0].total!=16||stackGeometry[1].total!=16||
+@@ -3574,18 +3584,28 @@
+         return true;
+     };
+     for(int s=0;s<b.getNumSamples();){
+-        if(!temporalEligible(s)){const auto frame=beginFrame(s);frameCore(s,frame,TileStage::immediate,0);++s;continue;}
+-        temporalTile.reset();
++        if(!temporalEligible(s)){if(temporalRequested)++candidate24Counters[7];const auto frame=beginFrame(s);frameCore(s,frame,std::integral_constant<TileStage,TileStage::immediate>{},0);++s;continue;}
++        temporalTile->reset();
+         int count=0;
+         for(;count<8;){
+             const int t=s+count;
+             tileFrames[size_t(count)].emplace(beginFrame(t));
+-            frameCore(t,*tileFrames[size_t(count)],TileStage::prepare,count);
++            frameCore(t,*tileFrames[size_t(count)],std::integral_constant<TileStage,TileStage::prepare>{},count);
+             ++count;
+-            if(temporalTile.stop)break;
+-        }
+-        temporalTile.flushAll(count,renderTileRun);
+-        for(int k=0;k<count;++k)frameCore(s+k,*tileFrames[size_t(k)],TileStage::replay,k);
++            if(temporalTile->stop)break;
++        }
++        ++candidate24Counters[0];if(count==8)++candidate24Counters[1];
++        candidate24Counters[2]+=uint64_t(count);if(temporalTile->stop)++candidate24Counters[6];
++        for(int k=0;k<count;++k){
++            uint64_t sounding=0;
++            for(size_t slot=0;slot<voices.size();++slot){
++                const auto work=temporalTile->work[slot][size_t(k)];
++                sounding+=work==TileWork::pendingPair||work==TileWork::ready;
++            }
++            candidate24Counters[8]=std::max(candidate24Counters[8],sounding);
++        }
++        temporalTile->flushAll(count,renderTileRun);
++        for(int k=0;k<count;++k)frameCore(s+k,*tileFrames[size_t(k)],std::integral_constant<TileStage,TileStage::replay>{},k);
+         s+=count;
+     }
+ #else
+--- a/native-vst3/Source/PluginProcessor.h
++++ b/native-vst3/Source/PluginProcessor.h
+@@ -16,6 +16,8 @@
+ #include "SampleDirectionFade.h"
+ #include "VoiceExtensions.h"
+ #include "VoiceState.h"
++#include "FrameTile24.h"
++#include <memory>
+ #include "StackGeometryCache.h"
+ #include "TruePeakSafety.h"
+ #include "SpaceStackFx.h"
+@@ -98,6 +100,16 @@
+     std::array<uint64_t,2> candidate17CountsForTesting()const noexcept {
+         return {candidate17SpecializedFrames,candidate17GenericFrames};
+     }
++    // Offline test only: set/reset and read after stopping rendering.
++    // No APVTS ID, saved state, user quality switch or hidden tap reduction.
++    void useCandidate24ForTesting(bool enabled) noexcept {
++        candidate24Mode.store(enabled,std::memory_order_relaxed);
++        candidate24Counters.fill(0);
++    }
++    // tiles, full tiles, captured frames, positive pair note frames,
++    // full eight-frame pair note frames, fallback notes, retire stops,
++    // immediate frames, peak actually sounding note count in a tile frame.
++    std::array<uint64_t,9> candidate24CountsForTesting() const noexcept {return candidate24Counters;}
+     bool refinedSoundEnabled()const{return studioSignalFlow.load(std::memory_order_relaxed)&&refinedSound.load(std::memory_order_relaxed);}
+     juce::MidiKeyboardState keyboardState;
+     void refreshKeyboardDisplay(){realtimeKeyboard.refreshDisplay();}
+@@ -431,6 +443,11 @@
+     std::atomic<int> candidate14Mode{0};
+     std::atomic<int> candidate16Mode{0};
+     std::atomic<int> candidate17Mode{0};
++    std::atomic<bool> candidate24Mode{false};
++    std::array<uint64_t,9> candidate24Counters{};
++    // Allocated in prepareToPlay only when C24 research is compiled.
++    std::unique_ptr<infinity::tile24::Tile<infinity::tile23::PreparedPositivePair>> candidate24Tile;
++
+     std::atomic<bool> candidate17SampleSeamMode{false};
+     uint64_t candidate17WideSeamFrames=0;
+     uint64_t candidate17SpecializedFrames=0,candidate17GenericFrames=0;
