@@ -19,6 +19,8 @@ jobs:
         os: [windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
+    env:
+      STAGE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-stage-only]') }}
     defaults:
       run:
         shell: bash
@@ -33,6 +35,9 @@ jobs:
           python scripts/instrument_realtime_counts_0928.py
           python -m pip install numpy
           mkdir -p release/native-edge-quality release/audit
+      - name: Inject sampled stage timers only for separate profile run
+        if: env.STAGE_ONLY == 'true'
+        run: python scripts/instrument_stage_profile_0928.py
       - name: Configure non-distributable QA native-rate default
         run: |
           if [ "$RUNNER_OS" = macOS ]; then
@@ -42,14 +47,27 @@ jobs:
           fi
       - name: Compile real processor and oscillator quality core
         id: compile
-        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench --parallel 2
+        run: |
+          if [ "$STAGE_ONLY" = true ]; then
+            cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgePositiveBench --parallel 2
+          else
+            cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench --parallel 2
+          fi
+      - name: Native stage profile of actual callback outliers (not release gate)
+        if: env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
+        run: |
+          exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
+          test -n "$exe" && test -f "$exe"
+          "$exe" --prepared > release/native-edge-quality/prepared-avx2-cpuid-once.csv
+          python scripts/run_stage_profile_0928.py
       - name: Native isolated oscillator Fourier quality gate
+        if: env.STAGE_ONLY != 'true'
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgeCore -o -name SpaceInfinityNativeEdgeCore.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
           python scripts/verify_native_edge_core_0928.py "$exe" release/native-edge-quality/isolated-edge-spectrum.csv
       - name: Bounded positive stack paired scalar benchmark on actual architecture
-        if: always() && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
@@ -58,24 +76,24 @@ jobs:
           "$exe" --prepared > release/native-edge-quality/prepared-avx2-paired.csv
 
       - name: Real DSP rate comparison, high register overlap and scheduling traces
-        if: always() && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_native_edge_0928.py
       - name: Build full native QA regression targets
-        if: always() && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         id: full
         run: cmake --build native-vst3/build --config Release --parallel 2
       - name: Full native regression suite on the candidate default
-        if: always() && steps.full.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
       - name: Preserve successful and failed test diagnostics
-        if: always() && steps.full.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           test -f native-vst3/build/Testing/Temporary/LastTest.log
           cp native-vst3/build/Testing/Temporary/LastTest.log release/audit/NATIVE_TEST_DETAILS.txt
       - name: Audit all 119 unchanged factory states with native audio
-        if: always() && steps.full.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           set -o pipefail
           cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt

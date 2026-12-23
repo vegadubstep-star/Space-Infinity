@@ -95,7 +95,7 @@ int benchmarkPrepared(){
                 for(auto& a:stacks){
                     const double pitch=a.pitch*motion,extent=pitch*a.maxRatio*t.radius;
 #if defined(__x86_64__) || defined(_M_X64)
-                    if(infinity::sawAvx2Available()){
+                    { // Capability checked once before the benchmark; CPUID inside the hot loop invalidates timing.
                         int prepared=pulse?(extent<.24?2:extent<.48?1:-1):(extent<.5?0:extent<1.?3:-1);
                         if(mode&&prepared>=0)
                             renderPreparedStack16Avx2(t,a.phase.data(),a.rate.data(),a.inv.data(),a.gain.data(),a.pan.data(),pitch,.48,.12f,.9f,prepared,mid,side);
