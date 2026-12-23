@@ -1,0 +1,9 @@
+mode=0: monotone [0,1], exact endpoints; max symmetry error 2.98023224e-08
+mode=1: monotone [0,1], exact endpoints; max symmetry error 2.98023224e-08
+mode=2: monotone [0,1], exact endpoints; max symmetry error 2.98023224e-08
+mode=3: monotone [0,1], exact endpoints; max symmetry error 2.98023224e-08
+mode=4: monotone [0,1], exact endpoints; max symmetry error 5.96046448e-08
+mode=5: monotone [0,1], exact endpoints; max symmetry error 5.96046448e-08
+mode=6: monotone [0,1], exact endpoints; max symmetry error 5.96046448e-08
+mode=7: monotone [0,1], exact endpoints; max symmetry error 5.96046448e-08
+8000008 sampled range/monotonicity/symmetry checks
