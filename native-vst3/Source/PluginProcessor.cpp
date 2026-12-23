@@ -2097,6 +2097,26 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     return offsetBound<.99&&rate*(1.+offsetBound)<511.*unisonRateRamps[oscIndex].topMipRateLimit();
                 };
 #endif
+                // Full native edge mix: plain poly-unison doesn't need generic
+                // per-tap frame/warp dispatch, but every phase/gain and the
+                // original accumulation order remain. Legacy single-note
+                // phase-offset stereo and transition mixes stay generic.
+                if(nativeEdgeMix==1.f&&sharedUnison&&count>1){
+                    const auto& edgeTable=infinity::nativeedge::table();
+                    const double duty=.48+detail[5]*drift[1]*pulseDriftScale;
+#if defined(__x86_64__) || defined(_M_X64)
+                    if(useAvx2Saw&&geometry.total==16&&rate>0&&detuneOffset==0.){
+                        infinity::nativeedge::renderStackAvx2(edgeTable,phaseBank.data(),rates.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,shape==1,raw,rawSide);
+                        rememberWarp();return;
+                    }
+#endif
+                    if(shape==0)infinity::nativeedge::renderStack<false>(edgeTable,phaseBank.data(),rates.data(),geometry.spread.data(),
+                        geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,detuneOffset,duty,stackLevel,width,raw,rawSide);
+                    else infinity::nativeedge::renderStack<true>(edgeTable,phaseBank.data(),rates.data(),geometry.spread.data(),
+                        geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,detuneOffset,duty,stackLevel,width,raw,rawSide);
+                    rememberWarp();return;
+                }
                 if(nativeEdgeMix==0.f&&sharedUnison&&count>1&&shape==0&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
                     const float edgeAmount=cleanVco?1.f:character;

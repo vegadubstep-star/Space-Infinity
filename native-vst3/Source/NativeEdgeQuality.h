@@ -33,8 +33,9 @@ public:
         const int i=int(x);const float f=float(x-i);
         return tail[size_t(i)]+f*(tail[size_t(i+1)]-tail[size_t(i)]);
     }
+    const float* data() const noexcept{return tail.data();}
 private:
-    std::array<float,points+1> tail{};
+    std::array<float,points+2> tail{};
 };
 inline const StepTable& table() noexcept {static const StepTable instance;return instance;}
 inline void prepare() noexcept{(void)table();}
@@ -56,12 +57,72 @@ inline float correction(double wrapped,double increment) noexcept{
     for(double d=1-wrapped;d<extent;d+=1)result-=t.at(d*inv);
     return 2*result;
 }
+// Prepared once per tap, not once per edge. In the common musical range the
+// kernel spans no more than one oscillator period. Use bounded lookups without
+// the generic periodic loop; higher pitches keep every overlapping edge.
+struct EdgeLookup {
+    const StepTable& t;
+    double extent, inv;
+    bool valid;
+    EdgeLookup(const StepTable& table, double increment) noexcept
+        : t(table), extent(StepTable::radius*std::abs(increment)),
+          inv(increment!=0?1/std::abs(increment):0),
+          valid(std::abs(increment)>0&&std::abs(increment)<.5) {}
+    float at(double wrapped) const noexcept {
+        if(!valid)return 0;
+        if(extent<=.5){
+            if(wrapped<=.5)return wrapped<extent?2*t.at(wrapped*inv):0.f;
+            const double d=1-wrapped;
+            return d<extent?-2*t.at(d*inv):0.f;
+        }
+        if(extent<=1){
+            const double d=1-wrapped;
+            return 2*((wrapped<extent?t.at(wrapped*inv):0.f)-(d<extent?t.at(d*inv):0.f));
+        }
+        float result=0;
+        for(double d=wrapped;d<extent;d+=1)result+=t.at(d*inv);
+        for(double d=1-wrapped;d<extent;d+=1)result-=t.at(d*inv);
+        return 2*result;
+    }
+};
+inline float sawWith(const StepTable& t,double wrapped,double increment) noexcept{
+    if(!(std::abs(increment)<.5))return 0;
+    return float(2*wrapped-1)-EdgeLookup(t,increment).at(wrapped);
+}
+inline float pulseWith(const StepTable& t,double wrapped,double increment,double duty=.48) noexcept{
+    if(!(std::abs(increment)<.5))return 0;
+    const EdgeLookup edge(t,increment);
+    return (wrapped<duty?1.f:-1.f)+edge.at(wrapped)-edge.at(wrap(wrapped-duty));
+}
 inline float saw(double wrapped,double increment) noexcept{
     if(!(std::abs(increment)<.5))return 0;
-    return float(2*wrapped-1)-correction(wrapped,increment);
+    return sawWith(table(),wrapped,increment);
 }
 inline float pulse(double wrapped,double increment,double duty=.48) noexcept{
     if(!(std::abs(increment)<.5))return 0;
-    return (wrapped<duty?1.f:-1.f)+correction(wrapped,increment)-correction(wrap(wrapped-duty),increment);
+    return pulseWith(table(),wrapped,increment,duty);
 }
+// The contiguous stack path is eligible only for plain, unwarped
+// unscanned poly-unison. A separate generic path retains legacy stereo offset.
+template<bool Pulse>
+inline void renderStack(const StepTable& t,double* phases,const double* rates,const double* spreads,
+                        const float* weights,const float* stereo,int count,double pitch,double detuneOffset,
+                        double duty,float level,float width,
+                        float& mid,float& side) noexcept{
+    for(int i=0;i<count;++i){
+        const double step=pitch*rates[i]*(1.+detuneOffset*spreads[i]);
+        const double phase=wrap(phases[i]+step);
+        phases[i]=phase;
+        const float gain=level*weights[i];
+        if(gain==0||!(std::abs(step)<.5))continue;
+        const float enhanced=Pulse?pulseWith(t,phase,step,duty):sawWith(t,phase,step);
+        mid+=enhanced*gain;
+        if(width>0)side+=enhanced*gain*width*stereo[i];
+    }
+}
+#if defined(__x86_64__) || defined(_M_X64)
+void renderStackAvx2(const StepTable&,double* phases,const double* rates,const float* weights,
+                     const float* stereo,double pitch,double duty,float level,float width,
+                     bool pulse,float& mid,float& side) noexcept;
+#endif
 }

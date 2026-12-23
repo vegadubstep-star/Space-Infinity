@@ -64,6 +64,7 @@ public:
     int rateArchitectureForTesting() const noexcept {return renderOversampling;}
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
+    bool nativeEdgeQualityRequestedForTesting() const noexcept {return diagnosticRenderRate==1&&diagnosticNativeEdges;}
     // Native regression harness: not a plug-in parameter or saved setting.
     void useAdaptiveReleaseBudgetForTesting(bool enabled){adaptiveReleaseBudget.store(enabled,std::memory_order_relaxed);}
     void useWarmEnsembleForTesting(bool enabled) noexcept {warmEnsembleProbe.store(enabled?1:0,std::memory_order_relaxed);}

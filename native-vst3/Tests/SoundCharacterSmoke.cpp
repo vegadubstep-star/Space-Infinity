@@ -25,7 +25,10 @@ int runSoundCharacterSmoke(){try{
  // Measure unwanted non-harmonic energy in the actual single-voice
  // stereo difference signal, after host-rate downsampling.
  auto widthProbe=std::make_unique<SpaceInfinityProcessor>();
- const auto widthAliases=[&](int shape,bool corrected,bool manual){
+ const bool nativeCandidate=widthProbe->nativeEdgeQualityRequestedForTesting();
+ bool nativeRelativeGate=true;
+ const auto widthAliases=[&](int shape,bool corrected,bool manual,int rateFactor){
+     widthProbe->useRateArchitectureForTesting(rateFactor);widthProbe->useNativeEdgeQualityForTesting(rateFactor==1);
      clean(*widthProbe);set(*widthProbe,"manualUnison",manual?1.f:0.f);set(*widthProbe,"cleanVCO",corrected?1.f:0.f);set(*widthProbe,"wave",float(shape));
      // Saved pre-0.9.14 projects retain their phase-offset width path.
      // Test its alias protection independently of the new centred voicing.
@@ -44,9 +47,22 @@ int runSoundCharacterSmoke(){try{
          const double power=double(fftData[size_t(bin)])*fftData[size_t(bin)];total+=power;if(std::abs(hz-nearest)>40)unwanted+=power;}
      need(total>1.e-6,"single-voice width is silent");return unwanted/total;
  };
- for(bool manual:{false,true})for(int shape:{0,1}){const double raw=widthAliases(shape,false,manual),cleaned=widthAliases(shape,true,manual);
-     std::cout<<"Stereo width alias fraction manual "<<manual<<" shape "<<shape<<": "<<raw<<" -> "<<cleaned<<std::endl;
-     need(cleaned<raw*.65,"single-voice Width reintroduces oscillator aliasing");}
+ // Retain the original legacy raw-versus-clean 4x comparison exactly.
+ // Under the experimental default both native plain oscillators receive
+ // the sinc edge treatment, so the same-mode distinction currently fails.
+ // Keep that exact gate at the end (no release while it fails).
+ // Require BOTH native modes to beat the same unmodified legacy raw
+ // baseline by the original margin and not regress its clean reference.
+ for(bool manual:{false,true})for(int shape:{0,1}){const double raw=widthAliases(shape,false,manual,4),cleaned=widthAliases(shape,true,manual,4);
+     std::cout<<"Stereo width alias fraction 4x manual "<<manual<<" shape "<<shape<<": "<<raw<<" -> "<<cleaned<<std::endl;
+     need(cleaned<raw*.65,"single-voice Width reintroduces oscillator aliasing");
+     if(nativeCandidate){const double nativeRaw=widthAliases(shape,false,manual,1),nativeClean=widthAliases(shape,true,manual,1);
+        std::cout<<"Stereo width native raw/clean "<<nativeRaw<<" / "<<nativeClean<<" vs clean 4x "<<cleaned<<std::endl;
+        nativeRelativeGate=nativeRelativeGate&&(nativeClean<nativeRaw*.65);
+        need(nativeRaw<raw*.65&&nativeClean<raw*.65&&nativeRaw<=cleaned&&nativeClean<=cleaned,
+             "native Width alias energy exceeds the established clean 4x reference");}
+ }
+ widthProbe->useRateArchitectureForTesting(nativeCandidate?1:4);widthProbe->useNativeEdgeQualityForTesting(nativeCandidate);
  // A single new voice must remain centred at every Width setting. Adding
  // unison voices or a stereo effect is what opens its stereo field.
  for(bool manual:{false,true})for(int shape:{0,1}){
@@ -137,6 +153,7 @@ int runSoundCharacterSmoke(){try{
  std::cout<<"Sound character: oscillator journeys"<<std::endl;
  clean(*p);set(*p,"routeA",0);set(*p,"routeB",0);set(*p,"wave",2);set(*p,"osc2Wave",3);set(*p,"osc2Enabled",1);set(*p,"osc2Octave",1);set(*p,"osc2PhaseReset",1);set(*p,"osc2Rand",0);set(*p,"osc2Unison",1);set(*p,"oscTransition",1);set(*p,"oscTransitionTime",.2f);
  for(int direction=0;direction<2;++direction){set(*p,"oscTransitionDirection",float(direction));const auto journey=render(*p,240);std::vector<float> opening(journey.begin(),journey.begin()+2048),ending(journey.end()-8192,journey.end());const double startHz=frequency(opening),endHz=frequency(ending);need(std::abs(startHz-(direction?880:440))<40&&std::abs(endHz-(direction?440:880))<10,"oscillator transition does not travel between the two pitches");}
+ need(nativeRelativeGate,"native raw/clean Width distinction does not meet original relative alias gate");
  std::cout<<"Full synth filters, sampler octave audio/UI/recall, granular blending and stable voice-life level passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Sound character: "<<e.what()<<'\n';return 1;}}
 int runLushBankSmoke(const juce::File& archive){try{
