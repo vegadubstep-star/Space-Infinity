@@ -91,6 +91,35 @@ EDGE_AVX2 void render(const StepTable& t,double* phases,const double* rates,cons
     }
 }
 }
+// Caller proves positive normalized phases and the same conservative
+// full-stack disjoint support bound as the portable renderer. No generic
+// per-group validation or second edge lookup is necessary. Unchanged
+// renderStackAvx2 handles every other case.
+EDGE_AVX2 void renderDisjointPulse16Avx2(const StepTable& t,double* phases,const double* rates,
+                     const float* weights,const float* stereo,double pitch,double duty,
+                     float level,float width,float& mid,float& side) noexcept {
+    const auto one=_mm256_set1_pd(1.);
+    const auto pitch4=_mm256_set1_pd(pitch),duty4=_mm256_set1_pd(duty);
+    const auto scale=_mm256_set1_pd(StepTable::resolution),limit=_mm256_set1_pd(t.points);
+    for(int i=0;i<16;i+=4){
+        const auto step=_mm256_mul_pd(pitch4,_mm256_loadu_pd(rates+i));
+        const auto next=_mm256_add_pd(_mm256_loadu_pd(phases+i),step);
+        const auto phase=_mm256_sub_pd(next,_mm256_and_pd(_mm256_cmp_pd(next,one,_CMP_GE_OQ),one));
+        _mm256_storeu_pd(phases+i,phase);
+        const auto high=_mm256_cmp_pd(phase,duty4,_CMP_LT_OQ);
+        const int mask=_mm256_movemask_pd(high);
+        const auto raw=_mm_set_ps(mask&8?1.f:-1.f,mask&4?1.f:-1.f,mask&2?1.f:-1.f,mask&1?1.f:-1.f);
+        const auto fromRise=_mm256_blendv_pd(_mm256_sub_pd(one,phase),phase,high);
+        const auto fromFall=_mm256_andnot_pd(_mm256_set1_pd(-0.),_mm256_sub_pd(phase,duty4));
+        const auto near=_mm256_min_pd(fromRise,fromFall);
+        const auto inv=_mm256_div_pd(scale,step);
+        const auto wave=_mm_add_ps(raw,_mm_mul_ps(_mm_add_ps(raw,raw),lookup(t.data(),near,inv,limit)));
+        const auto m=_mm_mul_ps(wave,_mm_mul_ps(_mm_set1_ps(level),_mm_loadu_ps(weights+i)));
+        const auto s=_mm_mul_ps(_mm_mul_ps(m,_mm_set1_ps(width)),_mm_loadu_ps(stereo+i));
+        float a[4],b[4];_mm_storeu_ps(a,m);_mm_storeu_ps(b,s);
+        for(int j=0;j<4;++j){mid+=a[j];if(width>0.f)side+=b[j];}
+    }
+}
 EDGE_AVX2 void renderStackAvx2(const StepTable& t,double* phases,const double* rates,const float* weights,
                      const float* stereo,double pitch,double duty,float level,float width,
                      bool pulse,float& mid,float& side) noexcept{

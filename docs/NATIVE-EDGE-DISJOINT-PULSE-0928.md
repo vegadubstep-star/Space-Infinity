@@ -1,0 +1,33 @@
+# Native HQ disjoint pulse support — 23 December 2026 (QA-only, not a release)
+
+## Previous actual pair: circuit-onset gate now passes on Windows
+
+Commit e32e94d6026bd8fade6b177ab2e87f1939e3dbdf, [run 51325825848](https://github.com/vegadubstep-star/Space-Infinity/actions/runs/51325825848). Windows job 158560318269 completed successfully, Mac job 158560317858 was cancelled after 15 minutes queued, no runner assigned and no steps. Windows artifact 17662378610, 90,287,758 bytes, SHA256 dd7da60c0ace55bf5e374b0f5fae1326ddda354e822020b9c2824db8894c4f80 was downloaded, verified and extracted.
+
+Windows AMD64 Family25 Model17, real processor same 21 cases twice each mode (51,694 callbacks/mode), full two ×16 unison and 24 active/16 release stages, zero tracked allocations. Equal-case mean (not arithmetic mean over callbacks).
+
+| Mode | Mean ms | Wall deadline misses | Zero-miss cases | p99.9 <= 50% deadline cases | Max ms |
+|---|---:|---:|---:|---:|---:|
+| 4x | 2.319905 | 22227 | 4/21 | 2/21 | 9.3383 |
+| basic 1x | .690774 | 0 | 21/21 | 14/21 | 2.2192 |
+| native HQ 1x | .789541 | 12 | 18/21 | 12/21 | 3.2581 |
+
+HQ equal-case mean reduction 65.97%, not full stability. Different runner than preceding pair; do not claim the circuit onset change improved CPU. High clean saw 6 misses (mean 1.51326ms), high raw pulse 5 (1.66846ms), all 11 with 24/16 active/releasing, no MIDI events at miss; mixed waveform 37 at 96k/128 start callback 1 miss (1.4738ms, deadline 1.33333); overlap mixed 48k/128 0 misses, mean 1.5304ms. Windows raw thread cycles present, no CPU-time classification of misses. All 126 repeat/case timing rows, p50/p95/p99/p99.9/max, slack and cycle evidence, and 250 before/after audio metric rows committed alongside original scalar bench. Actual 672 FFT cases, **108/108 regression tests including AnalogueExpansion** (old early/settled VCO criteria and newly added onset/click, voice steal, mono/legato/sub/sample parity criteria all pass), and 119/119 factory states passed. CTest quiet on success, so exact new full-processor onset/alias metric values not present in the artifact; preserve LastTest.log in the next job to retain numeric successful-test evidence without rerendering.
+
+True high saw / raw pulse 24-note overlap HQ vs 4x RMS +.03902/+.03038dB; mono energy -.000043/-.000025dB; correlation -.000020/-.000012; 120–500Hz -.02685/-.02171dB; max sample step +.000372/+.010474. No claim of subjective click-free or tonal equivalence. 21 high-register tone body flags still require interpretation: at note81 (880Hz) the 120–500Hz band is below the fundamental; six raw-mode saw/pulse reference values -45 to -55.5dB vs HQ -124.9 to -134.3dB are consistent with removal of subfundamental folded energy, not a cut to the musical fundamental. Remaining clean/signature/sine flags are low absolute levels but retained and not dismissed. Mixed/warp/nonlinear modes need independent evidence; no blanket EQ, no hidden cuts.
+
+Last actual Mac data still run 51303832609: HQ 1524 misses, 1499 callback thread CPU >= deadline; high pulse 1018, high saw 357, mixed 25. Previous bounded positive scalar path and onset fix have not yet been built/tested on Apple runner; no extrapolation from Windows.
+
+## Evidence-led next optimisation: disjoint pulse correction support
+
+The high pulse stress case is both oscillators ×16, chord notes 48/51/55/58/60/63/67/70 transposed +12, changes +0/+2/+4 during overlapping releases, with 24 note slots and .75 detune. Existing 32-sample raw and 48-sample clean sinc kernels have finite exact support. If the conservative cached maximum ramp-rate ratio proves 2*maxStep*radius < min(duty,1-duty), the supports of adjacent rising/falling discontinuities cannot overlap, so only the nearer boundary contributes; outside that condition every edge uses the original renderer unchanged. No altered kernel, guard, interpolation quality, tap count, stereo phase, or release. Native HQ plain unwarped pulse only; 4x and basic 1x unchanged.
+
+Portable disjoint scalar path uses one clamped lookup rather than an unpredictable edge-in-support branch and a second support test. The clamp uses the existing zero table guard, not a lower quality lookup. Sparse low nominal extent retains the prior positive stack (nominal step*radius < .06); this is a dispatch for performance only, both paths evaluate the same mathematical correction. Capability-gated x86 AVX2 path uses one gather pair and a full-stack rate-ramp proof, preserves double-phase arithmetic and ordered float stereo mix; original AVX2 untouched for overlapped/unsupported rates and saws. The negative/warped/scan/voice-local detune fallbacks remain unchanged.
+
+Local GCC x64 ABBA, 48 × 16 taps × 2400 frames, six alternating paired repetitions per profile/note/mode. The mixed chord case contains six groups of the actual high chord across octave and transposition above; not a full processor benchmark. Median kernel time raw mixed scalar 17.85 -> 13.96ms (21.8%), AVX2 13.72 -> 10.68ms (22.2%); clean mixed scalar 19.43 -> 17.38ms (10.5%), AVX2 14.10 -> 12.63ms (10.4%). Raw scalar individual notes60/66/72 reductions 10.1/27.7/31.9%; AVX2 29.4/29.7/34.7%. Earlier conditional scalar prototype regressed low/mid and was rejected; no blanket dispatch in higher overlap or low extent. Small variation elsewhere reflects unchanged paths plus dispatch overhead and benchmark noise; no ARM or end-to-end improvement claim. Native benchmark added alongside original, not instead of it.
+
+Local original 672 Fourier cases plus 336 disjoint scalar/dispatch cases pass (total 1008; worst raw -95.98dBc, clean -117.49dBc, original gates unchanged), 60k randomly generated strictly disjoint 16-tap stacks including near support boundaries, arbitrary duty, partial weights and zero width: exact double-phase parity and observed zero mid/side mix difference compared with previous path. Existing 120k stack parity and 40k moving pitch/detune/duty tests pass, including tested dispatch transitions. Added paths in actual processor remain uncompiled until native CI. Original legacy onset, all existing regressions, 119 unchanged presets, real 21-case mirrored native tests (including mixed/warp/nonlinear paths) retained. Native full paired tests required; no speculative retries, no paid runners.
+
+## Not ready to ship
+
+Production 4x unchanged until transparent objectively and audibly validated equivalent. Need native ARM actual callback results and full CTests/factory audit, zero deadline misses under defined stress, unresolved tone and nonlinear/warp/mixed paths, extended musical quality, installer and plugin validation, project compatibility, real DAW/user audition and Intel runtime limitations. No package.

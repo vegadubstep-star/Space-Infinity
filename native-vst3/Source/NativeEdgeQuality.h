@@ -246,6 +246,28 @@ inline void renderSharedStack(const StepTable& t,double* phases,const double* ra
         if(width>0)side+=enhanced*gain*width*stereo[i];
     }
 }
+// A full pulse stack with disjoint corrections needs only the nearest
+// adjacent edge, no second support test. Caller proves 2*maxExtent is
+// below both plateau lengths. Other pitches/duties retain all edges.
+inline void renderDisjointPulse16(const StepTable& t,double* phases,const double* rates,
+                            const double* inverseRates,const float* weights,const float* stereo,
+                            double pitch,double duty,float level,float width,float& mid,float& side) noexcept {
+    const double inversePitch=1./pitch,limit=double(t.points);
+    for(int i=0;i<16;++i){
+        const double step=pitch*rates[i];
+        double phase=phases[i]+step;
+        phase-=double(phase>=1.);
+        phases[i]=phase;
+        const bool high=phase<duty;
+        const double near=(std::min)(high?phase:1.-phase,std::abs(duty-phase));
+        float wave=high?1.f:-1.f;
+        const double scale=inversePitch*inverseRates[i]*StepTable::resolution;
+        wave+=(high?2.f:-2.f)*t.coordinate((std::min)(near*scale,limit));
+        const float m=wave*(level*weights[i]);
+        mid+=m;
+        if(width>0.f)side+=m*width*stereo[i];
+    }
+}
 // Fixed-count, positive and normalized stack. All gains are active and
 // all increments below Nyquist, as proven by the caller's ramp bound.
 // For pulse the bound also proves each correction cannot reach beyond
@@ -270,6 +292,9 @@ inline void renderPositive16(const StepTable& t,double* phases,const double* rat
     }
 }
 #if defined(__x86_64__) || defined(_M_X64)
+void renderDisjointPulse16Avx2(const StepTable&,double* phases,const double* rates,const float* weights,
+                     const float* stereo,double pitch,double duty,float level,float width,
+                     float& mid,float& side) noexcept;
 void renderStackAvx2(const StepTable&,double* phases,const double* rates,const float* weights,
                      const float* stereo,double pitch,double duty,float level,float width,
                      bool pulse,float& mid,float& side) noexcept;

@@ -2127,7 +2127,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(nativeEdgeMix==1.f&&sharedUnison&&count>1){
                     const auto& edgeTable=infinity::nativeedge::table(cleanVco);
                     const double duty=.48+detail[5]*drift[1]*pulseDriftScale;
+                    // Strict full-ramp proof: even the fastest tap has
+                    // disjoint rise/fall supports. No discarded overlaps.
+                    const double rampLimit=unisonRateRamps[oscIndex].topMipRateLimit();
+                    const bool disjointPulse=shape==1&&geometry.total==16&&rate>0.&&detuneOffset==0.&&duty>0.&&duty<1.&&
+                        rate<512.*rampLimit*(std::min)(duty,1.-duty)/edgeTable.radius;
 #if defined(__x86_64__) || defined(_M_X64)
+                    if(useAvx2Saw&&disjointPulse){
+                        infinity::nativeedge::renderDisjointPulse16Avx2(edgeTable,phaseBank.data(),rates.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(useAvx2Saw&&geometry.total==16&&rate>0&&detuneOffset==0.){
                         infinity::nativeedge::renderStackAvx2(edgeTable,phaseBank.data(),rates.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,shape==1,raw,rawSide);
@@ -2138,11 +2148,18 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         // The complete ramp bound proves all rates are
                         // positive and sub-Nyquist; pulse also proves
                         // correction support is inside the adjacent plateau.
-                        const double rampLimit=unisonRateRamps[oscIndex].topMipRateLimit();
                         const bool fixedPositive=geometry.total==16&&width>0.f&&stackLevel*stackMinWeight[oscIndex]>0.f
                             &&rate<512.*rampLimit;
                         if(fixedPositive&&shape==0){
                             infinity::nativeedge::renderPositive16<false>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
+                                geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,raw,rawSide);
+                            rememberWarp();return;
+                        }
+                        // Low nominal extent favors the existing sparse
+                        // scalar lookup; use the clamped branch-free path
+                        // only where paired local benchmarks justified it.
+                        if(fixedPositive&&disjointPulse&&rate*edgeTable.radius>=.06){
+                            infinity::nativeedge::renderDisjointPulse16(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
                                 geometry.weights.data(),geometry.stereoSpread.data(),rate,duty,stackLevel,width,raw,rawSide);
                             rememberWarp();return;
                         }

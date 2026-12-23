@@ -1,0 +1,32 @@
+Circuit onset length 72 clean 0 phase 0 early period residual 2.77581e-08 -> 6.5724e-11 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.25 early period residual 1.08221e-09 -> 1.09553e-10 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.5 early period residual 8.22678e-09 -> 6.96162e-11 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.75 early period residual 1.51262e-10 -> 8.8346e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0 early period residual 2.76778e-08 -> 6.57193e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.25 early period residual 1.07818e-09 -> 1.09482e-10 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.5 early period residual 8.22671e-09 -> 6.95781e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.75 early period residual 1.53078e-10 -> 8.8398e-11 settled max delta 0
+Circuit onset length 192 clean 0 phase 0 early period residual 2.77581e-08 -> 8.03013e-13 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.25 early period residual 1.08221e-09 -> 7.3083e-14 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.5 early period residual 8.22678e-09 -> 3.72015e-13 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.75 early period residual 1.51262e-10 -> 2.68494e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0 early period residual 2.76778e-08 -> 7.8464e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.25 early period residual 1.07818e-09 -> 7.23852e-14 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.5 early period residual 8.22671e-09 -> 3.61922e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.75 early period residual 1.53078e-10 -> 2.72596e-13 settled max delta 0
+Shared reciprocal stack max mix error 0 / 0
+Native edge stack maximum SIMD mix error 1.19209e-07 / 5.96046e-08
+Disjoint pulse stack max mix error 0 / 0
+NativeEdgeQualityCore passed
+PASS 84 oscillator-only cases; worst candidate nonharmonic -95.98 dBc, minimum improvement 67.22 dB
+PASS 84 dispatched stack Fourier cases; worst candidate nonharmonic -95.98 dBc
+PASS 84 -clean cases; worst candidate nonharmonic -117.49 dBc
+PASS 84 -clean-stack cases; worst candidate nonharmonic -117.49 dBc
+PASS 84 -shared cases; worst candidate nonharmonic -95.98 dBc
+PASS 84 -clean-shared cases; worst candidate nonharmonic -117.49 dBc
+PASS 84 -positive cases; worst candidate nonharmonic -95.98 dBc
+PASS 84 -clean-positive cases; worst candidate nonharmonic -117.49 dBc
+PASS 84 -disjoint cases; worst candidate nonharmonic -95.98 dBc
+PASS 84 -disjoint-vector cases; worst candidate nonharmonic -95.98 dBc
+PASS 84 -clean-disjoint cases; worst candidate nonharmonic -117.49 dBc
+PASS 84 -clean-disjoint-vector cases; worst candidate nonharmonic -117.49 dBc

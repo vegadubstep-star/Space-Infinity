@@ -51,6 +51,7 @@ jobs:
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
           "$exe" > release/native-edge-quality/positive-stack-paired.csv
+          "$exe" --disjoint > release/native-edge-quality/disjoint-pulse-paired.csv
 
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && steps.compile.outcome == 'success'
@@ -64,6 +65,11 @@ jobs:
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+      - name: Preserve successful and failed test diagnostics
+        if: always() && steps.full.outcome == 'success'
+        run: |
+          test -f native-vst3/build/Testing/Temporary/LastTest.log
+          cp native-vst3/build/Testing/Temporary/LastTest.log release/audit/NATIVE_TEST_DETAILS.txt
       - name: Audit all 119 unchanged factory states with native audio
         if: always() && steps.full.outcome == 'success'
         run: |

@@ -98,6 +98,8 @@ int main(int argc,char** argv){
             const bool stack=argc>=6&&std::string(argv[5])=="stack";
             const bool shared=argc>=6&&(std::string(argv[5])=="shared"||std::string(argv[5])=="positive");
             const bool positive=argc>=6&&std::string(argv[5])=="positive";
+            const bool disjoint=argc>=6&&(std::string(argv[5])=="disjoint"||std::string(argv[5])=="disjoint-vector");
+            const bool disjointVector=argc>=6&&std::string(argv[5])=="disjoint-vector";
             const bool clean=argc==7;
             const auto& t=infinity::nativeedge::table(clean);
             const bool vectorAvailable=infinity::sawAvx2Available();
@@ -106,10 +108,17 @@ int main(int argc,char** argv){
                 const float raw=shape==0?float(2*phase-1):(phase<.48?1.f:-1.f);
                 const float p=shape==0?raw-blep(phase,d):raw+blep(phase,d)-blep(phase-.48,d);
                 float a=0,side=0;
-                if(positive&&(shape==0||d*t.radius<.48)){
+                if(disjoint&&shape==1&&d*t.radius<.24){
+#if defined(__x86_64__) || defined(_M_X64)
+                    if(disjointVector&&vectorAvailable)
+                        infinity::nativeedge::renderDisjointPulse16Avx2(t,phases.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,a,side);
+                    else
+#endif
+                    infinity::nativeedge::renderDisjointPulse16(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,a,side);
+                }else if((positive||disjoint)&&(shape==0||d*t.radius<.48)){
                     if(shape==0)infinity::nativeedge::renderPositive16<false>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,a,side);
                     else infinity::nativeedge::renderPositive16<true>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,a,side);
-                }else if(shared){
+                }else if(shared||disjoint){
                     if(shape==0)infinity::nativeedge::renderSharedStack<false>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
                     else infinity::nativeedge::renderSharedStack<true>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
                 }else if(!stack)a=shape==0?infinity::nativeedge::sawWith(t,phase,d):infinity::nativeedge::pulseWith(t,phase,d);
@@ -197,7 +206,10 @@ int main(int argc,char** argv){
                 for(int i=0;i<16;++i){rates[i]=std::exp2(detune*spread[i]);inverse[i]=1./rates[i];}
                 float m=0,s=0,refM=0,refS=0;
                 if(pulse){
-                    if(pitch*(*std::max_element(rates.begin(),rates.end()))*t.radius<(std::min)(duty,1.-duty))
+                    const auto extent=pitch*(*std::max_element(rates.begin(),rates.end()))*t.radius;
+                    if(extent<.5*(std::min)(duty,1.-duty)&&pitch*t.radius>=.06)
+                        infinity::nativeedge::renderDisjointPulse16(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,.9f,m,s);
+                    else if(extent<(std::min)(duty,1.-duty))
                         infinity::nativeedge::renderPositive16<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,.9f,m,s);
                     else infinity::nativeedge::renderSharedStack<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,m,s);
                     infinity::nativeedge::renderStack<true>(t,y.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0.,duty,.12f,.9f,refM,refS);
@@ -208,6 +220,39 @@ int main(int argc,char** argv){
                 require(x==y&&std::abs(m-refM)<1.e-6f&&std::abs(s-refS)<1.e-6f,"moving shared pitch/detune/duty parity");
             }
         }
+        // Exercise 60k strictly disjoint stacks including values immediately
+        // below the bound, arbitrary duty, partial gains, zero width and
+        // moving tap ratios. Phase and ordered accumulation are preserved.
+        float disjointMidDelta=0,disjointSideDelta=0;
+        for(bool clean:{false,true})for(int trial=0;trial<30000;++trial){
+            const auto& t=infinity::nativeedge::table(clean);
+            std::array<double,16> phase{},rates{},inverse{};
+            std::array<float,16> weights{},pan{};
+            const double duty=.03+.94*uniform(random);
+            double maxRate=0.;
+            for(int i=0;i<16;++i){
+                phase[i]=uniform(random);rates[i]=.7+.6*uniform(random);inverse[i]=1./rates[i];
+                maxRate=(std::max)(maxRate,rates[i]);weights[i]=i%5==0?0.f:float(uniform(random));pan[i]=float(2*uniform(random)-1);
+            }
+            const double pitch=.5*(std::min)(duty,1.-duty)/(t.radius*maxRate)*(trial%4==0?.999999999:.001+.998*uniform(random));
+            const float width=trial%7==0?0.f:.9f;
+            auto y=phase,x=phase;
+            float rm=0,rs=0,m=0,s=0;
+            infinity::nativeedge::renderPositive16<true>(t,y.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,rm,rs);
+            infinity::nativeedge::renderDisjointPulse16(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),pitch,duty,.12f,width,m,s);
+            disjointMidDelta=(std::max)(disjointMidDelta,std::abs(m-rm));disjointSideDelta=(std::max)(disjointSideDelta,std::abs(s-rs));
+            require(x==y&&std::abs(m-rm)<1.e-6f&&std::abs(s-rs)<1.e-6f,"disjoint scalar phase/mix parity");
+#if defined(__x86_64__) || defined(_M_X64)
+            if(infinity::sawAvx2Available()){
+                y=phase;x=phase;rm=rs=m=s=0;
+                infinity::nativeedge::renderStackAvx2(t,y.data(),rates.data(),weights.data(),pan.data(),pitch,duty,.12f,width,true,rm,rs);
+                infinity::nativeedge::renderDisjointPulse16Avx2(t,x.data(),rates.data(),weights.data(),pan.data(),pitch,duty,.12f,width,m,s);
+                disjointMidDelta=(std::max)(disjointMidDelta,std::abs(m-rm));disjointSideDelta=(std::max)(disjointSideDelta,std::abs(s-rs));
+                require(x==y&&std::abs(m-rm)<1.e-6f&&std::abs(s-rs)<1.e-6f,"disjoint AVX2 phase/mix parity");
+            }
+#endif
+        }
+        std::cout<<"Disjoint pulse stack max mix error "<<disjointMidDelta<<" / "<<disjointSideDelta<<'\n';
         for(bool clean:{false,true})for(double increment:{.0001,.001,.01,.05,.125,.25,.499}){
             const auto& t=infinity::nativeedge::table(clean);
             for(int i=0;i<10000;++i){

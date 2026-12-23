@@ -14,6 +14,10 @@ shared_records = []
 clean_shared_records = []
 positive_records = []
 clean_positive_records = []
+disjoint_records = []
+disjoint_vector_records = []
+clean_disjoint_records = []
+clean_disjoint_vector_records = []
 for sr in (44100,48000,96000):
     for f in (110,220,440,880,1760,3520,7040):
         for shape in (0,1):
@@ -52,7 +56,16 @@ for sr in (44100,48000,96000):
                 fp=10*np.log10(yp[f,2]/yp[f,0])
                 assert ap[2]<=-80 and ap[2]<=ap[1]-25 and abs(fp)<=.1,(sr,f,shape,offset,ap,fp)
                 positive_records.append((sr,f,shape,offset,*ap,fp))
-                for mode, target in (("scalar",clean_records),("stack",clean_stack_records),("shared",clean_shared_records),("positive",clean_positive_records)):
+                for mode,target in (("disjoint",disjoint_records),("disjoint-vector",disjoint_vector_records)):
+                    q=np.frombuffer(subprocess.check_output([str(exe),str(sr),str(f),str(shape),str(offset),mode]),dtype="<f4").reshape(-1,3)
+                    assert len(q)==sr and np.isfinite(q).all()
+                    assert np.max(abs(q[:,2]-x[:,2]))<=1.e-6,(sr,f,shape,offset,mode,"parity")
+                    power=np.abs(np.fft.rfft(q,axis=0))**2
+                    aq=10*np.log10(np.maximum(1.e-30,power[z].sum(0))/power[1:].sum(0))
+                    fq=10*np.log10(power[f,2]/power[f,0])
+                    assert aq[2]<=-80 and aq[2]<=aq[1]-25 and abs(fq)<=.1,(sr,f,shape,offset,mode,aq,fq)
+                    target.append((sr,f,shape,offset,*aq,fq))
+                for mode, target in (("scalar",clean_records),("stack",clean_stack_records),("shared",clean_shared_records),("positive",clean_positive_records),("disjoint",clean_disjoint_records),("disjoint-vector",clean_disjoint_vector_records)):
                     raw_clean=subprocess.check_output([str(exe),str(sr),str(f),str(shape),str(offset),mode,"clean"])
                     xc=np.frombuffer(raw_clean,dtype="<f4").reshape(-1,3)
                     assert len(xc)==sr and np.isfinite(xc).all()
@@ -78,7 +91,7 @@ with output.with_name(output.stem+"-stack.csv").open('w',newline='') as file:
     writer.writerows(stack_records)
 print(f"PASS {len(stack_records)} dispatched stack Fourier cases; worst candidate nonharmonic {max(x[6] for x in stack_records):.2f} dBc")
 
-for suffix,rows in (("-clean",clean_records),("-clean-stack",clean_stack_records),("-shared",shared_records),("-clean-shared",clean_shared_records),("-positive",positive_records),("-clean-positive",clean_positive_records)):
+for suffix,rows in (("-clean",clean_records),("-clean-stack",clean_stack_records),("-shared",shared_records),("-clean-shared",clean_shared_records),("-positive",positive_records),("-clean-positive",clean_positive_records),("-disjoint",disjoint_records),("-disjoint-vector",disjoint_vector_records),("-clean-disjoint",clean_disjoint_records),("-clean-disjoint-vector",clean_disjoint_vector_records)):
     with output.with_name(output.stem+suffix+".csv").open('w',newline='') as file:
         writer=csv.writer(file)
         writer.writerow(("rate","frequency","shape","phase","raw_nh_dbc","polyblep_nh_dbc","new_nh_dbc","fundamental_delta_db"))
