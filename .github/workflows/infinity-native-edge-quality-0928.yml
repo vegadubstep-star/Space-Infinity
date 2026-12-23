@@ -13,7 +13,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-26]
+        # Recovery of missing ARM evidence for the exact DSP source in
+        # 84beb481: Windows completed every test; 3 consecutive macos-26
+        # allocations cancelled before runner assignment. One alternate
+        # standard public ARM64 label; no duplicate Windows workload.
+        # Restore paired Windows/Mac matrix for the next DSP code change.
+        os: [macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     defaults:

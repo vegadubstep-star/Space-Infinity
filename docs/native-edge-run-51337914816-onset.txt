@@ -1,0 +1,34 @@
+Circuit onset length 72 clean 0 phase 0 early period residual 2.77581e-08 -> 6.5724e-11 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.25 early period residual 1.08221e-09 -> 1.09553e-10 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.5 early period residual 8.22678e-09 -> 6.96162e-11 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.75 early period residual 1.51262e-10 -> 8.8346e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0 early period residual 2.76778e-08 -> 6.57193e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.25 early period residual 1.07818e-09 -> 1.09482e-10 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.5 early period residual 8.22671e-09 -> 6.95781e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.75 early period residual 1.53078e-10 -> 8.8398e-11 settled max delta 0
+Circuit onset length 192 clean 0 phase 0 early period residual 2.77581e-08 -> 8.03013e-13 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.25 early period residual 1.08221e-09 -> 7.3083e-14 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.5 early period residual 8.22678e-09 -> 3.72015e-13 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.75 early period residual 1.51262e-10 -> 2.68494e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0 early period residual 2.76778e-08 -> 7.8464e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.25 early period residual 1.07818e-09 -> 7.23852e-14 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.5 early period residual 8.22671e-09 -> 3.61922e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.75 early period residual 1.53078e-10 -> 2.72596e-13 settled max delta 0
+Disjoint pulse stack max mix error 0 / 0
+High saw 4x alias fraction 0.00279232 -> 0.000178922
+VCO period diagnostic clean 0 start 32 relative period difference 6.36252e-12 mean difference -5.17358e-08 first/second mean -5.8593e-08 / -6.85722e-09
+VCO period diagnostic clean 1 start 32 relative period difference 6.35952e-12 mean difference -5.16498e-08 first/second mean -5.85591e-08 / -6.90933e-09
+VCO period diagnostic clean 0 start 32 relative period difference 2.68295e-09 mean difference 1.06282e-06 first/second mean 1.20381e-06 / 1.40988e-07
+VCO period diagnostic clean 1 start 32 relative period difference 2.68433e-09 mean difference 1.06129e-06 first/second mean 1.20204e-06 / 1.40748e-07
+HQ legacy post-circuit ramp 5.95792e-10 -> 4.50313e-10
+VCO period diagnostic clean 0 start 192 relative period difference 0 mean difference 0 first/second mean -2.50111e-12 / -2.50111e-12
+VCO period diagnostic clean 1 start 192 relative period difference 0 mean difference 0 first/second mean -7.07079e-12 / -7.07079e-12
+High saw native early raw/clean 1.47254e-10 -> 1.41552e-12, fundamental 54.7876 -> 54.772
+High saw settled 4x raw/clean 0.00279232 -> 0.000178921, native 1.46128e-10 -> 3.45219e-13, fundamental 54.7876 -> 54.772
+HQ onset mode 0 sub 0 steal 0 peak 0.0145401 -> 0.0145401 max step 0.0107326 -> 0.0107326 settled1 0.0836942 -> 0.0836942 settled2 0.241762 -> 0.241762 tail 0.112601 -> 0.112601
+HQ onset mode 0 sub 1 steal 1 peak 0.037071 -> 0.0370703 max step 0.0176237 -> 0.0176237 settled1 0.557672 -> 0.557672 settled2 0.643164 -> 0.643164 tail 0.298563 -> 0.298563
+HQ onset mode 1 sub 0 steal 0 peak 0.00780101 -> 0.00778277 max step 0.00992958 -> 0.00992958 settled1 0.0836942 -> 0.0836942 settled2 0.0836209 -> 0.0836209 tail 0.0381924 -> 0.0381924
+HQ onset mode 1 sub 1 steal 0 peak 0.00788611 -> 0.00788611 max step 0.00963612 -> 0.00963612 settled1 0.15025 -> 0.15025 settled2 0.149193 -> 0.149193 tail 0.0680722 -> 0.0680722
+HQ onset mode 2 sub 0 steal 0 peak 0.00778266 -> 0.00778266 max step 0.00992958 -> 0.00992958 settled1 0.0836942 -> 0.0836942 settled2 0.083788 -> 0.083788 tail 0.0382602 -> 0.0382602
+HQ onset mode 2 sub 1 steal 0 peak 0.00817716 -> 0.00817716 max step 0.00963683 -> 0.00963683 settled1 0.15025 -> 0.15025 settled2 0.149266 -> 0.149266 tail 0.0680467 -> 0.0680467
+Analogue expansion: hold/curves, zero-colour bypass, VCA audio, stability/silence, all six stereo filters/four source pans, interactive envelopes, modulation targets and old/new recall passed
