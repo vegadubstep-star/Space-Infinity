@@ -58,6 +58,13 @@ public:
         const int i=int(x);const float f=float(x-i);
         return tail[size_t(i)]+f*(tail[size_t(i+1)]-tail[size_t(i)]);
     }
+    // Caller proves support via the phase-domain extent, which may round
+    // at its endpoint. Clamp in table coordinates, preserving the guard.
+    float within(double samples) const noexcept {
+        const double x=(std::min)(samples*resolution,double(points));
+        const int i=int(x);const float f=float(x-i);
+        return tail[size_t(i)]+f*(tail[size_t(i+1)]-tail[size_t(i)]);
+    }
     const float* data() const noexcept{return tail.data();}
     const int radius,points;
 private:
@@ -130,6 +137,47 @@ inline float pulse(double wrapped,double increment,double duty=.48) noexcept{
     if(!(std::abs(increment)<.5))return 0;
     return pulseWith(table(),wrapped,increment,duty);
 }
+// Exact positive-rate specialization for normalized phase. Compute the
+// reciprocal only if at least one edge contributes. Unroll the one/two
+// period cases; higher pitches retain the complete reference loop.
+inline float edgePositive(const StepTable& t,double phase,double extent,double inv) noexcept {
+    const double opposite=1.-phase;
+    if(extent<=.5){
+        if(phase<=.5)return phase<extent?2*t.within(phase*inv):0.f;
+        return opposite<extent?-2*t.within(opposite*inv):0.f;
+    }
+    if(extent<=1.){
+        return 2*(t.within(phase*inv)-t.within(opposite*inv));
+    }
+    if(extent<=2.){
+        // Same addition order as EdgeLookup's periodic loop.
+        float result=t.within(phase*inv);
+        if(phase+1.<extent)result+=t.within((phase+1.)*inv);
+        result-=t.within(opposite*inv);
+        if(opposite+1.<extent)result-=t.within((opposite+1.)*inv);
+        return 2*result;
+    }
+    float result=0;
+    for(double d=phase;d<extent;d+=1.)result+=t.within(d*inv);
+    for(double d=opposite;d<extent;d+=1.)result-=t.within(d*inv);
+    return 2*result;
+}
+template<bool Pulse>
+inline float positiveWave(const StepTable& t,double phase,double step,double duty,double preparedInv=0.) noexcept {
+    const double extent=t.radius*step;
+    if constexpr(Pulse){
+        const double delta=phase-duty;
+        const double falling=delta<0?delta+1.:delta;
+        const float raw=phase<duty?1.f:-1.f;
+        if(extent<=.5&&phase>=extent&&1.-phase>=extent&&falling>=extent&&1.-falling>=extent)return raw;
+        const double inv=preparedInv>0?preparedInv:1./step;
+        return raw+edgePositive(t,phase,extent,inv)-edgePositive(t,falling,extent,inv);
+    }else{
+        const float raw=float(2*phase-1);
+        if(extent<=.5&&phase>=extent&&1.-phase>=extent)return raw;
+        return raw-edgePositive(t,phase,extent,preparedInv>0?preparedInv:1./step);
+    }
+}
 // The contiguous stack path is eligible only for plain, unwarped
 // unscanned poly-unison. A separate generic path retains legacy stereo offset.
 template<bool Pulse>
@@ -143,7 +191,29 @@ inline void renderStack(const StepTable& t,double* phases,const double* rates,co
         phases[i]=phase;
         const float gain=level*weights[i];
         if(gain==0||!(std::abs(step)<.5))continue;
-        const float enhanced=Pulse?pulseWith(t,phase,step,duty):sawWith(t,phase,step);
+        const float enhanced=step>0&&(!Pulse||(duty>=0&&duty<1))?
+            positiveWave<Pulse>(t,phase,step,duty):(Pulse?pulseWith(t,phase,step,duty):sawWith(t,phase,step));
+        mid+=enhanced*gain;
+        if(width>0)side+=enhanced*gain*width*stereo[i];
+    }
+}
+// Rate ratios are shared across notes, so their reciprocals can be
+// prepared once per frame (only while ratios actually change). Phase
+// always uses the original pitch*ratio product. Reciprocal re-association
+// affects table coordinates only, well below float interpolation precision.
+template<bool Pulse>
+inline void renderSharedStack(const StepTable& t,double* phases,const double* rates,const double* inverseRates,
+                        const float* weights,const float* stereo,int count,double pitch,
+                        double duty,float level,float width,float& mid,float& side) noexcept {
+    const double inversePitch=1./pitch;
+    for(int i=0;i<count;++i){
+        const double step=pitch*rates[i];
+        const double phase=wrap(phases[i]+step);phases[i]=phase;
+        const float gain=level*weights[i];
+        if(gain==0||!(std::abs(step)<.5))continue;
+        const float enhanced=step>0&&(!Pulse||(duty>=0&&duty<1))?
+            positiveWave<Pulse>(t,phase,step,duty,inversePitch*inverseRates[i]):
+            (Pulse?pulseWith(t,phase,step,duty):sawWith(t,phase,step));
         mid+=enhanced*gain;
         if(width>0)side+=enhanced*gain*width*stereo[i];
     }

@@ -36,6 +36,7 @@ int main(int argc,char** argv){
             phases.fill(offset);rates.fill(1.);
             std::array<float,16> weights{},pan{};weights[0]=1.f;
             const bool stack=argc>=6&&std::string(argv[5])=="stack";
+            const bool shared=argc>=6&&std::string(argv[5])=="shared";
             const bool clean=argc==7;
             const auto& t=infinity::nativeedge::table(clean);
             const bool vectorAvailable=infinity::sawAvx2Available();
@@ -44,14 +45,17 @@ int main(int argc,char** argv){
                 const float raw=shape==0?float(2*phase-1):(phase<.48?1.f:-1.f);
                 const float p=shape==0?raw-blep(phase,d):raw+blep(phase,d)-blep(phase-.48,d);
                 float a=0,side=0;
-                if(!stack)a=shape==0?infinity::nativeedge::sawWith(t,phase,d):infinity::nativeedge::pulseWith(t,phase,d);
+                if(shared){
+                    if(shape==0)infinity::nativeedge::renderSharedStack<false>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
+                    else infinity::nativeedge::renderSharedStack<true>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
+                }else if(!stack)a=shape==0?infinity::nativeedge::sawWith(t,phase,d):infinity::nativeedge::pulseWith(t,phase,d);
                 else{
 #if defined(__x86_64__) || defined(_M_X64)
                     if(vectorAvailable)infinity::nativeedge::renderStackAvx2(t,phases.data(),rates.data(),weights.data(),pan.data(),d,.48,1,0,shape==1,a,side);
                     else
 #endif
-                    if(shape==0)infinity::nativeedge::renderStack<false>(t,phases.data(),rates.data(),spreads.data(),weights.data(),pan.data(),16,d,0,.48,1,0,a,side);
-                    else infinity::nativeedge::renderStack<true>(t,phases.data(),rates.data(),spreads.data(),weights.data(),pan.data(),16,d,0,.48,1,0,a,side);
+                    if(shape==0)infinity::nativeedge::renderSharedStack<false>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
+                    else infinity::nativeedge::renderSharedStack<true>(t,phases.data(),rates.data(),rates.data(),weights.data(),pan.data(),16,d,.48,1,0,a,side);
                 }
                 const float x[]={raw,p,a};require(std::fwrite(x,sizeof(float),3,stdout)==3,"fixture write");
             }
@@ -63,7 +67,7 @@ int main(int argc,char** argv){
         // non-unit pulse width. AVX2 dispatch remains capability-gated.
         std::mt19937_64 random(928);
         std::uniform_real_distribution<double> uniform(0,1);
-        float maxMid=0,maxSide=0;
+        float maxMid=0,maxSide=0,maxSharedMid=0,maxSharedSide=0;
         for(bool clean:{false,true})for(int trial=0;trial<30000;++trial){
             const auto& t=infinity::nativeedge::table(clean);
             std::array<double,16> phase{},rates{},spread{};
@@ -83,6 +87,14 @@ int main(int argc,char** argv){
                 if(pulse)infinity::nativeedge::renderStack<true>(t,x.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0,duty,.12f,.9f,mid,side);
                 else infinity::nativeedge::renderStack<false>(t,x.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0,duty,.12f,.9f,mid,side);
                 require(x==y&&std::abs(mid-refMid)<1.e-6f&&std::abs(side-refSide)<1.e-6f,"portable stack parity");
+                std::array<double,16> inverse{};
+                for(int i=0;i<16;++i)inverse[i]=1./rates[i];
+                x=phase;mid=side=0;
+                if(pulse)infinity::nativeedge::renderSharedStack<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,mid,side);
+                else infinity::nativeedge::renderSharedStack<false>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,mid,side);
+                require(x==y,"shared reciprocal phase parity");
+                maxSharedMid=std::max(maxSharedMid,std::abs(mid-refMid));maxSharedSide=std::max(maxSharedSide,std::abs(side-refSide));
+                require(maxSharedMid<1.e-6f&&maxSharedSide<1.e-6f,"shared reciprocal sinc edge stack parity");
 #if defined(__x86_64__) || defined(_M_X64)
                 if(infinity::sawAvx2Available()){
                     x=phase;mid=side=0;
@@ -94,8 +106,32 @@ int main(int argc,char** argv){
 #endif
             }
         }
+        std::cout<<"Shared reciprocal stack max mix error "<<maxSharedMid<<" / "<<maxSharedSide<<'\n';
         std::cout<<"Native edge stack maximum SIMD mix error "<<maxMid<<" / "<<maxSide<<'\n';
 
+        // Smooth changing pitch and detune coefficients: refresh shared
+        // reciprocals at the actual ramp rate, never hold an obsolete ratio.
+        for(bool clean:{false,true})for(bool pulse:{false,true}){
+            const auto& t=infinity::nativeedge::table(clean);
+            std::array<double,16> x{},y{},rates{},inverse{},spread{};
+            std::array<float,16> weights{},pan{};
+            for(int i=0;i<16;++i){x[i]=y[i]=uniform(random);spread[i]=2.*i/15.-1.;weights[i]=.5f;pan[i]=float(spread[i]);}
+            for(int sample=0;sample<10000;++sample){
+                const double pitch=.008+.006*std::sin(sample*.001);
+                const double detune=.02+.018*std::sin(sample*.003);
+                const double duty=.48+.12*std::sin(sample*.002);
+                for(int i=0;i<16;++i){rates[i]=std::exp2(detune*spread[i]);inverse[i]=1./rates[i];}
+                float m=0,s=0,refM=0,refS=0;
+                if(pulse){
+                    infinity::nativeedge::renderSharedStack<true>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,m,s);
+                    infinity::nativeedge::renderStack<true>(t,y.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0.,duty,.12f,.9f,refM,refS);
+                }else{
+                    infinity::nativeedge::renderSharedStack<false>(t,x.data(),rates.data(),inverse.data(),weights.data(),pan.data(),16,pitch,duty,.12f,.9f,m,s);
+                    infinity::nativeedge::renderStack<false>(t,y.data(),rates.data(),spread.data(),weights.data(),pan.data(),16,pitch,0.,duty,.12f,.9f,refM,refS);
+                }
+                require(x==y&&std::abs(m-refM)<1.e-6f&&std::abs(s-refS)<1.e-6f,"moving shared pitch/detune/duty parity");
+            }
+        }
         for(bool clean:{false,true})for(double increment:{.0001,.001,.01,.05,.125,.25,.499}){
             const auto& t=infinity::nativeedge::table(clean);
             for(int i=0;i<10000;++i){

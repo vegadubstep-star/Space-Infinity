@@ -135,22 +135,39 @@ for file in files:
 # Outlier attribution: on Mac compare wall time with the current audio
 # thread's CPU time. Do not excuse wall-time deadline misses as harmless.
 outliers = []
+thread_summary = []
+def percentiles(x):
+    if not x: return None
+    return dict(zip(("p50","p95","p99","p999","max"),[float(v) for v in np.percentile(x,[50,95,99,99.9,100])]))
 for index, factor in enumerate(order):
     folder = out / f"pass{index}-{factor}"
     for path in sorted(folder.glob("callback-trace-*.csv")):
+        cpu_times, thread_cycles, wall_times = [], [], []
+        cpu_misses, wall_only_misses = 0, 0
         with path.open(newline="") as stream:
             for row in csv.DictReader(stream):
                 wall = float(row["milliseconds"])
                 deadline = float(row["deadline_ms"])
                 cpu = float(row["thread_cpu_ms"])
                 cycles = int(row.get("thread_cycles", -1))
+                wall_times.append(wall)
+                if cpu>=0:
+                    cpu_times.append(cpu)
+                    cpu_misses+=int(cpu>deadline)
+                    wall_only_misses+=int(wall>deadline and cpu<deadline)
+                if cycles>=0: thread_cycles.append(cycles)
                 if wall > deadline:
                     outliers.append({"factor":factor,"repeat":index,"case":path.name,"index":int(row["index"]),
                                      "wall_ms":wall,"thread_cpu_ms":cpu,"thread_cycles":cycles,"deadline_ms":deadline,
                                      "midi_events":int(row["midi_events"]),"active":int(row["active"]),
                                      "released":int(row["released"]),
                                      "cpu_below_deadline":None if cpu<0 else cpu<deadline})
-report = {"diagnostic_only":True,"outliers":outliers,"machine":platform.platform(),"processor":platform.processor(),
+        thread_summary.append({"factor":factor,"repeat":index,"case":path.name,"callbacks":len(wall_times),
+                               "wall_ms":percentiles(wall_times),"thread_cpu_ms":percentiles(cpu_times),
+                               "thread_cycles":percentiles(thread_cycles),
+                               "cpu_misses":cpu_misses if cpu_times else None,
+                               "wall_only_misses":wall_only_misses if cpu_times else None})
+report = {"diagnostic_only":True,"outliers":outliers,"thread_summary":thread_summary,"machine":platform.platform(),"processor":platform.processor(),
           "order":order,"cases":summary,"audio":audio,
           "limitations":["Hosted CPU timing is not a studio baseline.",
                          "Relative spectral band metrics are not aliasing measurements or human listening.",

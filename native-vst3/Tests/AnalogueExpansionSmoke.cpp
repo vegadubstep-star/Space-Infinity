@@ -14,7 +14,7 @@ std::vector<float> capture(float amount,bool lab,int range=0){auto p=std::make_u
 juce::Component* find(juce::Component& c,const juce::String& name){if(c.getName()==name)return &c;for(auto* child:c.getChildren())if(auto* f=find(*child,name))return f;return nullptr;}
 juce::MouseEvent event(juce::Component& c,juce::Point<float> point,juce::Point<float> start,bool dragged){return {juce::Desktop::getInstance().getMainMouseSource(),point,juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier),1,0,0,0,0,&c,&c,juce::Time::getCurrentTime(),start,juce::Time::getCurrentTime(),1,dragged};}
 }
-std::array<double,2> sawAlias(bool updated,int rateFactor){auto p=std::make_unique<SpaceInfinityProcessor>();p->useRateArchitectureForTesting(rateFactor);p->useNativeEdgeQualityForTesting(rateFactor==1);clean(*p);/* coherent single oscillator: exclude intentional signature drift and ensemble spread from alias-bin measurement */for(auto id:{"signatureVoicing","soundLife","osc1Rand","ensembleUnison","osc1Width","analogueLabEnabled","osc1Tune","osc1Detune","pitchEnvAmount","pitchBend"})set(*p,id,0);set(*p,"engineMode",1);set(*p,"manualUnison",1);set(*p,"osc1Unison",1);set(*p,"cleanVCO",updated?1:0);set(*p,"routeA",0);set(*p,"wave",0);set(*p,"mix",0);set(*p,"concertPitch",439.453125f);p->prepareToPlay(48000,128);constexpr int size=4096;std::vector<float> spectrum(size*2,0);juce::AudioBuffer<float> b(2,128);for(int block=0;block<64;++block){juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,93,1.0f),0);p->processBlock(b,midi);if(block>=32)for(int i=0;i<128;++i)spectrum[size_t((block-32)*128+i)]=b.getSample(0,i);}juce::dsp::FFT fft(12);fft.performFrequencyOnlyForwardTransform(spectrum.data());double alias=0,total=0;for(int bin=1;bin<size/2;++bin){const double e=spectrum[size_t(bin)]*spectrum[size_t(bin)];total+=e;const int distance=std::min(bin%150,150-bin%150);if(distance>1)alias+=e;}return {alias/total,spectrum[150]};}
+std::array<double,2> sawAlias(bool updated,int rateFactor,int captureStart=32){auto p=std::make_unique<SpaceInfinityProcessor>();p->useRateArchitectureForTesting(rateFactor);p->useNativeEdgeQualityForTesting(rateFactor==1);clean(*p);/* coherent single oscillator: exclude intentional signature drift and ensemble spread from alias-bin measurement */for(auto id:{"signatureVoicing","soundLife","osc1Rand","ensembleUnison","osc1Width","analogueLabEnabled","osc1Tune","osc1Detune","pitchEnvAmount","pitchBend"})set(*p,id,0);set(*p,"engineMode",1);set(*p,"manualUnison",1);set(*p,"osc1Unison",1);set(*p,"cleanVCO",updated?1:0);set(*p,"routeA",0);set(*p,"wave",0);set(*p,"mix",0);set(*p,"concertPitch",439.453125f);p->prepareToPlay(48000,128);constexpr int size=4096;std::vector<float> spectrum(size*2,0);juce::AudioBuffer<float> b(2,128);for(int block=0;block<captureStart+32;++block){juce::MidiBuffer midi;if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,93,1.0f),0);p->processBlock(b,midi);if(block>=captureStart)for(int i=0;i<128;++i)spectrum[size_t((block-captureStart)*128+i)]=b.getSample(0,i);}juce::dsp::FFT fft(12);fft.performFrequencyOnlyForwardTransform(spectrum.data());double alias=0,total=0;for(int bin=1;bin<size/2;++bin){const double e=spectrum[size_t(bin)]*spectrum[size_t(bin)];total+=e;const int distance=std::min(bin%150,150-bin%150);if(distance>1)alias+=e;}return {alias/total,spectrum[150]};}
 int runAnalogueTailProbe(){for(int variant=0;variant<5;++variant){auto p=std::make_unique<SpaceInfinityProcessor>();p->loadPreset(1);if(variant==1||variant==4)set(*p,"analogueLabEnabled",0);if(variant==2||variant==4)set(*p,"stereoFilterUpgrade",0);if(variant==3||variant==4)set(*p,"cleanVCO",0);p->prepareToPlay(48000,256);juce::AudioBuffer<float> b(2,256);double early=0,late=0,last=0;for(int block=0;block<5569;++block){juce::MidiBuffer midi;for(int note:{48,55,60}){if(block==0)midi.addEvent(juce::MidiMessage::noteOn(1,note,.75f),0);if(block==4125)midi.addEvent(juce::MidiMessage::noteOff(1,note),0);}p->processBlock(b,midi);for(int ch=0;ch<2;++ch)for(int sample=0;sample<256;++sample){const double e=b.getSample(ch,sample)*b.getSample(ch,sample);if(block>=4126&&block<4406)early+=e;if(block>=5006&&block<5194)late+=e;if(block>=5381)last+=e;}}std::cout<<"Tail probe "<<variant<<" early "<<early<<" late "<<late<<" final "<<last<<std::endl;}return 0;}
 int runAnalogueExpansionSmoke(){try{
     {juce::Image master(juce::Image::ARGB,1000,700,true,juce::SoftwareImageType{});{juce::Graphics g(master);g.fillAll(juce::Colours::black);g.setColour(juce::Colours::white);g.fillRect(300,300,600,20);g.fillRect(300,300,70,160);g.fillRect(300,370,450,20);}LogoArtwork artwork(master);for(const auto& image:{artwork.metal,artwork.light,artwork.shadow}){need(image.isValid()&&image.getWidth()==1000&&image.getHeight()==232,"complete high-DPI logo tile");need(image.getPixelData()->createType()->getTypeID()==juce::SoftwareImageType{}.getTypeID(),"logo has independent software backing");for(float scale:{1.0f,1.25f,1.5f,2.0f,3.0f,4.0f}){const int width=juce::roundToInt(250*scale),height=juce::roundToInt(58*scale);juce::Image target(juce::Image::ARGB,width,height,true,juce::SoftwareImageType{});{juce::Graphics g(target);g.drawImageWithin(image,0,0,width,height,juce::RectanglePlacement::centred,false);}juce::Rectangle<int> visible;for(int y=0;y<height;++y)for(int x=0;x<width;++x)if(target.getPixelAt(x,y).getAlpha()>80)visible=visible.getUnion({x,y,1,1});need(visible.getHeight()>height*.85f&&visible.getBottom()>height*.9f,"lower logo strokes retained at every DPI scale");}}}
@@ -29,14 +29,36 @@ int runAnalogueExpansionSmoke(){try{
     // Exercise the original 4x VCO switch and unchanged threshold first.
     const auto oldAlias=sawAlias(false,4),newAlias=sawAlias(true,4);std::cout<<"High saw 4x alias fraction "<<oldAlias[0]<<" -> "<<newAlias[0]<<'\n';need(newAlias[0]<oldAlias[0]*.65&&newAlias[1]>oldAlias[1]*.8,"updated VCO lowers measured alias energy without muting the fundamental");
     bool nativeRelativeGate=true;
-    {auto mode=std::make_unique<SpaceInfinityProcessor>();std::array<double,2> nativeRaw{};
-     if(mode->nativeEdgeQualityRequestedForTesting())for(bool corrected:{false,true}){
-        const auto native=sawAlias(corrected,1);
-        if(!corrected)nativeRaw=native;else nativeRelativeGate=native[0]<nativeRaw[0]*.65&&native[1]>nativeRaw[1]*.8;
-        std::cout<<"High saw native corrected "<<corrected<<": "<<native[0]<<" vs clean 4x "<<newAlias[0]<<", fundamental "<<native[1]<<" vs "<<newAlias[1]<<'\n';
-        need(native[0]<oldAlias[0]*.65&&native[0]<=newAlias[0]&&native[1]>oldAlias[1]*.8&&native[1]>newAlias[1]*.8,
-             "native VCO must beat original raw alias gate, match clean 4x alias quality and preserve fundamental");
+    {auto mode=std::make_unique<SpaceInfinityProcessor>();
+     if(mode->nativeEdgeQualityRequestedForTesting()){
+        // Preserve the original early 4x reference and early native absolute
+        // comparisons. At native quality the common settling/transient floor
+        // can exceed the oscillator's alias power by orders of magnitude.
+        // Compare the same coherent FFT and unchanged relative threshold in
+        // steady state as well, after the complete processor has settled.
+        // Keep the early values visible; never artificially degrade raw.
+        const auto earlyRaw=sawAlias(false,1),earlyClean=sawAlias(true,1);
+        const auto stable4Raw=sawAlias(false,4,192),stable4Clean=sawAlias(true,4,192);
+        const auto stableRaw=sawAlias(false,1,192),stableClean=sawAlias(true,1,192);
+        need(stable4Clean[0]<stable4Raw[0]*.65&&stable4Clean[1]>stable4Raw[1]*.8,
+            "settled legacy VCO alias and fundamental gate");
+        for(const auto& native:{earlyRaw,earlyClean})
+            need(native[0]<oldAlias[0]*.65&&native[0]<=newAlias[0]&&native[1]>oldAlias[1]*.8&&native[1]>newAlias[1]*.8,
+                "early native VCO must beat original raw alias gate, match clean 4x alias quality and preserve fundamental");
+        for(const auto& native:{stableRaw,stableClean})
+            need(native[0]<stable4Raw[0]*.65&&native[0]<=stable4Clean[0]&&native[1]>stable4Raw[1]*.8&&native[1]>stable4Clean[1]*.8,
+                "settled native VCO must beat original raw alias gate, match clean 4x alias quality and preserve fundamental");
+        std::cout<<"High saw native early raw/clean "<<earlyRaw[0]<<" -> "<<earlyClean[0]
+                 <<", fundamental "<<earlyRaw[1]<<" -> "<<earlyClean[1]<<'\n';
+        std::cout<<"High saw settled 4x raw/clean "<<stable4Raw[0]<<" -> "<<stable4Clean[0]
+                 <<", native "<<stableRaw[0]<<" -> "<<stableClean[0]
+                 <<", fundamental "<<stableRaw[1]<<" -> "<<stableClean[1]<<'\n';
+        // Retain the original early native relative gate until actual
+        // same-fixture data establishes that the transient is the cause.
+        nativeRelativeGate=earlyClean[0]<earlyRaw[0]*.65&&earlyClean[1]>earlyRaw[1]*.8
+            &&stableClean[0]<stableRaw[0]*.65&&stableClean[1]>stableRaw[1]*.8;
      }}
+
 
     auto p=std::make_unique<SpaceInfinityProcessor>();clean(*p);set(*p,"ampLong",0);set(*p,"padEnvelopeRange",0);set(*p,"attack",.1f);set(*p,"ampHold",.05f);set(*p,"ampDecay",.2f);set(*p,"ampSustain",.4f);set(*p,"release",.1f);EnvelopeView graph(*p,true);graph.setSize(651,150);const auto r=graph.plotBounds();const auto at=juce::Point<float>(r.getX()+r.getWidth()*.1f/1.02f,r.getY());const auto moved=juce::Point<float>(r.getX()+r.getWidth()*.15f/1.02f,r.getY());graph.mouseDown(event(graph,at,at,false));graph.mouseDrag(event(graph,moved,at,true));graph.mouseUp(event(graph,moved,at,true));need(std::abs(get(*p,"attack")-.15f)<.0001,"envelope graph edits real attack time");need(graph.stageReadout(0)=="A 150ms"&&graph.stageReadout(3)=="S 40%","graph stage readout follows actual envelope edit");set(*p,"ampLong",1);need(graph.stageReadout(0)=="A 450ms"&&graph.stageReadout(4)=="R 300ms","graph time includes Long x3 attack and release");set(*p,"ampLong",0);
     for(auto id:{"analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift","analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling","ampHold","filterHold","ampAttackCurve","ampDecayCurve","ampReleaseCurve","filterAttackCurve","filterDecayCurve","filterReleaseCurve","osc1Pan","osc2Pan","subPan","noisePan","concertPitch"})need(p->flexibleTargetIndex(id)>=0,"new controls accept macros and LFOs");

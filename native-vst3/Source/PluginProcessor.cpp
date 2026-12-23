@@ -1584,11 +1584,28 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     bool stableCommonReady=false;
     std::array<infinity::PreparedNoteKinetics,std::tuple_size<decltype(voices)>::value> preparedNoteKinetics;
     uint32_t preparedNoteMask=0;
+    // Diagnostic native plain stack: one inverse ratio bank per oscillator,
+    // shared across every note and its release tail. No production work.
+    std::array<decltype(unisonRateRamps[0].rates),2> edgeInverseRates;
+    std::array<bool,2> edgeInverseNeeded{
+        nativeEdgeQuality&&sharedUnison&&warp1==0&&warp2==0&&wave>=0&&wave<=1&&unison1>1,
+        nativeEdgeQuality&&sharedUnison&&warp1==0&&warp2==0&&secondWave>=0&&secondWave<=1&&unison2>1};
+#if defined(__x86_64__) || defined(_M_X64)
+    if(useAvx2Saw)for(size_t osc=0;osc<2;++osc)
+        if(stackGeometry[osc].total==16)edgeInverseNeeded[osc]=false;
+#endif
     for(int s=0;s<b.getNumSamples();++s){
         const auto& scalar=scalarFrame.next(readScalarFrame);
         const float smoothedDetune=scalar.detune;
-        for(size_t osc=0;osc<unisonRateRamps.size();++osc)
+        for(size_t osc=0;osc<unisonRateRamps.size();++osc){
+            const bool refreshInverse=edgeInverseNeeded[osc]&&(s==0||!unisonRateRamps[osc].settled());
             unisonRateRamps[osc].advance(stackGeometry[osc].total);
+            if(refreshInverse){
+                const auto& rates=unisonRateRamps[osc].rates;
+                for(int tap=0;tap<stackGeometry[osc].total;++tap)
+                    edgeInverseRates[osc][size_t(tap)]=1./rates[size_t(tap)];
+            }
+        }
         if(voiceMode==1){if(voices.front().active&&!voices.front().released)monoGlideIdle=0;else{monoGlideIdle+=1/sr;if(monoGlideIdle>juce::jmax(.25,glideSeconds*2))monoGlideValid=false;}}
         const float melt=scalar.melt;
         // A separate generator runs even between notes. It never consumes a
@@ -2111,6 +2128,13 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         rememberWarp();return;
                     }
 #endif
+                    if(edgeInverseNeeded[oscIndex]&&rate>0&&detuneOffset==0.){
+                        if(shape==0)infinity::nativeedge::renderSharedStack<false>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,duty,stackLevel,width,raw,rawSide);
+                        else infinity::nativeedge::renderSharedStack<true>(edgeTable,phaseBank.data(),rates.data(),edgeInverseRates[oscIndex].data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,duty,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(shape==0)infinity::nativeedge::renderStack<false>(edgeTable,phaseBank.data(),rates.data(),geometry.spread.data(),
                         geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,rate,detuneOffset,duty,stackLevel,width,raw,rawSide);
                     else infinity::nativeedge::renderStack<true>(edgeTable,phaseBank.data(),rates.data(),geometry.spread.data(),

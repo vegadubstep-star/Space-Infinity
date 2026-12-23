@@ -54,7 +54,7 @@ int runSoundCharacterSmoke(){try{
      }
      juce::dsp::FFT fft(13);fft.performFrequencyOnlyForwardTransform(fftData.data());double unwanted=0,total=0;
      for(int bin=8;bin<4096;++bin){const double hz=bin*48000.0/8192,nearest=std::round(hz/3520)*3520;
-         const double power=double(fftData[size_t(bin)])*fftData[size_t(bin)];total+=power;if(coherent?std::min(bin%600,600-bin%600)>1:std::abs(hz-nearest)>40)unwanted+=power;}
+         const double power=double(fftData[size_t(bin)])*fftData[size_t(bin)];total+=power;if(coherent?(std::min)(bin%600,600-bin%600)>1:std::abs(hz-nearest)>40)unwanted+=power;}
      need(total>1.e-6,"single-voice width is silent");return unwanted/total;
  };
  // Retain the original legacy raw-versus-clean 4x comparison exactly.
