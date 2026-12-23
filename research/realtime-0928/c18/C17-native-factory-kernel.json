@@ -1,0 +1,231 @@
+{
+  "win": {
+    "factory": {
+      "presets": 119,
+      "passed": 119,
+      "input_hash_exact": 119,
+      "channel_pcm_hashes": 1122,
+      "pcm_hash_exact": 1122,
+      "regions": 561,
+      "regions_with_misses": 5,
+      "misses": 8,
+      "affected_regions": [
+        [
+          1,
+          "Vapor Transit",
+          "chord"
+        ],
+        [
+          1,
+          "Crystalline Steps",
+          "chord"
+        ],
+        [
+          2,
+          "Ice Cathedral",
+          "chord"
+        ],
+        [
+          3,
+          "Silk Foundry",
+          "chord"
+        ],
+        [
+          1,
+          "Prism Pluck",
+          "low"
+        ]
+      ]
+    },
+    "sample_pairs": {
+      "cases": 88,
+      "guard_exercised": 52,
+      "errors": [],
+      "pcm_changed": 48
+    },
+    "kernel_by_wave_taps": {
+      "0/8": {
+        "cases": 9,
+        "exact": 9,
+        "prior_misses": 10453,
+        "new_misses": 9545,
+        "max_error": 0.0,
+        "median_gain_pct": {
+          "p50_ms": 15.028031320947044,
+          "p95_ms": 11.98411327922637,
+          "p99_ms": 9.780960404380801,
+          "p999_ms": 11.104109780858352,
+          "max_ms": 11.104109780858352
+        }
+      }
+    }
+  },
+  "mac": {
+    "factory": {
+      "presets": 119,
+      "passed": 119,
+      "input_hash_exact": 119,
+      "channel_pcm_hashes": 1122,
+      "pcm_hash_exact": 1122,
+      "regions": 561,
+      "regions_with_misses": 18,
+      "misses": 50,
+      "affected_regions": [
+        [
+          3,
+          "Mercury Bend",
+          "mid"
+        ],
+        [
+          3,
+          "Mercury Bend",
+          "high"
+        ],
+        [
+          1,
+          "Mercury Bend",
+          "wet_mid"
+        ],
+        [
+          2,
+          "Motor Current",
+          "low"
+        ],
+        [
+          1,
+          "Pulse Foundry",
+          "chord"
+        ],
+        [
+          4,
+          "Railline Spark",
+          "chord"
+        ],
+        [
+          2,
+          "Silver Relay",
+          "chord"
+        ],
+        [
+          1,
+          "Needle Darts",
+          "high"
+        ],
+        [
+          1,
+          "Northern Glass",
+          "chord"
+        ],
+        [
+          1,
+          "Northline Chords",
+          "chord"
+        ],
+        [
+          9,
+          "Analog Stratus",
+          "chord"
+        ],
+        [
+          1,
+          "Crimson Orbit",
+          "low"
+        ],
+        [
+          5,
+          "Crimson Orbit",
+          "mid"
+        ],
+        [
+          3,
+          "Fracture Choir",
+          "mid"
+        ],
+        [
+          4,
+          "Open Water",
+          "chord"
+        ],
+        [
+          5,
+          "Silk Foundry",
+          "chord"
+        ],
+        [
+          1,
+          "Rolling Voltage",
+          "low"
+        ],
+        [
+          3,
+          "Foundry Hit",
+          "chord"
+        ]
+      ]
+    },
+    "sample_pairs": {
+      "cases": 88,
+      "guard_exercised": 52,
+      "errors": [],
+      "pcm_changed": 48
+    },
+    "kernel_by_wave_taps": {
+      "0/8": {
+        "cases": 9,
+        "exact": 0,
+        "prior_misses": 8104,
+        "new_misses": 5032,
+        "max_error": 5.96046447754e-08,
+        "median_gain_pct": {
+          "p50_ms": 12.298177192192817,
+          "p95_ms": 11.161986239536347,
+          "p99_ms": 10.687621375205447,
+          "p999_ms": 16.827915376676984,
+          "max_ms": 19.46513382823675
+        }
+      },
+      "1/8": {
+        "cases": 9,
+        "exact": 0,
+        "prior_misses": 8649,
+        "new_misses": 4885,
+        "max_error": 8.94069671631e-08,
+        "median_gain_pct": {
+          "p50_ms": 16.098724265276033,
+          "p95_ms": 10.587276475979746,
+          "p99_ms": 9.762637799185626,
+          "p999_ms": 8.350333266074038,
+          "max_ms": 16.73919681608843
+        }
+      },
+      "37/16": {
+        "cases": 9,
+        "exact": 3,
+        "prior_misses": 9930,
+        "new_misses": 9380,
+        "max_error": 5.96046447754e-08,
+        "median_gain_pct": {
+          "p50_ms": 4.202180459194238,
+          "p95_ms": -3.0511516601854582,
+          "p99_ms": -4.391508729579874,
+          "p999_ms": 7.562939101459243,
+          "max_ms": 1.9667703617029852
+        }
+      },
+      "37/8": {
+        "cases": 9,
+        "exact": 0,
+        "prior_misses": 9011,
+        "new_misses": 8777,
+        "max_error": 7.45058059692e-08,
+        "median_gain_pct": {
+          "p50_ms": 7.749316868992895,
+          "p95_ms": -0.33236676728189973,
+          "p99_ms": -5.110117803090297,
+          "p999_ms": -26.388402698436565,
+          "max_ms": -24.167598553308967
+        }
+      }
+    }
+  }
+}
