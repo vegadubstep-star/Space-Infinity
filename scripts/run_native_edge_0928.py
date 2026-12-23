@@ -8,8 +8,8 @@ executables = [p.resolve() for p in root.rglob("*") if p.is_file() and p.name in
 assert len(executables) == 1, executables
 out = pathlib.Path("release/native-edge-quality").resolve()
 out.mkdir(parents=True, exist_ok=True)
-order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
-factors = ("4x", "1x", "1x-hq-prev", "1x-hq")
+order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip", "1x-hq-mip", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
+factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip")
 cases = {}
 first = {}
 for index, factor in enumerate(order):
@@ -17,11 +17,14 @@ for index, factor in enumerate(order):
     folder.mkdir(exist_ok=True)
     env = os.environ.copy()
     env["INFINITY_EDGE_EXPERIMENT"] = "1"
-    if factor in ("1x-hq-prev","1x-hq"): env["INFINITY_EDGE_HQ"] = "1"
+    env["INFINITY_COMPACT_SUITE"] = "1"
+    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip"): env["INFINITY_EDGE_HQ"] = "1"
     else: env.pop("INFINITY_EDGE_HQ",None)
     # Compare against the already verified prepared AVX2 candidate,
     # not the older division-heavy stack. Prepared stays enabled in both.
     env.pop("INFINITY_EDGE_PREVIOUS",None)
+    if factor=="1x-hq-mip": env["INFINITY_COMPACT_MIP"]="1"
+    else: env.pop("INFINITY_COMPACT_MIP",None)
     if factor=="1x-hq-prev": env["INFINITY_EDGE_LOOKUP_PREVIOUS"]="1"
     else: env.pop("INFINITY_EDGE_LOOKUP_PREVIOUS",None)
     if factor in first:
@@ -32,7 +35,7 @@ for index, factor in enumerate(order):
     subprocess.run([str(executables[0]), "--rate-architecture-0928", str(folder), "4" if factor=="4x" else "1"], check=True, env=env)
     with (folder / "callbacks.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 21, (factor, len(rows))
+    assert len(rows) == 23, (factor, len(rows))
     for row in rows:
         key = tuple(row[k] for k in ("rate", "block", "voices", "notes", "scenario", "wave", "detune"))
         cases.setdefault(key, {}).setdefault(factor, []).append(row)
@@ -117,13 +120,13 @@ def audio_metrics(path):
 
 audio = []
 files = sorted(p.relative_to(first["4x"]) for p in first["4x"].rglob("*.wav"))
-assert len(files)==125, (len(files),"missing reference WAVs")
-for factor in ("1x","1x-hq-prev","1x-hq"):
+assert len(files)==139, (len(files),"missing reference WAVs")
+for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip"):
     assert sorted(p.relative_to(first[factor]) for p in first[factor].rglob("*.wav")) == files
 for file in files:
     ref = audio_metrics(first["4x"]/file)
     alternatives = {}
-    for factor in ("1x","1x-hq-prev","1x-hq"):
+    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip"):
         cur = audio_metrics(first[factor]/file)
         deltas = {k:cur[k]-ref[k] for k in ("rms_dbfs","peak_dbfs","mono_energy_relative_db","stereo_corr","centroid_hz","max_sample_step")}
         deltas["relative_band_db"] = {k:cur["relative_band_db"][k]-v for k,v in ref["relative_band_db"].items()}
@@ -153,6 +156,61 @@ for file in files:
     hq_parity[-1]["pass"]=rms<=-90 and peak<=2.e-5
 (out/"prepared-hq-parity.json").write_text(json.dumps(hq_parity,indent=2),encoding="utf-8")
 print(f"Previous/new HQ aligned parity: {len(hq_parity)} fixtures, worst null {max(x['relative_null_db'] for x in hq_parity):.2f} dB, max difference {max(x['peak_abs'] for x in hq_parity):.8g}")
+
+# Exact same oscillator and pitch at a separate actual high-rate reference.
+# Compare relative harmonic amplitudes, not broad-band brightness or subjective
+# quality. High-rate 4x is not an ideal reference for arbitrary nonlinear paths.
+def harmonic_relative(path, note, harmonics):
+    rate, signal = pcm(path)
+    x=signal[-rate:].mean(axis=1)
+    z=np.abs(np.fft.rfft(x*np.hanning(len(x))))
+    freq=440*2**((note-69)/12)
+    def peak(h):
+        idx=round(freq*h)
+        assert idx+2 < len(z), (rate, note, h)
+        return max(float(np.max(z[max(0,idx-2):idx+3])),1e-30)
+    fundamental=peak(1)
+    # For MIDI 69 and 81 these are exact integer-frequency harmonic bins.
+    return {h:20*math.log10(peak(h)/fundamental) for h in harmonics}
+mip_harmonics=[]
+for rate in (44100,48000,96000):
+    for note in (69,81):
+        for shape in (3,37,40):
+            path=pathlib.Path(f"tone/tone-{rate}-{note}-{shape}-0.wav")
+            refpath=pathlib.Path(f"tone/tone-96000-{note}-{shape}-0.wav")
+            hs=[h for h in range(1,17) if h*440*2**((note-69)/12)<.35*rate]
+            reference=harmonic_relative(first["4x"]/refpath,note,hs)
+            old=harmonic_relative(first["1x-hq"]/path,note,hs)
+            new=harmonic_relative(first["1x-hq-mip"]/path,note,hs)
+            for h in hs:
+                mip_harmonics.append(dict(rate=rate,note=note,shape=shape,harmonic=h,
+                    reference_dbc=reference[h],previous_dbc=old[h],compact_dbc=new[h],
+                    previous_error_db=old[h]-reference[h],compact_error_db=new[h]-reference[h]))
+with (out/"compact-actual-harmonics.csv").open("w",newline="") as f:
+    w=csv.DictWriter(f,fieldnames=list(mip_harmonics[0]));w.writeheader();w.writerows(mip_harmonics)
+# The specific observed attenuation of audible triangle harmonics is the
+# hypothesis for this candidate. Keep every existing gate; add this gate.
+triangle_gate=[r for r in mip_harmonics if r["rate"]==48000 and r["note"]==81 and r["shape"]==3 and r["harmonic"] in (9,11)]
+assert len(triangle_gate)==2
+for r in triangle_gate:
+    r["pass"]=abs(r["compact_error_db"])<=1.0 and abs(r["previous_error_db"])-abs(r["compact_error_db"])>=1.0
+(out/"compact-triangle-gate.json").write_text(json.dumps(triangle_gate,indent=2),encoding="utf-8")
+print("Actual compact triangle 9th/11th:",triangle_gate)
+# Unaffected isolated sources, legacy raw triangle, samples, and pure-saw
+# processor workloads must remain aligned; only intended clean families change.
+mip_unchanged=[]
+for file in files:
+    if file.parent.name=="tone":
+        _, rate, note, shape, mode = file.stem.split("-")
+        if shape in ("3","37","40") and mode!="1": continue
+    elif not (file.name.startswith("render--1-") or file.name.startswith("render-0-") or file.name.startswith("render-1-")):
+        continue
+    rate,old=pcm(first["1x-hq"]/file);rate2,new=pcm(first["1x-hq-mip"]/file)
+    assert rate==rate2 and old.shape==new.shape
+    diff=new-old
+    null=db(np.mean(diff*diff)/max(np.mean(old*old),1e-30));peak=float(np.max(abs(diff)))
+    mip_unchanged.append(dict(file=str(file),relative_null_db=null,peak_abs=peak,passed=null<=-90 and peak<=2.e-5))
+(out/"compact-unchanged-parity.json").write_text(json.dumps(mip_unchanged,indent=2),encoding="utf-8")
 
 # Outlier attribution: on Mac compare wall time with the current audio
 # thread's CPU time. Do not excuse wall-time deadline misses as harmless.
@@ -193,13 +251,15 @@ report = {"diagnostic_only":True,"outliers":outliers,"thread_summary":thread_sum
           "order":order,"cases":summary,"audio":audio,
           "limitations":["Hosted CPU timing is not a studio baseline.",
                          "Relative spectral band metrics are not aliasing measurements or human listening.",
-                         "1x-hq changes only the plain saw/pulse oscillator, not the final selective nonlinear DSP architecture. Windows thread cycles are raw diagnostic data, not time or an excuse for deadline misses.",
+                         "1x-hq changes plain saw/pulse and onset, 1x-hq-mip additionally changes unwarped clean triangle/authored families. Neither validates the final selective nonlinear DSP architecture. Windows thread cycles are raw diagnostic data, not time or an excuse for deadline misses.",
                          "No rate mode is approved for release by this script."]}
 (out/"rate-report.json").write_text(json.dumps(report,indent=2), encoding="utf-8")
 for factor in factors:
     print(f"{factor}: deadline-passing cases {sum(row['factors'][factor]['deadline_pass'] for row in summary)}/{len(summary)}; "
           f"headroom cases {sum(row['factors'][factor]['headroom_pass'] for row in summary)}/{len(summary)}; "
           f"misses {sum(row['factors'][factor]['misses'] for row in summary)}")
-print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq")})
+print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip")})
 
 assert all(x["pass"] for x in hq_parity), [x for x in hq_parity if not x["pass"]]
+assert all(x["pass"] for x in triangle_gate), triangle_gate
+assert all(x["passed"] for x in mip_unchanged), [x for x in mip_unchanged if not x["passed"]]

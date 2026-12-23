@@ -83,7 +83,7 @@ jobs:
         if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         id: full
         run: cmake --build native-vst3/build --config Release --parallel 2
-      - name: Full native regression suite on the candidate default
+      - name: Full native regression suite on the explicit compact-mip QA default
         if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           set -o pipefail

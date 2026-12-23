@@ -50,6 +50,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     const bool nativeEdgeExperiment=rateArchitecture&&std::getenv("INFINITY_EDGE_EXPERIMENT")!=nullptr;
     p->useNativeEdgeQualityForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_EDGE_HQ")!=nullptr);
     p->usePreparedNativeEdgeForTesting(std::getenv("INFINITY_EDGE_PREVIOUS")==nullptr);
+    p->useCompactNativeMipForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_COMPACT_MIP")!=nullptr);
     p->useAdjacentNativeEdgeForTesting(std::getenv("INFINITY_EDGE_LOOKUP_PREVIOUS")==nullptr);
     auto set=[&](const juce::String& id,float value){
         auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id.toStdString());
@@ -383,7 +384,8 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     // output is captured; no external EQ or normalization.
     auto captureTones=[&]{
     auto toneDir=out.getChildFile("tone");toneDir.createDirectory();
-    for(int rate:{44100,48000,96000})for(int note:{45,57,69,81})for(int shape:{0,1,3})for(int mode:{0,1,2}){
+    for(int rate:{44100,48000,96000})for(int note:{45,57,69,81})for(int shape:{0,1,3,37,40})for(int mode:{0,1,2}){
+        if(shape>=37&&(!std::getenv("INFINITY_COMPACT_SUITE")||mode!=0||note<69))continue; // 12 extra isolated clean-family fixtures
         setup(1,shape,0.f);p->useAdaptiveReleaseBudgetForTesting(true);
         for(auto id:{"osc2Enabled","subEnabled","noiseLevel","sampleOscEnabled","routeA","routeB","osc1Width","osc2Width",
             "masterOctave","osc1Octave","osc1Semitone","osc1Tune","osc1DriftCents","osc2DriftCents",
@@ -425,6 +427,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         if(nativeEdgeExperiment){measure(48000,128,16,8,37,0,.75f,true);measure(48000,128,16,8,38,1,.75f,true);}
         // Stress nonlinear modes, which may need full-rate quality.
         for(int scenario:{3,4,21,22,28})measure(48000,128,16,8,scenario,0,.75f,true);
+        if(nativeEdgeExperiment&&std::getenv("INFINITY_COMPACT_SUITE")){measure(48000,128,16,8,17,37,.75f,true);measure(48000,128,16,8,26,37,.75f,true);}
         for(int scenario:{0,2})measure(48000,128,1,1,scenario,-1,0.f,true);
         if(!std::getenv("INFINITY_RATE_NO_AUDIO"))captureTones();return 0;
     }

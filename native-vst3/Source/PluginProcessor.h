@@ -65,6 +65,7 @@ public:
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
+    void useCompactNativeMipForTesting(bool enabled) noexcept {diagnosticCompactMip=enabled;}
     void useAdjacentNativeEdgeForTesting(bool enabled) noexcept {diagnosticAdjacentNativeEdge=enabled;}
     bool nativeEdgeQualityRequestedForTesting() const noexcept {return diagnosticRenderRate==1&&diagnosticNativeEdges;}
     // QA: compare placement of the same onset ramp before prepareToPlay.
@@ -288,6 +289,8 @@ private:
     bool diagnosticNativeEdges=false;
     bool diagnosticPreparedNativeEdge=true;
     bool diagnosticAdjacentNativeEdge=true;
+    bool diagnosticCompactMip=false;
+    const float* preparedCompactMip=nullptr;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;
     int renderOversampling=processingOversampling;

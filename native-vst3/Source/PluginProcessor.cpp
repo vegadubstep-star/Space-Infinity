@@ -1,3 +1,4 @@
+#include "CompactNativeMip.h"
 #include "NoiseTransients.h"
 #include "ActiveVoiceWork.h"
 #include "UnisonPulseFast.h"
@@ -477,6 +478,33 @@ const std::vector<float>& builtinMipBank(){
         }();
     return mips;
 }
+// Diagnostic bank: all 17 frames of the 16 eligible families. Construct
+// from the identical JUCE FFT input used by the production bank, off callback.
+const std::vector<float>& compactNativeMipBank(){
+    static const auto bank=[]{
+        using namespace infinity::compactmip;
+        std::vector<float> result(size_t(families*17*layout.stride));juce::dsp::FFT fft(9);
+        const auto& source=builtinTableBank();
+        for(int f=0;f<families;++f)for(int frame=0;frame<17;++frame){
+            const int shape=f==0?3:f+36;
+            const int sourceFamily=shape>30?shape-1:shape;
+            std::array<float,1024> spectrum{};
+            const auto* original=source.data()+(sourceFamily*17+frame)*512;
+            std::copy(original,original+512,spectrum.begin());
+            fft.performRealOnlyForwardTransform(spectrum.data());
+            for(int tier=0;tier<16;++tier){
+                auto filtered=spectrum;
+                for(int bin=caps[tier]+1;bin<=256;++bin){
+                    filtered[size_t(bin*2)]=0;filtered[size_t(bin*2+1)]=0;
+                }
+                fft.performRealOnlyInverseTransform(filtered.data());
+                fill(result.data()+(f*17+frame)*layout.stride+layout.offsets[tier],filtered.data(),layout.lengths[tier]);
+            }
+        }
+        return result;
+    }();
+    return bank;
+}
 #if defined(__aarch64__) || defined(_M_ARM64)
 // Shared immutable adjacent value/difference pairs for all existing mips.
  // Eagerly generated off the audio thread. No changed bandwidth or interpolation.
@@ -566,7 +594,7 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
 #if defined(INFINITY_QA_NATIVE_EDGE_DEFAULT)
     // Only the dedicated QA configuration enables this candidate by default.
     // The same-binary rate harness still explicitly selects 4x/1x/reference.
-    diagnosticRenderRate=1;diagnosticNativeEdges=true;
+    diagnosticRenderRate=1;diagnosticNativeEdges=true;diagnosticCompactMip=true;
 #endif
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
@@ -796,6 +824,7 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     renderOversampling=diagnosticRenderRate;
     // Eager immutable step table: never initialize it in an audio callback.
     if(renderOversampling==1&&diagnosticNativeEdges)infinity::nativeedge::prepare();
+    preparedCompactMip=renderOversampling==1&&diagnosticNativeEdges&&diagnosticCompactMip?compactNativeMipBank().data():nullptr;
     if(renderOversampling==2){if(!economyOversampling)economyOversampling=std::make_unique<juce::dsp::Oversampling<float>>(2,1,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true);}
     else economyOversampling.reset();
     saturationLevelMatch.prepare(renderOversampling*sampleRate);repeatShaper.prepare(renderOversampling*sampleRate);
@@ -1372,6 +1401,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     float visualCutoff=cutoff,visualResonance=res;
     const bool cleanVco=param("cleanVCO")>.5f;
     const bool nativeEdgeQuality=renderOversampling==1&&diagnosticNativeEdges;
+    const float* compactMip=preparedCompactMip;
     const bool nativeCircuitOnset=nativeEdgeQuality&&voiced&&diagnosticCircuitOnset;
     lowWeight.setTarget(param("lowWeight"),originalSample);
     const bool digital=param("engineMode")>.5f;
@@ -2069,6 +2099,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // established as equivalent to 4x. Test the proper edge at
                 // every pitch/tap; no hidden quality change on production 4x.
                 const float nativeEdgeMix=plainEdgeCandidate?1.f:0.f;
+                const int compactFamily=compactMip?infinity::compactmip::family(shape):-1;
+                const float* compactFrame=compactMip&&cleanVco&&compactFamily>=0&&warp1==0&&warp2==0&&
+                    warp==0&&std::isfinite(scan)&&std::isfinite(rate)&&rate!=0.0?
+                    compactMip+compactFamily*17*infinity::compactmip::layout.stride:nullptr;
                 const bool sparseEligible=nativeEdgeMix==0.f&&sparseEligibleBlock[oscIndex]&&
                     count==16&&warp==0&&scan==0&&(!manualUnison||wtSpread[oscIndex]==0)&&
                     (shape==0||(shape==1&&detail[5]==0.f))&&width>0.f&&gain>0.f&&
@@ -2087,7 +2121,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // Unwarped unison taps share their base bandwidth. Add the
                 // precomputed detune logarithm instead of calling log2 for
                 // every voice. FM/PWM and moving spread retain the full path.
-                const bool reuseLod=sharedUnison&&cleanVco&&warp==0&&spreadDelta==0&&(shape>=3||scan>0||(manualUnison&&wtSpread[size_t(oscillator)]>0));
+                const bool reuseLod=!compactFrame&&sharedUnison&&cleanVco&&warp==0&&spreadDelta==0&&(shape>=3||scan>0||(manualUnison&&wtSpread[size_t(oscillator)]>0));
                 // When all tap bandwidths are inside mip zero, the cached
                 // continuous ramp bound proves the exact existing LOD result.
                 const bool allTopMip=reuseLod&&std::abs(rate)<unisonRateRamps[size_t(oscillator)].topMipRateLimit();
@@ -2109,6 +2143,22 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 if(sparseEligible)sparseOscWork.flushOne(oscIndex,voiceSlot,phaseBank.data(),true);
                 const double detuneOffset=0.5198603854*spreadDelta*detuneScale;
+                if(compactFrame&&sharedUnison&&count>1){
+                    const auto renderTap=[&](size_t tap,double& position){
+                        const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);
+                        position+=increment;
+                        if(position<0||position>=1)position-=std::floor(position);
+                        const float level=stackLevel*geometry.weights[tap];
+                        if(level==0.f||std::abs(increment)>=.5)return;
+                        const float frame=juce::jlimit(0.f,1.f,scan+(manualUnison?float(geometry.spread[tap])*wtSpread[oscIndex]:0.f));
+                        const float sample=infinity::compactmip::frameSample(compactFrame,position,increment,frame);
+                        raw+=sample*level;
+                        if(width>0.f)rawSide+=sample*level*width*geometry.stereoSpread[tap];
+                    };
+                    renderTap(0,phase);
+                    for(size_t tap=1;tap<size_t(geometry.total);++tap)renderTap(tap,extras[tap-1]);
+                    rememberWarp();return;
+                }
 #if defined(__x86_64__) || defined(_M_X64)
                 // Evaluate only at table/warp dispatch. The actual tap rates
                 // are bounded by the continuous cached ratio bank and maximum
@@ -2590,6 +2640,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     // waveform from the corrected carrier and reintroduces aliases.
                     const auto stereoTap=[&](double tapPhase,float tapAmount,float tapFrame){
                         if(cleanVco&&std::abs(increment)>=.5)return 0.0f;
+                        if(compactFrame)
+                            return infinity::compactmip::frameSample(compactFrame,tapPhase,increment,tapFrame);
                         if(nativeEdgeMix>0.f&&tapFrame==0.f){
                             const auto wrapped=infinity::nativeedge::wrap(tapPhase);
                             const double duty=.48+detail[5]*drift[1]*pulseDriftScale;
