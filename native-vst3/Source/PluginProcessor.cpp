@@ -596,6 +596,9 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
     // The same-binary rate harness still explicitly selects 4x/1x/reference.
     diagnosticRenderRate=1;diagnosticNativeEdges=true;diagnosticCompactMip=true;
 #endif
+#if defined(INFINITY_QA_LEGACY_LOD_DEFAULT)
+    diagnosticGuardedLegacyLod=true;
+#endif
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -1401,6 +1404,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     float visualCutoff=cutoff,visualResonance=res;
     const bool cleanVco=param("cleanVCO")>.5f;
     const bool nativeEdgeQuality=renderOversampling==1&&diagnosticNativeEdges;
+#if defined(__x86_64__) || defined(_M_X64)
+    const auto renderWarp16=renderOversampling==4&&diagnosticGuardedLegacyLod
+        ?infinity::renderVectorWarp16Guarded:infinity::renderVectorWarp16;
+#endif
     const auto* rawTriangleRamp=nativeEdgeQuality&&diagnosticRawTriangleSlope?&infinity::nativeedge::rawTriangleRamp():nullptr;
     const float* compactMip=preparedCompactMip;
     const bool nativeCircuitOnset=nativeEdgeQuality&&voiced&&diagnosticCircuitOnset;
@@ -2664,7 +2671,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));
 #if defined(__x86_64__) || defined(_M_X64)
                     if(canVectorWarp16()){
-                        infinity::renderVectorWarp16(phaseBank.data(),rates.data(),geometry.spread.data(),
+                        if(diagnosticCountLegacyLod&&diagnosticGuardedLegacyLod&&renderOversampling==4)++diagnosticLegacyLodCalls[0];
+                        renderWarp16(phaseBank.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,
                             0,0.f,0.f,false,0.f,0.f,read,stackLevel,width,raw,rawSide);
                         rememberWarp();return;
@@ -2692,7 +2700,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));
 #if defined(__x86_64__) || defined(_M_X64)
                     if(canVectorWarp16()&&std::isfinite(v.priorWarpMod[index])&&std::isfinite(v.priorWarpAmount[index])){
-                        infinity::renderVectorWarp16(phaseBank.data(),rates.data(),geometry.spread.data(),
+                        if(diagnosticCountLegacyLod&&diagnosticGuardedLegacyLod&&renderOversampling==4)++diagnosticLegacyLodCalls[size_t(warp)];
+                        renderWarp16(phaseBank.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,
                             warp,juce::jlimit(0.f,1.f,amount),modulator,v.priorWarpMode[index]==warp,
                             juce::jlimit(0.f,1.f,v.priorWarpAmount[index]),v.priorWarpMod[index],

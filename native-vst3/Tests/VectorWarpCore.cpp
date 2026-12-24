@@ -6,6 +6,8 @@
 #include <iostream>
 #include <random>
 #include <chrono>
+#include <cmath>
+#include <limits>
 #include <vector>
 using namespace infinity;
 struct Fixture{
@@ -25,14 +27,16 @@ int main(int argc,char**){
  if(!infinity::sawAvx2Available()){std::cout<<"AVX2 unavailable: runtime fallback retained\n";return 0;}
  Fixture f;std::mt19937 rng(242334);std::uniform_real_distribution<float> u(0,1);
  for(int i=0;i<1000000;++i){
-  auto a=f.phase,b=a;for(int j=0;j<16;j++){a[j]=b[j]=u(rng);f.weight[j]=.01f+.99f*u(rng);}
+  auto a=f.phase,b=a,c=a;for(int j=0;j<16;j++){a[j]=b[j]=c[j]=u(rng);f.weight[j]=.01f+.99f*u(rng);}
   const int mode=i%5;const double rate=i%3==0?.2*u(rng)+.000001:.006*u(rng)+.000001,off=.4*u(rng)-.2;
   const float scan=i%13==0?0.f:i%13==1?1.f:u(rng),level=.01f+u(rng),width=.1f+u(rng);
   const float amt=u(rng),mod=2*u(rng)-1,pamt=u(rng),pmod=2*u(rng)-1;
   const auto frame=WarpedFrameRead::prepare(f.mip.data(),f.raw.data(),i%2,scan);
-  float am=.2f,as=-.4f,bm=am,bs=as;
+  float am=.2f,as=-.4f,bm=am,bs=as,cm=am,cs=as;
   scalar(a.data(),f,rate,off,mode,amt,mod,i%2,pamt,pmod,frame,level,width,am,as);
   simd(b.data(),f,rate,off,mode,amt,mod,i%2,pamt,pmod,frame,level,width,bm,bs);
+  renderVectorWarp16Guarded(c.data(),f.ratio.data(),f.spread.data(),f.weight.data(),f.stereo.data(),rate,off,mode,amt,mod,i%2,pamt,pmod,frame,level,width,cm,cs);
+  if(c!=b||cm!=bm||cs!=bs){std::cerr<<"guarded warp mismatch "<<i<<" mode "<<mode<<"\n";return 1;}
   if(a!=b||am!=bm||as!=bs){std::cerr<<"diff "<<i<<" mode "<<mode<<" "<<std::hexfloat<<am<<" "<<bm<<" side "<<as<<" "<<bs<<"\n";return 1;}
  }
  // Exact cancellation of one/all q values in a representable FM fixture.
@@ -44,6 +48,18 @@ int main(int argc,char**){
   simd(b.data(),f,.1875,0,mode,.5f,0,true,.5f,.25f,frame,.2f,.9f,bm,bs);
   if(a!=b||am!=bm||as!=bs){std::cerr<<"raw zero mismatch\n";return 1;}}
  std::cout<<"1M exact full 16 dynamic and warped phase/LOD/mix cases + raw zero FM cancellation\n";
+ // Compare rounding-midpoint neighbours in the same native compiler/libm.
+ for(int i=0;i<250000;++i){
+  float x=8.f*u(rng),y=std::nextafter(x,std::numeric_limits<float>::infinity());
+  double mid=std::exp2((double(x)+double(y))*.5);
+  double q[4]={std::nextafter(mid,0.)/1024.,mid/1024.,
+               std::nextafter(mid,std::numeric_limits<double>::infinity())/1024.,
+               std::exp2(8.*u(rng))/1024.};
+  float out[4];guardedLodTest(q,out);
+  for(int j=0;j<4;++j){double v=q[j]*1024.;float expected=v<=1.?0.f:v>=256.?8.f:float(std::log2(v));
+   if(out[j]!=expected){std::cerr<<"guarded LOD midpoint mismatch "<<i<<" lane "<<j<<"\n";return 1;}}
+ }
+ std::cout<<"1M guarded full-stack exact matches and 1M midpoint/adjacent LOD samples\n";
  f=Fixture{};
  if(argc>1)for(int mode:{0,1,2,3})for(double rate:{.0006,.003,.02})for(float scan:{0.f,.43f})for(bool fastmove:{false,true})for(int rep=0;rep<3;++rep){
   const auto frame=WarpedFrameRead::prepare(f.mip.data(),f.raw.data(),1,scan);
@@ -65,3 +81,4 @@ int main(int argc,char**){
 #include <iostream>
 int main(){std::cout<<"Non-x64 slice; original scalar warp retained\n";return 0;}
 #endif
+

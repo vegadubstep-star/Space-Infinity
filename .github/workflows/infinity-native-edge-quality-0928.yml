@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 120
     env:
       STAGE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-stage-only]') }}
+      LEGACY_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-legacy-lod]') }}
     defaults:
       run:
         shell: bash
@@ -38,17 +39,22 @@ jobs:
       - name: Inject sampled stage timers only for separate profile run
         if: env.STAGE_ONLY == 'true'
         run: python scripts/instrument_stage_profile_0928.py
-      - name: Configure non-distributable QA native-rate default
+      - name: Configure explicit non-distributable QA rate default
         run: |
-          if [ "$RUNNER_OS" = macOS ]; then
-            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=ON
+          if [ "$LEGACY_ONLY" = true ]; then
+            qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=ON"
           else
-            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=ON
+            qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=ON -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF"
+          fi
+          if [ "$RUNNER_OS" = macOS ]; then
+            cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON $qa
+          else
+            cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON $qa
           fi
       - name: Compile real processor and oscillator quality core
         id: compile
         run: |
-          if [ "$STAGE_ONLY" = true ]; then
+          if [ "$STAGE_ONLY" = true ] || [ "$LEGACY_ONLY" = true ]; then
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           else
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench SpaceInfinityCompactVectorBench --parallel 2
@@ -60,13 +66,13 @@ jobs:
         if: always() && env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_reference_0928.py
       - name: Native isolated oscillator Fourier quality gate
-        if: env.STAGE_ONLY != 'true'
+        if: env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true'
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgeCore -o -name SpaceInfinityNativeEdgeCore.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
           python scripts/verify_native_edge_core_0928.py "$exe" release/native-edge-quality/isolated-edge-spectrum.csv
       - name: Bounded positive stack paired scalar benchmark on actual architecture
-        if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success'
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
@@ -79,14 +85,17 @@ jobs:
           test -n "$exe" && test -f "$exe"
           "$exe" > release/native-edge-quality/compact-vector-paired.csv
 
+      - name: Full 4x guarded LOD paired comparison and PCM parity (research only)
+        if: always() && env.LEGACY_ONLY == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_legacy_lod_0928.py
       - name: Real DSP rate comparison, high register overlap and scheduling traces
-        if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_native_edge_0928.py
       - name: Build full native QA regression targets
         if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         id: full
         run: cmake --build native-vst3/build --config Release --parallel 2
-      - name: Full native regression suite on the explicit compact-mip QA default
+      - name: Full native regression suite on the explicit QA default
         if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           set -o pipefail
@@ -111,3 +120,4 @@ jobs:
             release/audit/
           if-no-files-found: warn
           retention-days: 7
+

@@ -55,7 +55,52 @@ WARPI __m128 referenceLod4(__m256d q) noexcept {
     for(int j=0;j<4;++j)y[j]=x[j]<=1.?0.f:x[j]>=256.?8.f:float(std::log2(x[j]));
     return _mm_load_ps(y);
 }
-template<int Mode>
+// Range-reduced double atanh series, with per-lane libm fallback
+// whenever a conservative absolute error interval touches a float midpoint.
+// This is an experimental source-only candidate, not a shipping proof.
+WARPI __m128 guardedLod4(__m256d q) noexcept {
+    const auto one=_mm256_set1_pd(1.);
+    auto rate=_mm256_mul_pd(q,_mm256_set1_pd(1024.));
+    const int below=_mm256_movemask_pd(_mm256_cmp_pd(rate,one,_CMP_LE_OQ));
+    if(below==15)return _mm_setzero_ps();
+    const int above=_mm256_movemask_pd(_mm256_cmp_pd(rate,_mm256_set1_pd(256.),_CMP_GE_OQ));
+    const unsigned active=15u & ~(unsigned(below)|unsigned(above));
+    const unsigned rest=active&(active-1u);
+    if((rest&(rest-1u))==0u)return referenceLod4(q);
+    auto r=_mm256_min_pd(_mm256_max_pd(rate,one),_mm256_set1_pd(256.));
+    auto bits=_mm256_castpd_si256(r);
+    auto mantissa=_mm256_castsi256_pd(_mm256_or_si256(_mm256_and_si256(bits,_mm256_set1_epi64x(0xfffffffffffffLL)),_mm256_set1_epi64x(0x3ff0000000000000LL)));
+    auto expBits=_mm256_srli_epi64(bits,52);
+    auto exp32=_mm256_castsi256_si128(_mm256_permutevar8x32_epi32(expBits,_mm256_setr_epi32(0,2,4,6,0,2,4,6)));
+    auto exponent=_mm256_cvtepi32_pd(_mm_sub_epi32(exp32,_mm_set1_epi32(1023)));
+    auto upper=_mm256_cmp_pd(mantissa,_mm256_set1_pd(1.4142135623730950488),_CMP_GT_OQ);
+    mantissa=_mm256_blendv_pd(mantissa,_mm256_mul_pd(mantissa,_mm256_set1_pd(.5)),upper);
+    exponent=_mm256_add_pd(exponent,_mm256_and_pd(upper,one));
+    auto t=_mm256_div_pd(_mm256_sub_pd(mantissa,one),_mm256_add_pd(mantissa,one)),ts=_mm256_mul_pd(t,t);
+    auto p=_mm256_set1_pd(1./19.);
+    for(int k=17;k>=3;k-=2)p=_mm256_add_pd(_mm256_set1_pd(1./k),_mm256_mul_pd(ts,p));
+    auto v=_mm256_add_pd(exponent,_mm256_mul_pd(_mm256_set1_pd(2.8853900817779268),_mm256_mul_pd(t,_mm256_add_pd(one,_mm256_mul_pd(ts,p)))));
+    auto f=_mm256_cvtpd_ps(v);
+    auto prev=_mm_castsi128_ps(_mm_sub_epi32(_mm_castps_si128(f),_mm_set1_epi32(1)));
+    auto next=_mm_castsi128_ps(_mm_add_epi32(_mm_castps_si128(f),_mm_set1_epi32(1)));
+    auto d=_mm256_cvtps_pd(f);
+    auto lo=_mm256_mul_pd(_mm256_add_pd(d,_mm256_cvtps_pd(prev)),_mm256_set1_pd(.5));
+    auto hi=_mm256_mul_pd(_mm256_add_pd(d,_mm256_cvtps_pd(next)),_mm256_set1_pd(.5));
+    auto eps=_mm256_set1_pd(2.e-13);
+    auto safe=_mm256_and_pd(_mm256_cmp_pd(v,_mm256_add_pd(lo,eps),_CMP_GT_OQ),_mm256_cmp_pd(v,_mm256_sub_pd(hi,eps),_CMP_LT_OQ));
+    int fallback=(~_mm256_movemask_pd(safe))&15&~(below|above);
+    if(fallback){
+        alignas(32) double x[4];_mm256_store_pd(x,rate);
+        alignas(16) float y[4];_mm_store_ps(y,f);
+        for(int j=0;j<4;++j)if(fallback&(1<<j))y[j]=float(std::log2(x[j]));
+        f=_mm_load_ps(y);
+    }
+    return f;
+}
+WARPFN void guardedLodTest(const double* q,float* out) noexcept {
+    _mm_storeu_ps(out,guardedLod4(_mm256_loadu_pd(q)));
+}
+template<int Mode,bool Guarded>
 WARPI void vectorWarp16(double* phase,const double* rateRatios,const double* spreads,const float* weights,const float* stereo,
  double rate,double detuneOffset,float amount,float modulator,bool samePriorMode,float priorAmount,float priorModulator,
  const WarpedFrameRead& frame,float level,float width,float& raw,float& side) noexcept {
@@ -100,7 +145,7 @@ WARPI void vectorWarp16(double* phase,const double* rateRatios,const double* spr
         const auto ia=_mm256_cvttpd_epi32(pa),ib=_mm256_cvttpd_epi32(pb);
         const auto frac=warpTableConcatPs(_mm256_cvtpd_ps(_mm256_sub_pd(pa,_mm256_cvtepi32_pd(ia))),_mm256_cvtpd_ps(_mm256_sub_pd(pb,_mm256_cvtepi32_pd(ib))));
         const auto x=_mm256_and_si256(warpTableConcatI(ia,ib),mask511),y=_mm256_and_si256(_mm256_add_epi32(x,oneI),mask511);
-        auto loda=referenceLod4(qa),lodb=referenceLod4(qb);
+        auto loda=Guarded?guardedLod4(qa):referenceLod4(qa),lodb=Guarded?guardedLod4(qb):referenceLod4(qb);
         const auto lod=warpTableConcatPs(loda,lodb);
         const auto mip=_mm256_cvttps_epi32(lod),mipNext=_mm256_min_epi32(maxMip,_mm256_add_epi32(mip,oneI));
         const auto lodFrac=_mm256_sub_ps(lod,_mm256_cvtepi32_ps(mip));
@@ -138,13 +183,26 @@ WARPFN void renderVectorWarp16(double* p,const double* ratios,const double* spre
  // Caller establishes normalized phases, 16 positive nonzero gains, width,
  // finite inputs, actual increments in (0,.5). Full 16 taps remain active.
  switch(mode){
- case 0:vectorWarp16<0>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
- case 1:case 4:vectorWarp16<1>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
- case 2:vectorWarp16<2>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
- case 3:vectorWarp16<3>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 0:vectorWarp16<0,false>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 1:case 4:vectorWarp16<1,false>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 2:vectorWarp16<2,false>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 3:vectorWarp16<3,false>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ }
+}
+WARPFN void renderVectorWarp16Guarded(double* p,const double* ratios,const double* spreads,const float* weights,const float* stereo,
+ double rate,double offset,int mode,float amount,float modulator,bool prior,float priorAmount,float priorModulator,
+ const WarpedFrameRead& frame,float level,float width,float& raw,float& side) noexcept {
+ // Caller establishes normalized phases, 16 positive nonzero gains, width,
+ // finite inputs, actual increments in (0,.5). Full 16 taps remain active.
+ switch(mode){
+ case 0:vectorWarp16<0,true>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 1:case 4:vectorWarp16<1,true>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 2:vectorWarp16<2,true>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
+ case 3:vectorWarp16<3,true>(p,ratios,spreads,weights,stereo,rate,offset,amount,modulator,prior,priorAmount,priorModulator,frame,level,width,raw,side);break;
  }
 }
 #undef WARPFN
 #undef WARPI
 }
 #endif
+

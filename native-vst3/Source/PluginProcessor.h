@@ -71,6 +71,10 @@ public:
     void useCompactMixedForTesting(bool enabled) noexcept {diagnosticCompactMixed=enabled;}
     void useNoteDependenciesForTesting(bool enabled) noexcept {diagnosticNoteDependencies=enabled;}
     void useAttackDependencyForTesting(bool enabled) noexcept {diagnosticAttackDependency=enabled;}
+    void useGuardedLegacyLodForTesting(bool enabled) noexcept {diagnosticGuardedLegacyLod=enabled;}
+    void countGuardedLegacyLodForTesting(bool enabled) noexcept {diagnosticCountLegacyLod=enabled;}
+    std::array<uint64_t,5> guardedLegacyLodCountsForTesting() const noexcept {return diagnosticLegacyLodCalls;}
+    void resetGuardedLegacyLodCountsForTesting() noexcept {diagnosticLegacyLodCalls.fill(0);}
     void useCompactVectorForTesting(bool enabled) noexcept {diagnosticCompactVector=enabled;}
     void useCompactNativeMipForTesting(bool enabled) noexcept {diagnosticCompactMip=enabled;}
     void useAdjacentNativeEdgeForTesting(bool enabled) noexcept {diagnosticAdjacentNativeEdge=enabled;}
@@ -304,6 +308,9 @@ private:
     bool diagnosticCompactMixed=true;
     bool diagnosticNoteDependencies=true;
     bool diagnosticAttackDependency=true;
+    bool diagnosticGuardedLegacyLod=false;
+    bool diagnosticCountLegacyLod=false;
+    std::array<uint64_t,5> diagnosticLegacyLodCalls{};
     const float* preparedCompactMip=nullptr;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;

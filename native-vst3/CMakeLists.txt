@@ -71,6 +71,14 @@ option(SPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT "QA-only native edge quality defaul
 if(SPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT)
     target_compile_definitions(SpaceInfinity PRIVATE INFINITY_QA_NATIVE_EDGE_DEFAULT=1)
 endif()
+# Independent full-rate QA default, never enabled by ordinary installer builds.
+option(SPACE_INFINITY_QA_LEGACY_LOD_DEFAULT "QA-only guarded 4x LOD default" OFF)
+if(SPACE_INFINITY_QA_LEGACY_LOD_DEFAULT)
+    if(SPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT)
+        message(FATAL_ERROR "Select one QA rate default, not both")
+    endif()
+    target_compile_definitions(SpaceInfinity PRIVATE INFINITY_QA_LEGACY_LOD_DEFAULT=1)
+endif()
 target_link_libraries(SpaceInfinity PRIVATE SpaceInfinityFactoryBank SpaceInfinityArtwork SpaceInfinitySamples juce::juce_audio_utils juce::juce_dsp juce::juce_cryptography juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
 
 option(SPACE_INFINITY_BUILD_TESTS "Build native smoke tests on other desktop platforms" OFF)
@@ -361,6 +369,7 @@ if(WIN32 OR SPACE_INFINITY_BUILD_TESTS)
     # Serialize the writer against all other tests instead of weakening the checks.
     set_tests_properties(SpaceInfinitySmoke SpaceInfinityHardwareUI SpaceInfinityInstalledBank SpaceInfinityMediaContention PROPERTIES RUN_SERIAL TRUE)
 endif()
+
 
 
 
