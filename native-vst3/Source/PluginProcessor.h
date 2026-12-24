@@ -69,6 +69,7 @@ public:
     void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
     void useCompactWideForTesting(bool enabled) noexcept {diagnosticCompactWide=enabled;}
     void useCompactMixedForTesting(bool enabled) noexcept {diagnosticCompactMixed=enabled;}
+    void useNoteDependenciesForTesting(bool enabled) noexcept {diagnosticNoteDependencies=enabled;}
     void useCompactVectorForTesting(bool enabled) noexcept {diagnosticCompactVector=enabled;}
     void useCompactNativeMipForTesting(bool enabled) noexcept {diagnosticCompactMip=enabled;}
     void useAdjacentNativeEdgeForTesting(bool enabled) noexcept {diagnosticAdjacentNativeEdge=enabled;}
@@ -300,6 +301,7 @@ private:
     bool diagnosticCompactVector=true;
     bool diagnosticCompactWide=true;
     bool diagnosticCompactMixed=true;
+    bool diagnosticNoteDependencies=true;
     const float* preparedCompactMip=nullptr;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;

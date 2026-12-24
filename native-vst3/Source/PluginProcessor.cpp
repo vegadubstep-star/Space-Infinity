@@ -1611,8 +1611,24 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     infinity::SettledBlockFrame<infinity::RenderScalarFrame> scalarFrame;
     scalarFrame.begin(fixedScalarFrame,readScalarFrame);
     const bool localModulation=voiceSpecificLfos||timeRouteCount[3]!=0;
-    const bool staticNoteControls=fixedScalarFrame&&!localModulation&&
-        (!lfoEnabled[0]||timeRouteCount[0]==0)&&(!lfoEnabled[1]||timeRouteCount[1]==0)&&(!lfoEnabled[2]||timeRouteCount[2]==0);
+    // Native QA: establish which actual routes can affect shared note controls.
+    // Detune and table position remain independent per voice and sample. A route
+    // to any other target (even a disabled LFO's configured route) conservatively
+    // retains the previous path. No assumptions about LFO phase or envelope.
+    bool localMotionOnly=nativeEdgeQuality&&diagnosticNoteDependencies&&localModulation;
+    if(localMotionOnly)for(size_t src=0;src<4;++src)for(size_t k=0;k<timeRouteCount[src];++k){
+        const auto dst=timeRoutes[src][k].target;
+        if(dst!=2&&dst!=23)localMotionOnly=false;
+    }
+    const bool staticNoteControls=fixedScalarFrame&&(localMotionOnly||(!localModulation&&
+        (!lfoEnabled[0]||timeRouteCount[0]==0)&&(!lfoEnabled[1]||timeRouteCount[1]==0)&&(!lfoEnabled[2]||timeRouteCount[2]==0)));
+    // The prepared duration packet depends on commonTiming (character,
+    // envelope detail and range), not any oscillator detune/scan smoother.
+    // These three smoother predicates prove identical timing for the block;
+    // all other duration inputs are immutable block locals. MIDI invalidates
+    // the existing per-slot mask, and both sub release variants stay intact.
+    const bool motionIndependentKinetics=localMotionOnly&&!analogueAmount.isSmoothing()&&
+        !analogueDetails[3].isSmoothing()&&!analogueLabRange.isSmoothing();
     infinity::SharedVoiceControls stableCommon{};
     bool stableCommonReady=false;
     std::array<infinity::PreparedNoteKinetics,std::tuple_size<decltype(voices)>::value> preparedNoteKinetics;
@@ -1775,7 +1791,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         // are exactly identical for every note. Compute once per internal
         // sample, not at reduced control rate. Local modulation retains the
         // original per-note expressions and stereo/filter/phase state.
-        const bool shareControls=voiceWork.count>=4&&!localModulation;
+        const bool shareControls=voiceWork.count>=4&&(!localModulation||localMotionOnly);
         const infinity::VoiceControlInputs controlInputs{attack,release,ampScale,attackStep,sustain,decayStep,
             smoothedDetune,live[2],width1,width2,live[9],live[0],live[1],density,sr};
         if(staticNoteControls&&shareControls&&!stableCommonReady){
@@ -1788,7 +1804,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
             &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
         const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
-        const bool sharedScan=shareControls&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
+        const bool sharedScan=shareControls&&!localModulation&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
         const float commonScanA=sharedScan?juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanned[0]+modulation[23])+sharedMovingModulation[23]):0.f;
         const float commonScanB=independentWTPos?scanned[1]:commonScanA;
         const bool sharedSub=voiceWork.count>=4&&levelRouteCounts[1]==0;
@@ -1885,7 +1901,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceAttackStep=!shareNoteControls?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):noteControls.attackStep;
             const float voiceSustain=!shareNoteControls?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):noteControls.sustain;
             const float voiceDecayStep=!shareNoteControls?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):noteControls.decayStep;
-            const bool usePreparedKinetics=staticNoteControls&&voiceWork.count>=4;
+            const bool usePreparedKinetics=(staticNoteControls||motionIndependentKinetics)&&voiceWork.count>=4;
             const auto noteBit=uint32_t(1)<<voiceSlot;
             const bool preparedAlready=usePreparedKinetics&&(preparedNoteMask&noteBit)!=0;
             if(!preparedAlready){
@@ -1929,7 +1945,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceOnePole=v.filterCoefficients.onePole;
             const float voiceRes=!shareNoteControls?juce::jlimit(0.0f,.95f,live[9]+.4f*movingModulation[10]):noteControls.resonance;
             visualCutoff=voiceFc;visualResonance=voiceRes;
-            const float voiceDetune=!shareNoteControls?juce::jlimit(0.0f,.04f,smoothedDetune+.02f*movingModulation[2]):noteControls.detune;
+            const float voiceDetune=(!shareNoteControls||localMotionOnly)?juce::jlimit(0.0f,.04f,smoothedDetune+.02f*movingModulation[2]):noteControls.detune;
             const float baseMix=!shareNoteControls?juce::jlimit(0.0f,1.0f,live[2]+.4f*movingModulation[8]):noteControls.baseMix;
             const float morphPosition=transitionAmount>0?std::pow(juce::jlimit(0.f,1.f,float(v.noteSeconds/transitionTime)),transitionExponent):0;
             const float voiceMix=baseMix+transitionAmount*((transitionReverse?1-morphPosition:morphPosition)-baseMix);

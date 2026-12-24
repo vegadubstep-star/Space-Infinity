@@ -56,6 +56,14 @@ int main(int argc,char** argv){
    if(a.attack!=b.attack||a.release!=b.release||a.attackStep!=b.attackStep||a.sustain!=b.sustain||a.decayStep!=b.decayStep||a.detune!=b.detune||a.mix!=b.mix||a.widthA!=b.widthA||a.widthB!=b.widthB||a.resonance!=b.resonance||a.ga!=b.ga||a.gb!=b.gb){std::cerr<<"Mismatch "<<n<<"\n";return 1;}
  }
  std::cout<<"2M exact shared vs per-voice controls, disabled/moving/local and transition cases\n";
+ for(int k=0;k<1000000;++k){
+    VoiceControlInputs in{u(rng),9*u(rng),12.f,u(rng),u(rng),u(rng),.04f*u(rng),u(rng),u(rng),u(rng),u(rng),u(rng),u(rng),u(rng),48000.};
+    std::array<float,28> m{},zero{};m[2]=2*u(rng)-1;m[23]=2*u(rng)-1;
+    bool sub=k%2,reverse=k%3,declick=k%5,sample=k%7==0;float tr=k%11==0?u(rng):0,morph=u(rng);
+    auto a=original(in,m,declick,sub,sample,reverse,tr,morph);auto b=updated(in,SharedVoiceControls::prepare(in,zero,reverse),declick,sub,sample,reverse,tr,morph);
+    b.detune=std::clamp(in.smoothedDetune+.02f*m[2],0.f,.04f);
+    if(a.attack!=b.attack||a.release!=b.release||a.attackStep!=b.attackStep||a.sustain!=b.sustain||a.decayStep!=b.decayStep||a.detune!=b.detune||a.mix!=b.mix||a.widthA!=b.widthA||a.widthB!=b.widthB||a.resonance!=b.resonance||a.ga!=b.ga||a.gb!=b.gb)return 4;
+ }std::cout<<"1M exact partial controls with independent local detune/scan\n";
  if(argc>1&&std::string(argv[1])=="poly"){
    for(int count:{1,2,3,4,8,16,24})for(int mode:{0,1})for(int rep=0;rep<3;++rep){
      double a,b;if(rep%2){b=bench<true>(mode,count,150000);a=bench<false>(mode,count,150000);}else{a=bench<false>(mode,count,150000);b=bench<true>(mode,count,150000);}
@@ -67,3 +75,4 @@ int main(int argc,char** argv){
    std::cout<<mode<<","<<rep<<","<<x<<","<<y<<","<<100*(1-y/x)<<"\n";
  }
 }
+
