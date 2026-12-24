@@ -21,7 +21,8 @@ jobs:
     timeout-minutes: 120
     env:
       STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
-      LEGACY_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-legacy-lod]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
+      INTERMEDIATE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-intermediate-rate]') }}
+      LEGACY_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-intermediate-rate]') || contains(github.event.head_commit.message, '[qa-legacy-lod]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
     defaults:
       run:
         shell: bash
@@ -41,7 +42,9 @@ jobs:
         run: python scripts/instrument_stage_profile_0928.py
       - name: Configure explicit non-distributable QA rate default
         run: |
-          if [ "$LEGACY_ONLY" = true ]; then
+          if [ "$INTERMEDIATE_ONLY" = true ]; then
+            qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF"
+          elif [ "$LEGACY_ONLY" = true ]; then
             qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=ON"
           else
             qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=ON -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF"
@@ -89,27 +92,30 @@ jobs:
           "$exe" > release/native-edge-quality/compact-vector-paired.csv
 
       - name: Full 4x guarded LOD paired comparison and PCM parity (research only)
-        if: always() && env.LEGACY_ONLY == 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
+        if: always() && env.LEGACY_ONLY == 'true' && env.INTERMEDIATE_ONLY != 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_legacy_lod_0928.py
+      - name: Controlled intermediate-rate comparison (research only; production remains 4x)
+        if: always() && env.INTERMEDIATE_ONLY == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_intermediate_rate_0928.py
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_native_edge_0928.py
       - name: Build full native QA regression targets
-        if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.compile.outcome == 'success'
         id: full
         run: cmake --build native-vst3/build --config Release --parallel 2
       - name: Full native regression suite on the explicit QA default
-        if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
       - name: Preserve successful and failed test diagnostics
-        if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           test -f native-vst3/build/Testing/Temporary/LastTest.log
           cp native-vst3/build/Testing/Temporary/LastTest.log release/audit/NATIVE_TEST_DETAILS.txt
       - name: Audit all 119 unchanged factory states with native audio
-        if: always() && env.STAGE_ONLY != 'true' && steps.full.outcome == 'success'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success'
         run: |
           set -o pipefail
           cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt

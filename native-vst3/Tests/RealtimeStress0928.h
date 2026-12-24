@@ -561,7 +561,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             measure(48000,512,8,16,2,37,.5f,false);
             measure(96000,256,16,16,0,0,1.f,false);
         }
-        if(rateMultiplier==4&&nativeEdgeExperiment&&std::getenv("INFINITY_LEGACY_LOD_SUITE")){
+        if(rateMultiplier>=2&&nativeEdgeExperiment&&std::getenv("INFINITY_LEGACY_LOD_SUITE")){
             measure(48000,128,16,8,44,37,.75f,true);
             measure(48000,128,16,8,45,37,.75f,true);
         }
