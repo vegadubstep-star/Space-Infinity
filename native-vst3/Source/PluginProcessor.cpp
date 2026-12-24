@@ -2179,7 +2179,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                                 const int tier=infinity::compactmip::commonTier(lower,upper,compactTierHints[voiceSlot][oscIndex]);
                                 infinity::compactmip::renderWide(compactFrame,phaseBank.data(),rates.data(),geometry.spread.data(),
                                     geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,tier,
-                                    juce::jlimit(0.f,1.f,scan),stackLevel,width,raw,rawSide);
+                                    juce::jlimit(0.f,1.f,scan),stackLevel,width,raw,rawSide,diagnosticCompactMixed);
                             }else{
                                 const auto lo=infinity::compactmip::band(lower),hi=infinity::compactmip::band(upper);
                                 infinity::compactmip::renderPositiveStack16Avx2(compactFrame,phaseBank.data(),rates.data(),geometry.spread.data(),

@@ -8,8 +8,8 @@ executables = [p.resolve() for p in root.rglob("*") if p.is_file() and p.name in
 assert len(executables) == 1, executables
 out = pathlib.Path("release/native-edge-quality").resolve()
 out.mkdir(parents=True, exist_ok=True)
-order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip", "1x-hq-triangle", "1x-hq-triangle-vector", "1x-hq-triangle-vector", "1x-hq-triangle", "1x-hq-mip", "1x-hq-mip-four", "1x-hq-mip-prev", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
-factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector")
+order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip", "1x-hq-triangle", "1x-hq-triangle-vector", "1x-hq-compact-mixed", "1x-hq-compact-mixed", "1x-hq-triangle-vector", "1x-hq-triangle", "1x-hq-mip", "1x-hq-mip-four", "1x-hq-mip-prev", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
+factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed")
 cases = {}
 first = {}
 for index, factor in enumerate(order):
@@ -20,16 +20,19 @@ for index, factor in enumerate(order):
     env["INFINITY_COMPACT_SUITE"] = "1"
     env["INFINITY_TRIANGLE_SUITE"] = "1"
     env["INFINITY_TRIANGLE_MOTION_SUITE"] = "1"
-    if factor == "1x-hq-triangle-vector": env.pop("INFINITY_TRIANGLE_VECTOR_PREVIOUS",None)
+    env["INFINITY_COMPACT_MIXED_SUITE"] = "1"
+    if factor == "1x-hq-compact-mixed": env.pop("INFINITY_COMPACT_MIXED_PREVIOUS",None)
+    else: env["INFINITY_COMPACT_MIXED_PREVIOUS"] = "1"
+    if factor in ("1x-hq-triangle-vector","1x-hq-compact-mixed"): env.pop("INFINITY_TRIANGLE_VECTOR_PREVIOUS",None)
     else: env["INFINITY_TRIANGLE_VECTOR_PREVIOUS"] = "1"
-    if factor in ("1x-hq-triangle","1x-hq-triangle-vector"): env.pop("INFINITY_RAW_TRIANGLE_PREVIOUS",None)
+    if factor in ("1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed"): env.pop("INFINITY_RAW_TRIANGLE_PREVIOUS",None)
     else: env["INFINITY_RAW_TRIANGLE_PREVIOUS"] = "1"
-    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"): env["INFINITY_EDGE_HQ"] = "1"
+    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed"): env["INFINITY_EDGE_HQ"] = "1"
     else: env.pop("INFINITY_EDGE_HQ",None)
     # Compare against the already verified prepared AVX2 candidate,
     # not the older division-heavy stack. Prepared stays enabled in both.
     env.pop("INFINITY_EDGE_PREVIOUS",None)
-    if factor in ("1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"): env["INFINITY_COMPACT_MIP"]="1"
+    if factor in ("1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed"): env["INFINITY_COMPACT_MIP"]="1"
     else: env.pop("INFINITY_COMPACT_MIP",None)
     if factor=="1x-hq-mip-prev": env["INFINITY_COMPACT_VECTOR_PREVIOUS"]="1"
     else: env.pop("INFINITY_COMPACT_VECTOR_PREVIOUS",None)
@@ -45,7 +48,7 @@ for index, factor in enumerate(order):
     subprocess.run([str(executables[0]), "--rate-architecture-0928", str(folder), "4" if factor=="4x" else "1"], check=True, env=env)
     with (folder / "callbacks.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 25, (factor, len(rows))
+    assert len(rows) == 29, (factor, len(rows))
     for row in rows:
         key = tuple(row[k] for k in ("rate", "block", "voices", "notes", "scenario", "wave", "detune"))
         cases.setdefault(key, {}).setdefault(factor, []).append(row)
@@ -75,7 +78,7 @@ for key, by_factor in sorted(cases.items()):
     for factor, value in values.items():
         assert value["callbacks"]==values["4x"]["callbacks"], (key,factor)
         assert value["tracked_allocations"]==0, (key,factor,"tracked allocations")
-    if key[4] in ("23","37","38","39","40"):
+    if key[4] in ("23","37","38","39","40","41"):
         for factor,value in values.items():
             assert value["peak_active"]==[24,24] and value["peak_released"]==[16,16], (key,factor,"polyphony")
     summary.append(dict(zip(("rate","block","voices","notes","scenario","wave","detune"), key), factors=values))
@@ -130,13 +133,13 @@ def audio_metrics(path):
 
 audio = []
 files = sorted(p.relative_to(first["4x"]) for p in first["4x"].rglob("*.wav"))
-assert len(files)==141, (len(files),"missing reference WAVs")
-for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"):
+assert len(files)==142, (len(files),"missing reference WAVs")
+for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed"):
     assert sorted(p.relative_to(first[factor]) for p in first[factor].rglob("*.wav")) == files
 for file in files:
     ref = audio_metrics(first["4x"]/file)
     alternatives = {}
-    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"):
+    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed"):
         cur = audio_metrics(first[factor]/file)
         deltas = {k:cur[k]-ref[k] for k in ("rms_dbfs","peak_dbfs","mono_energy_relative_db","stereo_corr","centroid_hz","max_sample_step")}
         deltas["relative_band_db"] = {k:cur["relative_band_db"][k]-v for k,v in ref["relative_band_db"].items()}
@@ -340,7 +343,7 @@ for factor in factors:
     print(f"{factor}: deadline-passing cases {sum(row['factors'][factor]['deadline_pass'] for row in summary)}/{len(summary)}; "
           f"headroom cases {sum(row['factors'][factor]['headroom_pass'] for row in summary)}/{len(summary)}; "
           f"misses {sum(row['factors'][factor]['misses'] for row in summary)}")
-print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector")})
+print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector","1x-hq-compact-mixed")})
 
 assert all(x["pass"] for x in hq_parity), [x for x in hq_parity if not x["pass"]]
 assert all(x["pass"] for x in triangle_gate), triangle_gate
@@ -356,3 +359,27 @@ assert slope_gate["passed"], slope_gate
 assert all(x["passed"] for x in triangle_vector_parity), [x for x in triangle_vector_parity if not x["passed"]]
 
 assert vector_fold_gate["passed"], vector_fold_gate
+
+compact_mixed_parity=[]
+for file in files:
+    r,a=pcm(first["1x-hq-triangle-vector"]/file);r2,b=pcm(first["1x-hq-compact-mixed"]/file)
+    assert r==r2 and a.shape==b.shape
+    diff=b-a
+    null=db(np.mean(diff*diff)/max(np.mean(a*a),1e-30));peak=float(np.max(abs(diff)))
+    compact_mixed_parity.append(dict(file=str(file),relative_null_db=null,peak_abs=peak,passed=null<=-90 and peak<=2.e-5))
+(out/"compact-mixed-parity.json").write_text(json.dumps(compact_mixed_parity,indent=2),encoding="utf-8")
+assert all(x["passed"] for x in compact_mixed_parity), [x for x in compact_mixed_parity if not x["passed"]]
+# Recheck the absolute target on the final candidate instead of assuming
+# an aligned null alone is sufficient at very low alias levels.
+final_raw=pathlib.Path("tone/tone-48000-81-3-1.wav")
+final_fold=folded_bin(first["1x-hq-compact-mixed"]/final_raw,400,880)
+final_raw_h=harmonic_relative(first["1x-hq-compact-mixed"]/final_raw,81,hs)
+final_clean=harmonic_relative(first["1x-hq-compact-mixed"]/pathlib.Path("tone/tone-48000-81-3-0.wav"),81,[9,11])
+final_gate=dict(raw_fold_dbc=final_fold,raw_fold_reduction_db=fold_old-final_fold,
+    raw_harmonics=final_raw_h,raw_reference=ref_h,clean_harmonics=final_clean,
+    clean_reference={r["harmonic"]:r["reference_dbc"] for r in triangle_gate})
+final_gate["passed"]=fold_old-final_fold>=30 and final_fold<=-95 and max(abs(final_raw_h[h]-ref_h[h]) for h in hs)<=1 and all(
+    abs(final_clean[r["harmonic"]]-r["reference_dbc"])<=1.0 and
+    abs(r["previous_error_db"])-abs(final_clean[r["harmonic"]]-r["reference_dbc"])>=1.0 for r in triangle_gate)
+(out/"compact-mixed-absolute-gate.json").write_text(json.dumps(final_gate,indent=2),encoding="utf-8")
+assert final_gate["passed"],final_gate

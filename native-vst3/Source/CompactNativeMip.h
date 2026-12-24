@@ -86,9 +86,9 @@ inline float frameSample(const float* bank,double phase,double increment,float s
 #if defined(__x86_64__) || defined(_M_X64)
 void renderPositiveStack16Avx2(const float* bank,double* phases,const double* rates,const double* spread,
     const float* weights,const float* stereo,double pitch,double detuneOffset,int provenTier,float scan,
-    float level,float width,float& raw,float& side) noexcept;
+    float level,float width,float& raw,float& side,bool mixed=false) noexcept;
 void renderWide(const float* bank,double* phases,const double* rates,const double* spread,
     const float* weights,const float* stereo,double pitch,double detuneOffset,int provenTier,float scan,
-    float level,float width,float& raw,float& side) noexcept;
+    float level,float width,float& raw,float& side,bool mixed=false) noexcept;
 #endif
 }

@@ -1,0 +1,2 @@
+40000 persistent moving compact stacks exact phase/mix
+100k exact phase and mix parity 85629 uniform band
