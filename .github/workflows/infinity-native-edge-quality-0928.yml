@@ -42,7 +42,7 @@ jobs:
       - name: Inject independent global warp automation slew and native dependency tests
         if: env.CLEAN_WARP_CONTINUITY == 'true'
         run: python scripts/inject_warp_continuity_0928.py
-      - name: Inject scoped field-level proof and held exact phase packet
+      - name: Inject scoped field-level proof and count actual local controls
         if: env.CLEAN_WARP_PARTIAL == 'true'
         run: python scripts/inject_warp_partial_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
@@ -86,7 +86,7 @@ jobs:
       - name: Actual latency-aligned automation click and independent note dependency research
         if: env.CLEAN_WARP_CONTINUITY == 'true' && env.CLEAN_WARP_PARTIAL != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_continuity_0928.py
-      - name: Actual exact partial dependency and held phase packet research
+      - name: Actual exact partial dependency without rejected phase packet
         if: env.CLEAN_WARP_PARTIAL == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_partial_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)

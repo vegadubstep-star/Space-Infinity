@@ -1,10 +1,11 @@
-"""Scoped exact partial dependency and held phase-packet investigation.
+"""Scoped exact partial dependency and local-field investigation.
 All compared modes have the same experimental 2ms global slew. Not release timing.
 """
 import csv, hashlib, json, math, os, pathlib, platform, re, subprocess, wave
 import numpy as np
 exe=[p.resolve() for p in pathlib.Path("native-vst3/build/SpaceInfinitySmoke_artefacts").rglob("*") if p.is_file() and p.name in {"Space Infinity Smoke","SpaceInfinitySmoke","Space Infinity Smoke.exe","SpaceInfinitySmoke.exe"}]
 assert len(exe)==1,exe
+print("QA machine",platform.platform(),platform.processor(),flush=True)
 out=pathlib.Path("release/native-edge-quality/warp-partial").resolve()
 out.mkdir(parents=True,exist_ok=True)
 def run(name,factor,mode,host=48000,stationary=False,count=False):
@@ -15,10 +16,10 @@ def run(name,factor,mode,host=48000,stationary=False,count=False):
     env["INFINITY_WARP_REFERENCE_ONLY" if stationary else "INFINITY_CLEAN_WARP_SUITE"]="1"
     if factor==1:
         env.update(INFINITY_CLEAN_WARP_PROBE="1",INFINITY_CLEAN_WARP_OPT="1")
-    if mode in ("D","E"):
+    if mode in ("D","F"):
         assert factor==1
         env["INFINITY_LEGACY_DEPENDENCIES"]="1"
-    if mode=="E":env["INFINITY_QA_FINE_DEPENDENCIES"]="1"
+    if mode=="F":env["INFINITY_QA_FINE_DEPENDENCIES"]="1"
     if host==96000:env["INFINITY_CLEAN_WARP_HOST96"]="1"
     if count:
         env.update(INFINITY_QA_COUNT_WARP_CONTROL="1",INFINITY_RATE_NO_AUDIO="1")
@@ -111,13 +112,13 @@ def count_pass(host,mode):
     counters={int(sc):tuple(map(int,rest)) for sc,*rest in raw};assert set(counters)==set(cases(factor))
     selected=re.findall(r"CLEAN_WARP_OPT_SELECTED,(\d+)",log);assert selected==["1"]*len(cases(factor))
     warp={int(sc):tuple(map(int,vals)) for sc,*vals in re.findall(r"CLEAN_WARP_ROUTE_COUNTS,(\d+),(\d+),(\d+),(\d+),(\d+)",log)}
-    packets={int(sc):(int(hits),int(builds)) for sc,hits,builds in re.findall(r"CLEAN_WARP_PACKET_COUNTS,(\d+),(\d+),(\d+)",log)}
+    local={int(sc):tuple(map(int,v)) for sc,*v in re.findall(r"QA_FINE_LOCAL_COUNTS,(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)",log)}
     deps={int(r["scenario"]):tuple(int(r[k]) for k in ("shared_frames","local_cutoff_frames","prepared_note_visits","cutoff_cohort_hits")) for r in read_rows(folder/"legacy-dependencies-routes.csv")}
-    assert set(warp)==set(deps)==set(packets)==set(cases(factor))
+    assert set(warp)==set(deps)==set(local)==set(cases(factor))
     for sc in cases(factor):
         a,b,c,d=warp[sc];assert c>1_000_000 and d>1_000_000
         shared,cutoff,prepared,cohort=deps[sc]
-        if (mode=="D" and sc==44) or (mode=="E" and sc in (44,47,48)):
+        if (mode=="D" and sc==44) or (mode=="F" and sc in (44,47,48)):
             assert shared>200_000 and prepared>4_000_000 and cutoff==cohort==0,(host,mode,sc,deps[sc])
         else:assert shared==cutoff==prepared==cohort==0,(host,mode,sc,deps[sc])
         n=round(host*.002);astart,aadvance,acomplete,bstart,badvance,bcomplete=counters[sc]
@@ -125,18 +126,18 @@ def count_pass(host,mode):
             assert astart>500 and bstart>500 and acomplete==astart and bcomplete==bstart
             assert aadvance==astart*n and badvance==bstart*n
         else:assert not any(counters[sc])
-        hits,builds=packets[sc]
-        if mode=="D":assert hits==builds==0
-        elif sc==46:assert hits>1_000_000 and 0<builds<hits,(host,hits,builds)
-        assert hits+builds<=c+d
+        fields=local[sc]
+        expected=(True,False,False,False,False) if mode=="F" and sc==47 else (True,True,True,True,True) if mode=="F" and sc==48 else (False,)*5
+        for used,n in zip(expected,fields):
+            assert (1000<n<=prepared if used else n==0),(host,mode,sc,fields,prepared)
         coverage.append(dict(rate=host,mode=mode,scenario=sc,mirror_scalar=a,pwm_scalar=b,mirror_full16=c,pwm_full16=d,
             shared_frames=shared,prepared_note_visits=prepared,local_cutoff_frames=cutoff,cutoff_cohort_hits=cohort,
-            packet_hits=hits,packet_builds=builds,mirror_starts=astart,mirror_advance=aadvance,mirror_complete=acomplete,
+            local_mix_visits=fields[0],local_res_visits=fields[1],local_width_a_visits=fields[2],local_width_b_visits=fields[3],local_noise_visits=fields[4],mirror_starts=astart,mirror_advance=aadvance,mirror_complete=acomplete,
             pwm_starts=bstart,pwm_advance=badvance,pwm_complete=bcomplete))
 for host in (48000,96000):
     # S-only once per rate validates independent composition of old D and S;
-    # it is not a paired timing mode. D/S vs E/S are mirrored on one binary.
-    sequence=("D","E","E","D","S")
+    # it is not a paired timing mode. D/S vs F/S are mirrored on one binary.
+    sequence=("D","F","F","D","S")
     seen={}
     for mode in sequence:
         seen[mode]=seen.get(mode,0)+1;label=f"{mode}{seen[mode]}"
@@ -149,7 +150,8 @@ for host in (48000,96000):
         for r in rr:
             exact=r["pcm_sha256"]==baseline["pcm_sha256"];assert exact,(host,sc,r["mode"])
             parity.append(dict(rate=host,scenario=sc,mode=r["mode"],pass_id=r["pass_id"],exact_to_S=exact,sha256=r["pcm_sha256"]))
-    for mode in ("D","E"):count_pass(host,mode)
+    for name,rows in (("callbacks.csv",callbacks),("trace-groups.csv",traceGroups),("stress-metrics.csv",metrics),("steps.csv",steps),("stress-parity.csv",parity)):save(name,rows)
+    for mode in ("D","F"):count_pass(host,mode)
     for sc in cases(1):
         a,b=[r for r in coverage if r["rate"]==host and r["scenario"]==sc]
         for key in ("mirror_scalar","pwm_scalar","mirror_full16","pwm_full16","mirror_starts","mirror_advance","mirror_complete","pwm_starts","pwm_advance","pwm_complete"):
@@ -157,7 +159,7 @@ for host in (48000,96000):
     for name,rows in (("callbacks.csv",callbacks),("trace-groups.csv",traceGroups),("stress-metrics.csv",metrics),("steps.csv",steps),("stress-parity.csv",parity),("coverage.csv",coverage)):save(name,rows)
 baseline=run("stationary-S",1,"S",stationary=True)/"warp-reference"
 names=sorted(x.name for x in baseline.glob("*.wav"));assert len(names)==84
-for mode in ("D","E"):
+for mode in ("D","F"):
     candidate=run(f"stationary-{mode}",1,mode,stationary=True)/"warp-reference"
     assert names==sorted(x.name for x in candidate.glob("*.wav"))
     for name in names:
@@ -169,8 +171,8 @@ save("stationary-parity.csv",stationaryPairs)
     trace_groups=traceGroups,metrics=metrics,steps=steps,coverage=coverage,
     stress_parity_records=len(parity),stationary_exact_pairs=len(stationaryPairs),limitations=[
     "Diagnostic research; no release or claim of equivalence between native and full 4x.",
-    "All modes share the intentional 2ms global control slew and prior packed experimental clean saw waveform. S reference once, D old partial dependency, E adds field-level exact proof and held packet. D/E mirrored; S not paired.",
+    "All modes share the intentional 2ms global control slew and prior packed experimental clean saw waveform. S reference once, D old partial dependency, F adds field-level exact proof only (held packet rejected). D/F mirrored; S not paired.",
     "Case48 local mix width resonance noise; case49 additionally local sustain must fail closed. No tail, tap, envelope, waveform or rate reduction.",
     "No arbitrary automation, DAW or subjective listening proof. Original full release gates remain mandatory."
     ]),indent=2))
-print("Exact partial dependency and held packet research finished, not release qualification.")
+print("Exact partial dependency research finished, not release qualification.")
