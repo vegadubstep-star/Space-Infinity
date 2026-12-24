@@ -433,6 +433,72 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         }
     }
     };
+    // Separate controlled stationary dry source/warp/nonlinear research.
+    // Existing musical/overlap audio and timing fixtures remain unchanged.
+    auto captureWarpReference=[&]{
+        auto toneDir=out.getChildFile("warp-reference");toneDir.createDirectory();
+        for(int rate:{48000,96000}){
+            if(rateMultiplier==1&&rate==96000)continue;
+            for(int note:{57,69,81})for(int shape:{0,37})for(int clean:{0,1})for(int test=0;test<7;++test){
+                setup(1,shape,0.f);p->useAdaptiveReleaseBudgetForTesting(true);
+                for(auto id:{"osc2Enabled","subEnabled","noiseLevel","sampleOscEnabled","routeA","routeB","osc1Width","osc2Width",
+                    "masterOctave","osc1Octave","osc1Semitone","osc1Tune","osc2Octave","osc2Semitone","osc2Tune","osc1DriftCents","osc2DriftCents",
+                    "analogueLabEnabled","bodyDensity","lowWeight","drive","filterInputDrive","presetTrim","presetReferenceGain",
+                    "filterEnvAmount","filterVelocity","ampVelocity","oscMelt","vibratoEnabled","motionDepth","soundLife","mix","osc1Pan","osc2Pan",
+                    "tranceArpEnabled","labWarmth","labMovement","labVariation","labVoiceStereo","analogueOscDrift","analogueThermal","analogueFilterSpread","analogueEnvSpread","analogueVoiceSpread","analoguePulseDrift",
+                    "analogueVCADrive","analogueAsymmetry","analogueMemory","analogueCoupling","subLevel","filter2Mode","filterKeyTrack","osc1LayerEnv","osc2LayerEnv","pitchBend"})set(id,0);
+                set("concertPitch",440);
+                for(int source=0;source<8;++source)for(int slot=0;slot<3;++slot){
+                    set(SpaceInfinityProcessor::modulationRouteId(source,slot,false),0);
+                    set(SpaceInfinityProcessor::modulationRouteId(source,slot,true),0);
+                }
+                for(int source=0;source<11;++source)for(int slot=0;slot<16;++slot)
+                    set(SpaceInfinityProcessor::flexibleDepthId(source,slot),0);
+                set("engineMode",1);set("cleanVCO",float(clean));
+                set("signatureVoicing",0);set("analogueCharacter",0);set("outputSafety",1);
+                set("osc1Gain",0);set("gain",.1f);set("attack",.002f);set("ampSustain",1);
+                set("osc1WarpEnvelope",0);set("osc1WarpLayer",0);
+                if(test>=1&&test<=4){
+                    set("osc1Warp",float(test));set("osc1WarpAmount",test==1?.4f:.55f);
+                    if(test==1){
+                        // A stationary integer-ratio modulator; both source
+                        // phases continue, B is audible at fixed mix.
+                        set("osc2Enabled",1);set("osc2Wave",3);set("osc2Octave",1);set("osc2Gain",0);set("mix",.25f);
+                    }
+                    if(test==4){set("subOctave",-1);set("subWave",0);}
+                }
+                if(test==5||test==6){
+                    // Explicit routed filter and separately enabled nonlinear
+                    // stages; no FX rack, identical input gain and cutoff.
+                    set("engineMode",0);set("routeA",1);set("filterMode",test==5?1.f:4.f);set("cutoff",4000);
+                    set("filterInputDrive",.35f);set("drive",.25f);
+                    set("stereoFilterUpgrade",1);
+                    set("analogueLabEnabled",1);set("analogueLabRange",test==5?0.f:1.f);
+                    set("analogueVCADrive",.35f);set("analogueAsymmetry",.1f);
+                    set("analogueMemory",.2f);set("analogueCoupling",.2f);
+                }
+                constexpr int block=256;p->prepareToPlay(rate,block);
+                if(p->rateArchitectureForTesting()!=rateMultiplier)throw std::runtime_error("wrong warp reference rate");
+                juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(2048);
+                auto file=toneDir.getChildFile("probe-"+juce::String(rate)+"-"+juce::String(note)+"-"+juce::String(shape)+"-"+juce::String(clean)+"-"+juce::String(test)+".wav");
+                auto stream=file.createOutputStream();juce::WavAudioFormat fmt;std::unique_ptr<juce::AudioFormatWriter> writer;
+                if(stream){writer.reset(fmt.createWriterFor(stream.get(),rate,2,24,{},0));if(writer)stream.release();}
+                if(!writer)throw std::runtime_error("warp reference WAV writer");
+                const int frames=rate*5/4;
+                for(int start=0;start<frames;start+=block){
+                    midi.clear();if(start==0)midi.addEvent(juce::MidiMessage::noteOn(1,note,.8f),0);
+                    p->processBlock(audio,midi);
+                    const int count=std::min(block,frames-start);
+                    for(int n=0;n<count;++n)for(int c=0;c<2;++c)
+                        if(!std::isfinite(audio.getSample(c,n)))throw std::runtime_error("warp reference nonfinite");
+                    if(!writer->writeFromAudioSampleBuffer(audio,0,count))throw std::runtime_error("warp reference WAV write");
+                }
+                writer.reset();
+            }
+        }
+    };
+    if(rateArchitecture&&std::getenv("INFINITY_WARP_REFERENCE_ONLY")){captureWarpReference();return 0;}
+
     // Rate-only test: precisely the same notes, controls, waveforms,
     // detune and full release count at each rate. Never pass release gates
     // solely because the quicker candidate's timing is good.

@@ -49,17 +49,16 @@ jobs:
         id: compile
         run: |
           if [ "$STAGE_ONLY" = true ]; then
-            cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgePositiveBench --parallel 2
+            cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           else
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench SpaceInfinityCompactVectorBench --parallel 2
           fi
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
-        run: |
-          exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
-          test -n "$exe" && test -f "$exe"
-          "$exe" --prepared > release/native-edge-quality/prepared-avx2-cpuid-once.csv
-          python scripts/run_stage_profile_0928.py
+        run: python scripts/run_stage_profile_0928.py
+      - name: Actual stationary dry warp and nonlinear reference (research only)
+        if: always() && env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_warp_reference_0928.py
       - name: Native isolated oscillator Fourier quality gate
         if: env.STAGE_ONLY != 'true'
         run: |
