@@ -1,0 +1,171 @@
+--- a/native-vst3/CMakeLists.txt
++++ b/native-vst3/CMakeLists.txt
+@@ -55,15 +55,15 @@
+ file(GLOB SPACE_STACK_IMPULSES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Samples/SpaceStackIR/*.wav")
+ juce_add_binary_data(SpaceStackIR HEADER_NAME SpaceStackIR.h NAMESPACE SpaceStackIRData SOURCES ${SPACE_STACK_IMPULSES})
+ target_link_libraries(SpaceInfinity PRIVATE SpaceStackIR)
+-target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp Source/UnisonSawCpu.cpp Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/NativeEdgeAvx2.cpp Source/CompactNativeMipAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/VectorWarp16.cpp Source/UnisonSineContiguous.cpp Source/PluginProcessor.cpp Source/MappedSamples.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp Source/SpaceStackFx.cpp)
++target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp Source/UnisonSawCpu.cpp Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/NativeEdgeAvx2.cpp Source/CompactNativeMipAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/VectorWarp16.cpp Source/WarpProbe.cpp Source/UnisonSineContiguous.cpp Source/PluginProcessor.cpp Source/MappedSamples.cpp Source/PluginEditor.cpp Source/ExtendedProcessor.cpp Source/StudioProcessor.cpp Source/StudioRack.cpp Source/HardwareTheme.cpp Source/SpaceStackFx.cpp)
+ # Isolate ISA-specific code. The detector and all other sources remain at the
+ # platform baseline ISA, including machines with no AVX OS context support.
+ if(MSVC)
+     if(CMAKE_SIZEOF_VOID_P EQUAL 8 AND NOT CMAKE_GENERATOR_PLATFORM MATCHES "ARM" AND NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
+-        set_source_files_properties(Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/NativeEdgeAvx2.cpp Source/CompactNativeMipAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/VectorWarp16.cpp Source/UnisonSineContiguous.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2;/fp:precise")
++        set_source_files_properties(Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/NativeEdgeAvx2.cpp Source/CompactNativeMipAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/VectorWarp16.cpp Source/WarpProbe.cpp Source/UnisonSineContiguous.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2;/fp:precise")
+     endif()
+ elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+-    set_source_files_properties(Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/NativeEdgeAvx2.cpp Source/CompactNativeMipAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/VectorWarp16.cpp Source/UnisonSineContiguous.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
++    set_source_files_properties(Source/PostVoiceSoAAvx2.cpp Source/PositiveSaw.cpp Source/PositiveSaw8.cpp Source/PositivePulse.cpp Source/UnisonSawAvx2.cpp Source/NativeEdgeAvx2.cpp Source/CompactNativeMipAvx2.cpp Source/UnisonTableAvx2.cpp Source/UnisonPulseAvx2.cpp Source/UnisonSineAvx2.cpp Source/UnisonSawContiguous.cpp Source/UnisonPulseContiguous.cpp Source/UnisonTableContiguous.cpp Source/AdjacentTable16.cpp Source/VectorWarp16.cpp Source/WarpProbe.cpp Source/UnisonSineContiguous.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+ endif()
+ target_compile_definitions(SpaceInfinity PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+ # CI-only native rate candidate; OFF for all ordinary builds and installers.
+--- a/native-vst3/Source/PluginProcessor.cpp
++++ b/native-vst3/Source/PluginProcessor.cpp
+@@ -39,6 +39,7 @@
+ #include "WarmEnsembleProbe.h"
+ #include "BuiltinFrameRead.h"
+ #include "NativeEdgeQuality.h"
++#include "WarpProbe.h"
+ #include "VoiceOnsetFade.h"
+ #include "TranceArpLegacyGates.h"
+ #include "PluginProcessor.h"
+@@ -828,6 +829,7 @@
+ }
+ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
+     renderOversampling=diagnosticRenderRate;
++    if(renderOversampling==1&&useAvx2Saw)warpprobe::prepare(true);
+     // Eager immutable step table: never initialize it in an audio callback.
+     if(renderOversampling==1&&diagnosticNativeEdges)infinity::nativeedge::prepare();
+     preparedCompactMip=renderOversampling==1&&diagnosticNativeEdges&&diagnosticCompactMip?compactNativeMipBank().data():nullptr;
+@@ -1407,6 +1409,7 @@
+     float visualCutoff=cutoff,visualResonance=res;
+     const bool cleanVco=param("cleanVCO")>.5f;
+     const bool nativeEdgeQuality=renderOversampling==1&&diagnosticNativeEdges;
++    const bool researchWarp=nativeEdgeQuality&&useAvx2Saw&&warpprobe::enabled();
+ #if defined(__x86_64__) || defined(_M_X64)
+     const auto renderWarp16=renderOversampling==4&&diagnosticGuardedLegacyLod
+         ?infinity::renderVectorWarp16Guarded:infinity::renderVectorWarp16;
+@@ -2224,6 +2227,9 @@
+                 }
+                 if(sparseEligible)sparseOscWork.flushOne(oscIndex,voiceSlot,phaseBank.data(),true);
+                 const double detuneOffset=0.5198603854*spreadDelta*detuneScale;
++                const bool probeWarp=researchWarp&&cleanVco&&shape==0&&(warp==2||warp==3)&&scan==0.f&&
++                    (!manualUnison||(wtSpread[oscIndex]==0.f&&warpSpread[oscIndex]==0.f))&&std::isfinite(amount);
++
+                 if(compactFrame&&sharedUnison&&count>1){
+ #if defined(__x86_64__) || defined(_M_X64)
+                     if(compactBoundsNeeded[oscIndex]&&rate>0.&&width>0.f&&stackLevel*stackMinWeight[oscIndex]>0.f&&
+@@ -2275,6 +2281,13 @@
+                     return offsetBound<.99&&rate*(1.+offsetBound)<511.*unisonRateRamps[oscIndex].topMipRateLimit();
+                 };
+ #endif
++#if defined(__x86_64__) || defined(_M_X64)
++                if(probeWarp&&sharedUnison&&count>1&&canVectorWarp16()&&rate>1.e-12&&rate<.1){
++                    warpprobe::render(phaseBank.data(),rates.data(),geometry.spread.data(),geometry.weights.data(),geometry.stereoSpread.data(),
++                        rate,detuneOffset,warp,juce::jlimit(0.f,1.f,amount),stackLevel,width,raw,rawSide);
++                    rememberWarp();return;
++                }
++#endif
+                 // Full native edge mix: plain poly-unison doesn't need generic
+                 // per-tap frame/warp dispatch, but every phase/gain and the
+                 // original accumulation order remain. Legacy single-note
+@@ -2711,7 +2724,7 @@
+                 // uniform warp/scan, a clean built-in frame and the same prior
+                 // spread, prepare frame views and common PM derivative once.
+                 // Original mip interpolation, bandwidth, phase and tap order.
+-                if(sharedUnison&&cleanVco&&count>1&&warp>=1&&warp<=4&&
++                if(!probeWarp&&sharedUnison&&cleanVco&&count>1&&warp>=1&&warp<=4&&
+                     shape>=0&&shape<=51&&shape!=30&&(shape<4||shape>9)&&
+                     (shape!=1||detail[5]==0.f)&&
+                     (!manualUnison||(wtSpread[size_t(oscillator)]==0.f&&warpSpread[size_t(oscillator)]==0.f))&&
+@@ -2754,6 +2767,7 @@
+                     // waveform from the corrected carrier and reintroduces aliases.
+                     const auto stereoTap=[&](double tapPhase,float tapAmount,float tapFrame){
+                         if(cleanVco&&std::abs(increment)>=.5)return 0.0f;
++                        if(probeWarp)return warpprobe::sample(warp,tapAmount,tapPhase,increment);
+                         if(nativeRawTriangle)
+                             return rawTriangleRamp->sample(infinity::nativeedge::wrap(tapPhase),increment);
+                         if(compactFrame)
+--- a/native-vst3/Tests/RealtimeStress0928.h
++++ b/native-vst3/Tests/RealtimeStress0928.h
+@@ -1,4 +1,5 @@
+ #pragma once
++#include "../Source/WarpProbe.h"
+ #include "../Source/PluginProcessor.h"
+ #include "RtAllocationProbe.h"
+ #include <algorithm>
+@@ -99,7 +100,7 @@
+     unsigned traceOrdinal=0;
+     auto measure=[&](int rate,int block,int voices,int notes,int scenario,int wave,float detune,bool audioFile){
+         setup(voices,wave<0?0:wave,detune);
+-        const bool overlap=scenario==23||scenario==37||scenario==38||scenario==39||scenario==40||scenario==41||scenario==42||scenario==43||scenario==44||scenario==45;
++        const bool overlap=scenario==23||scenario==37||scenario==38||scenario==39||scenario==40||scenario==41||scenario==42||scenario==43||scenario==44||scenario==45||scenario==46;
+         p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&!overlap&&scenario!=32);
+         if(wave<0){if(p->importSample(fixture,true).failed())throw std::runtime_error("sample import");set("sampleLoop",wave==-1?1.f:0.f);set("sampleLoopFade",0);set("sampleReverse",scenario==2?1.f:0.f);set("declickEnabled",1);}
+         // Additional sample click diagnostics; no change to the original
+@@ -155,10 +156,19 @@
+                     if(scenario==43){set(SpaceInfinityProcessor::lfoParameterId(1,"Enabled"),1);set(SpaceInfinityProcessor::lfoParameterId(1,"Mode"),1);set(SpaceInfinityProcessor::lfoParameterId(1,"Mono"),0);set(SpaceInfinityProcessor::lfoParameterId(1,"Sync"),0);set("modRoute5_0",1);set("modDepth5_0",.15f);}
+                 }
+             }
+-            if(scenario==44||scenario==45){
++            if(scenario==44||scenario==45||scenario==46){
+                 set("wave",37);set("osc2Wave",38);set("independentWTPos",1);
+                 set("wavetableScan",.35f);set("osc2WTPos",.67f);set("masterOctave",1);
+-                set("osc1Warp",scenario==44?2.f:1.f);set("osc2Warp",scenario==44?3.f:4.f);
++                if((scenario==44||scenario==46)&&std::getenv("INFINITY_CLEAN_WARP_SUITE")){
++                    set("wave",0);set("osc2Wave",0);set("cleanVCO",1);set("wavetableScan",0);set("osc2WTPos",0);
++                    for(int src=0;src<8;++src)for(int slot=0;slot<3;++slot){
++                        set(SpaceInfinityProcessor::modulationRouteId(src,slot,false),0);
++                        set(SpaceInfinityProcessor::modulationRouteId(src,slot,true),0);
++                    }
++                    for(int src=0;src<11;++src)for(int slot=0;slot<16;++slot)set(SpaceInfinityProcessor::flexibleDepthId(src,slot),0);
++                    set("osc1WarpEnvelope",0);set("osc1WarpLayer",0);set("osc2WarpEnvelope",0);set("osc2WarpLayer",0);
++                }
++                set("osc1Warp",scenario!=45?2.f:1.f);set("osc2Warp",scenario!=45?3.f:4.f);
+                 set("osc1WarpAmount",.42f);set("osc2WarpAmount",.37f);
+                 set("osc1WarpSpread",0);set("osc2WarpSpread",0);
+                 if(scenario==45){set("subEnabled",1);set("subLevel",.18f);set("subOctave",-1);set("subWave",0);}
+@@ -174,6 +184,10 @@
+                 set("modRoute4_0",26);set("modDepth4_0",.18f);
+                 set("modRoute4_1",27);set("modDepth4_1",.14f);
+                 set("modRoute4_2",2);set("modDepth4_2",.14f);
++                if(scenario==46){
++                    set(SpaceInfinityProcessor::lfoParameterId(0,"Enabled"),0);
++                    for(int slot=0;slot<3;++slot){set("modRoute4_"+juce::String(slot),0);set("modDepth4_"+juce::String(slot),0);}
++                }
+             }
+             if(scenario==20){set("attack",.025f);set("release",.9f);set("filterRelease",.005f);set("filterEnvAmount",.18f);set("osc2Wave",0);}
+             if(scenario==24||scenario==25||scenario==34){
+@@ -225,6 +239,7 @@
+         }
+         // Ordinary diagnostic/release runs remain 4x. Rate architecture
+         // probes are prepared separately and never alter the active rate.
++        warpprobe::resetCounts();
+         p->resetGuardedLegacyLodCountsForTesting();
+         p->resetLegacyDependenciesCountsForTesting();
+         p->prepareToPlay(rate,block);
+@@ -354,9 +369,10 @@
+             if(allocationCounts.allocations||allocationCounts.deallocations||allocationCounts.bytes)
+                 throw std::runtime_error("rate architecture callback allocated");
+             if(peakActive<notes||peak<=1.e-7f)throw std::runtime_error("rate architecture voice/audio coverage");
+-            if((scenario==23||scenario==39||scenario==40||scenario==41||scenario==42||scenario==43)&&(peakActive!=24||peakReleased<16))
++            if((scenario==23||scenario==39||scenario==40||scenario==41||scenario==42||scenario==43||scenario==44||scenario==45||scenario==46)&&(peakActive!=24||peakReleased<16))
+                 throw std::runtime_error("rate architecture full overlap coverage");
+         }
++        warpprobe::reportCounts(scenario);
+         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
+         if(countGuardedLegacy){const auto counts=p->guardedLegacyLodCountsForTesting();guardedRoutes<<scenario<<','<<wave;for(auto n:counts)guardedRoutes<<','<<n;guardedRoutes<<'\n';}
+         if(countLegacyDependencies){const auto counts=p->legacyDependenciesCountsForTesting();legacyDependenciesRoutes<<scenario<<','<<wave;for(auto n:counts)legacyDependenciesRoutes<<','<<n;legacyDependenciesRoutes<<'\n';}
+@@ -541,6 +557,12 @@
+     };
+     if(rateArchitecture&&std::getenv("INFINITY_WARP_REFERENCE_ONLY")){captureWarpReference();return 0;}
+ 
++    if(rateArchitecture&&std::getenv("INFINITY_CLEAN_WARP_SUITE")){
++        measure(48000,128,16,8,46,0,.75f,true);
++        measure(48000,128,16,8,44,0,.75f,true);
++        return 0;
++    }
++
+     // Rate-only test: precisely the same notes, controls, waveforms,
+     // detune and full release count at each rate. Never pass release gates
+     // solely because the quicker candidate's timing is good.
