@@ -20,8 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     env:
-      STAGE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-stage-only]') }}
-      LEGACY_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-legacy-lod]') }}
+      STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
+      LEGACY_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-legacy-lod]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
     defaults:
       run:
         shell: bash
@@ -60,10 +60,13 @@ jobs:
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench SpaceInfinityCompactVectorBench --parallel 2
           fi
       - name: Native stage profile of actual callback outliers (not release gate)
-        if: env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
+        if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_stage_profile_0928.py
+      - name: Full-rate sampled stage profile (research only)
+        if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_stage_profile_0928.py --legacy
       - name: Actual stationary dry warp and nonlinear reference (research only)
-        if: always() && env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
+        if: always() && env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_reference_0928.py
       - name: Native isolated oscillator Fourier quality gate
         if: env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true'
@@ -86,7 +89,7 @@ jobs:
           "$exe" > release/native-edge-quality/compact-vector-paired.csv
 
       - name: Full 4x guarded LOD paired comparison and PCM parity (research only)
-        if: always() && env.LEGACY_ONLY == 'true' && steps.compile.outcome == 'success'
+        if: always() && env.LEGACY_ONLY == 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_legacy_lod_0928.py
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success'
@@ -120,4 +123,5 @@ jobs:
             release/audit/
           if-no-files-found: warn
           retention-days: 7
+
 

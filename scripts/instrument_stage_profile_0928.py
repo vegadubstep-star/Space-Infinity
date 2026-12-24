@@ -18,8 +18,8 @@ enum Stage { HostTotal, RenderSetup, SampleLoop, RenderAfter,
 inline constexpr const char* names[]{"host_total","render_setup","sample_loop","render_after",
  "global_control","voice_loop","note_setup","source","stack_nested","mixer_colour",
  "filter","vca","deferred_post","global_output","note_controls","filter_envelope","cutoff","voice_mix","amp_envelope","source_pitch","source_scan_sub","source_modulator","source_stacks_routing"};
-enum Route { CompactUniform, CompactHeterogeneous, CompactFour, CompactScalar, CompactOther, RouteCount };
-inline constexpr const char* routeNames[]{"compact_uniform","compact_heterogeneous","compact_four","compact_scalar","compact_other"};
+enum Route { CompactUniform, CompactHeterogeneous, CompactFour, CompactScalar, CompactOther, LegacySparse, LegacySaw16, LegacySawContiguous, LegacyPulse16, LegacyPulseContiguous, LegacyAdjacentTable, LegacyTableContiguous, LegacyDynamicVector, LegacyWarpFm, LegacyWarpMirror, LegacyWarpPwm, LegacyWarpSubFm, LegacyDynamicScalar, LegacyWarpScalar, RouteCount };
+inline constexpr const char* routeNames[]{"compact_uniform","compact_heterogeneous","compact_four","compact_scalar","compact_other","legacy_sparse","legacy_saw16","legacy_saw_contiguous","legacy_pulse16","legacy_pulse_contiguous","legacy_adjacent_table","legacy_table_contiguous","legacy_dynamic_vector","legacy_warp_fm","legacy_warp_mirror","legacy_warp_pwm","legacy_warp_subfm","legacy_dynamic_scalar","legacy_warp_scalar"};
 struct Record {
  std::array<uint64_t,Count> ns{}, calls{};
  std::array<uint64_t,RouteCount> routes{};
@@ -75,6 +75,17 @@ s=once(s,'                                infinity::compactmip::renderWide(compa
 s=once(s,'                                infinity::compactmip::renderPositiveStack16Avx2(compactFrame,','                                infinity::qaStage::route(qaFrame,infinity::qaStage::CompactFour);\n                                infinity::compactmip::renderPositiveStack16Avx2(compactFrame,')
 s=once(s,'                    const auto renderTap=[&](size_t tap,double& position){\n                        const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);','                    infinity::qaStage::route(qaFrame,infinity::qaStage::CompactScalar);\n                    const auto renderTap=[&](size_t tap,double& position){\n                        const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);')
 s=once(s,'                if(compactFrame&&sharedUnison&&count>1){','                if(compactFrame&&!(sharedUnison&&count>1))infinity::qaStage::route(qaFrame,infinity::qaStage::CompactOther);\n                if(compactFrame&&sharedUnison&&count>1){')
+s=once(s,'                    sparseOscWork.render(','                    if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacySparse);\n                    sparseOscWork.render(')
+s=once(s,'                        infinity::renderPositiveSaw16(','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacySaw16);\n                        infinity::renderPositiveSaw16(')
+s=once(s,'                        infinity::renderSawContiguous(','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacySawContiguous);\n                        infinity::renderSawContiguous(')
+s=once(s,'                        infinity::renderPositivePulse16(','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyPulse16);\n                        infinity::renderPositivePulse16(')
+s=once(s,'                        infinity::renderPulseContiguous(','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyPulseContiguous);\n                        infinity::renderPulseContiguous(')
+s=once(s,'                        infinity::renderAdjacentTable16(','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyAdjacentTable);\n                        infinity::renderAdjacentTable16(')
+s=once(s,'                        infinity::renderTableContiguous(','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyTableContiguous);\n                        infinity::renderTableContiguous(')
+s=once(s,'                    infinity::renderDynamicBuiltinStack(','                    if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyDynamicScalar);\n                    infinity::renderDynamicBuiltinStack(')
+s=once(s,'                    infinity::renderWarpedBuiltinStack(','                    if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyWarpScalar);\n                    infinity::renderWarpedBuiltinStack(')
+s=once(s,'                        if(diagnosticCountLegacyLod&&diagnosticGuardedLegacyLod&&renderOversampling==4)++diagnosticLegacyLodCalls[0];','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,infinity::qaStage::LegacyDynamicVector);\n                        if(diagnosticCountLegacyLod&&diagnosticGuardedLegacyLod&&renderOversampling==4)++diagnosticLegacyLodCalls[0];')
+s=once(s,'                        if(diagnosticCountLegacyLod&&diagnosticGuardedLegacyLod&&renderOversampling==4)++diagnosticLegacyLodCalls[size_t(warp)];','                        if(renderOversampling==4)infinity::qaStage::route(qaFrame,static_cast<infinity::qaStage::Route>(infinity::qaStage::LegacyWarpFm+warp-1));\n                        if(diagnosticCountLegacyLod&&diagnosticGuardedLegacyLod&&renderOversampling==4)++diagnosticLegacyLodCalls[size_t(warp)];')
 src.write_text(s,encoding='utf-8')
 s=test.read_text(encoding='utf-8')
 s=once(s,'#include "../Source/PluginProcessor.h"','#include "../Source/PluginProcessor.h"\n#include "../Source/QaStageProfile0928.h"')
@@ -102,3 +113,4 @@ s=once(s,'            if(!log)throw std::runtime_error("callback trace write");'
             }''')
 test.write_text(s,encoding='utf-8')
 print("All stage profile instrumentation anchors verified.")
+
