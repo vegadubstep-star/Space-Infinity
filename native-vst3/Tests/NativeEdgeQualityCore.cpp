@@ -22,6 +22,51 @@ float blep(double t,double d){
     return 0;
 }
 void require(bool pass,const char* what){if(!pass)throw std::runtime_error(what);}
+void testRawTriangle(){
+    using namespace infinity::nativeedge;
+    const auto& ramp=rawTriangleRamp();
+    constexpr double pi=3.141592653589793238462643383;
+    for(int rate:{44100,48000,96000})for(int hz:{110,220,440,880,1760,3520}){
+        const double increment=double(hz)/rate;
+        std::array<double,6> re{},im{};
+        double foldRe=0,foldIm=0,oldRe=0,oldIm=0;
+        const int folded=rate==48000&&hz==880?400:0;
+        for(int i=0;i<rate;++i){
+            const double phase=double((static_cast<long long>(i)*hz)%rate)/rate;
+            const double x=ramp.sample(phase,increment);
+            require(std::isfinite(x)&&x==ramp.sample(phase,-increment),"triangle slope finite reverse rate");
+            require(std::abs(x+ramp.sample(wrap(phase+.5),increment))<2.e-6,"triangle half cycle symmetry");
+            for(int k=0;k<6;++k){
+                const int h=2*k+1;
+                if(h*hz>=rate*.32)continue;
+                const double a=2*pi*h*phase;
+                re[k]+=x*std::cos(a);im[k]+=x*std::sin(a);
+            }
+            if(folded){
+                const double a=2*pi*folded*i/rate,c=std::cos(a),s=std::sin(a);
+                foldRe+=x*c;foldIm+=x*s;
+                const double y=4*std::abs(phase-.5)-1;
+                oldRe+=y*c;oldIm+=y*s;
+            }
+        }
+        double worst=0;
+        for(int k=0;k<6;++k){
+            const int h=2*k+1;
+            if(h*hz>=rate*.32)continue;
+            const double ideal=4/(pi*pi*h*h)*rate;
+            worst=(std::max)(worst,std::abs(20*std::log10(std::hypot(re[k],im[k])/ideal)));
+        }
+        require(worst<.075,"triangle intended in-band harmonic amplitude");
+        if(folded){
+            const double old=20*std::log10(std::hypot(oldRe,oldIm)/std::hypot(re[0],im[0]));
+            const double current=20*std::log10((std::max)(1.e-20,std::hypot(foldRe,foldIm))/std::hypot(re[0],im[0]));
+            std::cout<<"Raw triangle 48k/880Hz 400Hz fold "<<old<<" -> "<<current<<" dBc\n";
+            require(current<-95&&old-current>30,"raw triangle 400Hz fold");
+        }
+        std::cout<<"Raw triangle "<<rate<<"/"<<hz<<" max intended harmonic error "<<worst<<" dB\n";
+    }
+    require(ramp.sample(0.,0.)==1.f&&ramp.sample(.5,0.)==-1.f&&ramp.sample(.37,.5)==0.f,"triangle zero and Nyquist");
+}
 void testCircuitOnset(){
     using infinity::VoiceOnsetFade;
     // Ramp semantics, including old output tail, no second new-signal fade,
@@ -83,7 +128,7 @@ void testCircuitOnset(){
 int main(int argc,char** argv){
     try{
         infinity::nativeedge::prepare();
-        if(argc==1)testCircuitOnset();
+        if(argc==1){testCircuitOnset();testRawTriangle();}
         if(argc>=5&&argc<=7){
 #ifdef _WIN32
             _setmode(_fileno(stdout),_O_BINARY);

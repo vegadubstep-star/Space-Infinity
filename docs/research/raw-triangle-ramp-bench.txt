@@ -1,0 +1,6 @@
+1000000 random phase, increment samples maximum absolute error 0
+transposition,reference_ms,candidate_ms,gain_pct
+-12,10.7967,8.17617,24.2717
+0,14.2141,11.7907,17.0493
+12,19.5721,15.4264,21.1819
+24,22.5725,19.8109,12.2343

@@ -1401,6 +1401,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     float visualCutoff=cutoff,visualResonance=res;
     const bool cleanVco=param("cleanVCO")>.5f;
     const bool nativeEdgeQuality=renderOversampling==1&&diagnosticNativeEdges;
+    const auto* rawTriangleRamp=nativeEdgeQuality&&diagnosticRawTriangleSlope?&infinity::nativeedge::rawTriangleRamp():nullptr;
     const float* compactMip=preparedCompactMip;
     const bool nativeCircuitOnset=nativeEdgeQuality&&voiced&&diagnosticCircuitOnset;
     lowWeight.setTarget(param("lowWeight"),originalSample);
@@ -2118,6 +2119,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 // established as equivalent to 4x. Test the proper edge at
                 // every pitch/tap; no hidden quality change on production 4x.
                 const float nativeEdgeMix=plainEdgeCandidate?1.f:0.f;
+                const bool nativeRawTriangle=rawTriangleRamp&&!cleanVco&&shape==3&&
+                    warp1==0&&warp2==0&&warp==0&&scan==0&&(!manualUnison||wtSpread[oscIndex]==0.f);
                 const int compactFamily=compactMip?infinity::compactmip::family(shape):-1;
                 const float* compactFrame=compactMip&&cleanVco&&compactFamily>=0&&warp1==0&&warp2==0&&
                     warp==0&&std::isfinite(scan)&&std::isfinite(rate)&&rate!=0.0?
@@ -2488,7 +2491,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         const double increment=rate*rates[tap]*(detuneOffset==0.0?1.0:1.0+detuneOffset*geometry.spread[tap]);
                         position+=increment;
                         if(position<0||position>=1)position-=std::floor(position);
-                        mixTap(tap,increment,infinity::plainSmoothWave(position,shape));
+                        mixTap(tap,increment,nativeRawTriangle?rawTriangleRamp->sample(position,increment):infinity::plainSmoothWave(position,shape));
                     };
                     renderTap(0,phase);
                     size_t tap=1;
@@ -2506,7 +2509,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         if(infinity::advanceSmoothPair(positions,rates.data()+tap,geometry.spread.data()+tap,
                                 rate,detuneOffset,shape,increments,waveSamples)){
 #endif
-                            mixTap(tap,increments[0],waveSamples[0]);mixTap(tap+1,increments[1],waveSamples[1]);
+                            mixTap(tap,increments[0],nativeRawTriangle?rawTriangleRamp->sample(positions[0],increments[0]):waveSamples[0]);
+                            mixTap(tap+1,increments[1],nativeRawTriangle?rawTriangleRamp->sample(positions[1],increments[1]):waveSamples[1]);
                         }else{renderTap(tap,positions[0]);renderTap(tap+1,positions[1]);}
                     }
 #endif
@@ -2683,6 +2687,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     // waveform from the corrected carrier and reintroduces aliases.
                     const auto stereoTap=[&](double tapPhase,float tapAmount,float tapFrame){
                         if(cleanVco&&std::abs(increment)>=.5)return 0.0f;
+                        if(nativeRawTriangle)
+                            return rawTriangleRamp->sample(infinity::nativeedge::wrap(tapPhase),increment);
                         if(compactFrame)
                             return infinity::compactmip::frameSample(compactFrame,tapPhase,increment,tapFrame);
                         if(nativeEdgeMix>0.f&&tapFrame==0.f){

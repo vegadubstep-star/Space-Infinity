@@ -64,6 +64,7 @@ public:
     int rateArchitectureForTesting() const noexcept {return renderOversampling;}
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
+    void useRawTriangleSlopeForTesting(bool enabled) noexcept {diagnosticRawTriangleSlope=enabled;}
     void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
     void useCompactWideForTesting(bool enabled) noexcept {diagnosticCompactWide=enabled;}
     void useCompactVectorForTesting(bool enabled) noexcept {diagnosticCompactVector=enabled;}
@@ -289,6 +290,7 @@ private:
     juce::dsp::Oversampling<float> oversampling{2,2,juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR,true,true};
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
     bool diagnosticNativeEdges=false;
+    bool diagnosticRawTriangleSlope=true;
     bool diagnosticPreparedNativeEdge=true;
     bool diagnosticAdjacentNativeEdge=true;
     bool diagnosticCompactMip=false;

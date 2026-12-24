@@ -80,7 +80,60 @@ inline const StepTable& table(bool clean=false) noexcept {
     static const StepTable raw(false),filtered(true);
     return clean?filtered:raw;
 }
-inline void prepare() noexcept{(void)table(false);(void)table(true);}
+// Integral of the existing raw bandlimited step residual. A triangle
+// has continuous values but slope jumps of +/-8 cycles^-1; summing both
+// sides of every periodic slope jump removes folded high harmonics without
+// modifying the fundamental, scan/warp path or legacy 4x renderer.
+class RawTriangleRamp {
+public:
+    static constexpr int radius=StepTable::rawRadius, points=radius*StepTable::resolution;
+    explicit RawTriangleRamp(const StepTable& step) noexcept {
+        double acc=0;
+        const auto* s=step.data();
+        for(int i=points-1;i>=0;--i){
+            acc-=.5*(double(s[i])+s[i+1])/StepTable::resolution;
+            values[size_t(i)]=float(acc);
+        }
+    }
+    float coordinate(double x) const noexcept {
+        const int i=int(x);const float f=float(x-i);
+        return values[size_t(i)]+f*(values[size_t(i+1)]-values[size_t(i)]);
+    }
+    float value(double distance,double extent,double scale) const noexcept {
+        return distance<extent?coordinate((std::min)(distance*scale,double(points))):0.f;
+    }
+    float periodic(double p,double extent,double scale) const noexcept {
+        const double opposite=1-p;
+        if(extent<=.5)return value((std::min)(p,opposite),extent,scale);
+        if(extent<=1.)return value(p,extent,scale)+value(opposite,extent,scale);
+        float sum=0;
+        for(double x=p;x<extent;x+=1.)sum+=value(x,extent,scale);
+        for(double x=opposite;x<extent;x+=1.)sum+=value(x,extent,scale);
+        return sum;
+    }
+    float sample(double phase,double increment) const noexcept {
+        const double step=std::abs(increment);
+        if(!(step<.5))return 0.f;
+        const double halfDistance=std::abs(phase-.5);
+        const float raw=float(4*halfDistance-1);
+        if(step<1.e-300)return raw; // below float correction range; avoid reciprocal overflow
+        const double extent=radius*step;
+        if(extent<=.5){
+            const double zeroDistance=(std::min)(phase,1-phase);
+            if(halfDistance>=extent&&zeroDistance>=extent)return raw;
+            const double scale=StepTable::resolution/step;
+            return raw+float(8*step)*(value(halfDistance,extent,scale)-value(zeroDistance,extent,scale));
+        }
+        const double scale=StepTable::resolution/step,other=phase<.5?phase+.5:phase-.5;
+        return raw+float(8*step)*(periodic(other,extent,scale)-periodic(phase,extent,scale));
+    }
+private:
+    std::array<float,points+2> values{};
+};
+inline const RawTriangleRamp& rawTriangleRamp() noexcept {
+    static const RawTriangleRamp ramp(table(false));return ramp;
+}
+inline void prepare() noexcept{(void)table(false);(void)table(true);(void)rawTriangleRamp();}
 inline double wrap(double phase) noexcept{
     return phase>=0&&phase<1?phase:phase-std::floor(phase);
 }
