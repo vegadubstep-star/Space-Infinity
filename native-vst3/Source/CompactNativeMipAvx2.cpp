@@ -45,6 +45,45 @@ COMPACT_AVX2 inline __m128 band4(const float* ptr,int j,const Phase4& first,cons
     auto b=value4(ptr+layout.offsets[j+1],second);
     return _mm_blendv_ps(_mm_add_ps(a,_mm_mul_ps(mix,_mm_sub_ps(b,a))),a,_mm_cmpeq_ps(mix,_mm_setzero_ps()));
 }
+
+COMPACT_AVX2 inline __m128 mix4(__m256d st,int j) noexcept {return _mm256_cvtpd_ps(_mm256_mul_pd(_mm256_max_pd(_mm256_setzero_pd(),_mm256_sub_pd(st,_mm256_set1_pd(layout.starts[j]))),_mm256_set1_pd(layout.invRanges[j])));}
+struct Phase8{alignas(32) int index[8];__m256 t,k0,k1,k2;};
+COMPACT_AVX2 inline __m256 merge4(__m128 a,__m128 b) noexcept {return _mm256_insertf128_ps(_mm256_castps128_ps256(a),b,1);}
+COMPACT_AVX2 inline Phase8 prepare8(int size,__m256d phase0,__m256d phase1) noexcept {
+    Phase8 p; const auto size4=_mm256_set1_pd(size);
+    const auto x0=_mm256_mul_pd(phase0,size4),x1=_mm256_mul_pd(phase1,size4);
+    const auto i0=_mm256_cvttpd_epi32(x0),i1=_mm256_cvttpd_epi32(x1);
+    _mm_store_si128(reinterpret_cast<__m128i*>(p.index),i0); _mm_store_si128(reinterpret_cast<__m128i*>(p.index+4),i1);
+    p.t=_mm256_sub_ps(merge4(_mm256_cvtpd_ps(_mm256_sub_pd(x0,_mm256_cvtepi32_pd(i0))),_mm256_cvtpd_ps(_mm256_sub_pd(x1,_mm256_cvtepi32_pd(i1)))),_mm256_set1_ps(.5f));
+    const auto z=_mm256_mul_ps(p.t,p.t),z025=_mm256_sub_ps(z,_mm256_set1_ps(.25f)),z225=_mm256_sub_ps(z,_mm256_set1_ps(2.25f)),z625=_mm256_sub_ps(z,_mm256_set1_ps(6.25f));
+    p.k0=_mm256_mul_ps(_mm256_mul_ps(z225,z625),_mm256_set1_ps(1.f/12.f));
+    p.k1=_mm256_mul_ps(_mm256_mul_ps(_mm256_xor_ps(z025,_mm256_set1_ps(-0.f)),z625),_mm256_set1_ps(1.f/8.f));
+    p.k2=_mm256_mul_ps(_mm256_mul_ps(z025,z225),_mm256_set1_ps(1.f/24.f));
+    return p;
+}
+COMPACT_AVX2 inline __m256 value8(const float* table,const Phase8& p) noexcept {
+    const auto* idx=p.index;
+    auto a=_mm_loadu_ps(table+idx[0]),b=_mm_loadu_ps(table+idx[1]),c=_mm_loadu_ps(table+idx[2]),d=_mm_loadu_ps(table+idx[3]);
+    auto A=_mm_loadu_ps(table+idx[4]),B=_mm_loadu_ps(table+idx[5]),C=_mm_loadu_ps(table+idx[6]),D=_mm_loadu_ps(table+idx[7]);
+    _MM_TRANSPOSE4_PS(a,b,c,d);_MM_TRANSPOSE4_PS(A,B,C,D);
+    long long e0,e1,e2,e3,e4,e5,e6,e7;
+    std::memcpy(&e0,table+idx[0]+4,8);std::memcpy(&e1,table+idx[1]+4,8);std::memcpy(&e2,table+idx[2]+4,8);std::memcpy(&e3,table+idx[3]+4,8);
+    std::memcpy(&e4,table+idx[4]+4,8);std::memcpy(&e5,table+idx[5]+4,8);std::memcpy(&e6,table+idx[6]+4,8);std::memcpy(&e7,table+idx[7]+4,8);
+    const auto lo=_mm_castsi128_ps(_mm_set_epi64x(e1,e0)),hi=_mm_castsi128_ps(_mm_set_epi64x(e3,e2));
+    const auto LO=_mm_castsi128_ps(_mm_set_epi64x(e5,e4)),HI=_mm_castsi128_ps(_mm_set_epi64x(e7,e6));
+    const auto e=merge4(_mm_shuffle_ps(lo,hi,_MM_SHUFFLE(2,0,2,0)),_mm_shuffle_ps(LO,HI,_MM_SHUFFLE(2,0,2,0)));
+    const auto f=merge4(_mm_shuffle_ps(lo,hi,_MM_SHUFFLE(3,1,3,1)),_mm_shuffle_ps(LO,HI,_MM_SHUFFLE(3,1,3,1)));
+    const auto aa=merge4(a,A),bb=merge4(b,B),cc=merge4(c,C),dd=merge4(d,D);
+    const auto even=_mm256_add_ps(_mm256_add_ps(_mm256_mul_ps(_mm256_add_ps(cc,dd),p.k0),_mm256_mul_ps(_mm256_add_ps(bb,e),p.k1)),_mm256_mul_ps(_mm256_add_ps(aa,f),p.k2));
+    const auto odd=_mm256_add_ps(_mm256_add_ps(_mm256_mul_ps(_mm256_mul_ps(_mm256_sub_ps(dd,cc),_mm256_set1_ps(2.f)),p.k0),_mm256_mul_ps(_mm256_mul_ps(_mm256_sub_ps(e,bb),_mm256_set1_ps(2.f/3.f)),p.k1)),_mm256_mul_ps(_mm256_mul_ps(_mm256_sub_ps(f,aa),_mm256_set1_ps(.4f)),p.k2));
+    return _mm256_mul_ps(_mm256_set1_ps(.5f),_mm256_add_ps(even,_mm256_mul_ps(p.t,odd)));
+}
+COMPACT_AVX2 inline __m256 band8(const float* ptr,int j,const Phase8& first,const Phase8& second,__m256 mix,bool blend) noexcept {
+    auto a=value8(ptr+layout.offsets[j],first);
+    if(!blend)return a;
+    auto b=value8(ptr+layout.offsets[j+1],second);
+    return _mm256_blendv_ps(_mm256_add_ps(a,_mm256_mul_ps(mix,_mm256_sub_ps(b,a))),a,_mm256_cmp_ps(mix,_mm256_setzero_ps(),_CMP_EQ_OQ));
+}
 }
 COMPACT_AVX2 void renderPositiveStack16Avx2(const float* bank,double* phases,const double* rates,const double* spread,
     const float* weights,const float* stereo,double pitch,double detuneOffset,int provenTier,float scan,
@@ -90,5 +129,38 @@ COMPACT_AVX2 void renderPositiveStack16Avx2(const float* bank,double* phases,con
         for(int lane=0;lane<4;++lane){raw+=mids[lane];side+=sides[lane];}
     }
 }
+COMPACT_AVX2 void renderWide(const float* bank,double* phases,const double* rates,const double* spread,
+    const float* weights,const float* stereo,double pitch,double detuneOffset,int provenTier,float scan,
+    float level,float width,float& raw,float& side) noexcept {
+
+    if(provenTier<0){renderPositiveStack16Avx2(bank,phases,rates,spread,weights,stereo,pitch,detuneOffset,provenTier,scan,level,width,raw,side);return;}
+    const int j=provenTier;
+    const float fp=scan*16.f;const int frame=int(fp)<15?int(fp):15;const float fm=fp-frame;
+    const auto* ptr=bank+frame*layout.stride;
+    const auto one=_mm256_set1_pd(1.),pitch4=_mm256_set1_pd(pitch),off4=_mm256_set1_pd(detuneOffset);
+    for(int i=0;i<16;i+=8){
+        auto step=_mm256_mul_pd(pitch4,_mm256_loadu_pd(rates+i));
+        auto step1=_mm256_mul_pd(pitch4,_mm256_loadu_pd(rates+i+4));
+        if(detuneOffset!=0.){
+          step=_mm256_mul_pd(step,_mm256_add_pd(one,_mm256_mul_pd(off4,_mm256_loadu_pd(spread+i))));
+          step1=_mm256_mul_pd(step1,_mm256_add_pd(one,_mm256_mul_pd(off4,_mm256_loadu_pd(spread+i+4))));
+        }
+        auto phase=_mm256_add_pd(_mm256_loadu_pd(phases+i),step),phase1=_mm256_add_pd(_mm256_loadu_pd(phases+i+4),step1);
+        phase=_mm256_sub_pd(phase,_mm256_and_pd(_mm256_cmp_pd(phase,one,_CMP_GE_OQ),one));
+        phase1=_mm256_sub_pd(phase1,_mm256_and_pd(_mm256_cmp_pd(phase1,one,_CMP_GE_OQ),one));
+        _mm256_storeu_pd(phases+i,phase);_mm256_storeu_pd(phases+i+4,phase1);
+        const auto mix=j==15?_mm256_setzero_ps():merge4(mix4(step,j),mix4(step1,j));
+        const bool blend=j<15&&_mm256_movemask_ps(_mm256_cmp_ps(mix,_mm256_setzero_ps(),_CMP_EQ_OQ))!=255;
+        const auto first=prepare8(layout.lengths[j],phase,phase1);
+        const auto second=blend&&layout.lengths[j]!=layout.lengths[j+1]?prepare8(layout.lengths[j+1],phase,phase1):first;
+        auto val=band8(ptr,j,first,second,mix,blend);
+        if(fm!=0.f){auto other=band8(ptr+layout.stride,j,first,second,mix,blend);val=_mm256_add_ps(val,_mm256_mul_ps(_mm256_set1_ps(fm),_mm256_sub_ps(other,val)));}
+        const auto weighted=_mm256_mul_ps(val,_mm256_mul_ps(_mm256_set1_ps(level),_mm256_loadu_ps(weights+i)));
+        const auto sided=_mm256_mul_ps(_mm256_mul_ps(weighted,_mm256_set1_ps(width)),_mm256_loadu_ps(stereo+i));
+        alignas(32) float mids[8],sides[8];_mm256_store_ps(mids,weighted);_mm256_store_ps(sides,sided);
+        for(int lane=0;lane<8;++lane){raw+=mids[lane];side+=sides[lane];}
+    }
+}
+
 }
 #endif

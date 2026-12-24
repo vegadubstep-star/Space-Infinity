@@ -36,6 +36,14 @@ inline Band band(double step) noexcept {
     if(lo==15||step<=layout.starts[lo])return {lo,0.f};
     return {lo,float((step-layout.starts[lo])*layout.invRanges[lo])};
 }
+// The cached hint cannot select a different tier: prove the entire
+// positive range satisfies the exact binary-search interval first.
+inline int commonTier(double lower,double upper,int& hint) noexcept {
+    if(hint>=0&&(hint==0||lower>=layout.ends[hint-1])&&(hint==15||upper<layout.ends[hint]))return hint;
+    const auto lo=band(lower),hi=band(upper);
+    hint=lo.lower;
+    return lo.lower==hi.lower?lo.lower:-1;
+}
 inline void fill(float* dst,const float* original,int n) noexcept {
     const int stride=512/n;
     for(int i=-2;i<n+3;++i)dst[i+2]=original[(i&(n-1))*stride];
@@ -77,6 +85,9 @@ inline float frameSample(const float* bank,double phase,double increment,float s
 }
 #if defined(__x86_64__) || defined(_M_X64)
 void renderPositiveStack16Avx2(const float* bank,double* phases,const double* rates,const double* spread,
+    const float* weights,const float* stereo,double pitch,double detuneOffset,int provenTier,float scan,
+    float level,float width,float& raw,float& side) noexcept;
+void renderWide(const float* bank,double* phases,const double* rates,const double* spread,
     const float* weights,const float* stereo,double pitch,double detuneOffset,int provenTier,float scan,
     float level,float width,float& raw,float& side) noexcept;
 #endif

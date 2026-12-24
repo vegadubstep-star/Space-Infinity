@@ -8,8 +8,8 @@ executables = [p.resolve() for p in root.rglob("*") if p.is_file() and p.name in
 assert len(executables) == 1, executables
 out = pathlib.Path("release/native-edge-quality").resolve()
 out.mkdir(parents=True, exist_ok=True)
-order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip", "1x-hq-mip", "1x-hq-mip-prev", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
-factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip")
+order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip", "1x-hq-mip", "1x-hq-mip-four", "1x-hq-mip-prev", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
+factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip")
 cases = {}
 first = {}
 for index, factor in enumerate(order):
@@ -18,15 +18,17 @@ for index, factor in enumerate(order):
     env = os.environ.copy()
     env["INFINITY_EDGE_EXPERIMENT"] = "1"
     env["INFINITY_COMPACT_SUITE"] = "1"
-    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip"): env["INFINITY_EDGE_HQ"] = "1"
+    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip"): env["INFINITY_EDGE_HQ"] = "1"
     else: env.pop("INFINITY_EDGE_HQ",None)
     # Compare against the already verified prepared AVX2 candidate,
     # not the older division-heavy stack. Prepared stays enabled in both.
     env.pop("INFINITY_EDGE_PREVIOUS",None)
-    if factor in ("1x-hq-mip-prev","1x-hq-mip"): env["INFINITY_COMPACT_MIP"]="1"
+    if factor in ("1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip"): env["INFINITY_COMPACT_MIP"]="1"
     else: env.pop("INFINITY_COMPACT_MIP",None)
     if factor=="1x-hq-mip-prev": env["INFINITY_COMPACT_VECTOR_PREVIOUS"]="1"
     else: env.pop("INFINITY_COMPACT_VECTOR_PREVIOUS",None)
+    if factor=="1x-hq-mip-four": env["INFINITY_COMPACT_WIDE_PREVIOUS"]="1"
+    else: env.pop("INFINITY_COMPACT_WIDE_PREVIOUS",None)
     if factor=="1x-hq-prev": env["INFINITY_EDGE_LOOKUP_PREVIOUS"]="1"
     else: env.pop("INFINITY_EDGE_LOOKUP_PREVIOUS",None)
     if factor in first:
@@ -123,12 +125,12 @@ def audio_metrics(path):
 audio = []
 files = sorted(p.relative_to(first["4x"]) for p in first["4x"].rglob("*.wav"))
 assert len(files)==139, (len(files),"missing reference WAVs")
-for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip"):
+for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip"):
     assert sorted(p.relative_to(first[factor]) for p in first[factor].rglob("*.wav")) == files
 for file in files:
     ref = audio_metrics(first["4x"]/file)
     alternatives = {}
-    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip"):
+    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip"):
         cur = audio_metrics(first[factor]/file)
         deltas = {k:cur[k]-ref[k] for k in ("rms_dbfs","peak_dbfs","mono_energy_relative_db","stereo_corr","centroid_hz","max_sample_step")}
         deltas["relative_band_db"] = {k:cur["relative_band_db"][k]-v for k,v in ref["relative_band_db"].items()}
@@ -170,6 +172,16 @@ for file in files:
     null=db(np.mean(diff*diff)/max(np.mean(old*old),1e-30));peak=float(np.max(abs(diff)))
     compact_vector_parity.append(dict(file=str(file),relative_null_db=null,peak_abs=peak,passed=null<=-90 and peak<=2.e-5))
 (out/"compact-vector-parity.json").write_text(json.dumps(compact_vector_parity,indent=2),encoding="utf-8")
+compact_wide_parity=[]
+for file in files:
+    rate, old=pcm(first["1x-hq-mip-four"]/file)
+    rate2, cur=pcm(first["1x-hq-mip"]/file)
+    assert rate==rate2 and old.shape==cur.shape, file
+    diff=cur-old
+    null=db(np.mean(diff*diff)/max(np.mean(old*old),1e-30));peak=float(np.max(abs(diff)))
+    compact_wide_parity.append(dict(file=str(file),relative_null_db=null,peak_abs=peak,passed=null<=-90 and peak<=2.e-5))
+(out/"compact-wide-parity.json").write_text(json.dumps(compact_wide_parity,indent=2),encoding="utf-8")
+
 # Exact same oscillator and pitch at a separate actual high-rate reference.
 # Compare relative harmonic amplitudes, not broad-band brightness or subjective
 # quality. High-rate 4x is not an ideal reference for arbitrary nonlinear paths.
@@ -271,10 +283,12 @@ for factor in factors:
     print(f"{factor}: deadline-passing cases {sum(row['factors'][factor]['deadline_pass'] for row in summary)}/{len(summary)}; "
           f"headroom cases {sum(row['factors'][factor]['headroom_pass'] for row in summary)}/{len(summary)}; "
           f"misses {sum(row['factors'][factor]['misses'] for row in summary)}")
-print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip")})
+print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip")})
 
 assert all(x["pass"] for x in hq_parity), [x for x in hq_parity if not x["pass"]]
 assert all(x["pass"] for x in triangle_gate), triangle_gate
 assert all(x["passed"] for x in mip_unchanged), [x for x in mip_unchanged if not x["passed"]]
 
 assert all(x["passed"] for x in compact_vector_parity), [x for x in compact_vector_parity if not x["passed"]]
+
+assert all(x["passed"] for x in compact_wide_parity), [x for x in compact_wide_parity if not x["passed"]]

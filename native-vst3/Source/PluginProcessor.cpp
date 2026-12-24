@@ -1630,6 +1630,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     // Current exact ramp extrema, refreshed once per oscillator and sample
     // only during motion; never a per-note tap scan.
     std::array<double,2> compactMinRatio{},compactMaxRatio{};
+    std::array<std::array<int,2>,std::tuple_size<decltype(voices)>::value> compactTierHints{};
     const std::array<bool,2> compactBoundsNeeded{
         preparedCompactMip&&diagnosticCompactVector&&useAvx2Saw&&cleanVco&&warp1==0&&warp2==0&&infinity::compactmip::family(wave)>=0&&stackGeometry[0].total==16,
         preparedCompactMip&&diagnosticCompactVector&&useAvx2Saw&&cleanVco&&warp1==0&&warp2==0&&infinity::compactmip::family(secondWave)>=0&&stackGeometry[1].total==16};
@@ -2171,10 +2172,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                         const double lower=rate*compactMinRatio[oscIndex]*(1.-spreadBound);
                         const double upper=rate*compactMaxRatio[oscIndex]*(1.+spreadBound);
                         if(lower>0.&&upper<.5&&spreadBound<.99){
-                            const auto lo=infinity::compactmip::band(lower),hi=infinity::compactmip::band(upper);
-                            infinity::compactmip::renderPositiveStack16Avx2(compactFrame,phaseBank.data(),rates.data(),geometry.spread.data(),
-                                geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,lo.lower==hi.lower?lo.lower:-1,
-                                juce::jlimit(0.f,1.f,scan),stackLevel,width,raw,rawSide);
+                            if(diagnosticCompactWide){
+                                const int tier=infinity::compactmip::commonTier(lower,upper,compactTierHints[voiceSlot][oscIndex]);
+                                infinity::compactmip::renderWide(compactFrame,phaseBank.data(),rates.data(),geometry.spread.data(),
+                                    geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,tier,
+                                    juce::jlimit(0.f,1.f,scan),stackLevel,width,raw,rawSide);
+                            }else{
+                                const auto lo=infinity::compactmip::band(lower),hi=infinity::compactmip::band(upper);
+                                infinity::compactmip::renderPositiveStack16Avx2(compactFrame,phaseBank.data(),rates.data(),geometry.spread.data(),
+                                    geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,lo.lower==hi.lower?lo.lower:-1,
+                                    juce::jlimit(0.f,1.f,scan),stackLevel,width,raw,rawSide);
+                            }
                             rememberWarp();return;
                         }
                     }
