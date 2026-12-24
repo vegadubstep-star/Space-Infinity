@@ -115,6 +115,85 @@ EDGE_AVX2 void render(const StepTable& t,double* phases,const double* rates,cons
 // full-stack disjoint support bound as the portable renderer. No generic
 // per-group validation or second edge lookup is necessary. Unchanged
 // renderStackAvx2 handles every other case.
+// Full stack vectorization of the same float triangle slope correction.
+// Caller-proven phase range is checked here for independently moving taps.
+namespace {
+EDGE_AVX2 inline __m128 ramp4(const RawTriangleRamp& t,__m256d distance,
+                              __m256d extent,__m256d scale) noexcept{
+    const auto active=_mm256_cmp_pd(distance,extent,_CMP_LT_OQ);
+    const int mask=_mm256_movemask_pd(active);
+    if(mask==0)return _mm_setzero_ps();
+    const auto coordinate=_mm256_min_pd(_mm256_mul_pd(distance,scale),_mm256_set1_pd(RawTriangleRamp::points));
+    const auto index=_mm256_cvttpd_epi32(coordinate);
+    const auto f=_mm256_cvtpd_ps(_mm256_sub_pd(coordinate,_mm256_cvtepi32_pd(index)));
+    const auto* data=t.data();
+    const auto q0=_mm_cvtsi128_si32(index),q1=_mm_extract_epi32(index,1),q2=_mm_extract_epi32(index,2),q3=_mm_extract_epi32(index,3);
+    long long p0,p1,p2,p3;
+    std::memcpy(&p0,data+q0,sizeof(p0));std::memcpy(&p1,data+q1,sizeof(p1));
+    std::memcpy(&p2,data+q2,sizeof(p2));std::memcpy(&p3,data+q3,sizeof(p3));
+    const auto lo=_mm_castsi128_ps(_mm_set_epi64x(p1,p0)),hi=_mm_castsi128_ps(_mm_set_epi64x(p3,p2));
+    const auto a=_mm_shuffle_ps(lo,hi,_MM_SHUFFLE(2,0,2,0)),b=_mm_shuffle_ps(lo,hi,_MM_SHUFFLE(3,1,3,1));
+    const auto value=_mm_add_ps(a,_mm_mul_ps(f,_mm_sub_ps(b,a)));
+    if(mask==15)return value;
+    return _mm_and_ps(value,_mm_castsi128_ps(_mm_set_epi32(mask&8?-1:0,mask&4?-1:0,mask&2?-1:0,mask&1?-1:0)));
+}
+}
+EDGE_AVX2 void renderTriangle16Avx2(const RawTriangleRamp& t,double* phases,const double* rates,const double* spread,
+    const float* weights,const float* stereo,double pitch,double detuneOffset,float level,float width,
+    float& mid,float& side) noexcept{
+    const auto one=_mm256_set1_pd(1.),zero=_mm256_setzero_pd(),half=_mm256_set1_pd(.5),signbit=_mm256_set1_pd(-0.);
+    const auto pitch4=_mm256_set1_pd(pitch),off4=_mm256_set1_pd(detuneOffset),size=_mm256_set1_pd(StepTable::resolution);
+    const auto level4=_mm_set1_ps(level),width4=_mm_set1_ps(width);
+    for(int i=0;i<16;i+=4){
+        auto step=_mm256_mul_pd(pitch4,_mm256_loadu_pd(rates+i));
+        if(detuneOffset!=0.)step=_mm256_mul_pd(step,_mm256_add_pd(one,_mm256_mul_pd(off4,_mm256_loadu_pd(spread+i))));
+        const auto original=_mm256_loadu_pd(phases+i);
+        const auto extent=_mm256_mul_pd(step,_mm256_set1_pd(RawTriangleRamp::radius));
+        const int nearest=_mm256_movemask_pd(_mm256_cmp_pd(extent,half,_CMP_LE_OQ));
+        // Mixed nearest/overlap groups and periods outside the bounded
+        // support use the same complete periodic scalar renderer.
+        const auto valid=_mm256_and_pd(_mm256_and_pd(_mm256_cmp_pd(step,_mm256_set1_pd(1.e-300),_CMP_GE_OQ),
+            _mm256_cmp_pd(extent,one,_CMP_LE_OQ)),_mm256_and_pd(_mm256_cmp_pd(original,zero,_CMP_GE_OQ),_mm256_cmp_pd(original,one,_CMP_LT_OQ)));
+        if(_mm256_movemask_pd(valid)!=15||(nearest!=0&&nearest!=15)){
+            for(int k=i;k<i+4;++k){
+                const double d=pitch*rates[k]*(detuneOffset==0.?1.:1.+detuneOffset*spread[k]);
+                phases[k]=wrap(phases[k]+d);
+                const float g=level*weights[k];if(g==0.f)continue;
+                const float x=t.sample(phases[k],d)*g;mid+=x;
+                if(width>0.f)side+=x*width*stereo[k];
+            }
+            continue;
+        }
+        const auto next=_mm256_add_pd(original,step);
+        const auto phase=_mm256_sub_pd(next,_mm256_and_pd(_mm256_cmp_pd(next,one,_CMP_GE_OQ),one));
+        _mm256_storeu_pd(phases+i,phase);
+        const auto halfDistance=_mm256_andnot_pd(signbit,_mm256_sub_pd(phase,half));
+        const auto raw=_mm256_cvtpd_ps(_mm256_sub_pd(_mm256_mul_pd(_mm256_set1_pd(4.),halfDistance),one));
+        const auto scale=_mm256_div_pd(size,step);
+        __m128 corr;
+        if(nearest==15){
+            const auto zeroDistance=_mm256_min_pd(phase,_mm256_sub_pd(one,phase));
+            // If both slopes' support is disjoint, only one is nonzero.
+            if(_mm256_movemask_pd(_mm256_cmp_pd(extent,_mm256_set1_pd(.25),_CMP_LE_OQ))==15){
+                const auto nearHalf=_mm256_cmp_pd(halfDistance,zeroDistance,_CMP_LE_OQ);
+                const int polarity=_mm256_movemask_pd(nearHalf);
+                const auto sign=_mm_set_epi32(polarity&8?0:(-2147483647-1),polarity&4?0:(-2147483647-1),
+                    polarity&2?0:(-2147483647-1),polarity&1?0:(-2147483647-1));
+                corr=_mm_xor_ps(ramp4(t,_mm256_min_pd(halfDistance,zeroDistance),extent,scale),_mm_castsi128_ps(sign));
+            }else corr=_mm_sub_ps(ramp4(t,halfDistance,extent,scale),ramp4(t,zeroDistance,extent,scale));
+        }else{
+            const auto other=_mm256_blendv_pd(_mm256_sub_pd(phase,half),_mm256_add_pd(phase,half),_mm256_cmp_pd(phase,half,_CMP_LT_OQ));
+            corr=_mm_sub_ps(_mm_add_ps(ramp4(t,other,extent,scale),ramp4(t,_mm256_sub_pd(one,other),extent,scale)),
+                _mm_add_ps(ramp4(t,phase,extent,scale),ramp4(t,_mm256_sub_pd(one,phase),extent,scale)));
+        }
+        const auto wave=_mm_add_ps(raw,_mm_mul_ps(_mm256_cvtpd_ps(_mm256_mul_pd(_mm256_set1_pd(8.),step)),corr));
+        const auto m=_mm_mul_ps(wave,_mm_mul_ps(level4,_mm_loadu_ps(weights+i)));
+        const auto s=_mm_mul_ps(_mm_mul_ps(m,width4),_mm_loadu_ps(stereo+i));
+        float a[4],b[4];_mm_storeu_ps(a,m);_mm_storeu_ps(b,s);
+        for(int k=0;k<4;++k){mid+=a[k];if(width>0.f)side+=b[k];}
+    }
+}
+
 EDGE_AVX2 void renderDisjointPulse16Avx2(const StepTable& t,double* phases,const double* rates,
                      const float* weights,const float* stereo,double pitch,double duty,
                      float level,float width,float& mid,float& side) noexcept {

@@ -164,7 +164,43 @@ int benchmarkAdjacent(){
     return 0;
 }
 
+int benchmarkTriangle(){
+#if defined(__x86_64__) || defined(_M_X64)
+    if(!infinity::sawAvx2Available()){std::cout<<"AVX2 unavailable\n";return 0;}
+    prepare();const auto& t=rawTriangleRamp();
+    std::mt19937_64 rng(532);std::uniform_real_distribution<double> u(0,1);
+    struct TriangleStack{std::array<double,16> phase,rate,spread;std::array<float,16> gain,pan;double pitch,off;};
+    const int notes[]{48,51,55,58,60,63,67,70,50,53,57,60,62,65,69,72,52,55,59,62,64,67,71,74};
+    std::cout<<"transpose,moving,repeat,vector,ms,mid,side\n";
+    for(int transpose:{-12,0,12,24})for(bool moving:{false,true}){
+        std::array<TriangleStack,48> original{};
+        for(int j=0;j<48;++j){
+            auto& a=original[size_t(j)];a.pitch=440*std::exp2((notes[j/2]+transpose-69.)/12)/48000;
+            for(int k=0;k<16;++k){a.phase[k]=u(rng);a.rate[k]=std::exp2((k-7.5)*.0075);a.spread[k]=(k-7.5)/7.5;a.gain[k]=.5f+.03f*k;a.pan[k]=float(a.spread[k]);}
+        }
+        for(int rep=0;rep<6;++rep)for(int mode:{rep%2,(rep+1)%2}){
+            auto stacks=original;float mid=0,side=0;const auto start=std::chrono::steady_clock::now();
+            for(int n=0;n<2400;++n){
+                const double off=moving?double(n%240)*.0003-.036:0.;
+                for(auto& a:stacks){
+                    if(mode)renderTriangle16Avx2(t,a.phase.data(),a.rate.data(),a.spread.data(),a.gain.data(),a.pan.data(),a.pitch,off,.12f,.9f,mid,side);
+                    else for(int i=0;i<16;++i){
+                        const double step=a.pitch*a.rate[i]*(off==0.?1.:1.+off*a.spread[i]);a.phase[i]=wrap(a.phase[i]+step);
+                        const float v=t.sample(a.phase[i],step)*(.12f*a.gain[i]);mid+=v;side+=v*.9f*a.pan[i];
+                    }
+                }
+            }
+            const auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+            std::cout<<transpose<<','<<moving<<','<<rep<<','<<mode<<','<<ms<<','<<mid<<','<<side<<'\n';
+        }
+    }
+#else
+    std::cout<<"AVX2 unavailable on this architecture\n";
+#endif
+    return 0;
+}
 int main(int argc,char** argv){
+    if(argc==2&&std::string(argv[1])=="--triangle")return benchmarkTriangle();
     if(argc==2&&std::string(argv[1])=="--adjacent")return benchmarkAdjacent();
     if(argc==2&&std::string(argv[1])=="--prepared")return benchmarkPrepared();
     if(argc==2&&std::string(argv[1])=="--disjoint")return benchmarkDisjoint();

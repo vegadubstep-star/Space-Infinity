@@ -67,6 +67,42 @@ void testRawTriangle(){
     }
     require(ramp.sample(0.,0.)==1.f&&ramp.sample(.5,0.)==-1.f&&ramp.sample(.37,.5)==0.f,"triangle zero and Nyquist");
 }
+void testTriangleVector(){
+#if defined(__x86_64__) || defined(_M_X64)
+    if(!infinity::sawAvx2Available())return;
+    using namespace infinity::nativeedge;
+    const auto& ramp=rawTriangleRamp();
+    std::mt19937_64 rng(532);std::uniform_real_distribution<double> u(0,1);
+    std::array<double,16> p{},q{},rates{},spread{};
+    std::array<float,16> weight{},pan{};
+    auto seed=[&]{
+        for(int i=0;i<16;++i){
+            p[i]=u(rng);spread[i]=(i-7.5)/7.5;rates[i]=std::exp2((i-7.5)*.0075);
+            weight[i]=float(u(rng)*.1);pan[i]=float(spread[i]);
+        }
+        q=p;
+    };
+    auto compare=[&](double pitch,double detune,float gain,float width){
+        float old=.014f,newer=old,oldSide=-.019f,newSide=oldSide;
+        for(int i=0;i<16;++i){
+            const double d=pitch*rates[i]*(detune==0.?1.:1.+detune*spread[i]);
+            p[i]=wrap(p[i]+d);const float v=ramp.sample(p[i],d)*(gain*weight[i]);
+            old+=v;if(width>0.f)oldSide+=v*width*pan[i];
+        }
+        renderTriangle16Avx2(ramp,q.data(),rates.data(),spread.data(),weight.data(),pan.data(),pitch,detune,gain,width,newer,newSide);
+        require(p==q&&old==newer&&oldSide==newSide,"triangle exact phase/mix parity");
+    };
+    for(int i=0;i<300000;++i){seed();compare(.00005+.25*u(rng),(u(rng)-.5)*.15,float(.1+u(rng)),float(u(rng)));}
+    seed();
+    for(int i=0;i<40000;++i){
+        // Sustained moving phases, support-boundary crossings, dense
+        // overlapping correction fallback and occasional reverse rate.
+        const double pitch=(i%7==0?-.01:(i%2?.03125:.0625))*(.95+.1*double(i%127)/126);
+        compare(pitch,.1*std::sin(.014*i),.71f,i%5==0?0.f:.87f);
+    }
+    std::cout<<"Raw triangle vector: 300000 random + 40000 moving exact phase/mix stacks\n";
+#endif
+}
 void testCircuitOnset(){
     using infinity::VoiceOnsetFade;
     // Ramp semantics, including old output tail, no second new-signal fade,
@@ -128,7 +164,7 @@ void testCircuitOnset(){
 int main(int argc,char** argv){
     try{
         infinity::nativeedge::prepare();
-        if(argc==1){testCircuitOnset();testRawTriangle();}
+        if(argc==1){testCircuitOnset();testRawTriangle();testTriangleVector();}
         if(argc>=5&&argc<=7){
 #ifdef _WIN32
             _setmode(_fileno(stdout),_O_BINARY);

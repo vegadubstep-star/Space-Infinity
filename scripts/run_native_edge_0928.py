@@ -8,8 +8,8 @@ executables = [p.resolve() for p in root.rglob("*") if p.is_file() and p.name in
 assert len(executables) == 1, executables
 out = pathlib.Path("release/native-edge-quality").resolve()
 out.mkdir(parents=True, exist_ok=True)
-order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip", "1x-hq-triangle", "1x-hq-triangle", "1x-hq-mip", "1x-hq-mip-four", "1x-hq-mip-prev", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
-factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip","1x-hq-triangle")
+order = ["4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip", "1x-hq-triangle", "1x-hq-triangle-vector", "1x-hq-triangle-vector", "1x-hq-triangle", "1x-hq-mip", "1x-hq-mip-four", "1x-hq-mip-prev", "1x-hq", "1x-hq-prev", "1x", "4x"]  # mirrored ABBA
+factors = ("4x", "1x", "1x-hq-prev", "1x-hq", "1x-hq-mip-prev", "1x-hq-mip-four", "1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector")
 cases = {}
 first = {}
 for index, factor in enumerate(order):
@@ -19,14 +19,17 @@ for index, factor in enumerate(order):
     env["INFINITY_EDGE_EXPERIMENT"] = "1"
     env["INFINITY_COMPACT_SUITE"] = "1"
     env["INFINITY_TRIANGLE_SUITE"] = "1"
-    if factor == "1x-hq-triangle": env.pop("INFINITY_RAW_TRIANGLE_PREVIOUS",None)
+    env["INFINITY_TRIANGLE_MOTION_SUITE"] = "1"
+    if factor == "1x-hq-triangle-vector": env.pop("INFINITY_TRIANGLE_VECTOR_PREVIOUS",None)
+    else: env["INFINITY_TRIANGLE_VECTOR_PREVIOUS"] = "1"
+    if factor in ("1x-hq-triangle","1x-hq-triangle-vector"): env.pop("INFINITY_RAW_TRIANGLE_PREVIOUS",None)
     else: env["INFINITY_RAW_TRIANGLE_PREVIOUS"] = "1"
-    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle"): env["INFINITY_EDGE_HQ"] = "1"
+    if factor in ("1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"): env["INFINITY_EDGE_HQ"] = "1"
     else: env.pop("INFINITY_EDGE_HQ",None)
     # Compare against the already verified prepared AVX2 candidate,
     # not the older division-heavy stack. Prepared stays enabled in both.
     env.pop("INFINITY_EDGE_PREVIOUS",None)
-    if factor in ("1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle"): env["INFINITY_COMPACT_MIP"]="1"
+    if factor in ("1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"): env["INFINITY_COMPACT_MIP"]="1"
     else: env.pop("INFINITY_COMPACT_MIP",None)
     if factor=="1x-hq-mip-prev": env["INFINITY_COMPACT_VECTOR_PREVIOUS"]="1"
     else: env.pop("INFINITY_COMPACT_VECTOR_PREVIOUS",None)
@@ -42,7 +45,7 @@ for index, factor in enumerate(order):
     subprocess.run([str(executables[0]), "--rate-architecture-0928", str(folder), "4" if factor=="4x" else "1"], check=True, env=env)
     with (folder / "callbacks.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 24, (factor, len(rows))
+    assert len(rows) == 25, (factor, len(rows))
     for row in rows:
         key = tuple(row[k] for k in ("rate", "block", "voices", "notes", "scenario", "wave", "detune"))
         cases.setdefault(key, {}).setdefault(factor, []).append(row)
@@ -72,7 +75,7 @@ for key, by_factor in sorted(cases.items()):
     for factor, value in values.items():
         assert value["callbacks"]==values["4x"]["callbacks"], (key,factor)
         assert value["tracked_allocations"]==0, (key,factor,"tracked allocations")
-    if key[4] in ("23","37","38","39"):
+    if key[4] in ("23","37","38","39","40"):
         for factor,value in values.items():
             assert value["peak_active"]==[24,24] and value["peak_released"]==[16,16], (key,factor,"polyphony")
     summary.append(dict(zip(("rate","block","voices","notes","scenario","wave","detune"), key), factors=values))
@@ -127,13 +130,13 @@ def audio_metrics(path):
 
 audio = []
 files = sorted(p.relative_to(first["4x"]) for p in first["4x"].rglob("*.wav"))
-assert len(files)==140, (len(files),"missing reference WAVs")
-for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle"):
+assert len(files)==141, (len(files),"missing reference WAVs")
+for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"):
     assert sorted(p.relative_to(first[factor]) for p in first[factor].rglob("*.wav")) == files
 for file in files:
     ref = audio_metrics(first["4x"]/file)
     alternatives = {}
-    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle"):
+    for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector"):
         cur = audio_metrics(first[factor]/file)
         deltas = {k:cur[k]-ref[k] for k in ("rms_dbfs","peak_dbfs","mono_energy_relative_db","stereo_corr","centroid_hz","max_sample_step")}
         deltas["relative_band_db"] = {k:cur["relative_band_db"][k]-v for k,v in ref["relative_band_db"].items()}
@@ -246,7 +249,7 @@ for file in files:
 # reference. Check all odd low harmonics; preserve every unrelated fixture.
 slope_parity=[]
 for file in files:
-    changed=(file.parent.name=="tone" and file.stem.split("-")[-2:]==["3","1"]) or file.name=="render-3-8-39.wav"
+    changed=(file.parent.name=="tone" and file.stem.split("-")[-2:]==["3","1"]) or file.name in ("render-3-8-39.wav","render-3-8-40.wav")
     if changed: continue
     r,a=pcm(first["1x-hq-mip"]/file); r2,b=pcm(first["1x-hq-triangle"]/file)
     assert r==r2 and a.shape==b.shape
@@ -272,6 +275,24 @@ slope_gate=dict(fold_bin_hz=400,old_dbc=fold_old,new_dbc=fold_new,reference_4x_d
                 passed=fold_old-fold_new>=30 and fold_new<=-95 and max(abs(new_h[h]-ref_h[h]) for h in hs)<=1)
 (out/"raw-triangle-fold-gate.json").write_text(json.dumps(slope_gate,indent=2),encoding="utf-8")
 print("Raw triangle measured fold and harmonics",slope_gate)
+vector_fold_dbc=folded_bin(first["1x-hq-triangle-vector"]/path,400,880)
+vector_h=harmonic_relative(first["1x-hq-triangle-vector"]/path,81,hs)
+vector_fold_gate=dict(fold_bin_hz=400,old_dbc=fold_old,new_dbc=vector_fold_dbc,reference_4x_dbc=fold_ref,
+                 new_harmonics=vector_h,reference_harmonics=ref_h,
+                 passed=fold_old-vector_fold_dbc>=30 and vector_fold_dbc<=-95 and max(abs(vector_h[h]-ref_h[h]) for h in hs)<=1)
+(out/"raw-triangle-vector-fold-gate.json").write_text(json.dumps(vector_fold_gate,indent=2),encoding="utf-8")
+
+# All actual captures, including high triangle overlap and detune movement,
+# must match the same corrected waveform before vectorization.
+triangle_vector_parity=[]
+for file in files:
+    r,a=pcm(first["1x-hq-triangle"]/file);r2,b=pcm(first["1x-hq-triangle-vector"]/file)
+    assert r==r2 and a.shape==b.shape
+    diff=b-a
+    null=db(np.mean(diff*diff)/max(np.mean(a*a),1e-30));peak=float(np.max(abs(diff)))
+    triangle_vector_parity.append(dict(file=str(file),relative_null_db=null,peak_abs=peak,passed=null<=-90 and peak<=2.e-5))
+(out/"raw-triangle-vector-parity.json").write_text(json.dumps(triangle_vector_parity,indent=2),encoding="utf-8")
+
 
 # Outlier attribution: on Mac compare wall time with the current audio
 # thread's CPU time. Do not excuse wall-time deadline misses as harmless.
@@ -319,7 +340,7 @@ for factor in factors:
     print(f"{factor}: deadline-passing cases {sum(row['factors'][factor]['deadline_pass'] for row in summary)}/{len(summary)}; "
           f"headroom cases {sum(row['factors'][factor]['headroom_pass'] for row in summary)}/{len(summary)}; "
           f"misses {sum(row['factors'][factor]['misses'] for row in summary)}")
-print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle")})
+print("Audio review flags: ", {factor: sum(bool(row["alternatives"][factor]["review_flags"]) for row in audio) for factor in ("1x","1x-hq-prev","1x-hq","1x-hq-mip-prev","1x-hq-mip-four","1x-hq-mip","1x-hq-triangle","1x-hq-triangle-vector")})
 
 assert all(x["pass"] for x in hq_parity), [x for x in hq_parity if not x["pass"]]
 assert all(x["pass"] for x in triangle_gate), triangle_gate
@@ -331,3 +352,7 @@ assert all(x["passed"] for x in compact_wide_parity), [x for x in compact_wide_p
 
 assert all(x["passed"] for x in slope_parity), [x for x in slope_parity if not x["passed"]]
 assert slope_gate["passed"], slope_gate
+
+assert all(x["passed"] for x in triangle_vector_parity), [x for x in triangle_vector_parity if not x["passed"]]
+
+assert vector_fold_gate["passed"], vector_fold_gate

@@ -127,6 +127,7 @@ public:
         const double scale=StepTable::resolution/step,other=phase<.5?phase+.5:phase-.5;
         return raw+float(8*step)*(periodic(other,extent,scale)-periodic(phase,extent,scale));
     }
+    const float* data() const noexcept{return values.data();}
 private:
     std::array<float,points+2> values{};
 };
@@ -345,6 +346,7 @@ inline void renderPositive16(const StepTable& t,double* phases,const double* rat
     }
 }
 #if defined(__x86_64__) || defined(_M_X64)
+void renderTriangle16Avx2(const RawTriangleRamp&,double*,const double*,const double*,const float*,const float*,double,double,float,float,float&,float&) noexcept;
 void renderDisjointPulse16Avx2(const StepTable&,double* phases,const double* rates,const float* weights,
                      const float* stereo,double pitch,double duty,float level,float width,
                      float& mid,float& side) noexcept;

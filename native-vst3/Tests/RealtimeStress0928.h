@@ -50,6 +50,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     const bool nativeEdgeExperiment=rateArchitecture&&std::getenv("INFINITY_EDGE_EXPERIMENT")!=nullptr;
     p->useNativeEdgeQualityForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_EDGE_HQ")!=nullptr);
     p->useRawTriangleSlopeForTesting(std::getenv("INFINITY_RAW_TRIANGLE_PREVIOUS")==nullptr);
+    p->useRawTriangleVectorForTesting(std::getenv("INFINITY_TRIANGLE_VECTOR_PREVIOUS")==nullptr);
     p->usePreparedNativeEdgeForTesting(std::getenv("INFINITY_EDGE_PREVIOUS")==nullptr);
     p->useCompactWideForTesting(std::getenv("INFINITY_COMPACT_WIDE_PREVIOUS")==nullptr);
     p->useCompactVectorForTesting(std::getenv("INFINITY_COMPACT_VECTOR_PREVIOUS")==nullptr);
@@ -85,7 +86,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     unsigned traceOrdinal=0;
     auto measure=[&](int rate,int block,int voices,int notes,int scenario,int wave,float detune,bool audioFile){
         setup(voices,wave<0?0:wave,detune);
-        const bool overlap=scenario==23||scenario==37||scenario==38||scenario==39;
+        const bool overlap=scenario==23||scenario==37||scenario==38||scenario==39||scenario==40;
         p->useAdaptiveReleaseBudgetForTesting(scenario!=13&&scenario!=20&&!overlap&&scenario!=32);
         if(wave<0){if(p->importSample(fixture,true).failed())throw std::runtime_error("sample import");set("sampleLoop",wave==-1?1.f:0.f);set("sampleLoopFade",0);set("sampleReverse",scenario==2?1.f:0.f);set("declickEnabled",1);}
         // Additional sample click diagnostics; no change to the original
@@ -121,7 +122,19 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             if(scenario==18)set("osc2Wave",2); // explicit Pulse (0 means Follow A)
             if(scenario==19)set("osc2Wave",3); // explicit Sine
             if(overlap){set("attack",.025f);set("release",.9f);set("osc2Wave",0);}
-            if(scenario==37||scenario==38||scenario==39){set("masterOctave",1);if(scenario!=37)set("cleanVCO",0);}
+            if(scenario==37||scenario==38||scenario==39||scenario==40){set("masterOctave",1);if(scenario!=37)set("cleanVCO",0);}
+            if(scenario==40){
+                for(int src=4;src<8;++src)for(int slot=0;slot<3;++slot){
+                    set("modRoute"+juce::String(src)+"_"+juce::String(slot),0);
+                    set("modDepth"+juce::String(src)+"_"+juce::String(slot),0);
+                }
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Enabled"),1);
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Mode"),1);
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Mono"),0);
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Sync"),0);
+                set(SpaceInfinityProcessor::lfoParameterId(0,"Speed"),.7f);
+                set("modRoute4_0",2);set("modDepth4_0",.14f);
+            }
             if(scenario==20){set("attack",.025f);set("release",.9f);set("filterRelease",.005f);set("filterEnvAmount",.18f);set("osc2Wave",0);}
             if(scenario==24||scenario==25||scenario==34){
                 // Route the original dynamic matrix, either shared free LFO
@@ -201,7 +214,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
                 shift=(shift+2)%6;
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOn(1,chord[n]+shift,.8f),block/2);
             }
-            if(scenario==2&&i%4==0){set("osc1Detune",float(i%32)/31.f);set("osc2Detune",1.f-float(i%32)/31.f);}
+            if((scenario==2||scenario==40)&&i%4==0){set("osc1Detune",float(i%32)/31.f);set("osc2Detune",1.f-float(i%32)/31.f);}
             if(overlap&&i>0&&i%std::max(1,rate/(block*8))==0){
                 for(int n=0;n<notes;++n)midi.addEvent(juce::MidiMessage::noteOff(1,chord[n]+shift),0);
                 shift=(shift+2)%6;
@@ -295,7 +308,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             if(allocationCounts.allocations||allocationCounts.deallocations||allocationCounts.bytes)
                 throw std::runtime_error("rate architecture callback allocated");
             if(peakActive<notes||peak<=1.e-7f)throw std::runtime_error("rate architecture voice/audio coverage");
-            if((scenario==23||scenario==39)&&(peakActive!=24||peakReleased<16))
+            if((scenario==23||scenario==39||scenario==40)&&(peakActive!=24||peakReleased<16))
                 throw std::runtime_error("rate architecture full overlap coverage");
         }
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
@@ -427,7 +440,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
             measure(44100,64,16,8,13,wave,.75f,false);
         }
         // High-register dense sustained/releasing chords, clean saw and raw pulse.
-        if(nativeEdgeExperiment){measure(48000,128,16,8,37,0,.75f,true);measure(48000,128,16,8,38,1,.75f,true);if(std::getenv("INFINITY_TRIANGLE_SUITE"))measure(48000,128,16,8,39,3,.75f,true);}
+        if(nativeEdgeExperiment){measure(48000,128,16,8,37,0,.75f,true);measure(48000,128,16,8,38,1,.75f,true);if(std::getenv("INFINITY_TRIANGLE_SUITE")){measure(48000,128,16,8,39,3,.75f,true);if(std::getenv("INFINITY_TRIANGLE_MOTION_SUITE"))measure(48000,128,16,8,40,3,.75f,true);}}
         // Stress nonlinear modes, which may need full-rate quality.
         for(int scenario:{3,4,21,22,28})measure(48000,128,16,8,scenario,0,.75f,true);
         if(nativeEdgeExperiment&&std::getenv("INFINITY_COMPACT_SUITE")){measure(48000,128,16,8,17,37,.75f,true);measure(48000,128,16,8,26,37,.75f,true);}

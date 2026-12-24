@@ -1,0 +1,41 @@
+Circuit onset length 72 clean 0 phase 0 early period residual 2.77581e-08 -> 6.5724e-11 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.25 early period residual 1.08221e-09 -> 1.09553e-10 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.5 early period residual 8.22678e-09 -> 6.96162e-11 settled max delta 0
+Circuit onset length 72 clean 0 phase 0.75 early period residual 1.51262e-10 -> 8.8346e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0 early period residual 2.76778e-08 -> 6.57193e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.25 early period residual 1.07818e-09 -> 1.09482e-10 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.5 early period residual 8.22671e-09 -> 6.95781e-11 settled max delta 0
+Circuit onset length 72 clean 1 phase 0.75 early period residual 1.53078e-10 -> 8.8398e-11 settled max delta 0
+Circuit onset length 192 clean 0 phase 0 early period residual 2.77581e-08 -> 8.03013e-13 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.25 early period residual 1.08221e-09 -> 7.3083e-14 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.5 early period residual 8.22678e-09 -> 3.72015e-13 settled max delta 0
+Circuit onset length 192 clean 0 phase 0.75 early period residual 1.51262e-10 -> 2.68494e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0 early period residual 2.76778e-08 -> 7.8464e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.25 early period residual 1.07818e-09 -> 7.23852e-14 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.5 early period residual 8.22671e-09 -> 3.61922e-13 settled max delta 0
+Circuit onset length 192 clean 1 phase 0.75 early period residual 1.53078e-10 -> 2.72596e-13 settled max delta 0
+Raw triangle 44100/110 max intended harmonic error 5.35883e-05 dB
+Raw triangle 44100/220 max intended harmonic error 7.5751e-05 dB
+Raw triangle 44100/440 max intended harmonic error 0.000130317 dB
+Raw triangle 44100/880 max intended harmonic error 0.000171405 dB
+Raw triangle 44100/1760 max intended harmonic error 0.000404578 dB
+Raw triangle 44100/3520 max intended harmonic error 0.000398561 dB
+Raw triangle 48000/110 max intended harmonic error 4.69414e-05 dB
+Raw triangle 48000/220 max intended harmonic error 7.95467e-05 dB
+Raw triangle 48000/440 max intended harmonic error 0.000123007 dB
+Raw triangle 48k/880Hz 400Hz fold -69.3738 -> -168.996 dBc
+Raw triangle 48000/880 max intended harmonic error 0.000408986 dB
+Raw triangle 48000/1760 max intended harmonic error 0.000786669 dB
+Raw triangle 48000/3520 max intended harmonic error 0.000196942 dB
+Raw triangle 96000/110 max intended harmonic error 1.17182e-05 dB
+Raw triangle 96000/220 max intended harmonic error 4.69414e-05 dB
+Raw triangle 96000/440 max intended harmonic error 7.95467e-05 dB
+Raw triangle 96000/880 max intended harmonic error 0.000123007 dB
+Raw triangle 96000/1760 max intended harmonic error 0.000408986 dB
+Raw triangle 96000/3520 max intended harmonic error 0.000786669 dB
+Raw triangle vector: 300000 random + 40000 moving exact phase/mix stacks
+Shared reciprocal stack max mix error 0 / 0
+Native edge stack maximum SIMD mix error 1.19209e-07 / 5.96046e-08
+Disjoint pulse stack max mix error 0 / 0
+Prepared and adjacent AVX2 120000 randomized stacks + 40000 moving frames; adjacent exact; prepared max mix error 1.19209e-07 / 2.98023e-08
+NativeEdgeQualityCore passed

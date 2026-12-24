@@ -2468,6 +2468,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(sharedUnison&&count>1&&(shape==2||(shape==3&&!cleanVco))&&warp==0&&scan==0
                     &&(!manualUnison||wtSpread[size_t(oscillator)]==0)){
 #if defined(__x86_64__) || defined(_M_X64)
+                    if(nativeRawTriangle&&diagnosticRawTriangleVector&&useAvx2Saw&&geometry.total==16&&
+                        stackLevel*stackMinWeight[oscIndex]>0.f){
+                        infinity::nativeedge::renderTriangle16Avx2(*rawTriangleRamp,phaseBank.data(),rates.data(),geometry.spread.data(),
+                            geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,stackLevel,width,raw,rawSide);
+                        rememberWarp();return;
+                    }
                     if(shape==2&&useAvx2Saw&&geometry.total>=16&&geometry.total%8==0){
                         infinity::renderSineContiguous(phaseBank.data(),rates.data(),geometry.spread.data(),
                             geometry.weights.data(),geometry.stereoSpread.data(),geometry.total,

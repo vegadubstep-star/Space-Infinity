@@ -75,6 +75,7 @@ jobs:
           "$exe" --disjoint > release/native-edge-quality/disjoint-pulse-paired.csv
           "$exe" --prepared > release/native-edge-quality/prepared-avx2-paired.csv
           "$exe" --adjacent > release/native-edge-quality/adjacent-avx2-paired.csv
+          "$exe" --triangle > release/native-edge-quality/triangle-vector-paired.csv
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityCompactVectorBench -o -name SpaceInfinityCompactVectorBench.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
           "$exe" > release/native-edge-quality/compact-vector-paired.csv

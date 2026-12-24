@@ -65,6 +65,7 @@ public:
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     void useRawTriangleSlopeForTesting(bool enabled) noexcept {diagnosticRawTriangleSlope=enabled;}
+    void useRawTriangleVectorForTesting(bool enabled) noexcept {diagnosticRawTriangleVector=enabled;}
     void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
     void useCompactWideForTesting(bool enabled) noexcept {diagnosticCompactWide=enabled;}
     void useCompactVectorForTesting(bool enabled) noexcept {diagnosticCompactVector=enabled;}
@@ -291,6 +292,7 @@ private:
     std::unique_ptr<juce::dsp::Oversampling<float>> economyOversampling;
     bool diagnosticNativeEdges=false;
     bool diagnosticRawTriangleSlope=true;
+    bool diagnosticRawTriangleVector=true;
     bool diagnosticPreparedNativeEdge=true;
     bool diagnosticAdjacentNativeEdge=true;
     bool diagnosticCompactMip=false;
