@@ -161,8 +161,8 @@
      if(rateArchitecture&&std::getenv("INFINITY_WARP_REFERENCE_ONLY")){captureWarpReference();return 0;}
  
 +    if(rateArchitecture&&std::getenv("INFINITY_CLEAN_WARP_SUITE")){
-+        measure(48000,128,16,8,46,0,.75f,true);
-+        measure(48000,128,16,8,44,0,.75f,true);
++        measure(std::getenv("INFINITY_CLEAN_WARP_HOST96")?96000:48000,std::getenv("INFINITY_CLEAN_WARP_HOST96")?256:128,16,8,46,0,.75f,true);
++        measure(std::getenv("INFINITY_CLEAN_WARP_HOST96")?96000:48000,std::getenv("INFINITY_CLEAN_WARP_HOST96")?256:128,16,8,44,0,.75f,true);
 +        return 0;
 +    }
 +
