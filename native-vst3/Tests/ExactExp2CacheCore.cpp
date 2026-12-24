@@ -17,6 +17,22 @@ int main(int argc,char**){
     if(c.get(0.f)!=1.f||c.get(-0.f)!=1.f||c.get(std::numeric_limits<float>::infinity())!=std::numeric_limits<float>::infinity()||
         c.get(-std::numeric_limits<float>::infinity())!=0.f||!std::isnan(c.get(std::numeric_limits<float>::quiet_NaN())))return 2;
     std::cout<<"1M exact cached exp2 comparisons incl automation, zero, nonfinite\n";
+    std::array<infinity::ExactExp2Cache,24> base{},shared{};
+    infinity::ExactExp2Cache cohort;
+    float group=.1f;
+    for(unsigned i=0;i<1000000;++i){
+        const unsigned slot=i%24;
+        if(i%6==0)group=dist(rng);
+        const float v=i%97==0?0.f:i%19==0?dist(rng):group;
+        const float reference=base[slot].get(v),candidate=shared[slot].getShared(v,cohort);
+        if(reference!=candidate||base[slot].ratio!=shared[slot].ratio||
+           (v!=0.f&&base[slot].exponent!=shared[slot].exponent))return 3;
+    }
+    if(shared[0].getShared(-0.f,cohort)!=1.f||
+       shared[0].getShared(std::numeric_limits<float>::infinity(),cohort)!=std::numeric_limits<float>::infinity()||
+       shared[1].getShared(-std::numeric_limits<float>::infinity(),cohort)!=0.f||
+       !std::isnan(shared[2].getShared(std::numeric_limits<float>::quiet_NaN(),cohort)))return 4;
+    std::cout<<"1M exact 24-note cohort exp2 comparisons incl moving/independent values, zero, nonfinite\n";
     if(argc>1){
         const int samples=1<<15;std::vector<float> inputs(samples*8);
         for(int mode:{0,1,2,3}){

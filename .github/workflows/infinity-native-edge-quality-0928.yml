@@ -22,7 +22,8 @@ jobs:
     env:
       STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
       INTERMEDIATE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-intermediate-rate]') }}
-      LEGACY_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-intermediate-rate]') || contains(github.event.head_commit.message, '[qa-legacy-lod]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
+      LEGACY_DEPENDENCY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-legacy-dependency]') }}
+      LEGACY_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-legacy-dependency]') || contains(github.event.head_commit.message, '[qa-intermediate-rate]') || contains(github.event.head_commit.message, '[qa-legacy-lod]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
     defaults:
       run:
         shell: bash
@@ -49,6 +50,7 @@ jobs:
           else
             qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=ON -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF"
           fi
+          if [ "$LEGACY_DEPENDENCY" = true ]; then qa="$qa -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=ON"; fi
           if [ "$RUNNER_OS" = macOS ]; then
             cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON $qa
           else
@@ -92,8 +94,11 @@ jobs:
           "$exe" > release/native-edge-quality/compact-vector-paired.csv
 
       - name: Full 4x guarded LOD paired comparison and PCM parity (research only)
-        if: always() && env.LEGACY_ONLY == 'true' && env.INTERMEDIATE_ONLY != 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
+        if: always() && env.LEGACY_ONLY == 'true' && env.LEGACY_DEPENDENCY != 'true' && env.INTERMEDIATE_ONLY != 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_legacy_lod_0928.py
+      - name: Full 4x note dependency paired exact PCM comparison
+        if: always() && env.LEGACY_DEPENDENCY == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_legacy_dependency_0928.py
       - name: Controlled intermediate-rate comparison (research only; production remains 4x)
         if: always() && env.INTERMEDIATE_ONLY == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_intermediate_rate_0928.py

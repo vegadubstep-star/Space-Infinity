@@ -11,5 +11,12 @@ struct ExactExp2Cache {
         if(value!=exponent){exponent=value;ratio=std::exp2(value);}
         return ratio;
     }
+    // Exact per-frame/cohort reuse: never reuse for a different exponent.
+    // Preserve the local key/value and the original zero shortcut.
+    float getShared(float value,ExactExp2Cache& cohort) noexcept {
+        if(value==0.f)return 1.f;
+        if(value!=exponent){exponent=value;ratio=cohort.get(value);}
+        return ratio;
+    }
 };
 }

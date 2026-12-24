@@ -72,6 +72,10 @@ public:
     void useNoteDependenciesForTesting(bool enabled) noexcept {diagnosticNoteDependencies=enabled;}
     void useAttackDependencyForTesting(bool enabled) noexcept {diagnosticAttackDependency=enabled;}
     void useGuardedLegacyLodForTesting(bool enabled) noexcept {diagnosticGuardedLegacyLod=enabled;}
+    void useLegacyDependenciesForTesting(bool enabled) noexcept {diagnosticLegacyDependencies=enabled;}
+    void countLegacyDependenciesForTesting(bool enabled) noexcept {diagnosticCountLegacyDependencies=enabled;}
+    std::array<uint64_t,4> legacyDependenciesCountsForTesting() const noexcept {return diagnosticLegacyDependenciesCalls;}
+    void resetLegacyDependenciesCountsForTesting() noexcept {diagnosticLegacyDependenciesCalls.fill(0);}
     void countGuardedLegacyLodForTesting(bool enabled) noexcept {diagnosticCountLegacyLod=enabled;}
     std::array<uint64_t,5> guardedLegacyLodCountsForTesting() const noexcept {return diagnosticLegacyLodCalls;}
     void resetGuardedLegacyLodCountsForTesting() noexcept {diagnosticLegacyLodCalls.fill(0);}
@@ -309,6 +313,9 @@ private:
     bool diagnosticNoteDependencies=true;
     bool diagnosticAttackDependency=true;
     bool diagnosticGuardedLegacyLod=false;
+    bool diagnosticLegacyDependencies=false;
+    bool diagnosticCountLegacyDependencies=false;
+    std::array<uint64_t,4> diagnosticLegacyDependenciesCalls{};
     bool diagnosticCountLegacyLod=false;
     std::array<uint64_t,5> diagnosticLegacyLodCalls{};
     const float* preparedCompactMip=nullptr;

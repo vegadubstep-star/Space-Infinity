@@ -599,6 +599,9 @@ SpaceInfinityProcessor::SpaceInfinityProcessor(const juce::File& presetDirectory
 #if defined(INFINITY_QA_LEGACY_LOD_DEFAULT)
     diagnosticGuardedLegacyLod=true;
 #endif
+#if defined(INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT)
+    diagnosticLegacyDependencies=true;
+#endif
     for(size_t band=0;band<eqParameters.size();++band){
         const char* fields[]={"Frequency","Gain","Q"};
         for(size_t field=0;field<3;++field)
@@ -1511,6 +1514,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     std::array<float,5> priorColourInputs{};bool colourPrepared=false;AnalogueColourSettings colour,voltageColour;
     float priorCharacter=-1,warmthCentre=0,warmthScale=1;
     infinity::ExactExp2Cache commonCutoffRatio;
+    infinity::ExactExp2Cache legacyLocalCutoffCohort;
     double cachedBendExponent=std::numeric_limits<double>::infinity(),cachedBendRatio=1;
     // All voices see the same four oscillator/noise pan controls. Cache the
     // exact equal-power coefficients, updating only on a new smoothed value.
@@ -1623,14 +1627,20 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     // The attack-only extension also allows target 4, computing that field
     // only while the note is attacking. All other targets (even a disabled
     // LFO's configured route) retain the previous path.
-    bool localMotionOnly=nativeEdgeQuality&&diagnosticNoteDependencies&&localModulation;
-    bool localAttackDependency=false;
+    // Full-rate QA extension: cutoff, warp A/B are separate dependencies.
+    // Preserve per-note cutoff and warp evaluation; none is consumed by the
+    // shared mixer/amp/control packet. Unknown routes fail closed.
+    const bool legacyDependencies=renderOversampling==4&&diagnosticLegacyDependencies;
+    bool localMotionOnly=(nativeEdgeQuality||legacyDependencies)&&diagnosticNoteDependencies&&localModulation;
+    bool localAttackDependency=false,localCutoffDependency=false;
     if(localMotionOnly)for(size_t src=0;src<4;++src)for(size_t k=0;k<timeRouteCount[src];++k){
         const auto dst=timeRoutes[src][k].target;
         if(dst==4&&diagnosticAttackDependency)localAttackDependency=true;
-        else if(dst!=2&&dst!=23)localMotionOnly=false;
+        else if(legacyDependencies&&dst==1)localCutoffDependency=true;
+        else if(dst!=2&&dst!=23&&!(legacyDependencies&&(dst==26||dst==27)))localMotionOnly=false;
     }
     localAttackDependency=localMotionOnly&&localAttackDependency;
+    localCutoffDependency=localMotionOnly&&localCutoffDependency;
     const bool curvedAmpActive=(timedEnvelope||ampHold>0||ampContour)&&(upgraded||ampHold>0||ampContour);
     const bool staticNoteControls=fixedScalarFrame&&(localMotionOnly||(!localModulation&&
         (!lfoEnabled[0]||timeRouteCount[0]==0)&&(!lfoEnabled[1]||timeRouteCount[1]==0)&&(!lfoEnabled[2]||timeRouteCount[2]==0)));
@@ -1804,6 +1814,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         // sample, not at reduced control rate. Local modulation retains the
         // original per-note expressions and stereo/filter/phase state.
         const bool shareControls=voiceWork.count>=4&&(!localModulation||localMotionOnly);
+        if(legacyDependencies&&diagnosticCountLegacyDependencies&&shareControls&&localMotionOnly){
+            ++diagnosticLegacyDependenciesCalls[0]; // internal frames sharing the proven partial controls
+            if(localCutoffDependency)++diagnosticLegacyDependenciesCalls[1];
+        }
         const infinity::VoiceControlInputs controlInputs{attack,release,ampScale,attackStep,sustain,decayStep,
             smoothedDetune,live[2],width1,width2,live[9],live[0],live[1],density,sr};
         if(staticNoteControls&&shareControls&&!stableCommonReady){
@@ -1813,7 +1827,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const auto currentCommon=!shareControls||staticNoteControls?infinity::SharedVoiceControls{}:
             infinity::SharedVoiceControls::prepare(controlInputs,sharedMovingModulation,transitionReverse);
         const auto& common=staticNoteControls?stableCommon:currentCommon;
-        const bool shareCutoff=shareControls&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
+        const bool shareCutoff=shareControls&&!localCutoffDependency&&soundLife==0.f&&filterAmount==0.f&&filterVelocity==0.f
             &&(!upgraded||character==0.f)&&detail[2]==0.f&&filterKeyTrack<=0.f;
         const float commonCutoff=shareCutoff?infinity::sharedCutoffTarget(fc,sharedMovingModulation[1]*2,sr,filterMode,commonCutoffRatio):0.f;
         const bool sharedScan=shareControls&&!localModulation&&scanRouteCounts[0]==0&&scanRouteCounts[1]==0;
@@ -1897,7 +1911,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }
             if(localModulation)routeDynamic(voiceModulation,3,v.env);
             const auto& movingModulation=localModulation?voiceModulation:sharedMovingModulation;
-            const bool cacheLocalControls=groupedLocalControls&&voiceWork.count>=4&&!localAttackDependency;
+            const bool cacheLocalControls=groupedLocalControls&&voiceWork.count>=4&&!localAttackDependency&&
+                !(legacyDependencies&&shareControls&&localMotionOnly);
             if(cacheLocalControls&&(!memoHit||!localControlsValid)){
                 localControls=infinity::SharedVoiceControls::prepare(controlInputs,movingModulation,transitionReverse);
                 localControlsValid=true;
@@ -1920,6 +1935,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const float voiceSustain=!shareNoteControls?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):noteControls.sustain;
             const float voiceDecayStep=!shareNoteControls?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):noteControls.decayStep;
             const bool usePreparedKinetics=(staticNoteControls||motionIndependentKinetics)&&voiceWork.count>=4;
+            if(legacyDependencies&&diagnosticCountLegacyDependencies&&usePreparedKinetics&&localMotionOnly)
+                ++diagnosticLegacyDependenciesCalls[2];
             const auto noteBit=uint32_t(1)<<voiceSlot;
             const bool preparedAlready=usePreparedKinetics&&(preparedNoteMask&noteBit)!=0;
             if(!preparedAlready){
@@ -1954,7 +1971,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     // headroom instead of pinning note attacks at a hard frequency cap.
                     if(cutoffOctaves>0){const float room=std::log2(ceiling/voiceBaseFc);cutoffOctaves=room>0?room*std::tanh(cutoffOctaves/room):0;}
                 }
-                targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*v.cutoffRatio.get(cutoffOctaves));
+                if(legacyDependencies&&localCutoffDependency){
+                    if(diagnosticCountLegacyDependencies&&cutoffOctaves!=v.cutoffRatio.exponent&&
+                       cutoffOctaves==legacyLocalCutoffCohort.exponent&&cutoffOctaves!=0.f)
+                        ++diagnosticLegacyDependenciesCalls[3]; // exact cohort-cache hit, not a rounded frequency
+                    targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*v.cutoffRatio.getShared(cutoffOctaves,legacyLocalCutoffCohort));
+                }else targetVoiceFc=juce::jlimit(20.0f,float(sr*.4),voiceBaseFc*v.cutoffRatio.get(cutoffOctaves));
             }
             if(v.smoothFc<=0)v.smoothFc=targetVoiceFc;else v.smoothFc+=(declick?cutoffSmoothing:1)*(targetVoiceFc-v.smoothFc);
             const float voiceFc=v.smoothFc;

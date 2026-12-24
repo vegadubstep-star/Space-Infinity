@@ -57,6 +57,11 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     p->useNoteDependenciesForTesting(std::getenv("INFINITY_NOTE_DEPENDENCIES_PREVIOUS")==nullptr);
     p->useAttackDependencyForTesting(std::getenv("INFINITY_ATTACK_DEPENDENCY_PREVIOUS")==nullptr);
     p->useGuardedLegacyLodForTesting(rateArchitecture&&rateMultiplier==4&&std::getenv("INFINITY_GUARDED_LEGACY_LOD")!=nullptr);
+    p->useLegacyDependenciesForTesting(rateArchitecture&&rateMultiplier==4&&std::getenv("INFINITY_LEGACY_DEPENDENCIES")!=nullptr);
+    const bool countLegacyDependencies=rateArchitecture&&rateMultiplier==4&&std::getenv("INFINITY_COUNT_LEGACY_DEPENDENCIES")!=nullptr;
+    p->countLegacyDependenciesForTesting(countLegacyDependencies);
+    std::ofstream legacyDependenciesRoutes;
+    if(countLegacyDependencies){legacyDependenciesRoutes.open(out.getChildFile("legacy-dependencies-routes.csv").getFullPathName().toStdString());legacyDependenciesRoutes<<"scenario,wave,shared_frames,local_cutoff_frames,prepared_note_visits,cutoff_cohort_hits\n";}
     const bool countGuardedLegacy=rateArchitecture&&rateMultiplier==4&&std::getenv("INFINITY_COUNT_GUARDED_LEGACY_LOD")!=nullptr;
     p->countGuardedLegacyLodForTesting(countGuardedLegacy);
     std::ofstream guardedRoutes;
@@ -221,6 +226,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         // Ordinary diagnostic/release runs remain 4x. Rate architecture
         // probes are prepared separately and never alter the active rate.
         p->resetGuardedLegacyLodCountsForTesting();
+        p->resetLegacyDependenciesCountsForTesting();
         p->prepareToPlay(rate,block);
         if(p->rateArchitectureForTesting()!=rateMultiplier)throw std::runtime_error("wrong internal render rate");
         juce::AudioBuffer<float> audio(2,block);
@@ -353,6 +359,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
         }
         std::sort(times.begin(),times.end());auto percentile=[&](double x){return times[size_t(std::ceil(x*times.size()))-1];};
         if(countGuardedLegacy){const auto counts=p->guardedLegacyLodCountsForTesting();guardedRoutes<<scenario<<','<<wave;for(auto n:counts)guardedRoutes<<','<<n;guardedRoutes<<'\n';}
+        if(countLegacyDependencies){const auto counts=p->legacyDependenciesCountsForTesting();legacyDependenciesRoutes<<scenario<<','<<wave;for(auto n:counts)legacyDependenciesRoutes<<','<<n;legacyDependenciesRoutes<<'\n';}
         csv<<rate<<','<<block<<','<<voices<<','<<notes<<','<<scenario<<','<<wave<<','<<detune<<','<<std::accumulate(times.begin(),times.end(),0.)/times.size()<<','<<percentile(.50)<<','<<percentile(.95)<<','<<percentile(.99)<<','<<percentile(.999)<<','<<times.back()<<','<<deadline<<','<<deadline-percentile(.999)<<','<<deadline-times.back()<<','<<misses<<','<<times.size()<<','<<std::sqrt((sumL+sumR)/(2.*blocks*block))<<','<<peak<<','<<cross/std::sqrt(std::max(1.e-30,sumL*sumR))<<','<<maxStep<<','<<peakActive<<','<<peakReleased<<','<<counts[0]<<','<<counts[1]<<','<<allocationCounts.allocations<<','<<allocationCounts.bytes<<','<<allocationCounts.deallocations<<'\n';csv.flush();
     };
     // Paced native callback experiment, separate from offline compute timing.
