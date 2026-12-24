@@ -23,6 +23,7 @@ inline constexpr const char* routeNames[]{"clean_mirror16","clean_pwm16","clean_
 struct Record {
  std::array<uint64_t,Count> ns{}, calls{};
  std::array<uint64_t,RouteCount> routes{};
+ uint64_t hostChunks=0,renderedFrames=0,sampledFrames=0;
  int mode=0,offset=0;
 };
 inline thread_local Record record{};
@@ -52,8 +53,9 @@ def once(s,old,new):
 s=src.read_text(encoding='utf-8')
 s='#include "QaStageProfile0928.h"\n'+s
 s=once(s,'void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){','void SpaceInfinityProcessor::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){\n    infinity::qaStage::Cursor qaHost(infinity::qaStage::enabled(),infinity::qaStage::HostTotal);')
-s=once(s,'void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){','void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){\n    infinity::qaStage::Cursor qaRender(infinity::qaStage::enabled(),infinity::qaStage::RenderSetup);')
-s=once(s,'    for(int s=0;s<b.getNumSamples();++s){\n        const auto& scalar=scalarFrame.next(readScalarFrame);','    qaRender.next(infinity::qaStage::SampleLoop);\n    for(int s=0;s<b.getNumSamples();++s){\n        const bool qaFrame=infinity::qaStage::sampled(s);\n        infinity::qaStage::Cursor qaSample(qaFrame,infinity::qaStage::GlobalControl);\n        const auto& scalar=scalarFrame.next(readScalarFrame);')
+s=once(s,'        hostChunkSeconds=double(offset)*renderOversampling/sr;renderBlock(high,highRateMidi);','        if(infinity::qaStage::enabled())++infinity::qaStage::record.hostChunks;\n        hostChunkSeconds=double(offset)*renderOversampling/sr;renderBlock(high,highRateMidi);')
+s=once(s,'void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){','void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){\n    infinity::qaStage::Cursor qaRender(infinity::qaStage::enabled(),infinity::qaStage::RenderSetup);\n    if(infinity::qaStage::enabled())infinity::qaStage::record.renderedFrames+=uint64_t(b.getNumSamples());')
+s=once(s,'    for(int s=0;s<b.getNumSamples();++s){\n        const auto& scalar=scalarFrame.next(readScalarFrame);','    qaRender.next(infinity::qaStage::SampleLoop);\n    for(int s=0;s<b.getNumSamples();++s){\n        const bool qaFrame=infinity::qaStage::sampled(s);\n        if(qaFrame)++infinity::qaStage::record.sampledFrames;\n        infinity::qaStage::Cursor qaSample(qaFrame,infinity::qaStage::GlobalControl);\n        const auto& scalar=scalarFrame.next(readScalarFrame);')
 s=once(s,'        for(size_t workSlot=0;workSlot<voiceWork.count;){','        qaSample.next(infinity::qaStage::VoiceLoop);\n        for(size_t workSlot=0;workSlot<voiceWork.count;){\n            infinity::qaStage::Cursor qaVoice(qaFrame,infinity::qaStage::NoteSetup);')
 s=once(s,'            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;','            qaVoice.next(infinity::qaStage::Source);\n            float raw=0, rawSide=0,rawSub=0,bypass=0,bypassSide=0,foundation=0;')
 s=once(s,'                auto& phase=phaseBank.main();auto extras=phaseBank.extras();','                infinity::qaStage::Cursor qaStack(qaFrame,infinity::qaStage::Stack);\n                auto& phase=phaseBank.main();auto extras=phaseBank.extras();')
@@ -112,13 +114,13 @@ s=once(s,'            if(!log)throw std::runtime_error("callback trace write");'
                 if(qaRows.size()!=traces.size())throw std::runtime_error("stage row mismatch");
                 auto stageFile=traceFile.getSiblingFile("stage-"+traceFile.getFileName());
                 std::ofstream stageLog(stageFile.getFullPathName().toStdString());
-                stageLog<<"index,active,released,midi_events,wall_ms,deadline_ms,thread_cycles";
+                stageLog<<"index,active,released,midi_events,wall_ms,deadline_ms,thread_cycles,host_chunks,rendered_frames,sampled_frames";
                 for(auto name:infinity::qaStage::names)stageLog<<','<<name<<"_ns,"<<name<<"_calls";
                 for(auto name:infinity::qaStage::routeNames)stageLog<<','<<name<<"_route_calls";
                 stageLog<<'\\n';
                 for(size_t n=0;n<qaRows.size();++n){
                     const auto& c=traces[n];const auto& q=qaRows[n];
-                    stageLog<<c.index<<','<<c.active<<','<<c.released<<','<<c.eventCount<<','<<c.milliseconds<<','<<deadline<<','<<c.threadCycles;
+                    stageLog<<c.index<<','<<c.active<<','<<c.released<<','<<c.eventCount<<','<<c.milliseconds<<','<<deadline<<','<<c.threadCycles<<','<<q.hostChunks<<','<<q.renderedFrames<<','<<q.sampledFrames;
                     for(int k=0;k<infinity::qaStage::Count;++k)stageLog<<','<<q.ns[size_t(k)]<<','<<q.calls[size_t(k)];
                     for(auto count:q.routes)stageLog<<','<<count;
                     stageLog<<'\\n';

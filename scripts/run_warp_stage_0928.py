@@ -3,6 +3,17 @@ No DSP change, same five actual full overlap fixtures. Clocks are diagnostic.
 """
 import csv, hashlib, json, os, pathlib, platform, re, subprocess, wave
 import numpy as np
+def validate_chunk_coverage(r,host,block,mode,sc):
+    # Processor may split a flex-assigned host block into 64-sample chunks.
+    # Independent counts at callsite/render entry/sample loop prove coverage.
+    chunks=int(r["host_chunks"])
+    expected_sampled=block//16 if mode>=3 else 0
+    assert chunks in (1,block//64),(host,mode,sc,r)
+    assert int(r["host_total_calls"])==1,(host,mode,sc,r)
+    assert int(r["rendered_frames"])==block and int(r["sampled_frames"])==expected_sampled,(host,mode,sc,r)
+    for stage in ("render_setup","sample_loop","render_after"):
+        assert int(r[stage+"_calls"])==chunks,(host,mode,sc,stage,r)
+
 exe=[p.resolve() for p in pathlib.Path("native-vst3/build/SpaceInfinitySmoke_artefacts").rglob("*") if p.is_file() and p.name in {"Space Infinity Smoke","SpaceInfinitySmoke","Space Infinity Smoke.exe","SpaceInfinitySmoke.exe"}]
 assert len(exe)==1,exe
 out=pathlib.Path("release/native-edge-quality/warp-stage").resolve();out.mkdir(parents=True,exist_ok=True)
@@ -54,7 +65,7 @@ for host in (48000,96000):
         for sc in sorted(cases):
             files=list(folder.glob(f"stage-callback-trace-{host}-{block}-16-8-{sc}-0-*.csv"));assert len(files)==1,files
             records=read(files[0]);assert len(records)==2250
-            assert all(int(r["host_total_calls"])==1 and int(r["render_setup_calls"])==1 and int(r["sample_loop_calls"])==1 and int(r["render_after_calls"])==1 for r in records)
+            for r in records:validate_chunk_coverage(r,host,block,mode,sc)
             keys=[k for k in records[0] if k.endswith("_ns")]
             rkeys=[k for k in records[0] if k.endswith("_route_calls")]
             ckeys=[k for k in records[0] if k.endswith("_calls") and k not in rkeys]
@@ -80,6 +91,9 @@ for host in (48000,96000):
                     mean_ms=float(wall.mean()),p50_ms=float(np.percentile(wall,50)),p95_ms=float(np.percentile(wall,95)),p99_ms=float(np.percentile(wall,99)),
                     p999_ms=float(np.percentile(wall,99.9)),max_ms=float(wall.max()),p999_slack_ms=float(deadline-np.percentile(wall,99.9)),worst_slack_ms=float(deadline-wall.max()),
                     misses=int((wall>deadline).sum()),median_raw_cycles=float(np.median([float(r["thread_cycles"]) for r in data])))
+                rec.update(host_chunks_total=sum(int(r["host_chunks"]) for r in data),
+                    rendered_frames_total=sum(int(r["rendered_frames"]) for r in data),
+                    sampled_frames_total=sum(int(r["sampled_frames"]) for r in data))
                 allGroups.append(dict(**rec,**med,**routes,**calls))
                 stats.append(dict(**rec,median_stage_ns=med,route_calls=routes,stage_calls=calls,worst_callback=worst))
         summary.append(dict(rate=host,pass_number=repeat,profile_mode=mode,callbacks=11250,cases=rows,stage_groups=stats))

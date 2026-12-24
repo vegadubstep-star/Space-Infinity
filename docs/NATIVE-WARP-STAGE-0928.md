@@ -48,3 +48,11 @@ Related separate original mathematical source work:
 Full source-only synthetic 24x2x16 still misses worst case budgets;
 no automatic adoption. FM/nonlinear/warp motion quality and architecture
 remain unresolved. Production remains full4x, no release ZIP. 
+
+## Corrected native diagnostic
+First real run compiled successfully but stopped after 11250 mode1
+callbacks because the checker missed the established 64-host-sample
+chunking. [Verified failure evidence and correction](NATIVE-WARP-STAGE-FAILURE-0928.md).
+Independent actual call-site chunk, render-entry frame and sampled-frame
+counts now qualify every callback before nested route checks. Same workload,
+unchanged DSP, no reduction of any gate. Second native result pending.
