@@ -20,7 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     env:
-      CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]')) }}
+      CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]')) }}
+      CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-continuity]') }}
       CLEAN_WARP_PACKED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-clean-warp-packed]') }}
       STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
       INTERMEDIATE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-intermediate-rate]') }}
@@ -37,6 +38,9 @@ jobs:
       - name: Inject isolated clean warp research only in this checkout
         if: env.CLEAN_WARP_ONLY == 'true'
         run: python scripts/inject_clean_warp_probe_0928.py
+      - name: Inject independent global warp automation slew and native dependency tests
+        if: env.CLEAN_WARP_CONTINUITY == 'true'
+        run: python scripts/inject_warp_continuity_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -70,11 +74,14 @@ jobs:
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench SpaceInfinityCompactVectorBench --parallel 2
           fi
       - name: Actual clean saw warp source research, held and moving full overlap
-        if: env.CLEAN_WARP_ONLY == 'true' && env.CLEAN_WARP_PACKED != 'true' && steps.compile.outcome == 'success'
+        if: env.CLEAN_WARP_ONLY == 'true' && env.CLEAN_WARP_PACKED != 'true' && env.CLEAN_WARP_CONTINUITY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_clean_warp_source_0928.py
       - name: Exact clean warp packed interpolation at both host rates (research only)
         if: env.CLEAN_WARP_PACKED == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_clean_warp_packed_0928.py
+      - name: Actual latency-aligned automation click and independent note dependency research
+        if: env.CLEAN_WARP_CONTINUITY == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_warp_continuity_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
         run: python scripts/run_stage_profile_0928.py
