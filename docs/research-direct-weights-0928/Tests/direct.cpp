@@ -1,0 +1,62 @@
+#include "../Source/CompactNativeMip.h"
+#include "../Source/UnisonSawAvx2.h"
+#if defined(__x86_64__) || defined(_M_X64)
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <vector>
+#include <cstring>
+
+using namespace infinity::compactmip;
+struct Stack{int hint=0;double phase[16],ratio[16],spread[16],pitch,minRatio,maxRatio,off;float weight[16],side[16],scan,level,width;};
+std::vector<float> bank(17*layout.stride), coeff(17*layout.stride*8);
+void scalar(Stack& s,float&m,float&side){
+ for(int k=0;k<16;++k){double step=s.pitch*s.ratio[k]*(1.+s.off*s.spread[k]);auto& p=s.phase[k];p+=step;if(p>=1)p-=1.;float val=frameSample(bank.data(),p,step,s.scan),weighted=val*(s.level*s.weight[k]);m+=weighted;side+=weighted*s.width*s.side[k];}
+}
+void vector(Stack& s,float&m,float&side){
+ const double bound=std::abs(s.off);
+ const double lo=s.pitch*s.minRatio*(1.-bound),hi=s.pitch*s.maxRatio*(1.+bound);
+ if(!(lo>0.&&hi<.5&&bound<.99)){scalar(s,m,side);return;}
+ const int a=band(lo).lower,b=band(hi).lower;
+ renderPositiveStack16Avx2(bank.data(),s.phase,s.ratio,s.spread,s.weight,s.side,s.pitch,s.off,a==b?a:-1,s.scan,s.level,s.width,m,side);
+}
+void wide(Stack& s,float&m,float&side,bool mixed=false){
+ const double bound=std::abs(s.off);
+ const double lo=s.pitch*s.minRatio*(1.-bound),hi=s.pitch*s.maxRatio*(1.+bound);
+ if(!(lo>0.&&hi<.5&&bound<.99)){scalar(s,m,side);return;}
+ const int tier=commonTier(lo,hi,s.hint);
+ renderWide(bank.data(),s.phase,s.ratio,s.spread,s.weight,s.side,s.pitch,s.off,tier,s.scan,s.level,s.width,m,side,mixed);
+}
+void polynomial(Stack& s,float& m,float& side){
+ const double bound=std::abs(s.off); const double lo=s.pitch*s.minRatio*(1.-bound),hi=s.pitch*s.maxRatio*(1.+bound);
+ if(!(lo>0.&&hi<.5&&bound<.99)){scalar(s,m,side);return;}
+ const int tier=commonTier(lo,hi,s.hint);
+ renderDirect(bank.data(),s.phase,s.ratio,s.spread,s.weight,s.side,s.pitch,s.off,tier,s.scan,s.level,s.width,m,side,true);
+}
+int main(){
+ if(!infinity::sawAvx2Available()){std::cout<<"AVX2 unavailable\n";return 0;}
+ for(int f=0;f<17;++f)for(int j=0;j<16;++j){
+  float src[512];for(int i=0;i<512;++i){double v=0;for(int h=1;h<=std::min(64,caps[j]);++h)v+=std::sin(i*6.283185307179586*h/512+f*.01*h)/h;src[i]=float(v);}
+  fill(bank.data()+f*layout.stride+layout.offsets[j],src,layout.lengths[j]);
+ }
+ std::mt19937 rng(928);std::uniform_real_distribution<double> d(0,1);
+ auto make=[&](double pitch,float scan,double spreadScale=.0075){Stack s{};s.pitch=pitch;s.scan=scan;s.off=(d(rng)-.5)*.1;s.level=float(.2+d(rng));s.width=float(d(rng));s.minRatio=1e6;s.maxRatio=0;
+ for(int k=0;k<16;++k){s.phase[k]=d(rng);s.spread[k]=(k-7.5)/7.5;s.ratio[k]=std::exp2((k-7.5)*spreadScale);s.minRatio=std::min(s.minRatio,s.ratio[k]);s.maxRatio=std::max(s.maxRatio,s.ratio[k]);s.weight[k]=float(d(rng)*.1);s.side[k]=float((k-7.5)/7.5);}return s;};
+float maxerr=0, maxside=0;double powerr=0,powref=0;
+ for(int i=0;i<100000;++i){auto a=make(.0003+.45*d(rng),float(d(rng))),b=a;float m=0,n=0,x=0,y=0;wide(a,m,x,true);polynomial(b,n,y);
+ if(std::memcmp(a.phase,b.phase,sizeof(a.phase)))return 1;maxerr=std::max(maxerr,std::abs(m-n));maxside=std::max(maxside,std::abs(x-y));powerr+=double(m-n)*(m-n)+double(x-y)*(x-y);powref+=double(m)*m+double(x)*x;
+ }std::cerr<<"max mid/side "<<maxerr<<" "<<maxside<<" rel RMS dB "<<10*std::log10(powerr/powref)<<"\n";
+ std::cout<<"transpose,scan,spread,wide_ms,direct_ms,gain_pct\n";
+ int notes[]{48,51,55,58,60,63,67,70,50,53,57,60,62,65,69,72,52,55,59,62,64,67,71,74};
+ for(double detune:{.0075,.0175})for(int tr:{-12,0,12,24})for(auto scan:{0.f,.37f}){
+ std::vector<Stack> fx;for(int k=0;k<24;++k)for(int o=0;o<2;++o)fx.push_back(make(440*std::exp2((notes[k]+tr-69.)/12)/48000,scan,detune));
+ auto bench=[&](bool poly){auto state=fx;float m=0,s=0;auto start=std::chrono::steady_clock::now();for(int i=0;i<2400;++i)for(auto& v:state){if(poly)polynomial(v,m,s);else wide(v,m,s,true);}volatile float sink=m+s;(void)sink;return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();};
+ std::vector<double>a,b;bench(0);bench(1);for(int j=0;j<6;++j){if(j%2){b.push_back(bench(1));a.push_back(bench(0));}else{a.push_back(bench(0));b.push_back(bench(1));}}std::sort(a.begin(),a.end());std::sort(b.begin(),b.end());double x=(a[2]+a[3])*.5,y=(b[2]+b[3])*.5;std::cout<<tr<<","<<scan<<","<<detune<<","<<x<<","<<y<<","<<(1-y/x)*100<<std::endl;
+ }
+}
+#else
+int main(){return 0;}
+#endif

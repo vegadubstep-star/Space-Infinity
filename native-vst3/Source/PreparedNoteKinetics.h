@@ -12,6 +12,12 @@ struct PreparedNoteKinetics {
     std::array<float,2> voiceRelease{},tailRelease{};
     AnalogueEnvelope::PreparedTimes filter{};
     std::array<AnalogueEnvelope::PreparedTimes,2> amp{};
+    // Keep exact legacy seconds->step expression for just the moving attack.
+    AnalogueEnvelope::PreparedTimes ampWithAttack(bool sub,float attack,float ampScale,double sr) const noexcept {
+        auto a=amp[size_t(sub)];
+        a.attackStep=1/std::max(1.0,double(std::min(ampScale,attack*timing))*sr);
+        return a;
+    }
     static PreparedNoteKinetics make(double sr,float timing,float attack,float release,
         float ampScale,float decayStep,float ampHold,bool declick,
         float filterScale,float filterA,float filterD,float filterR,float filterHold) noexcept {
@@ -33,3 +39,4 @@ struct PreparedNoteKinetics {
     }
 };
 }
+

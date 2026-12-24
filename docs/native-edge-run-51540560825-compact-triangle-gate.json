@@ -1,0 +1,26 @@
+[
+  {
+    "rate": 48000,
+    "note": 81,
+    "shape": 3,
+    "harmonic": 9,
+    "reference_dbc": -37.386367041029224,
+    "previous_dbc": -39.76610733038296,
+    "compact_dbc": -37.48037656882936,
+    "previous_error_db": -2.379740289353734,
+    "compact_error_db": -0.09400952780013228,
+    "pass": true
+  },
+  {
+    "rate": 48000,
+    "note": 81,
+    "shape": 3,
+    "harmonic": 11,
+    "reference_dbc": -40.83555220181364,
+    "previous_dbc": -43.221546545418896,
+    "compact_dbc": -40.93179363286979,
+    "previous_error_db": -2.3859943436052546,
+    "compact_error_db": -0.0962414310561499,
+    "pass": true
+  }
+]

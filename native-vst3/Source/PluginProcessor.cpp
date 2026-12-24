@@ -1612,14 +1612,19 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     scalarFrame.begin(fixedScalarFrame,readScalarFrame);
     const bool localModulation=voiceSpecificLfos||timeRouteCount[3]!=0;
     // Native QA: establish which actual routes can affect shared note controls.
-    // Detune and table position remain independent per voice and sample. A route
-    // to any other target (even a disabled LFO's configured route) conservatively
-    // retains the previous path. No assumptions about LFO phase or envelope.
+    // Detune and table position remain independent per voice and sample.
+    // The attack-only extension also allows target 4, computing that field
+    // only while the note is attacking. All other targets (even a disabled
+    // LFO's configured route) retain the previous path.
     bool localMotionOnly=nativeEdgeQuality&&diagnosticNoteDependencies&&localModulation;
+    bool localAttackDependency=false;
     if(localMotionOnly)for(size_t src=0;src<4;++src)for(size_t k=0;k<timeRouteCount[src];++k){
         const auto dst=timeRoutes[src][k].target;
-        if(dst!=2&&dst!=23)localMotionOnly=false;
+        if(dst==4&&diagnosticAttackDependency)localAttackDependency=true;
+        else if(dst!=2&&dst!=23)localMotionOnly=false;
     }
+    localAttackDependency=localMotionOnly&&localAttackDependency;
+    const bool curvedAmpActive=(timedEnvelope||ampHold>0||ampContour)&&(upgraded||ampHold>0||ampContour);
     const bool staticNoteControls=fixedScalarFrame&&(localMotionOnly||(!localModulation&&
         (!lfoEnabled[0]||timeRouteCount[0]==0)&&(!lfoEnabled[1]||timeRouteCount[1]==0)&&(!lfoEnabled[2]||timeRouteCount[2]==0)));
     // The prepared duration packet depends on commonTiming (character,
@@ -1885,7 +1890,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }
             if(localModulation)routeDynamic(voiceModulation,3,v.env);
             const auto& movingModulation=localModulation?voiceModulation:sharedMovingModulation;
-            const bool cacheLocalControls=groupedLocalControls&&voiceWork.count>=4;
+            const bool cacheLocalControls=groupedLocalControls&&voiceWork.count>=4&&!localAttackDependency;
             if(cacheLocalControls&&(!memoHit||!localControlsValid)){
                 localControls=infinity::SharedVoiceControls::prepare(controlInputs,movingModulation,transitionReverse);
                 localControlsValid=true;
@@ -1894,11 +1899,17 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const auto& noteControls=cacheLocalControls?localControls:common;
             const auto levelForVoice=[&](int which,float base){float value=base;for(int i=0;i<levelRouteCounts[size_t(which)];++i){const auto& route=levelRoutes[size_t(which)][size_t(i)];if(!route.enabled)continue;const float source=route.source==9?v.env:voiceLfoValues[size_t(route.source-3)];value+=route.depth*(route.bipolar?2*source-1:source);}return juce::jlimit(0.f,1.f,value);};
             const float voiceSubLevel=sharedSub?commonSub:infinity::subGainTarget(levelForVoice(1,live[4]),subEnabled);
-            const float voiceAttack=!shareNoteControls?juce::jlimit(0.0f,ampScale,movingModulation[4]==0?attack:attack*std::exp2(movingModulation[4]*3)):noteControls.attack;
+            // The attack duration is only consumed in the attack stage.
+            // Release, hold, decay and sustain still advance on every sample.
+            // This proof does not suppress LFO/envelope updates or modulation.
+            const bool localAttackNeeded=localAttackDependency&&shareControls&&!v.released&&
+                (curvedAmpActive?v.curvedAmp.stage==0:!v.decaying);
+            const bool calculateAttack=!shareNoteControls||localAttackNeeded;
+            const float voiceAttack=calculateAttack?juce::jlimit(0.0f,ampScale,movingModulation[4]==0?attack:attack*std::exp2(movingModulation[4]*3)):noteControls.attack;
             const bool voiceHasSub=(subLevel>0||v.subEnvelope>1.e-5f||levelRouteCounts[1]>0)&&(v.source==0||sampleLayer);
             const float modulatedRelease=!shareNoteControls?(movingModulation[9]==0?release:release*std::exp2(movingModulation[9]*2)):0.f;
             const float voiceRelease=!shareNoteControls?(declick?juce::jmax(voiceHasSub?.006f:.0015f,juce::jlimit(0.0f,ampScale,modulatedRelease)):juce::jlimit(0.0f,ampScale,modulatedRelease)):noteControls.release(declick,voiceHasSub);
-            const float voiceAttackStep=!shareNoteControls?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):noteControls.attackStep;
+            const float voiceAttackStep=calculateAttack?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):noteControls.attackStep;
             const float voiceSustain=!shareNoteControls?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):noteControls.sustain;
             const float voiceDecayStep=!shareNoteControls?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):noteControls.decayStep;
             const bool usePreparedKinetics=(staticNoteControls||motionIndependentKinetics)&&voiceWork.count>=4;
@@ -1960,8 +1971,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
 
             if(v.released&&declick&&(v.musicalTail.active||(voiceSignature>0&&timedEnvelope))){
                 v.env=v.musicalTail.next(v.env,usePreparedKinetics?kinetics.tailRelease[size_t(voiceHasSub)]:juce::jmax(voiceHasSub?.006f:.0015f,juce::jmin(ampScale,voiceRelease*timing)),sr,voiceAmpCurves[2]);
-            }else if((timedEnvelope||ampHold>0||ampContour)&&(upgraded||ampHold>0||ampContour)){
-                v.env=usePreparedKinetics?v.curvedAmp.nextPrepared(v.released,sr,voiceSustain,voiceAmpCurves[0],voiceAmpCurves[1],voiceAmpCurves[2],kinetics.amp[size_t(voiceHasSub)]):
+            }else if(curvedAmpActive){
+                // Override only the packet field that depends on local attack.
+                // All other times are exact block-invariant values.
+                v.env=usePreparedKinetics?v.curvedAmp.nextPrepared(v.released,sr,voiceSustain,voiceAmpCurves[0],voiceAmpCurves[1],voiceAmpCurves[2],
+                    localAttackNeeded?kinetics.ampWithAttack(voiceHasSub,voiceAttack,ampScale,sr):kinetics.amp[size_t(voiceHasSub)]):
                     v.curvedAmp.next(v.released,sr,juce::jmin(ampScale,voiceAttack*timing),juce::jlimit(.005f,8.0f,float(1.0/(voiceDecayStep*sr))*timing),voiceSustain,juce::jmin(ampScale,voiceRelease*timing),ampHold*timing,voiceAmpCurves[0],voiceAmpCurves[1],voiceAmpCurves[2]);
             }else if(timedEnvelope){
                 advanceTimedEnvelope(v.env,v.decaying,v.releaseStart,v.released,voiceAttackStep,

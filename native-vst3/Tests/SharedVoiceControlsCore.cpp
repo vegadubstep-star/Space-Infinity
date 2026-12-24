@@ -1,4 +1,5 @@
 #include "SharedVoiceControls.h"
+#include "PreparedNoteKinetics.h"
 #include <random>
 #include <chrono>
 #include <iostream>
@@ -64,6 +65,32 @@ int main(int argc,char** argv){
     b.detune=std::clamp(in.smoothedDetune+.02f*m[2],0.f,.04f);
     if(a.attack!=b.attack||a.release!=b.release||a.attackStep!=b.attackStep||a.sustain!=b.sustain||a.decayStep!=b.decayStep||a.detune!=b.detune||a.mix!=b.mix||a.widthA!=b.widthA||a.widthB!=b.widthB||a.resonance!=b.resonance||a.ga!=b.ga||a.gb!=b.gb)return 4;
  }std::cout<<"1M exact partial controls with independent local detune/scan\n";
+ // 32k randomized attack/decay/sustain/release trajectories at
+ // 48/96/192 kHz, variable attack per sample; prepared packet plus
+ // exact override of only the consumed attack step.
+ for(int k=0;k<32000;++k){
+    const double sr=(k%3==0?48000.:k%3==1?96000.:192000.);
+    const float timing=.6f+u(rng),attack=.00002f+.002f*u(rng),release=.002f+.02f*u(rng),
+        ampScale=12.f,decayStep=.001f+.01f*u(rng),hold=k%2?.00003f:0.f,sustain=u(rng);
+    const bool sub=k%2,declick=k%3;
+    const auto p=PreparedNoteKinetics::make(sr,timing,attack,release,ampScale,decayStep,hold,declick,8.f,.01f,.1f,.1f,0.f);
+    AnalogueEnvelope a,b;
+    for(int i=0;i<256;++i){
+       const bool released=i>=120+k%100;const float m=(u(rng)*2-1);
+       const float va=std::clamp(attack*std::exp2(m*3),0.f,ampScale);
+       const float releaseBound=std::clamp(release,0.f,ampScale);
+       const float vr=declick?std::max(sub?.006f:.0015f,releaseBound):releaseBound;
+       const float ca=.5f*u(rng),cd=.5f*u(rng),cr=.5f*u(rng);
+       const float x=a.next(released,sr,std::min(ampScale,va*timing),
+           std::clamp(float(1.0/(decayStep*sr))*timing,.005f,8.f),sustain,
+           std::min(ampScale,vr*timing),hold*timing,ca,cd,cr);
+       const bool need=!released&&b.stage==0;
+       const auto times=need?p.ampWithAttack(sub,va,ampScale,sr):p.amp[size_t(sub)];
+       const float y=b.nextPrepared(released,sr,sustain,ca,cd,cr,times);
+       if(x!=y||a.stage!=b.stage||a.phase!=b.phase)return 5;
+    }
+ }
+ std::cout<<"8,192,000 exact prepared attack override/envelope samples with moving attack, hold and release\n";
  if(argc>1&&std::string(argv[1])=="poly"){
    for(int count:{1,2,3,4,8,16,24})for(int mode:{0,1})for(int rep=0;rep<3;++rep){
      double a,b;if(rep%2){b=bench<true>(mode,count,150000);a=bench<false>(mode,count,150000);}else{a=bench<false>(mode,count,150000);b=bench<true>(mode,count,150000);}
