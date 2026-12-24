@@ -1,0 +1,3 @@
+res 8 size 6208 million max 0.000226676464 relative -103.8261dB
+res 16 size 12352 million max 0.000129878521 relative -111.6091dB
+res 32 size 24640 million max 5.8144331e-05 relative -115.7167dB

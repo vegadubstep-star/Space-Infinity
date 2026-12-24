@@ -20,8 +20,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     env:
-      CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]')) }}
-      CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-continuity]') }}
+      CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]')) }}
+      CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]')) }}
+      CLEAN_WARP_PARTIAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-partial]') }}
       CLEAN_WARP_PACKED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-clean-warp-packed]') }}
       STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
       INTERMEDIATE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-intermediate-rate]') }}
@@ -41,6 +42,9 @@ jobs:
       - name: Inject independent global warp automation slew and native dependency tests
         if: env.CLEAN_WARP_CONTINUITY == 'true'
         run: python scripts/inject_warp_continuity_0928.py
+      - name: Inject scoped field-level proof and held exact phase packet
+        if: env.CLEAN_WARP_PARTIAL == 'true'
+        run: python scripts/inject_warp_partial_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -80,8 +84,11 @@ jobs:
         if: env.CLEAN_WARP_PACKED == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_clean_warp_packed_0928.py
       - name: Actual latency-aligned automation click and independent note dependency research
-        if: env.CLEAN_WARP_CONTINUITY == 'true' && steps.compile.outcome == 'success'
+        if: env.CLEAN_WARP_CONTINUITY == 'true' && env.CLEAN_WARP_PARTIAL != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_continuity_0928.py
+      - name: Actual exact partial dependency and held phase packet research
+        if: env.CLEAN_WARP_PARTIAL == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_warp_partial_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
         run: python scripts/run_stage_profile_0928.py
