@@ -1,0 +1,50 @@
+#include "../Source/CompactNativeMip.h"
+#include "../Source/UnisonSawAvx2.h"
+#if defined(__x86_64__) || defined(_M_X64)
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <vector>
+#include <cstring>
+
+using namespace infinity::compactmip;
+struct Stack{double phase[16],ratio[16],spread[16],pitch,minRatio,maxRatio,off;float weight[16],side[16],scan,level,width;};
+std::vector<float> bank(17*layout.stride);
+void scalar(Stack& s,float&m,float&side){
+ for(int k=0;k<16;++k){double step=s.pitch*s.ratio[k]*(1.+s.off*s.spread[k]);auto& p=s.phase[k];p+=step;if(p>=1)p-=1.;float val=frameSample(bank.data(),p,step,s.scan),weighted=val*(s.level*s.weight[k]);m+=weighted;side+=weighted*s.width*s.side[k];}
+}
+void vector(Stack& s,float&m,float&side){
+ const double bound=std::abs(s.off);
+ const double lo=s.pitch*s.minRatio*(1.-bound),hi=s.pitch*s.maxRatio*(1.+bound);
+ if(!(lo>0.&&hi<.5&&bound<.99)){scalar(s,m,side);return;}
+ const int a=band(lo).lower,b=band(hi).lower;
+ renderPositiveStack16Avx2(bank.data(),s.phase,s.ratio,s.spread,s.weight,s.side,s.pitch,s.off,a==b?a:-1,s.scan,s.level,s.width,m,side);
+}
+int main(){
+ if(!infinity::sawAvx2Available()){std::cout<<"AVX2 unavailable\n";return 0;}
+ for(int f=0;f<17;++f)for(int j=0;j<16;++j){
+  float src[512];for(int i=0;i<512;++i){double v=0;for(int h=1;h<=std::min(64,caps[j]);++h)v+=std::sin(i*6.283185307179586*h/512+f*.01*h)/h;src[i]=float(v);}
+  fill(bank.data()+f*layout.stride+layout.offsets[j],src,layout.lengths[j]);
+ }
+ std::mt19937 rng(928);std::uniform_real_distribution<double> d(0,1);
+ auto make=[&](double pitch,float scan){Stack s{};s.pitch=pitch;s.scan=scan;s.off=(d(rng)-.5)*.1;s.level=float(.2+d(rng));s.width=float(d(rng));s.minRatio=1e6;s.maxRatio=0;
+ for(int k=0;k<16;++k){s.phase[k]=d(rng);s.spread[k]=(k-7.5)/7.5;s.ratio[k]=std::exp2((k-7.5)*.0075);s.minRatio=std::min(s.minRatio,s.ratio[k]);s.maxRatio=std::max(s.maxRatio,s.ratio[k]);s.weight[k]=float(d(rng)*.1);s.side[k]=float((k-7.5)/7.5);}return s;};
+ unsigned vecCount=0;float maxerr=0;
+ for(int i=0;i<100000;++i){auto a=make(.0003+.45*d(rng),float(d(rng))),b=a;float m=0,n=0,s=0,t=0;scalar(a,m,s);vector(b,n,t);if(band(b.pitch*b.minRatio).lower==band(b.pitch*b.maxRatio).lower)++vecCount;maxerr=std::max({maxerr,std::abs(m-n),std::abs(s-t)});if(std::memcmp(a.phase,b.phase,sizeof(a.phase))||m!=n||s!=t){std::cerr<<"parity fail "<<i<<" "<<m<<" "<<n<<" "<<s<<" "<<t<<" error "<<maxerr<<"\n";return 1;}}
+ std::cerr<<"100k exact phase and mix parity "<<vecCount<<" uniform band\n";std::cout<<"transposition,scan,scalar_median_ms,vector_median_ms,gain_pct\n";
+ int notes[]{48,51,55,58,60,63,67,70,50,53,57,60,62,65,69,72,52,55,59,62,64,67,71,74};
+ for(int tr:{-12,0,12,24})for(auto scan:{0.f,.37f}){
+  std::vector<Stack> fx;for(int k=0;k<24;++k)for(int o=0;o<2;++o)fx.push_back(make(440*std::exp2((notes[k]+tr-69.)/12)/48000,scan));
+  auto bench=[&](bool newv){auto state=fx;float m=0,s=0;auto start=std::chrono::steady_clock::now();for(int i=0;i<2400;++i)for(auto& v:state){if(newv)vector(v,m,s);else scalar(v,m,s);}volatile float sink=m+s;(void)sink;return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();};
+  std::vector<double> a,b;bench(false);bench(true);for(int pair=0;pair<6;++pair)if(pair%2){b.push_back(bench(true));a.push_back(bench(false));}else{a.push_back(bench(false));b.push_back(bench(true));}
+  std::sort(a.begin(),a.end());std::sort(b.begin(),b.end());double x=(a[2]+a[3])*.5,y=(b[2]+b[3])*.5;std::cout<<tr<<","<<scan<<","<<x<<","<<y<<","<<(1-y/x)*100<<std::endl;
+ }
+}
+
+#else
+#include <iostream>
+int main(){std::cout<<"AVX2 unavailable on this architecture\n";return 0;}
+#endif

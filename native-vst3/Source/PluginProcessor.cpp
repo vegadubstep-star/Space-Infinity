@@ -1626,12 +1626,30 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     if(useAvx2Saw&&!diagnosticPreparedNativeEdge)for(size_t osc=0;osc<2;++osc)
         if(stackGeometry[osc].total==16)edgeInverseNeeded[osc]=false;
 #endif
+#if defined(__x86_64__) || defined(_M_X64)
+    // Current exact ramp extrema, refreshed once per oscillator and sample
+    // only during motion; never a per-note tap scan.
+    std::array<double,2> compactMinRatio{},compactMaxRatio{};
+    const std::array<bool,2> compactBoundsNeeded{
+        preparedCompactMip&&diagnosticCompactVector&&useAvx2Saw&&cleanVco&&warp1==0&&warp2==0&&infinity::compactmip::family(wave)>=0&&stackGeometry[0].total==16,
+        preparedCompactMip&&diagnosticCompactVector&&useAvx2Saw&&cleanVco&&warp1==0&&warp2==0&&infinity::compactmip::family(secondWave)>=0&&stackGeometry[1].total==16};
+#endif
     for(int s=0;s<b.getNumSamples();++s){
         const auto& scalar=scalarFrame.next(readScalarFrame);
         const float smoothedDetune=scalar.detune;
         for(size_t osc=0;osc<unisonRateRamps.size();++osc){
             const bool refreshInverse=edgeInverseNeeded[osc]&&(s==0||!unisonRateRamps[osc].settled());
+#if defined(__x86_64__) || defined(_M_X64)
+            const bool refreshCompact=compactBoundsNeeded[osc]&&(s==0||!unisonRateRamps[osc].settled());
+#endif
             unisonRateRamps[osc].advance(stackGeometry[osc].total);
+#if defined(__x86_64__) || defined(_M_X64)
+            if(refreshCompact){
+                const auto& ratios=unisonRateRamps[osc].rates;
+                const auto bounds=std::minmax_element(ratios.begin(),ratios.begin()+16);
+                compactMinRatio[osc]=*bounds.first;compactMaxRatio[osc]=*bounds.second;
+            }
+#endif
             if(refreshInverse){
                 const auto& rates=unisonRateRamps[osc].rates;
                 for(int tap=0;tap<stackGeometry[osc].total;++tap)
@@ -2144,6 +2162,23 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 if(sparseEligible)sparseOscWork.flushOne(oscIndex,voiceSlot,phaseBank.data(),true);
                 const double detuneOffset=0.5198603854*spreadDelta*detuneScale;
                 if(compactFrame&&sharedUnison&&count>1){
+#if defined(__x86_64__) || defined(_M_X64)
+                    if(compactBoundsNeeded[oscIndex]&&rate>0.&&width>0.f&&stackLevel*stackMinWeight[oscIndex]>0.f&&
+                       (!manualUnison||wtSpread[oscIndex]==0.f)){
+                        const double spreadBound=std::abs(detuneOffset)*stackMaxSpread[oscIndex];
+                        // Monotone positive products bound every actual step,
+                        // including note-local detune and the current ramp.
+                        const double lower=rate*compactMinRatio[oscIndex]*(1.-spreadBound);
+                        const double upper=rate*compactMaxRatio[oscIndex]*(1.+spreadBound);
+                        if(lower>0.&&upper<.5&&spreadBound<.99){
+                            const auto lo=infinity::compactmip::band(lower),hi=infinity::compactmip::band(upper);
+                            infinity::compactmip::renderPositiveStack16Avx2(compactFrame,phaseBank.data(),rates.data(),geometry.spread.data(),
+                                geometry.weights.data(),geometry.stereoSpread.data(),rate,detuneOffset,lo.lower==hi.lower?lo.lower:-1,
+                                juce::jlimit(0.f,1.f,scan),stackLevel,width,raw,rawSide);
+                            rememberWarp();return;
+                        }
+                    }
+#endif
                     const auto renderTap=[&](size_t tap,double& position){
                         const double increment=rate*rates[tap]*(1.0+detuneOffset*geometry.spread[tap]);
                         position+=increment;

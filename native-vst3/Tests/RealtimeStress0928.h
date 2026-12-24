@@ -50,6 +50,7 @@ inline int run(const juce::File& out,int rateMultiplier=4,bool rateArchitecture=
     const bool nativeEdgeExperiment=rateArchitecture&&std::getenv("INFINITY_EDGE_EXPERIMENT")!=nullptr;
     p->useNativeEdgeQualityForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_EDGE_HQ")!=nullptr);
     p->usePreparedNativeEdgeForTesting(std::getenv("INFINITY_EDGE_PREVIOUS")==nullptr);
+    p->useCompactVectorForTesting(std::getenv("INFINITY_COMPACT_VECTOR_PREVIOUS")==nullptr);
     p->useCompactNativeMipForTesting(nativeEdgeExperiment&&rateMultiplier==1&&std::getenv("INFINITY_COMPACT_MIP")!=nullptr);
     p->useAdjacentNativeEdgeForTesting(std::getenv("INFINITY_EDGE_LOOKUP_PREVIOUS")==nullptr);
     auto set=[&](const juce::String& id,float value){

@@ -51,7 +51,7 @@ jobs:
           if [ "$STAGE_ONLY" = true ]; then
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgePositiveBench --parallel 2
           else
-            cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench --parallel 2
+            cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench SpaceInfinityCompactVectorBench --parallel 2
           fi
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && steps.compile.outcome == 'success'
@@ -75,6 +75,9 @@ jobs:
           "$exe" --disjoint > release/native-edge-quality/disjoint-pulse-paired.csv
           "$exe" --prepared > release/native-edge-quality/prepared-avx2-paired.csv
           "$exe" --adjacent > release/native-edge-quality/adjacent-avx2-paired.csv
+          exe=$(find native-vst3/build -type f \( -name SpaceInfinityCompactVectorBench -o -name SpaceInfinityCompactVectorBench.exe \) | head -1)
+          test -n "$exe" && test -f "$exe"
+          "$exe" > release/native-edge-quality/compact-vector-paired.csv
 
       - name: Real DSP rate comparison, high register overlap and scheduling traces
         if: always() && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success'

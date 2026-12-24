@@ -65,6 +65,7 @@ public:
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     void usePreparedNativeEdgeForTesting(bool enabled) noexcept {diagnosticPreparedNativeEdge=enabled;}
+    void useCompactVectorForTesting(bool enabled) noexcept {diagnosticCompactVector=enabled;}
     void useCompactNativeMipForTesting(bool enabled) noexcept {diagnosticCompactMip=enabled;}
     void useAdjacentNativeEdgeForTesting(bool enabled) noexcept {diagnosticAdjacentNativeEdge=enabled;}
     bool nativeEdgeQualityRequestedForTesting() const noexcept {return diagnosticRenderRate==1&&diagnosticNativeEdges;}
@@ -290,6 +291,7 @@ private:
     bool diagnosticPreparedNativeEdge=true;
     bool diagnosticAdjacentNativeEdge=true;
     bool diagnosticCompactMip=false;
+    bool diagnosticCompactVector=true;
     const float* preparedCompactMip=nullptr;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;

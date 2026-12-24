@@ -1,0 +1,27 @@
+# Space Infinity 0.9.28 — real compact quality success, callback failure and exact vector remediation (24 December 2026)
+
+## Actual preceding Windows native QA, **not a release**
+
+[Run 51468239842](https://github.com/vegadubstep-star/Space-Infinity/actions/runs/51468239842), job 159050521192, commit f34bd4e52c0d4a095fae4ebfce204d720f7ae55b. Diagnostic artifact 17723726060 SHA256 98f3086048d503264093d5853fed8fdce185564ba4cbb547a4621bcfcf5dae6d downloaded and ZIP integrity checked; not an installer. AMD64 Family25 Model1 Stepping1 Windows Server 2022 (different/slower runner than prior Model17 zero-miss test). 108/108 CTests including click/compatibility, 119/119 original factory states dry/wet audit, 1344 isolated edge FFT tests, 139/139 previous/new edge HQ WAVs and 97/97 explicitly untouched compact-path WAVs bit-identical. Zero tracked allocations, 24 active/16 releases full 16x2 taps.
+
+23 scenarios, 56,194 callbacks per mode (original 21 + two new static/locally moving scan cases):
+
+| Mode | Equal-case mean ms | Wall misses | Zero-miss cases | Half-deadline p99.9 cases |
+|---|---:|---:|---:|---:|
+| Original 4x | 3.093957 | 37952 | 2/23 | 2/23 |
+| Basic1x | .934658 | 5 | 20/23 | 10/23 |
+| Previous HQ | 1.033199 | 29 | 20/23 | 8/23 |
+| Adjacent HQ | 1.030574 | 22 | 17/23 | 7/23 |
+| Compact scalar HQ | 1.709770 | 13007 | 12/23 | 5/23 |
+
+Compact mean 65.91% worse than adjacent HQ, despite 44.74% below legacy 4x. This is a demonstrated processor bottleneck, not scheduling alone, and **scalar compact rejected for release**. Adjacent HQ also had misses here despite previous faster host zero misses. Worst family-37 eight-note overlap 48k/128 adjacent -> compact mean 2.0319 -> 7.4695 ms, p99.9 2.4569 -> 10.3531 ms, max 2.9408 -> 12.3945, misses 1 -> 4496/4500. Static scan (17) .9290 -> 3.1467ms, all 2250 deadlines missed; moving scan/sub/noise (26) 1.0659 -> 3.2982, all 2250 missed. Mixed 44.1k/64 .7720 -> 1.8278ms, 258/262 misses; 96k/128 .8396 -> 1.7602ms, 376/376 misses. Saw/pulse paths unchanged, with e.g. adjacent 14 high raw pulse misses on this host, must still address. Headroom target not achieved.
+
+**Specific sound objective succeeded on real processor**: A5 clean triangle 48k (actual 96k host 4x reference) ninth harmonic previous -39.7661dBc, compact -37.4804, reference -37.3864 (error -0.0940dB); eleventh previous -43.2215, compact -40.9318, reference -40.8356 (error -0.0962dB). Both <=1dB and improvement >=1dB gate pass. 288 real harmonic measurements archived. Compact static scan and overlap RMS changed only +.00012dB, relative mono/side tiny; upper 8–16k fractional spectrum rose ~2.27/2.03dB at low relative energy (-58/-51dB). No subjective audio listening or external DAW. 25 body review flags vs 26 prior HQ in expanded 139 fixtures, not all resolved. No claim general nonlinear/warp equivalence, neutrality or perfect sound.
+
+## Targeted exact SIMD candidate, QA only
+
+Original half-octave compact bank and six-point Lagrange retained unchanged. Original 16x2 taps, exact double phase increments, modulation, gain, stereo and release lifetime; no interpolation quality reduction. On AVX2-capable x64 only, four tap lanes use contiguous quartet loads and adjacent pairs via memcpy, transpose, identical factored interpolation; reuse phase/index/weights when two mips have same size and across scan frames. Shared exact min/max ratio from current actual ramp arrays once per oscillator at block start or moving sample, local detune spread bounded with positive monotone products. If whole stack's band differs, check each 4-tap group; if group straddles a band use existing exact compact scalar. Per-tap WT spread, nonpositive/out-of-band motion, unsupported architecture, nonpositive weights/width and non-16 configurations remain scalar. No additional bank, no heap in callback, no gain normalization changes. Actual local code includes local detune offsets and shared note scan motion; no unvalidated approximation.
+
+Local GCC x64 compiled actual kernel with FP contraction off, 100k randomized states exact phases and float sums (including variable local offset, mixed band fallback). 48 stacks ×16×2400 frames, six alternating pairs; medians static transpositions -12/0/+12/+24 scalar 44.2266/44.8471/44.3470/46.7216ms -> vector 19.8546/20.2977/19.4451/17.7732 (54.7–62.0% lower). Morph .37 scalar 68.1779/67.8995/70.2687/70.7929ms -> vector 23.3785/23.8434/22.8977/22.4670 (64.9–68.3% lower). Synthetic kernel only, not actual callback proof, and may still be inadequate for 7.47ms overlap. Earlier prototype 37–45.6% local; reuse is better, no need to run weaker prototype on CI. Native capability-gated exact parity and benchmark now included. Actual factory, full real callback/audio gates remain.
+
+Next run same-binary 12 mirrored passes including previous scalar compact vs proposed vector compact (two per mode), retain 23 stress scenarios, all 139 render fixtures, original previous HQ alignment, actual triangle gate and unaffected-path alignment, add all 139 scalar/vector compact aligned WAV gates (-90dB / max abs 2e-5). Full 108 CTests and 119 unchanged factory states. QA default compact vector only, production 4x unchanged. If vector remains over deadline, continue measured remediation, not ship or use a hidden cut. 4x native equivalent, remaining warp/nonlinear tests, real DAW/listening, installer/plugin QA and Mac gates outstanding. Mac availability independent; no paid service or redundant runner.
