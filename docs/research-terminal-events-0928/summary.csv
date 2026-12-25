@@ -1,0 +1,5 @@
+retirement_cadence_frames,full_flush_median_ms,full_flush_max_ms,event_only_median_ms,event_only_max_ms,event_only_total_terminal_frames
+0,1.6194,2.8937,1.6128,1.7930,0
+128,1.7493,2.0927,1.6958,2.6457,18000
+8,4.9284,5.8492,4.0582,5.7041,306000
+1,31.7257,58.0217,17.9851,24.1497,2456400

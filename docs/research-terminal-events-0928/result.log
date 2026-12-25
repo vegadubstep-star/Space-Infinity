@@ -1,0 +1,7 @@
+exact_output_records=63936 active_delayed_records=52926 max_error=0 terminal_ticks=33650 pending_records=19898 transport_bytes=277728 bank_bytes=207808
+steady_48_sources frames=1273 p50_us=10.045 max_us=625.898
+retirement_48_sources frames=59 p50_us=138.695 max_us=384.190
+cadence=0 old_event_flush_median_ms=1.6194 old_event_flush_max_ms=2.8937 event_flush_median_ms=1.6128 event_flush_max_ms=1.7930 terminal_ticks=0 guard=866.822
+cadence=128 old_event_flush_median_ms=1.7493 old_event_flush_max_ms=2.0927 event_flush_median_ms=1.6958 event_flush_max_ms=2.6457 terminal_ticks=18000 guard=830.338
+cadence=8 old_event_flush_median_ms=4.9284 old_event_flush_max_ms=5.8492 event_flush_median_ms=4.0582 event_flush_max_ms=5.7041 terminal_ticks=306000 guard=835.724
+cadence=1 old_event_flush_median_ms=31.7257 old_event_flush_max_ms=58.0217 event_flush_median_ms=17.9851 event_flush_max_ms=24.1497 terminal_ticks=2456400 guard=847.729

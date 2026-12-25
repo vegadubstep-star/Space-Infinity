@@ -1,0 +1,15 @@
+# Frozen terminal event-only continuation (25 December 2026; source-only)
+
+This is an independent C++ experiment using the G non-FOH aggregate bank, not an integrated plugin or a change to the 4x production engine. The prior immediate age flush advances 32 complete terminal source ticks to transport the final real input timestamps. This variant advances only 25 event-deposition frames, with frozen last shape, rate and detune and existing phase recurrence, and drains already accumulated raw/correction/gain/width records. No future raw stereo terms or new gain/width records are required for these past timestamps. For the last real input n=L-1 and earliest correction index n'-25, the last relevant future event frame is L+24. The fixed 128-sample ring has enough span for those corrections and the pending delayed records (32+25+56=113). Chronological event order is preserved. A frozen phase step is strictly positive and below 0.5, so backward split crossings are impossible, and the split+1 crossing requires a wrap. These proofs do not apply to arbitrary moving future controls.
+
+Reproduce locally (GCC x86 AVX2):
+```sh
+g++ -std=c++17 -O3 -mavx2 -ffp-contract=off AggregateBank.cpp verify.cpp -o /tmp/terminal-events-0928
+/tmp/terminal-events-0928
+```
+
+The run produced 63,936 exact age-tagged output tuples (52,926 active) compared bitwise in both mono and side against the original 32-tick flush and a separate per-age offline reference, including simultaneous retirement, gaps, rapid replacement and held periods. 33,650 terminal event frames, 19,898 pending records, zero measured error, total transport size 277,728 bytes incl bank 207,808 bytes. The per-frame timing lines in result.log include both arms and verification; **not** isolated timings.
+
+Paired synthetic 128-frame blocks, 48 sources, 16 blocks per arm with alternating order and first two excluded, upper middle of 14 retained wall measurements. Exact raw values in result.log and summary.csv. The median old→event-only flush: no retirements 1.6194→1.6128 ms; all sources retire simultaneously every128 frames 1.7493→1.6958 ms; every8 frames 4.9284→4.0582 ms; every frame 31.7257→17.9851 ms. These are local wall durations for synthetic source-only loops, including input generation/transport, not actual processor callbacks or CPU time. The 128-frame 48 kHz deadline is 2.6667 ms: burst-heavy cadences remain far above it even before note/filter/mixer/FX; max of even every128 event-only trial was 2.6457 ms. Reject as a general real-time solution. No claim of playback quality, no quality reduction applied, no native CI or new production changes.
+
+An explicit terminal policy still does not establish real unknown future modulation, source latency compensation (host reporting/FX and timestamp-aligned nonlinear filtering, note state and stealing), or full release correctness. Any later sparse direct event enumeration requires preserving the actual recurrent double phase rounding, same event ordering and weights, and proving bounded work under hostile lifetime changes. Do not blindly substitute analytic event phase jumps or discard tails.
