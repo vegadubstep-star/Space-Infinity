@@ -35,6 +35,7 @@ jobs:
       CLEAN_WARP_TAIL_AGE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]')) }}
       CLEAN_WARP_AGE_PACKET: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-age-packet]') && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') }}
       CLEAN_WARP_LFO_COHORT: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-age-packet]') && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') && contains(github.event.head_commit.message, '[qa-warp-lfo-cohort]') }}
+      CLEAN_WARP_PACKET_CAPTURE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-age-packet]') && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') && contains(github.event.head_commit.message, '[qa-warp-lfo-cohort]') && contains(github.event.head_commit.message, '[qa-warp-source-packet-capture]') }}
       CLEAN_WARP_V_STAGE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-v-stage]') && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') }}
       CLEAN_WARP_PENDING_DRAIN: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') }}
       CLEAN_WARP_PACKED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-clean-warp-packed]') }}
@@ -92,6 +93,9 @@ jobs:
       - name: Inject X MIDI-segment LFO cohort research
         if: env.CLEAN_WARP_LFO_COHORT == 'true'
         run: python scripts/inject_warp_lfo_cohort_0928.py
+      - name: Inject bounded source packet capture
+        if: env.CLEAN_WARP_PACKET_CAPTURE == 'true'
+        run: python scripts/inject_warp_packet_capture_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -185,8 +189,11 @@ jobs:
         if: env.CLEAN_WARP_AGE_PACKET == 'true' && env.CLEAN_WARP_LFO_COHORT != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_age_packet_0928.py
       - name: Actual W X X W segment LFO-cohort research
-        if: env.CLEAN_WARP_LFO_COHORT == 'true' && steps.compile.outcome == 'success'
+        if: env.CLEAN_WARP_LFO_COHORT == 'true' && env.CLEAN_WARP_PACKET_CAPTURE != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_lfo_cohort_0928.py
+      - name: Capture actual X source packets and check prior route counts
+        if: env.CLEAN_WARP_PACKET_CAPTURE == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_warp_packet_capture_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
         run: python scripts/run_stage_profile_0928.py
