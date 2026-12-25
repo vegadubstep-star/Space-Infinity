@@ -201,3 +201,47 @@ patch("Tests/RealtimeStress0928.h",[
             ?std::vector<int>{46,44,51,52,53,54,55,56,57,58}:std::vector<int>{46,44,55,56,57,58};
         for(int scenario:cases)''')])
 print("U noise-age contribution, generation snapshot and fixture anchors verified.")
+patch("Source/PluginProcessor.h",[
+ ('    bool qaDrain=false,qaDrainCount=false,qaNoiseAge=false;', '    bool qaDrain=false,qaDrainCount=false,qaNoiseAge=false,qaPitchDependency=false;\n    std::array<uint64_t,5> qaPitchCounts{};'),
+ ('    bool qaNoiseAgeForTesting() const noexcept {return qaNoiseAge;}', '''    bool qaNoiseAgeForTesting() const noexcept {return qaNoiseAge;}
+    bool qaPitchDependencyForTesting() const noexcept {return qaPitchDependency;}
+    auto qaPitchCountsForTesting() const noexcept {return qaPitchCounts;}''')])
+patch("Source/PluginProcessor.cpp",[
+ ('    if(qaNoiseAge&&!qaDrain)std::abort();', '''    if(qaNoiseAge&&!qaDrain)std::abort();
+    qaPitchDependency=std::getenv("INFINITY_QA_PITCH_DEPENDENCY")!=nullptr;qaPitchCounts={};
+    if(qaPitchDependency&&!(qaNoiseAge&&qaFineDependencies&&qaDriveDependency&&qaAmpDependencies&&qaDemandAmp&&qaAggregate.direct))std::abort();'''),
+ ('    bool localAttackDependency=false,localCutoffDependency=false,localDriveDependency=false;', '''    bool localAttackDependency=false,localCutoffDependency=false,localDriveDependency=false;
+    bool pitchRoute=false,unknownGateRoute=false;'''),
+ ('        const auto dst=timeRoutes[src][k].target;', '''        const auto dst=timeRoutes[src][k].target;
+        if(dst==25)pitchRoute=true;
+        if(dst==24)unknownGateRoute=true;'''),
+ ('        else if(fineDependencies&&qaDriveDependency&&dst==5)localDriveDependency=true;', '''        else if(fineDependencies&&qaDriveDependency&&dst==5)localDriveDependency=true;
+        // Pitch is consumed only by source-local sampleMotion/pitchExponent.
+        // No change to phase, pitch cache, detune, stack or source state.
+        else if(fineDependencies&&qaPitchDependency&&source==0&&dst==25){}'''),
+ ('            const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;', '''            if(qaDrainCount&&qaNoiseAge&&pitchRoute&&movingModulation[25]!=sharedMovingModulation[25]){
+                ++qaPitchCounts[0];
+                if(shareControls)++qaPitchCounts[1];
+                if(usePreparedKinetics)++qaPitchCounts[2];
+                if(unknownGateRoute)++qaPitchCounts[3];
+                if(qaPitchDependency&&localMotionOnly)++qaPitchCounts[4];
+            }
+            const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;''')])
+patch("Tests/RealtimeStress0928.h",[
+ ('                        if(scenario==54){set("modRoute6_1",25);set("modDepth6_1",.02f);}', '''                        if(scenario==54){set("modRoute6_1",25);set("modDepth6_1",.02f);
+                            // Separate negative control retains pitch+drive,
+                            // adds a still-unsupported dynamic gate route.
+                            if(std::getenv("INFINITY_QA_PITCH_NEGATIVE")){
+                                set("modRoute4_2",24);set("modDepth4_2",.14f);
+                            }
+                        }'''),
+ ('        std::printf("QA_NOISE_AGE_MODE,%d,%d\\n",scenario,int(p->qaNoiseAgeForTesting()));', '''        std::printf("QA_NOISE_AGE_MODE,%d,%d\\n",scenario,int(p->qaNoiseAgeForTesting()));
+        std::printf("QA_PITCH_MODE,%d,%d,%d\\n",scenario,int(p->qaPitchDependencyForTesting()),int(std::getenv("INFINITY_QA_PITCH_NEGATIVE")!=nullptr));
+        if(std::getenv("INFINITY_QA_COUNT_AGGREGATE")){
+            std::printf("QA_PITCH_COUNTS,%d",scenario);
+            for(auto n:p->qaPitchCountsForTesting())std::printf(",%llu",static_cast<unsigned long long>(n));
+            std::printf("\\n");
+        }'''),
+ ('        const std::vector<int> cases=std::getenv("INFINITY_QA_NOISE_AGE_SUITE")', '''        const std::vector<int> cases=std::getenv("INFINITY_QA_PITCH_NEGATIVE")
+            ?std::vector<int>{54}:std::getenv("INFINITY_QA_NOISE_AGE_SUITE")''')])
+print("V exact opt-in pitch dependency anchors verified; source expressions unchanged.")

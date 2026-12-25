@@ -1,0 +1,70 @@
+processor SHA256 1d4b08c26d1c257a7444a9c0c9c5cebcba6f64c3b0d4680223cef5b44f6d2505
+SharedVoiceControls.h 6ec629e776bbbd7e2eb9c4396981af58ce5f7899ea9b149b157b98d0f23483dc
+PreparedNoteKinetics.h 30f9a4b22632f5e8bd72a92b693befbdd2ee95341615dbdd9272cf884b76467e
+SharedVoiceControls fixed indices: [2, 4, 8, 9, 10, 12, 13, 15, 16]
+movingModulation references: 25 lines
+2044: const auto& movingModulation=localModulation?voiceModulation:sharedMovingModulation;
+2048: localControls=infinity::SharedVoiceControls::prepare(controlInputs,movingModulation,transitionReverse);
+2061: const float voiceAttack=calculateAttack?juce::jlimit(0.0f,ampScale,movingModulation[4]==0?attack:attack*std::exp2(movingModulation[4]*3)):noteControls.attack;
+2073: const float modulatedRelease=calculateRelease?(movingModulation[9]==0?release:release*std::exp2(movingModulation[9]*2)):0.f;
+2075: const float voiceAttackStep=calculateAttack?(movingModulation[4]==0.0f?attackStep:float(1.0/std::max(1.0,double(voiceAttack)*sr))):noteControls.attackStep;
+2076: const float voiceSustain=(!shareNoteControls||localSustainDependency)?juce::jlimit(0.0f,1.0f,sustain+.5f*movingModulation[16]):noteControls.sustain;
+2077: const float voiceDecayStep=calculateDecay?(movingModulation[15]==0?decayStep:decayStep/std::exp2(movingModulation[15]*2)):noteControls.decayStep;
+2111: float cutoffOctaves=(soundLife==0?0.f:soundLife*.07f*float(std::sin(v.lifePhase+v.calibration.cutoff*3)+v.calibration.cutoff))+movingModulation[1]*2+filterEnv*filterAmount+(v.velocity-(modernExpression?1.f:.5f))*filterVelocity+(upgraded?v.calibration.cutoff*character*.09f:0)+v.calibration.cutoff*detail[2]*filterSpreadScale;
+2131: float voiceRes=(!shareNoteControls||localResDependency)?juce::jlimit(0.0f,.95f,live[9]+.4f*movingModulation[10]):noteControls.resonance;
+2133: const float voiceDetune=(!shareNoteControls||localMotionOnly)?juce::jlimit(0.0f,.04f,smoothedDetune+.02f*movingModulation[2]):noteControls.detune;
+2134: const float baseMix=(!shareNoteControls||localMixDependency)?juce::jlimit(0.0f,1.0f,live[2]+.4f*movingModulation[8]):noteControls.baseMix;
+2143: const float voiceWidth1=(!shareNoteControls||localWidthDependency[0])?juce::jlimit(0.0f,1.0f,width1+.5f*movingModulation[12]):noteControls.widthA;
+2144: const float voiceWidth2=(!shareNoteControls||localWidthDependency[1])?juce::jlimit(0.0f,1.0f,width2+.5f*movingModulation[13]):noteControls.widthB;
+2173: const float voiceReleaseFactor=movingModulation[9]==0.0f?(voiceHasSub?releaseFactorSub:releaseFactor):
+2177: const float voiceLegacyAttack=movingModulation[4]==0.0f?legacyAttackStep:
+2195: ?pitchOffset+4*(modulation[25]+movingModulation[25]):0.;
+2286: const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
+2293: const float scanA=sharedScan?commonScanA:juce::jlimit(0.f,1.f,juce::jlimit(0.f,1.f,scanWithRoutes(0,scanned[0],voiceLfoValues,v.env)+modulation[23])+movingModulation[23]),scanB=sharedScan?commonScanB:independentWTPos?scanWithRoutes(1,scanned[1],voiceLfoValues,v.env):scanA;
+3014: stack(v.phaseA,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,v.source==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,baseWarp1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
+3033: unisonRates2,unison2,secondWave,voiceWidth2,voiceGain2,blendB,spreadB,0.31,warp2,juce::jlimit(0.0f,1.0f,baseWarp2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB),sourceA,scanB,1);
+3055: const float voiceNoise=sharedNoise?commonNoise:juce::jlimit(0.0f,1.0f,levelForVoice(0,live[3])+.5f*movingModulation[11]);
+3057: voiceNoise>0.f&&movingModulation[11]!=sharedMovingModulation[11])++qaFineLocalCounts[4];
+3138: const auto& coefficients=v.ladder[0].prepare(coefficient,juce::jlimit(0.0f,.95f,circuitResonance+.4f*movingModulation[10]),circuitDrive,refined?.4f:.25f);
+3183: float level=currentLevel,processedDrive=movingModulation[5];
+3190: if(movingModulation[5]!=0.0f&&diagnosticCountLegacyDependencies){
+FX block route uses: 12 lines
+1276: auto fxModulation=modulation;
+1277: for(size_t lfo=0;lfo<3;++lfo)if(lfoEnabled[lfo]){float memory=designerMemory[lfo];const float value=designerAge[lfo]>0?memory:timing[lfo].output(curves[lfo],designerPhase[lfo],0,sr,memory);routeDynamic(fxModulation,lfo,value);}
+1280: routeDynamic(fxModulation,3,currentEnvelope);
+1283: lfoSteps[lfo]*=std::exp2(fxModulation[size_t(speedTargets[lfo])]*2.0f);
+1515: analogueAmount.setTargetValue(digital?0:juce::jlimit(0.0f,1.0f,param("analogueCharacter")+0.5f*fxModulation[20]));
+3327: rhythmSettings.depth=juce::jlimit(0.0f,1.0f,param("gateDepth")+fxModulation[24]);rhythmSettings.swing=param("gateSwing");rhythmSettings.pumpDepth=param("pumpDepth");rhythmSettings.attack=param("gateAttack");rhythmSettings.release=param("gateRelease");
+3388: chorus.setMix(juce::jlimit(0.0f,1.0f,param("chorus")+0.4f*fxModulation[7]));
+3389: if(param("chorusEnabled")>0.5f){if(param("chorusEngine")>.5f){dimensionChorus.configure(int(param("dimensionMode")),param("dimensionWidth"),param("dimensionTone"),juce::jlimit(0.0f,1.0f,param("chorus")+.4f*fxModulation[7]));for(int i=0;i<b.getNumSamples();++i){const auto value=dimensionChorus.process(left[i],right[i]);left[i]=value[0];right[i]=value[1];}}else chorus.process(context);}
+3438: delayWet.setTargetValue(param("delayEnabled")>0.5f?juce::jlimit(0.0f,0.8f,param("delay")+0.4f*fxModulation[6]):0.0f);
+3455: studioDelay.configure(e,studioFlow);echoWet.setTargetValue(param("delayEnabled")>.5f?juce::jlimit(0.0f,1.0f,param("echoMix")+.4f*fxModulation[6]):0);
+3468: params.wetLevel=param("reverbEnabled")>0.5f?juce::jlimit(0.0f,0.8f,param("reverb")+0.4f*fxModulation[3])*.65f:0.0f;
+3573: const float outputGain=juce::jlimit(0.0f,1.2f,param("gain")+0.5f*fxModulation[14])*juce::Decibels::decibelsToGain(param("presetTrim")+param("presetReferenceGain"));
+note dependency gate and pitch cache: 25 lines
+1707: bool localMotionOnly=(nativeEdgeQuality||legacyDependencies)&&diagnosticNoteDependencies&&localModulation;
+1713: if(localMotionOnly)for(size_t src=0;src<4;++src)for(size_t k=0;k<timeRouteCount[src];++k){
+1727: else if(dst!=2&&dst!=23&&!(legacyDependencies&&(dst==26||dst==27)))localMotionOnly=false;
+1729: localAttackDependency=localMotionOnly&&localAttackDependency;
+1730: localDriveDependency=localMotionOnly&&localDriveDependency;
+1731: localCutoffDependency=localMotionOnly&&localCutoffDependency;
+1732: localMixDependency=localMotionOnly&&localMixDependency;
+1733: localResDependency=localMotionOnly&&localResDependency;
+1734: localNoiseDependency=localMotionOnly&&localNoiseDependency;
+1735: localSustainDependency=localMotionOnly&&localSustainDependency;
+1736: localDecayDependency=localMotionOnly&&localDecayDependency;
+1737: localReleaseDependency=localMotionOnly&&localReleaseDependency;
+1738: for(auto& width:localWidthDependency)width=localMotionOnly&&width;
+1740: const bool staticNoteControls=fixedScalarFrame&&(localMotionOnly||(!localModulation&&
+1747: const bool motionIndependentKinetics=localMotionOnly&&!analogueAmount.isSmoothing()&&
+1915: const bool shareControls=voiceWork.count>=4&&(!localModulation||localMotionOnly);
+1916: if(legacyDependencies&&diagnosticCountLegacyDependencies&&shareControls&&localMotionOnly){
+2046: !(legacyDependencies&&shareControls&&localMotionOnly);
+2078: if(legacyDependencies&&diagnosticCountLegacyDependencies&&usePreparedKinetics&&localMotionOnly)
+2112: if(filterKeyTrack>0)cutoffOctaves+=infinity::filterKeyOctaves(v.pitch,filterKeyTrack);
+2133: const float voiceDetune=(!shareNoteControls||localMotionOnly)?juce::jlimit(0.0f,.04f,smoothedDetune+.02f*movingModulation[2]):noteControls.detune;
+2194: const double sampleMotion=samplePitchMod
+2196: const double sampleGlide=exp2OrUnity((v.pitch-v.note+sampleMotion)/12.+sampleCents/1200.);
+2286: const double pitchExponent=(v.pitch+pitchOffset+4*(modulation[25]+movingModulation[25])-69.0)/12.0;
+2287: if(pitchExponent!=v.cachedPitchExponent){v.cachedPitchExponent=pitchExponent;v.cachedPitchRatio=std::pow(2.0,pitchExponent);}
+Static audit PASS; no actual parity or callback claim.
