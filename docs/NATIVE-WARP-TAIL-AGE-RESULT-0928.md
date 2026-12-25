@@ -1,0 +1,12 @@
+# Verified Windows old tail age and pending source research
+
+Run 51766464807/job160033480354, exact 482688645241e6ef9ab8feb34da7938c9269f635. Successful native compile and research; ordinary regression/factory skipped. Artifact17842685293 223088892 bytes SHA256 05a680f674d34f88ad1960a02c0789281ea836d8f9c9376ffbe039207377f063, ZIP CRC301 members verified. Windows Server2022 Intel64 Family6 Model173 Stepping1. 100 PCM hashes independently decoded/verified, 40 exact repeated pairs, prior N and B exact all20 rates/cases. 225000 actual timed callbacks/200 groups independently recomputed, 90000 separate counted callbacks. Full16x2, actual24 peak and at least16 releases, no new/delete. 80 pooled and coverage rows,40 separate gain/onset/tail/pending rows each, 300 matched cohorts,100 comparisons,700 windows,8290 event windows,40 independent event residual rows.
+
+|Host|N/P equal-case mean ms|N/P misses /45000|N/P full no-MIDI misses|N/P max ms|
+|---|---|---|---|---|
+|48k128|1.600746 / 1.614056|263 / 34|253 / 31|3.674 / 3.4035|
+|96k256|3.028112 / 3.055399|38143 / 38065|35610 / 35541|6.0964 / 6.1422|
+
+Different runner, no attribution to previous slower AMD. P slightly slower mean on both rates, fewer 48k misses not stable CPU gate proof; 96k fails overwhelmingly (deadline2.666667ms). P rejects as sound candidate: fixed +32 whole relative error worsens 19/20, 48k53 only improvement -28.59->-28.95dB; 48k46 -26.82->-26.30; moving44 -28.73->-28.12; 96k46 -27.15->-24.79,44 -29.55->-27.06,58 -40.89->-37.23. Initial onset unchanged. Normal retirement effects mixed (48k56 -85.94->-95.43 dB rel in3–3.1s). MIDI window -2/+5ms N 99.2444–99.9972% residual energy; P99.3382–99.9983%; outside N -80.397 to -50.690, P -81.873 to -50.651 dB. No whole-waveform or listening equivalence.
+
+Actual pending known source audit at steals: each oscillator 11776 (368*32) frames in46/44/51–55; 5632 (176*32) in56–58 plus768 normal-retirement frames (24*32). Counts and weighted prefilter mid/side energy exact N/P. Example 48k held46 energies1310.418/1343.801, moving44 1365.291/1504.933; 96k lifecycle57 609.118/783.110 steal,85.919/70.652 retire. Not complete convolution or audible output power. P actual delayed old packets fully emitted; e.g. 96k46 52992 old packets,56 25344 old +6912 retirement,32256 emitted incl768 stranded slots. The known pending-source loss is now directly measured. P did not restore these packets; do not use it. Production remains4x; release gates unmet.
