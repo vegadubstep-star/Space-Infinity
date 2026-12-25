@@ -1,8 +1,8 @@
 """Actual CI-only old pending source and downstream generation drain."""
 import csv, hashlib, json, math, os, pathlib, platform, re, subprocess, wave
 import numpy as np
-cases=(46,44,55,56,57,58); modes=("N","Q","Q","N")
-out=pathlib.Path("release/native-edge-quality/warp-pending-drain").resolve();out.mkdir(parents=True,exist_ok=True)
+cases=(46,44,51,52,53,54,55,56,57,58); modes=("N","U","U","N")
+out=pathlib.Path("release/native-edge-quality/warp-noise-age").resolve();out.mkdir(parents=True,exist_ok=True)
 exe=[p.resolve() for p in pathlib.Path("native-vst3/build/SpaceInfinitySmoke_artefacts").rglob("*") if p.is_file() and p.name in {"Space Infinity Smoke","SpaceInfinitySmoke","Space Infinity Smoke.exe","SpaceInfinitySmoke.exe"}]
 assert len(exe)==1,exe
 print("QA machine",platform.platform(),platform.processor(),flush=True)
@@ -15,16 +15,16 @@ def run(host,mode,label,count=False):
     folder=out/f"{host}-{label}";folder.mkdir()
     env={k:v for k,v in os.environ.items() if not k.startswith("INFINITY_")}
     env.update(INFINITY_EDGE_EXPERIMENT="1",INFINITY_EDGE_HQ="1",INFINITY_COMPACT_MIP="1",
-        INFINITY_QA_WARP_CONTINUITY_SUITE="1",INFINITY_CLEAN_WARP_SUITE="1",INFINITY_QA_LIFECYCLE_REFERENCE="1")
+        INFINITY_QA_WARP_CONTINUITY_SUITE="1",INFINITY_CLEAN_WARP_SUITE="1",INFINITY_QA_LIFECYCLE_REFERENCE="1",INFINITY_QA_NOISE_AGE_SUITE="1")
     if mode!="R":env["INFINITY_QA_WARP_CONTROL_SLEW"]="1"
-    if mode in "BNQ":env.update(INFINITY_CLEAN_WARP_PROBE="1",INFINITY_CLEAN_WARP_OPT="1",
+    if mode in "BNU":env.update(INFINITY_CLEAN_WARP_PROBE="1",INFINITY_CLEAN_WARP_OPT="1",
         INFINITY_LEGACY_DEPENDENCIES="1",INFINITY_QA_FINE_DEPENDENCIES="1")
-    if mode in "NQ":env.update(INFINITY_QA_WARP_AGGREGATE="1",INFINITY_QA_AMP_DEPENDENCIES="1")
-    if mode in "NQ":env.update(INFINITY_QA_WARP_AGGREGATE_CANDIDATE="1",INFINITY_QA_AGGREGATE_DIRECT="1",
+    if mode in "NU":env.update(INFINITY_QA_WARP_AGGREGATE="1",INFINITY_QA_AMP_DEPENDENCIES="1")
+    if mode in "NU":env.update(INFINITY_QA_WARP_AGGREGATE_CANDIDATE="1",INFINITY_QA_AGGREGATE_DIRECT="1",
         INFINITY_QA_DEMAND_AMP="1",INFINITY_QA_DRIVE_DEPENDENCY="1")
-    if mode in "NQ":env["INFINITY_QA_AGE_GAIN"]="1"
-    if mode in "NQ":env["INFINITY_QA_AGE_FILTER"]="1"
-    if mode=="Q":env["INFINITY_QA_PENDING_DRAIN"]="1"
+    if mode in "NU":env["INFINITY_QA_AGE_GAIN"]="1"
+    if mode in "NU":env["INFINITY_QA_AGE_FILTER"]="1"
+    if mode=="U":env.update(INFINITY_QA_PENDING_DRAIN="1",INFINITY_QA_NOISE_AGE="1")
     if host==96000:env["INFINITY_CLEAN_WARP_HOST96"]="1"
     if count:env.update(INFINITY_QA_COUNT_AGGREGATE="1",INFINITY_COUNT_CLEAN_WARP_PROBE="1",
         INFINITY_QA_COUNT_WARP_CONTROL="1",INFINITY_COUNT_LEGACY_DEPENDENCIES="1",INFINITY_RATE_NO_AUDIO="1")
@@ -33,22 +33,24 @@ def run(host,mode,label,count=False):
     log=(folder/"native-run.log").read_text(errors="replace")
     if proc.returncode:print(log[-12000:]);proc.check_returncode()
     selected=re.findall(r"QA_AGGREGATE_MODE,(\d+),(\d+),(\d+)",log)
-    if mode in "NQ":
+    if mode in "NU":
         assert len(selected)==len(cases) and {int(sc) for sc,_,_ in selected}==set(cases)
         assert all(int(x)==1 and int(d)==32 for _,x,d in selected)
     else:assert not selected
     direct=re.findall(r"QA_AGG_DIRECT_DEMAND,(\d+),(\d+),(\d+)",log)
-    assert len(direct)==len(cases) and all(int(a)==int(b)==(mode in "NQ") for _,a,b in direct)
+    assert len(direct)==len(cases) and all(int(a)==int(b)==(mode in "NU") for _,a,b in direct)
     drive=re.findall(r"QA_DRIVE_DEPENDENCY,(\d+),(\d+)",log)
-    assert len(drive)==len(cases) and all(int(v)==(mode in "NQ") for _,v in drive)
+    assert len(drive)==len(cases) and all(int(v)==(mode in "NU") for _,v in drive)
     age=re.findall(r"QA_AGE_GAIN_MODE,(\d+),(\d+)",log)
-    assert len(age)==len(cases) and all(int(v)=={"B":0,"N":1,"Q":1}[mode] for _,v in age)
+    assert len(age)==len(cases) and all(int(v)=={"B":0,"N":1,"U":1}[mode] for _,v in age)
     age2=re.findall(r"QA_AGE_ONSET_FILTER_MODE,(\d+),(\d+)",log)
-    assert len(age2)==len(cases) and all(int(v)=={"B":0,"N":2,"Q":2}[mode] for _,v in age2)
+    assert len(age2)==len(cases) and all(int(v)=={"B":0,"N":2,"U":2}[mode] for _,v in age2)
     tail=re.findall(r"QA_TAIL_AGE,(\d+),(\d+)",log)
     assert len(tail)==len(cases) and all(int(v)==0 for _,v in tail)
     drain=re.findall(r"QA_DRAIN_MODE,(\d+),(\d+)",log)
-    assert len(drain)==len(cases) and all(int(v)==(mode=="Q") for _,v in drain)
+    assert len(drain)==len(cases) and all(int(v)==(mode=="U") for _,v in drain)
+    noise=re.findall(r"QA_NOISE_AGE_MODE,(\d+),(\d+)",log)
+    assert len(noise)==len(cases) and all(int(v)==(mode=="U") for _,v in noise)
     lat={int(sc):int(v) for sc,r,v in re.findall(r"QA_WARP_LATENCY,(\d+),(\d+),(\d+)",log) if int(r)==host}
     assert set(lat)==set(cases) and set(lat.values())=={(115 if host==48000 else 163) if mode in "RS" else (109 if host==48000 else 157)}
     print(host,label,len(cases),"actual cases completed",flush=True)
@@ -107,7 +109,9 @@ reference={(int(r["rate"]),int(r["scenario"]),r["mode"]):r["pcm_sha256"] for r i
 assert len(reference)==40
 prior=read(pathlib.Path("docs/warp-tail-age-51766464807/coverage.csv"))
 assert len(prior)==80
-onsetCoverage=[];tailCoverage=[];pendingCoverage=[];drainCoverage=[]
+priorQ={(int(r["rate"]),int(r["scenario"])):r["pcm_sha256"] for r in read(pathlib.Path("docs/warp-pending-drain-51780506591/metrics.csv")) if r["label"]=="pass1-Q"}
+assert len(priorQ)==12
+onsetCoverage=[];tailCoverage=[];pendingCoverage=[];drainCoverage=[];noiseCoverage=[]
 for host in (48000,96000):
     local={};hashes={};latencies={};audio={};deadline=1000/375;block=host//375
     labels=[(f"pass{p}-{m}",m) for p,m in enumerate(modes)]+[("reference-B","B")]
@@ -118,7 +122,7 @@ for host in (48000,96000):
             assert (len(full(trace))==2111 if sc<56 else 100<len(full(trace))<2111)
             assert timing(trace,deadline)["misses"]==int(r["misses"])
             local[label,sc]=trace;latencies[mode,sc]=lat[sc]
-            callbacks.append(dict(label=label,mode=mode,reported_plugin_latency=lat[sc],extra_source_latency=32 if mode in "NQ" else 0,**r))
+            callbacks.append(dict(label=label,mode=mode,reported_plugin_latency=lat[sc],extra_source_latency=32 if mode in "NU" else 0,**r))
             for name,g in (("all",trace),("full_no_midi",full(trace))):
                 groups.append(dict(rate=host,scenario=sc,label=label,mode=mode,group=name,**timing(g,deadline)))
             x,h=read_wav(folder/f"render-0-8-{sc}.wav",host);hashes[label,sc]=h
@@ -126,9 +130,9 @@ for host in (48000,96000):
             audio.setdefault((mode,sc),x)
     for sc in cases:
         assert hashes["reference-B",sc]==reference[host,sc,"B"]
-        for mode,indices in (("N",(0,3)),("Q",(1,2))):
+        for mode,indices in (("N",(0,3)),("U",(1,2))):
             ls=[f"pass{i}-{mode}" for i in indices]
-            expected=reference.get((host,sc,mode))
+            expected=priorQ.get((host,sc)) if mode=="U" else reference.get((host,sc,mode))
             exact=hashes[ls[0],sc]==hashes[ls[1],sc]
             if expected:exact=exact and hashes[ls[0],sc]==expected
             parity.append(dict(rate=host,scenario=sc,mode=mode,exact=exact,first=hashes[ls[0],sc],second=hashes[ls[1],sc],expected=expected or ""))
@@ -152,8 +156,8 @@ for host in (48000,96000):
         events=[(int(r["index"])*block,int(r["midi_events"])) for r in trace if int(r["midi_events"])]
         assert events[0]==(0,8)
         if sc>=56:assert events[-1]==(host*3,8)
-        for a,b,extra in (("N","B",32),("Q","B",32),("Q","N",32),("N","B",0),("Q","B",0)):
-            oa=latencies[a,sc]+extra;ob=latencies[b,sc]+(extra if b in "NQ" else 0)
+        for a,b,extra in (("N","B",32),("U","B",32),("U","N",32),("N","B",0),("U","B",0)):
+            oa=latencies[a,sc]+extra;ob=latencies[b,sc]+(extra if b in "NU" else 0)
             n=host*6-max(oa,ob);x=aligned(audio[a,sc],oa,n);y=aligned(audio[b,sc],ob,n)
             base=dict(rate=host,scenario=sc,candidate=a,reference=b,candidate_offset=oa,reference_offset=ob)
             comparisons.append(dict(**base,**diff(x,y)))
@@ -168,7 +172,7 @@ for host in (48000,96000):
                     if hi-lo>=2:eventsOut.append(dict(**base,event_frame=center,kind=kind,midi_events=ne,**diff(x[lo:hi],y[lo:hi])))
     for name,rows in (("callbacks.csv",callbacks),("trace-groups.csv",groups),("pooled.csv",pooled),("metrics.csv",metrics),
         ("parity.csv",parity),("comparisons.csv",comparisons),("windows.csv",windows),("event-windows.csv",eventsOut),("matched-cohorts.csv",cohorts)):save(name,rows)
-    for mode in "NQ":
+    for mode in "NU":
         folder,log,lat=run(host,mode,"count-"+mode,count=True);qualify_callbacks(folder,host)
         routes=re.findall(r"QA_AGGREGATE_COUNTS,([\d,]+)",log);assert len(routes)==2*len(cases)
         ac=re.findall(r"QA_AGE_GAIN_COUNTS,([\d,]+)",log);assert len(ac)==len(cases)
@@ -192,16 +196,27 @@ for host in (48000,96000):
             q=line.split(",");sc=int(q[0]);counts=list(map(int,q[1:5]));energies=list(map(float,q[5:]))
             assert len(energies)==4 and all(math.isfinite(x) and x>=0 for x in energies)
             assert counts[0]>0 and counts[1]>0
-            if mode=="Q":assert counts[0]==counts[1]==drain[sc][1]
-            if mode=="Q":
+            if mode=="U":assert counts[0]==counts[1]==drain[sc][1]
+            if mode=="U":
                 r,=[r for r in pendingCoverage if r["rate"]==host and r["scenario"]==sc and r["mode"]=="N"]
                 assert tuple(r[f"count{i}"] for i in range(4))==tuple(counts)
                 assert tuple(r[f"energy{i}"] for i in range(4))==tuple(energies)
             pendingCoverage.append(dict(rate=host,mode=mode,scenario=sc,**{f"count{i}":v for i,v in enumerate(counts)},**{f"energy{i}":v for i,v in enumerate(energies)}))
+        nc=re.findall(r"QA_NOISE_AGE_COUNTS,([\d,]+)",log);assert len(nc)==len(cases)
+        noise={}
+        for line in nc:
+            sc,v,generated,emitted,old,draining=map(int,line.split(","))
+            if mode=="N":assert v==generated==emitted==old==draining==0
+            else:
+                assert v>0 and draining==drain[sc][1] and old<=draining and emitted<=v and generated<=v
+                if sc in (51,52,53,54):assert generated>0 and emitted>0 and old>0,(host,sc,line)
+                else:assert generated==emitted==old==0,(host,sc,line)
+            noise[sc]=v
+            noiseCoverage.append(dict(rate=host,mode=mode,scenario=sc,visits=v,generated=generated,emitted=emitted,old=old,draining=draining))
         age={};onset={}
         for line in ac:
             sc,v,st,su,va,dr=map(int,line.split(","))
-            assert v==su+va and dr<=va
+            assert v==su+va and dr<=va and (mode=="N" or v==noise[sc])
             age[sc]=(v,st,su,va,dr)
             ageCoverage.append(dict(rate=host,mode=mode,scenario=sc,visits=v,starts=st,startup=su,valid=va,delayed_nonzero_drive=dr))
         for line in oc:
@@ -220,11 +235,11 @@ for host in (48000,96000):
             assert tuple(int(r[k]) for k in keys)==values,(mode,host,sc,o,r,values)
             assert n>0 and starts>0 and age[sc][:3]==(n,starts,startup),(mode,host,sc,o,age[sc],values)
             coverage.append(dict(rate=host,mode=mode,scenario=sc,oscillator=o,**dict(zip(keys,values))))
-        save("drain-coverage.csv",drainCoverage);save("tail-coverage.csv",tailCoverage);save("pending-coverage.csv",pendingCoverage);save("coverage.csv",coverage);save("age-coverage.csv",ageCoverage);save("onset-filter-coverage.csv",onsetCoverage)
+        save("noise-coverage.csv",noiseCoverage);save("drain-coverage.csv",drainCoverage);save("tail-coverage.csv",tailCoverage);save("pending-coverage.csv",pendingCoverage);save("coverage.csv",coverage);save("age-coverage.csv",ageCoverage);save("onset-filter-coverage.csv",onsetCoverage)
 (out/"report.json").write_text(json.dumps(dict(machine=platform.platform(),processor=platform.processor(),callbacks=callbacks,groups=groups,pooled=pooled,
-    metrics=metrics,parity=parity,comparisons=comparisons,windows=windows,coverage=coverage,age_coverage=ageCoverage,onset_filter_coverage=onsetCoverage,tail_coverage=tailCoverage,pending_coverage=pendingCoverage,drain_coverage=drainCoverage,limitations=[
-    "Q preserves old already-generated source raw+known correction contributions, old gain/filter/onset packets and old downstream state for 32 frames after active steal. No speculative future edge corrections; normal retirement pending still dropped, global controls and some local parameters not fully aligned. Six existing fixtures without local noise modulation, not release coverage.",
+    metrics=metrics,parity=parity,comparisons=comparisons,windows=windows,coverage=coverage,age_coverage=ageCoverage,onset_filter_coverage=onsetCoverage,tail_coverage=tailCoverage,pending_coverage=pendingCoverage,drain_coverage=drainCoverage,noise_coverage=noiseCoverage,limitations=[
+    "U extends Q with note-local noise contribution and centre-weight age, captured before existing prefilter/VCA paths and preserved during steals. No speculative future edge corrections; normal retirement pending still dropped, global controls and some local parameters not fully aligned. Ten existing fixtures including four local-noise cases; not release coverage.",
     "New source/lifetime still advances at real MIDI boundary, downstream slot reset deferred to first valid new source, old processed tail starts from drained last output. Neither audio equivalence nor full sound/CPU fix inferred.",
-    "N/Q/Q/N both host rates; N and B prior exact mandatory, Q repeated exact, exact full route/age and pending source count/energy, actual drain and reset proof. No production, regression/factory/installer/DAW."
+    "N/U/U/N both host rates; N/B prior exact, U repeated exact, six no-noise Q references exact, full route/age and pending count/energy exact, actual drain/reset/noise proof. No production, regression/factory/installer/DAW."
 ]),indent=2))
-print("Actual pending drain research complete; not release qualification.")
+print("Actual noise age research complete; not release qualification.")

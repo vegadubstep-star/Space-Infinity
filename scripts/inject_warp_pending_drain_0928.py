@@ -140,3 +140,64 @@ patch("Tests/RealtimeStress0928.h",[
 patch("Tests/RealtimeStress0928.h",[
  ('for(int scenario:{46,44,51,52,53,54,55,56,57,58})','for(int scenario:{46,44,55,56,57,58})')])
 print("Pending drain, old downstream state and age packet anchors verified.")
+# U extends the previous exact Q generation drain with a timestamped per-note
+# noise contribution. No alteration to old N/Q paths when disabled.
+patch("Source/PluginProcessor.h",[
+ ('        struct Packet {\n            std::array<float,2> mid{},side{};',
+  '''        struct NoisePacket {
+            float mid=0,side=0,bypass=0,bypassSide=0,gain=0;
+            bool active=false;
+        };
+        struct Packet {
+            NoisePacket noise{};
+            std::array<float,2> mid{},side{};'''),
+ ('        std::array<Packet,32> pending{};', '        std::array<Packet,32> pending{};\n        std::array<NoisePacket,32> noise{};'),
+ ('    bool qaDrain=false,qaDrainCount=false;', '    bool qaDrain=false,qaDrainCount=false,qaNoiseAge=false;\n    std::array<uint64_t,5> qaNoiseAgeCounts{};'),
+ ('    auto qaDrainCountsForTesting() const noexcept {return qaDrainCounts;}',
+  '''    auto qaDrainCountsForTesting() const noexcept {return qaDrainCounts;}
+    bool qaNoiseAgeForTesting() const noexcept {return qaNoiseAge;}
+    auto qaNoiseAgeCountsForTesting() const noexcept {return qaNoiseAgeCounts;}''')])
+patch("Source/PluginProcessor.cpp",[
+ ('    qaDrainCount=std::getenv("INFINITY_QA_COUNT_AGGREGATE")!=nullptr;',
+  '''    qaDrainCount=std::getenv("INFINITY_QA_COUNT_AGGREGATE")!=nullptr;
+    qaNoiseAge=std::getenv("INFINITY_QA_NOISE_AGE")!=nullptr;qaNoiseAgeCounts={};
+    if(qaNoiseAge&&!qaDrain)std::abort();'''),
+ ('                packet.gain=ga.ring[ix];packet.filter=fi.ring[ix];packet.frequency=q.frequency[ix];',
+  '                packet.gain=ga.ring[ix];packet.filter=fi.ring[ix];packet.frequency=q.frequency[ix];\n                if(qaNoiseAge)packet.noise=q.noise[ix];'),
+ ('        q.frequencyCursor=0;', '        q.frequencyCursor=0;if(qaNoiseAge)q.noise={};'),
+ ('            if(draining&&voiceNoise!=0)', '            if(draining&&!qaNoiseAge&&voiceNoise!=0)'),
+ ('            if(voiceNoise>0.0f){', '            QADrainSlot::NoisePacket noisePacket{};\n            if(voiceNoise>0.0f){'),
+ ('float mid=(noise-airMix*v.airNoiseMemory)*voiceNoise*.5f,sidePart=0;sourcePanGains[3].apply(mid,sidePart);raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);',
+  '''float mid=(noise-airMix*v.airNoiseMemory)*voiceNoise*.5f,sidePart=0;sourcePanGains[3].apply(mid,sidePart);
+                if(qaNoiseAge)noisePacket={mid*live[8],sidePart*live[8],mid*(1-live[8]),sidePart*(1-live[8]),voiceNoise,true};
+                else {raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);}'''),
+ ('            if(noiseAttackType)v.noisePosition=',
+  '''            float renderedNoise=voiceNoise;
+            if(qaNoiseAge){
+                const auto ix=(drainSlot.frequencyCursor+31u)&31u;
+                const auto delayed=drainSlot.noise[ix];
+                drainSlot.noise[ix]=noisePacket;
+                const auto selected=draining?drainPacket->noise:delayed;
+                renderedNoise=selected.gain;
+                if(selected.active){raw+=selected.mid;rawSide+=selected.side;bypass+=selected.bypass;bypassSide+=selected.bypassSide;}
+                if(qaDrainCount){++qaNoiseAgeCounts[0];if(noisePacket.active)++qaNoiseAgeCounts[1];if(selected.active)++qaNoiseAgeCounts[2];if(draining&&selected.active)++qaNoiseAgeCounts[3];if(draining)++qaNoiseAgeCounts[4];}
+            }
+            if(noiseAttackType)v.noisePosition=''')])
+p=root/"Source/PluginProcessor.cpp";s=p.read_text()
+a=s.index('            float renderedNoise=voiceNoise;');b=s.index('            finishVoice(v,voiceL,voiceR);sumVoice',a)
+part=s[a:b];assert part.count('voiceNoise>1.e-8f')==2
+s=s[:a]+part.replace('voiceNoise>1.e-8f','renderedNoise>1.e-8f')+s[b:];p.write_text(s)
+patch("Tests/RealtimeStress0928.h",[
+ ('        std::printf("QA_DRAIN_MODE,%d,%d\\n",scenario,int(p->qaDrainForTesting()));',
+  '''        std::printf("QA_DRAIN_MODE,%d,%d\\n",scenario,int(p->qaDrainForTesting()));
+        std::printf("QA_NOISE_AGE_MODE,%d,%d\\n",scenario,int(p->qaNoiseAgeForTesting()));
+        if(std::getenv("INFINITY_QA_COUNT_AGGREGATE")){
+            std::printf("QA_NOISE_AGE_COUNTS,%d",scenario);
+            for(auto v:p->qaNoiseAgeCountsForTesting())std::printf(",%llu",static_cast<unsigned long long>(v));
+            std::printf("\\n");
+        }'''),
+ ('        for(int scenario:{46,44,55,56,57,58})',
+  '''        const std::vector<int> cases=std::getenv("INFINITY_QA_NOISE_AGE_SUITE")
+            ?std::vector<int>{46,44,51,52,53,54,55,56,57,58}:std::vector<int>{46,44,55,56,57,58};
+        for(int scenario:cases)''')])
+print("U noise-age contribution, generation snapshot and fixture anchors verified.")
