@@ -1,0 +1,22 @@
+2026-12-25T02:09:46.1903603Z QA machine Windows-2022Server-10.0.20348-SP0 AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+2026-12-25T02:10:35.6763515Z 48000 pass0-E 8 actual cases completed
+2026-12-25T02:11:24.5587289Z 48000 pass1-G 8 actual cases completed
+2026-12-25T02:12:13.5009169Z 48000 pass2-G 8 actual cases completed
+2026-12-25T02:13:02.8479529Z 48000 pass3-E 8 actual cases completed
+2026-12-25T02:13:54.1068466Z 48000 count-E 8 actual cases completed
+2026-12-25T02:14:44.5728562Z 48000 count-G 8 actual cases completed
+2026-12-25T02:14:44.5744017Z Traceback (most recent call last):
+2026-12-25T02:14:44.5756765Z   File "D:\a\Space-Infinity\Space-Infinity\scripts\run_warp_amp_dependencies_0928.py", line 146, in <module>
+2026-12-25T02:14:44.5757580Z     elif mode=="G" and sc==51:assert min(v[:4])>1000 and sum(v[4:])>1000,v
+2026-12-25T02:14:44.5758030Z                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-25T02:14:44.5758437Z AssertionError: (6769272, 6769272, 6769272, 0, 0, 4490240)
+2026-12-25T02:14:44.6197277Z ##[error]Process completed with exit code 1.
+2026-12-25T02:14:44.6537232Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T02:14:44.6537637Z with:
+2026-12-25T02:14:44.6537932Z   name: infinity-native-edge-quality-windows-2022
+2026-12-25T02:14:44.6538351Z   path: release/native-edge-quality/
+release/audit/
+
+2026-12-25T02:14:44.6538712Z   if-no-files-found: warn
+2026-12-25T02:14:44.6538980Z   retention-days: 7
+2026-12-25T02:14:44.6539231Z   compression-level: 6

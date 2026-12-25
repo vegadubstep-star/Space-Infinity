@@ -58,12 +58,14 @@ s=once(s,'''                v.env=usePreparedKinetics?v.curvedAmp.nextPrepared(v
                             localAttackNeeded,localDecayNeeded,localReleaseNeeded):kinetics.amp[size_t(voiceHasSub)]):''')
 p.write_text(s)
 s=test.read_text()
-# Every existing case untouched. Three additional diagnostic fixtures only.
-s=s.replace('||scenario==49','||scenario==49||scenario==50||scenario==51||scenario==52')
-s=once(s,'// Sustain is deliberately not supported by this proof.\n                        if(scenario==49){set("modRoute6_2",16);set("modDepth6_2",.13f);}', '''// 49 is the original saturated sustain fixture. 50--52 prove real unsaturated values.
+# Every existing case untouched. Four additional diagnostic fixtures only.
+s=s.replace('||scenario==49','||scenario==49||scenario==50||scenario==51||scenario==52||scenario==53')
+s=once(s,'// Sustain is deliberately not supported by this proof.\n                        if(scenario==49){set("modRoute6_2",16);set("modDepth6_2",.13f);}', '''// 49 is the original saturated sustain fixture. 50--53 prove real unsaturated values.
                         if(scenario>=49){set("modRoute6_2",16);set("modDepth6_2",.13f);}
                         if(scenario>=50){
-                            set("ampSustain",.54f);set("ampDecay",.07f);set("ampHold",.003f);
+                            // Pad range scales attack by 12: .025s means .300s, longer than this
+                            // .125s held interval. Qualify a real curved decay with .012s attack.
+                            set("attack",.001f);set("ampSustain",.54f);set("ampDecay",.07f);set("ampHold",.003f);
                             set("ampAttackCurve",.1f);set("ampDecayCurve",-.2f);
                         }
                         if(scenario>=51){
@@ -71,13 +73,16 @@ s=once(s,'// Sustain is deliberately not supported by this proof.\n             
                             set("modRoute7_1",9);set("modDepth7_1",.16f);
                         }
                         // Unsupported local post-filter drive route must retain all original fallback semantics.
-                        if(scenario==52){set("modRoute7_2",5);set("modDepth7_2",.08f);}''')
+                        if(scenario==52){set("modRoute7_2",5);set("modDepth7_2",.08f);}
+                        // Disarm signature musical-tail routing only in this separate fixture.
+                        // Declick remains on, pad scale and long release remain unchanged.
+                        if(scenario==53)set("signatureVoicing",0);''')
 s=once(s,'        p->qaAggregateReportForTesting(scenario);','''        p->qaAggregateReportForTesting(scenario);
         std::printf("QA_AMP_DEPENDENCIES,%d,%d\\n",scenario,int(p->qaAmpDependenciesForTesting()));''')
 s=once(s,'            for(auto value:p->qaFineLocalCountsForTesting())std::printf(",%llu",static_cast<unsigned long long>(value));','''            for(auto value:p->qaFineLocalCountsForTesting())std::printf(",%llu",static_cast<unsigned long long>(value));
             std::printf("\\nQA_AMP_LOCAL_COUNTS,%d",scenario);
             for(auto value:p->qaAmpLocalCountsForTesting())std::printf(",%llu",static_cast<unsigned long long>(value));''')
-s=once(s,'        return 0;\n    }\n\n    // Rate-only test:', '''        if(rateMultiplier==1&&std::getenv("INFINITY_QA_AMP_SUITE"))for(int scenario:{50,51,52})
+s=once(s,'        return 0;\n    }\n\n    // Rate-only test:', '''        if(rateMultiplier==1&&std::getenv("INFINITY_QA_AMP_SUITE"))for(int scenario:{50,51,52,53})
             measure(std::getenv("INFINITY_CLEAN_WARP_HOST96")?96000:48000,std::getenv("INFINITY_CLEAN_WARP_HOST96")?256:128,16,8,scenario,0,.75f,true);
         return 0;
     }

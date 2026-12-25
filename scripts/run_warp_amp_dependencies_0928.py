@@ -3,7 +3,7 @@ Both arms use the same event source and extra 32-source-sample delay.
 No new audio algorithm, no production adoption, no release qualification."""
 import csv, hashlib, json, math, os, pathlib, platform, re, subprocess, wave
 import numpy as np
-cases=(44,46,47,48,49,50,51,52);modes=("E","G","G","E")
+cases=(44,46,47,48,49,50,51,52,53);modes=("E","G","G","E")
 out=pathlib.Path("release/native-edge-quality/warp-amp-dependencies").resolve();out.mkdir(parents=True,exist_ok=True)
 exe=[p.resolve() for p in pathlib.Path("native-vst3/build/SpaceInfinitySmoke_artefacts").rglob("*") if p.is_file() and p.name in {"Space Infinity Smoke","SpaceInfinitySmoke","Space Infinity Smoke.exe","SpaceInfinitySmoke.exe"}]
 assert len(exe)==1,exe
@@ -38,7 +38,7 @@ def run(host,mode,label,count=False):
     assert all(int(x)==(mode=="G") for _,x in amp)
     lat={int(sc):int(v) for sc,r,v in re.findall(r"QA_WARP_LATENCY,(\d+),(\d+),(\d+)",log) if int(r)==host}
     assert set(lat)==set(cases) and min(lat.values())>0
-    print(host,label,"8 actual cases completed",flush=True)
+    print(host,label,len(cases),"actual cases completed",flush=True)
     return folder,log,lat
 def db(x):return 10*math.log10(max(float(x),1e-30))
 def read_wav(path,host):
@@ -113,10 +113,10 @@ for host in (48000,96000):
                 missGroups.append(dict(rate=host,scenario=sc,pair=f"{ai}-{bi}",active=a,released=r,midi_events=m,n=len(dd),
                     reference_misses=at["misses"],candidate_misses=bt["misses"],reference_mean_ms=at["mean_ms"],candidate_mean_ms=bt["mean_ms"],
                     reference_p999_ms=at["p999_ms"],candidate_p999_ms=bt["p999_ms"],reference_cycles=at["median_raw_cycles"],candidate_cycles=bt["median_raw_cycles"]))
-    save("parity.csv",parity)
+    for name,rows in (("callbacks.csv",callbacks),("trace-groups.csv",groups),("pooled.csv",pooled),("metrics.csv",metrics),("parity.csv",parity),("matched-groups.csv",missGroups)):save(name,rows)
     assert all(r["exact"] for r in parity),parity
     # 50/51 are genuinely different from saturated case49, and active duration routes change 51 relative to50.
-    assert len({hashes[(0,sc)] for sc in (49,50,51,52)})==4
+    assert len({hashes[(0,sc)] for sc in (49,50,51,52,53)})==5
     for mode in "EG":
         folder,log,lat=run(host,mode,"count-"+mode,count=True)
         qualify_callbacks(folder,host)
@@ -137,13 +137,14 @@ for host in (48000,96000):
         assert set(deps)==set(fine)==set(amp)==set(cases)
         for sc in cases:
             expected=6769664*(host//48000)
-            proof=sc in (44,47,48) or (mode=="G" and sc in (49,50,51))
+            proof=sc in (44,47,48) or (mode=="G" and sc in (49,50,51,53))
             assert deps[sc]==((host*6,0,expected,0) if proof else (0,0,0,0)),(host,mode,sc,deps[sc])
             wanted=(True,False,False,False,False) if sc==47 else (True,)*5 if proof and sc>=48 else (False,)*5
             assert all((v>1000) if enable else v==0 for v,enable in zip(fine[sc],wanted)),(host,mode,sc,fine[sc])
             v=amp[sc]
             if mode=="G" and sc==50:assert v[0]>1000 and not any(v[1:]),v
-            elif mode=="G" and sc==51:assert min(v[:4])>1000 and sum(v[4:])>1000,v
+            elif mode=="G" and sc==51:assert min(v[:4])>1000 and v[4]==0 and v[5]>1000,v
+            elif mode=="G" and sc==53:assert min(v[:5])>1000 and v[5]==0,v
             elif mode=="G" and sc==49:assert not any(v[1:]),v # saturated old fixture need not differ
             else:assert not any(v),v
             fieldCounts.append(dict(rate=host,mode=mode,scenario=sc,shared_frames=deps[sc][0],prepared_note_visits=deps[sc][2],
@@ -158,7 +159,7 @@ for host in (48000,96000):
     pooled=pooled,coverage=coverage,metrics=metrics,parity=parity,matched_groups=missGroups,field_counts=fieldCounts,limitations=[
     "Both arms use the same delayed aggregate event E research source. Extra 32 host samples remain source-only and are not integrated into host latency, global controls or actual voice lifecycle.",
     "Full16x2 and original release semantics required. Same-format exact PCM is mandatory within the same host rate and case; not production equivalence.",
-    "Unknown route target5 in case52 retains original fallback. Ordinary 4x production and full release gates untouched.",
+    "Case51 requires actual prepared decay and musical-tail release; case53 independently requires actual curved decay and curved release. Unknown route target5 in case52 retains original fallback. Ordinary 4x production and full release gates untouched.",
     "No actual thread CPU or scheduler proof, DAW playback, listening proof, or comprehensive FM/scan/nonlinear equivalence. Count passes excluded from timing."
     ]),indent=2))
 print("Scoped exact field dependency experiment finished; not a release qualification.")
