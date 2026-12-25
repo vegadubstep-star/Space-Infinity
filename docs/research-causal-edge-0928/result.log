@@ -1,0 +1,4 @@
+os 64 moment 3.466895430476661 max_mag_diff_0_20k48_dB 1.4166486417955717e-07 group_delay_range 3.46690167933048 14.109346073416447
+os 128 moment 3.475904444181991 max_mag_diff_0_20k48_dB 1.301119615454182e-07 group_delay_range 3.4759106933251886 14.118293797512932
+os 64 cases 36 worst harmonic amplitude delta 1.4006311526730821e-07 worst sampled vs continuous harmonic error -203.0278126580525 worst phase-aligned waveform error -7.367814927021139 worst nonharmonic common band -97.82887400787891
+os 128 cases 36 worst harmonic amplitude delta 1.2832391806659188e-07 worst sampled vs continuous harmonic error -215.05798822441957 worst phase-aligned waveform error -7.3671821343066 worst nonharmonic common band -109.63910505962505
