@@ -111,6 +111,10 @@ prior=read(pathlib.Path("docs/warp-tail-age-51766464807/coverage.csv"))
 assert len(prior)==80
 priorQ={(int(r["rate"]),int(r["scenario"])):r["pcm_sha256"] for r in read(pathlib.Path("docs/warp-pending-drain-51780506591/metrics.csv")) if r["label"]=="pass1-Q"}
 assert len(priorQ)==12
+# The first native U run completed its full 48k audio matrix before its
+# fixture-coverage assertion failed. Require that exact PCM again.
+priorU48={(int(r["rate"]),int(r["scenario"])):r["pcm_sha256"] for r in read(pathlib.Path("docs/warp-noise-age-51788306803/metrics.csv")) if r["label"]=="pass1-U"}
+assert len(priorU48)==10 and set(priorU48)=={(48000,sc) for sc in cases}
 onsetCoverage=[];tailCoverage=[];pendingCoverage=[];drainCoverage=[];noiseCoverage=[]
 for host in (48000,96000):
     local={};hashes={};latencies={};audio={};deadline=1000/375;block=host//375
@@ -135,6 +139,8 @@ for host in (48000,96000):
             expected=priorQ.get((host,sc)) if mode=="U" else reference.get((host,sc,mode))
             exact=hashes[ls[0],sc]==hashes[ls[1],sc]
             if expected:exact=exact and hashes[ls[0],sc]==expected
+            if mode=="U" and host==48000:
+                exact=exact and hashes[ls[0],sc]==priorU48[host,sc]
             parity.append(dict(rate=host,scenario=sc,mode=mode,exact=exact,first=hashes[ls[0],sc],second=hashes[ls[1],sc],expected=expected or ""))
             assert exact,parity[-1]
             t=[r for l in ls for r in local[l,sc]]
@@ -209,7 +215,9 @@ for host in (48000,96000):
             if mode=="N":assert v==generated==emitted==old==draining==0
             else:
                 assert v>0 and draining==drain[sc][1] and old<=draining and emitted<=v and generated<=v
-                if sc in (51,52,53,54):assert generated>0 and emitted>0 and old>0,(host,sc,line)
+                # 54 overwrites the only noise matrix route (target 11)
+                # with pitch (target 25); it is a separate no-noise fallback.
+                if sc in (51,52,53):assert generated>0 and emitted>0 and old>0,(host,sc,line)
                 else:assert generated==emitted==old==0,(host,sc,line)
             noise[sc]=v
             noiseCoverage.append(dict(rate=host,mode=mode,scenario=sc,visits=v,generated=generated,emitted=emitted,old=old,draining=draining))
@@ -238,8 +246,8 @@ for host in (48000,96000):
         save("noise-coverage.csv",noiseCoverage);save("drain-coverage.csv",drainCoverage);save("tail-coverage.csv",tailCoverage);save("pending-coverage.csv",pendingCoverage);save("coverage.csv",coverage);save("age-coverage.csv",ageCoverage);save("onset-filter-coverage.csv",onsetCoverage)
 (out/"report.json").write_text(json.dumps(dict(machine=platform.platform(),processor=platform.processor(),callbacks=callbacks,groups=groups,pooled=pooled,
     metrics=metrics,parity=parity,comparisons=comparisons,windows=windows,coverage=coverage,age_coverage=ageCoverage,onset_filter_coverage=onsetCoverage,tail_coverage=tailCoverage,pending_coverage=pendingCoverage,drain_coverage=drainCoverage,noise_coverage=noiseCoverage,limitations=[
-    "U extends Q with note-local noise contribution and centre-weight age, captured before existing prefilter/VCA paths and preserved during steals. No speculative future edge corrections; normal retirement pending still dropped, global controls and some local parameters not fully aligned. Ten existing fixtures including four local-noise cases; not release coverage.",
+    "U extends Q with note-local noise contribution and centre-weight age, captured before existing prefilter/VCA paths and preserved during steals. No speculative future edge corrections; normal retirement pending still dropped, global controls and some local parameters not fully aligned. Ten existing fixtures including three actual local-noise cases and separate local pitch fallback54; not release coverage.",
     "New source/lifetime still advances at real MIDI boundary, downstream slot reset deferred to first valid new source, old processed tail starts from drained last output. Neither audio equivalence nor full sound/CPU fix inferred.",
-    "N/U/U/N both host rates; N/B prior exact, U repeated exact, six no-noise Q references exact, full route/age and pending count/energy exact, actual drain/reset/noise proof. No production, regression/factory/installer/DAW."
+    "N/U/U/N both host rates; N/B prior exact, U repeated exact, independently verified first 48k U exact, six no-noise Q references exact, full route/age and pending count/energy exact, actual drain/reset/noise proof. No production, regression/factory/installer/DAW."
 ]),indent=2))
 print("Actual noise age research complete; not release qualification.")

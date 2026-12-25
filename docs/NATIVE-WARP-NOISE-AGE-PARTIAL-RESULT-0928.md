@@ -1,0 +1,26 @@
+# Native U incomplete result: actual 48k, fixture assertion failure before 96k
+
+25 Dec 2026. [Run 51788306803](https://github.com/vegadubstep-star/Space-Infinity/actions/runs/51788306803), job160103507695, commit 8f88eae43e2699b5f650f96266e44820d2bec53d. Actual Windows Server 2022 Intel64 Family6 Model207 Stepping2, GenuineIntel. Native processor compiled, then all five 48k audio/timing arms + two separate counted arms completed all ten cases. Python aborted during U count parsing: assertion `if sc in (51,52,53,54):assert generated>0 and emitted>0 and old>0`; actual row `54,6769664,0,0,0,11776`. The fixture sets modRoute6_1 to 11 (noise) earlier then sets it to 25 (pitch) for case54; this is a no-noise unsupported-pitch/drive fallback, not a fourth noise test. 55/57/58 similarly replace the route with drive. The negative qualification remains deliberate. All 96k audio/timing/count work was NOT run. Ordinary regression, factory audit, installer and DAW not performed. This failure does not demonstrate a native compile or DSP failure, but neither is this a completed research gate.
+
+Artifact17850498514 downloaded75,137,507 bytes, SHA256 76504ad400c1e7c8d41862a7954e6e8099b35e522bdce9f2f7a407813bb64129, 159 ZIP entries CRC pass. Raw 50 six-second stereo24-bit 48k PCM, 112500 timing/reference callbacks (45000 per N/U mode and22500 B), 45000 separate count callbacks. Independent `verify.py` recomputes all PCM and 100 timing groups, 40 pooled rows, N/B prior and six Q U hashes exact, U repeat exact across all ten, actual route counts prior N exact for both modes (40 full16 route rows), 20 each noise/drain/pending/age/onset-filter rows directly parsed from native logs rather than partial CSV, 20 event residual partitions. All24 active peak; 46/44/51–55 final 24 incl16 released; 56–58 natural retire to zero; 16x2 full taps and tracked zero allocations/deallocations. Archive contains verified data and native logs, not the partial U coverage tables produced before the assertion.
+
+| 48k128 case | N mean ms | U mean ms | N p99.9 | U p99.9 | N misses | U misses | N to U aligned relative error vs B dB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|46|2.0308|1.9412|3.5943|3.2877|380|9|-26.82 to -62.52|
+|44|2.0593|2.0441|3.6157|3.3059|141|11|-28.73 to -63.87|
+|51|2.3401|2.3650|2.9168|3.3776|39|60|-30.33 to -65.96|
+|52|2.4077|2.4691|3.0306|4.4671|62|184|-30.31 to -62.59|
+|53|2.2211|2.2530|2.8144|3.0915|18|31|-28.59 to -70.18|
+|54|2.6765|2.7014|4.0834|3.8183|3659|4288|-30.91 to -54.52|
+|55|2.3215|2.3555|2.9587|2.9285|43|46|-30.22 to -64.63|
+|56|1.2934|1.3086|2.8345|2.5504|10|3|-33.39 to -72.15|
+|57|1.5493|1.5698|2.9040|2.8745|20|16|-36.15 to -73.90|
+|58|1.6462|1.6618|3.2332|3.5020|60|89|-34.94 to -93.17|
+
+Deadline2.666667ms. Equal-case means2.054573 to2.066952ms (+0.60%), missed4432 to4737/45000, full24/16 no-MIDI4319 to4612, max5.5187 to5.1355. Misses across mirrored N/U/U/N passes2423/2406/2331/2009. No blanket speedup; case54 dominates, tail regression especially52. Raw wall/cycles and timings are not thread CPU or scheduler proof; prior Q AMD runner timings not directly comparable.
+
+Actual U51/52/53 each 6,769,664 visits, 6,769,272 generated active noise packets, 6,768,504 emitted active packets, 11,776 old noise packets (every drained frame). Generated minus emitted768 matches final24 active slots x32 samples of pending noise; no claimed general normal-retirement conservation. All seven other cases generated/emitted/old noise zero. Actual U46/44/51–55 each368 steals,11776 drained frames,23552 oscillator packets,368 resets; 56–58 each176/5632/11264/176. Pending oscillator counts and energy exactly N/U. 54 remains no-sharing fallback: 6,769,272 local drive evaluations, zero qualified, zero prepared amp/dependency counts. It is a demonstrated end-to-end bottleneck; inspect pitch consumers independently of note-level control packet before attempting exact qualified sharing.
+
+Local noise comparisons at explicit +32 source-sample alignment to causal native B: 51 max abs difference .055752 to .002332, 52 .046599 to .002274, 53 .060891 to .000661. Outside MIDI event windows N to U dB: 51 -51.30 to -96.54,52 -52.00 to -71.94,53 -50.69 to -96.48. Residual 52 remains not entirely MIDI-local (89.0% inside; steady residual likely requires drive/control age audit). 54 -64.81 to -71.71 outside. These are aligned PCM differences relative to B, not alias dBc or listening proof. N to U jointly includes Q drain and new noise age; cannot separately credit noise age alone vs unavailable Q on noise fixtures. No release: 96k still needs actual U result; ordinary full-rate FM/scan/nonlinearity, general lifecycle, PDC, performance, full audit and packaging gates remain.
+
+Correct **only** fixture count classification 54 to zero-noise; exact same render/CPU workload, no source or fixture change. Repeat both host rates because failed first run did not reach 96k. Strengthen 48k same-format U parity using all ten independently verified U hashes from this artifact, in addition to prior N/B, six Q references and U intra-mode repeats. Preserve positive all three noise fixtures, zero seven other fixtures, exact route/generation/age/pending count checks. No overlapping or paid runs.
