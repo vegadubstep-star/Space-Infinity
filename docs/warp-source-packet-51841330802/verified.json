@@ -1,0 +1,12 @@
+{
+  "native_count_rows": 330,
+  "actual_records": 811008,
+  "actual_phase_advances": 12976128,
+  "packet_rows": 4576,
+  "exact_shared_ratio_frame_osc_groups": 33792,
+  "full_no_midi_count_callbacks": 39836,
+  "wrap_events": 108828,
+  "split_events": 109680,
+  "backward_events": 0,
+  "zero_allocation_callbacks": 49500
+}
