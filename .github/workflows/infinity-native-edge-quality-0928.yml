@@ -20,13 +20,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     env:
-      CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]')))) }}
-      CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]')))) }}
-      CLEAN_WARP_PARTIAL: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]')))) }}
+      CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]'))))) }}
+      CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]'))))) }}
+      CLEAN_WARP_PARTIAL: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]'))))) }}
       CLEAN_WARP_STAGE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-stage]') }}
-      CLEAN_WARP_AGGREGATE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]'))) }}
-      CLEAN_WARP_AMP_DEPENDENCIES: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]')) }}
+      CLEAN_WARP_AGGREGATE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]')))) }}
+      CLEAN_WARP_AMP_DEPENDENCIES: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]'))) }}
       CLEAN_WARP_AGGREGATE_STAGE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') }}
+      CLEAN_WARP_AGGREGATE_DIRECT: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]') }}
       CLEAN_WARP_PACKED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-clean-warp-packed]') }}
       STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
       INTERMEDIATE_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-intermediate-rate]') }}
@@ -55,6 +56,9 @@ jobs:
       - name: Inject local amp sustain, release and decay dependency proof
         if: env.CLEAN_WARP_AMP_DEPENDENCIES == 'true'
         run: python scripts/inject_warp_amp_dependencies_0928.py
+      - name: Inject exact qualified direct aggregate route and stage-demand research
+        if: env.CLEAN_WARP_AGGREGATE_DIRECT == 'true'
+        run: python scripts/inject_warp_aggregate_direct_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -112,11 +116,14 @@ jobs:
         if: env.CLEAN_WARP_AGGREGATE == 'true' && env.CLEAN_WARP_AMP_DEPENDENCIES != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_aggregate_0928.py
       - name: Actual exact local amp field proof, active and unsupported routes (research)
-        if: env.CLEAN_WARP_AMP_DEPENDENCIES == 'true' && env.CLEAN_WARP_AGGREGATE_STAGE != 'true' && steps.compile.outcome == 'success'
+        if: env.CLEAN_WARP_AMP_DEPENDENCIES == 'true' && env.CLEAN_WARP_AGGREGATE_STAGE != 'true' && env.CLEAN_WARP_AGGREGATE_DIRECT != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_amp_dependencies_0928.py
       - name: Actual G aggregate and envelope stages at both rates (clocked research only)
         if: env.CLEAN_WARP_AGGREGATE_STAGE == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_aggregate_stage_0928.py
+      - name: Actual G H I exact source dispatch phase and stage-demand (research only)
+        if: env.CLEAN_WARP_AGGREGATE_DIRECT == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_warp_aggregate_direct_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
         run: python scripts/run_stage_profile_0928.py

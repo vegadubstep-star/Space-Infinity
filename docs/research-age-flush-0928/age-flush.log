@@ -1,0 +1,7 @@
+exact_output_records=63936 active_delayed_records=52926 max_error=0 terminal_ticks=43072 pending_records=19898 transport_bytes=277728 bank_bytes=207808
+steady_48_sources frames=1273 p50_us=8.492 max_us=1272.707
+retirement_48_sources frames=59 p50_us=87.670 max_us=2273.391
+cadence=0 baseline_median_ms=1.7068 baseline_max_ms=4.9928 flush_median_ms=1.5113 flush_max_ms=3.3909 terminal_ticks=0 guard=866.822
+cadence=128 baseline_median_ms=1.5036 baseline_max_ms=1.7250 flush_median_ms=1.6378 flush_max_ms=1.9594 terminal_ticks=23040 guard=700.716
+cadence=8 baseline_median_ms=3.0588 baseline_max_ms=4.4567 flush_median_ms=4.5198 flush_max_ms=7.3096 terminal_ticks=391680 guard=417.858
+cadence=1 baseline_median_ms=11.1948 baseline_max_ms=15.6991 flush_median_ms=26.3735 flush_max_ms=33.2539 terminal_ticks=3144192 guard=423.86
