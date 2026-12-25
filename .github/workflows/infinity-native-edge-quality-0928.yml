@@ -33,6 +33,7 @@ jobs:
       CLEAN_WARP_AGE_GAIN: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-age-gain]') || (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]')))) }}
       CLEAN_WARP_AGE_ONSET_FILTER: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]'))) }}
       CLEAN_WARP_TAIL_AGE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]')) }}
+      CLEAN_WARP_V_STAGE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-v-stage]') && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') }}
       CLEAN_WARP_PENDING_DRAIN: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-warp-pending-drain]') }}
       CLEAN_WARP_PACKED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-clean-warp-packed]') }}
       STAGE_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-stage-only]') || contains(github.event.head_commit.message, '[qa-legacy-stage]')) }}
@@ -98,6 +99,9 @@ jobs:
       - name: Inject independent sampled clocks into actual G aggregate event research
         if: env.CLEAN_WARP_AGGREGATE_STAGE == 'true'
         run: python scripts/instrument_warp_aggregate_stage_0928.py
+      - name: Inject clocks into qualified V pending drain pitch pipeline
+        if: env.CLEAN_WARP_V_STAGE == 'true'
+        run: python scripts/instrument_warp_v_stage_0928.py
       - name: Configure explicit non-distributable QA rate default
         run: |
           if [ "$INTERMEDIATE_ONLY" = true ]; then
@@ -164,8 +168,11 @@ jobs:
         if: env.CLEAN_WARP_TAIL_AGE == 'true' && env.CLEAN_WARP_PENDING_DRAIN != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_tail_age_0928.py
       - name: Actual N Q Q N preserved pending source and downstream age (research only)
-        if: env.CLEAN_WARP_PENDING_DRAIN == 'true' && steps.compile.outcome == 'success'
+        if: env.CLEAN_WARP_PENDING_DRAIN == 'true' && env.CLEAN_WARP_V_STAGE != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_pending_drain_0928.py
+      - name: Current V full-overlap nested profile and exact route qualification (research only)
+        if: env.CLEAN_WARP_V_STAGE == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_warp_v_stage_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)
         if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
         run: python scripts/run_stage_profile_0928.py
@@ -236,6 +243,7 @@ jobs:
             release/audit/
           if-no-files-found: warn
           retention-days: 7
+
 
 
 
