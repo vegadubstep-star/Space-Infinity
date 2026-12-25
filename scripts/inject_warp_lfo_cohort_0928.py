@@ -24,23 +24,22 @@ edit(c,[
     // for equal initial tuples on this render block. No shared note clock.
     constexpr size_t lfoSlots=std::tuple_size<decltype(voices)>::value;
     static_assert(lfoSlots<=32);
-    std::array<size_t,lfoSlots> qaLfoGroup{};
+    std::array<size_t,lfoSlots> qaLfoGroup{},qaLfoRepresentatives{};
     std::array<infinity::LfoFrameMemo,lfoSlots> qaLfoFrame{};'''),
 ('''        groupedLocalLfos=false;groupedLocalControls=false;
         if(voiceSpecificLfos&&voiceWork.count>=4){''',
 '''        groupedLocalLfos=false;groupedLocalControls=false;
         if(qaLfoCohort&&voiceSpecificLfos){
-            std::array<size_t,lfoSlots> representatives{};
             size_t nGroups=0,nMembers=0;
             for(size_t k=0;k<voiceWork.count;++k){
                 const auto slot=voiceWork.indices[k];const auto& v=voices[slot];
                 if(!v.active||v.retireRemaining>0)continue;
                 size_t group=0;
                 for(;group<nGroups;++group){
-                    const auto& other=voices[representatives[group]];
+                    const auto& other=voices[qaLfoRepresentatives[group]];
                     if(infinity::LfoFrameMemo::same(v.lfoPhase,v.lfoAge,v.lfoMemory,other.lfoPhase,other.lfoAge,other.lfoMemory))break;
                 }
-                if(group==nGroups)representatives[nGroups++]=slot;
+                if(group==nGroups)qaLfoRepresentatives[nGroups++]=slot;
                 qaLfoGroup[slot]=group;++nMembers;
             }
             if(qaDrainCount){++qaLfoCohortCounts[4];qaLfoCohortCounts[5]+=nGroups;qaLfoCohortCounts[6]+=nMembers;}

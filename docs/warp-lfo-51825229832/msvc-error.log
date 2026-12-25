@@ -1,0 +1,14 @@
+2026-12-25T18:00:28.5096750Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(1248,63): warning C4458: declaration of 'playHead' hides class member [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-25T18:00:28.5099421Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\build\_deps\juce-src\modules\juce_audio_processors\processors\juce_AudioProcessor.h(1477,33):
+2026-12-25T18:00:28.5101381Z       see declaration of 'juce::AudioProcessor::playHead'
+2026-12-25T18:00:28.5103636Z   
+2026-12-25T18:00:28.5107015Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(1640,31): error C2975: '_Size': invalid template argument for 'std::array', expected compile-time constant expression [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-25T18:00:28.5109677Z       C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include\array(401,41):
+2026-12-25T18:00:28.5113591Z       see declaration of '_Size'
+2026-12-25T18:00:28.5114231Z   
+2026-12-25T18:00:28.5115924Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(2101,32): warning C4456: declaration of 'lfo' hides previous local declaration [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-25T18:00:28.5679518Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(1919,41):
+2026-12-25T18:00:28.5826504Z       see declaration of 'lfo'
+2026-12-25T18:00:28.6235007Z   
+2026-12-25T18:00:28.6756622Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(2167,25): warning C4456: declaration of 'timing' hides previous local declaration [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-25T18:00:28.7244213Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(1234,37):
