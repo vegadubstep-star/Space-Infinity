@@ -1,0 +1,4 @@
+# Fused-centre exact disjoint lookup (rejected)
+Standalone GCC AVX2 source-only (no actual processor timing). Tested choosing the sole supported centre of the raw step/first ramp and split ramp with two conservative proof strategies. All existing overlap fallback unchanged. 2.4M scalar/vector samples per strategy including endpoint neighbours, zero bit mismatches; 600,000 groups, 130,410 dynamic and 90,784 bound fast groups. Six paired-ish repeats at each rate/motion/transposition from bench.cpp, 72 timing records. Dynamic slower 11/12 workload medians, up to 11.46%; bound also mostly slower, worst 7.18%. Reject; no production integration. Actual stage profile shows many mutually disjoint supports, but branch/extra arithmetic cost was not favorable in this implementation.
+
+Reproduce: g++ -O3 -std=c++17 -mavx2 -ffp-contract=off bench.cpp -o bench && ./bench. Included exact local dependency snapshots.
