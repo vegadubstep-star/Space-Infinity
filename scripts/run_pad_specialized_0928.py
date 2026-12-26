@@ -63,7 +63,9 @@ def one(i,mode,count=False):
             assert int(r["special_tiles"])>0 and int(r["special_full_frames"])>0,(case,r)
             assert int(r["special_tiles"])<=int(r["compact_tiles"])
             assert int(r["special_full_frames"])<=int(r["compact_full_frames"])
-        else:assert all(int(r[k])==0 for k in ("special_tiles","special_full_frames","special_read_prepared","special_read_hits","special_read_misses"))
+            assert int(r["special_sparse_tiles"])<=int(r["special_tiles"])
+            if case==0:assert int(r["special_sparse_tiles"])>0,("held saw sparse-eligible tile not observed",r)
+        else:assert all(int(r[k])==0 for k in ("special_tiles","special_full_frames","special_read_prepared","special_read_hits","special_read_misses","special_sparse_tiles"))
         assert int(r["packed_phase_mismatch"])==0
         if mode!=15615:assert all(float(r[k])==0 for k in ("packed_arms","packed_stacks","blend_error_power","blend_ref_power","blend_max_error"))
         assert all(int(r[k])==0 for k in ("packet_jobs","packet_samples","source_jobs","source_evaluated","source_interpolated","source_full_samples","source_rejected"))
@@ -86,7 +88,7 @@ source_keys=("physical_cached","physical_dynamic","physical_warp","custom_cached
 coverage={}
 for mode in (7423,15615):
     rs=[x for x in data if x["count"] and int(x["mode"])==mode]
-    cv={k:sum(int(x[k]) for x in rs) for k in (*source_keys,"tile_frames","tile_note_samples","tile_full_frames","tile_fallback_frames","compact_tiles","custom_wide_tiles","pinned_tiles","compact_full_frames","special_tiles","special_full_frames","special_read_prepared","special_read_hits","special_read_misses","packed_arms","packed_stacks","packed_phase_mismatch")}
+    cv={k:sum(int(x[k]) for x in rs) for k in (*source_keys,"tile_frames","tile_note_samples","tile_full_frames","tile_fallback_frames","compact_tiles","custom_wide_tiles","pinned_tiles","compact_full_frames","special_tiles","special_full_frames","special_read_prepared","special_read_hits","special_read_misses","packed_arms","packed_stacks","packed_phase_mismatch","special_sparse_tiles")}
     assert all(cv[k]==prior_report["coverage"][k] for k in (*source_keys,"tile_frames","tile_note_samples","tile_full_frames","tile_fallback_frames"))
     assert all(cv[k]>0 for k in ("compact_tiles","custom_wide_tiles","pinned_tiles","compact_full_frames","special_tiles","special_full_frames","special_read_prepared","special_read_hits"))
     coverage[str(mode)]=cv

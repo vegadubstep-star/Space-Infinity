@@ -8,7 +8,7 @@ def once(s,a,b):
 h=root/"Source/PluginProcessor.h"
 s=h.read_text()
 s=once(s,"    auto padPinnedCountsForTesting() const noexcept {return padPinnedCounts;}","    auto padPinnedCountsForTesting() const noexcept {return padPinnedCounts;}\n    void usePadSpecializedForTesting(bool on,bool blend) noexcept {diagnosticPadSpecialized=on;diagnosticPadPreblend=blend;padSpecialCounts={};padBlendAudit={};}\n    auto padSpecialCountsForTesting() const noexcept {return padSpecialCounts;}\n    auto padBlendAuditForTesting() const noexcept {return padBlendAudit;}")
-s=once(s,"    std::array<uint64_t,4> padPinnedCounts{};","    bool diagnosticPadSpecialized=false,diagnosticPadPreblend=false;\n    std::array<uint64_t,8> padSpecialCounts{}; // tiles, full frames, prepared reads, accepted cached hits/misses, packed arms, accepted packed stacks, phase mismatch\n    std::array<double,3> padBlendAudit{};\n    std::array<uint64_t,4> padPinnedCounts{};")
+s=once(s,"    std::array<uint64_t,4> padPinnedCounts{};","    bool diagnosticPadSpecialized=false,diagnosticPadPreblend=false;\n    std::array<uint64_t,9> padSpecialCounts{}; // tiles, full frames, prepared reads, accepted cached hits/misses, packed arms, accepted packed stacks, phase mismatch, sparse-eligible tiles\n    std::array<double,3> padBlendAudit{};\n    std::array<uint64_t,4> padPinnedCounts{};")
 h.write_text(s)
 p=root/"Source/PluginProcessor.cpp"
 s=p.read_text()
@@ -38,8 +38,6 @@ body=body[:a]+cap+body[b:]
 key="OwnedNote& owned,NoteTileResult& result) noexcept {"
 body=once(body,key,"OwnedNote& owned,NoteTileResult& result,const SpecialFrameReads* frameReads=nullptr) noexcept {\n        constexpr bool specialized=decltype(specialization)::value;\n"+"\n".join("        const auto "+k+"=specialized?"+v+":"+k+"Value;" for k,v in fields.items()))
 body=once(body,"const bool memo=groupedLocalLfos&&voiceCount>=4;","const bool memo=!specialized&&groupedLocalLfos&&voiceCount>=4; // this owned call has exactly one note and a fresh invalid memo")
-body=once(body,"const bool sparseEligible=nativeEdgeMix==0.f&&sparseEligibleBlock[oscIndex]&&","const bool sparseEligible=!specialized&&nativeEdgeMix==0.f&&sparseEligibleBlock[oscIndex]&&")
-body=once(body,"if(sparseEligibleBlock[oscIndex]&&!sparseEligible)","if(!specialized&&sparseEligibleBlock[oscIndex]&&!sparseEligible)")
 body=once(body,"int count,int shape,float width,float gain,float /*blend*/","int suppliedCount,int shape,float width,float gain,float /*blend*/")
 body=once(body,"auto& phase=phaseBank.main();auto extras=phaseBank.extras();","const int count=specialized?16:suppliedCount;\n                auto& phase=phaseBank.main();auto extras=phaseBank.extras();")
 # Only substitute geometry.total in the owned stack lambda, not other contexts.
@@ -148,9 +146,9 @@ s=once(s,"            if(publish){\n                padWidePool->publish(*slot,v
 s=once(s,"            }else if(diagnosticPadCompactWindow&&n<=256){","""            }else if(diagnosticPadSpecialized&&diagnosticPadCompactWindow&&n<=256&&filterMode==0&&
                       cleanVco&&manualUnison&&declick&&sharedUnison&&useAvx2Saw&&diagnosticPadTables&&
                       unison1==16&&unison2==16&&stackGeometry[0].total==16&&stackGeometry[1].total==16&&
-                      !sparseAny&&warp1!=1&&warp1!=4&&warp2!=1&&warp2!=4){
+                      warp1!=1&&warp1!=4&&warp2!=1&&warp2!=4){
                 auto& tile=slot->construct<SpecializedWideTile>(makeOwnedStep(std::true_type{}),n);
-                pin();++padPinnedCounts[0];++padSpecialCounts[0];
+                pin();++padPinnedCounts[0];++padSpecialCounts[0];if(sparseAny)++padSpecialCounts[8];
                 if(voiceWork.count==24){
                     size_t released=0;for(size_t k=0;k<voiceWork.count;++k)released+=voices[voiceWork.indices[k]].released;
                     if(released==16){padPinnedCounts[3]+=uint64_t(n);padSpecialCounts[1]+=uint64_t(n);}
@@ -161,7 +159,7 @@ p.write_text(s)
 p=root/"Tests/PadStackQuick0928.h";s=p.read_text()
 s=once(s,"if(mode!=255&&mode!=2303&&mode!=3327)","if(mode!=3327&&mode!=7423&&mode!=15615)")
 s=once(s,"        p->usePadPinnedForTesting((mode&1024)!=0,(mode&2048)!=0);","        p->usePadPinnedForTesting(true,true);\n        p->usePadSpecializedForTesting((mode&4096)!=0,(mode&8192)!=0);")
-s=once(s,"compact_full_frames\\n","compact_full_frames,special_tiles,special_full_frames,special_read_prepared,special_read_hits,special_read_misses,packed_arms,packed_stacks,packed_phase_mismatch,blend_error_power,blend_ref_power,blend_max_error\\n")
+s=once(s,"compact_full_frames\\n","compact_full_frames,special_tiles,special_full_frames,special_read_prepared,special_read_hits,special_read_misses,packed_arms,packed_stacks,packed_phase_mismatch,special_sparse_tiles,blend_error_power,blend_ref_power,blend_max_error\\n")
 needle="for(auto x:p->padPinnedCountsForTesting())sum<<','<<x;"
 s=once(s,needle,needle+"\n        for(auto x:p->padSpecialCountsForTesting())sum<<','<<x;\n        for(auto x:p->padBlendAuditForTesting())sum<<','<<x;")
 p.write_text(s)

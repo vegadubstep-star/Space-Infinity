@@ -1,0 +1,2 @@
+rate,filter,motion,wa,wb,drive,tile,pass,mode,ms,samples,pcm_exact,state_exact,phase_exact,relative_db,max_abs,rms_delta_db,mono_delta_db,max_step_delta
+44100,0,0,0,7,0.045,256,0,0,297.304885,112896,1,1,1,-999,0,0,0,0

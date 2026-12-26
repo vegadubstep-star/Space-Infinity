@@ -1,0 +1,68 @@
+2026-12-26T11:03:27.1886148Z native-vst3/build/Release/SpaceInfinityPadPinnedStress0928.exe | tee release/native-edge-quality/pad-pinned-stress.log
+2026-12-26T11:03:30.5139192Z workers 6018 cancelled 332 snapshots 200001 accepted 432000 pins 464 duplicates 332 fallback 17536 checks 2594225 after_cancel 1117 new 0 delete 0 exact_ordered_frames 51200
+2026-12-26T11:03:30.5459761Z   python scripts/run_pad_pinned_0928.py
+2026-12-26T11:05:44.8137586Z PAD 0 First Light 4x 44100/128 full=450 misses=888 mode=7423
+2026-12-26T11:05:44.8140874Z PAD 1 Open Water 4x 48000/128 full=490 misses=958 mode=7423
+2026-12-26T11:05:44.8141986Z PAD 2 Analog Stratus 4x 96000/256 full=490 misses=1200 mode=7423
+2026-12-26T11:05:44.8142669Z PAD 3 Afterimage Vault 4x 48000/256 full=245 misses=481 mode=7423
+2026-12-26T11:05:44.8143311Z PAD 4 Wide Horizon 4x 44100/256 full=225 misses=444 mode=7423
+2026-12-26T11:05:44.8143920Z PAD 5 Silk Foundry 4x 96000/128 full=981 misses=2400 mode=7423
+2026-12-26T11:05:44.8144345Z 
+2026-12-26T11:05:44.8215499Z Traceback (most recent call last):
+2026-12-26T11:05:44.8225647Z   File "D:\a\Space-Infinity\Space-Infinity\scripts\run_pad_specialized_0928.py", line 71, in <module>
+2026-12-26T11:05:44.8226857Z     for i,mode in enumerate((3327,7423,15615,15615,7423,3327)):one(i,mode)
+2026-12-26T11:05:44.8228023Z                                                                ^^^^^^^^^^^
+2026-12-26T11:05:44.8228963Z   File "D:\a\Space-Infinity\Space-Infinity\scripts\run_pad_specialized_0928.py", line 63, in one
+2026-12-26T11:05:44.8230009Z     assert int(r["special_tiles"])>0 and int(r["special_full_frames"])>0,(case,r)
+2026-12-26T11:05:44.8230765Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-26T11:05:44.8244330Z AssertionError: (0, {'case': '0', 'name': 'First Light', 'mode': '7423', 'rate': '44100', 'block': '128', 'wet': '0', 'motion': '0', 'wave_a': '0', 'wave_b': '7', 'filter_selection': '0', 'clean': '1', 'wt_spread_a': '0', 'wt_spread_b': '0', 'warp_a': '0', 'warp_b': '0', 'rack': '0', 'callbacks': '1103', 'mean': '6.2106398005439747', 'p50': '6.8009000000000004', 'p95': '10.3649', 'p99': '10.621700000000001', 'p999': '11.479200000000001', 'max': '15.7127', 'deadline': '2.9024943310657596', 'misses': '888', 'full_no_midi': '450', 'full_misses': '450', 'peak_active': '24', 'peak_released': '24', 'new_calls': '0', 'new_bytes': '0', 'delete_calls': '0', 'peak': '0.85526782274246216', 'rms': '0.17916163551762043', 'correlation': '0.99390529099294078', 'max_step': '0.23488149046897888', 'physical_cached': '0', 'physical_dynamic': '0', 'physical_warp': '0', 'custom_cached': '0', 'custom_dynamic': '0', 'custom_warp': '0', 'legacy_raw': '0', 'legacy_custom': '0', 'legacy_band': '0', 'frame_groups': '0', 'note_tiles': '0', 'tile_frames': '0', 'tile_note_samples': '0', 'tile_full_frames': '0', 'tile_fallback_frames': '0', 'tile_invariant_failures': '0', 'owned_tiles': '5206', 'owned_note_samples': '9639144', 'owned_full_frames': '230655', 'caller_claimed': '6041', 'accepted': '24290', 'duplicates': '238', 'pool_exhausted': '0', 'unsupported_tiles': '0', 'worker_done': '18249', 'worker_cancelled': '238', 'worker_new': '0', 'worker_bytes': '0', 'worker_delete': '0', 'process_cpu_ms': '9375', 'caller_cpu_ms': '6859.375', 'worker_threads': '3', 'wide_tiles': '1456', 'wide_frames': '276859', 'wide_full_frames': '83455', 'wide_max_length': '256', 'wide_exhausted': '0', 'wide_published': '1456', 'wide_payload_bytes': '1018112', 'signals': '1456', 'worker_waits': '6780', 'wait_non_success': '2390', 'worker_cpu_100ns': '25156250', 'packet_jobs': '0', 'packet_samples': '0', 'packet_restarts': '0', 'source_jobs': '0', 'source_evaluated': '0', 'source_interpolated': '0', 'source_full_samples': '0', 'source_rejected': '0', 'source_error_power': '0', 'source_ref_power': '0', 'source_max_error': '0', 'compact_tiles': '1456', 'custom_wide_tiles': '0', 'pinned_tiles': '0', 'compact_full_frames': '83455', 'special_tiles': '0', 'special_full_frames': '0', 'special_read_prepared': '0', 'special_read_hits': '0', 'special_read_misses': '0', 'packed_arms': '0', 'packed_stacks': '0', 'packed_phase_mismatch': '0', 'blend_error_power': '0', 'blend_ref_power': '0', 'blend_max_error': '0'})
+2026-12-26T11:05:44.8480083Z ##[error]Process completed with exit code 1.
+2026-12-26T11:05:44.8908782Z ##[group]Run actions/upload-artifact@v4
+2026-12-26T11:05:44.8909171Z with:
+2026-12-26T11:05:44.8909415Z   name: infinity-native-edge-quality-windows-2022
+2026-12-26T11:05:44.8909779Z   path: release/native-edge-quality/
+2026-12-26T11:05:44.8910081Z   if-no-files-found: warn
+2026-12-26T11:05:44.8910286Z   retention-days: 7
+2026-12-26T11:05:44.8910470Z   compression-level: 6
+2026-12-26T11:05:44.8910661Z   overwrite: false
+2026-12-26T11:05:44.8910845Z   include-hidden-files: false
+2026-12-26T11:05:44.8911064Z env:
+2026-12-26T11:05:44.8911224Z   PAD_FRAME_BANK: true
+2026-12-26T11:05:44.8911422Z   PAD_WIDE: true
+2026-12-26T11:05:44.8911607Z   PAD_PACKET: true
+2026-12-26T11:05:44.8911794Z   PAD_PINNED: true
+2026-12-26T11:05:44.8911974Z   PAD_SPECIALIZED: true
+2026-12-26T11:05:44.8912168Z   PAD_OWNED: true
+2026-12-26T11:05:44.8912349Z   PAD_NOTE_TILES: true
+2026-12-26T11:05:44.8912541Z   PAD_STACK_QUICK: true
+2026-12-26T11:05:44.8912802Z   CLEAN_WARP_ONLY: false
+2026-12-26T11:05:44.8913014Z   CLEAN_WARP_CONTINUITY: false
+2026-12-26T11:05:44.8913488Z   CLEAN_WARP_PARTIAL: false
+2026-12-26T11:05:44.8913710Z   CLEAN_WARP_STAGE: false
+2026-12-26T11:05:44.8913922Z   CLEAN_WARP_AGGREGATE: false
+2026-12-26T11:05:44.8914158Z   CLEAN_WARP_AMP_DEPENDENCIES: false
+2026-12-26T11:05:44.8914402Z   CLEAN_WARP_AGGREGATE_STAGE: false
+2026-12-26T11:05:44.8914641Z   CLEAN_WARP_AGGREGATE_DIRECT: false
+2026-12-26T11:05:44.8914880Z   CLEAN_WARP_DRIVE: false
+2026-12-26T11:05:44.8915081Z   CLEAN_WARP_LIFECYCLE: false
+2026-12-26T11:05:44.8915295Z   CLEAN_WARP_AGE_GAIN: false
+2026-12-26T11:05:44.8915509Z   CLEAN_WARP_AGE_ONSET_FILTER: false
+2026-12-26T11:05:44.8915736Z   CLEAN_WARP_TAIL_AGE: false
+2026-12-26T11:05:44.8915950Z   CLEAN_WARP_AGE_PACKET: false
+2026-12-26T11:05:44.8916167Z   CLEAN_WARP_LFO_COHORT: false
+2026-12-26T11:05:44.8916386Z   CLEAN_WARP_PACKET_CAPTURE: false
+2026-12-26T11:05:44.8916621Z   CLEAN_WARP_NOTE_CAPTURE: false
+2026-12-26T11:05:44.8916859Z   CLEAN_WARP_DEFERRED_SOURCE: false
+2026-12-26T11:05:44.8917104Z   CLEAN_WARP_V_STAGE: false
+2026-12-26T11:05:44.8917330Z   CLEAN_WARP_PENDING_DRAIN: false
+2026-12-26T11:05:44.8917560Z   CLEAN_WARP_PACKED: false
+2026-12-26T11:05:44.8917761Z   STAGE_ONLY: false
+2026-12-26T11:05:44.8917949Z   INTERMEDIATE_ONLY: false
+2026-12-26T11:05:44.8918154Z   LEGACY_DEPENDENCY: false
+2026-12-26T11:05:44.8918352Z   LEGACY_ONLY: false
+2026-12-26T11:05:44.8918619Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-26T11:05:44.8919068Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-26T11:05:44.8919521Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-26T11:05:44.8919921Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-26T11:05:44.8920317Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-26T11:05:44.8920626Z ##[endgroup]
