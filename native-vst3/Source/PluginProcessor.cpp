@@ -42,6 +42,7 @@
 #include "VoiceOnsetFade.h"
 #include "TranceArpLegacyGates.h"
 #include "PluginProcessor.h"
+#include "FigBugInfinityStack.h"
 #include "StableNeutralRange.h"
 #include "SampleRead.h"
 #include "CustomTableQuality.h"
@@ -519,9 +520,10 @@ const std::vector<infinity::PackedBuiltinFrame>& builtinPackedMip0Bank(){
 }
 #endif
 }
+static const infinity::PhysicalWaveBank& infinityPhysicalFrames(){static const auto physical=infinity::PhysicalWaveBank::build();return *physical;}
 float SpaceInfinityProcessor::oscillatorFrameSample(double phase,int wave,float position,double phaseIncrement,bool bandlimited,bool forceTable,float lodHint){
     wave=juce::jlimit(0,51,wave);if(wave==30)return 0;position=juce::jlimit(0.0f,1.0f,position);
-    if(bandlimited&&wave>=4&&wave<=9){static const auto physical=infinity::PhysicalWaveBank::build();return physical->sample(phase,wave,position,phaseIncrement,lodHint);}
+    if(bandlimited&&wave>=4&&wave<=9)return infinityPhysicalFrames().sample(phase,wave,position,phaseIncrement,lodHint);
     if(position==0&&wave<30&&!(bandlimited&&(wave>=3||forceTable)))return oscillatorSample(phase,wave);
     const auto& bank=builtinTableBank();
     const int family=wave>30?wave-1:wave;
@@ -1024,6 +1026,19 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
         }
     }
 
+    // FigBug retriggered unison distributes the oscillator phases equally.
+    // Retain Infinity's authored start offset; random/free-running phase
+    // controls continue using the existing per-note phase history.
+    if(diagnosticFigBugBasic&&source==0&&param("manualUnison")>.5f&&param("modernUnison")>.5f&&param("cleanVCO")>.5f&&int(param("osc1Warp"))==0&&int(param("osc2Warp"))==0){
+        const char* counts[]{"osc1Unison","osc2Unison"},* modes[]{"osc1UnisonMode","osc2UnisonMode"},* stacks[]{"osc1Stack","osc2Stack"},* resets[]{"osc1PhaseReset","osc2PhaseReset"},* starts[]{"osc1Phase","osc2Phase"},* wts[]{"osc1WTSpread","osc2WTSpread"};
+        for(int oscillator=0;oscillator<2;++oscillator){
+            const int count=int(param(counts[oscillator]));
+            if(count<2||count>8||int(param(modes[oscillator]))!=0||int(param(stacks[oscillator]))!=0||param(wts[oscillator])!=0.f||param(resets[oscillator])<=.5f)continue;
+            auto& phases=oscillator==0?found->phaseA:found->phaseB;
+            const double start=param(starts[oscillator]);
+            for(int tap=0;tap<count;++tap){const double x=start+double(tap)/count;phases.data()[tap]=x-std::floor(x);}
+        }
+    }
     if(int(param("noiseMode"))==2){found->noiseState=0x1d872b41u;found->noiseMemory=0;}
     found->noisePosition=0;found->noiseVariation=int(param("noiseMode"))==2?1.:.94+.12*double((int(param("noiseMode"))==1?freeNoiseState:found->noiseState)&65535)/65535.;
     found->source=source;found->sampleZone=zone;
@@ -1276,6 +1291,20 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     }
     const float wtSpread[]{param("osc1WTSpread"),param("osc2WTSpread")},warpSpread[]{param("osc1WarpSpread"),param("osc2WarpSpread")};
     const bool modernUnison=param("modernUnison")>.5f;
+    std::array<bool,2> figBugEligible{};
+    std::array<infinity::rebuild::Plan,2> figBugPlans{};
+    if(diagnosticFigBugBasic&&manualUnison&&modernUnison&&warp1==0&&warp2==0&&param("cleanVCO")>.5f){
+        const int counts[]{unison1,unison2};
+        for(int i=0;i<2;++i){const auto& u=unisonSettings[size_t(i)];
+            if(counts[i]>=2&&counts[i]<=8&&u.mode==0&&u.stack==0&&wtSpread[i]==0.f){
+                infinity::rebuild::FigBugParams p;p.voices=counts[i];p.detune=2*u.range*u.amount/100.f;p.spread=1.f;p.gain=.5f;
+                figBugPlans[size_t(i)]=infinity::rebuild::figBugPlan(p);figBugEligible[size_t(i)]=true;
+                infinity::UnisonRateRamp::Rates next{};std::copy_n(figBugPlans[size_t(i)].ratio.begin(),counts[i],next.begin());
+                figBugRateRamps[size_t(i)].prepare(next,counts[i],counts[i],juce::jmax(1,int(sr*.012)));
+            }
+        }
+    }
+    for(int i=0;i<2;++i)if(!figBugEligible[size_t(i)])figBugRateRamps[size_t(i)].reset();
     const bool voiced=circuitVoicing.load(std::memory_order_relaxed);
     const float detuneA=modernUnison?param("osc1Detune")*.04f:detune*param("osc1Spread"),detuneB=modernUnison?param("osc2Detune")*.04f:detune*param("osc2Spread");
     const float spreadA=modernUnison?1:param("osc1Spread"),spreadB=modernUnison?1:param("osc2Spread"),blendA=param("osc1Blend"),blendB=param("osc2Blend");
@@ -1683,6 +1712,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             const bool refreshCompact=compactBoundsNeeded[osc]&&(s==0||!unisonRateRamps[osc].settled());
 #endif
             unisonRateRamps[osc].advance(stackGeometry[osc].total);
+            if(figBugEligible[osc])figBugRateRamps[osc].advance(figBugPlans[osc].count);
 #if defined(__x86_64__) || defined(_M_X64)
             if(refreshCompact){
                 const auto& ratios=unisonRateRamps[osc].rates;
@@ -2217,6 +2247,20 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 const float widthBalance=voiced&&count>1?(width==baseStackWidth[size_t(oscillator)]?baseStackWidthGain[size_t(oscillator)]:1/std::sqrt(1+width*width*geometry.spreadPower)):1.f;
                 const float stackLevel=gain*widthBalance*stackInverseNorm[size_t(oscillator)];
+                // Native wavetable source only. Preserve the entire existing downstream
+                // signature, pan, A/B Melt, analogue/ZDF filters, VCA and effects graph.
+                if(figBugEligible[oscIndex]&&v.source==0&&warp==0&&geometry.total==count&&voiceDetune==smoothedDetune&&rate>0&&std::isfinite(rate)&&std::isfinite(scan)&&(shape!=1||detail[5]==0.f)){
+                    infinity::rebuild::InfinityTableView frame;
+                    if(shape==30){auto q=renderTable.quality->frameRead(scan);frame={q.first,q.second,q.blend};}
+                    else if(shape>=4&&shape<=9){auto q=infinityPhysicalFrames().frameRead(shape,scan);frame={q.first,q.second,q.blend};}
+                    else if(shape>=0&&shape<=51){const auto q=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));frame={q.first,q.second,q.frameMix};}
+                    if(frame.first){
+                        const auto& ramp=figBugRateRamps[oscIndex];
+                        const double bound=rate/(1024.*ramp.topMipRateLimit());
+                        infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain,frame,bound,raw,rawSide);
+                        figBugTapSamples+=uint64_t(count);rememberWarp();return;
+                    }
+                }
                 if(sparseEligible&&stackLevel*stackMinWeight[oscIndex]>0.f){
                     sparseOscWork.render(oscIndex,voiceSlot,phaseBank.data(),rates.data(),
                         geometry.weights.data(),geometry.stereoSpread.data(),rate,1.f,stackLevel,width,raw,rawSide);

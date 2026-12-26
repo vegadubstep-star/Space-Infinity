@@ -36,6 +36,10 @@ public:
         }
         return result;
     }
+    CustomTableQuality::FrameRead frameRead(int wave,float scan)const noexcept {
+        if(wave<first||wave>=first+families)return {};
+        return quality[size_t(wave-first)]->frameRead(scan);
+    }
     float sample(double phase,int wave,float scan,double increment,float lodHint=-1) const noexcept {
         if(wave<first||wave>=first+families)return 0;
         return quality[size_t(wave-first)]->sample(phase,scan,increment,lodHint);

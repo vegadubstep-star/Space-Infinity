@@ -1,0 +1,34 @@
+name: Infinity actual FigBug source integration
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - 'native-vst3/Source/PluginProcessor.cpp'
+      - 'native-vst3/Source/PluginProcessor.h'
+      - 'native-vst3/Source/FigBugInfinityStack.h'
+      - 'native-vst3/Tests/FigBugIntegratedSmoke.h'
+      - '.github/workflows/infinity-figbug-integration.yml'
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure real Infinity processor with standalone test route
+        run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+      - name: Build actual processor, existing UI and dependencies
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+      - name: Measure actual eight-voice source with Infinity pad and analogue graph
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force core-audit | Out-Null
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
+          & $exe.FullName --figbug-integrated-0928 | Tee-Object core-audit/INTEGRATED.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Real processor integration test failed.' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-figbug-integration-windows
+          path: core-audit/

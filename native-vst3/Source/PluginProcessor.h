@@ -62,6 +62,9 @@ public:
         diagnosticRenderRate=multiplier==1?1:multiplier==2?2:processingOversampling;
     }
     int rateArchitectureForTesting() const noexcept {return renderOversampling;}
+    void useFigBugBasicForTesting(bool enabled) noexcept {diagnosticFigBugBasic=enabled;figBugTapSamples=0;}
+    uint64_t figBugTapSamplesForTesting() const noexcept{return figBugTapSamples;}
+    int figBugActiveNotesForTesting()const noexcept {int n=0;for(const auto& v:voices)n+=v.active;return n;}
     // Test-only, set before prepare; not a host or preset parameter.
     void useNativeEdgeQualityForTesting(bool enabled) noexcept {diagnosticNativeEdges=enabled;}
     void useRawTriangleSlopeForTesting(bool enabled) noexcept {diagnosticRawTriangleSlope=enabled;}
@@ -321,6 +324,9 @@ private:
     const float* preparedCompactMip=nullptr;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;
+    bool diagnosticFigBugBasic=false;
+    uint64_t figBugTapSamples=0;
+    std::array<infinity::UnisonRateRamp,2> figBugRateRamps;
     int renderOversampling=processingOversampling;
     juce::dsp::Oversampling<float>& activeOversampler() noexcept {return economyOversampling?*economyOversampling:oversampling;}
     juce::MidiBuffer highRateMidi;
