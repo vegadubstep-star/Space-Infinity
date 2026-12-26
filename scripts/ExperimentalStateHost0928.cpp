@@ -48,7 +48,12 @@ int main(int argc,char** argv) {
                     if(p->isAutomatable()&&!p->isMetaParameter()) {
                         float target=.73f;
                         const int steps=p->getNumSteps();
-                        if(p->isDiscrete()&&steps>1&&steps<1000000)
+                        // This VST3 reports the two APVTS 1..16 integer unison
+                        // counts as continuous host parameters. Use the exact
+                        // normalized value of 8 (7/15), not fractional 0.73.
+                        if(name=="oscillator 1 unison"||name=="oscillator 2 unison")
+                            target=7.f/15.f;
+                        else if(p->isDiscrete()&&steps>1&&steps<1000000)
                             target=std::round(target*float(steps-1))/float(steps-1);
                         p->setValueNotifyingHost(target);
                         sentinels.push_back(i);
@@ -57,7 +62,11 @@ int main(int argc,char** argv) {
             }
             flush();
             for(int i:sentinels){
-                auto* p=params[i];rows.add(juce::String(i)+"\t"+p->getName(256)+"\t"+juce::String(p->getValue(),9));
+                auto* p=params[i];
+                const auto name=p->getName(256).toLowerCase();
+                if(name=="oscillator 1 unison"||name=="oscillator 2 unison")
+                    require(std::abs(p->getValue()-7.f/15.f)<=1.e-5f,"eight-voice sentinel not set exactly");
+                rows.add(juce::String(i)+"\t"+p->getName(256)+"\t"+juce::String(p->getValue(),9));
             }
             require(rows.size()>=5,"too few actual project-state sentinel parameters");
         } else {

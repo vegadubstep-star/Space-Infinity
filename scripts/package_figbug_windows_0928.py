@@ -17,6 +17,7 @@ old=singleton(R/'rollback0927','SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe')
 oldProof=singleton(R/'rollback0927','Provenance.json')
 proof=read(oldProof);rollback=read(A/'EXPERIMENTAL_ROLLBACK.json')
 assert rollback['state_roundtrip'] and rollback['owner_preserved'] and rollback['fresh_upgrade_remove'] and rollback['old_state_control']
+assert 'EXACT VST3 STATE PREFLIGHT PASS' in (A/'STATE_PREFLIGHT.txt').read_text(encoding='utf-8-sig')
 assert proof['setup_sha256']==sha(old)==rollback['old_setup_sha256']
 assert proof['commit']=='ebf805e2f38e2148f35be90212158c2ee6ec4cd8'
 pin=read(A/'EXPERIMENTAL_FACTORY_PIN.json')
@@ -136,7 +137,7 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
        'Licenses/FIGBUG-GIN-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Gin/LICENSE'),
        'Licenses/FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Wavetable/LICENSE'),
        'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
-for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_16NOTE_512_SELECTION.json','FIGBUG_16NOTE_512_REPEAT_FAIL.txt','CACHED_BUILD_REUSE.json','FIGBUG_INTEGRATED_REPEAT.txt','QUALIFIED_SOURCE_SELECTION.json','DELIVERY_CACHE_REUSE.json','PRIOR_INSTALLER_TESTS.txt','PRIOR_ROLLBACK_TESTS.txt']:
+for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_16NOTE_512_SELECTION.json','FIGBUG_16NOTE_512_REPEAT_FAIL.txt','CACHED_BUILD_REUSE.json','FIGBUG_INTEGRATED_REPEAT.txt','QUALIFIED_SOURCE_SELECTION.json','DELIVERY_CACHE_REUSE.json','PRIOR_INSTALLER_TESTS.txt','PRIOR_ROLLBACK_TESTS.txt','STATE_PREFLIGHT.txt']:
     files['Reports/'+name]=A/name
 provenance={'commit':delivery['qualified_source_commit'],'workflow_run':os.environ['GITHUB_RUN_ID'],'delivery_commit':os.environ['GITHUB_SHA'],'qualification_workflow_run':delivery['qualified_workflow_run'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'probe_source_commit':selection['probe_source_commit'],'probe_source_run':selection['probe_source_run'],'prior_16_source_run':selection['prior_16_source_run'],'prior_16_source_commit':selection['prior_16_source_commit'],'cache_reused':cache['cache_reused'],'misses':sum(x['misses'] for x in cases+repeated),'callbacks':sum(x['callbacks'] for x in cases+repeated)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())

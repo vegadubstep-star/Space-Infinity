@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 4
+          fetch-depth: 8
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,16 +54,49 @@ jobs:
           python scripts/reuse_verified_figbug_0928.py prepare
           cmake --build native-vst3/build --config Release --target SpaceInfinityExperimentalStateHost --parallel 2
           python scripts/reuse_verified_figbug_0928.py verify
-      - name: Build actual Windows x64 installer and portable VST3
+      - name: Preflight exact cached VST3 old-new-old project state
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          $ErrorActionPreference='Stop'
+          $new=Get-Item 'native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3'
+          $oldPort=Get-ChildItem release/rollback0927 -Recurse -Filter 'SPACE_INFINITY_0.9.27_Windows_x64_VST3.zip'
+          $proof=Get-ChildItem release/rollback0927 -Recurse -Filter 'Provenance.json'
+          if (@($oldPort).Count -ne 1 -or @($proof).Count -ne 1) { throw 'Missing baseline' }
+          $p=Get-Content -Raw $proof.FullName | ConvertFrom-Json
+          if ((Get-FileHash $oldPort.FullName).Hash.ToLower() -ne $p.portable_sha256) { throw 'Baseline digest mismatch' }
+          $temp=Join-Path $env:RUNNER_TEMP 'infinity-state-preflight'
+          New-Item -ItemType Directory -Force $temp | Out-Null
+          Expand-Archive -LiteralPath $oldPort.FullName -DestinationPath $temp
+          $old=Join-Path $temp 'SPACE INFINITY.vst3'
+          $hostExe=(Get-Item 'native-vst3/build/SpaceInfinityExperimentalStateHost_artefacts/Release/SpaceInfinityExperimentalStateHost.exe').FullName
+          function Test-State($op, $bundle, $from, $to) {
+            & $hostExe $op $bundle $from $to | Tee-Object -FilePath release/audit/STATE_PREFLIGHT.txt -Append
+            if ($LASTEXITCODE -ne 0) { throw "Preflight state test failed: $op $bundle" }
+          }
+          Test-State capture $old 'unused' (Join-Path $temp 'oldstate')
+          Test-State restore $old (Join-Path $temp 'oldstate') (Join-Path $temp 'oldcontrol')
+          Test-State restore $new.FullName (Join-Path $temp 'oldstate') (Join-Path $temp 'newstate')
+          Test-State restore $old (Join-Path $temp 'newstate') (Join-Path $temp 'backstate')
+          'EXACT VST3 STATE PREFLIGHT PASS' | Tee-Object -FilePath release/audit/STATE_PREFLIGHT.txt -Append
+          Remove-Item -LiteralPath $temp -Recurse -Force
+      - name: Locate or install Inno Setup compiler
+        timeout-minutes: 6
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $iscc=Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
           if (!(Test-Path $iscc)) {
             choco install innosetup --yes --no-progress
             if ($LASTEXITCODE -ne 0) { throw 'Free Inno Setup installation failed.' }
           }
-          & scripts/package-windows.ps1 -InnoCompiler $iscc
+          if (!(Test-Path $iscc)) { throw 'Inno Setup compiler missing' }
+          "INFINITY_ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build actual Windows x64 installer and portable VST3
+        timeout-minutes: 8
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          & scripts/package-windows.ps1 -InnoCompiler $env:INFINITY_ISCC
       - name: Actual fresh, in-use protection, upgrade and removal tests
         shell: pwsh
         run: |
