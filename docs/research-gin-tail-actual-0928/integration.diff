@@ -1,0 +1,142 @@
+--- work/gin-actual-cohort/local/native-vst3/Source/PluginProcessor.cpp	2026-12-26 20:05:11.303326059 +0000
++++ work/gin-tail-actual/local/native-vst3/Source/PluginProcessor.cpp	2026-12-26 20:20:32.893050266 +0000
+@@ -1709,6 +1709,7 @@
+     // path restores the exact original Voice fields. New age means noteOn
+     // reset the slot, never restore old state into a new generation.
+     padframe0928::Bank padFrameBank;
++    infinity::gin0928::tail::Bank ginTailBank;
+     struct GinDeferred {
+         padframe0928::Packet downstream;
+         infinity::gin0928::Input a,b;
+@@ -1931,7 +1932,7 @@
+         // The existing frame-bank condition guarantees that no original
+         // downstream per-note state or mixer result was consumed before this
+         // frame boundary. No future MIDI or note state enters this packet.
+-        const auto consumeGin=[&](size_t voiceSlot,const infinity::gin0928::CohortLane& a,
++        const auto prepareGinAB=[&](size_t voiceSlot,const infinity::gin0928::CohortLane& a,
+                                   const infinity::gin0928::CohortLane& b,bool vectorA,bool vectorB){
+             const auto& q=ginDeferred[voiceSlot];auto& v=voices[voiceSlot];
+             auto packet=q.downstream;
+@@ -1973,7 +1974,15 @@
+                 sourcePanGains[1].apply(mid,sidePart);raw=beforeB+mid;rawSide=beforeSideB+sidePart;}
+             v.unisonFades[1].apply(unisonTopology[1],beforeB,beforeSideB,raw,rawSide,topologyFadeLength,inverseTopologyFade);
+             bypass+=(raw-beforeB)*(1-live[6]);bypassSide+=(rawSide-beforeSideB)*(1-live[6]);raw=beforeB+(raw-beforeB)*live[6];rawSide=beforeSideB+(rawSide-beforeSideB)*live[6];
+-            if(v.source==0&&melt>0&&voiceGain1>0.000001f&&voiceGain2>0.000001f){const auto filtered=studio::oscillatorMelt(raw,rawSide,melt),direct=studio::oscillatorMelt(bypass,bypassSide,melt);raw=filtered[0];rawSide=filtered[1];bypass=direct[0];bypassSide=direct[1];}
++            packet.raw=raw;packet.rawSide=rawSide;packet.bypass=bypass;packet.bypassSide=bypassSide;
++            framePackets[voiceSlot]=packet;
++        };
++        const auto consumeGinRest=[&](size_t voiceSlot,bool meltPrepared){
++            const auto& q=ginDeferred[voiceSlot];auto& v=voices[voiceSlot];
++            auto packet=framePackets[voiceSlot];
++            float raw=packet.raw,rawSide=packet.rawSide,rawSub=packet.rawSub,bypass=packet.bypass,bypassSide=packet.bypassSide;
++            const float voiceGain1=packet.voiceGain1,voiceGain2=packet.voiceGain2;
++            if(!meltPrepared&&v.source==0&&melt>0&&voiceGain1>0.000001f&&voiceGain2>0.000001f){const auto filtered=studio::oscillatorMelt(raw,rawSide,melt),direct=studio::oscillatorMelt(bypass,bypassSide,melt);raw=filtered[0];rawSide=filtered[1];bypass=direct[0];bypassSide=direct[1];}
+             // Reserve mixer headroom before either filter path. Never attenuate
+             // a sub-only patch or change the phase-modulation source.
+             if(v.subEnvelope>0.f&&(v.source==0||sampleLayer)){
+@@ -2014,6 +2023,9 @@
+ #endif
+         const auto consumePadPacket=[&](padframe0928::Packet& packet,bool prepared){
+             const auto voiceSlot=packet.slot;auto& v=voices[voiceSlot];
++#if defined(__x86_64__) || defined(_M_X64)
++            ginTailBank.release(voiceSlot,v);
++#endif
+             float raw=packet.raw,rawSide=packet.rawSide;
+             const float rawSub=packet.rawSub,bypass=packet.bypass,bypassSide=packet.bypassSide,foundation=packet.foundation;
+             const float voiceSignature=packet.voiceSignature,voiceFc=packet.voiceFc,voiceOnePole=packet.voiceOnePole,voiceRes=packet.voiceRes;
+@@ -2198,7 +2210,7 @@
+             // This proof does not suppress LFO/envelope updates or modulation.
+             const bool localAttackNeeded=localAttackDependency&&shareControls&&!v.released&&
+                 (curvedAmpActive?v.curvedAmp.stage==0:!v.decaying);
+-            const bool boundedGinMath=diagnosticGinSource==4&&ginBlock&&v.source==0;
++            const bool boundedGinMath=(diagnosticGinSource==4||diagnosticGinSource==6)&&ginBlock&&v.source==0;
+             const auto ginExp2=[&](float exponent){return boundedGinMath?infinity::gin0928::math::exp2(exponent):std::exp2(exponent);};
+             const bool calculateAttack=!shareNoteControls||localAttackNeeded;
+             const float voiceAttack=calculateAttack?juce::jlimit(0.0f,ampScale,movingModulation[4]==0?attack:attack*ginExp2(movingModulation[4]*3)):noteControls.attack;
+@@ -3266,6 +3278,7 @@
+             }
+ #endif
+ #if defined(__x86_64__) || defined(_M_X64)
++            ginTailBank.release(voiceSlot,v);
+             if(diagnosticPadFrameBank)padFrameBank.release(voiceSlot,v);
+ #endif
+             if(voiceSignature>0)v.signature.preFilter(raw,rawSide,voiceSignature,signatureCoefficients);
+@@ -3413,7 +3426,7 @@
+                     b[n]={q.b,v.phaseB.data(),&diagnosticGinHint[k][1]};
+                 }
+                 const bool full=(ginMask&mask)==mask;
+-                const bool bounded=diagnosticGinSource==4;
++                const bool bounded=(diagnosticGinSource==4||diagnosticGinSource==6);
+                 const bool va=full&&infinity::gin0928::eightNotes(*diagnosticGinBank,unisonRates1.data(),a,bounded);
+                 const bool vb=full&&infinity::gin0928::eightNotes(*diagnosticGinBank,unisonRates2.data(),b,bounded);
+                 diagnosticGinCounts[4]+=uint64_t(va)+uint64_t(vb);
+@@ -3421,7 +3434,21 @@
+                 // A and B must be committed in original order. The B
+                 // addition uses the actual post-A incoming accumulator;
+                 // never pre-subtract an isolated B contribution.
+-                for(size_t n=0;n<8;++n)if(ginMask&(uint32_t(1)<<(base+n)))consumeGin(base+n,a[n],b[n],va,vb);
++                const bool liftMelt=diagnosticGinSource>=5&&full;
++                if(liftMelt){
++                    for(size_t n=0;n<8;++n)prepareGinAB(base+n,a[n],b[n],va,vb);
++                    infinity::gin0928::tail::meltEight(framePackets.data(),base,melt,bounded?&diagnosticGinBank->tanhTable:nullptr);
++                    // Positive active melt coverage, independent of source weight.
++                    for(size_t n=0;n<8;++n){
++                        const auto& packet=framePackets[base+n];
++                        if(melt>0&&packet.voiceGain1>1.e-6f&&packet.voiceGain2>1.e-6f)++diagnosticGinCounts[6];
++                        consumeGinRest(base+n,true);
++                    }
++                }else{
++                    for(size_t n=0;n<8;++n)if(ginMask&(uint32_t(1)<<(base+n))){
++                        prepareGinAB(base+n,a[n],b[n],va,vb);consumeGinRest(base+n,false);
++                    }
++                }
+             }
+         }
+         if(padFrameMask){
+@@ -3433,10 +3460,35 @@
+                 const bool full=(padFrameMask&mask)==mask;
+                 if(full){
+                     for(size_t k=base;k<base+8;++k)padFrameBank.acquire(k,voices[k]);
+-                    padframe0928::runEight(padFrameBank,framePackets.data(),base,filterMode,signatureCoefficients,inputColour,{character,warmthDrive,warmthBias,warmthCentre,warmthScale},preFilterDrive>0,diagnosticGinSource==4&&ginBlock?&diagnosticGinBank->tanhTable:nullptr);
++                    padframe0928::runEight(padFrameBank,framePackets.data(),base,filterMode,signatureCoefficients,inputColour,{character,warmthDrive,warmthBias,warmthCentre,warmthScale},preFilterDrive>0,(diagnosticGinSource==4||diagnosticGinSource==6)&&ginBlock?&diagnosticGinBank->tanhTable:nullptr);
+                     if(diagnosticCountPadTables)++diagnosticPadFrameGroups;
+                 }
+-                for(size_t k=base;k<base+8;++k)if(padFrameMask&(uint32_t(1)<<k))consumePadPacket(framePackets[k],full);
++                const bool liftTail=diagnosticGinSource>=5&&full&&(ginMask&mask)==mask;
++                if(liftTail){
++                    float level[8];infinity::SecondaryFilter* secondaryState[8];
++                    for(size_t n=0;n<8;++n){
++                        const auto k=base+n;auto& v=voices[k];
++                        ginTailBank.acquire(k,v);
++                        level[n]=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
++                        secondaryState[n]=&v.secondaryFilter;
++                    }
++                    const infinity::gin0928::tail::Controls controls{filterMode,character,dcCoefficient,drive,voltageBlend,matchFilter,signatureCoefficients,secondary,colour,voltageColour};
++                    infinity::gin0928::tail::Result result;
++                    infinity::gin0928::tail::runEight(ginTailBank,framePackets.data(),base,level,secondaryState,controls,
++                        diagnosticGinSource==6?&diagnosticGinBank->tanhTable:nullptr,result);
++                    ++diagnosticGinCounts[7];
++                    for(size_t n=0;n<8;++n){
++                        const size_t k=base+n;auto& v=voices[k];const auto& packet=framePackets[k];
++                        if(matchFilter){filterInputPower+=result.inputPower[n];filterOutputPower+=result.outputPower[n];}
++                        float voiceL=result.left[n],voiceR=result.right[n];
++                        if(nativeCircuitOnset&&v.declickRemaining>0&&v.source==0)
++                            infinity::VoiceOnsetFade::beforeCircuit(voiceL,voiceR,v.declickRemaining,v.declickLength,true);
++                        float centreWeight=0.f;
++                        if(voiced){centreWeight=1-std::max({packet.voiceGain1>1.e-8f?std::abs(pan[0]):0.f,packet.voiceGain2>1.e-8f?std::abs(pan[1]):0.f,packet.voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,packet.voiceNoise>1.e-8f?std::abs(pan[3]):0.f});}
++                        postFrame.audio[2*k]=voiceL;postFrame.audio[2*k+1]=voiceR;postFrame.centreWeight[k]=centreWeight;
++                        postFrame.mask|=uint32_t(1)<<k;
++                    }
++                }else for(size_t k=base;k<base+8;++k)if(padFrameMask&(uint32_t(1)<<k))consumePadPacket(framePackets[k],full);
+             }
+         }
+         if(batchPost){
+@@ -3476,7 +3528,7 @@
+         }
+     }
+ #if defined(__x86_64__) || defined(_M_X64)
+-    for(size_t k=0;k<padframe0928::notes;++k)padFrameBank.release(k,voices[k]);
++    for(size_t k=0;k<padframe0928::notes;++k){ginTailBank.release(k,voices[k]);padFrameBank.release(k,voices[k]);}
+ #endif
+     for(size_t lfo=0;lfo<3;++lfo)if(lfoEnabled[lfo])displayedLfoPhase[lfo].store(timing[lfo].position(designerPhase[lfo]),std::memory_order_relaxed);
+     flushSparse(false);

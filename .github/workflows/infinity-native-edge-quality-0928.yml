@@ -24,6 +24,7 @@ jobs:
     env:
       GIN_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-actual]') }}
       GIN_COHORT_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-cohort-actual]') }}
+      GIN_TAIL_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-tail-actual]') }}
       PAD_FRAME_BANK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-frame-bank]') }}
       PAD_WIDE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-wide]') }}
       PAD_PACKET: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-packet]') }}
@@ -139,6 +140,12 @@ jobs:
           cp scripts/gin-cohort-actual-0928/Source/* native-vst3/Source/
           cp scripts/gin-cohort-actual-0928/cohort-test.cpp native-vst3/Tests/GinActualCohortTest0928.cpp
           python scripts/inject_gin_cohort_actual_0928.py
+      - name: Inject full-rate Gin melt and post-filter note cohort
+        if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.GIN_ACTUAL == 'true' && env.GIN_COHORT_ACTUAL == 'true' && env.GIN_TAIL_ACTUAL == 'true'
+        run: |
+          cp scripts/gin-tail-actual-0928/Source/* native-vst3/Source/
+          cp scripts/gin-tail-actual-0928/Tests/* native-vst3/Tests/
+          python scripts/inject_gin_tail_actual_0928.py
       - name: Inject exact serial independent-note tile
         if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.PAD_NOTE_TILES == 'true'
         run: python scripts/inject_pad_note_tiles_0928.py
@@ -231,6 +238,12 @@ jobs:
           cmake --build native-vst3/build --config Release --target SpaceInfinityGinActualCohort0928 --parallel 2
           set -o pipefail
           native-vst3/build/Release/SpaceInfinityGinActualCohort0928.exe | tee release/native-edge-quality/gin-actual-cohort-source.log
+      - name: Actual MSVC melt and post-filter note-cohort differential
+        if: env.GIN_TAIL_ACTUAL == 'true' && steps.compile.outcome == 'success'
+        run: |
+          cmake --build native-vst3/build --config Release --target SpaceInfinityGinActualTail0928 --parallel 2
+          set -o pipefail
+          native-vst3/build/Release/SpaceInfinityGinActualTail0928.exe | tee release/native-edge-quality/gin-actual-tail.log
       - name: Actual MSVC pinned media cancellation and sum stress
         if: env.PAD_PINNED == 'true' && steps.compile.outcome == 'success'
         run: |
@@ -246,7 +259,9 @@ jobs:
       - name: Actual 4x paired real factory pad quick test and exact output comparison
         if: env.PAD_STACK_QUICK == 'true' && steps.compile.outcome == 'success'
         run: |
-          if [ "$GIN_COHORT_ACTUAL" = true ]; then
+          if [ "$GIN_TAIL_ACTUAL" = true ]; then
+            python scripts/run_gin_tail_actual_0928.py
+          elif [ "$GIN_COHORT_ACTUAL" = true ]; then
             python scripts/run_gin_cohort_actual_0928.py
           elif [ "$GIN_ACTUAL" = true ]; then
             python scripts/run_gin_actual_0928.py
