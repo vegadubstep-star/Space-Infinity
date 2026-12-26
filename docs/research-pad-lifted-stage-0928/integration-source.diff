@@ -1,0 +1,150 @@
+--- work/coverage-fix/local/native-vst3/Source/PluginProcessor.cpp	2026-12-26 11:08:32.453083809 +0000
++++ work/lift-integrate/injected/native-vst3/Source/PluginProcessor.cpp	2026-12-26 11:57:12.662170725 +0000
+@@ -1,6 +1,9 @@
+ #include <tuple>
+ #include <optional>
+ #include "PadFrameBank0928.h"
++#if defined(__x86_64__) || defined(_M_X64)
++#include "PadLiftedStage0928.h"
++#endif
+ #include "CompactNativeMip.h"
+ #include "NoiseTransients.h"
+ #include "ActiveVoiceWork.h"
+@@ -3145,6 +3148,7 @@
+         std::array<uint64_t,4> legacy{};
+         std::array<uint64_t,5> lod{};
+         uint64_t kernelFrames=0,kernelTaps=0;
++        uint64_t liftedNotes=0,liftedAges=0,liftedRestarts=0;
+         uint64_t sharedReadHits=0,sharedReadMisses=0,packedStacks=0,packedPhaseMismatch=0;
+         std::array<double,3> blendAudit{};
+         std::array<uint64_t,8> packetCounts{};
+@@ -3153,7 +3157,7 @@
+         bool complete=false;
+     };
+     const auto makeOwnedStep=[&](auto specialization){
+-        return [specialization, curves, lfoSteps, timing, lfoMono, loopback, lfoModes, lfoEnabled, preparedLfos, timeRoutes, timeRouteCount, voiceSpecificLfos, declickValue=declick, ampScale, attack, release, sustain, attackStep, legacyAttackStep, decayStep, releaseFactor, releaseFactorSub, sampleLayer, sampleFidelity, samplePitchMod, wave, secondWave, warpEnvelope1, warpEnvelope2, warp1, warp2, filterKeyTrack, secondary, layerA, layerB, extensionDriftA, extensionDriftB, warpEnvDepthA, warpEnvDepthB, warpAmount1, warpAmount2, tune1, tune2, unison1Value=unison1, unison2Value=unison2, sharedUnisonValue=sharedUnison, newKernels, trackKernels, manualUnisonValue=manualUnison, unisonSettings, wtSpread, warpSpread, voiced, spreadA, spreadB, blendA, blendB, pitchVelocity, pitchAmount, pitchAttack, pitchDecay, glideSeconds, glideStep, bodyProbeA, bodyProbeB, midProbeA, midProbeB, stackGeometry, unisonTopology, topologyFadeLength, inverseTopologyFade, noiseType, noiseMode, noiseAttackType, noisePitchRate, subRatio, subShape, cutoffSmoothing, subGainSmoothing, width1, width2, baseStackWidth, stackInverseNorm, baseStackWidthGain, stackMinWeight, stackMaxSpread, filterScale, filterA, filterD, filterS, filterR, independentWTPos, filterAmount, scanRoutes, scanRouteCounts, levelRoutes, levelRouteCounts, modernExpression, filterVelocity, ampVelocity, subEnabled, subLevel, transitionAmount, transitionTime, transitionExponent, transitionReverse, filterModeValue=filterMode, cleanVcoValue=cleanVco, stereoFilters, ampHold, filterHold, concertPitch, originalAmpCurves, originalFilterCurves, ampContour, filterContour, upgraded, timedEnvelope, dcCoefficient, driftSlew, driftInterval, studioFlow, matchFilter, refined, noiseMemoryCoefficient, noiseBandwidthGain, soundLife, modulation, drive, lfoDepth, groupedLocalLfos, groupedLocalControls, sparseEligibleBlock, localModulation, legacyDependencies, localMotionOnly, localAttackDependency, localCutoffDependency, curvedAmpActive, staticNoteControls, motionIndependentKinetics, renderWarp16, sr=sr, useAvx2SawValue=useAvx2Saw, signatureCoefficients=signatureCoefficients, pinkNoisePoles=pinkNoisePoles, diagnosticCountLegacyDependencies=diagnosticCountLegacyDependencies, diagnosticCountLegacyLod=diagnosticCountLegacyLod, diagnosticGuardedLegacyLod=diagnosticGuardedLegacyLod, diagnosticPadTablesValue=diagnosticPadTables, diagnosticCountPadTables=diagnosticCountPadTables, voiceCount=voiceWork.count, lowWeight=lowWeight.foundationRead(),ownedRawTable=diagnosticPadPinned&&(wave==30||secondWave==30)?renderTable.table.get():nullptr,ownedQuality=diagnosticPadPinned&&(wave==30||secondWave==30)?renderTable.quality.get():nullptr](const NoteTileFrame& context,size_t voiceSlot,OwnedNote& owned,NoteTileResult& result,const SpecialFrameReads* frameReads=nullptr) noexcept {
++        return [specialization, curves, lfoSteps, timing, lfoMono, loopback, lfoModes, lfoEnabled, preparedLfos, timeRoutes, timeRouteCount, voiceSpecificLfos, declickValue=declick, ampScale, attack, release, sustain, attackStep, legacyAttackStep, decayStep, releaseFactor, releaseFactorSub, sampleLayer, sampleFidelity, samplePitchMod, wave, secondWave, warpEnvelope1, warpEnvelope2, warp1, warp2, filterKeyTrack, secondary, layerA, layerB, extensionDriftA, extensionDriftB, warpEnvDepthA, warpEnvDepthB, warpAmount1, warpAmount2, tune1, tune2, unison1Value=unison1, unison2Value=unison2, sharedUnisonValue=sharedUnison, newKernels, trackKernels, manualUnisonValue=manualUnison, unisonSettings, wtSpread, warpSpread, voiced, spreadA, spreadB, blendA, blendB, pitchVelocity, pitchAmount, pitchAttack, pitchDecay, glideSeconds, glideStep, bodyProbeA, bodyProbeB, midProbeA, midProbeB, stackGeometry, unisonTopology, topologyFadeLength, inverseTopologyFade, noiseType, noiseMode, noiseAttackType, noisePitchRate, subRatio, subShape, cutoffSmoothing, subGainSmoothing, width1, width2, baseStackWidth, stackInverseNorm, baseStackWidthGain, stackMinWeight, stackMaxSpread, filterScale, filterA, filterD, filterS, filterR, independentWTPos, filterAmount, scanRoutes, scanRouteCounts, levelRoutes, levelRouteCounts, modernExpression, filterVelocity, ampVelocity, subEnabled, subLevel, transitionAmount, transitionTime, transitionExponent, transitionReverse, filterModeValue=filterMode, cleanVcoValue=cleanVco, stereoFilters, ampHold, filterHold, concertPitch, originalAmpCurves, originalFilterCurves, ampContour, filterContour, upgraded, timedEnvelope, dcCoefficient, driftSlew, driftInterval, studioFlow, matchFilter, refined, noiseMemoryCoefficient, noiseBandwidthGain, soundLife, modulation, drive, lfoDepth, groupedLocalLfos, groupedLocalControls, sparseEligibleBlock, localModulation, legacyDependencies, localMotionOnly, localAttackDependency, localCutoffDependency, curvedAmpActive, staticNoteControls, motionIndependentKinetics, renderWarp16, sr=sr, useAvx2SawValue=useAvx2Saw, signatureCoefficients=signatureCoefficients, pinkNoisePoles=pinkNoisePoles, diagnosticCountLegacyDependencies=diagnosticCountLegacyDependencies, diagnosticCountLegacyLod=diagnosticCountLegacyLod, diagnosticGuardedLegacyLod=diagnosticGuardedLegacyLod, diagnosticPadTablesValue=diagnosticPadTables, diagnosticCountPadTables=diagnosticCountPadTables, voiceCount=voiceWork.count, lowWeight=lowWeight.foundationRead(),ownedRawTable=diagnosticPadPinned&&(wave==30||secondWave==30)?renderTable.table.get():nullptr,ownedQuality=diagnosticPadPinned&&(wave==30||secondWave==30)?renderTable.quality.get():nullptr](const NoteTileFrame& context,size_t voiceSlot,OwnedNote& owned,NoteTileResult& result,const SpecialFrameReads* frameReads=nullptr,padlift0928::Age* liftedAge=nullptr) noexcept {
+         constexpr bool specialized=decltype(specialization)::value;
+         const auto declick=specialized?true:declickValue;
+         const auto unison1=specialized?16:unison1Value;
+@@ -4137,6 +4141,15 @@
+                 float mid=(noise-airMix*v.airNoiseMemory)*voiceNoise*.5f,sidePart=0;sourcePanGains[3].apply(mid,sidePart);raw+=mid*live[8];rawSide+=sidePart*live[8];bypass+=mid*(1-live[8]);bypassSide+=sidePart*(1-live[8]);
+             }
+             if(noiseAttackType)v.noisePosition=std::min(double(infinity::NoiseTransients::points),v.noisePosition+noisePitchRate*v.noiseVariation);
++            if(liftedAge){
++                // Save the current age, NOT the final note envelope.
++                const float level=(1-ampVelocity+ampVelocity*v.velocity)*v.env*0.14f*labLevel*((upgraded?1+v.calibration.gain*character*.025f:1)+v.calibration.gain*detail[4]*voiceLevelScale);
++                float centreWeight=0.f;
++                if(voiced){centreWeight=1-std::max({voiceGain1>1.e-8f?std::abs(pan[0]):0.f,voiceGain2>1.e-8f?std::abs(pan[1]):0.f,voiceSubLevel>1.e-8f?std::abs(pan[2]):0.f,voiceNoise>1.e-8f?std::abs(pan[3]):0.f});}
++                *liftedAge={raw,rawSide,rawSub,bypass,bypassSide,foundation,
++                    voiceFc,voiceOnePole,voiceRes,movingModulation[5],level,centreWeight,true};
++                return;
++            }
+             if(voiceSignature>0)v.signature.preFilter(raw,rawSide,voiceSignature,signatureCoefficients);
+             const float sourceCircuitScale=voiced&&tileVoiceSource!=0&&sampleFidelity?.14f:1.f;
+             if(character>0.0f){
+@@ -5511,6 +5524,7 @@
+         for(size_t i=0;i<d.tables.size();++i)diagnosticPadTableCounts[i]+=d.tables[i];
+         for(size_t i=0;i<d.legacy.size();++i)diagnosticLegacyDependenciesCalls[i]+=d.legacy[i];
+         for(size_t i=0;i<d.lod.size();++i)diagnosticLegacyLodCalls[i]+=d.lod[i];
++        padLiftedCounts[1]+=d.liftedNotes;padLiftedCounts[2]+=d.liftedAges;padLiftedCounts[3]+=d.liftedRestarts;
+         padSpecialCounts[3]+=d.sharedReadHits;padSpecialCounts[4]+=d.sharedReadMisses;
+         padSpecialCounts[6]+=d.packedStacks;padSpecialCounts[7]+=d.packedPhaseMismatch;
+         padBlendAudit[0]+=d.blendAudit[0];padBlendAudit[1]+=d.blendAudit[1];padBlendAudit[2]=std::max(padBlendAudit[2],d.blendAudit[2]);
+@@ -5626,6 +5640,56 @@
+             d.complete=true;
+         }
+     };
++    struct LiftedWideTile : SpecializedWideTile {
++        const infinity::SignatureCoefficients signature;
++        const infinity::SecondaryFilterSettings secondary;
++        const bool stereo,voiced,match,refined,studioFlow;
++        const double dc;
++        const float drive;
++        padlift0928::Controls stageControls;
++        std::array<padlift0928::NoteScratch,24> stageScratch;
++        padlift0928::NoteScratch duplicateStageScratch;
++        LiftedWideTile(const SpecializedOwnedStep& source,int n,
++            const infinity::SignatureCoefficients& c,const infinity::SecondaryFilterSettings& f,
++            bool st,bool vc,bool mt,bool rf,bool sf,double dcCoef,float dr) noexcept:
++            SpecializedWideTile(source,n),signature(c),secondary(f),stereo(st),voiced(vc),match(mt),refined(rf),studioFlow(sf),dc(dcCoef),drive(dr){}
++        void renderNote(OwnedNote& d,size_t owner,std::array<NoteTileResult,256>& dest,
++                        padlift0928::NoteScratch& scratch,const padowned0928::Status* status) noexcept {
++            const auto running=[&](){return !status||status->load(std::memory_order_acquire)==padowned0928::running;};
++            // Keep canonical private copy for an unexpected early retire.
++            // A cancelled worker exits without any canonical commit.
++            const OwnedNote initial=d;
++            bool qualified=true;
++            for(int j=0;j<length;++j){
++                if(!running())return;
++                scratch.age[size_t(j)].ready=false;
++                step(*frames[size_t(j)],owner,d,dest[size_t(j)],&reads[size_t(j)],&scratch.age[size_t(j)]);
++                if(!scratch.age[size_t(j)].ready){qualified=false;break;}
++            }
++            if(qualified){
++                if(!running())return;
++                if(!padlift0928::render(frames,length,stageControls,scratch,d.voice,d.post,dest,
++                    signature,secondary,stereo,voiced,match,refined,studioFlow,dc,drive,running))return;
++                ++d.liftedNotes;d.liftedAges+=uint64_t(length);d.complete=true;return;
++            }
++            d=initial;
++            for(int j=0;j<length;++j)dest[size_t(j)]=NoteTileResult{};
++            ++d.liftedRestarts;
++            for(int j=0;j<length;++j){
++                if(!running())return;
++                step(*frames[size_t(j)],owner,d,dest[size_t(j)],&reads[size_t(j)]);
++            }
++            d.complete=true;
++        }
++        void renderDuplicate(size_t owner) noexcept {
++            for(int j=0;j<length;++j)duplicateOutput[size_t(j)]=NoteTileResult{};
++            renderNote(duplicate,owner,duplicateOutput,duplicateStageScratch,nullptr);
++        }
++        void execute(size_t k,const padowned0928::Status* status) noexcept {
++            renderNote(notes[k],indices[k],output[k],stageScratch[k],status);
++        }
++    };
++    static_assert(sizeof(LiftedWideTile)<=padwide0928::capacity&&alignof(LiftedWideTile)<=64);
+     static_assert(sizeof(SpecializedWideTile)<=padwide0928::capacity&&alignof(SpecializedWideTile)<=64);
+     static_assert(sizeof(CompactWideTile)<=padwide0928::capacity&&alignof(CompactWideTile)<=64);
+     static_assert(sizeof(WideTile)<=padwide0928::capacity&&alignof(WideTile)<=64);
+@@ -5877,7 +5941,9 @@
+                 initOwned(tile.notes[k],tile.indices[k]);
+             }
+             for(int j=0;j<n;++j)tile.frames[size_t(j)].emplace(prepareNoteTileFrame(s+j));
+-            if constexpr(std::is_same_v<std::decay_t<decltype(tile)>,SpecializedWideTile>){
++            if constexpr(std::is_same_v<std::decay_t<decltype(tile)>,LiftedWideTile>)
++                tile.stageControls.prepare(tile.frames,n,tile.refined);
++            if constexpr(std::is_base_of_v<SpecializedWideTile,std::decay_t<decltype(tile)>>){
+                 const int shapes[2]={wave,secondWave};
+                 for(int j=0;j<n;++j){
+                     const auto& f=*tile.frames[size_t(j)];
+@@ -5962,13 +6028,22 @@
+                       cleanVco&&manualUnison&&declick&&sharedUnison&&useAvx2Saw&&diagnosticPadTables&&
+                       unison1==16&&unison2==16&&stackGeometry[0].total==16&&stackGeometry[1].total==16&&
+                       warp1!=1&&warp1!=4&&warp2!=1&&warp2!=4){
+-                auto& tile=slot->construct<SpecializedWideTile>(makeOwnedStep(std::true_type{}),n);
+-                pin();++padPinnedCounts[0];++padSpecialCounts[0];if(sparseAny)++padSpecialCounts[8];
+-                if(voiceWork.count==24){
+-                    size_t released=0;for(size_t k=0;k<voiceWork.count;++k)released+=voices[voiceWork.indices[k]].released;
+-                    if(released==16){padPinnedCounts[3]+=uint64_t(n);padSpecialCounts[1]+=uint64_t(n);}
++                auto launchSpecial=[&](auto& tile){
++                    pin();++padPinnedCounts[0];++padSpecialCounts[0];if(sparseAny)++padSpecialCounts[8];
++                    if(voiceWork.count==24){
++                        size_t released=0;for(size_t k=0;k<voiceWork.count;++k)released+=voices[voiceWork.indices[k]].released;
++                        if(released==16){padPinnedCounts[3]+=uint64_t(n);padSpecialCounts[1]+=uint64_t(n);}
++                    }
++                    renderWindow(tile);
++                };
++                if(diagnosticPadLifted){
++                    auto& tile=slot->construct<LiftedWideTile>(makeOwnedStep(std::true_type{}),n,
++                        signatureCoefficients,secondary,stereoFilters,voiced,matchFilter,refined,studioFlow,dcCoefficient,drive);
++                    ++padLiftedCounts[0];launchSpecial(tile);
++                }else{
++                    auto& tile=slot->construct<SpecializedWideTile>(makeOwnedStep(std::true_type{}),n);
++                    launchSpecial(tile);
+                 }
+-                renderWindow(tile);
+             }else if(diagnosticPadCompactWindow&&n<=256){
+                 auto& tile=slot->construct<CompactWideTile>(step,n);
+                 pin();++padPinnedCounts[0];
