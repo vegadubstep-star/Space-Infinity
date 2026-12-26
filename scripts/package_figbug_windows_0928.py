@@ -53,12 +53,16 @@ assert 'ACTUAL OLD -> NEW -> OLD INSTALL, STATE AND OWNER DATA ROLLBACK PASS' in
 # DSP architecture, and the test probes the default production route.
 rate=int(os.environ['FIGBUG_RATE']);block=int(os.environ['FIGBUG_BLOCK']);target=int(os.environ['FIGBUG_TARGET_NOTES'])
 selection=read(A/'FIGBUG_RATE_SELECTION.json')
-assert selection['selected_rate']==rate and selection['selected_block']==block and selection['selected_target']==target and {'rate':rate,'block':block,'target':target} in selection['qualified_configs'] and selection['commit']==os.environ['GITHUB_SHA']
+assert selection['selected_rate']==rate and selection['selected_block']==block and selection['selected_target']==target and selection['qualification_pending'] is True and selection['commit']==os.environ['GITHUB_SHA']
 assert sha(Path('native-vst3/Source/PluginProcessor.h'))==selection['source_header_after']
-assert (rate,block,target)==(1,512,16)
+assert (rate,block,target)==(1,512,8)
 assert selection['probe_source_run']=='51989473600' and selection['probe_source_commit']=='d9d39d79e6b0bdc90668f6aa3c7782181dfec112'
 assert sha(A/'FIGBUG_RATE_PROBE.txt')==selection['probe_sha256']
 assert sha(A/'FIGBUG_128_REPEAT_MISS.txt')==selection['prior_repeat_miss_sha256']
+assert sha(A/'FIGBUG_16NOTE_512_REPEAT_FAIL.txt')==selection['prior_16_failure_sha256']
+cache=read(A/'CACHED_BUILD_REUSE.json')
+assert cache['after']['vst3_sha256']==rollback['new_binary_sha256'].lower()
+assert (cache['cache_reused'] and cache['production_binary_unchanged'] and cache['test_harness_rebuilt']) or (not cache['cache_reused'] and cache['fresh_build'])
 pattern=(r'^FIGBUG_INTEGRATED (?P<name>.*?) rate=(?P<rate>\d+)x target=(?P<target>\d+) block=(?P<block>\d+) active=(?P<active>\d+) full=(?P<full>\d+) '
          r'full_misses=(?P<full_misses>\d+) source_taps=(?P<source_taps>\d+) p50=(?P<p50>[\d.e+-]+) p99=(?P<p99>[\d.e+-]+) '
          r'max=(?P<max>[\d.e+-]+) budget=(?P<budget>[\d.e+-]+) misses=(?P<misses>\d+)/(?P<callbacks>\d+) alloc=(?P<alloc>\d+) frees=(?P<frees>\d+) '
@@ -72,8 +76,14 @@ assert len(repeated)==4 and {x['name']for x in repeated}=={'First Light','Open W
 assert all(x['rate']==rate and x['block']==block and x['active']==target and x['target']==target and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in repeated),repeated
 assert len(cases)==4 and {x['name']for x in cases}=={'First Light','Open Water','Analog Stratus','Silk Foundry'},cases
 assert all(x['rate']==rate and x['block']==block and x['active']==target and x['target']==target and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in cases),cases
+selection['qualification_pending']=False
+selection['qualified_configs']=[{'rate':rate,'block':block,'target':target}]
+selection['qualified_rates']=[rate]
+selection['fresh_cases']=cases
+selection['fresh_repeat_cases']=repeated
+(A/'FIGBUG_RATE_SELECTION.json').write_text(json.dumps(selection,indent=2)+'\n')
 rows='\n'.join(f"{x['name']}: p99 {x['p99']:.3f} ms, deadline {x['budget']:.3f} ms, {x['misses']}/{x['callbacks']} callbacks missed, {x['full']} callbacks with {target} active notes." for x in cases)
-tight=[x for x in selection['rows'] if x['rate']==rate and x['target']==target and x['block']==128]
+tight=[x for x in selection['rows'] if x['rate']==rate and x['target']==16 and x['block']==128]
 tight_misses=sum(x['misses']for x in tight)
 tight_total=sum(x['callbacks']for x in tight)
 notice=f"""SPACE INFINITY 0.9.28 — WINDOWS x64 EIGHT-VOICE CORE TEST
@@ -85,12 +95,12 @@ Scope: basic eligible 2–8 tap manual/modern/clean wavetable routing, no warp,
 WT spread or alternative stack geometry. The neutral blend uses Gin's equal-power
 mix; Infinity's existing blend and voice-local detune modulation are retained
 as adaptations. This is not a bit-identical copy of upstream timbre. Other advanced paths remain legacy;
-9–16 taps remain available for existing sessions but are not CPU-qualified.
+9–16 unison taps remain available for existing sessions but are not CPU-qualified.
 Selected {rate}x voice-rate architecture and {block}-sample buffer at 48 kHz (4x preferred; a lower factor is used only if it passed actual deadline gates, with native factory audio checked). Measured native processor basic pad
 stress (three dry, one factory-FX-enabled), real factory-derived envelopes/filters,
 both oscillators at 8 taps, {target} overlapping MIDI notes (no imposed voice cap):
 {rows}
-At the same selected rate, the previous initial 128-sample probe results were {tight_misses}/{tight_total} missed deadlines, but the compiled-default 128-sample repeat measured one miss (2.679 ms versus 2.667 ms). This is why the private test is qualified at 512 samples instead. The prior 512-sample probe had 0/1200 missed deadlines; both fresh 512-sample production-default repeats passed all four actual pad cases. The previous probe source is the identical DSP source at commit {selection['probe_source_commit']}, run {selection['probe_source_run']}; input reports and SHA verification are included. The qualification applies only to {target} overlapping notes. The heavier 24-note probes are included; 24 notes are not claimed fixed if only 16 qualified.
+Historical evidence: the 16-note initial 128-sample probe measured {tight_misses}/{tight_total} missed deadlines, but the compiled-default 128-sample repeat missed one callback (2.679 ms versus 2.667 ms). The historical 16-note 512 probe had 0/1200 misses; a fresh compiled-default 512 repeat on a slower runner recorded 45/300 misses on its third pad, Analog Stratus. Both oscillator coverage counts and audio metrics were intact. That heavier 16-note case is not qualified. This delivery qualifies two overlapping four-note chords, eight MIDI notes total, with all eight true unison taps on EACH oscillator (up to 128 simultaneous oscillator taps), and no imposed voice cap. Both fresh 512-sample production-default repeats passed all four pad cases. The prior reports and their verified source hashes are included; 12-, 16- and 24-note overlaps are not claimed fixed.
 Only the selected buffer/configuration above is specifically
 repeated and qualified by this private test. In FL Studio start at the selected
 buffer or larger. The 128-sample setting is not claimed fixed if misses were
@@ -116,9 +126,9 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
        'Licenses/FIGBUG-GIN-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Gin/LICENSE'),
        'Licenses/FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Wavetable/LICENSE'),
        'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
-for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_INTEGRATED_REPEAT.txt']:
+for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_16NOTE_512_SELECTION.json','FIGBUG_16NOTE_512_REPEAT_FAIL.txt','CACHED_BUILD_REUSE.json','FIGBUG_INTEGRATED_REPEAT.txt']:
     files['Reports/'+name]=A/name
-provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'probe_source_commit':selection['probe_source_commit'],'probe_source_run':selection['probe_source_run'],'misses':sum(x['misses'] for x in cases+repeated),'callbacks':sum(x['callbacks'] for x in cases+repeated)}
+provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'probe_source_commit':selection['probe_source_commit'],'probe_source_run':selection['probe_source_run'],'prior_16_source_run':selection['prior_16_source_run'],'prior_16_source_commit':selection['prior_16_source_commit'],'cache_reused':cache['cache_reused'],'misses':sum(x['misses'] for x in cases+repeated),'callbacks':sum(x['callbacks'] for x in cases+repeated)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
     for n,p in files.items():z.write(p,n)

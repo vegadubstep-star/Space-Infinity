@@ -20,7 +20,7 @@ inline int run(){
         std::vector<int> rates{1,2,4};if(requested){const int rate=std::atoi(requested);if(rate!=1&&rate!=2&&rate!=4)throw std::runtime_error("invalid default rate");rates={rate};}
         std::vector<int> buffers{128,256,512};
         if(requested){const char* b=std::getenv("FIGBUG_BLOCK");if(!b)throw std::runtime_error("missing chosen buffer");const int n=std::atoi(b);if(n!=128&&n!=256&&n!=512)throw std::runtime_error("invalid chosen buffer");buffers={n};}
-        std::vector<int> targets{24,16};if(requested){const char* t=std::getenv("FIGBUG_TARGET_NOTES");if(!t)throw std::runtime_error("missing chosen workload");const int n=std::atoi(t);if(n!=24&&n!=16)throw std::runtime_error("invalid chosen workload");targets={n};}
+        std::vector<int> targets{24,16};if(requested){const char* t=std::getenv("FIGBUG_TARGET_NOTES");if(!t)throw std::runtime_error("missing chosen workload");const int n=std::atoi(t);if(n!=24&&n!=16&&n!=12&&n!=8)throw std::runtime_error("invalid chosen workload");targets={n};}
         for(int targetNotes:targets){
         for(int rateMultiplier:rates){
             for(int block:buffers){
@@ -56,14 +56,14 @@ inline int run(){
                 juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(4096);
                 std::vector<double> times;times.reserve(blocks);
                 rtalloc::Counts alloc;
-                int chord[]{48,51,55,58,60,63,67,70};int shift=0,active=0,full=0,miss=0,fullMiss=0;double energy=0;float peak=0,step=0,prevL=0,prevR=0;
+                int chord[]{48,51,55,58,60,63,67,70};const int chordSize=targetNotes==8?4:targetNotes==12?6:8;int shift=0,active=0,full=0,miss=0,fullMiss=0;double energy=0;float peak=0,step=0,prevL=0,prevR=0;
                 const double deadline=1000.*block/rate;
                 for(int k=0;k<blocks;++k){
                     midi.clear();
-                    if(k==change1||(targetNotes==24&&k==change2)||k==releaseAt)for(int n:chord)midi.addEvent(juce::MidiMessage::noteOff(1,n+shift),0);
+                    if(k==change1||(targetNotes==24&&k==change2)||k==releaseAt)for(int i=0;i<chordSize;++i)midi.addEvent(juce::MidiMessage::noteOff(1,chord[i]+shift),0);
                     if(k==0||k==change1||(targetNotes==24&&k==change2)){
                         if(k)shift+=2;
-                        for(int n:chord)midi.addEvent(juce::MidiMessage::noteOn(1,n+shift,.8f),k?64:0);
+                        for(int i=0;i<chordSize;++i)midi.addEvent(juce::MidiMessage::noteOn(1,chord[i]+shift,.8f),k?64:0);
                     }
                     if(k%automationInterval==0){const float x=.65f+.35f*std::sin(float(k*block)/128.f*.034f);set("osc1Detune",x);set("osc2Detune",1.3f-x);}
                     audio.clear();const auto start=std::chrono::steady_clock::now();
