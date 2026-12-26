@@ -1,0 +1,6 @@
+ZIP/133 CRC, 30 PCM/format and recorded float/input hashes, prior parity, all 30 traces/allocation/coverage and 24 pooled summaries verified
+7 all 14110 13680
+7 full24-16-nomidi 5762 5762
+15 all 14110 14110
+15 full24-16-nomidi 5762 5762
+{'physical_cached': 70094848, 'physical_dynamic': 0, 'physical_warp': 0, 'custom_cached': 11845632, 'custom_dynamic': 0, 'custom_warp': 0, 'legacy_raw': 0, 'legacy_custom': 0, 'legacy_band': 0, 'frame_groups': 510465, 'note_tiles': 72820, 'tile_frames': 4646217, 'tile_note_samples': 88760312, 'tile_full_frames': 1968890, 'tile_fallback_frames': 170167, 'tile_invariant_failures': 0}
