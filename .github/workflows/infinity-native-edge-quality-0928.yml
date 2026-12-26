@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   native:
-    if: ${{ !contains(github.event.head_commit.message, '[qa-experimental-windows]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[qa-experimental-windows]') && !contains(github.event.head_commit.message, '[qa-core-live]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -457,3 +457,60 @@ jobs:
             native-vst3/build/Testing/Temporary/LastTest.log
           if-no-files-found: warn
           retention-days: 7
+
+  core-live-windows:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-core-live]') && !contains(github.event.head_commit.message, '[qa-experimental-windows]') }}
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record actual Windows runner and configure isolated engine
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release/core-live | Out-Null
+          Get-CimInstance Win32_Processor | Select-Object Name,Manufacturer,Description,NumberOfCores,NumberOfLogicalProcessors,Architecture | ConvertTo-Json | Set-Content -Encoding utf8 release/core-live/processor.json
+          cmake -S scripts/core-live-0928 -B core-live-build -G "Visual Studio 17 2022" -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build actual standalone single-tap core, no production changes
+        shell: pwsh
+        run: |
+          cmake --build core-live-build --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Native math differential, original-libm fallback validation
+        shell: cmd
+        run: |
+          core-live-build\Release\core-math.exe > release\core-live\math.log 2>&1
+          if errorlevel 1 (
+            type release\core-live\math.log
+            exit /b 1
+          )
+          type release\core-live\math.log
+          core-live-build\Release\core-tanh.exe > release\core-live\tanh.log 2>&1
+          if errorlevel 1 (
+            type release\core-live\tanh.log
+            exit /b 1
+          )
+          type release\core-live\tanh.log
+      - name: Native mirrored standalone core lifecycle, exact audio and actual deadlines
+        shell: cmd
+        run: |
+          cd release\core-live
+          ..\..\core-live-build\Release\core-live.exe > core-grid.csv 2> core.log
+          if errorlevel 1 (
+            type core.log
+            exit /b 1
+          )
+          type core.log
+          python ..\..\scripts\core-live-0928\verify_native_core.py .
+          if errorlevel 1 exit /b 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-core-live-0928-windows-research
+          path: release/core-live/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 6

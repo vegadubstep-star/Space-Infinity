@@ -1,0 +1,133 @@
+MSBuild version 17.14.60+43b635718 for .NET Framework
+
+  Checking File Globs
+  SpaceInfinitySoundAudit_rc_lib.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinitySoundAudit_rc_lib.dir\Release\SpaceInfinitySoundAudit_rc_lib.lib
+  SpaceInfinityAcoustic.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\Release\SpaceInfinityAcoustic.lib
+  SpaceInfinityArtwork.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\Release\SpaceInfinityArtwork.lib
+  SpaceInfinityExtraBanks.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\Release\SpaceInfinityExtraBanks.lib
+  SpaceInfinityFactoryBank.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\Release\SpaceInfinityFactoryBank.lib
+  SpaceStackIR.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\Release\SpaceStackIR.lib
+  SpaceInfinitySamples.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\Release\SpaceInfinitySamples.lib
+  SpaceInfinity.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity_artefacts\Release\SPACE INFINITY_SharedCode.lib
+  SpaceInfinitySoundAudit.vcxproj -> D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinitySoundAudit_artefacts\Release\SpaceInfinitySoundAudit.exe
+  94 dry register, wet mid note and CPU audit Backroom Pressure PASS
+  75 dry register, wet mid note and CPU audit Cyclone Block PASS
+  74 dry register, wet mid note and CPU audit Floor Current PASS
+  73 dry register, wet mid note and CPU audit Gearshift Low PASS
+  5 dry register, wet mid note and CPU audit Magnetic Wake PASS
+  77 dry register, wet mid note and CPU audit Piston Roll PASS
+  72 dry register, wet mid note and CPU audit Pressure Buffer PASS
+  4 dry register, wet mid note and CPU audit Tunnel Runner PASS
+  76 dry register, wet mid note and CPU audit Twin Reactors PASS
+  71 dry register, wet mid note and CPU audit Amber Squelch PASS
+  61 dry register, wet mid note and CPU audit Anode Rush PASS
+  68 dry register, wet mid note and CPU audit Corrosive Line PASS
+  64 dry register, wet mid note and CPU audit Crosswired Acid PASS
+  67 dry register, wet mid note and CPU audit Diode Run PASS
+  63 dry register, wet mid note and CPU audit Double Voltage PASS
+  62 dry register, wet mid note and CPU audit Mercury Bend PASS
+  65 dry register, wet mid note and CPU audit Motor Current PASS
+  69 dry register, wet mid note and CPU audit Overload Transit PASS
+  66 dry register, wet mid note and CPU audit Relay Venom PASS
+  70 dry register, wet mid note and CPU audit Solar Acid PASS
+  96 dry register, wet mid note and CPU audit Violet Squelch PASS
+  60 dry register, wet mid note and CPU audit Voltaic Trace PASS
+  21 dry register, wet mid note and CPU audit Blade Avenue PASS
+  18 dry register, wet mid note and CPU audit Coil Relay PASS
+  19 dry register, wet mid note and CPU audit Crowd Voltage PASS
+  12 dry register, wet mid note and CPU audit Entry Vector PASS
+  13 dry register, wet mid note and CPU audit False Immunity PASS
+  29 dry register, wet mid note and CPU audit Fast Forward PASS
+  17 dry register, wet mid note and CPU audit Final Beacon PASS
+  20 dry register, wet mid note and CPU audit First Circuit PASS
+  11 dry register, wet mid note and CPU audit Harbour Signal PASS
+  6 dry register, wet mid note and CPU audit Neon Rivet PASS
+  15 dry register, wet mid note and CPU audit Obsidian Current PASS
+  78 dry register, wet mid note and CPU audit Orbit Vector PASS
+  24 dry register, wet mid note and CPU audit Parallel State PASS
+  27 dry register, wet mid note and CPU audit Pivot Point PASS
+  1 dry register, wet mid note and CPU audit Pressure Meridian PASS
+  22 dry register, wet mid note and CPU audit Pulse Foundry PASS
+  25 dry register, wet mid note and CPU audit Railline Spark PASS
+  82 dry register, wet mid note and CPU audit Rhine Voltage PASS
+  26 dry register, wet mid note and CPU audit Sawline Anthem PASS
+  14 dry register, wet mid note and CPU audit Serpent Line PASS
+  95 dry register, wet mid note and CPU audit Silver Relay PASS
+  79 dry register, wet mid note and CPU audit Single Beam PASS
+  80 dry register, wet mid note and CPU audit Sky Furnace PASS
+  23 dry register, wet mid note and CPU audit Skyline Rotor PASS
+  28 dry register, wet mid note and CPU audit Static Teeth PASS
+  16 dry register, wet mid note and CPU audit Tension Bridge PASS
+  81 dry register, wet mid note and CPU audit Vapor Transit PASS
+  9 dry register, wet mid note and CPU audit Whiteout Signal PASS
+  58 dry register, wet mid note and CPU audit Amber Drop PASS
+  57 dry register, wet mid note and CPU audit Arc Ignition PASS
+  55 dry register, wet mid note and CPU audit Copper Houses PASS
+  101 dry register, wet mid note and CPU audit Crystalline Steps PASS
+  51 dry register, wet mid note and CPU audit Dusk Arp PASS
+  53 dry register, wet mid note and CPU audit Empty Lantern PASS
+  52 dry register, wet mid note and CPU audit Encoded Beacon PASS
+  47 dry register, wet mid note and CPU audit Fifth Collision PASS
+  56 dry register, wet mid note and CPU audit Ice Relay PASS
+  3 dry register, wet mid note and CPU audit Ion Striker PASS
+  45 dry register, wet mid note and CPU audit Needle Darts PASS
+  59 dry register, wet mid note and CPU audit Northern Glass PASS
+  49 dry register, wet mid note and CPU audit Off Label PASS
+  87 dry register, wet mid note and CPU audit Saltlight Keys PASS
+  46 dry register, wet mid note and CPU audit Slate Keys PASS
+  88 dry register, wet mid note and CPU audit Sundial Touch PASS
+  48 dry register, wet mid note and CPU audit Wire Penny PASS
+  2 dry register, wet mid note and CPU audit Chrome Siren PASS
+  97 dry register, wet mid note and CPU audit Northline Chords PASS
+  54 dry register, wet mid note and CPU audit Loft Chords PASS
+  8 dry register, wet mid note and CPU audit Subway Relay PASS
+  89 dry register, wet mid note and CPU audit Switchyard Hit PASS
+  50 dry register, wet mid note and CPU audit Weekend Flash PASS
+  10 dry register, wet mid note and CPU audit Afterimage Vault PASS
+  83 dry register, wet mid note and CPU audit Analog Stratus PASS
+  32 dry register, wet mid note and CPU audit Convergence PASS
+  35 dry register, wet mid note and CPU audit Crimson Orbit PASS
+  38 dry register, wet mid note and CPU audit Eighth Light PASS
+  43 dry register, wet mid note and CPU audit Far Meridian PASS
+  30 dry register, wet mid note and CPU audit First Light PASS
+  7 dry register, wet mid note and CPU audit Fracture Choir PASS
+  84 dry register, wet mid note and CPU audit Glacial Beam PASS
+  39 dry register, wet mid note and CPU audit Glass Sanctuary PASS
+  99 dry register, wet mid note and CPU audit Ice Cathedral PASS
+  31 dry register, wet mid note and CPU audit Living Current PASS
+  100 dry register, wet mid note and CPU audit Low Altitude Choir PASS
+  44 dry register, wet mid note and CPU audit Midnight Carrier PASS
+  36 dry register, wet mid note and CPU audit Open Water PASS
+  85 dry register, wet mid note and CPU audit Quiet Parallax PASS
+  34 dry register, wet mid note and CPU audit Saffron Float PASS
+  37 dry register, wet mid note and CPU audit Silicate Air PASS
+  42 dry register, wet mid note and CPU audit Silk Foundry PASS
+  41 dry register, wet mid note and CPU audit Soft Apparition PASS
+  40 dry register, wet mid note and CPU audit Starfield Crossing PASS
+  86 dry register, wet mid note and CPU audit Velvet Atlas PASS
+  33 dry register, wet mid note and CPU audit Wide Horizon PASS
+  90 dry register, wet mid note and CPU audit Anthem Clock PASS
+  92 dry register, wet mid note and CPU audit Broken Lattice PASS
+  98 dry register, wet mid note and CPU audit Lantern Sequence PASS
+  91 dry register, wet mid note and CPU audit Nebula Courier PASS
+  93 dry register, wet mid note and CPU audit Outer Transit PASS
+  102 dry register, wet mid note and CPU audit Apex Meridian PASS
+  103 dry register, wet mid note and CPU audit Steel Horizon PASS
+  104 dry register, wet mid note and CPU audit Afterburner Signal PASS
+  105 dry register, wet mid note and CPU audit Euphoric Skyline PASS
+  106 dry register, wet mid note and CPU audit Kick Pocket PASS
+  107 dry register, wet mid note and CPU audit Rolling Voltage PASS
+  108 dry register, wet mid note and CPU audit Reactor Reese PASS
+  109 dry register, wet mid note and CPU audit Warehouse Motor PASS
+  110 dry register, wet mid note and CPU audit Corrosive Current PASS
+  111 dry register, wet mid note and CPU audit Black Diode PASS
+  112 dry register, wet mid note and CPU audit Prism Pluck PASS
+  113 dry register, wet mid note and CPU audit Glass Tide PASS
+  114 dry register, wet mid note and CPU audit Foundry Hit PASS
+  115 dry register, wet mid note and CPU audit Parallel Sparks PASS
+  116 dry register, wet mid note and CPU audit Dub Chamber PASS
+  117 dry register, wet mid note and CPU audit Polar Chorus PASS
+  118 dry register, wet mid note and CPU audit Lunar Choir PASS
+  119 dry register, wet mid note and CPU audit Nebula Strings PASS
+  Completed 119 cases; 0 require review
+  Building Custom Rule D:/a/Space-Infinity/Space-Infinity/native-vst3/CMakeLists.txt

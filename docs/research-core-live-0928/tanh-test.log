@@ -1,0 +1,4 @@
+2000000 values +/-0.1: unequal=0 fallback=159000
+2000000 values +/-1: unequal=0 fallback=160572
+2000000 values +/-4: unequal=0 fallback=160071
+2000000 values +/-12: unequal=0 fallback=1386557

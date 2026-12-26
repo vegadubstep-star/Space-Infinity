@@ -1,0 +1,119 @@
+﻿2026-12-26 16:07:38.148   Log opened. (Time zone: UTC+00:00)
+2026-12-26 16:07:38.148   Setup version: Inno Setup version 6.7.1
+2026-12-26 16:07:38.148   Original Setup EXE: D:\a\Space-Infinity\Space-Infinity\release\rollback0927\SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe
+2026-12-26 16:07:38.148   Setup command line: /SL5="$140040,185098146,851456,D:\a\Space-Infinity\Space-Infinity\release\rollback0927\SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="D:\a\Space-Infinity\Space-Infinity\release\audit\rollback-old-install.log"
+2026-12-26 16:07:38.148   Windows version: 10.0.20348
+2026-12-26 16:07:38.148   Windows architecture: x64 (64-bit)
+2026-12-26 16:07:38.148   Machine types supported by system: x86 x64
+2026-12-26 16:07:38.148   User privileges: Administrative
+2026-12-26 16:07:38.148   Administrative install mode: Yes
+2026-12-26 16:07:38.148   Install mode root key: HKEY_LOCAL_MACHINE
+2026-12-26 16:07:38.148   64-bit install mode: Yes
+2026-12-26 16:07:38.148   RedirectionGuard status for current process: Enabled in enforcing mode
+2026-12-26 16:07:38.148   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-JYBUZNK9YT.tmp
+2026-12-26 16:07:38.148   -- DLL function import --
+2026-12-26 16:07:38.148   Function and DLL name: CreateFileW@kernel32.dll
+2026-12-26 16:07:38.148   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-26 16:07:38.148   Successfully imported the DLL function. Delay loaded? No
+2026-12-26 16:07:38.148   -- DLL function import --
+2026-12-26 16:07:38.148   Function and DLL name: CloseHandle@kernel32.dll
+2026-12-26 16:07:38.148   Importing the DLL function. Dest DLL name: kernel32.dll
+2026-12-26 16:07:38.148   Successfully imported the DLL function. Delay loaded? No
+2026-12-26 16:07:38.226   Starting the installation process.
+2026-12-26 16:07:38.226   Creating directory: C:\Program Files\Common Files\VST3
+2026-12-26 16:07:38.226   Directory for uninstall files: C:\ProgramData\Orbital Audio\SPACE INFINITY\Uninstall
+2026-12-26 16:07:38.226   Creating directory: C:\ProgramData\Orbital Audio
+2026-12-26 16:07:38.226   Creating directory: C:\ProgramData\Orbital Audio\SPACE INFINITY
+2026-12-26 16:07:38.226   Creating directory: C:\ProgramData\Orbital Audio\SPACE INFINITY\Uninstall
+2026-12-26 16:07:38.226   Creating new uninstall log: C:\ProgramData\Orbital Audio\SPACE INFINITY\Uninstall\unins000.dat
+2026-12-26 16:07:38.226   -- File entry --
+2026-12-26 16:07:38.226   Dest filename: C:\ProgramData\Orbital Audio\SPACE INFINITY\Uninstall\unins000.exe
+2026-12-26 16:07:38.226   Non-default bitness: 32-bit
+2026-12-26 16:07:38.241   Time stamp of our file: 2026-12-26 16:07:38.085
+2026-12-26 16:07:38.241   Installing the file.
+2026-12-26 16:07:38.241   Successfully installed the file.
+2026-12-26 16:07:38.241   -- File entry --
+2026-12-26 16:07:38.241   Dest filename: C:\ProgramData\Orbital Audio\SPACE INFINITY\Uninstall\InfinitySetup.ico
+2026-12-26 16:07:38.241   Time stamp of our file: 2026-12-19 15:56:38.000
+2026-12-26 16:07:38.241   Installing the file.
+2026-12-26 16:07:38.241   Successfully installed the file.
+2026-12-26 16:07:38.241   -- File entry --
+2026-12-26 16:07:38.241   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\THIRD_PARTY_SAMPLES.md
+2026-12-26 16:07:38.241   Time stamp of our file: 2026-12-19 15:56:44.000
+2026-12-26 16:07:38.241   Installing the file.
+2026-12-26 16:07:38.241   Creating directory: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3
+2026-12-26 16:07:38.257   Creating directory: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents
+2026-12-26 16:07:38.257   Creating directory: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources
+2026-12-26 16:07:38.257   Creating directory: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses
+2026-12-26 16:07:38.257   Successfully installed the file.
+2026-12-26 16:07:38.257   -- File entry --
+2026-12-26 16:07:38.257   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\CC0-1.0.txt
+2026-12-26 16:07:38.257   Time stamp of our file: 2026-12-19 15:56:44.000
+2026-12-26 16:07:38.257   Installing the file.
+2026-12-26 16:07:38.257   Successfully installed the file.
+2026-12-26 16:07:38.257   -- File entry --
+2026-12-26 16:07:38.257   Dest filename: C:\Program Files\Common Files\VST3\Licenses\Barlow-OFL.txt
+2026-12-26 16:07:38.257   Time stamp of our file: 2026-12-19 15:56:44.000
+2026-12-26 16:07:38.257   Installing the file.
+2026-12-26 16:07:38.257   Creating directory: C:\Program Files\Common Files\VST3\Licenses
+2026-12-26 16:07:38.257   Successfully installed the file.
+2026-12-26 16:07:38.257   -- File entry --
+2026-12-26 16:07:38.257   Dest filename: C:\Program Files\Common Files\VST3\Licenses\BarlowCondensed-OFL.txt
+2026-12-26 16:07:38.257   Time stamp of our file: 2026-12-19 15:56:44.000
+2026-12-26 16:07:38.257   Installing the file.
+2026-12-26 16:07:38.257   Successfully installed the file.
+2026-12-26 16:07:38.257   -- File entry --
+2026-12-26 16:07:38.257   Dest filename: C:\Program Files\Common Files\VST3\Licenses\IBMPlexMono-OFL.txt
+2026-12-26 16:07:38.257   Time stamp of our file: 2026-12-19 15:56:44.000
+2026-12-26 16:07:38.257   Installing the file.
+2026-12-26 16:07:38.257   Successfully installed the file.
+2026-12-26 16:07:38.257   -- File entry --
+2026-12-26 16:07:38.257   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\moduleinfo.json
+2026-12-26 16:07:38.257   Time stamp of our file: 2026-12-19 16:03:46.000
+2026-12-26 16:07:38.257   Installing the file.
+2026-12-26 16:07:38.257   Successfully installed the file.
+2026-12-26 16:07:38.257   -- File entry --
+2026-12-26 16:07:38.257   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Space-Infinity-Factory-Batch.zip
+2026-12-26 16:07:38.257   Time stamp of our file: 2026-12-19 16:03:46.000
+2026-12-26 16:07:38.257   Installing the file.
+2026-12-26 16:07:38.413   Successfully installed the file.
+2026-12-26 16:07:38.413   -- File entry --
+2026-12-26 16:07:38.413   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\ATTRIBUTION.md
+2026-12-26 16:07:38.413   Time stamp of our file: 2026-12-19 15:56:38.000
+2026-12-26 16:07:38.413   Installing the file.
+2026-12-26 16:07:38.413   Successfully installed the file.
+2026-12-26 16:07:38.413   -- File entry --
+2026-12-26 16:07:38.413   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\DIGITAL_PIANO_PROVENANCE.json
+2026-12-26 16:07:38.413   Time stamp of our file: 2026-12-19 15:56:38.000
+2026-12-26 16:07:38.413   Installing the file.
+2026-12-26 16:07:38.413   Successfully installed the file.
+2026-12-26 16:07:38.413   -- File entry --
+2026-12-26 16:07:38.413   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\FLUTE_PROVENANCE.json
+2026-12-26 16:07:38.413   Time stamp of our file: 2026-12-19 15:56:38.000
+2026-12-26 16:07:38.413   Installing the file.
+2026-12-26 16:07:38.413   Successfully installed the file.
+2026-12-26 16:07:38.413   -- File entry --
+2026-12-26 16:07:38.413   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\SALAMANDER-CC-BY-3.0.txt
+2026-12-26 16:07:38.413   Time stamp of our file: 2026-12-19 15:56:38.000
+2026-12-26 16:07:38.413   Installing the file.
+2026-12-26 16:07:38.413   Successfully installed the file.
+2026-12-26 16:07:38.413   -- File entry --
+2026-12-26 16:07:38.413   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\Resources\Licenses\VSCO-CC0-1.0.txt
+2026-12-26 16:07:38.429   Time stamp of our file: 2026-12-19 15:56:38.000
+2026-12-26 16:07:38.429   Installing the file.
+2026-12-26 16:07:38.429   Successfully installed the file.
+2026-12-26 16:07:38.429   -- File entry --
+2026-12-26 16:07:38.429   Dest filename: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\x86_64-win\SPACE INFINITY.vst3
+2026-12-26 16:07:38.429   Time stamp of our file: 2026-12-19 16:03:44.000
+2026-12-26 16:07:38.429   Installing the file.
+2026-12-26 16:07:38.429   Creating directory: C:\Program Files\Common Files\VST3\SPACE INFINITY.vst3\Contents\x86_64-win
+2026-12-26 16:07:44.260   Successfully installed the file.
+2026-12-26 16:07:44.260   Saving uninstall information.
+2026-12-26 16:07:44.260   Creating new uninstall key: HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\OrbitalAudio.SpaceInfinity.VST3_is1
+2026-12-26 16:07:44.260   Writing uninstall key values.
+2026-12-26 16:07:44.260   Detected previous non administrative install? No
+2026-12-26 16:07:44.260   Detected previous administrative 32-bit install? No
+2026-12-26 16:07:44.276   Installation process succeeded.
+2026-12-26 16:07:44.276   Need to restart Windows? No
+2026-12-26 16:07:44.276   Deinitializing Setup.
+2026-12-26 16:07:44.276   Log closed.

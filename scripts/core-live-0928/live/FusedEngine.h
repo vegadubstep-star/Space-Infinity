@@ -1,0 +1,171 @@
+#pragma once
+#include <bit>
+#include "LiveCore.h"
+#include "FusedStepper.h"
+#include "FusedReference.h"
+namespace fusedlive {
+using namespace livecore;
+class Engine {
+public:
+    CoreFormat format;
+    par::Context context;
+    struct PackedControl: Control {PreparedAnalogueSvf primary,secondary;};
+    std::array<PackedControl,notes> control{};
+    std::array<par::Voice,notes> voice{};
+    std::array<Finish,notes> finish{};
+    Counts count{};
+    uint64_t age=0;
+    const int fade;
+    const int slice;
+    const bool vector;
+    // All storage bound to instance lifetime: no callback allocation, no shared
+    // mutable scratch, no workers. Caller supplies prevalidated event list and
+    // a complete host-sample parameter ramp for this callback.
+    Engine(const Tables& tables,int host,int filter,int a,int b,bool simd,int tile=64)
+        :format(host,filter),context(format,tables,a,b,a==30?.24f:.045f),
+        fade(std::max(1,int(format.rate*.003))),slice(tile),vector(simd){
+        assert(tile>0&&tile<=par::maxFrames);
+        for(int i=0;i<notes;++i)control[i].calibration=VoiceCalibration::forVoice(i);
+    }
+    Engine(const Engine&)=delete;
+    Engine& operator=(const Engine&)=delete;
+    // Output is exactly 4x internal samples, interleaved L/R. Host output
+    // anti-alias decimation deliberately outside this dry-engine experiment.
+    // Event offsets and Params are in host samples. No event is read ahead of
+    // its offset. Amplitude/filter release is never shortened for CPU.
+    bool process(std::span<const Params> params,std::span<const Event> events,std::span<float> out) noexcept{
+        if(params.empty()||out.size()!=params.size()*8)return false;
+        int prior=-1;for(auto& e:events){if(e.offset<prior||e.offset<0||size_t(e.offset)>=params.size())return false;prior=e.offset;}
+        size_t ev=0;
+        int offset=0,total=int(params.size()*4);
+        while(offset<total){
+            while(ev<events.size()&&events[ev].offset*4==offset)apply(events[ev++]);
+            const int boundary=ev<events.size()?events[ev].offset*4:total;
+            const int n=std::min(slice,boundary-offset);
+            if(n<=0)return false;
+            render(params,offset,n,out.data()+offset*2);
+            offset+=n;
+        }
+        return true;
+    }
+private:
+    alignas(32) float mix[par::maxFrames][2]{};
+    void apply(const Event& e) noexcept {
+        if(!e.on){
+            for(auto& c:control)if(c.active&&c.id==e.id&&!c.released){c.released=true;++count.noteOffs;return;}
+            ++count.rejected;return;
+        }
+        // No hidden stealing. Full 24-note capacity is kept until the
+        // existing original musical tail and 3ms retirement fade complete.
+        if(e.velocity<=0||e.midi<0||e.midi>127){++count.rejected;return;}
+        for(auto& c:control)if(c.active&&c.id==e.id){++count.rejected;return;}
+        for(int i=0;i<notes;++i){auto& c=control[i];auto& f=finish[i];
+            if(c.active||f.remaining>0)continue;
+            auto generation=c.generation+1;auto cal=c.calibration;
+            c=PackedControl{};c.generation=generation;c.calibration=cal;c.active=true;c.id=e.id;c.midi=e.midi;
+            c.velocity=e.velocity;c.frequency=440*std::exp2((e.midi-69)/12.);c.baseRate=c.frequency/format.rate;c.baseLod=std::log2(c.baseRate*1024.);c.onsetRemaining=fade;
+            c.lfoPhase=.17*i;c.timing=std::exp2(c.calibration.timing*.08f);
+            f=Finish{};
+            auto& v=voice[i];v=par::Voice{};
+            infinity::postsoa::Bank bank;bank.prepare(format.rate);
+            v.post.rate=bank.rate;v.post.low=bank.low;v.post.mid=bank.mid;v.post.high=bank.high;v.post.dc=bank.dc;
+            uint32_t seed=0x63c321u+e.id*9171u+uint32_t(generation)*79u;
+            for(int o=0;o<2;++o)for(auto& phase:v.phase.p[o])phase=double(rand32(seed))/4294967296.;
+            v.state.noise=rand32(seed)|1;v.state.subPhase=double(rand32(seed))/4294967296.;
+            ++count.noteOns;return;
+        }
+        ++count.rejected;
+    }
+    // No control tape and no note output transpose. This function owns
+    // one slot's current control age; all state is advanced once.
+    void prepareLane(int j,const Params& p,par::Frame::Local& q) noexcept {
+        const double sr=format.rate;auto& c=control[j];
+        q.active=false;q.retire=false;q.onset=false;
+        if(!c.active)return;
+                // Exact model of time-changing controls at the caller's
+                // provided sample; no arbitrary lower update rate.
+                const std::array<float,6> times{p.attack,p.decay,p.release,p.filterA,p.filterD,p.filterR};
+                if(times!=c.lastTimes){
+                    const float attack=std::max(.001f,p.attack),release=std::max(.006f,p.release);
+                    const float decayStep=float(1/(double(std::max(.005f,p.decay))*sr));
+                    c.kinetics=infinity::PreparedNoteKinetics::make(sr,c.timing,attack,release,60.f,decayStep,0,true,60.f,p.filterA,p.filterD,p.filterR,0);
+                    c.lastTimes=times;
+                }
+                const float fe=c.filter.nextPrepared(c.released,sr,p.filterS,.08f,-.02f,.10f,c.kinetics.filter);
+                c.lfoPhase+=2*pi*3.7/sr;if(c.lfoPhase>=2*pi)c.lfoPhase-=2*pi;
+                const float lfo=float(std::sin(c.lfoPhase));
+                const float priorEnv=c.env;
+                const float cutoffOctaves=p.filterAmount*fe+.12f*c.calibration.cutoff+p.cutoffMotion*lfo+.03f*priorEnv;
+                const float fc=std::clamp(p.cutoff*c.cutoffRatio.get(cutoffOctaves),20.f,float(sr*.4));
+                if(c.smoothFc<=0)c.smoothFc=fc;else c.smoothFc+=.006f*(fc-c.smoothFc);
+                q.fc=c.smoothFc;c.coeff.update(q.fc,sr,format.mode,true,true);
+                q.alpha=c.coeff.onePole;q.res=.18f+.10f*lfo;
+                if(format.mode==4){c.primary.prepare(c.coeff.g,1.4142f-q.res*1.34f);c.secondary.prepare(c.coeff.g,1.4142f);q.filter=c.primary;q.second=c.secondary;}
+                const double pitchSemitones=double(p.pitchMotion*lfo);
+                q.rate=pitchSemitones==0?c.baseRate:c.frequency*std::exp2(pitchSemitones/12.)/sr;
+                q.base=pitchSemitones==0?c.baseLod:std::log2(q.rate*1024.);
+                q.gain[0]=.58f*(1+.06f*lfo);q.gain[1]=.36f*(1-.06f*lfo);
+                q.width[0]=.85f;q.width[1]=.85f;q.centre=std::clamp(1.f-std::abs(p.panMotion*lfo),0.f,1.f);
+                const float sustain=std::clamp(p.sustain+p.ampMotion*lfo,0.f,1.f);
+                c.env=c.released?c.tail.next(c.env,c.kinetics.tailRelease[1],sr,.10f):c.amp.nextPrepared(false,sr,sustain,.08f,-.02f,.10f,c.kinetics.amp[1]);
+                if(c.released&&c.env<.0003f){
+                    c.active=false;q.retire=true;++count.retired;return;
+                }
+                q.env=c.env*(.65f+.35f*c.velocity);q.active=true;
+                if(c.onsetRemaining>0){q.onset=true;q.onsetGain=infinity::VoiceOnsetFade::gain(c.onsetRemaining,fade);--c.onsetRemaining;}
+    }
+    void render(std::span<const Params> params,int offset,int n,float* dest) noexcept{
+        std::array<uint8_t,par::maxFrames> live{},rel{};
+        for(int k=0;k<n;++k)mix[k][0]=mix[k][1]=0;
+        for(int group=0;group<3;++group){
+            const int first=group*8;
+            bool any=false;for(int j=0;j<8;++j)any|=control[first+j].active||finish[first+j].remaining>0;
+            if(!any)continue;
+            bool cohort=vector;for(int j=0;j<8;++j)cohort&=control[first+j].active;
+            fusedcore::Stepper<false> stepper;
+            if(cohort)stepper.load(context,first,voice.data()+first);
+            packedcore::Group current;
+            par::Frame::Local local[8]{};
+            for(int k=0;k<n;++k){
+                const auto& p=params[size_t((offset+k)/4)];const float scan=std::clamp(p.scan,0.f,1.f);
+                for(int j=0;j<8;++j){
+                    auto& q=local[j];prepareLane(first+j,p,q);
+                    if(cohort)current.set(j,q,format.mode);
+                    if(q.active){++live[k];rel[k]+=control[first+j].released;++count.noteAges;count.releasedAges+=control[first+j].released;}
+                }
+                alignas(32) float l[8]{},r[8]{};
+                if(cohort&&current.active==255){
+                    stepper.step(context,first,current,scan,l,r);count.vectorAges+=8;
+                }else{
+                    // Release decided at this exact current control age.
+                    // Commit only preceding DSP state before scalar continuation.
+                    if(cohort){stepper.commit(context,voice.data()+first);cohort=false;}
+                    for(int j=0;j<8;++j)if(local[j].active){
+                        fusedcore::renderOne(voice[first+j],context,local[j],scan,l[j],r[j]);++count.scalarAges;
+                    }
+                }
+                for(int j=0;j<8;++j){auto& f=finish[first+j];auto& q=local[j];
+                    if(q.active){f.lastL=l[j];f.lastR=r[j];}
+                    else if(q.retire){f.tailL=f.lastL;f.tailR=f.lastR;f.remaining=f.length=fade;}
+                    else if(f.remaining>0){
+                        const float t=float(f.remaining)/f.length;
+                        const float weight=.5f-.5f*std::cos(float(pi)*t);
+                        f.lastL=f.tailL*weight;f.lastR=f.tailR*weight;--f.remaining;++count.retireFadeAges;
+                    }else continue;
+                    // Original ascending slot summation, now immediately
+                    // into age-indexed stereo accumulators.
+                    mix[k][0]+=(f.lastL+f.lastR)*.5f;
+                    mix[k][1]+=(f.lastL-f.lastR)*.5f;
+                }
+            }
+            if(cohort)stepper.commit(context,voice.data()+first);
+        }
+        for(int k=0;k<n;++k){
+            count.peak=std::max(count.peak,int(live[k]));count.peakReleased=std::max(count.peakReleased,int(rel[k]));
+            if(live[k]==24&&rel[k]>=16)++count.fullAges;
+            dest[2*k]=mix[k][0]+mix[k][1];dest[2*k+1]=mix[k][0]-mix[k][1];
+        }
+        age+=n;
+    }
+};
+}
