@@ -1,0 +1,2 @@
+samples/function 2000000 scalar/vector exact across five bounded functions; sin/sub/tanh/exp2/pitch differing vs original 8 12 136575 1242 24290
+max absolute sin/sub/tanh 5.9604644775391e-08 9.3132257461548e-10 5.9604644775391e-08; max relative exp2/pitch 1.1848360881306e-07 4.4408920985006e-16

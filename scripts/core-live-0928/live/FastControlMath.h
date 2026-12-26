@@ -3,7 +3,11 @@
 #include <cmath>
 #include <cstdint>
 #include <array>
+#include <bit>
 #include <algorithm>
+#ifdef CORE_GIN_BOUNDED
+#include "GinBoundedMath.h"
+#endif
 // Bounded double evaluation, rounded to the original float result. A
 // conservative near-midpoint guard falls back to the same scalar library
 // expression; cross-platform libm is not guaranteed correctly rounded.
@@ -64,6 +68,9 @@ inline int uncertainty(D y,__m128 f) {
     return _mm256_movemask_pd(_mm256_or_pd(_mm256_or_pd(nearLo,nearHi),tiny));
 }
 inline unsigned sine8(const double* x,float* out,double scale=1.){
+#ifdef CORE_GIN_BOUNDED
+    if(ginmath::useBounded)return ginmath::sine8(x,out,scale);
+#endif
 #ifdef CORE_ORIGINAL_LIBM_ONLY
     for(int i=0;i<8;++i)out[i]=float(scale*std::sin(x[i]));
     return 8;
@@ -77,6 +84,9 @@ inline unsigned sine8(const double* x,float* out,double scale=1.){
     }return fallback;
 }
 inline unsigned exp2eight(const float* x,float* out){
+#ifdef CORE_GIN_BOUNDED
+    if(ginmath::useBounded)return ginmath::exp2eight(x,out);
+#endif
 #ifdef CORE_ORIGINAL_LIBM_ONLY
     for(int i=0;i<8;++i)out[i]=std::exp2(x[i]);
     return 8;
@@ -106,6 +116,13 @@ inline D tanhCandidate(D x){
     return t;
 }
 inline unsigned tanh8(const float* x,float* out) {
+#ifdef CORE_GIN_BOUNDED
+    if(ginmath::useBounded){
+        const auto v=_mm256_loadu_ps(x);
+        const int outside=_mm256_movemask_ps(_mm256_cmp_ps(_mm256_andnot_ps(_mm256_set1_ps(-0.f),v),_mm256_set1_ps(4.f),_CMP_NLE_UQ));
+        _mm256_storeu_ps(out,ginmath::tanh8(v));return std::popcount(unsigned(outside));
+    }
+#endif
 #ifdef CORE_ORIGINAL_LIBM_ONLY
     for(int i=0;i<8;++i)out[i]=std::tanh(x[i]);
     return 8;
@@ -119,3 +136,4 @@ inline unsigned tanh8(const float* x,float* out) {
     }return fallback;
 }
 }
+

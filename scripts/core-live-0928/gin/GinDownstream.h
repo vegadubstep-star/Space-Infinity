@@ -1,9 +1,38 @@
 #pragma once
 #include "GroupMajorCohort.h"
 #include "GinSourceTile.h"
+#include "GinCohortSource.h"
 namespace gingraft {
 using namespace cohort;
-inline void render(const groupmajorcore::Input& in,par::Output& out,const SourceTile& source,int taps) noexcept {
+// Exact profile arithmetic across independent notes. Called only in the
+// new source-layout candidate; the reference retains original per-note calls.
+inline void prepareProfiles(faststage::Stage& b,const infinity::SignatureCoefficients& c,
+                            const double* rates,double sr,bool final) noexcept {
+    auto freq=cat(_mm256_cvtpd_ps(_mm256_mul_pd(_mm256_loadu_pd(rates),d(sr))),
+                  _mm256_cvtpd_ps(_mm256_mul_pd(_mm256_loadu_pd(rates+4),d(sr))));
+    auto clip=[](V x,float lo,float hi){return _mm256_max_ps(s(lo),_mm256_min_ps(s(hi),x));};
+    freq=clip(freq,0,24000);
+    const auto low=_mm256_and_ps(clip(mul(sub(s(220),freq),s(1.f/165)),0,1),_mm256_cmp_ps(freq,s(0),_CMP_GT_OQ));
+    const auto high=clip(mul(sub(freq,s(220)),s(1.f/660)),0,1);
+    auto coeff=[&](float middle,float l,float h){return add(add(s(middle),mul(low,s(l-middle))),mul(high,s(h-middle)));};
+    b.lower.store(0,coeff(c.lower,c.lowNote[0],c.highNote[0]));
+    b.upper.store(0,coeff(c.upper,c.lowNote[1],c.highNote[1]));
+    b.top.store(0,coeff(c.air,c.lowNote[2],c.highNote[2]));
+    b.bodyGain.store(0,add(add(s(.17f),mul(s(.13f),low)),mul(s(.14f),high)));
+    b.bassGain.store(0,add(s(.025f),mul(s(.035f),low)));
+    b.airLoss.store(0,add(s(.085f),mul(s(.035f),high)));
+    if(final){
+        alignas(32) float hz[8];_mm256_store_ps(hz,freq);
+        for(int j=0;j<8;++j){
+            auto& p=b.profile[j];p.lower=b.lower.v[j];p.upper=b.upper.v[j];p.air=b.top.v[j];
+            p.bodyGain=b.bodyGain.v[j];p.bassGain=b.bassGain.v[j];p.airLoss=b.airLoss.v[j];
+            p.previousFrequency=hz[j];p.previousPole=c.lower;
+        }
+    }
+}
+inline void render(const groupmajorcore::Input& in,par::Output& out,const SourceTile& source,int taps,bool packedProfile=false,
+                   CohortSource* stream=nullptr,const Detune* detune=nullptr,
+                   const float (*lw)[8]=nullptr,const float (*rw)[8]=nullptr) noexcept {
     using namespace infinity;
     auto& c=*in.ctx;auto& f=c.f;
     std::array<par::Voice,8> voices;std::copy(in.states,in.states+8,voices.begin());
@@ -13,10 +42,12 @@ inline void render(const groupmajorcore::Input& in,par::Output& out,const Source
         const auto& frameIn=in.packed[k];const auto& fr=frameIn.group;
         assert(fr.active==255);
         const auto& pitch=fr.pitch;
-        for(int j=0;j<8;++j)bank.body.prepare(c.sig,j,pitch.rate[j]*f.rate);
+        if(packedProfile)prepareProfiles(bank.body,c.sig,pitch.rate,f.rate,k+1==in.count);
+        else for(int j=0;j<8;++j)bank.body.prepare(c.sig,j,pitch.rate[j]*f.rate);
         auto raw=s(0),side=s(0);
         for(int o=0;o<2;++o){
-            const auto m=add(raw,_mm256_load_ps(source.mid[o][k])),w=add(side,_mm256_load_ps(source.side[o][k]));
+            const auto ms=stream?stream->step(o,fr,detune[k],lw?lw[k]:nullptr,rw?rw[k]:nullptr):StereoVector{_mm256_load_ps(source.mid[o][k]),_mm256_load_ps(source.side[o][k])};
+            const auto m=add(raw,ms.mid),w=add(side,ms.side);
             raw=add(raw,mul(cohort::s(headroom),bank.body.tone(o,0,0,sub(m,raw),c.signature,c.sig)));
             side=add(side,mul(cohort::s(headroom),bank.body.tone(o,1,0,sub(w,side),c.signature,c.sig)));
         }
@@ -54,6 +85,7 @@ inline void render(const groupmajorcore::Input& in,par::Output& out,const Source
         alignas(32) float left[8],right[8];_mm256_store_ps(left,l);_mm256_store_ps(right,r);
         for(int j=0;j<8;++j){out.pcm[j][k][0]=left[j];out.pcm[j][k][1]=right[j];}
     }
+    if(stream)stream->commit(voices);
     bank.pack(voices,c);
     for(int j=0;j<8;++j)out.states[j]=voices[j];
 }

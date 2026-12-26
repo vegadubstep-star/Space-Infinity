@@ -29,6 +29,8 @@ struct TableBank {
     // Immutable after preparation, fixed storage. SawUp and square
     // use Gin's original phase convention, intentionally not legacy BLEP.
     std::array<std::array<Table,bands>,2> data{};
+    // Flat immutable mirror for safe gather across independently selected bands.
+    std::array<float,2*bands*(tableSize+1)> contiguous{};
     double rate;
     explicit TableBank(double r):rate(r) {
         // Shared basis for all note bands. Truncate at table Nyquist
@@ -54,6 +56,11 @@ struct TableBank {
             for(int j=0;j<bands;++j){data[0][j][i]=saw[j];data[1][j][i]=square[j];}
         }
         for(auto& wave:data)for(auto& table:wave)table[tableSize]=table[0];
+        for(int w=0;w<2;++w)for(int b=0;b<bands;++b)
+            std::copy(data[w][b].begin(),data[w][b].end(),contiguous.begin()+size_t(w*bands+b)*(tableSize+1));
+    }
+    int selectIndex(int wave,double upperNote)const noexcept {
+        return wave*bands+std::clamp(int((upperNote-.5)/notesPerTable),0,bands-1);
     }
     const Table& select(int wave,double upperNote)const noexcept {
         // Conservative mip chosen once per note, covering maximum supported

@@ -514,7 +514,7 @@ jobs:
           python ..\..\scripts\core-live-0928\verify_native_hot_resident.py .
           if errorlevel 1 exit /b 1
       - name: Actual Gin-derived single tap then eight-tap dry engine, mirrored source and downstream parity
-        if: ${{ contains(github.event.head_commit.message, '[qa-core-gin]') }}
+        if: ${{ contains(github.event.head_commit.message, '[qa-core-gin]') && !contains(github.event.head_commit.message, '[qa-core-gin-bounded]') }}
         shell: cmd
         run: |
           cd release\core-live
@@ -531,6 +531,31 @@ jobs:
           )
           type gin.log
           python ..\..\scripts\core-live-0928\gin\verify_gin.py .
+          if errorlevel 1 exit /b 1
+      - name: Bounded Gin source and full-rate core mirrored exact-layout and approximate math experiment
+        if: ${{ contains(github.event.head_commit.message, '[qa-core-gin]') && contains(github.event.head_commit.message, '[qa-core-gin-bounded]') }}
+        shell: cmd
+        run: |
+          cd release\core-live
+          ..\..\core-live-build\Release\core-gin-direct.exe > gin-direct.log 2>&1
+          if errorlevel 1 (
+            type gin-direct.log
+            exit /b 1
+          )
+          type gin-direct.log
+          ..\..\core-live-build\Release\core-gin-bounded-direct.exe > gin-bounded-direct.log 2>&1
+          if errorlevel 1 (
+            type gin-bounded-direct.log
+            exit /b 1
+          )
+          type gin-bounded-direct.log
+          ..\..\core-live-build\Release\core-gin-bounded.exe > gin-grid.csv 2> gin.log
+          if errorlevel 1 (
+            type gin.log
+            exit /b 1
+          )
+          type gin.log
+          python ..\..\scripts\core-live-0928\gin\verify_gin_bounded.py . ..\..\docs\core-gin-51994041888\gin-grid.csv
           if errorlevel 1 exit /b 1
       - uses: actions/upload-artifact@v4
         if: always()
