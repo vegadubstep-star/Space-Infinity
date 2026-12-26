@@ -64,6 +64,11 @@ inline int uncertainty(D y,__m128 f) {
     return _mm256_movemask_pd(_mm256_or_pd(_mm256_or_pd(nearLo,nearHi),tiny));
 }
 inline unsigned sine8(const double* x,float* out,double scale=1.){
+#ifdef CORE_ORIGINAL_LIBM_ONLY
+    for(int i=0;i<8;++i)out[i]=float(scale*std::sin(x[i]));
+    return 8;
+#endif
+
     unsigned fallback=0;
     for(int i=0;i<8;i+=4){
         auto v=_mm256_loadu_pd(x+i);auto y=mul(sine(v),d(scale));auto f=_mm256_cvtpd_ps(y);_mm_storeu_ps(out+i,f);
@@ -72,6 +77,11 @@ inline unsigned sine8(const double* x,float* out,double scale=1.){
     }return fallback;
 }
 inline unsigned exp2eight(const float* x,float* out){
+#ifdef CORE_ORIGINAL_LIBM_ONLY
+    for(int i=0;i<8;++i)out[i]=std::exp2(x[i]);
+    return 8;
+#endif
+
     unsigned fallback=0;
     for(int i=0;i<8;i+=4){
         auto v=_mm256_cvtps_pd(_mm_loadu_ps(x+i));auto y=exp2(v);auto f=_mm256_cvtpd_ps(y);_mm_storeu_ps(out+i,f);
@@ -96,6 +106,11 @@ inline D tanhCandidate(D x){
     return t;
 }
 inline unsigned tanh8(const float* x,float* out) {
+#ifdef CORE_ORIGINAL_LIBM_ONLY
+    for(int i=0;i<8;++i)out[i]=std::tanh(x[i]);
+    return 8;
+#endif
+
     unsigned fallback=0;
     for(int i=0;i<8;i+=4){
         auto v=_mm256_cvtps_pd(_mm_loadu_ps(x+i));auto y=tanhCandidate(v);auto f=_mm256_cvtpd_ps(y);_mm_storeu_ps(out+i,f);

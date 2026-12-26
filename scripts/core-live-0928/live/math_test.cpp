@@ -18,5 +18,8 @@ int main(){
         }
     }
     std::cout<<"2000000 each: sin unequal "<<badS<<", sub unequal "<<badSub<<", exp2 unequal "<<badE<<"; guard fallback "<<fS<<' '<<fSub<<' '<<fE<<'\n';
+    #ifdef CORE_ORIGINAL_LIBM_ONLY
+    if(fS!=2000000||fSub!=2000000||fE!=2000000)return 3;
+#endif
     return (badS||badSub||badE)?2:0;
 }

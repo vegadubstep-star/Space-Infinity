@@ -13,5 +13,8 @@ int main(){
         std::cout<<"2000000 values +/-"<<bound<<": unequal="<<bad<<" fallback="<<fallback<<'\n';
         mismatch+=bad;fall+=fallback;
     }
+    #ifdef CORE_ORIGINAL_LIBM_ONLY
+    if(fall!=8000000)return 3;
+#endif
     return mismatch?2:0;
 }

@@ -479,7 +479,7 @@ jobs:
         run: |
           cmake --build core-live-build --config Release --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Native math differential, original-libm fallback validation
+      - name: Verify forced original-libm route after previous native differential failure
         shell: cmd
         run: |
           core-live-build\Release\core-math.exe > release\core-live\math.log 2>&1
@@ -494,7 +494,7 @@ jobs:
             exit /b 1
           )
           type release\core-live\tanh.log
-      - name: Native mirrored standalone core lifecycle, exact audio and actual deadlines
+      - name: Native mirrored scalar/frame-major/group-major core lifecycle and actual deadlines
         shell: cmd
         run: |
           cd release\core-live

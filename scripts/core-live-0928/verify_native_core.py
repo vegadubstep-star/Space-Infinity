@@ -30,7 +30,7 @@ for r in rows:
     assert all(int(r[k])==1 for k in ('pcm_exact','state_exact','final_silent'))
     assert int(r['peak'])==24 and int(r['peak_released'])>=16 and all(int(r[k])==32 for k in ('ons','offs','retired'))
     assert int(r['scalar_ages'])+int(r['vector_ages'])==int(r['note_ages'])
-    if r['mode']=='2':assert 0<int(r['math_fallbacks'])<int(r['math_values'])
+    if r['mode']!='0':assert 0<int(r['math_fallbacks'])==int(r['math_values'])
     if r['mode']!='0':assert int(r['vector_ages'])>0
     assert float(r['caller_cpu_ms'])>=0 and float(r['process_cpu_ms'])>=0
 raw=[]

@@ -1,0 +1,8 @@
+{
+  "Name": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "Manufacturer": "GenuineIntel",
+  "Description": "Intel64 Family 6 Model 207 Stepping 2",
+  "NumberOfCores": 2,
+  "NumberOfLogicalProcessors": 4,
+  "Architecture": 9
+}
