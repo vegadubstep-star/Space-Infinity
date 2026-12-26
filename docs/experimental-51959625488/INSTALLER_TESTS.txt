@@ -1,0 +1,17 @@
+Fresh factory bank, all ten wavetables, old-bank migration, project recall, manual reimport and export passed
+44100 Hz: bass shelf 5.32138 dB, octave layer 0.0436839, automation step 0.00252621
+48000 Hz: bass shelf 5.32148 dB, octave layer 0.0436837, automation step 0.00239954
+96000 Hz: bass shelf 5.32207 dB, octave layer 0.0436823, automation step 0.00119969
+Independent sample pan, pitch, LFO time axis, sampler layout and wavetable capture passed
+note 45 voices 2 old mono floor 0.112147 ensemble 0.307817
+note 45 voices 7 old mono floor 0.0814559 ensemble 0.613388
+note 45 voices 8 old mono floor 0.0354018 ensemble 0.613386
+note 45 voices 16 old mono floor 0.0202259 ensemble 0.668567
+note 57 voices 2 old mono floor 0.213773 ensemble 0.313491
+note 57 voices 7 old mono floor 0.0586174 ensemble 0.426064
+note 57 voices 8 old mono floor 0.0300084 ensemble 0.426088
+note 57 voices 16 old mono floor 0.0664517 ensemble 0.674471
+note 69 voices 2 old mono floor 0.402489 ensemble 0.354642
+note 69 voices 7 old mono floor 0.106394 ensemble 0.430135
+note 69 voices 8 old mono floor 0.0543083 ensemble 0.430177
+note 69 voices 16 old mono floor 0.0276409 ensemble 0.80953

@@ -19,6 +19,8 @@ proof=read(oldProof);rollback=read(A/'EXPERIMENTAL_ROLLBACK.json')
 assert rollback['state_roundtrip'] and rollback['owner_preserved'] and rollback['fresh_upgrade_remove']
 assert proof['setup_sha256']==sha(old)==rollback['old_setup_sha256']
 assert proof['commit']=='ebf805e2f38e2148f35be90212158c2ee6ec4cd8'
+pin=read(A/'EXPERIMENTAL_FACTORY_PIN.json')
+assert pin['same_state_bytes']==119 and pin['pinned_archive_sha256']==proof['factory_sha256']
 for p in (setup,old):
     with p.open('rb') as f:pe(f.read(4096))
 bank=Path('native-vst3/Presets/Space-Infinity-Factory-Batch.zip')
@@ -87,7 +89,7 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_EXPERIMENTAL_Setup.exe':setup,
        'Documentation/Space-Infinity-0.9.27-User-Manual.pdf':Path('docs/Space-Infinity-0.9.27-User-Manual.pdf'),
        'Reports/Pad-CPU-Results.csv':P/'pooled-summary.csv',
        'Reports/Pad-Parity-and-Coverage.json':P/'report.json'}
-for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json']:
+for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json']:
     files['Reports/'+name]=A/name
 provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'experimental':True,'cpu_qualified':False,'native_tests':108,'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'full_overlap_misses':sum(x['misses'] for x in cases),'full_overlap_callbacks':sum(x['callbacks'] for x in cases)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())

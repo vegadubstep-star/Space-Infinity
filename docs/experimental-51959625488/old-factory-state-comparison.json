@@ -1,0 +1,835 @@
+[
+  {
+    "name": "Backroom Pressure",
+    "passed": true,
+    "native_input_sha256": "217f31f51fc68608d04b09d2aa14758aed58387043441416ed622622eba345ba",
+    "original_release_sha256": "217f31f51fc68608d04b09d2aa14758aed58387043441416ed622622eba345ba",
+    "exact": true
+  },
+  {
+    "name": "Cyclone Block",
+    "passed": true,
+    "native_input_sha256": "e411dac3a5dea2b34c5a4e9d7df6d96e7696363bf24c72c4b829712c7853fbd3",
+    "original_release_sha256": "e411dac3a5dea2b34c5a4e9d7df6d96e7696363bf24c72c4b829712c7853fbd3",
+    "exact": true
+  },
+  {
+    "name": "Floor Current",
+    "passed": true,
+    "native_input_sha256": "7324e1b3eadbea32271b7a698ebf4c635a0becd4e03d38347e2ae0a0d46ab792",
+    "original_release_sha256": "7324e1b3eadbea32271b7a698ebf4c635a0becd4e03d38347e2ae0a0d46ab792",
+    "exact": true
+  },
+  {
+    "name": "Gearshift Low",
+    "passed": true,
+    "native_input_sha256": "1e186beea0ddc96081647148c507b9e036de6c1cb219b0ea81d9726daf3f81da",
+    "original_release_sha256": "1e186beea0ddc96081647148c507b9e036de6c1cb219b0ea81d9726daf3f81da",
+    "exact": true
+  },
+  {
+    "name": "Magnetic Wake",
+    "passed": true,
+    "native_input_sha256": "ea106b9978e1b99f9358b9d53848697539e7079a39ff86e419ab11d91ed07788",
+    "original_release_sha256": "ea106b9978e1b99f9358b9d53848697539e7079a39ff86e419ab11d91ed07788",
+    "exact": true
+  },
+  {
+    "name": "Piston Roll",
+    "passed": true,
+    "native_input_sha256": "a0dbd2e20079834b17fa4f7625a25277e5989fc91cdc98ef238e6c1576f50b47",
+    "original_release_sha256": "a0dbd2e20079834b17fa4f7625a25277e5989fc91cdc98ef238e6c1576f50b47",
+    "exact": true
+  },
+  {
+    "name": "Pressure Buffer",
+    "passed": true,
+    "native_input_sha256": "b1f0446335a22298e455e6ae3f3cddb16d079707a3cf94fead70095b95032042",
+    "original_release_sha256": "b1f0446335a22298e455e6ae3f3cddb16d079707a3cf94fead70095b95032042",
+    "exact": true
+  },
+  {
+    "name": "Tunnel Runner",
+    "passed": true,
+    "native_input_sha256": "91edda321c2c3d7e922f0d1a536ef21250d03fe2ddcaefc5b84970474a025003",
+    "original_release_sha256": "91edda321c2c3d7e922f0d1a536ef21250d03fe2ddcaefc5b84970474a025003",
+    "exact": true
+  },
+  {
+    "name": "Twin Reactors",
+    "passed": true,
+    "native_input_sha256": "e38ccb4c97e0c119135815c5f4ad7072431323f306e4f08354dd22e4ea1bc5a9",
+    "original_release_sha256": "e38ccb4c97e0c119135815c5f4ad7072431323f306e4f08354dd22e4ea1bc5a9",
+    "exact": true
+  },
+  {
+    "name": "Amber Squelch",
+    "passed": true,
+    "native_input_sha256": "57b181253dacecb625513e809f90e133153acbbd53b6c819409d474c4ac78a9b",
+    "original_release_sha256": "57b181253dacecb625513e809f90e133153acbbd53b6c819409d474c4ac78a9b",
+    "exact": true
+  },
+  {
+    "name": "Anode Rush",
+    "passed": true,
+    "native_input_sha256": "8a12a216cb3c017402c37613df09e570fd2d5d963bd21a86b2bfb469846482c1",
+    "original_release_sha256": "8a12a216cb3c017402c37613df09e570fd2d5d963bd21a86b2bfb469846482c1",
+    "exact": true
+  },
+  {
+    "name": "Corrosive Line",
+    "passed": true,
+    "native_input_sha256": "c52ebec524dc542daf45f0b366a38393a1d5443c2740e2d5d61aeb2ef503f2d9",
+    "original_release_sha256": "c52ebec524dc542daf45f0b366a38393a1d5443c2740e2d5d61aeb2ef503f2d9",
+    "exact": true
+  },
+  {
+    "name": "Crosswired Acid",
+    "passed": true,
+    "native_input_sha256": "52578cbdb8eb6a52b7c6e76ecdc71a3309f869228ade107e77bff7265e442863",
+    "original_release_sha256": "52578cbdb8eb6a52b7c6e76ecdc71a3309f869228ade107e77bff7265e442863",
+    "exact": true
+  },
+  {
+    "name": "Diode Run",
+    "passed": true,
+    "native_input_sha256": "6d9155dec49d355b161535209c1f83a7a830299ec95df17ed7edb47c95d44eae",
+    "original_release_sha256": "6d9155dec49d355b161535209c1f83a7a830299ec95df17ed7edb47c95d44eae",
+    "exact": true
+  },
+  {
+    "name": "Double Voltage",
+    "passed": true,
+    "native_input_sha256": "687852354e5118bfb16bfdd04430063c926f5d03d193574c5a24b396e7c3dee5",
+    "original_release_sha256": "687852354e5118bfb16bfdd04430063c926f5d03d193574c5a24b396e7c3dee5",
+    "exact": true
+  },
+  {
+    "name": "Mercury Bend",
+    "passed": true,
+    "native_input_sha256": "196603304cb950f44bff185689ec6a5e524bbdeb09d5a72b3d7a9b5b5b0eedce",
+    "original_release_sha256": "196603304cb950f44bff185689ec6a5e524bbdeb09d5a72b3d7a9b5b5b0eedce",
+    "exact": true
+  },
+  {
+    "name": "Motor Current",
+    "passed": true,
+    "native_input_sha256": "d849cdb4157a90f8089eb380de20a94ab770f5e06aa31a7ae1c29f4c6692f368",
+    "original_release_sha256": "d849cdb4157a90f8089eb380de20a94ab770f5e06aa31a7ae1c29f4c6692f368",
+    "exact": true
+  },
+  {
+    "name": "Overload Transit",
+    "passed": true,
+    "native_input_sha256": "0368a1a51b7959fd9508941696ab88364eae8bd302c55939b9779ed514a45150",
+    "original_release_sha256": "0368a1a51b7959fd9508941696ab88364eae8bd302c55939b9779ed514a45150",
+    "exact": true
+  },
+  {
+    "name": "Relay Venom",
+    "passed": true,
+    "native_input_sha256": "67b6dcb63015ebf6fb4c7ed80a1077fdc3b09c825e0f19d9b995db87891b4bfe",
+    "original_release_sha256": "67b6dcb63015ebf6fb4c7ed80a1077fdc3b09c825e0f19d9b995db87891b4bfe",
+    "exact": true
+  },
+  {
+    "name": "Solar Acid",
+    "passed": true,
+    "native_input_sha256": "e2b32ea9d0ea731690bb4bf6e7671035198ae01f4fd41d3f377ea0c5d290058d",
+    "original_release_sha256": "e2b32ea9d0ea731690bb4bf6e7671035198ae01f4fd41d3f377ea0c5d290058d",
+    "exact": true
+  },
+  {
+    "name": "Violet Squelch",
+    "passed": true,
+    "native_input_sha256": "43007ee128c4870b201892d95f1e1ea21a7d94d025219ac983b3c4fca8c5aafa",
+    "original_release_sha256": "43007ee128c4870b201892d95f1e1ea21a7d94d025219ac983b3c4fca8c5aafa",
+    "exact": true
+  },
+  {
+    "name": "Voltaic Trace",
+    "passed": true,
+    "native_input_sha256": "2db082d890cd67ad1644c8ce9dd9b114cfea372b55ba2562e771d5c8ddebed06",
+    "original_release_sha256": "2db082d890cd67ad1644c8ce9dd9b114cfea372b55ba2562e771d5c8ddebed06",
+    "exact": true
+  },
+  {
+    "name": "Blade Avenue",
+    "passed": true,
+    "native_input_sha256": "821add95a722586995be9cc9410e976749118ea2da87e2a4deef2fddb5b3de13",
+    "original_release_sha256": "821add95a722586995be9cc9410e976749118ea2da87e2a4deef2fddb5b3de13",
+    "exact": true
+  },
+  {
+    "name": "Coil Relay",
+    "passed": true,
+    "native_input_sha256": "2e4cb6edf5c1c180f52bccfa8688a4cabb394b1b0b3dd2aa197f7242de674824",
+    "original_release_sha256": "2e4cb6edf5c1c180f52bccfa8688a4cabb394b1b0b3dd2aa197f7242de674824",
+    "exact": true
+  },
+  {
+    "name": "Crowd Voltage",
+    "passed": true,
+    "native_input_sha256": "acc880fa053edcf55872dc6906cbd2aa5404057fc0f708994b9673156f04f9c5",
+    "original_release_sha256": "acc880fa053edcf55872dc6906cbd2aa5404057fc0f708994b9673156f04f9c5",
+    "exact": true
+  },
+  {
+    "name": "Entry Vector",
+    "passed": true,
+    "native_input_sha256": "14b73db067e340d9668e68b6a0c0a2e1788ff5c24f443481886d659a931acea1",
+    "original_release_sha256": "14b73db067e340d9668e68b6a0c0a2e1788ff5c24f443481886d659a931acea1",
+    "exact": true
+  },
+  {
+    "name": "False Immunity",
+    "passed": true,
+    "native_input_sha256": "9c180404b71ed8d5426128c8b978b4f7d86c259fb5ac24b08d14dc5a8e9d7cee",
+    "original_release_sha256": "9c180404b71ed8d5426128c8b978b4f7d86c259fb5ac24b08d14dc5a8e9d7cee",
+    "exact": true
+  },
+  {
+    "name": "Fast Forward",
+    "passed": true,
+    "native_input_sha256": "7890ab132552be6a3b2401436f74ea2f90e450a4e7a39075fa0d7a8c97658dad",
+    "original_release_sha256": "7890ab132552be6a3b2401436f74ea2f90e450a4e7a39075fa0d7a8c97658dad",
+    "exact": true
+  },
+  {
+    "name": "Final Beacon",
+    "passed": true,
+    "native_input_sha256": "88e5110ff69fc8a499d4594d03adde42943f247d251ec48af4e6fff664f2c880",
+    "original_release_sha256": "88e5110ff69fc8a499d4594d03adde42943f247d251ec48af4e6fff664f2c880",
+    "exact": true
+  },
+  {
+    "name": "First Circuit",
+    "passed": true,
+    "native_input_sha256": "5f9f8add99e3115cde84e4ca586c15a30417f5bd402da88e397d13dfd7150d1f",
+    "original_release_sha256": "5f9f8add99e3115cde84e4ca586c15a30417f5bd402da88e397d13dfd7150d1f",
+    "exact": true
+  },
+  {
+    "name": "Harbour Signal",
+    "passed": true,
+    "native_input_sha256": "c4e70ea6dd76723f3a00be298c718113247562b337ef983e908682db02cccb65",
+    "original_release_sha256": "c4e70ea6dd76723f3a00be298c718113247562b337ef983e908682db02cccb65",
+    "exact": true
+  },
+  {
+    "name": "Neon Rivet",
+    "passed": true,
+    "native_input_sha256": "239bcb79ced3a788da0102cfba08ce6f5ad1ac4bd1dc11b62cf4f8d223a77678",
+    "original_release_sha256": "239bcb79ced3a788da0102cfba08ce6f5ad1ac4bd1dc11b62cf4f8d223a77678",
+    "exact": true
+  },
+  {
+    "name": "Obsidian Current",
+    "passed": true,
+    "native_input_sha256": "6227c8227a1b9482985cebb69bb76e8eb3b914d40750908e29dbd8fe39113e62",
+    "original_release_sha256": "6227c8227a1b9482985cebb69bb76e8eb3b914d40750908e29dbd8fe39113e62",
+    "exact": true
+  },
+  {
+    "name": "Orbit Vector",
+    "passed": true,
+    "native_input_sha256": "9b59538f0d039170f16290b5310c9a14f8fa9c0a1e336db970c70b58bf307f7b",
+    "original_release_sha256": "9b59538f0d039170f16290b5310c9a14f8fa9c0a1e336db970c70b58bf307f7b",
+    "exact": true
+  },
+  {
+    "name": "Parallel State",
+    "passed": true,
+    "native_input_sha256": "94a72ead7c4d9155d55bb1170a131a502f3c1cf754dd2c2422bdc6098a6645af",
+    "original_release_sha256": "94a72ead7c4d9155d55bb1170a131a502f3c1cf754dd2c2422bdc6098a6645af",
+    "exact": true
+  },
+  {
+    "name": "Pivot Point",
+    "passed": true,
+    "native_input_sha256": "8d2853d17ab684f7239304a93cce27674eb81f3f9b852b61b543f73ae86a030f",
+    "original_release_sha256": "8d2853d17ab684f7239304a93cce27674eb81f3f9b852b61b543f73ae86a030f",
+    "exact": true
+  },
+  {
+    "name": "Pressure Meridian",
+    "passed": true,
+    "native_input_sha256": "2ef51e4d11a60ddda18c2085a9589298c91e398c9e0db12c7920ef4c60a08f02",
+    "original_release_sha256": "2ef51e4d11a60ddda18c2085a9589298c91e398c9e0db12c7920ef4c60a08f02",
+    "exact": true
+  },
+  {
+    "name": "Pulse Foundry",
+    "passed": true,
+    "native_input_sha256": "818cc6e3aedcab090e706a99b9acdea8b22969f36a5185a02c1d54893b14df0a",
+    "original_release_sha256": "818cc6e3aedcab090e706a99b9acdea8b22969f36a5185a02c1d54893b14df0a",
+    "exact": true
+  },
+  {
+    "name": "Railline Spark",
+    "passed": true,
+    "native_input_sha256": "f1f2d221850b1965d3937e81911a30def8433ee56ad7aa52e8454ffd93059ebf",
+    "original_release_sha256": "f1f2d221850b1965d3937e81911a30def8433ee56ad7aa52e8454ffd93059ebf",
+    "exact": true
+  },
+  {
+    "name": "Rhine Voltage",
+    "passed": true,
+    "native_input_sha256": "0b2214dd9eafb28246737c15f75a6e6ada696deb5cb6ec966eb70d5a47837ad4",
+    "original_release_sha256": "0b2214dd9eafb28246737c15f75a6e6ada696deb5cb6ec966eb70d5a47837ad4",
+    "exact": true
+  },
+  {
+    "name": "Sawline Anthem",
+    "passed": true,
+    "native_input_sha256": "3e413ef894776ebf6b3538f197e507c61b918c92ee9b46f6f3debc3cb67148b0",
+    "original_release_sha256": "3e413ef894776ebf6b3538f197e507c61b918c92ee9b46f6f3debc3cb67148b0",
+    "exact": true
+  },
+  {
+    "name": "Serpent Line",
+    "passed": true,
+    "native_input_sha256": "ad4a389790d57d3cb325020df8e5f178898c6a0c5fafe8c4054215ff14dfb99b",
+    "original_release_sha256": "ad4a389790d57d3cb325020df8e5f178898c6a0c5fafe8c4054215ff14dfb99b",
+    "exact": true
+  },
+  {
+    "name": "Silver Relay",
+    "passed": true,
+    "native_input_sha256": "75069f2cc1bccee40b4023fe027c43cad3309fd5ed1524a42e8937683f4524e4",
+    "original_release_sha256": "75069f2cc1bccee40b4023fe027c43cad3309fd5ed1524a42e8937683f4524e4",
+    "exact": true
+  },
+  {
+    "name": "Single Beam",
+    "passed": true,
+    "native_input_sha256": "23f008b72989e04b39bfc972fa6cefe2d704b624d4d7c58533251eb0822f656c",
+    "original_release_sha256": "23f008b72989e04b39bfc972fa6cefe2d704b624d4d7c58533251eb0822f656c",
+    "exact": true
+  },
+  {
+    "name": "Sky Furnace",
+    "passed": true,
+    "native_input_sha256": "405d89b2f187e0e13e753a59c2c0d27cb6a97c887485a74ad42919141c88786d",
+    "original_release_sha256": "405d89b2f187e0e13e753a59c2c0d27cb6a97c887485a74ad42919141c88786d",
+    "exact": true
+  },
+  {
+    "name": "Skyline Rotor",
+    "passed": true,
+    "native_input_sha256": "6d3f48b62a383da1aa1e457e6945f4c7cddc2c0a48c514e9bc03ed284dcc35c9",
+    "original_release_sha256": "6d3f48b62a383da1aa1e457e6945f4c7cddc2c0a48c514e9bc03ed284dcc35c9",
+    "exact": true
+  },
+  {
+    "name": "Static Teeth",
+    "passed": true,
+    "native_input_sha256": "6077b10ce67e078ad22f9e528ea2524ccdcf7e06814c6fe5cbf836a6e7e098af",
+    "original_release_sha256": "6077b10ce67e078ad22f9e528ea2524ccdcf7e06814c6fe5cbf836a6e7e098af",
+    "exact": true
+  },
+  {
+    "name": "Tension Bridge",
+    "passed": true,
+    "native_input_sha256": "5bd5d397c179a2d8819614be1b8756fb7aa8e1401f0c3f17ccd7c35a29686ce3",
+    "original_release_sha256": "5bd5d397c179a2d8819614be1b8756fb7aa8e1401f0c3f17ccd7c35a29686ce3",
+    "exact": true
+  },
+  {
+    "name": "Vapor Transit",
+    "passed": true,
+    "native_input_sha256": "16a76f5c7ec3b0b78d9786d52dd7cf1795e55f20e2d20e685d26af5562d81829",
+    "original_release_sha256": "16a76f5c7ec3b0b78d9786d52dd7cf1795e55f20e2d20e685d26af5562d81829",
+    "exact": true
+  },
+  {
+    "name": "Whiteout Signal",
+    "passed": true,
+    "native_input_sha256": "04481e257bcfc6ae58acf271bbc988380f6d677d86f7ff5657e78249ade3b751",
+    "original_release_sha256": "04481e257bcfc6ae58acf271bbc988380f6d677d86f7ff5657e78249ade3b751",
+    "exact": true
+  },
+  {
+    "name": "Amber Drop",
+    "passed": true,
+    "native_input_sha256": "cecbfe0cf9f0bfd30d4c348d68835080cbabf56f64c58c055472d958f9894d92",
+    "original_release_sha256": "cecbfe0cf9f0bfd30d4c348d68835080cbabf56f64c58c055472d958f9894d92",
+    "exact": true
+  },
+  {
+    "name": "Arc Ignition",
+    "passed": true,
+    "native_input_sha256": "8525dcd9d2516381ef7b4f943cb586daa0ff9b98739481cffbccdce1e9f7ec07",
+    "original_release_sha256": "8525dcd9d2516381ef7b4f943cb586daa0ff9b98739481cffbccdce1e9f7ec07",
+    "exact": true
+  },
+  {
+    "name": "Copper Houses",
+    "passed": true,
+    "native_input_sha256": "684553986428e38554ef495189440699483c8ae6d4322e8e13b1fd4cc17e8149",
+    "original_release_sha256": "684553986428e38554ef495189440699483c8ae6d4322e8e13b1fd4cc17e8149",
+    "exact": true
+  },
+  {
+    "name": "Crystalline Steps",
+    "passed": true,
+    "native_input_sha256": "76e6d3152c6400b503a7215f5a6bf6bbc2b71ad77cb7571382aabc7bfab8e441",
+    "original_release_sha256": "76e6d3152c6400b503a7215f5a6bf6bbc2b71ad77cb7571382aabc7bfab8e441",
+    "exact": true
+  },
+  {
+    "name": "Dusk Arp",
+    "passed": true,
+    "native_input_sha256": "a877be190cf6a29af54c9194c7a02dfe1639c7a256a1b86a3c8ddb9afdb1dd3e",
+    "original_release_sha256": "a877be190cf6a29af54c9194c7a02dfe1639c7a256a1b86a3c8ddb9afdb1dd3e",
+    "exact": true
+  },
+  {
+    "name": "Empty Lantern",
+    "passed": true,
+    "native_input_sha256": "de277c4252934b8e07775aca09dbcafa9c03c7f6ddbf40d83e81cf52e09e5e60",
+    "original_release_sha256": "de277c4252934b8e07775aca09dbcafa9c03c7f6ddbf40d83e81cf52e09e5e60",
+    "exact": true
+  },
+  {
+    "name": "Encoded Beacon",
+    "passed": true,
+    "native_input_sha256": "b9d5ca7de1979e72483a87829db60950c0a736f66e19b4493e95db2820027163",
+    "original_release_sha256": "b9d5ca7de1979e72483a87829db60950c0a736f66e19b4493e95db2820027163",
+    "exact": true
+  },
+  {
+    "name": "Fifth Collision",
+    "passed": true,
+    "native_input_sha256": "e142715ae084e70cfe4269fa83b010eac9e87ebe6b3a0d10f7cb1822f4a30f54",
+    "original_release_sha256": "e142715ae084e70cfe4269fa83b010eac9e87ebe6b3a0d10f7cb1822f4a30f54",
+    "exact": true
+  },
+  {
+    "name": "Ice Relay",
+    "passed": true,
+    "native_input_sha256": "c0603848db89f07bf3eb6cfaca3682bc4d7e552ef0b46c46e1f0ceb642be3322",
+    "original_release_sha256": "c0603848db89f07bf3eb6cfaca3682bc4d7e552ef0b46c46e1f0ceb642be3322",
+    "exact": true
+  },
+  {
+    "name": "Ion Striker",
+    "passed": true,
+    "native_input_sha256": "c63cea82cdab9c698d54534318402e11363187831daa79c39d1433ba1bf5ad0d",
+    "original_release_sha256": "c63cea82cdab9c698d54534318402e11363187831daa79c39d1433ba1bf5ad0d",
+    "exact": true
+  },
+  {
+    "name": "Needle Darts",
+    "passed": true,
+    "native_input_sha256": "6a9e17f1d3902b78b9d2d1b7a76a25877d46811da51d38cfa45c4c9cde8c2fe0",
+    "original_release_sha256": "6a9e17f1d3902b78b9d2d1b7a76a25877d46811da51d38cfa45c4c9cde8c2fe0",
+    "exact": true
+  },
+  {
+    "name": "Northern Glass",
+    "passed": true,
+    "native_input_sha256": "f9718876450435d50dc98c571df1d8a00ca4c4db3123407d7a8bf4be53f5b869",
+    "original_release_sha256": "f9718876450435d50dc98c571df1d8a00ca4c4db3123407d7a8bf4be53f5b869",
+    "exact": true
+  },
+  {
+    "name": "Off Label",
+    "passed": true,
+    "native_input_sha256": "e57ca306f93f7fa38713d9559674cb3c264bc0cb5eba4d312cbabe81c43528c6",
+    "original_release_sha256": "e57ca306f93f7fa38713d9559674cb3c264bc0cb5eba4d312cbabe81c43528c6",
+    "exact": true
+  },
+  {
+    "name": "Saltlight Keys",
+    "passed": true,
+    "native_input_sha256": "7e0dc332e67c7dc0025dba9085afe94ab27139cd7ecafabdc546bd4c2440ab46",
+    "original_release_sha256": "7e0dc332e67c7dc0025dba9085afe94ab27139cd7ecafabdc546bd4c2440ab46",
+    "exact": true
+  },
+  {
+    "name": "Slate Keys",
+    "passed": true,
+    "native_input_sha256": "c4889eae4081138385dbdbc8bc1df9a5426cfe130a5ccab61d9af979f590a905",
+    "original_release_sha256": "c4889eae4081138385dbdbc8bc1df9a5426cfe130a5ccab61d9af979f590a905",
+    "exact": true
+  },
+  {
+    "name": "Sundial Touch",
+    "passed": true,
+    "native_input_sha256": "8883dd72683431824bac4afd8c575ae7ba4e017642d2cb210350c048928d6183",
+    "original_release_sha256": "8883dd72683431824bac4afd8c575ae7ba4e017642d2cb210350c048928d6183",
+    "exact": true
+  },
+  {
+    "name": "Wire Penny",
+    "passed": true,
+    "native_input_sha256": "73178b608ad123b36b5cfed93a7ad2ec291b203342adf4d93c0b0f001877de79",
+    "original_release_sha256": "73178b608ad123b36b5cfed93a7ad2ec291b203342adf4d93c0b0f001877de79",
+    "exact": true
+  },
+  {
+    "name": "Chrome Siren",
+    "passed": true,
+    "native_input_sha256": "0f0585b78bb78d556449f33cd3d5774d685f3c20baa1fd998b693ce6895e7177",
+    "original_release_sha256": "0f0585b78bb78d556449f33cd3d5774d685f3c20baa1fd998b693ce6895e7177",
+    "exact": true
+  },
+  {
+    "name": "Northline Chords",
+    "passed": true,
+    "native_input_sha256": "f644e5c85a562db4764902d84d7fd6d7971fb3756e1c575ff9f61c663c7237aa",
+    "original_release_sha256": "f644e5c85a562db4764902d84d7fd6d7971fb3756e1c575ff9f61c663c7237aa",
+    "exact": true
+  },
+  {
+    "name": "Loft Chords",
+    "passed": true,
+    "native_input_sha256": "39cad0e36d22e340c6f6c8af247f45a47cbb22ac5005e31b092b2528a86e40a6",
+    "original_release_sha256": "39cad0e36d22e340c6f6c8af247f45a47cbb22ac5005e31b092b2528a86e40a6",
+    "exact": true
+  },
+  {
+    "name": "Subway Relay",
+    "passed": true,
+    "native_input_sha256": "8967e673476d74935ac82f8ac7cf5c877a28c4805a3b37bf0414675fb6eaefde",
+    "original_release_sha256": "8967e673476d74935ac82f8ac7cf5c877a28c4805a3b37bf0414675fb6eaefde",
+    "exact": true
+  },
+  {
+    "name": "Switchyard Hit",
+    "passed": true,
+    "native_input_sha256": "048a4a2aa2460e4d129d533e98143c327e1533edd41fbdb69be948fff2d29b50",
+    "original_release_sha256": "048a4a2aa2460e4d129d533e98143c327e1533edd41fbdb69be948fff2d29b50",
+    "exact": true
+  },
+  {
+    "name": "Weekend Flash",
+    "passed": true,
+    "native_input_sha256": "25c6f04dc35573acfea92353a5baa1e90137fb71c7d177f2a62c09c5855ed127",
+    "original_release_sha256": "25c6f04dc35573acfea92353a5baa1e90137fb71c7d177f2a62c09c5855ed127",
+    "exact": true
+  },
+  {
+    "name": "Afterimage Vault",
+    "passed": true,
+    "native_input_sha256": "7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5",
+    "original_release_sha256": "7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5",
+    "exact": true
+  },
+  {
+    "name": "Analog Stratus",
+    "passed": true,
+    "native_input_sha256": "9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa",
+    "original_release_sha256": "9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa",
+    "exact": true
+  },
+  {
+    "name": "Convergence",
+    "passed": true,
+    "native_input_sha256": "3c5b295b1eac895b205bc0dd13a59fc013a606912656941d24a8fb9a22578e0b",
+    "original_release_sha256": "3c5b295b1eac895b205bc0dd13a59fc013a606912656941d24a8fb9a22578e0b",
+    "exact": true
+  },
+  {
+    "name": "Crimson Orbit",
+    "passed": true,
+    "native_input_sha256": "b61f0d18d711c0361b0e5e0224f5c53bd13a9c12939069dc8a9bffb0e17c0669",
+    "original_release_sha256": "b61f0d18d711c0361b0e5e0224f5c53bd13a9c12939069dc8a9bffb0e17c0669",
+    "exact": true
+  },
+  {
+    "name": "Eighth Light",
+    "passed": true,
+    "native_input_sha256": "e2668d39ca93fbb38e3208ff5189f22a3f64b84f3b5cea05223e6edb8ea5015b",
+    "original_release_sha256": "e2668d39ca93fbb38e3208ff5189f22a3f64b84f3b5cea05223e6edb8ea5015b",
+    "exact": true
+  },
+  {
+    "name": "Far Meridian",
+    "passed": true,
+    "native_input_sha256": "e2277f76b7c31a063aadbe8179f46f34847ce0506f6b94774777a69442f4d235",
+    "original_release_sha256": "e2277f76b7c31a063aadbe8179f46f34847ce0506f6b94774777a69442f4d235",
+    "exact": true
+  },
+  {
+    "name": "First Light",
+    "passed": true,
+    "native_input_sha256": "1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5",
+    "original_release_sha256": "1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5",
+    "exact": true
+  },
+  {
+    "name": "Fracture Choir",
+    "passed": true,
+    "native_input_sha256": "b6b780e351250cbc4fa77769064e0836aba4436d15ed07cd9755f561af05030f",
+    "original_release_sha256": "b6b780e351250cbc4fa77769064e0836aba4436d15ed07cd9755f561af05030f",
+    "exact": true
+  },
+  {
+    "name": "Glacial Beam",
+    "passed": true,
+    "native_input_sha256": "cdc2010762979a87b46865f05e382ec5978b671c28492248e392269fecc7a68f",
+    "original_release_sha256": "cdc2010762979a87b46865f05e382ec5978b671c28492248e392269fecc7a68f",
+    "exact": true
+  },
+  {
+    "name": "Glass Sanctuary",
+    "passed": true,
+    "native_input_sha256": "7ff122ad1300a7c6baf8419184e9cfadf3d093bd81ffdf3905a8d0271e89f468",
+    "original_release_sha256": "7ff122ad1300a7c6baf8419184e9cfadf3d093bd81ffdf3905a8d0271e89f468",
+    "exact": true
+  },
+  {
+    "name": "Ice Cathedral",
+    "passed": true,
+    "native_input_sha256": "ca3fcdbcdeb981c90909ad0961e6d0b351fc4b14256aebbe7c338dddce96cbfa",
+    "original_release_sha256": "ca3fcdbcdeb981c90909ad0961e6d0b351fc4b14256aebbe7c338dddce96cbfa",
+    "exact": true
+  },
+  {
+    "name": "Living Current",
+    "passed": true,
+    "native_input_sha256": "15e9ab139b8306178b74b55b7663e9863a7f14b2643ed2478cf01ec1dbf29524",
+    "original_release_sha256": "15e9ab139b8306178b74b55b7663e9863a7f14b2643ed2478cf01ec1dbf29524",
+    "exact": true
+  },
+  {
+    "name": "Low Altitude Choir",
+    "passed": true,
+    "native_input_sha256": "e7da65c9b8a423b60ea42275c5466ae1e4386147b0a85b840ef0a898e36fd70b",
+    "original_release_sha256": "e7da65c9b8a423b60ea42275c5466ae1e4386147b0a85b840ef0a898e36fd70b",
+    "exact": true
+  },
+  {
+    "name": "Midnight Carrier",
+    "passed": true,
+    "native_input_sha256": "ae56a58f9bf8b5d544af48f55d460cedcad6e66d490ad1a6d7ab50778b4988fe",
+    "original_release_sha256": "ae56a58f9bf8b5d544af48f55d460cedcad6e66d490ad1a6d7ab50778b4988fe",
+    "exact": true
+  },
+  {
+    "name": "Open Water",
+    "passed": true,
+    "native_input_sha256": "82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0",
+    "original_release_sha256": "82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0",
+    "exact": true
+  },
+  {
+    "name": "Quiet Parallax",
+    "passed": true,
+    "native_input_sha256": "25eaa29cafd5cd019831d6c195228b3996260826b55aa1b38163dc2007a5e328",
+    "original_release_sha256": "25eaa29cafd5cd019831d6c195228b3996260826b55aa1b38163dc2007a5e328",
+    "exact": true
+  },
+  {
+    "name": "Saffron Float",
+    "passed": true,
+    "native_input_sha256": "ac0dc86f1fba91a2ede5c4dbdf49be1b5badf2804f02bd24259fda4f1df72631",
+    "original_release_sha256": "ac0dc86f1fba91a2ede5c4dbdf49be1b5badf2804f02bd24259fda4f1df72631",
+    "exact": true
+  },
+  {
+    "name": "Silicate Air",
+    "passed": true,
+    "native_input_sha256": "2b0a787a5ccb3a5fbfa2193f8699b66c8324e2882ce397a1a162061a48dda611",
+    "original_release_sha256": "2b0a787a5ccb3a5fbfa2193f8699b66c8324e2882ce397a1a162061a48dda611",
+    "exact": true
+  },
+  {
+    "name": "Silk Foundry",
+    "passed": true,
+    "native_input_sha256": "409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015",
+    "original_release_sha256": "409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015",
+    "exact": true
+  },
+  {
+    "name": "Soft Apparition",
+    "passed": true,
+    "native_input_sha256": "6cf1e2a1d07052d31df481427b2cf2feb5d0e1a132057eb6d5ff03fd46ab9e96",
+    "original_release_sha256": "6cf1e2a1d07052d31df481427b2cf2feb5d0e1a132057eb6d5ff03fd46ab9e96",
+    "exact": true
+  },
+  {
+    "name": "Starfield Crossing",
+    "passed": true,
+    "native_input_sha256": "da7c0568208d9973ad7562ad06155928a86616da27d58796e7d2b9f941bc4f4a",
+    "original_release_sha256": "da7c0568208d9973ad7562ad06155928a86616da27d58796e7d2b9f941bc4f4a",
+    "exact": true
+  },
+  {
+    "name": "Velvet Atlas",
+    "passed": true,
+    "native_input_sha256": "7b1d32099e9663c894823ddbc7d9b0a60c26231f5174a383823f89aefd5d2837",
+    "original_release_sha256": "7b1d32099e9663c894823ddbc7d9b0a60c26231f5174a383823f89aefd5d2837",
+    "exact": true
+  },
+  {
+    "name": "Wide Horizon",
+    "passed": true,
+    "native_input_sha256": "8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff",
+    "original_release_sha256": "8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff",
+    "exact": true
+  },
+  {
+    "name": "Anthem Clock",
+    "passed": true,
+    "native_input_sha256": "2dc8ce4db2960f69490f3c3f21fd0589dba05608688c87a468b5d795a23fed94",
+    "original_release_sha256": "2dc8ce4db2960f69490f3c3f21fd0589dba05608688c87a468b5d795a23fed94",
+    "exact": true
+  },
+  {
+    "name": "Broken Lattice",
+    "passed": true,
+    "native_input_sha256": "c8506fb9c9795010ed8a3dbc3894db137cc2a227f90eb503ca7114a180d5fcb9",
+    "original_release_sha256": "c8506fb9c9795010ed8a3dbc3894db137cc2a227f90eb503ca7114a180d5fcb9",
+    "exact": true
+  },
+  {
+    "name": "Lantern Sequence",
+    "passed": true,
+    "native_input_sha256": "0a920d871e5eb06ad3960acf644e53720375d77febac72f5af76e9e6a6cb8a24",
+    "original_release_sha256": "0a920d871e5eb06ad3960acf644e53720375d77febac72f5af76e9e6a6cb8a24",
+    "exact": true
+  },
+  {
+    "name": "Nebula Courier",
+    "passed": true,
+    "native_input_sha256": "edb753d6c26ff12dedb5ae1bc9d5d374196b5b2d3cd45c59367cd12c2173ea6d",
+    "original_release_sha256": "edb753d6c26ff12dedb5ae1bc9d5d374196b5b2d3cd45c59367cd12c2173ea6d",
+    "exact": true
+  },
+  {
+    "name": "Outer Transit",
+    "passed": true,
+    "native_input_sha256": "f7dc3e9ff834dd64662a5522aeec9d9d0472459c2c3d18333b00dfcd3ea9e1f0",
+    "original_release_sha256": "f7dc3e9ff834dd64662a5522aeec9d9d0472459c2c3d18333b00dfcd3ea9e1f0",
+    "exact": true
+  },
+  {
+    "name": "Apex Meridian",
+    "passed": true,
+    "native_input_sha256": "0f4f2b28bf7163751338717bde115ee4fb779bcce59b431b5900384f54ca05b8",
+    "original_release_sha256": "0f4f2b28bf7163751338717bde115ee4fb779bcce59b431b5900384f54ca05b8",
+    "exact": true
+  },
+  {
+    "name": "Steel Horizon",
+    "passed": true,
+    "native_input_sha256": "5301b674bcd1035126f27753f7aa9e36dac85a1891f506993ecd0af17de5c6ea",
+    "original_release_sha256": "5301b674bcd1035126f27753f7aa9e36dac85a1891f506993ecd0af17de5c6ea",
+    "exact": true
+  },
+  {
+    "name": "Afterburner Signal",
+    "passed": true,
+    "native_input_sha256": "ef88072ce5915ea37b90d9e4476617486456c4e762ca4c40de3b9984f3adaef8",
+    "original_release_sha256": "ef88072ce5915ea37b90d9e4476617486456c4e762ca4c40de3b9984f3adaef8",
+    "exact": true
+  },
+  {
+    "name": "Euphoric Skyline",
+    "passed": true,
+    "native_input_sha256": "2157bda2b7ed5217be067b9d87c2f56462cf490621ecba839be3dff2dc43387c",
+    "original_release_sha256": "2157bda2b7ed5217be067b9d87c2f56462cf490621ecba839be3dff2dc43387c",
+    "exact": true
+  },
+  {
+    "name": "Kick Pocket",
+    "passed": true,
+    "native_input_sha256": "3903c492de4f4d310805fa2c6349e689fddb01477aab0bbc2823c4043408ef4b",
+    "original_release_sha256": "3903c492de4f4d310805fa2c6349e689fddb01477aab0bbc2823c4043408ef4b",
+    "exact": true
+  },
+  {
+    "name": "Rolling Voltage",
+    "passed": true,
+    "native_input_sha256": "246341c59789b76059c2f6ebc82120cfd39afc130ebbb3cc5aad1af1ea52938e",
+    "original_release_sha256": "246341c59789b76059c2f6ebc82120cfd39afc130ebbb3cc5aad1af1ea52938e",
+    "exact": true
+  },
+  {
+    "name": "Reactor Reese",
+    "passed": true,
+    "native_input_sha256": "d802c1bf9dfbe4fe93b407904b2e16b35df57b68940702d8ca5d6a0b461b4e52",
+    "original_release_sha256": "d802c1bf9dfbe4fe93b407904b2e16b35df57b68940702d8ca5d6a0b461b4e52",
+    "exact": true
+  },
+  {
+    "name": "Warehouse Motor",
+    "passed": true,
+    "native_input_sha256": "c40866e1ae791493899a96075e50c4a5b838a7b5ee50c403bbe08b5e704fec8e",
+    "original_release_sha256": "c40866e1ae791493899a96075e50c4a5b838a7b5ee50c403bbe08b5e704fec8e",
+    "exact": true
+  },
+  {
+    "name": "Corrosive Current",
+    "passed": true,
+    "native_input_sha256": "72b8769c78258924a75fda1a4f8d18523aef7a676e7f53a20688f409844e7989",
+    "original_release_sha256": "72b8769c78258924a75fda1a4f8d18523aef7a676e7f53a20688f409844e7989",
+    "exact": true
+  },
+  {
+    "name": "Black Diode",
+    "passed": true,
+    "native_input_sha256": "0617e3a22533a68a1e26e047b329545406e23d6634076d1929ac9cc3094cfaf7",
+    "original_release_sha256": "0617e3a22533a68a1e26e047b329545406e23d6634076d1929ac9cc3094cfaf7",
+    "exact": true
+  },
+  {
+    "name": "Prism Pluck",
+    "passed": true,
+    "native_input_sha256": "8883e6b68abf1e4387b974927cfe62374bd07bb9220aabf7cf062c7ec3c3785c",
+    "original_release_sha256": "8883e6b68abf1e4387b974927cfe62374bd07bb9220aabf7cf062c7ec3c3785c",
+    "exact": true
+  },
+  {
+    "name": "Glass Tide",
+    "passed": true,
+    "native_input_sha256": "77bb96a0e98e9293520a0cbff3a97d2b659ed3ca6e5fbf88be489c8f2b2be969",
+    "original_release_sha256": "77bb96a0e98e9293520a0cbff3a97d2b659ed3ca6e5fbf88be489c8f2b2be969",
+    "exact": true
+  },
+  {
+    "name": "Foundry Hit",
+    "passed": true,
+    "native_input_sha256": "46e7d35a731c4d12548c427a2ece847b668691f50f7ab72fe8feee2b12c22161",
+    "original_release_sha256": "46e7d35a731c4d12548c427a2ece847b668691f50f7ab72fe8feee2b12c22161",
+    "exact": true
+  },
+  {
+    "name": "Parallel Sparks",
+    "passed": true,
+    "native_input_sha256": "777f8da31befc103ddb93e3acc8be41234d83791490cb0c7fbfe853c07079a77",
+    "original_release_sha256": "777f8da31befc103ddb93e3acc8be41234d83791490cb0c7fbfe853c07079a77",
+    "exact": true
+  },
+  {
+    "name": "Dub Chamber",
+    "passed": true,
+    "native_input_sha256": "50dec9ddaafcf02aede3fb91cf156c0f3c0e07b5618c42131b12562cc063c7bd",
+    "original_release_sha256": "50dec9ddaafcf02aede3fb91cf156c0f3c0e07b5618c42131b12562cc063c7bd",
+    "exact": true
+  },
+  {
+    "name": "Polar Chorus",
+    "passed": true,
+    "native_input_sha256": "562fcac5d15648b157827f2b7206bb9f4779c524888068b5bdd239964117d40c",
+    "original_release_sha256": "562fcac5d15648b157827f2b7206bb9f4779c524888068b5bdd239964117d40c",
+    "exact": true
+  },
+  {
+    "name": "Lunar Choir",
+    "passed": true,
+    "native_input_sha256": "86837257e497ea865f9c6af62276d2735b09d21982870afc39befbf3d21002e5",
+    "original_release_sha256": "86837257e497ea865f9c6af62276d2735b09d21982870afc39befbf3d21002e5",
+    "exact": true
+  },
+  {
+    "name": "Nebula Strings",
+    "passed": true,
+    "native_input_sha256": "1ff94921e9cbd846a7b4289595854231a38ea7fb9c3ec0a44dc403aedf8b4271",
+    "original_release_sha256": "1ff94921e9cbd846a7b4289595854231a38ea7fb9c3ec0a44dc403aedf8b4271",
+    "exact": true
+  }
+]

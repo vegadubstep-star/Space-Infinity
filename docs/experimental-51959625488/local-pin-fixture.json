@@ -1,0 +1,13 @@
+{
+  "old_archive_sha256": "79d599c6abc0299d5202b409f4b80d8f14cbca1dba5848c2020dea8a745c5067",
+  "generated_archive_sha256": "06a4ad7472b4a81cdd444e32f557029a6006e209f98a4518660160a7b153778f",
+  "same_state_bytes": 119,
+  "manifest_equal": true,
+  "old_members": 134,
+  "generated_members": 134,
+  "differing_member_hashes": [],
+  "source": "Actual verified 0.9.27 Windows portable from run 50499417813",
+  "old_manifest_sha256": "15991179294216fc9feebed8aeea535b1f8f29553de0f3c442055b636d40056e",
+  "generated_manifest_sha256": "15991179294216fc9feebed8aeea535b1f8f29553de0f3c442055b636d40056e",
+  "pinned_archive_sha256": "79d599c6abc0299d5202b409f4b80d8f14cbca1dba5848c2020dea8a745c5067"
+}

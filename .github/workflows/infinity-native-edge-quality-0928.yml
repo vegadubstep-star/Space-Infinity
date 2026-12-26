@@ -398,6 +398,7 @@ jobs:
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
           python scripts/inject_experimental_windows_0928.py
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
           python scripts/instrument_realtime_counts_0928.py
           python -m pip install numpy
           mkdir -p release/audit

@@ -1,0 +1,6 @@
+2026-12-26T14:55:24.5187899Z 100% tests passed, 0 tests failed out of 108
+2026-12-26T15:07:29.4313704Z Exception: D:\a\Space-Infinity\Space-Infinity\scripts\verify_experimental_rollback_0928.ps1:28
+2026-12-26T15:07:29.4316927Z   28 |  … kRel")).Hash) { throw 'Factory bank differs from rollback version.' }
+2026-12-26T15:07:29.4319364Z      | Factory bank differs from rollback version.
+2026-12-26T15:07:32.0395223Z Artifact infinity-experimental-0928-diagnostics.zip successfully finalized. Artifact ID 17918688541
+2026-12-26T15:07:32.0396877Z Artifact infinity-experimental-0928-diagnostics has been successfully uploaded! Final size is 35863305 bytes. Artifact ID is 17918688541
