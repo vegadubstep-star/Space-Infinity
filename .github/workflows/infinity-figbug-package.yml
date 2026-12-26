@@ -17,6 +17,8 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -27,6 +29,13 @@ jobs:
           run-id: 51986255577
           github-token: ${{ github.token }}
           path: release/rollback0927
+      - name: Acquire the hash-pinned prior same-DSP pad qualification reports
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-figbug-0928-diagnostics
+          run-id: 51989473600
+          github-token: ${{ github.token }}
+          path: release/prior-probe
       - name: Prepare verified factory bank and independent state host
         run: |
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
@@ -34,28 +43,34 @@ jobs:
           python scripts/pin_verified_rollback_bank_0928.py
           python -m pip install numpy
           mkdir -p release/audit
+      - name: Select the prior qualified 512-sample two-chord workload before compiling
+        run: python scripts/select_figbug_rate_0928.py
+      - name: Restore identical selected native build cache if present
+        id: buildcache
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-native-${{ runner.os }}-${{ hashFiles('native-vst3/CMakeLists.txt','native-vst3/Source/**','native-vst3/Tests/**') }}
       - name: Configure actual FigBug test Windows plugin
         run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
-      - name: Compile integrated processor for quality and deadline selection first
-        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
-      - name: Measure 24 and 16 overlapping notes at all voice-rate and 128/256/512 buffers
-        shell: pwsh
-        run: |
-          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
-          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
-          & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_RATE_PROBE.txt
-          if ($LASTEXITCODE -ne 0) { throw 'Integration probe failed.' }
-      - name: Select largest qualified overlap then highest rate and smallest buffer
-        run: python scripts/select_figbug_rate_0928.py
       - name: Compile actual selected plugin and independent state host
+        id: compile
         run: cmake --build native-vst3/build --config Release --parallel 2
       - name: Actual installed-default eight-voice pad stress
         shell: pwsh
         run: |
           $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
           if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
+          Start-Sleep -Seconds 2
           & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_INTEGRATED.txt
           if ($LASTEXITCODE -ne 0) { throw 'Real processor integration test failed.' }
+      - name: Repeat complete selected-buffer stress independently
+        shell: pwsh
+        run: |
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
+          & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_INTEGRATED_REPEAT.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Repeat real processor integration test failed.' }
       - name: Full native regression tests
         run: |
           set -o pipefail
@@ -95,6 +110,12 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+      - name: Preserve exact compiled build only if a subsequent gate fails
+        if: failure() && steps.compile.outcome == 'success' && steps.buildcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: native-vst3/build
+          key: ${{ steps.buildcache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

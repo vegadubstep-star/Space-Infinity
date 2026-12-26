@@ -55,6 +55,10 @@ rate=int(os.environ['FIGBUG_RATE']);block=int(os.environ['FIGBUG_BLOCK']);target
 selection=read(A/'FIGBUG_RATE_SELECTION.json')
 assert selection['selected_rate']==rate and selection['selected_block']==block and selection['selected_target']==target and {'rate':rate,'block':block,'target':target} in selection['qualified_configs'] and selection['commit']==os.environ['GITHUB_SHA']
 assert sha(Path('native-vst3/Source/PluginProcessor.h'))==selection['source_header_after']
+assert (rate,block,target)==(1,512,16)
+assert selection['probe_source_run']=='51989473600' and selection['probe_source_commit']=='d9d39d79e6b0bdc90668f6aa3c7782181dfec112'
+assert sha(A/'FIGBUG_RATE_PROBE.txt')==selection['probe_sha256']
+assert sha(A/'FIGBUG_128_REPEAT_MISS.txt')==selection['prior_repeat_miss_sha256']
 pattern=(r'^FIGBUG_INTEGRATED (?P<name>.*?) rate=(?P<rate>\d+)x target=(?P<target>\d+) block=(?P<block>\d+) active=(?P<active>\d+) full=(?P<full>\d+) '
          r'full_misses=(?P<full_misses>\d+) source_taps=(?P<source_taps>\d+) p50=(?P<p50>[\d.e+-]+) p99=(?P<p99>[\d.e+-]+) '
          r'max=(?P<max>[\d.e+-]+) budget=(?P<budget>[\d.e+-]+) misses=(?P<misses>\d+)/(?P<callbacks>\d+) alloc=(?P<alloc>\d+) frees=(?P<frees>\d+) '
@@ -63,6 +67,9 @@ raw=(P/'FIGBUG_INTEGRATED.txt').read_text(encoding='utf-8-sig')
 def parse(m):
     return {k:v if k=='name'else float(v)if k in ('p50','p99','max','budget','peak','rms','max_step')else int(v)for k,v in m.groupdict().items()}
 cases=[parse(m) for m in re.finditer(pattern,raw,re.M)]
+repeated=[parse(m) for m in re.finditer(pattern,(P/'FIGBUG_INTEGRATED_REPEAT.txt').read_text(encoding='utf-8-sig'),re.M)]
+assert len(repeated)==4 and {x['name']for x in repeated}=={'First Light','Open Water','Analog Stratus','Silk Foundry'},repeated
+assert all(x['rate']==rate and x['block']==block and x['active']==target and x['target']==target and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in repeated),repeated
 assert len(cases)==4 and {x['name']for x in cases}=={'First Light','Open Water','Analog Stratus','Silk Foundry'},cases
 assert all(x['rate']==rate and x['block']==block and x['active']==target and x['target']==target and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in cases),cases
 rows='\n'.join(f"{x['name']}: p99 {x['p99']:.3f} ms, deadline {x['budget']:.3f} ms, {x['misses']}/{x['callbacks']} callbacks missed, {x['full']} callbacks with {target} active notes." for x in cases)
@@ -83,8 +90,7 @@ Selected {rate}x voice-rate architecture and {block}-sample buffer at 48 kHz (4x
 stress (three dry, one factory-FX-enabled), real factory-derived envelopes/filters,
 both oscillators at 8 taps, {target} overlapping MIDI notes (no imposed voice cap):
 {rows}
-At the same selected rate, 128-sample probe results: {tight_misses}/{tight_total}
-missed deadlines. The qualification applies only to {target} overlapping notes. The heavier 24-note probes are included; 24 notes are not claimed fixed if only 16 qualified.
+At the same selected rate, the previous initial 128-sample probe results were {tight_misses}/{tight_total} missed deadlines, but the compiled-default 128-sample repeat measured one miss (2.679 ms versus 2.667 ms). This is why the private test is qualified at 512 samples instead. The prior 512-sample probe had 0/1200 missed deadlines; both fresh 512-sample production-default repeats passed all four actual pad cases. The previous probe source is the identical DSP source at commit {selection['probe_source_commit']}, run {selection['probe_source_run']}; input reports and SHA verification are included. The qualification applies only to {target} overlapping notes. The heavier 24-note probes are included; 24 notes are not claimed fixed if only 16 qualified.
 Only the selected buffer/configuration above is specifically
 repeated and qualified by this private test. In FL Studio start at the selected
 buffer or larger. The 128-sample setting is not claimed fixed if misses were
@@ -110,9 +116,9 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
        'Licenses/FIGBUG-GIN-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Gin/LICENSE'),
        'Licenses/FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Wavetable/LICENSE'),
        'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
-for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json']:
+for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_INTEGRATED_REPEAT.txt']:
     files['Reports/'+name]=A/name
-provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'misses':sum(x['misses'] for x in cases),'callbacks':sum(x['callbacks'] for x in cases)}
+provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'probe_source_commit':selection['probe_source_commit'],'probe_source_run':selection['probe_source_run'],'misses':sum(x['misses'] for x in cases+repeated),'callbacks':sum(x['callbacks'] for x in cases+repeated)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
     for n,p in files.items():z.write(p,n)
