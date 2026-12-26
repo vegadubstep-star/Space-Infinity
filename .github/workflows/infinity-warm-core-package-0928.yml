@@ -1,4 +1,4 @@
-name: Infinity final warm direct Gin core Windows installer qualification
+name: Infinity balanced warm direct Gin core Windows installer qualification
 on:
   push:
     branches: ['codex/figbug-core-rebuild-0928']
@@ -89,8 +89,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) {throw "Fresh final pad audio audit failed: $LASTEXITCODE"}
           python scripts/trance-pads-0928/merge_pad_native_audit.py merge
           if ($LASTEXITCODE -ne 0) {throw 'Native result merge failed'}
+          python scripts/trance-pads-0928/review.py release/pad-audit release/pad-audit/PAD_EARLY_REVIEW.json
+          if ($LASTEXITCODE -ne 0) {throw 'Early native review failed'}
+          $early=Get-Content -Raw release/pad-audit/PAD_EARLY_REVIEW.json | ConvertFrom-Json
+          if (@($early.issues).Count -ne 0) {throw 'Early pad safety/variation review found unresolved issues'}
+          'EARLY NATIVE AUDIO AND VARIATION REVIEW PASS' 
       - name: Actual final 48k 512 dry and wet eight-note overlap CPU stress
         id: stress
+        if: steps.focused.outcome == 'success'
         continue-on-error: true
         shell: pwsh
         run: |
@@ -109,6 +115,7 @@ jobs:
           retention-days: 7
       - name: Actual 9.5-second native musical dry and wet auditions at 138 BPM
         id: musical
+        if: steps.focused.outcome == 'success' && steps.stress.outcome == 'success'
         continue-on-error: true
         shell: pwsh
         run: |
