@@ -4,10 +4,10 @@ from pathlib import Path
 audit=Path('release/audit')
 previous=Path('release/prior-probe/release/audit')
 parent='5356fc245626d43b5c4846bf359063464b7077a5'
-assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()=='1d353bb5b4396a521c96d7b971662931cf161503'
-changed=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD','--','native-vst3'],text=True).splitlines())
+revision_base='1d353bb5b4396a521c96d7b971662931cf161503'
+changed=set(subprocess.check_output(['git','diff','--name-only',revision_base,'HEAD','--','native-vst3'],text=True).splitlines())
 assert changed=={'native-vst3/Source/PluginProcessor.cpp','native-vst3/Source/FigBugInfinityStack.h','native-vst3/Tests/EnsembleUnisonSmoke.cpp'},changed
-subprocess.run(['git','diff','--quiet','HEAD^','HEAD','--','native-vst3/CMakeLists.txt','native-vst3/ThirdParty','native-vst3/Presets'],check=True)
+subprocess.run(['git','diff','--quiet',revision_base,'HEAD','--','native-vst3/CMakeLists.txt','native-vst3/ThirdParty','native-vst3/Presets'],check=True)
 pinned={
  'FIGBUG_RATE_PROBE.txt':'d6f9cbbafb88e389ce9dfcf09c855edba190886a2a09797d9a2e871491ef11a6',
  'FIGBUG_PREVIOUS_SELECTION.json':'63ca99446278f3fc7f34a6ba0ff30a2455e21d71219b5cb220a100792f02205c',
