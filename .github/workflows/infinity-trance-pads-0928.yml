@@ -1,0 +1,116 @@
+name: Infinity original trance pad bank audition and native audit
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-trance-pads-0928.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-pad-audit:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified previous factory bank and engine evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-figbug-0928-diagnostics
+          run-id: 51999271597
+          github-token: ${{ github.token }}
+          path: release/qualified
+      - name: Pin original factory state against previous verified release
+        run: |
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+          mkdir -p release/audit release/pad-demo release/pad-audit
+      - name: Restore exact previously qualified native build
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-ensemble-mono-fix-9361cbfcb6724017d7a9ffb4572fa943bdb6daf1
+          fail-on-cache-miss: true
+      - name: Verify production binary and original compiled test evidence
+        run: python scripts/reuse_verified_figbug_0928.py prepare
+      - name: Replace only 26 pad states and keep 93 non-pad state hashes
+        run: |
+          cp native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/pad-audit/original-bank.zip
+          python scripts/trance-pads-0928/author.py release/pad-audit/original-bank.zip native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/pad-audit/PAD_MIGRATION.json
+          cp native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/pad-audit/Space-Infinity-Factory-Batch.zip
+      - name: Actual native factory dry registers and wet safety (119)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySoundAudit.exe -Recurse | Select-Object -First 1
+          if (!$exe) {throw 'Cached exact native SoundAudit missing'}
+          $out=(Resolve-Path release/pad-audit).Path
+          $bank=(Resolve-Path native-vst3/Presets/Space-Infinity-Factory-Batch.zip).Path
+          & $exe.FullName $out collection-premium-dry 1 501 $bank | Tee-Object release/pad-audit/ALL_119_AUDIO.txt
+          if ($LASTEXITCODE -ne 0) {throw "Native full bank audit failed: $LASTEXITCODE"}
+      - name: Build independent full bank stress and migration harness only
+        run: |
+          cp scripts/trance-pads-0928/PadBankAudit0928.h native-vst3/Tests/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('native-vst3/Tests/Smoke.cpp')
+          t=p.read_text()
+          assert '#include "FigBugIntegratedSmoke.h"' in t
+          t=t.replace('#include "FigBugIntegratedSmoke.h"','#include "FigBugIntegratedSmoke.h"\n#include "PadBankAudit0928.h"')
+          assert 'if(argc>1&&juce::String(argv[1])=="--figbug-integrated-0928")' in t
+          t=t.replace('if(argc>1&&juce::String(argv[1])=="--figbug-integrated-0928")','if(argc>1&&juce::String(argv[1])=="--pad-bank-0928")return padbank0928::run();\n    if(argc>1&&juce::String(argv[1])=="--figbug-integrated-0928")')
+          p.write_text(t)
+          PY
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          b=Path('native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-win/SPACE INFINITY.vst3')
+          assert hashlib.sha256(b.read_bytes()).hexdigest()=='3d13cdd5b5403c7c694032ff17442ea524f08b378d997c417a135ef89966233e'
+          print('PRODUCTION VST3 UNCHANGED')
+          PY
+      - name: Actual full-pad wet and dry overlapping chord stress, 48k 512
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          $env:PAD_BANK_BASELINE=(Resolve-Path release/pad-audit/original-bank.zip).Path
+          $env:PAD_AUDITION_DIR=(Resolve-Path release/pad-demo).Path
+          & $exe.FullName --pad-bank-0928 | Tee-Object release/pad-audit/PAD_STRESS.txt
+          if ($LASTEXITCODE -ne 0) {throw "New factory pad stress failed: $LASTEXITCODE"}
+      - name: All native regressions with new factory bank
+        run: |
+          set -o pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/pad-audit/NATIVE_TESTS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-trance-pad-audit
+          path: |
+            release/pad-audit/
+            release/audit/DELIVERY_CACHE_REUSE.json
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-trance-pad-auditions
+          path: release/pad-demo/
+          if-no-files-found: warn
+          retention-days: 7
