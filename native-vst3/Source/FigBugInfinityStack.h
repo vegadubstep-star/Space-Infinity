@@ -6,7 +6,7 @@
 // owned by Infinity. This is intentionally not the standalone upstream GUI.
 #include "FigBugWavetableEngine.h"
 #include <algorithm>
-#include <bit>
+#include <cstring>
 #include <cstdint>
 #include <cmath>
 namespace infinity::rebuild {
@@ -19,7 +19,9 @@ inline int conservativeMip(double increment) noexcept {
     if(increment<=1./1024.)return 0;
     // Equivalent to ceil(log2(increment*1024)), using the IEEE double
     // exponent instead of a libm frexp call per note per sample.
-    const uint64_t bits=std::bit_cast<uint64_t>(increment);
+    uint64_t bits=0;
+    static_assert(sizeof(bits)==sizeof(increment));
+    std::memcpy(&bits,&increment,sizeof(bits));
     const int exponent=int((bits>>52)&0x7ff)-1023+10;
     return std::clamp(exponent+int((bits&0x000fffffffffffffull)!=0),0,8);
 }

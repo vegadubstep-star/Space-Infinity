@@ -23,8 +23,8 @@ jobs:
       - name: Acquire verified 0.9.27 Windows rollback artifacts
         uses: actions/download-artifact@v4
         with:
-          name: infinity-0927-windows-verified
-          run-id: 50499417813
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
           github-token: ${{ github.token }}
           path: release/rollback0927
       - name: Prepare verified factory bank and independent state host
