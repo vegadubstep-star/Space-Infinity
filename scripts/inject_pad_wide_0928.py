@@ -126,4 +126,5 @@ replace('Tests/PadStackQuick0928.h','if(mode!=15&&mode!=31&&mode!=63)throw std::
 replace('Tests/PadStackQuick0928.h','        p->usePadNoteTilesForTesting((mode&8)!=0);','        p->usePadNoteTilesForTesting((mode&8)!=0);\n        p->usePadWideForTesting((mode&64)!=0,(mode&128)!=0);')
 replace('Tests/PadStackQuick0928.h','worker_threads\\n','worker_threads,wide_tiles,wide_frames,wide_full_frames,wide_max_length,wide_exhausted,wide_published,wide_payload_bytes,signals,worker_waits,wait_non_success,worker_cpu_100ns\\n')
 replace('Tests/PadStackQuick0928.h',"<<p->padWorkerThreadsForTesting()<<'\\n';","<<p->padWorkerThreadsForTesting();\n        for(auto x:p->padWideCountsForTesting())sum<<','<<x;for(auto x:p->padWakeCountsForTesting())sum<<','<<x;sum<<'\\n';")
+replace('CMakeLists.txt','target_sources(SpaceInfinity PRIVATE Source/GateShapes.cpp','target_sources(SpaceInfinity PRIVATE Source/PadWidePlatform0928.cpp Source/GateShapes.cpp')
 print('Injected wide immutable callback-window tape; exact prior owned fallback; native tests required')

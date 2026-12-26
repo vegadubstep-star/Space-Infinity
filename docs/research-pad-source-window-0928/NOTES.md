@@ -1,0 +1,27 @@
+# Zero-extra-delay 2x source window (separate local research)
+
+This is a broader dataflow design for the newly owned callback-window pipeline. NOT deployed in tracked production code, not an active second CI, not actual factory/FL Studio, no installer. It intentionally leaves all filter, amp, nonlinear, colour and post output at original 4x. Results do not establish perceptual equivalence.
+
+## Source grid
+Actual original PhysicalWaveBank 4..9 and original AVX2 AdjacentTable16 source from archived research-pad-independent-note-0928, local FFT adapter (not JUCE's rounding), original exact 4x reference. 3 host rates 44.1/48/96, six wave families, six MIDI pitch points 36..96 by octaves, 3 static/17/101Hz detune/pitch/gain/width/actual full-frame scan trajectories, 16 independently initialized phases. Each 16,384-sample case, 512/1024 internal tiles, centered 8/16/24 symmetric pairs, 1,944 total candidate rows. Each lower-rate arm evaluates original exact samples at even ages and exact 4x margins; skips odd interior samples and still advances all 16 original 4x phase increments. All final phases bit exact (tested independently for each row). The interpolator uses only available same-tile even samples, no added delay, no lookahead beyond boundary. Direct original source decimation may fold high frequencies; interpolation alone is NOT an anti-alias filter. Exact edges reduce boundary discontinuity but don't promise arbitrary motion quality. Common-band is windowed DFT bins within host Nyquist, not plugin decimator or full alias decomposition; raw source errors also retained. Filter design script gives exact DC equalities and 0..0.19 normalized pass target.
+
+Illustrative conservative screen raw relative <=-80dB, common-band <=-90dB, max absolute error <1e-4 (not release gates, no perceptual validation). 533/1944 meet all. With 16 symmetric pairs and 1024 internal tile, each 54 rows per family:
+
+|Wave|Meet screen|Worst raw relative dB|Worst common band dB|Max absolute|Median isolated savings %|
+|---|---:|---:|---:|---:|---:|
+|4|0|-24.27|-38.99|.023986|37.47|
+|5|0|-26.19|-40.38|.031403|39.13|
+|6|25|-47.14|-61.71|.005350|35.75|
+|7|3|-37.10|-56.35|.007691|42.34|
+|8|54|-92.24|-95.92|.000010|39.50|
+|9|12|-45.02|-58.22|.002410|37.01|
+
+These isolated times are one pass per case, shared reference timing, not ABBA or callback. Wave8 is a promising limited family but not present in the six actual measured pad wave pairs. Reject blanket 2x original source replay. Wave7 (dominant actual pad family) clearly cannot be treated as generally bandlimited given isolated error. Lower-rate pulse families fail.
+
+## Broader source-only island with complete synthetic note stage
+Generated from archived real-kernel broad fixture; actual physical multi-frame scan, original full 4x plain saw fallback and original 4x signature oscillator/preFilter/resonance/postVCA, MusicalDrive, colourPair or exact equivalent bank, mode0 main onepole, full-rate sub/noise, envelope and chronological sum. 24 independently seeded notes, full 16x2, three cohorts staggered, .45s not full tail. Actual factory state not loaded. Exact rate, no additional latency in either arm: source tape bounded to 1024 internal ages, all phases advanced; 2x only physical families 4..9 in this fixture, odd margin 31 each side rendered at full rate. No extra future samples beyond note start/tile. The baseline renders all source ages in the *same* tape structure; not bit-qualified against actual processor. Every repeated render in each route exact and every final phase exact. 18 cases, six interleaved passes 0/1/1/0/1/0. Common band from scipy Kaiser resample_poly 4:1, not original plugin decimator. No elapsed-time claim for original processor or Windows host.
+
+12 moderate cases: 3 rates x held/moving17Hz detune with actual .33Hz scan x pairs plain0/physical7, physical6/8, mode0 cutoff8400, drive .045, signature .1. Candidate saves 10.43–36.13% median per case; exact full-rate reference calls 2.79–6.08M, candidate ~23.46% fewer for 0/7 and 46.93% fewer for 6/8. Worst common-band relative -84.39dB 0/7, -94.01dB 6/8. 6 harder cases: drive .24, cutoff18000, moving detune17Hz and scan17Hz, worst common-band -83.51dB 0/7 and -90.86dB 6/8; worst raw chain -67.53dB and max common-band abs 1.33e-5. Across all 18 max common RMS/mono change <.000008dB, abs correlation difference <=~1.1e-6, max step rise <2e-6. These small postfilter errors are promising for a controlled pad route, but source quality failures above are not erased by the synthetic chain; no blanket pass or adoption, no actual filter/character/drive/all preset/automation/host proof. Stronger rate island, filter-aware source proof and full engine implementation are required. Even 25% source/chain savings alone is nowhere near the actual real-pad timing gap.
+
+## Reproduce
+From this directory, use -I../research-pad-independent-note-0928 and its AdjacentTable16.cpp for window.cpp (GCC C++17 -O3 -mavx2 -ffp-contract=off). For broad_window.cpp and broad_negative.cpp also link NativeEdgeAvx2.cpp PositiveSaw.cpp PositivePulse.cpp from the same archived directory. All supplied source and CSV, raw .f32 broader signals retained only in local scratch, re-render from source. Ordinary invocation e.g. broad_window 48000 2 0 7 1024 .045; harder broad_negative 48000 2 0 7 1024 .24 18000. Output PCM names and times used by metrics.py. Design coefficients regenerated with scipy/numpy. No copyrighted music, synthetic oscillator/chord test only.

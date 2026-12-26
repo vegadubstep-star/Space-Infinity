@@ -1,0 +1,5 @@
+In file included from work/next-owned/local/source-window/broad_window.cpp:2:
+work/parallel/broad_fixture.cpp: In function ‘int previous_broad_fixture_main(int, char**)’:
+work/parallel/broad_fixture.cpp:318:1: warning: control reaches end of non-void function [-Wreturn-type]
+  318 | }
+      | ^

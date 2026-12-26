@@ -130,6 +130,7 @@ jobs:
         if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.PAD_NOTE_TILES == 'true' && env.PAD_OWNED == 'true' && env.PAD_WIDE == 'true'
         run: |
           cp scripts/research-pad-wide-0928/PadWidePool0928.h native-vst3/Source/
+          cp scripts/research-pad-wide-0928/PadWidePlatform0928.cpp native-vst3/Source/
           python scripts/inject_pad_wide_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |

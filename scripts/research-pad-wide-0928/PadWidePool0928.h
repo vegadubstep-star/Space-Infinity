@@ -4,24 +4,15 @@
 // callback lock, wait, spin, allocation or reclamation of live worker input.
 // Native notification is experimentally measured, not a RT guarantee.
 #include "PadOwnedPool0928.h"
-#if defined(_WIN32)
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
-#if defined(_MSC_VER)
-#pragma comment(lib,"Synchronization.lib")
-#endif
-#endif
-#if defined(__linux__)
-#include <sys/syscall.h>
-#include <linux/futex.h>
-#include <unistd.h>
-#endif
 namespace padwide0928 {
 using namespace padowned0928;
 constexpr size_t capacity=8*1024*1024;
 constexpr size_t frameCapacity=1024;
+// Platform wrappers implemented in an isolated TU: Windows macros must
+// never leak into header clients or other DSP source.
+void signalAddress(std::atomic<uint32_t>& epoch) noexcept;
+bool waitAddress(std::atomic<uint32_t>& epoch,uint32_t expected) noexcept;
+uint64_t threadCpu100ns() noexcept;
 class Pool {
 public:
     struct Slot {
@@ -99,38 +90,12 @@ private:
     void signal(bool count) noexcept {
         epoch_.fetch_add(1,std::memory_order_release);
         if(count)signals_.fetch_add(1,std::memory_order_relaxed);
-#if defined(_WIN32)
-        WakeByAddressAll(reinterpret_cast<void*>(&epoch_));
-#elif defined(__linux__)
-        syscall(SYS_futex,reinterpret_cast<uint32_t*>(&epoch_),FUTEX_WAKE_PRIVATE,INT32_MAX,nullptr,nullptr,0);
-#endif
+        signalAddress(epoch_);
     }
     void wait(uint32_t e) noexcept {
         if(epoch_.load(std::memory_order_acquire)!=e||stopping_.load(std::memory_order_acquire))return;
         waits_.fetch_add(1,std::memory_order_relaxed);
-#if defined(_WIN32)
-        if(!WaitOnAddress(reinterpret_cast<volatile void*>(&epoch_),&e,sizeof(e),4))
-            waitNonSuccess_.fetch_add(1,std::memory_order_relaxed);
-#elif defined(__linux__)
-        const timespec timeout{0,4000000};
-        if(syscall(SYS_futex,reinterpret_cast<uint32_t*>(&epoch_),FUTEX_WAIT_PRIVATE,e,&timeout,nullptr,0)!=0)
-            waitNonSuccess_.fetch_add(1,std::memory_order_relaxed);
-#else
-        std::this_thread::sleep_for(std::chrono::microseconds(100));
-#endif
-    }
-    static uint64_t threadCpu() noexcept {
-#if defined(_WIN32)
-        FILETIME c{},e{},k{},u{};
-        if(!GetThreadTimes(GetCurrentThread(),&c,&e,&k,&u))return 0;
-        ULARGE_INTEGER a{},b{};a.LowPart=k.dwLowDateTime;a.HighPart=k.dwHighDateTime;b.LowPart=u.dwLowDateTime;b.HighPart=u.dwHighDateTime;
-        return a.QuadPart+b.QuadPart;
-#elif defined(__linux__)
-        timespec t{};if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t))return 0;
-        return uint64_t(t.tv_sec)*10000000+uint64_t(t.tv_nsec)/100;
-#else
-        return 0;
-#endif
+        if(!waitAddress(epoch_,e))waitNonSuccess_.fetch_add(1,std::memory_order_relaxed);
     }
     struct Invocation {Slot* slot;size_t job;};
     static void invoke(void* data) noexcept {
@@ -138,7 +103,7 @@ private:
         x.slot->run(x.slot->bytes.data(),x.job,&x.slot->state[x.job]);
     }
     void work() noexcept {
-        const uint64_t cpuStart=threadCpu();
+        const uint64_t cpuStart=threadCpu100ns();
         unsigned idlePasses=0;
         while(!stopping_.load(std::memory_order_acquire)){
             const uint32_t expected=epoch_.load(std::memory_order_acquire);
@@ -166,7 +131,7 @@ private:
             else if(idlePasses<8){++idlePasses;std::this_thread::yield();}
             else std::this_thread::sleep_for(std::chrono::microseconds(100));
         }
-        const auto end=threadCpu();if(end>=cpuStart)cpu100ns_.fetch_add(end-cpuStart,std::memory_order_relaxed);
+        const auto end=threadCpu100ns();if(end>=cpuStart)cpu100ns_.fetch_add(end-cpuStart,std::memory_order_relaxed);
     }
     std::array<Slot,slots> storage_;
     std::array<std::thread,5> workers_{};
