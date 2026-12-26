@@ -49,6 +49,13 @@ class ImpulseWorker;
 class SpaceInfinityProcessor : public juce::AudioProcessor {
 public:
     static constexpr int processingOversampling=4;
+    // Existing native offline stress fixtures inspect live/releasing notes
+    // after processBlock; no added real-time work or state changes.
+    std::array<int,2> activeVoiceCountsForTesting() const noexcept {
+        std::array<int,2> result{};
+        for(const auto& v:voices)if(v.active){++result[0];if(v.released)++result[1];}
+        return result;
+    }
     // Native regression only; holds the non-audio media writer lock.
     template<class F> void withSampleLockForTesting(F&& function){
         const juce::SpinLock::ScopedLockType lock(sampleLock);function();
