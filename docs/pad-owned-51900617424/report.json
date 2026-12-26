@@ -1,0 +1,1453 @@
+{
+  "notice": "Actual quick owned/worker pad candidate elimination only. CPU totals include harness loop and worker join, not pure DSP cycles. Not beta/full gates, not installer, no DAW listening. Exact full 4x, stress overrides, truncated 3.2s render; no adaptive quiet-tail pressure budget in any mode.",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "modes": {
+    "15": "previous exact 4x serial tile",
+    "31": "owned private serial note tile",
+    "63": "owned nonblocking speculative workers with exact caller duplicate"
+  },
+  "coverage": {
+    "physical_cached": 70094848,
+    "physical_dynamic": 0,
+    "physical_warp": 0,
+    "custom_cached": 11845632,
+    "custom_dynamic": 0,
+    "custom_warp": 0,
+    "legacy_raw": 0,
+    "legacy_custom": 0,
+    "legacy_band": 0,
+    "frame_groups": 510465,
+    "note_tiles": 72820,
+    "tile_frames": 4646217,
+    "tile_note_samples": 88760312,
+    "tile_full_frames": 1968890,
+    "tile_fallback_frames": 170167,
+    "tile_invariant_failures": 0
+  },
+  "owned_coverage": {
+    "owned_tiles": 63440,
+    "owned_note_samples": 77261240,
+    "owned_full_frames": 1717499,
+    "caller_claimed": 956997,
+    "accepted": 1191919,
+    "duplicates": 20497,
+    "pool_exhausted": 0,
+    "unsupported_tiles": 9380,
+    "worker_done": 234922,
+    "worker_cancelled": 20497,
+    "worker_new": 0,
+    "worker_bytes": 0,
+    "worker_delete": 0
+  },
+  "parity": [
+    {
+      "case": 0,
+      "pass": 0,
+      "mode": 31,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141184
+      ],
+      "pcm": "d67e5fddad81ee361182418abcfb29eadc1fd9229917cd9fb8b3545412e99022",
+      "float": "42498235ca4cf7c07f79400cecb9388c11cbb2193cefde3f8b1ba2b33c6382fc",
+      "input": "Uuser_OT_Factory_Batch_A30\nFirst Light\n1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5\n",
+      "exact": true
+    },
+    {
+      "case": 0,
+      "pass": 1,
+      "mode": 15,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141184
+      ],
+      "pcm": "d67e5fddad81ee361182418abcfb29eadc1fd9229917cd9fb8b3545412e99022",
+      "float": "42498235ca4cf7c07f79400cecb9388c11cbb2193cefde3f8b1ba2b33c6382fc",
+      "input": "Uuser_OT_Factory_Batch_A30\nFirst Light\n1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5\n",
+      "exact": true
+    },
+    {
+      "case": 0,
+      "pass": 2,
+      "mode": 63,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141184
+      ],
+      "pcm": "d67e5fddad81ee361182418abcfb29eadc1fd9229917cd9fb8b3545412e99022",
+      "float": "42498235ca4cf7c07f79400cecb9388c11cbb2193cefde3f8b1ba2b33c6382fc",
+      "input": "Uuser_OT_Factory_Batch_A30\nFirst Light\n1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5\n",
+      "exact": true
+    },
+    {
+      "case": 0,
+      "pass": 3,
+      "mode": 63,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141184
+      ],
+      "pcm": "d67e5fddad81ee361182418abcfb29eadc1fd9229917cd9fb8b3545412e99022",
+      "float": "42498235ca4cf7c07f79400cecb9388c11cbb2193cefde3f8b1ba2b33c6382fc",
+      "input": "Uuser_OT_Factory_Batch_A30\nFirst Light\n1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5\n",
+      "exact": true
+    },
+    {
+      "case": 0,
+      "pass": 4,
+      "mode": 15,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141184
+      ],
+      "pcm": "d67e5fddad81ee361182418abcfb29eadc1fd9229917cd9fb8b3545412e99022",
+      "float": "42498235ca4cf7c07f79400cecb9388c11cbb2193cefde3f8b1ba2b33c6382fc",
+      "input": "Uuser_OT_Factory_Batch_A30\nFirst Light\n1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5\n",
+      "exact": true
+    },
+    {
+      "case": 0,
+      "pass": 5,
+      "mode": 63,
+      "count": true,
+      "format": [
+        44100,
+        2,
+        3,
+        141184
+      ],
+      "pcm": "d67e5fddad81ee361182418abcfb29eadc1fd9229917cd9fb8b3545412e99022",
+      "float": "42498235ca4cf7c07f79400cecb9388c11cbb2193cefde3f8b1ba2b33c6382fc",
+      "input": "Uuser_OT_Factory_Batch_A30\nFirst Light\n1270df980e12ccdb2bc9a766c646635e16cb770a514aefa509dbe707293b53d5\n",
+      "exact": true
+    },
+    {
+      "case": 1,
+      "pass": 0,
+      "mode": 31,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "299df62409522cc3eb634b65e233e1f75ca8cea114a18dbd9c180721d29cc56e",
+      "float": "54b5c6975ae33d1846869cfe68bf37f04171dee69eae9e8b2b491ed7aef9942f",
+      "input": "Uuser_OT_Factory_Batch_A36\nOpen Water\n82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0\n",
+      "exact": true
+    },
+    {
+      "case": 1,
+      "pass": 1,
+      "mode": 15,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "299df62409522cc3eb634b65e233e1f75ca8cea114a18dbd9c180721d29cc56e",
+      "float": "54b5c6975ae33d1846869cfe68bf37f04171dee69eae9e8b2b491ed7aef9942f",
+      "input": "Uuser_OT_Factory_Batch_A36\nOpen Water\n82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0\n",
+      "exact": true
+    },
+    {
+      "case": 1,
+      "pass": 2,
+      "mode": 63,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "299df62409522cc3eb634b65e233e1f75ca8cea114a18dbd9c180721d29cc56e",
+      "float": "54b5c6975ae33d1846869cfe68bf37f04171dee69eae9e8b2b491ed7aef9942f",
+      "input": "Uuser_OT_Factory_Batch_A36\nOpen Water\n82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0\n",
+      "exact": true
+    },
+    {
+      "case": 1,
+      "pass": 3,
+      "mode": 63,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "299df62409522cc3eb634b65e233e1f75ca8cea114a18dbd9c180721d29cc56e",
+      "float": "54b5c6975ae33d1846869cfe68bf37f04171dee69eae9e8b2b491ed7aef9942f",
+      "input": "Uuser_OT_Factory_Batch_A36\nOpen Water\n82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0\n",
+      "exact": true
+    },
+    {
+      "case": 1,
+      "pass": 4,
+      "mode": 15,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "299df62409522cc3eb634b65e233e1f75ca8cea114a18dbd9c180721d29cc56e",
+      "float": "54b5c6975ae33d1846869cfe68bf37f04171dee69eae9e8b2b491ed7aef9942f",
+      "input": "Uuser_OT_Factory_Batch_A36\nOpen Water\n82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0\n",
+      "exact": true
+    },
+    {
+      "case": 1,
+      "pass": 5,
+      "mode": 63,
+      "count": true,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "299df62409522cc3eb634b65e233e1f75ca8cea114a18dbd9c180721d29cc56e",
+      "float": "54b5c6975ae33d1846869cfe68bf37f04171dee69eae9e8b2b491ed7aef9942f",
+      "input": "Uuser_OT_Factory_Batch_A36\nOpen Water\n82646a7ddc2981ddc864ab7a75e19ffdb3e8815a86ffcd827d983a4724ec64a0\n",
+      "exact": true
+    },
+    {
+      "case": 2,
+      "pass": 0,
+      "mode": 31,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "7a2ea305d28ea0644826d580207cf226d0b5bb6fbcbd81792315cb68879d3527",
+      "float": "595bedec97c61d684280b729ce9fde3287c9e0a9fa09cb67df60b5de7dd44a15",
+      "input": "Uuser_OT_Factory_Batch_A83\nAnalog Stratus\n9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa\n",
+      "exact": true
+    },
+    {
+      "case": 2,
+      "pass": 1,
+      "mode": 15,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "7a2ea305d28ea0644826d580207cf226d0b5bb6fbcbd81792315cb68879d3527",
+      "float": "595bedec97c61d684280b729ce9fde3287c9e0a9fa09cb67df60b5de7dd44a15",
+      "input": "Uuser_OT_Factory_Batch_A83\nAnalog Stratus\n9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa\n",
+      "exact": true
+    },
+    {
+      "case": 2,
+      "pass": 2,
+      "mode": 63,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "7a2ea305d28ea0644826d580207cf226d0b5bb6fbcbd81792315cb68879d3527",
+      "float": "595bedec97c61d684280b729ce9fde3287c9e0a9fa09cb67df60b5de7dd44a15",
+      "input": "Uuser_OT_Factory_Batch_A83\nAnalog Stratus\n9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa\n",
+      "exact": true
+    },
+    {
+      "case": 2,
+      "pass": 3,
+      "mode": 63,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "7a2ea305d28ea0644826d580207cf226d0b5bb6fbcbd81792315cb68879d3527",
+      "float": "595bedec97c61d684280b729ce9fde3287c9e0a9fa09cb67df60b5de7dd44a15",
+      "input": "Uuser_OT_Factory_Batch_A83\nAnalog Stratus\n9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa\n",
+      "exact": true
+    },
+    {
+      "case": 2,
+      "pass": 4,
+      "mode": 15,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "7a2ea305d28ea0644826d580207cf226d0b5bb6fbcbd81792315cb68879d3527",
+      "float": "595bedec97c61d684280b729ce9fde3287c9e0a9fa09cb67df60b5de7dd44a15",
+      "input": "Uuser_OT_Factory_Batch_A83\nAnalog Stratus\n9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa\n",
+      "exact": true
+    },
+    {
+      "case": 2,
+      "pass": 5,
+      "mode": 63,
+      "count": true,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "7a2ea305d28ea0644826d580207cf226d0b5bb6fbcbd81792315cb68879d3527",
+      "float": "595bedec97c61d684280b729ce9fde3287c9e0a9fa09cb67df60b5de7dd44a15",
+      "input": "Uuser_OT_Factory_Batch_A83\nAnalog Stratus\n9db262d225505a7cf135c8bf8e46478087c8d0dfba43138ac861ec4d6dd5b2aa\n",
+      "exact": true
+    },
+    {
+      "case": 3,
+      "pass": 0,
+      "mode": 31,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "a2f4eeb7049f63911d3a68cc98dbeff4ef06f677cc537703b68d47684d2b31a2",
+      "float": "37249e926d0e1ac2fd19179e1f31a5913710ec70fe0ef9f7316cedd00ee5f292",
+      "input": "Uuser_OT_Factory_Batch_A10\nAfterimage Vault\n7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5\n",
+      "exact": true
+    },
+    {
+      "case": 3,
+      "pass": 1,
+      "mode": 15,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "a2f4eeb7049f63911d3a68cc98dbeff4ef06f677cc537703b68d47684d2b31a2",
+      "float": "37249e926d0e1ac2fd19179e1f31a5913710ec70fe0ef9f7316cedd00ee5f292",
+      "input": "Uuser_OT_Factory_Batch_A10\nAfterimage Vault\n7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5\n",
+      "exact": true
+    },
+    {
+      "case": 3,
+      "pass": 2,
+      "mode": 63,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "a2f4eeb7049f63911d3a68cc98dbeff4ef06f677cc537703b68d47684d2b31a2",
+      "float": "37249e926d0e1ac2fd19179e1f31a5913710ec70fe0ef9f7316cedd00ee5f292",
+      "input": "Uuser_OT_Factory_Batch_A10\nAfterimage Vault\n7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5\n",
+      "exact": true
+    },
+    {
+      "case": 3,
+      "pass": 3,
+      "mode": 63,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "a2f4eeb7049f63911d3a68cc98dbeff4ef06f677cc537703b68d47684d2b31a2",
+      "float": "37249e926d0e1ac2fd19179e1f31a5913710ec70fe0ef9f7316cedd00ee5f292",
+      "input": "Uuser_OT_Factory_Batch_A10\nAfterimage Vault\n7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5\n",
+      "exact": true
+    },
+    {
+      "case": 3,
+      "pass": 4,
+      "mode": 15,
+      "count": false,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "a2f4eeb7049f63911d3a68cc98dbeff4ef06f677cc537703b68d47684d2b31a2",
+      "float": "37249e926d0e1ac2fd19179e1f31a5913710ec70fe0ef9f7316cedd00ee5f292",
+      "input": "Uuser_OT_Factory_Batch_A10\nAfterimage Vault\n7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5\n",
+      "exact": true
+    },
+    {
+      "case": 3,
+      "pass": 5,
+      "mode": 63,
+      "count": true,
+      "format": [
+        48000,
+        2,
+        3,
+        153600
+      ],
+      "pcm": "a2f4eeb7049f63911d3a68cc98dbeff4ef06f677cc537703b68d47684d2b31a2",
+      "float": "37249e926d0e1ac2fd19179e1f31a5913710ec70fe0ef9f7316cedd00ee5f292",
+      "input": "Uuser_OT_Factory_Batch_A10\nAfterimage Vault\n7883f8ffad633c21b3f42cd5ca3775499ab996f613993e4cf525471e4b99d3d5\n",
+      "exact": true
+    },
+    {
+      "case": 4,
+      "pass": 0,
+      "mode": 31,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141312
+      ],
+      "pcm": "008aa0a4b5230a53a2d80d8a128fd60872e518907eae9c8d0a3535775cfd22e2",
+      "float": "1340b5c3baa0944415aa01c74fbd2fc1971182b7536fafbb7156c2c2cff39337",
+      "input": "Uuser_OT_Factory_Batch_A33\nWide Horizon\n8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff\n",
+      "exact": true
+    },
+    {
+      "case": 4,
+      "pass": 1,
+      "mode": 15,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141312
+      ],
+      "pcm": "008aa0a4b5230a53a2d80d8a128fd60872e518907eae9c8d0a3535775cfd22e2",
+      "float": "1340b5c3baa0944415aa01c74fbd2fc1971182b7536fafbb7156c2c2cff39337",
+      "input": "Uuser_OT_Factory_Batch_A33\nWide Horizon\n8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff\n",
+      "exact": true
+    },
+    {
+      "case": 4,
+      "pass": 2,
+      "mode": 63,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141312
+      ],
+      "pcm": "008aa0a4b5230a53a2d80d8a128fd60872e518907eae9c8d0a3535775cfd22e2",
+      "float": "1340b5c3baa0944415aa01c74fbd2fc1971182b7536fafbb7156c2c2cff39337",
+      "input": "Uuser_OT_Factory_Batch_A33\nWide Horizon\n8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff\n",
+      "exact": true
+    },
+    {
+      "case": 4,
+      "pass": 3,
+      "mode": 63,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141312
+      ],
+      "pcm": "008aa0a4b5230a53a2d80d8a128fd60872e518907eae9c8d0a3535775cfd22e2",
+      "float": "1340b5c3baa0944415aa01c74fbd2fc1971182b7536fafbb7156c2c2cff39337",
+      "input": "Uuser_OT_Factory_Batch_A33\nWide Horizon\n8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff\n",
+      "exact": true
+    },
+    {
+      "case": 4,
+      "pass": 4,
+      "mode": 15,
+      "count": false,
+      "format": [
+        44100,
+        2,
+        3,
+        141312
+      ],
+      "pcm": "008aa0a4b5230a53a2d80d8a128fd60872e518907eae9c8d0a3535775cfd22e2",
+      "float": "1340b5c3baa0944415aa01c74fbd2fc1971182b7536fafbb7156c2c2cff39337",
+      "input": "Uuser_OT_Factory_Batch_A33\nWide Horizon\n8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff\n",
+      "exact": true
+    },
+    {
+      "case": 4,
+      "pass": 5,
+      "mode": 63,
+      "count": true,
+      "format": [
+        44100,
+        2,
+        3,
+        141312
+      ],
+      "pcm": "008aa0a4b5230a53a2d80d8a128fd60872e518907eae9c8d0a3535775cfd22e2",
+      "float": "1340b5c3baa0944415aa01c74fbd2fc1971182b7536fafbb7156c2c2cff39337",
+      "input": "Uuser_OT_Factory_Batch_A33\nWide Horizon\n8b5311ae5931d4e8a1973f124016729e7e3c8dc4936a8f06035b6b6cadd291ff\n",
+      "exact": true
+    },
+    {
+      "case": 5,
+      "pass": 0,
+      "mode": 31,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "f412c38ed8332801bc729f49ee5093d363f57e3b1531366428bc41d8e9146af7",
+      "float": "867652ff9f696bc3a8e5558daeac3d365e2983802ff2ea5b22939626fe65eaee",
+      "input": "Uuser_OT_Factory_Batch_A42\nSilk Foundry\n409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015\n",
+      "exact": true
+    },
+    {
+      "case": 5,
+      "pass": 1,
+      "mode": 15,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "f412c38ed8332801bc729f49ee5093d363f57e3b1531366428bc41d8e9146af7",
+      "float": "867652ff9f696bc3a8e5558daeac3d365e2983802ff2ea5b22939626fe65eaee",
+      "input": "Uuser_OT_Factory_Batch_A42\nSilk Foundry\n409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015\n",
+      "exact": true
+    },
+    {
+      "case": 5,
+      "pass": 2,
+      "mode": 63,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "f412c38ed8332801bc729f49ee5093d363f57e3b1531366428bc41d8e9146af7",
+      "float": "867652ff9f696bc3a8e5558daeac3d365e2983802ff2ea5b22939626fe65eaee",
+      "input": "Uuser_OT_Factory_Batch_A42\nSilk Foundry\n409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015\n",
+      "exact": true
+    },
+    {
+      "case": 5,
+      "pass": 3,
+      "mode": 63,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "f412c38ed8332801bc729f49ee5093d363f57e3b1531366428bc41d8e9146af7",
+      "float": "867652ff9f696bc3a8e5558daeac3d365e2983802ff2ea5b22939626fe65eaee",
+      "input": "Uuser_OT_Factory_Batch_A42\nSilk Foundry\n409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015\n",
+      "exact": true
+    },
+    {
+      "case": 5,
+      "pass": 4,
+      "mode": 15,
+      "count": false,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "f412c38ed8332801bc729f49ee5093d363f57e3b1531366428bc41d8e9146af7",
+      "float": "867652ff9f696bc3a8e5558daeac3d365e2983802ff2ea5b22939626fe65eaee",
+      "input": "Uuser_OT_Factory_Batch_A42\nSilk Foundry\n409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015\n",
+      "exact": true
+    },
+    {
+      "case": 5,
+      "pass": 5,
+      "mode": 63,
+      "count": true,
+      "format": [
+        96000,
+        2,
+        3,
+        307200
+      ],
+      "pcm": "f412c38ed8332801bc729f49ee5093d363f57e3b1531366428bc41d8e9146af7",
+      "float": "867652ff9f696bc3a8e5558daeac3d365e2983802ff2ea5b22939626fe65eaee",
+      "input": "Uuser_OT_Factory_Batch_A42\nSilk Foundry\n409b0574fea4ee12bc4791732377c179f681b668443813581e567794da4f0015\n",
+      "exact": true
+    }
+  ],
+  "prior_comparisons": [
+    {
+      "case": 0,
+      "pass": 0,
+      "mode": 31,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 1,
+      "pass": 0,
+      "mode": 31,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 2,
+      "pass": 0,
+      "mode": 31,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 3,
+      "pass": 0,
+      "mode": 31,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 4,
+      "pass": 0,
+      "mode": 31,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 5,
+      "pass": 0,
+      "mode": 31,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 0,
+      "pass": 1,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 1,
+      "pass": 1,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 2,
+      "pass": 1,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 3,
+      "pass": 1,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 4,
+      "pass": 1,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 5,
+      "pass": 1,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 0,
+      "pass": 2,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 1,
+      "pass": 2,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 2,
+      "pass": 2,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 3,
+      "pass": 2,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 4,
+      "pass": 2,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 5,
+      "pass": 2,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 0,
+      "pass": 3,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 1,
+      "pass": 3,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 2,
+      "pass": 3,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 3,
+      "pass": 3,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 4,
+      "pass": 3,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 5,
+      "pass": 3,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 0,
+      "pass": 4,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 1,
+      "pass": 4,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 2,
+      "pass": 4,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 3,
+      "pass": 4,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 4,
+      "pass": 4,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 5,
+      "pass": 4,
+      "mode": 15,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 0,
+      "pass": 5,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 1,
+      "pass": 5,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 2,
+      "pass": 5,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 3,
+      "pass": 5,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 4,
+      "pass": 5,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    },
+    {
+      "case": 5,
+      "pass": 5,
+      "mode": 63,
+      "exact": true,
+      "input_exact": true
+    }
+  ],
+  "summary": [
+    {
+      "case": 0,
+      "mode": 15,
+      "group": "all",
+      "callbacks": 2206,
+      "mean": 9.083157660924751,
+      "p50": 10.184,
+      "p95": 11.4943,
+      "p99": 13.2401,
+      "p999": 17.4215,
+      "max": 19.2944,
+      "deadline": 2.9024943310657596,
+      "p999_slack": -14.519005668934241,
+      "worst_slack": -16.39190566893424,
+      "misses": 2206
+    },
+    {
+      "case": 0,
+      "mode": 15,
+      "group": "full24-16-nomidi",
+      "callbacks": 900,
+      "mean": 11.439078555555556,
+      "p50": 11.3307,
+      "p95": 11.7131,
+      "p99": 15.6969,
+      "p999": 19.2944,
+      "max": 19.2944,
+      "deadline": 2.9024943310657596,
+      "p999_slack": -16.39190566893424,
+      "worst_slack": -16.39190566893424,
+      "misses": 900
+    },
+    {
+      "case": 0,
+      "mode": 31,
+      "group": "all",
+      "callbacks": 1103,
+      "mean": 7.676599546690843,
+      "p50": 8.7715,
+      "p95": 12.2281,
+      "p99": 12.8985,
+      "p999": 14.5606,
+      "max": 14.6071,
+      "deadline": 2.9024943310657596,
+      "p999_slack": -11.65810566893424,
+      "worst_slack": -11.704605668934242,
+      "misses": 1103
+    },
+    {
+      "case": 0,
+      "mode": 31,
+      "group": "full24-16-nomidi",
+      "callbacks": 450,
+      "mean": 9.445485777777778,
+      "p50": 8.8649,
+      "p95": 12.51,
+      "p99": 12.8828,
+      "p999": 12.9098,
+      "max": 12.9098,
+      "deadline": 2.9024943310657596,
+      "p999_slack": -10.00730566893424,
+      "worst_slack": -10.00730566893424,
+      "misses": 450
+    },
+    {
+      "case": 0,
+      "mode": 63,
+      "group": "all",
+      "callbacks": 2206,
+      "mean": 6.725505893019039,
+      "p50": 7.9697,
+      "p95": 9.2921,
+      "p99": 9.4706,
+      "p999": 10.1088,
+      "max": 12.3647,
+      "deadline": 2.9024943310657596,
+      "p999_slack": -7.206305668934241,
+      "worst_slack": -9.462205668934239,
+      "misses": 2206
+    },
+    {
+      "case": 0,
+      "mode": 63,
+      "group": "full24-16-nomidi",
+      "callbacks": 900,
+      "mean": 7.993832111111111,
+      "p50": 7.9925,
+      "p95": 8.0549,
+      "p99": 8.2345,
+      "p999": 9.0504,
+      "max": 9.0504,
+      "deadline": 2.9024943310657596,
+      "p999_slack": -6.14790566893424,
+      "worst_slack": -6.14790566893424,
+      "misses": 900
+    },
+    {
+      "case": 1,
+      "mode": 15,
+      "group": "all",
+      "callbacks": 2400,
+      "mean": 9.98069575,
+      "p50": 12.1207,
+      "p95": 12.4418,
+      "p99": 12.6276,
+      "p999": 13.5406,
+      "max": 18.5712,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -10.873933333333333,
+      "worst_slack": -15.904533333333335,
+      "misses": 2400
+    },
+    {
+      "case": 1,
+      "mode": 15,
+      "group": "full24-16-nomidi",
+      "callbacks": 980,
+      "mean": 12.277846836734694,
+      "p50": 12.2647,
+      "p95": 12.4872,
+      "p99": 12.6644,
+      "p999": 13.4967,
+      "max": 13.4967,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -10.830033333333335,
+      "worst_slack": -10.830033333333335,
+      "misses": 980
+    },
+    {
+      "case": 1,
+      "mode": 31,
+      "group": "all",
+      "callbacks": 1200,
+      "mean": 8.034196083333333,
+      "p50": 9.7532,
+      "p95": 9.992,
+      "p99": 10.187,
+      "p999": 10.5076,
+      "max": 11.9434,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -7.840933333333334,
+      "worst_slack": -9.276733333333334,
+      "misses": 1200
+    },
+    {
+      "case": 1,
+      "mode": 31,
+      "group": "full24-16-nomidi",
+      "callbacks": 490,
+      "mean": 9.869662448979591,
+      "p50": 9.8644,
+      "p95": 10.0273,
+      "p99": 10.2271,
+      "p999": 10.3244,
+      "max": 10.3244,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -7.657733333333335,
+      "worst_slack": -7.657733333333335,
+      "misses": 490
+    },
+    {
+      "case": 1,
+      "mode": 63,
+      "group": "all",
+      "callbacks": 2400,
+      "mean": 6.821303666666667,
+      "p50": 7.9666,
+      "p95": 8.0417,
+      "p99": 8.615,
+      "p999": 9.1097,
+      "max": 9.41,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -6.443033333333334,
+      "worst_slack": -6.743333333333334,
+      "misses": 2400
+    },
+    {
+      "case": 1,
+      "mode": 63,
+      "group": "full24-16-nomidi",
+      "callbacks": 980,
+      "mean": 8.016783265306122,
+      "p50": 7.9928,
+      "p95": 8.0731,
+      "p99": 8.8792,
+      "p999": 9.41,
+      "max": 9.41,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -6.743333333333334,
+      "worst_slack": -6.743333333333334,
+      "misses": 980
+    },
+    {
+      "case": 2,
+      "mode": 15,
+      "group": "all",
+      "callbacks": 2400,
+      "mean": 21.183750083333333,
+      "p50": 25.9957,
+      "p95": 26.7429,
+      "p99": 27.0294,
+      "p999": 28.2465,
+      "max": 29.4113,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -25.579833333333333,
+      "worst_slack": -26.744633333333333,
+      "misses": 2400
+    },
+    {
+      "case": 2,
+      "mode": 15,
+      "group": "full24-16-nomidi",
+      "callbacks": 980,
+      "mean": 26.44387775510204,
+      "p50": 26.409,
+      "p95": 26.8645,
+      "p99": 27.2988,
+      "p999": 29.4113,
+      "max": 29.4113,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -26.744633333333333,
+      "worst_slack": -26.744633333333333,
+      "misses": 980
+    },
+    {
+      "case": 2,
+      "mode": 31,
+      "group": "all",
+      "callbacks": 1200,
+      "mean": 17.303121166666667,
+      "p50": 20.99,
+      "p95": 22.5174,
+      "p99": 22.8666,
+      "p999": 23.2784,
+      "max": 23.3332,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -20.611733333333333,
+      "worst_slack": -20.666533333333334,
+      "misses": 1200
+    },
+    {
+      "case": 2,
+      "mode": 31,
+      "group": "full24-16-nomidi",
+      "callbacks": 490,
+      "mean": 21.252230204081634,
+      "p50": 21.2294,
+      "p95": 21.6003,
+      "p99": 21.9328,
+      "p999": 23.036,
+      "max": 23.036,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -20.369333333333334,
+      "worst_slack": -20.369333333333334,
+      "misses": 490
+    },
+    {
+      "case": 2,
+      "mode": 63,
+      "group": "all",
+      "callbacks": 2400,
+      "mean": 14.896206333333334,
+      "p50": 15.9818,
+      "p95": 22.4087,
+      "p99": 23.2289,
+      "p999": 23.5131,
+      "max": 23.694,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -20.846433333333334,
+      "worst_slack": -21.02733333333333,
+      "misses": 2400
+    },
+    {
+      "case": 2,
+      "mode": 63,
+      "group": "full24-16-nomidi",
+      "callbacks": 980,
+      "mean": 17.089822040816326,
+      "p50": 17.5884,
+      "p95": 18.6151,
+      "p99": 19.1506,
+      "p999": 19.7587,
+      "max": 19.7587,
+      "deadline": 2.6666666666666665,
+      "p999_slack": -17.092033333333333,
+      "worst_slack": -17.092033333333333,
+      "misses": 980
+    },
+    {
+      "case": 3,
+      "mode": 15,
+      "group": "all",
+      "callbacks": 1200,
+      "mean": 20.720730166666666,
+      "p50": 25.2388,
+      "p95": 25.9004,
+      "p99": 26.1811,
+      "p999": 31.8272,
+      "max": 31.9533,
+      "deadline": 5.333333333333333,
+      "p999_slack": -26.49386666666667,
+      "worst_slack": -26.619966666666667,
+      "misses": 1200
+    },
+    {
+      "case": 3,
+      "mode": 15,
+      "group": "full24-16-nomidi",
+      "callbacks": 490,
+      "mean": 25.620599795918366,
+      "p50": 25.5565,
+      "p95": 25.9955,
+      "p99": 26.713,
+      "p999": 31.9533,
+      "max": 31.9533,
+      "deadline": 5.333333333333333,
+      "p999_slack": -26.619966666666667,
+      "worst_slack": -26.619966666666667,
+      "misses": 490
+    },
+    {
+      "case": 3,
+      "mode": 31,
+      "group": "all",
+      "callbacks": 600,
+      "mean": 20.634006333333332,
+      "p50": 25.1453,
+      "p95": 25.7854,
+      "p99": 26.0418,
+      "p999": 26.157,
+      "max": 26.157,
+      "deadline": 5.333333333333333,
+      "p999_slack": -20.823666666666668,
+      "worst_slack": -20.823666666666668,
+      "misses": 600
+    },
+    {
+      "case": 3,
+      "mode": 31,
+      "group": "full24-16-nomidi",
+      "callbacks": 245,
+      "mean": 25.48328857142857,
+      "p50": 25.4349,
+      "p95": 25.913,
+      "p99": 26.1382,
+      "p999": 26.157,
+      "max": 26.157,
+      "deadline": 5.333333333333333,
+      "p999_slack": -20.823666666666668,
+      "worst_slack": -20.823666666666668,
+      "misses": 245
+    },
+    {
+      "case": 3,
+      "mode": 63,
+      "group": "all",
+      "callbacks": 1200,
+      "mean": 20.96483275,
+      "p50": 25.5431,
+      "p95": 26.1204,
+      "p99": 26.314,
+      "p999": 27.4409,
+      "max": 32.1168,
+      "deadline": 5.333333333333333,
+      "p999_slack": -22.107566666666667,
+      "worst_slack": -26.783466666666666,
+      "misses": 1200
+    },
+    {
+      "case": 3,
+      "mode": 63,
+      "group": "full24-16-nomidi",
+      "callbacks": 490,
+      "mean": 25.90849469387755,
+      "p50": 25.9095,
+      "p95": 26.2093,
+      "p99": 26.5969,
+      "p999": 32.1168,
+      "max": 32.1168,
+      "deadline": 5.333333333333333,
+      "p999_slack": -26.783466666666666,
+      "worst_slack": -26.783466666666666,
+      "misses": 490
+    },
+    {
+      "case": 4,
+      "mode": 15,
+      "group": "all",
+      "callbacks": 1104,
+      "mean": 21.24944375,
+      "p50": 26.0317,
+      "p95": 26.6844,
+      "p99": 26.9457,
+      "p999": 27.9374,
+      "max": 31.0587,
+      "deadline": 5.804988662131519,
+      "p999_slack": -22.132411337868483,
+      "worst_slack": -25.25371133786848,
+      "misses": 1104
+    },
+    {
+      "case": 4,
+      "mode": 15,
+      "group": "full24-16-nomidi",
+      "callbacks": 450,
+      "mean": 26.402692444444444,
+      "p50": 26.3526,
+      "p95": 26.8151,
+      "p99": 27.1936,
+      "p999": 31.0587,
+      "max": 31.0587,
+      "deadline": 5.804988662131519,
+      "p999_slack": -25.25371133786848,
+      "worst_slack": -25.25371133786848,
+      "misses": 450
+    },
+    {
+      "case": 4,
+      "mode": 31,
+      "group": "all",
+      "callbacks": 552,
+      "mean": 17.47668134057971,
+      "p50": 21.149,
+      "p95": 22.1195,
+      "p99": 22.5279,
+      "p999": 22.857,
+      "max": 22.857,
+      "deadline": 5.804988662131519,
+      "p999_slack": -17.05201133786848,
+      "worst_slack": -17.05201133786848,
+      "misses": 552
+    },
+    {
+      "case": 4,
+      "mode": 31,
+      "group": "full24-16-nomidi",
+      "callbacks": 225,
+      "mean": 21.37541111111111,
+      "p50": 21.3615,
+      "p95": 21.6976,
+      "p99": 22.073,
+      "p999": 22.4656,
+      "max": 22.4656,
+      "deadline": 5.804988662131519,
+      "p999_slack": -16.66061133786848,
+      "worst_slack": -16.66061133786848,
+      "misses": 225
+    },
+    {
+      "case": 4,
+      "mode": 63,
+      "group": "all",
+      "callbacks": 1104,
+      "mean": 15.505781793478262,
+      "p50": 17.9622,
+      "p95": 21.9547,
+      "p99": 22.4391,
+      "p999": 22.9041,
+      "max": 23.1068,
+      "deadline": 5.804988662131519,
+      "p999_slack": -17.09911133786848,
+      "worst_slack": -17.30181133786848,
+      "misses": 1104
+    },
+    {
+      "case": 4,
+      "mode": 63,
+      "group": "full24-16-nomidi",
+      "callbacks": 450,
+      "mean": 18.166105777777776,
+      "p50": 18.0099,
+      "p95": 19.1069,
+      "p99": 19.2023,
+      "p999": 19.8745,
+      "max": 19.8745,
+      "deadline": 5.804988662131519,
+      "p999_slack": -14.069511337868482,
+      "worst_slack": -14.069511337868482,
+      "misses": 450
+    },
+    {
+      "case": 5,
+      "mode": 15,
+      "group": "all",
+      "callbacks": 4800,
+      "mean": 10.7861210625,
+      "p50": 13.1323,
+      "p95": 13.4817,
+      "p99": 13.6664,
+      "p999": 14.647,
+      "max": 15.1175,
+      "deadline": 1.3333333333333333,
+      "p999_slack": -13.313666666666666,
+      "worst_slack": -13.784166666666666,
+      "misses": 4800
+    },
+    {
+      "case": 5,
+      "mode": 15,
+      "group": "full24-16-nomidi",
+      "callbacks": 1962,
+      "mean": 13.318202191641182,
+      "p50": 13.3012,
+      "p95": 13.5607,
+      "p99": 13.7933,
+      "p999": 14.9539,
+      "max": 15.1175,
+      "deadline": 1.3333333333333333,
+      "p999_slack": -13.620566666666667,
+      "worst_slack": -13.784166666666666,
+      "misses": 1962
+    },
+    {
+      "case": 5,
+      "mode": 31,
+      "group": "all",
+      "callbacks": 2400,
+      "mean": 8.739794416666667,
+      "p50": 10.6096,
+      "p95": 10.89,
+      "p99": 11.0663,
+      "p999": 13.2084,
+      "max": 17.2939,
+      "deadline": 1.3333333333333333,
+      "p999_slack": -11.875066666666665,
+      "worst_slack": -15.960566666666667,
+      "misses": 2400
+    },
+    {
+      "case": 5,
+      "mode": 31,
+      "group": "full24-16-nomidi",
+      "callbacks": 981,
+      "mean": 10.76017747196738,
+      "p50": 10.7384,
+      "p95": 10.9509,
+      "p99": 11.1496,
+      "p999": 17.2939,
+      "max": 17.2939,
+      "deadline": 1.3333333333333333,
+      "p999_slack": -15.960566666666667,
+      "worst_slack": -15.960566666666667,
+      "misses": 981
+    },
+    {
+      "case": 5,
+      "mode": 63,
+      "group": "all",
+      "callbacks": 4800,
+      "mean": 7.225020229166667,
+      "p50": 7.9713,
+      "p95": 9.6,
+      "p99": 9.8314,
+      "p999": 10.069,
+      "max": 12.062,
+      "deadline": 1.3333333333333333,
+      "p999_slack": -8.735666666666667,
+      "worst_slack": -10.728666666666665,
+      "misses": 4800
+    },
+    {
+      "case": 5,
+      "mode": 63,
+      "group": "full24-16-nomidi",
+      "callbacks": 1962,
+      "mean": 8.357739398572885,
+      "p50": 8.0088,
+      "p95": 9.7721,
+      "p99": 9.8625,
+      "p999": 11.2592,
+      "max": 12.062,
+      "deadline": 1.3333333333333333,
+      "p999_slack": -9.925866666666666,
+      "worst_slack": -10.728666666666665,
+      "misses": 1962
+    }
+  ]
+}

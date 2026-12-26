@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 120
     env:
       PAD_FRAME_BANK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-frame-bank]') }}
+      PAD_WIDE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-wide]') }}
       PAD_OWNED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-owned]') }}
       PAD_NOTE_TILES: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-note-tiles]') }}
       PAD_STACK_QUICK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-stack-quick]') }}
@@ -125,6 +126,11 @@ jobs:
         run: |
           cp scripts/research-pad-owned-0928/PadOwnedPool0928.h native-vst3/Source/
           python scripts/inject_pad_owned_0928.py
+      - name: Inject callback-window owned tape and wake attribution
+        if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.PAD_NOTE_TILES == 'true' && env.PAD_OWNED == 'true' && env.PAD_WIDE == 'true'
+        run: |
+          cp scripts/research-pad-wide-0928/PadWidePool0928.h native-vst3/Source/
+          python scripts/inject_pad_wide_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -169,7 +175,9 @@ jobs:
       - name: Actual 4x paired real factory pad quick test and exact output comparison
         if: env.PAD_STACK_QUICK == 'true' && steps.compile.outcome == 'success'
         run: |
-          if [ "$PAD_OWNED" = true ]; then
+          if [ "$PAD_WIDE" = true ]; then
+            python scripts/run_pad_wide_0928.py
+          elif [ "$PAD_OWNED" = true ]; then
             python scripts/run_pad_owned_0928.py
           elif [ "$PAD_NOTE_TILES" = true ]; then
             python scripts/run_pad_note_tiles_0928.py

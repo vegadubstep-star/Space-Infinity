@@ -1,0 +1,4 @@
+epochs=12000 checked=288000 accepted=282214 duplicate=866 fallback=205 cancellation_attempts=866 worker_done=67193 worker_cancelled=866 caller_alloc=0/0/0 worker_alloc=0/0/0
+wake=0 signals=0 waits=0 non_success=0 worker_cpu_100ns=7843450
+epochs=12000 checked=288000 accepted=268810 duplicate=1190 fallback=750 cancellation_attempts=1190 worker_done=166334 worker_cancelled=1190 caller_alloc=0/0/0 worker_alloc=0/0/0
+wake=1 signals=11250 waits=24090 non_success=28 worker_cpu_100ns=7817723

@@ -1,0 +1,9 @@
+ZIP/159 CRC, 36 PCM/format and recorded float/input hashes, prior parity, all 36 traces/allocation/coverage and 36 pooled summaries verified
+15 all 14110 14110
+15 full24-16-nomidi 5762 5762
+31 all 7055 7055
+31 full24-16-nomidi 2881 2881
+63 all 14110 14110
+63 full24-16-nomidi 5762 5762
+{'physical_cached': 70094848, 'physical_dynamic': 0, 'physical_warp': 0, 'custom_cached': 11845632, 'custom_dynamic': 0, 'custom_warp': 0, 'legacy_raw': 0, 'legacy_custom': 0, 'legacy_band': 0, 'frame_groups': 510465, 'note_tiles': 72820, 'tile_frames': 4646217, 'tile_note_samples': 88760312, 'tile_full_frames': 1968890, 'tile_fallback_frames': 170167, 'tile_invariant_failures': 0}
+{'owned_tiles': 63440, 'owned_note_samples': 77261240, 'owned_full_frames': 1717499, 'caller_claimed': 956997, 'accepted': 1191919, 'duplicates': 20497, 'pool_exhausted': 0, 'unsupported_tiles': 9380, 'worker_done': 234922, 'worker_cancelled': 20497, 'worker_new': 0, 'worker_bytes': 0, 'worker_delete': 0}
