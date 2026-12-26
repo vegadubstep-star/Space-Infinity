@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure native render quality/variation without mistaking effect level or loudness for a new tone."""
 import argparse, hashlib, itertools, json, math, pathlib, re
-from pad_recipes import R
+from clean_recipes import R
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def cos(a,b):return sum(x*y for x,y in zip(a,b))/max(1e-30,math.sqrt(sum(x*x for x in a)*sum(y*y for y in b)))
 def f(v):return float(v)

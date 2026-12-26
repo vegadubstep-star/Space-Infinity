@@ -1,0 +1,147 @@
+name: Infinity direct Gin warm pad core auditions
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-direct-gin-pad-auditions-0928.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows-pad-core:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified original factory bank
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Restore already compiled native pad audition and production VST3
+        id: cache_initial
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-pad-audit-9008958914de970aba68e9721d8379c33072af1c
+          fail-on-cache-miss: false
+      - name: Allow the prior runner to finish saving its exact cache
+        if: steps.cache_initial.outputs.cache-hit != 'true'
+        run: sleep 90
+      - uses: actions/cache/restore@v4
+        if: steps.cache_initial.outputs.cache-hit != 'true'
+        with:
+          path: native-vst3/build
+          key: figbug-0928-pad-audit-9008958914de970aba68e9721d8379c33072af1c
+          fail-on-cache-miss: true
+      - name: Verify production binary and pin original bank
+        run: |
+          mkdir -p release/qa release/audit release/pad-audit release/pad-demo
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,subprocess
+          def sha(p):
+              with p.open('rb') as h:return hashlib.file_digest(h,'sha256').hexdigest()
+          subprocess.run(['git','diff','--quiet','9361cbfcb6724017d7a9ffb4572fa943bdb6daf1','HEAD','--','native-vst3'],check=True)
+          b=Path('native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-win/SPACE INFINITY.vst3')
+          assert sha(b)=='3d13cdd5b5403c7c694032ff17442ea524f08b378d997c417a135ef89966233e'
+          p=Path('native-vst3/Presets/Space-Infinity-Factory-Batch.zip')
+          assert sha(p)=='79d599c6abc0299d5202b409f4b80d8f14cbca1dba5848c2020dea8a745c5067'
+          smoke=list(Path('native-vst3/build').rglob('SpaceInfinitySmoke.exe')); assert len(smoke)==1
+          audit=list(Path('native-vst3/build').rglob('SpaceInfinitySoundAudit.exe')); assert len(audit)==1
+          host=list(Path('native-vst3/build').rglob('SpaceInfinityExperimentalStateHost.exe'));assert len(host)==1
+          proof={'vst3_sha256':sha(b),'smoke_sha256':sha(smoke[0]),'sound_audit_sha256':sha(audit[0]),'state_host_sha256':sha(host[0]),'cached_harness_commit':'9008958914de970aba68e9721d8379c33072af1c','qualified_engine_commit':'9361cbfcb6724017d7a9ffb4572fa943bdb6daf1','delivery_commit':os.environ['GITHUB_SHA']}
+          Path('release/pad-audit/CORE_AUDITION_CACHE.json').write_text(json.dumps(proof,indent=2))
+          print('Exact qualified production hash, reusable native pad harness',proof)
+          PY
+      - name: Author direct Gin warm core and individually contrasted 26 pad states
+        run: |
+          cp native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/pad-audit/original-bank.zip
+          python scripts/trance-pads-0928/author.py release/pad-audit/original-bank.zip native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/pad-audit/PAD_MIGRATION.json --calibration scripts/trance-pads-0928/calibration.json
+          cp native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/pad-audit/Space-Infinity-Factory-Batch.zip
+      - name: Native wet auditions first; dry and wet actual eight-note overlap stress
+        id: stress
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          $env:PAD_BANK_BASELINE=(Resolve-Path release/pad-audit/original-bank.zip).Path
+          $env:PAD_AUDITION_DIR=(Resolve-Path release/pad-demo).Path
+          & $exe.FullName --pad-bank-0928 | Tee-Object release/pad-audit/PAD_STRESS.txt
+          if ($LASTEXITCODE -ne 0) {throw "Native direct Gin pad stress failed: $LASTEXITCODE"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-direct-gin-warm-pad-wavs
+          path: release/pad-demo/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Render direct native dry-only diagnostic WAVs, no rack
+        id: drydemo
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          New-Item -Force -ItemType Directory release/pad-demo-dry | Out-Null
+          $bank='native-vst3/Presets/Space-Infinity-Factory-Batch.zip'
+          python scripts/trance-pads-0928/make_dry_auditions.py release/pad-audit/Space-Infinity-Factory-Batch.zip release/pad-audit/dry-diagnostic.zip
+          if ($LASTEXITCODE -ne 0) {throw 'Dry diagnostic authoring failed'}
+          try {
+            Copy-Item -Force release/pad-audit/dry-diagnostic.zip $bank
+            $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+            $env:PAD_BANK_BASELINE=(Resolve-Path release/pad-audit/original-bank.zip).Path
+            $env:PAD_AUDITION_DIR=(Resolve-Path release/pad-demo-dry).Path
+            & $exe.FullName --pad-bank-0928 | Tee-Object release/pad-audit/DRY_DIAGNOSTIC_STRESS.txt
+            if ($LASTEXITCODE -ne 0) {Write-Warning 'Dry diagnostic completed with some stress misses; audio still useful for comparison.'}
+          } finally {
+            Copy-Item -Force release/pad-audit/Space-Infinity-Factory-Batch.zip $bank
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-direct-gin-dry-pad-wavs
+          path: release/pad-demo-dry/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Actual 119 native bank dry registers and wet audio safety
+        id: audio
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySoundAudit.exe -Recurse | Select-Object -First 1
+          $out=(Resolve-Path release/pad-audit).Path
+          $bank=(Resolve-Path native-vst3/Presets/Space-Infinity-Factory-Batch.zip).Path
+          & $exe.FullName $out collection-premium-dry 1 501 $bank | Tee-Object release/pad-audit/ALL_119_AUDIO.txt
+          if ($LASTEXITCODE -ne 0) {throw "Native full bank audit failed: $LASTEXITCODE"}
+      - name: All native regressions with changed factory states
+        if: steps.audio.outcome == 'success' && steps.stress.outcome == 'success'
+        run: |
+          set -o pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/pad-audit/NATIVE_TESTS.txt
+      - name: Native quality measurement and gate
+        if: always()
+        run: |
+          python scripts/trance-pads-0928/review.py release/pad-audit release/pad-audit/PAD_QUALITY_REVIEW.json
+          python scripts/trance-pads-0928/review.py release/pad-audit release/pad-audit/PAD_QUALITY_REVIEW.json --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-direct-gin-warm-pad-audit
+          path: release/pad-audit/
+          if-no-files-found: warn
+          retention-days: 7

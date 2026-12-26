@@ -4,7 +4,7 @@ Only Pads are modified; old factory hashes allow safe automatic migration."""
 import argparse, copy, hashlib, json, math, pathlib, sys, zipfile, zlib, xml.etree.ElementTree as ET
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent))
 from revoice_factory_0924 import parse,binary,sha,decode,encode
-from pad_recipes import R,FX,CHORUS,PHASER
+from clean_recipes import R,FX,CHORUS,PHASER,WARM,SPECIAL
 
 BASE='79d599c6abc0299d5202b409f4b80d8f14cbca1dba5848c2020dea8a745c5067'
 def inverse(cents):return (-.28+math.sqrt(.28**2+4*.72*cents/48))/(2*.72)
@@ -29,11 +29,11 @@ def state(old,name,db_adjust=0):
         assert 1<=taps<=8 and 0<=cents<=48 and 0<=width<=1
         s('wave' if i==1 else 'osc2Wave',w+(i==2))
         for k,v in dict(Enabled=1,Octave=octv,Semitone=0,Tune=-.8 if i==1 else 1.35,
-          Gain=level, Unison=taps,Range=48,Detune=inverse(cents),Width=width,
-          Pan=(-.11 if i==1 else .14) if name in ("First Light","Open Water","Wide Horizon","Nebula Strings") else ((-.045 if i==1 else .055) if taps>1 else 0),Blend=.61 if i==1 else .83,UnisonMode=0,
-          Stack=0,PhaseReset=0,Phase=.11 if i==1 else .37,Rand=.26 if i==1 else .49,
+          Gain=level, Unison=taps,Range=48,Detune=cents/48.,Width=width,
+          Pan=(-.11 if i==1 else .14) if name in ("First Light","Open Water","Wide Horizon","Nebula Strings") else ((-.045 if i==1 else .055) if taps>1 else 0),Blend=.75,UnisonMode=0,
+          Stack=0,PhaseReset=0,Phase=.09 if i==1 else .61,Rand=1,
           Warp=0,WarpAmount=0,WTSpread=0,WarpSpread=0,WarpEnvelope=0,
-          WarpLayer=0,WarpEnvDepth=0,DriftCents=.45 if i==1 else .95,
+          WarpLayer=0,WarpEnvDepth=0,DriftCents=.23 if i==1 else .44,
           LayerEnv=int(i==2),LayerAttack=.015 if i==1 else bat,LayerDecay=de*.75,
           LayerSustain=1 if i==1 else bsu,LayerRelease=.2 if i==1 else min(rel*.83,4.4)).items():s('osc'+str(i)+k,v)
     if name in ('Analog Stratus','Polar Chorus'):
@@ -46,7 +46,7 @@ def state(old,name,db_adjust=0):
     env=.45 if fl==3 else .8 if family in ('Flagship supersaw bloom','Euphoric supersaw','Open festival saw halo') else .36
     if name=='Far Meridian':env=.25
     put(source=0,sampleOscEnabled=0,engineMode=0,voiceMode=0,masterOctave=0,
-        modernUnison=1,manualUnison=1,ensembleUnison=1,cleanVCO=1,softUnison=0,
+        modernUnison=1,manualUnison=1,ensembleUnison=0,cleanVCO=1,softUnison=0,
         mix=m,oscTransition=0,wavetableScan=.24 if a[0]==30 else 0,osc2WTPos=0,
         detune=.005,padEnvelopeRange=1,ampTimed=1,ampLong=0,ampHold=0,
         attack=at/12,ampDecay=de,ampSustain=su,release=rel/12,
@@ -69,6 +69,14 @@ def state(old,name,db_adjust=0):
         stereoFilterUpgrade=1,glideTime=0,lfodepth=0,motionDepth=0,
         pitchEnvAmount=0,pitchBend=0,gateEnabled=0,pumpEnabled=0,patternMode=0,tranceArpEnabled=0,
         vibratoEnabled=0)
+
+    q.set('circuitVoicingRevision','0')
+    character,melt,sig,density,pre=WARM.get(name,(.06,0.,0.,0.,0.))
+    put(analogueCharacter=character,analogueUpgrade=0,signatureVoicing=sig,bodyDensity=density,
+        oscMelt=melt,filterInputDrive=pre,drive=0,lowWeight=0,soundLife=.035,
+        analogueOscDrift=.035,analogueVoiceSpread=.012,analogueFilterSpread=.012,
+        levelMatch=0,ampVelocity=.20,stereoFilterUpgrade=1)
+    put(**SPECIAL.get(name,{}))
     # FX are only in the editable rack, never hidden duplicate wet paths.
     for k in ('compEnabled','delayEnabled','reverbEnabled','chorusEnabled','flangerEnabled','phaserEnabled','convolverEnabled','distEnabled','eqEnabled'):
         s(k,0)
@@ -126,7 +134,7 @@ def state(old,name,db_adjust=0):
             space='SS_'+pre+'fx10p14'
         else:
             # 64-point, 1-bar pattern with nonzero low floors and smoothing, not a hard cut.
-            table(pre+'fx14p',[0,0,20,2,0,28,66,13,160,82])
+            table(pre+'fx14p',[0,0,42,2,0,28,66,13,160,82])
             vals=[100,54,78,49,100,42,90,63,100,46,78,50,100,56,92,70]
             for i in range(64):
                 step=vals[i//4];nxt=vals[(i//4+1)%16]
@@ -145,7 +153,7 @@ def state(old,name,db_adjust=0):
     macro(1,'COLOUR',[('cutoff',.08 if fc<3000 else .10),('filterInputDrive',.055),('oscMelt',.07),('gain',-.035)])
     route=([(space,.13)] if space else [])+([(echo,.10)] if echo else [])+[('gain',-.04)]
     macro(2,'SPACE',route)
-    macro(3,'BLOOM',[('osc2Gain',.052),('osc2LayerSustain',.16),('osc2LayerAttack',.06),('bodyDensity',.075),('gain',-.035)])
+    macro(3,'BLOOM',[('osc2Gain',.052),('osc2LayerSustain',.16),('osc2LayerAttack',.06),('gain',-.035)])
     # Preserve stable name and key, but remove any old reference metadata and describe the new original design.
     q.attrib.pop('factoryReference',None)
     q.set('creator','Orbital Trance')
