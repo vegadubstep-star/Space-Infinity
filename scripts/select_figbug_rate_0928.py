@@ -4,10 +4,10 @@ from pathlib import Path
 audit=Path('release/audit')
 previous=Path('release/prior-probe/release/audit')
 parent='5356fc245626d43b5c4846bf359063464b7077a5'
-assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==parent
-subprocess.run(['git','diff','--quiet','HEAD^','HEAD','--','native-vst3/Source','native-vst3/CMakeLists.txt','native-vst3/ThirdParty','native-vst3/Presets'],check=True)
-test_changes=subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD','--','native-vst3/Tests'],text=True).splitlines()
-assert test_changes==['native-vst3/Tests/FigBugIntegratedSmoke.h'],test_changes
+assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()=='1d353bb5b4396a521c96d7b971662931cf161503'
+changed=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD','--','native-vst3'],text=True).splitlines())
+assert changed=={'native-vst3/Source/PluginProcessor.cpp','native-vst3/Source/FigBugInfinityStack.h','native-vst3/Tests/EnsembleUnisonSmoke.cpp'},changed
+subprocess.run(['git','diff','--quiet','HEAD^','HEAD','--','native-vst3/CMakeLists.txt','native-vst3/ThirdParty','native-vst3/Presets'],check=True)
 pinned={
  'FIGBUG_RATE_PROBE.txt':'d6f9cbbafb88e389ce9dfcf09c855edba190886a2a09797d9a2e871491ef11a6',
  'FIGBUG_PREVIOUS_SELECTION.json':'63ca99446278f3fc7f34a6ba0ff30a2455e21d71219b5cb220a100792f02205c',
@@ -37,7 +37,7 @@ report={'rows':prior['rows'],'historical_qualified_configs':prior['qualified_con
  'commit':os.environ['GITHUB_SHA'],'probe_source_commit':prior['probe_source_commit'],'probe_source_run':prior['probe_source_run'],
  'probe_sha256':pinned['FIGBUG_RATE_PROBE.txt'],'prior_repeat_miss_sha256':pinned['FIGBUG_128_REPEAT_MISS.txt'],
  'prior_16_failure_sha256':pinned['FIGBUG_INTEGRATED.txt'],'prior_16_source_run':'51993653717','prior_16_source_commit':parent,
- 'selection_reason':'Fresh qualification of two overlapping four-note chords, eight unison taps per oscillator; no polyphony cap. Previous 16-note repeat on slower Windows runner exceeded deadlines; earlier 128 repeat also missed. Same production DSP source and same native-rate header; only stress-harness chord size changes. Both new complete repeats must pass before qualification.'}
+ 'selection_reason':'Fresh qualification of two overlapping four-note chords, eight unison taps per oscillator; no polyphony cap. Previous 16-note repeat on slower Windows runner exceeded deadlines; earlier 128 repeat also missed. Historical runs use the pre-mono-anchor DSP; their evidence is not qualification of this revision. Restore Infinity Ensemble centre/outer geometry in the Gin table bridge; basic Gin plan unchanged. Both fresh repeats and unchanged native ensemble acceptance criteria must pass.'}
 (audit/'FIGBUG_RATE_SELECTION.json').write_text(json.dumps(report,indent=2)+'\n')
 with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8')as fh:fh.write('FIGBUG_RATE=1\nFIGBUG_BLOCK=512\nFIGBUG_TARGET_NOTES=8\n')
 print('SELECTED FRESH TEST: 1x, 512 samples, eight overlapping MIDI notes, two four-note chords, eight independent taps per oscillator. Historical data retained; fresh qualification pending.',flush=True)

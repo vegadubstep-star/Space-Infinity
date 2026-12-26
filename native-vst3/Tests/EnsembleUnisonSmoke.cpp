@@ -80,10 +80,10 @@ int runEnsembleUnisonSmoke(){
         for(int notes:{45,57,69})for(int count:{2,7,8,16}){
             const auto old=render(p,notes,count,false);
             const auto now=render(p,notes,count,true);
+            std::cout<<"note "<<notes<<" voices "<<count<<" old mono floor "<<old.minimum/old.maximum
+                     <<" ensemble "<<now.minimum/now.maximum<<" stereo "<<now.side/(now.side+now.mid)<<" peak "<<now.peak<<std::endl;
             require(now.maximum>.001&&now.minimum>now.maximum*.19,"Ensemble mono body disappears while holding a note");
             require(now.side/(now.side+now.mid)>.0005&&now.peak<.99f,"Ensemble lost stereo width or clipped");
-            std::cout<<"note "<<notes<<" voices "<<count<<" old mono floor "<<old.minimum/old.maximum
-                     <<" ensemble "<<now.minimum/now.maximum<<"\n";
         }
         const auto moving=render(p,57,7,true,true);
         require(moving.peak<.99f&&moving.maximum>.001,"Automated Ensemble render clipped or went silent");

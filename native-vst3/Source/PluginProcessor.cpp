@@ -1031,7 +1031,7 @@ void SpaceInfinityProcessor::noteOn(int note,float velocity,int source,int root,
     // FigBug retriggered unison distributes the oscillator phases equally.
     // Retain Infinity's authored start offset; random/free-running phase
     // controls continue using the existing per-note phase history.
-    if(diagnosticFigBugBasic&&source==0&&param("manualUnison")>.5f&&param("modernUnison")>.5f&&param("cleanVCO")>.5f&&int(param("osc1Warp"))==0&&int(param("osc2Warp"))==0){
+    if(diagnosticFigBugBasic&&source==0&&param("ensembleUnison")<=.5f&&param("manualUnison")>.5f&&param("modernUnison")>.5f&&param("cleanVCO")>.5f&&int(param("osc1Warp"))==0&&int(param("osc2Warp"))==0){
         const char* counts[]{"osc1Unison","osc2Unison"},* modes[]{"osc1UnisonMode","osc2UnisonMode"},* stacks[]{"osc1Stack","osc2Stack"},* resets[]{"osc1PhaseReset","osc2PhaseReset"},* starts[]{"osc1Phase","osc2Phase"},* wts[]{"osc1WTSpread","osc2WTSpread"};
         for(int oscillator=0;oscillator<2;++oscillator){
             const int count=int(param(counts[oscillator]));
@@ -1293,6 +1293,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     }
     const float wtSpread[]{param("osc1WTSpread"),param("osc2WTSpread")},warpSpread[]{param("osc1WarpSpread"),param("osc2WarpSpread")};
     const bool modernUnison=param("modernUnison")>.5f;
+    const bool ensembleUnison=param("ensembleUnison")>.5f;
     std::array<bool,2> figBugEligible{};
     std::array<infinity::rebuild::Plan,2> figBugPlans{};
     std::array<infinity::rebuild::InfinityTableView,2> figBugFrameCache{};
@@ -1303,6 +1304,7 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(counts[i]>=2&&counts[i]<=8&&u.mode==0&&u.stack==0&&wtSpread[i]==0.f){
                 infinity::rebuild::FigBugParams p;p.voices=counts[i];p.detune=2*u.range*u.amount/100.f;p.spread=1.f;p.gain=.5f;
                 figBugPlans[size_t(i)]=infinity::rebuild::figBugPlan(p);figBugEligible[size_t(i)]=true;
+                if(ensembleUnison)continue; // use the established centre-anchored geometry and ramp below
                 // Infinity-only blend extension: neutral .75 is the
                 // original equal-power Gin stack. Other settings retain the
                 // meaning of the existing centre/outer balance control.
@@ -1318,13 +1320,12 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             }
         }
     }
-    for(int i=0;i<2;++i)if(!figBugEligible[size_t(i)])figBugRateRamps[size_t(i)].reset();
+    for(int i=0;i<2;++i)if(!figBugEligible[size_t(i)]||ensembleUnison)figBugRateRamps[size_t(i)].reset();
     const bool voiced=circuitVoicing.load(std::memory_order_relaxed);
     const float detuneA=modernUnison?param("osc1Detune")*.04f:detune*param("osc1Spread"),detuneB=modernUnison?param("osc2Detune")*.04f:detune*param("osc2Spread");
     const float spreadA=modernUnison?1:param("osc1Spread"),spreadB=modernUnison?1:param("osc2Spread"),blendA=param("osc1Blend"),blendB=param("osc2Blend");
     const float pitchVelocity=param("pitchEnvVelocity"),pitchAmount=param("pitchEnvAmount"),pitchAttack=param("pitchEnvAttack"),pitchDecay=param("pitchEnvDecay");
     const double glideSeconds=param("glideTime"),glideStep=glideSeconds>0?1.0/(glideSeconds*sr):1;
-    const bool ensembleUnison=param("ensembleUnison")>.5f;
     const int requestedWarmthProbe=ensembleUnison?warmEnsembleProbe.load(std::memory_order_relaxed):0;
     const float bodyProbeA=infinity::WarmEnsembleProbe::bodyProbe(requestedWarmthProbe,unison1,unisonSettings[0].blend,unisonSettings[0].amount);
     const float bodyProbeB=infinity::WarmEnsembleProbe::bodyProbe(requestedWarmthProbe,unison2,unisonSettings[1].blend,unisonSettings[1].amount);
@@ -1363,6 +1364,19 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         const auto& geometry=unisonGeometry.caches[size_t(oscillator)].get(
             {count,settings.groups(),warmthProbe,oscillator,manualUnison,ensembleUnison,
              softUnison,voiced,blend,settings.blend},settings);
+        // Transfer Infinity's existing centre-anchored Ensemble mix to the
+        // same Gin table renderer. Basic mode retains the direct Gin plan;
+        // Ensemble keeps its authored phase/ratios/mono body and width.
+        if(ensembleUnison&&figBugEligible[size_t(oscillator)]){
+            auto& plan=figBugPlans[size_t(oscillator)];
+            for(int tap=0;tap<count;++tap){
+                const size_t i=size_t(tap);
+                const float level=geometry.weights[i]/geometry.normalisation;
+                const float pan=geometry.stereoSpread[i];
+                plan.left[i]=level*(1.f+pan);
+                plan.right[i]=level*(1.f-pan);
+            }
+        }
         const float stackDetune=oscillator==0?detuneA:detuneB;
         const infinity::UnisonTargetCache::Key key{double(count),double(manualUnison),double(ensembleUnison),double(modernUnison),double(settings.mode),double(settings.stack),double(settings.amount),double(settings.range),double(stackDetune)};
         const auto& targets=unisonTargetCaches[size_t(oscillator)].get(key,[&](auto& next){prepareStack(next,count,stackDetune,oscillator);});
@@ -2223,10 +2237,13 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                     figBugFrameScan[oscIndex]=scan;
                 }
                 if(!frame.first)return false;
-                const auto& ramp=figBugRateRamps[oscIndex];
+                const auto& ramp=ensembleUnison?unisonRateRamps[oscIndex]:figBugRateRamps[oscIndex];
                 const double localDetune=0.5198603854*(voiceDetune-smoothedDetune)*detuneScale;
                 const double bound=rate*(1.+std::abs(localDetune))/(1024.*ramp.topMipRateLimit());
-                infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain,frame,bound,raw,rawSide,localDetune);
+                const auto& geometry=stackGeometry[oscIndex];
+                const float widthBalance=ensembleUnison&&voiced&&count>1?
+                    (width==baseStackWidth[oscIndex]?baseStackWidthGain[oscIndex]:1/std::sqrt(1+width*width*geometry.spreadPower)):1.f;
+                infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain*widthBalance,frame,bound,raw,rawSide,localDetune,ensembleUnison?geometry.spread.data():nullptr);
                 figBugTapSamples+=uint64_t(count);figBugTapSamplesByOscillator[oscIndex]+=uint64_t(count);
                 v.priorWarpMod[oscIndex]=modulator;v.priorWarpAmount[oscIndex]=amount;v.priorWarpSpread[oscIndex]=manualUnison?warpSpread[oscIndex]:0;v.priorWarpMode[oscIndex]=warp;
                 return true;

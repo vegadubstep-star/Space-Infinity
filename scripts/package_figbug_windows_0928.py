@@ -62,7 +62,7 @@ assert sha(A/'FIGBUG_128_REPEAT_MISS.txt')==selection['prior_repeat_miss_sha256'
 assert sha(A/'FIGBUG_16NOTE_512_REPEAT_FAIL.txt')==selection['prior_16_failure_sha256']
 cache=read(A/'CACHED_BUILD_REUSE.json')
 assert cache['after']['vst3_sha256']==rollback['new_binary_sha256'].lower()
-assert (cache['cache_reused'] and cache['production_binary_unchanged'] and cache['test_harness_rebuilt']) or (not cache['cache_reused'] and cache['fresh_build'])
+assert (cache['cache_reused'] and cache['production_binary_rebuilt'] and cache['test_harness_rebuilt']) or (not cache['cache_reused'] and cache['fresh_build'])
 pattern=(r'^FIGBUG_INTEGRATED (?P<name>.*?) rate=(?P<rate>\d+)x target=(?P<target>\d+) block=(?P<block>\d+) active=(?P<active>\d+) full=(?P<full>\d+) '
          r'full_misses=(?P<full_misses>\d+) source_taps=(?P<source_taps>\d+) p50=(?P<p50>[\d.e+-]+) p99=(?P<p99>[\d.e+-]+) '
          r'max=(?P<max>[\d.e+-]+) budget=(?P<budget>[\d.e+-]+) misses=(?P<misses>\d+)/(?P<callbacks>\d+) alloc=(?P<alloc>\d+) frees=(?P<frees>\d+) '
@@ -92,15 +92,15 @@ BSD-3-Clause FigBug/Gin-derived native interpolation and detuned stereo stack.
 Existing Infinity wavetable data and downstream A/B Melt, analogue/ZDF filters,
 effects, GUI, stable parameter IDs and 119 original factory state files retained.
 Scope: basic eligible 2–8 tap manual/modern/clean wavetable routing, no warp,
-WT spread or alternative stack geometry. The neutral blend uses Gin's equal-power
+WT spread or alternative stack geometry. Basic mode's neutral blend uses Gin's equal-power
 mix; Infinity's existing blend and voice-local detune modulation are retained
-as adaptations. This is not a bit-identical copy of upstream timbre. Other advanced paths remain legacy;
+as adaptations. Ensemble mode uses the same Gin wavetable renderer with Infinity's established centre-anchored phase, detune and mix to protect mono body. This is not a bit-identical copy of upstream timbre. Other advanced paths remain legacy;
 9–16 unison taps remain available for existing sessions but are not CPU-qualified.
 Selected {rate}x voice-rate architecture and {block}-sample buffer at 48 kHz (4x preferred; a lower factor is used only if it passed actual deadline gates, with native factory audio checked). Measured native processor basic pad
 stress (three dry, one factory-FX-enabled), real factory-derived envelopes/filters,
 both oscillators at 8 taps, {target} overlapping MIDI notes (no imposed voice cap):
 {rows}
-Historical evidence: the 16-note initial 128-sample probe measured {tight_misses}/{tight_total} missed deadlines, but the compiled-default 128-sample repeat missed one callback (2.679 ms versus 2.667 ms). The historical 16-note 512 probe had 0/1200 misses; a fresh compiled-default 512 repeat on a slower runner recorded 45/300 misses on its third pad, Analog Stratus. Both oscillator coverage counts and audio metrics were intact. That heavier 16-note case is not qualified. This delivery qualifies two overlapping four-note chords, eight MIDI notes total, with all eight true unison taps on EACH oscillator (up to 128 simultaneous oscillator taps), and no imposed voice cap. Both fresh 512-sample production-default repeats passed all four pad cases. The prior reports and their verified source hashes are included; 12-, 16- and 24-note overlaps are not claimed fixed.
+Historical evidence: the 16-note initial 128-sample probe measured {tight_misses}/{tight_total} missed deadlines, but the compiled-default 128-sample repeat missed one callback (2.679 ms versus 2.667 ms). The historical 16-note 512 probe had 0/1200 misses; a fresh compiled-default 512 repeat on a slower runner recorded 45/300 misses on its third pad, Analog Stratus. Both oscillator coverage counts and audio metrics were intact. That heavier 16-note case is not qualified. This delivery qualifies two overlapping four-note chords, eight MIDI notes total, with all eight true unison taps on EACH oscillator (up to 128 simultaneous oscillator taps), and no imposed voice cap. Both fresh 512-sample production-default repeats passed all four pad cases. The prior reports were measured before the mono-anchor correction and are historical, not proof of the changed DSP. Their verified source hashes are included; 12-, 16- and 24-note overlaps are not claimed fixed.
 Only the selected buffer/configuration above is specifically
 repeated and qualified by this private test. In FL Studio start at the selected
 buffer or larger. The 128-sample setting is not claimed fixed if misses were

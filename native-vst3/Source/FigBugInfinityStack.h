@@ -36,7 +36,7 @@ inline float ginTableSample(const float* table,double phase) noexcept {
 inline void renderInfinityStack(double* phase,const double* rates,int count,
                    const Plan& plan,double rate,float width,float gain,
                    InfinityTableView frames,double maxIncrement,
-                   float& mid,float& side,double localDetune=0.) noexcept {
+                   float& mid,float& side,double localDetune=0.,const double* localPositions=nullptr) noexcept {
     if(count<1||count>8||!frames.first||!std::isfinite(rate))return;
     const int mip=conservativeMip(maxIncrement);
     const auto* a=frames.first+mip*512;
@@ -45,7 +45,7 @@ inline void renderInfinityStack(double* phase,const double* rates,int count,
     const double localFirst=count>1?1.-localDetune:1.;
     const double localStep=count>1?2.*localDetune/(count-1):0.;
     for(int i=0;i<count;++i){
-        const double inc=rate*rates[i]*(localDetune==0.?1.:localFirst+localStep*i);
+        const double inc=rate*rates[i]*(localDetune==0.?1.:localPositions?1.+localDetune*localPositions[i]:localFirst+localStep*i);
         double p=phase[i]+inc;
         p-=p>=1.?1.:0.;
         if(p<0.||p>=1.)p-=std::floor(p);
@@ -53,7 +53,7 @@ inline void renderInfinityStack(double* phase,const double* rates,int count,
         if(std::abs(inc)>=.5)continue;
         float value=ginTableSample(a,p);
         if(morph)value+=(ginTableSample(b,p)-value)*frames.mix;
-        // Same equal-power unison normalisation and pan distribution as Gin,
+        // Basic uses Gin equal-power pan; Ensemble supplies its own anchor mix,
         // with Infinity's post-oscillator pan and width applied externally.
         const float tapMid=(plan.left[size_t(i)]+plan.right[size_t(i)])*.5f;
         const float tapSide=(plan.left[size_t(i)]-plan.right[size_t(i)])*.5f;
