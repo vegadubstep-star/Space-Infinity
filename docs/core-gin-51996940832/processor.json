@@ -1,0 +1,8 @@
+{
+  "Name": "AMD EPYC 9V45 96-Core Processor                ",
+  "Manufacturer": "AuthenticAMD",
+  "Description": "AMD64 Family 26 Model 2 Stepping 1",
+  "NumberOfCores": 2,
+  "NumberOfLogicalProcessors": 4,
+  "Architecture": 9
+}
