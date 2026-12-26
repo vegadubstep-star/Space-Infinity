@@ -5,6 +5,7 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include <iomanip>
 static void require(bool ok,const char* s) { if(!ok) throw std::runtime_error(s); }
 int main(int argc,char** argv) {
     try {
@@ -29,18 +30,34 @@ int main(int argc,char** argv) {
         auto stateFile=[](const juce::String& prefix){return juce::File(prefix+".state");};
         auto valuesFile=[](const juce::String& prefix){return juce::File(prefix+".values");};
         const auto operation=juce::String::fromUTF8(argv[1]);
+        // VST3 hosts queue automation until the next process call. Prepare
+        // before setting sentinels, then flush real event-free processing
+        // blocks before reading/serializing the processor's state.
+        plugin->prepareToPlay(48000.0,256);
+        juce::AudioBuffer<float> audio(juce::jmax(2,plugin->getTotalNumOutputChannels()),256);
+        juce::MidiBuffer midi;
+        const auto flush=[&]{for(int n=0;n<4;++n){audio.clear();midi.clear();plugin->processBlock(audio,midi);}};
         juce::StringArray rows;
         if(operation=="capture") {
+            std::vector<int> sentinels;
             for(int i=0;i<params.size();++i) {
                 auto* p=params[i];
                 auto name=p->getName(256).toLowerCase();
                 if(name.contains("detune")||name.contains("unison")||name.contains("width")||
                    name.contains("release")||name.contains("cutoff")) {
                     if(p->isAutomatable()&&!p->isMetaParameter()) {
-                        p->setValueNotifyingHost(0.73f);
-                        rows.add(juce::String(i)+"\t"+p->getName(256)+"\t"+juce::String(p->getValue(),9));
+                        float target=.73f;
+                        const int steps=p->getNumSteps();
+                        if(p->isDiscrete()&&steps>1&&steps<1000000)
+                            target=std::round(target*float(steps-1))/float(steps-1);
+                        p->setValueNotifyingHost(target);
+                        sentinels.push_back(i);
                     }
                 }
+            }
+            flush();
+            for(int i:sentinels){
+                auto* p=params[i];rows.add(juce::String(i)+"\t"+p->getName(256)+"\t"+juce::String(p->getValue(),9));
             }
             require(rows.size()>=5,"too few actual project-state sentinel parameters");
         } else {
@@ -49,9 +66,11 @@ int main(int argc,char** argv) {
             juce::MemoryBlock state;
             require(stateFile(input).loadFileAsData(state)&&state.getSize()>0,"missing old project-state blob");
             plugin->setStateInformation(state.getData(),int(state.getSize()));
+            flush();
             rows.addLines(valuesFile(input).loadFileAsString());
             rows.removeEmptyStrings();
             require(rows.size()>=5,"missing prior state parameter sentinels");
+            int mismatches=0;
             for(auto& line:rows) {
                 juce::StringArray fields;
                 fields.addTokens(line,"\t","");
@@ -60,17 +79,21 @@ int main(int argc,char** argv) {
                 require(index>=0&&index<params.size(),"parameter index changed");
                 auto* p=params[index];
                 require(p->getName(256)==fields[1],"parameter mapping changed");
-                require(std::abs(p->getValue()-fields[2].getFloatValue())<=1.e-5f,"project sentinel restore mismatch");
+                if(std::abs(p->getValue()-fields[2].getFloatValue())>1.e-5f){
+                    ++mismatches;
+                    std::cerr<<"STATE MISMATCH index="<<index<<" name="<<p->getName(256)
+                             <<std::setprecision(9)<<" expected="<<fields[2].getFloatValue()
+                             <<" actual="<<p->getValue()<<" steps="<<p->getNumSteps()
+                             <<" discrete="<<p->isDiscrete()<<std::endl;
+                }
             }
+            require(mismatches==0,"project sentinel restore mismatch");
         }
         juce::MemoryBlock saved;
         plugin->getStateInformation(saved);
         require(saved.getSize()>0,"empty project state");
         require(stateFile(output).replaceWithData(saved.getData(),saved.getSize()),"state output failed");
         require(valuesFile(output).replaceWithText(rows.joinIntoString("\n")+"\n"),"sentinel output failed");
-        plugin->prepareToPlay(48000.0,256);
-        juce::AudioBuffer<float> audio(juce::jmax(2,plugin->getTotalNumOutputChannels()),256);
-        juce::MidiBuffer midi;
         double power=0;
         for(int i=0;i<32;++i) {
             audio.clear();midi.clear();

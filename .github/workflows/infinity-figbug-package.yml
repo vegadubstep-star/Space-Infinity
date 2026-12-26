@@ -29,71 +29,31 @@ jobs:
           run-id: 51986255577
           github-token: ${{ github.token }}
           path: release/rollback0927
-      - name: Acquire hash-pinned historical pad qualification reports
+      - name: Acquire successful corrected DSP and factory audit reports
         uses: actions/download-artifact@v4
         with:
           name: infinity-figbug-0928-diagnostics
-          run-id: 51993653717
+          run-id: 51999271597
           github-token: ${{ github.token }}
-          path: release/prior-probe
-      - name: Prepare verified factory bank and independent state host
+          path: release/qualified
+      - name: Prepare and pin original factory bank
         run: |
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
           python scripts/pin_verified_rollback_bank_0928.py
-          python -m pip install numpy
           mkdir -p release/audit
-      - name: Pin historical evidence and choose fresh eight-MIDI-note overlapping pad qualification
-        run: python scripts/select_figbug_rate_0928.py
-      - name: Restore prior native build cache if present
-        id: buildcache
+      - name: Restore exact qualified corrected Windows VST3 and smoke cache
+        id: qualifiedcache
         uses: actions/cache/restore@v4
         with:
           path: native-vst3/build
-          key: figbug-0928-native-Windows-6c6e38305e3ddacf3234a26a31e29e1d0331352ae8da900badc576ad58f2cc65
-      - name: Incrementally rebuild Ensemble-corrected production and test binaries
-        id: recompile
-        if: steps.buildcache.outputs.cache-hit == 'true'
+          key: figbug-0928-ensemble-mono-fix-9361cbfcb6724017d7a9ffb4572fa943bdb6daf1
+          fail-on-cache-miss: true
+      - name: Verify exact previous qualification and rebuild only independent state host
         run: |
-          python scripts/verify_figbug_cached_build_0928.py prepare
-          cmake --build native-vst3/build --config Release --parallel 2
-          python scripts/verify_figbug_cached_build_0928.py verify
-      - name: Configure actual FigBug test Windows plugin if no cache
-        if: steps.buildcache.outputs.cache-hit != 'true'
-        run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
-      - name: Compile actual selected plugin and independent state host if no cache
-        id: compile
-        if: steps.buildcache.outputs.cache-hit != 'true'
-        run: |
-          cmake --build native-vst3/build --config Release --parallel 2
-          python scripts/verify_figbug_cached_build_0928.py fresh
-      - name: Verify Ensemble mono-body regression first
-        run: |
-          ctest --test-dir native-vst3/build -C Release --output-on-failure -R '^SpaceInfinityEnsembleUnison$'
-      - name: Actual installed-default eight-voice pad stress
-        shell: pwsh
-        run: |
-          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
-          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
-          Start-Sleep -Seconds 2
-          & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_INTEGRATED.txt
-          if ($LASTEXITCODE -ne 0) { throw 'Real processor integration test failed.' }
-      - name: Repeat complete selected-buffer stress independently
-        shell: pwsh
-        run: |
-          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
-          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
-          & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_INTEGRATED_REPEAT.txt
-          if ($LASTEXITCODE -ne 0) { throw 'Repeat real processor integration test failed.' }
-      - name: Full native regression tests
-        run: |
-          set -o pipefail
-          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
-      - name: All 119 factory states and native audio audit
-        run: |
-          set -o pipefail
-          cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
-          cp native-vst3/build/PremiumFactoryAudit/*.json release/audit/
+          python scripts/reuse_verified_figbug_0928.py prepare
+          cmake --build native-vst3/build --config Release --target SpaceInfinityExperimentalStateHost --parallel 2
+          python scripts/reuse_verified_figbug_0928.py verify
       - name: Build actual Windows x64 installer and portable VST3
         shell: pwsh
         run: |
@@ -124,12 +84,6 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
-      - name: Preserve corrected compiler cache only if a subsequent gate fails
-        if: failure() && (steps.compile.outcome == 'success' || steps.recompile.outcome == 'success')
-        uses: actions/cache/save@v4
-        with:
-          path: native-vst3/build
-          key: figbug-0928-ensemble-mono-fix-${{ github.sha }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -58,6 +58,8 @@ try {
     if (Test-Path -LiteralPath $binary) { throw 'Fresh rollback fixture not clean; run standard verification first.' }
     Install-Test $old.FullName '0.9.27' $oldHash 'rollback-old-install.log'
     State-Test capture 'unused' (Join-Path $time 'oldstate')
+    State-Test restore (Join-Path $time 'oldstate') (Join-Path $time 'oldcontrol')
+    Write-Host 'ACTUAL OLD -> OLD STATE CONTROL PASS'
     Check-Owner
     Install-Test $new.FullName '0.9.28' $newHash 'rollback-upgrade.log'
     foreach ($notice in @('FIGBUG-GIN-BSD-3-CLAUSE.txt','FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt','FIGBUG-SOURCE-NOTICE.md')) {
@@ -72,7 +74,7 @@ try {
     State-Test restore (Join-Path $time 'oldstate') (Join-Path $time 'restoredoriginal')
     Remove-Test; Check-Owner
     Write-Host 'ACTUAL OLD -> NEW -> OLD INSTALL, STATE AND OWNER DATA ROLLBACK PASS'
-    @{ old_commit=$p.commit;old_run=$p.workflow_run;old_setup_sha256=$p.setup_sha256;old_binary_sha256=$oldHash;new_binary_sha256=$newHash;owner_preserved=$true;state_roundtrip=$true;fresh_upgrade_remove=$true;host='JUCE VST3 independent host, not FL Studio' } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $audit 'EXPERIMENTAL_ROLLBACK.json') -Encoding utf8
+    @{ old_commit=$p.commit;old_run=$p.workflow_run;old_setup_sha256=$p.setup_sha256;old_binary_sha256=$oldHash;new_binary_sha256=$newHash;owner_preserved=$true;state_roundtrip=$true;old_state_control=$true;fresh_upgrade_remove=$true;host='JUCE VST3 independent host, not FL Studio' } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $audit 'EXPERIMENTAL_ROLLBACK.json') -Encoding utf8
 } finally {
     Remove-Item -LiteralPath $marker,$sample -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $time -Recurse -Force -ErrorAction SilentlyContinue

@@ -16,7 +16,7 @@ port=R/'SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip'
 old=singleton(R/'rollback0927','SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe')
 oldProof=singleton(R/'rollback0927','Provenance.json')
 proof=read(oldProof);rollback=read(A/'EXPERIMENTAL_ROLLBACK.json')
-assert rollback['state_roundtrip'] and rollback['owner_preserved'] and rollback['fresh_upgrade_remove']
+assert rollback['state_roundtrip'] and rollback['owner_preserved'] and rollback['fresh_upgrade_remove'] and rollback['old_state_control']
 assert proof['setup_sha256']==sha(old)==rollback['old_setup_sha256']
 assert proof['commit']=='ebf805e2f38e2148f35be90212158c2ee6ec4cd8'
 pin=read(A/'EXPERIMENTAL_FACTORY_PIN.json')
@@ -53,7 +53,17 @@ assert 'ACTUAL OLD -> NEW -> OLD INSTALL, STATE AND OWNER DATA ROLLBACK PASS' in
 # DSP architecture, and the test probes the default production route.
 rate=int(os.environ['FIGBUG_RATE']);block=int(os.environ['FIGBUG_BLOCK']);target=int(os.environ['FIGBUG_TARGET_NOTES'])
 selection=read(A/'FIGBUG_RATE_SELECTION.json')
-assert selection['selected_rate']==rate and selection['selected_block']==block and selection['selected_target']==target and selection['qualification_pending'] is True and selection['commit']==os.environ['GITHUB_SHA']
+delivery=read(A/'DELIVERY_CACHE_REUSE.json')
+assert delivery['qualified_source_commit']=='9361cbfcb6724017d7a9ffb4572fa943bdb6daf1' and delivery['qualified_workflow_run']=='51999271597'
+assert delivery['delivery_commit']==os.environ['GITHUB_SHA'] and delivery['delivery_run']==os.environ['GITHUB_RUN_ID']
+assert delivery['qualified_production_binary_unchanged'] and delivery['independent_host_rebuilt']
+assert delivery['after']['vst3_sha256']==rollback['new_binary_sha256'].lower()
+assert delivery['before']['vst3_sha256']==delivery['after']['vst3_sha256'] and delivery['before']['smoke_sha256']==delivery['after']['smoke_sha256']
+assert sha(A/'QUALIFIED_SOURCE_SELECTION.json')==delivery['pinned_report_sha256']['FIGBUG_RATE_SELECTION.json']
+for n,h in delivery['pinned_report_sha256'].items():
+    source='PRIOR_'+n if n in ('INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt') else n
+    assert sha(A/source)==h,n
+assert selection['selected_rate']==rate and selection['selected_block']==block and selection['selected_target']==target and selection['qualification_pending'] is True and selection['commit']==delivery['qualified_source_commit']
 assert sha(Path('native-vst3/Source/PluginProcessor.h'))==selection['source_header_after']
 assert (rate,block,target)==(1,512,8)
 assert selection['probe_source_run']=='51989473600' and selection['probe_source_commit']=='d9d39d79e6b0bdc90668f6aa3c7782181dfec112'
@@ -115,7 +125,7 @@ included verified 0.9.27 rollback setup, then open your backed-up project.
 Actual old -> new -> old installation/state/owner-file safety was tested in
 an independent VST3 host, not FL Studio. No macOS installer. The original
 0.9.27 manual covers unchanged controls. Third-party notices are included.
-Source {os.environ['GITHUB_SHA']}; Windows run {os.environ['GITHUB_RUN_ID']}.
+Qualified DSP source {delivery['qualified_source_commit']}; qualification run {delivery['qualified_workflow_run']}. Delivery-only host/installer verification source {os.environ['GITHUB_SHA']}; packaging run {os.environ['GITHUB_RUN_ID']}. Exact VST3 and smoke hashes were verified unchanged; the independent VST3 state harness was rebuilt to flush valid host automation and check old-to-old before old-to-new-to-old.
 """
 out=R/'Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test.zip'
 files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
@@ -126,9 +136,9 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
        'Licenses/FIGBUG-GIN-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Gin/LICENSE'),
        'Licenses/FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Wavetable/LICENSE'),
        'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
-for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_16NOTE_512_SELECTION.json','FIGBUG_16NOTE_512_REPEAT_FAIL.txt','CACHED_BUILD_REUSE.json','FIGBUG_INTEGRATED_REPEAT.txt']:
+for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json','FIGBUG_PREVIOUS_SELECTION.json','FIGBUG_128_REPEAT_MISS.txt','FIGBUG_16NOTE_512_SELECTION.json','FIGBUG_16NOTE_512_REPEAT_FAIL.txt','CACHED_BUILD_REUSE.json','FIGBUG_INTEGRATED_REPEAT.txt','QUALIFIED_SOURCE_SELECTION.json','DELIVERY_CACHE_REUSE.json','PRIOR_INSTALLER_TESTS.txt','PRIOR_ROLLBACK_TESTS.txt']:
     files['Reports/'+name]=A/name
-provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'probe_source_commit':selection['probe_source_commit'],'probe_source_run':selection['probe_source_run'],'prior_16_source_run':selection['prior_16_source_run'],'prior_16_source_commit':selection['prior_16_source_commit'],'cache_reused':cache['cache_reused'],'misses':sum(x['misses'] for x in cases+repeated),'callbacks':sum(x['callbacks'] for x in cases+repeated)}
+provenance={'commit':delivery['qualified_source_commit'],'workflow_run':os.environ['GITHUB_RUN_ID'],'delivery_commit':os.environ['GITHUB_SHA'],'qualification_workflow_run':delivery['qualified_workflow_run'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'probe_source_commit':selection['probe_source_commit'],'probe_source_run':selection['probe_source_run'],'prior_16_source_run':selection['prior_16_source_run'],'prior_16_source_commit':selection['prior_16_source_commit'],'cache_reused':cache['cache_reused'],'misses':sum(x['misses'] for x in cases+repeated),'callbacks':sum(x['callbacks'] for x in cases+repeated)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
     for n,p in files.items():z.write(p,n)
