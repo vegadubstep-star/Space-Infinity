@@ -1,0 +1,9 @@
+2026-12-26T20:31:54.9635547Z exact independent tap ages 24000000; continuous band threshold checks 270468; max float boundary delta 2.980232239e-08
+2026-12-26T20:32:03.8092389Z 2M exact bounded scalar/vector tanh including actual libm fallback
+2026-12-26T20:32:03.8093752Z actual scalar bounded math 2000001 each: sin absolute 6.0232929755e-12 exp2 relative 1.9665720119e-07 tanh absolute 1.19209289551e-07
+2026-12-26T20:32:03.8095316Z tap ages 23040000 positive groups 274218 exact rejected groups 85782 peak bounded 7.15255737305e-07 relative dB -142.101614092
+2026-12-26T20:42:31.5078937Z Traceback (most recent call last):
+2026-12-26T20:42:31.5091727Z   File "D:\a\Space-Infinity\Space-Infinity\scripts\run_gin_cohort_actual_0928.py", line 93, in <module>
+2026-12-26T20:42:31.5092672Z     assert all(x["input_exact"] and x["exact"] for x in parity),"new scalar/SIMD or repeat parity/input mismatch"
+2026-12-26T20:42:31.5093581Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-26T20:42:31.5094060Z AssertionError: new scalar/SIMD or repeat parity/input mismatch

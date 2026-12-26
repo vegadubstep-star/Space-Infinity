@@ -109,6 +109,12 @@ def test(s):
     s=replace(s,"mode!=23&&mode!=31&&mode!=39","mode!=31&&mode!=39&&mode!=47&&mode!=55")
     s=replace(s,"mode==23?2:mode==31?3:4","mode==31?3:mode==39?4:mode==47?5:6")
     s=replace(s,'        set("osc1Blend",.75f);set("osc2Blend",.75f);','        set("osc1Blend",.75f);set("osc2Blend",.75f);\n        // Two controlled dry/wet melt stress cases. Same literal setting\n        // and input SHA in all four arms; original factory files unchanged.\n        if(ci==3||ci==5)set("oscMelt",.35f);\n        std::cout<<"MELT TEST "<<ci<<" "<<get("oscMelt")<<std::endl;\n')
+    s=replace(s,'        const auto inputHash=juce::SHA256(inputFile).toHexString();',"""        const auto inputHash=juce::SHA256(inputFile).toHexString();
+        // Preserve both real byte streams for independent exact structural
+        // comparison of complete state; never alter the loaded DSP input.
+        if(!inputFile.copyFileTo(out.getChildFile(basename+"-factory-state.bin"))||
+           !out.getChildFile(basename+"-loaded-state.bin").replaceWithData(state.getData(),state.getSize()))
+            throw std::runtime_error("state identity evidence write failed");""")
     return replace(s,"gin_cohort_reject\\n","gin_cohort_reject,gin_melt_ages,gin_tail_groups\\n")
 patch("Tests/PadStackQuick0928.h",test)
 print("Applied full-rate independent-note Gin melt and post-filter cohort with canonical fallback")

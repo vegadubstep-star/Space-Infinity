@@ -1,6 +1,7 @@
 """Actual 4x full processor pad quick elimination, not an installer or beta gate."""
 import csv, hashlib, json, os, pathlib, platform, subprocess, wave, statistics
 import numpy as np
+from gin_semantic_input_0928 import checked_input
 root=pathlib.Path("native-vst3/build/SpaceInfinitySmoke_artefacts")
 exe=[p.resolve() for p in root.rglob("*") if p.is_file() and p.name in {"Space Infinity Smoke","SpaceInfinitySmoke","Space Infinity Smoke.exe","SpaceInfinitySmoke.exe"}]
 assert len(exe)==1,exe
@@ -37,7 +38,11 @@ def one(i,mode,count=False):
         f=(p/f"pad-{case}-host.f32").read_bytes()
         assert len(f)==fmt[3]*8 and hashlib.sha256(f).hexdigest()==(p/f"pad-{case}-float-sha.txt").read_text().strip()
         assert fmt[1:3]==[2,3] and np.isfinite(np.frombuffer(f,dtype="<f4")).all()
-        hashes.append({"case":case,"pass":i,"mode":mode,"count":count,"format":fmt,"pcm":sha,"float":(p/f"pad-{case}-float-sha.txt").read_text().strip(),"input":(p/f"pad-{case}-input.txt").read_text()})
+        identity=checked_input(p,case)
+        # The original raw hashes remain in the report; only the source-audited
+        # generated UI slot IDs are canonicalized, not audio or parameter values.
+        inp={k:identity[k] for k in ("key","name","factory_sha","scan_routes","semantic_sha")}
+        hashes.append({"case":case,"pass":i,"mode":mode,"count":count,"format":fmt,"pcm":sha,"float":(p/f"pad-{case}-float-sha.txt").read_text().strip(),"input":inp,"input_evidence":identity})
         raw.append((i,mode,case,count,trace))
 # Mirrored four-way comparison, then independent count passes.
 for i,mode in enumerate((31,47,39,55,55,39,47,31)):one(i,mode)
@@ -50,7 +55,7 @@ for case in range(6):
     bounded={m:next(x for x in h if x["mode"]==m) for m in (39,55)}
     for x in h:
         ref=bounded.get(x["mode"],reference)
-        parity.append({**x,"exact":all(ref[k]==x[k] for k in ("format","pcm","float","input")),"input_exact":reference["input"]==x["input"]})
+        parity.append({**x,"exact":all(ref[k]==x[k] for k in ("format","pcm","float","input")),"input_exact":reference["input"]==x["input"],"raw_state_exact":reference["input_evidence"]["loaded_raw_sha"]==x["input_evidence"]["loaded_raw_sha"]})
     for r in [r for r in data if int(r["case"])==case]:
         calls,taps,simd,fallback,groups,partial=[int(r[k]) for k in ("gin_calls","gin_tap_samples","gin_simd","gin_fallback","gin_cohort_groups","gin_cohort_reject")]
         mode=int(r["mode"])
