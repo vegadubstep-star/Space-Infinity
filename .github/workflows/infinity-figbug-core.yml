@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 jobs:
   standalone-windows:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[figbug-package]') }}
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
@@ -42,6 +43,7 @@ jobs:
           name: figbug-core-windows
           path: core-audit/*.txt
   standalone-mac:
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[figbug-package]') }}
     runs-on: macos-14
     timeout-minutes: 15
     steps:

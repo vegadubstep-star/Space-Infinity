@@ -840,6 +840,8 @@ void SpaceInfinityProcessor::prepareToPlay(double sampleRate,int maxSamples){
     tableScanPrimed=false;for(auto& smoother:tableScanSmoothing)smoother.reset(sampleRate*renderOversampling,.01);
     detunePrimed=false;
     unisonRateRamps={};
+    figBugRateRamps={};
+    figBugTapSamples=0;figBugTapSamplesByOscillator={};
     globalDetuneSmoothing.reset(sampleRate*renderOversampling,.012);
     filterLevelMatch.prepare(sampleRate*renderOversampling);coreDrive.reset(sampleRate*renderOversampling,.01);coreDrive.setCurrentAndTargetValue(param("drive"));inputDriveSmoothing.reset(sampleRate*renderOversampling,.01);inputDriveSmoothing.setCurrentAndTargetValue(state.getRawParameterValue("filterInputDrive")->load());
     maximumHostBlock=std::max(1,maxSamples);
@@ -1299,6 +1301,16 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(counts[i]>=2&&counts[i]<=8&&u.mode==0&&u.stack==0&&wtSpread[i]==0.f){
                 infinity::rebuild::FigBugParams p;p.voices=counts[i];p.detune=2*u.range*u.amount/100.f;p.spread=1.f;p.gain=.5f;
                 figBugPlans[size_t(i)]=infinity::rebuild::figBugPlan(p);figBugEligible[size_t(i)]=true;
+                // Infinity-only blend extension: neutral .75 is the
+                // original equal-power Gin stack. Other settings retain the
+                // meaning of the existing centre/outer balance control.
+                if(u.blend!=.75f&&counts[i]>2){
+                    auto& plan=figBugPlans[size_t(i)];float power=0;
+                    std::array<float,8> weights{};
+                    for(int tap=0;tap<counts[i];++tap){const float w=u.weight(tap,counts[i]);weights[size_t(tap)]=w;power+=w*w;}
+                    if(power>0.f){const float norm=std::sqrt(float(counts[i])/power);
+                        for(int tap=0;tap<counts[i];++tap){const float w=weights[size_t(tap)]*norm;plan.left[size_t(tap)]*=w;plan.right[size_t(tap)]*=w;}}
+                }
                 infinity::UnisonRateRamp::Rates next{};std::copy_n(figBugPlans[size_t(i)].ratio.begin(),counts[i],next.begin());
                 figBugRateRamps[size_t(i)].prepare(next,counts[i],counts[i],juce::jmax(1,int(sr*.012)));
             }
@@ -2198,6 +2210,21 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 auto& phase=phaseBank.main();auto extras=phaseBank.extras();
                 const auto rememberWarp=[&]{v.priorWarpMod[size_t(oscillator)]=modulator;v.priorWarpAmount[size_t(oscillator)]=amount;v.priorWarpSpread[size_t(oscillator)]=manualUnison?warpSpread[size_t(oscillator)]:0;v.priorWarpMode[size_t(oscillator)]=warp;};
                 const auto oscIndex=size_t(oscillator);
+                // Native wavetable source only. Preserve the entire existing downstream
+                // signature, pan, A/B Melt, analogue/ZDF filters, VCA and effects graph.
+                if(figBugEligible[oscIndex]&&gain!=0.f&&v.source==0&&warp==0&&stackGeometry[oscIndex].total==count&&rate>0&&std::isfinite(rate)&&std::isfinite(scan)&&(shape!=1||detail[5]==0.f)){
+                    infinity::rebuild::InfinityTableView frame;
+                    if(shape==30){auto q=renderTable.quality->frameRead(scan);frame={q.first,q.second,q.blend};}
+                    else if(shape>=4&&shape<=9){auto q=infinityPhysicalFrames().frameRead(shape,scan);frame={q.first,q.second,q.blend};}
+                    else if(shape>=0&&shape<=51){const auto q=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));frame={q.first,q.second,q.frameMix};}
+                    if(frame.first){
+                        const auto& ramp=figBugRateRamps[oscIndex];
+                        const double localDetune=0.5198603854*(voiceDetune-smoothedDetune)*detuneScale;
+                        const double bound=rate*(1.+std::abs(localDetune))/(1024.*ramp.topMipRateLimit());
+                        infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain,frame,bound,raw,rawSide,localDetune);
+                        figBugTapSamples+=uint64_t(count);figBugTapSamplesByOscillator[oscIndex]+=uint64_t(count);rememberWarp();return;
+                    }
+                }
                 // Native-rate quality probe only for plain, unscanned waves.
                 // FM/mirror/PWM paths retain their established renderer until
                 // separate antialiasing and modulation tests have passed.
@@ -2247,20 +2274,6 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 }
                 const float widthBalance=voiced&&count>1?(width==baseStackWidth[size_t(oscillator)]?baseStackWidthGain[size_t(oscillator)]:1/std::sqrt(1+width*width*geometry.spreadPower)):1.f;
                 const float stackLevel=gain*widthBalance*stackInverseNorm[size_t(oscillator)];
-                // Native wavetable source only. Preserve the entire existing downstream
-                // signature, pan, A/B Melt, analogue/ZDF filters, VCA and effects graph.
-                if(figBugEligible[oscIndex]&&v.source==0&&warp==0&&geometry.total==count&&voiceDetune==smoothedDetune&&rate>0&&std::isfinite(rate)&&std::isfinite(scan)&&(shape!=1||detail[5]==0.f)){
-                    infinity::rebuild::InfinityTableView frame;
-                    if(shape==30){auto q=renderTable.quality->frameRead(scan);frame={q.first,q.second,q.blend};}
-                    else if(shape>=4&&shape<=9){auto q=infinityPhysicalFrames().frameRead(shape,scan);frame={q.first,q.second,q.blend};}
-                    else if(shape>=0&&shape<=51){const auto q=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));frame={q.first,q.second,q.frameMix};}
-                    if(frame.first){
-                        const auto& ramp=figBugRateRamps[oscIndex];
-                        const double bound=rate/(1024.*ramp.topMipRateLimit());
-                        infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain,frame,bound,raw,rawSide);
-                        figBugTapSamples+=uint64_t(count);rememberWarp();return;
-                    }
-                }
                 if(sparseEligible&&stackLevel*stackMinWeight[oscIndex]>0.f){
                     sparseOscWork.render(oscIndex,voiceSlot,phaseBank.data(),rates.data(),
                         geometry.weights.data(),geometry.stereoSpread.data(),rate,1.f,stackLevel,width,raw,rawSide);

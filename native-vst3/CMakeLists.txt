@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SpaceInfinity VERSION 0.9.27 LANGUAGES C CXX)
+project(SpaceInfinity VERSION 0.9.28 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.7)
@@ -381,3 +381,18 @@ endif()
 
 
 
+
+# Direct reference verification of the FigBug-derived native wavetable bridge.
+if(SPACE_INFINITY_BUILD_TESTS)
+    add_executable(SpaceInfinityFigBugBridgeCore Tests/FigBugBridgeCore.cpp)
+    target_compile_features(SpaceInfinityFigBugBridgeCore PRIVATE cxx_std_20)
+    add_test(NAME SpaceInfinityFigBugBridgeCore COMMAND SpaceInfinityFigBugBridgeCore)
+endif()
+# Independent installed VST3 state host, not linked to the synthesizer.
+if(WIN32 AND SPACE_INFINITY_BUILD_TESTS)
+    juce_add_console_app(SpaceInfinityExperimentalStateHost PRODUCT_NAME "Infinity Experimental State Host")
+    juce_generate_juce_header(SpaceInfinityExperimentalStateHost)
+    target_sources(SpaceInfinityExperimentalStateHost PRIVATE Tests/ExperimentalStateHost0928.cpp)
+    target_compile_definitions(SpaceInfinityExperimentalStateHost PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_link_libraries(SpaceInfinityExperimentalStateHost PRIVATE juce::juce_audio_utils juce::juce_audio_processors)
+endif()

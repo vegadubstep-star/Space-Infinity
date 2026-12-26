@@ -1,0 +1,112 @@
+"""Only invoked after actual native, installer and old/new state rollback checks."""
+from pathlib import Path
+import hashlib,json,os,re,struct,zipfile
+R=Path('release');A=R/'audit';P=R/'audit'
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def singleton(root,pattern):
+    a=list(root.rglob(pattern));assert len(a)==1,a;return a[0]
+def pe(b, x64=False):
+    assert b[:2]==b'MZ'; pos=struct.unpack_from('<I',b,0x3c)[0]
+    assert b[pos:pos+4]==b'PE\0\0'
+    if x64:assert struct.unpack_from('<H',b,pos+4)[0]==0x8664
+setup=R/'SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe'
+port=R/'SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip'
+old=singleton(R/'rollback0927','SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe')
+oldProof=singleton(R/'rollback0927','Provenance.json')
+proof=read(oldProof);rollback=read(A/'EXPERIMENTAL_ROLLBACK.json')
+assert rollback['state_roundtrip'] and rollback['owner_preserved'] and rollback['fresh_upgrade_remove']
+assert proof['setup_sha256']==sha(old)==rollback['old_setup_sha256']
+assert proof['commit']=='ebf805e2f38e2148f35be90212158c2ee6ec4cd8'
+pin=read(A/'EXPERIMENTAL_FACTORY_PIN.json')
+assert pin['same_state_bytes']==119 and pin['pinned_archive_sha256']==proof['factory_sha256']
+for p in (setup,old):
+    with p.open('rb') as f:pe(f.read(4096))
+bank=Path('native-vst3/Presets/Space-Infinity-Factory-Batch.zip')
+with zipfile.ZipFile(bank) as z:
+    assert z.testzip() is None
+    manifest=json.loads(z.read('Bank.json'))
+    assert manifest['minimum_version']=='0.9.27' and len(manifest['presets'])==119
+    assert len({x['name'] for x in manifest['presets']})==119
+    for x in manifest['presets']:assert hashlib.sha256(z.read(x['file'])).hexdigest()==x['sha256']
+with zipfile.ZipFile(port) as z:
+    assert z.testzip() is None
+    base='SPACE INFINITY.vst3/Contents/'
+    b=z.read(base+'x86_64-win/SPACE INFINITY.vst3')
+    pe(b,True);assert hashlib.sha256(b).hexdigest()==rollback['new_binary_sha256'].lower()
+    assert hashlib.sha256(z.read(base+'Resources/Space-Infinity-Factory-Batch.zip')).hexdigest()==sha(bank)==proof['factory_sha256']
+    for name in ('ATTRIBUTION.md','SALAMANDER-CC-BY-3.0.txt','VSCO-CC0-1.0.txt','DIGITAL_PIANO_PROVENANCE.json','FLUTE_PROVENANCE.json','FIGBUG-GIN-BSD-3-CLAUSE.txt','FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt','FIGBUG-SOURCE-NOTICE.md'):
+        assert base+'Resources/Licenses/'+name in z.namelist()
+    module=z.read(base+'Resources/moduleinfo.json').decode('utf-8-sig')
+    assert re.search(r'"Version"\s*:\s*"0\.9\.28"',module)
+native=(A/'NATIVE_TESTS.txt').read_text(encoding='utf-8-sig',errors='replace')
+ctest=re.search(r'100% tests passed(?:, 0 tests failed)? out of (\d+)',native)
+assert ctest and int(ctest.group(1))>=108,native[-1000:]
+factory=read(A/'collection-premium-dry_1.json')
+assert len(factory)==119 and all(x['passed'] for x in factory)
+hashes={x['name']:x['sha256'] for x in manifest['presets']}
+assert all(x['metrics']['native_input_sha256']==hashes[x['name']] for x in factory)
+assert 'ACTUAL OLD -> NEW -> OLD INSTALL, STATE AND OWNER DATA ROLLBACK PASS' in (A/'ROLLBACK_TESTS.txt').read_text(encoding='utf-8-sig',errors='replace')
+
+# Actual candidate processor stress results; the workflow passes the selected
+# DSP architecture, and the test probes the default production route.
+rate=int(os.environ['FIGBUG_RATE'])
+selection=read(A/'FIGBUG_RATE_SELECTION.json')
+assert selection['selected_rate']==rate and rate in selection['qualified_rates'] and selection['commit']==os.environ['GITHUB_SHA']
+assert sha(Path('native-vst3/Source/PluginProcessor.h'))==selection['source_header_after']
+pattern=(r'^FIGBUG_INTEGRATED (.*?) rate=(\d+)x active=(\d+) full=(\d+) '
+         r'full_misses=(\d+) source_taps=(\d+) p50=([\d.e+-]+) p99=([\d.e+-]+) '
+         r'max=([\d.e+-]+) budget=([\d.e+-]+) misses=(\d+)/(\d+) alloc=(\d+) frees=(\d+) '
+         r'peak=([\d.e+-]+) rms=([\d.e+-]+) max_step=([\d.e+-]+)$')
+raw=(P/'FIGBUG_INTEGRATED.txt').read_text(encoding='utf-8-sig')
+cases=[m.groups() for m in re.finditer(pattern,raw,re.M) if int(m[2])==rate]
+assert len(cases)==4,cases
+assert all(int(x[2])==24 and int(x[3])>0 and int(x[5])>0 and int(x[4])==0 and int(x[10])==0 and int(x[12])==0 and int(x[13])==0 and float(x[14])>1e-6 for x in cases),cases
+rows='\n'.join(f"{x[0]}: p99 {float(x[7]):.3f} ms, deadline {float(x[9]):.3f} ms, {x[10]}/{x[11]} callbacks missed, {x[3]} callbacks with 24 active notes." for x in cases)
+notice=f"""SPACE INFINITY 0.9.28 — WINDOWS x64 EIGHT-VOICE CORE TEST
+Private FL Studio evaluation build — not a final commercial release.
+BSD-3-Clause FigBug/Gin-derived native interpolation and detuned stereo stack.
+Existing Infinity wavetable data and downstream A/B Melt, analogue/ZDF filters,
+effects, GUI, stable parameter IDs and 119 original factory state files retained.
+Scope: basic eligible 2–8 tap manual/modern/clean wavetable routing, no warp,
+WT spread or alternative stack geometry. The neutral blend uses Gin's equal-power
+mix; Infinity's existing blend and voice-local detune modulation are retained
+as adaptations. This is not a bit-identical copy of upstream timbre. Other advanced paths remain legacy;
+9–16 taps remain available for existing sessions but are not CPU-qualified.
+Selected {rate}x voice-rate architecture (4x preferred; a lower factor is used only if it passed the actual deadline gate, with native factory audio also checked). Measured native processor basic pad
+stress (three dry, one factory-FX-enabled), real factory-derived envelopes/filters,
+both oscillators at 8 taps:
+{rows}
+The standalone source engine previously passed 2,880 Windows callbacks with no
+deadline misses. This does not guarantee results on your FL Studio computer,
+with different effect combinations, other presets, or different buffers.
+Before installation close DAWs and back up user presets, samples and FL Studio
+projects. Install the Windows setup and rescan VST3; begin testing on a copy of
+a saved project. To revert, close DAWs, uninstall the new version and run the
+included verified 0.9.27 rollback setup, then open your backed-up project.
+Actual old -> new -> old installation/state/owner-file safety was tested in
+an independent VST3 host, not FL Studio. No macOS installer. The original
+0.9.27 manual covers unchanged controls. Third-party notices are included.
+Source {os.environ['GITHUB_SHA']}; Windows run {os.environ['GITHUB_RUN_ID']}.
+"""
+out=R/'Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test.zip'
+files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
+       'Windows/SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip':port,
+       'Rollback/SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe':old,
+       'Rollback/0.9.27-Provenance.json':oldProof,
+       'Documentation/Space-Infinity-0.9.27-User-Manual.pdf':Path('docs/Space-Infinity-0.9.27-User-Manual.pdf'),
+       'Licenses/FIGBUG-GIN-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Gin/LICENSE'),
+       'Licenses/FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt':Path('native-vst3/ThirdParty/FigBug/Wavetable/LICENSE'),
+       'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
+for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json']:
+    files['Reports/'+name]=A/name
+provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'misses':sum(int(x[10]) for x in cases),'callbacks':sum(int(x[11]) for x in cases)}
+sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())
+with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
+    for n,p in files.items():z.write(p,n)
+    z.writestr('READ ME FIRST.txt',notice)
+    z.writestr('SHA256SUMS.txt',sums)
+    z.writestr('Provenance.json',json.dumps(provenance,indent=2))
+with zipfile.ZipFile(out) as z:assert z.testzip() is None
+print(notice);print('VERIFIED FIGBUG TEST ZIP',out, out.stat().st_size,sha(out),flush=True)

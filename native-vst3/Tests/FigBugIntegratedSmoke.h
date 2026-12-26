@@ -6,6 +6,7 @@
 #include <iostream>
 #include <vector>
 #include <stdexcept>
+#include <cstdlib>
 namespace figbugintegrated {
 inline int run(){
     try {
@@ -15,8 +16,11 @@ inline int run(){
         {auto installer=std::make_unique<SpaceInfinityProcessor>(runtime,false);currentfactoryfixture::install(*installer);}
         // Same existing two-oscillator processor, loaded factory pad envelopes,
         // analogue filters and Melt. Explicit basic-core overrides only.
-        for(int rateMultiplier:{1,2,4}){
-            for(const char* name:{"First Light","Open Water","Analog Stratus"}){
+        const char* requested=std::getenv("FIGBUG_RATE");
+        std::vector<int> rates{1,2,4};if(requested){const int rate=std::atoi(requested);if(rate!=1&&rate!=2&&rate!=4)throw std::runtime_error("invalid default rate");rates={rate};}
+        for(int rateMultiplier:rates){
+            for(const char* name:{"First Light","Open Water","Analog Stratus","Silk Foundry"}){
+                const bool wet=juce::String(name)=="Silk Foundry";
                 auto p=std::make_unique<SpaceInfinityProcessor>(runtime,false);
                 int index=-1;const auto& entries=p->presetBank().entries();
                 for(size_t i=0;i<entries.size();++i)if(entries[i].name==name){index=int(i);break;}
@@ -24,21 +28,24 @@ inline int run(){
                 auto set=[&](const char* id,float value){auto* par=p->state.getParameter(id);if(!par)throw std::runtime_error(id);par->setValueNotifyingHost(par->convertTo0to1(value));};
                 for(auto id:{"osc1Enabled","osc2Enabled","manualUnison","modernUnison","cleanVCO"})set(id,1);
                 for(auto id:{"osc1Warp","osc2Warp","osc1WTSpread","osc2WTSpread","osc1Stack","osc2Stack","osc1UnisonMode","osc2UnisonMode","source","voiceMode","tranceArpEnabled"})set(id,0);
-                set("wave",0);set("osc2Wave",4);
+                set("wave",0);set("osc2Wave",juce::String(name)=="Open Water"?3:juce::String(name)=="Analog Stratus"?4:0);
                 for(auto id:{"osc1Unison","osc2Unison"})set(id,8);
                 for(auto id:{"osc1Width","osc2Width","osc1Detune","osc2Detune"})set(id,1);
                 set("osc1Range",48);set("osc2Range",48);
                 // No external FX while isolating oscillator + existing analogue
                 // voice processing. Do not change filter or Melt settings.
-                p->suiteFx().reset();
-                for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","convolverEnabled","distEnabled","eqEnabled","gateEnabled","pumpEnabled","patternMode"})set(id,0);
+                if(!wet){p->suiteFx().reset();
+                for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","convolverEnabled","distEnabled","eqEnabled","gateEnabled","pumpEnabled","patternMode"})set(id,0);}
                 constexpr int rate=48000,block=128,blocks=1200;
-                p->useRateArchitectureForTesting(rateMultiplier);
-                p->useNativeEdgeQualityForTesting(false);
-                p->useCompactNativeMipForTesting(false);
-                p->useAdaptiveReleaseBudgetForTesting(false);
-                p->useFigBugBasicForTesting(true);
+                if(!requested){
+                    p->useRateArchitectureForTesting(rateMultiplier);
+                    p->useNativeEdgeQualityForTesting(false);
+                    p->useCompactNativeMipForTesting(false);
+                    p->useAdaptiveReleaseBudgetForTesting(false);
+                    p->useFigBugBasicForTesting(true);
+                }
                 p->prepareToPlay(rate,block);
+                if(p->rateArchitectureForTesting()!=rateMultiplier)throw std::runtime_error("candidate must run selected default rate");
                 juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(4096);
                 std::vector<double> times;times.reserve(blocks);
                 rtalloc::Counts alloc;
@@ -66,9 +73,12 @@ inline int run(){
                     }
                 }
                 auto coverage=p->figBugTapSamplesForTesting();
+                const auto both=p->figBugTapSamplesByOscillatorForTesting();
                 std::sort(times.begin(),times.end());
                 std::cout<<"FIGBUG_INTEGRATED "<<name<<" rate="<<rateMultiplier<<"x active="<<active<<" full="<<full<<" full_misses="<<fullMiss<<" source_taps="<<coverage<<" p50="<<times[599]<<" p99="<<times[1187]<<" max="<<times.back()<<" budget="<<deadline<<" misses="<<miss<<"/"<<blocks<<" alloc="<<alloc.allocations<<" frees="<<alloc.deallocations<<" peak="<<peak<<" rms="<<std::sqrt(energy/(2.*blocks*block))<<" max_step="<<step<<std::endl;
-                if(!coverage||!full||active!=24||peak<1.e-6||alloc.allocations||alloc.deallocations)throw std::runtime_error("coverage, overlap, realtime allocation or audible output");
+                std::cout<<"FIGBUG_OSC_COVERAGE "<<name<<" rate="<<rateMultiplier<<"x oscA="<<both[0]<<" oscB="<<both[1]<<std::endl;
+                if(!coverage||!both[0]||!both[1]||!full||active!=24||peak<1.e-6||alloc.allocations||alloc.deallocations)throw std::runtime_error("coverage, overlap, realtime allocation or audible output");
+                if(requested&&(miss||fullMiss||step>0.8f))throw std::runtime_error("candidate deadline or excessive sample discontinuity");
             }
         }
         return 0;

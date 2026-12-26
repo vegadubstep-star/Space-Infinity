@@ -69,7 +69,8 @@ public:
         diagnosticRenderRate=multiplier==1?1:multiplier==2?2:processingOversampling;
     }
     int rateArchitectureForTesting() const noexcept {return renderOversampling;}
-    void useFigBugBasicForTesting(bool enabled) noexcept {diagnosticFigBugBasic=enabled;figBugTapSamples=0;}
+    void useFigBugBasicForTesting(bool enabled) noexcept {diagnosticFigBugBasic=enabled;figBugTapSamples=0;figBugTapSamplesByOscillator={};}
+    std::array<uint64_t,2> figBugTapSamplesByOscillatorForTesting() const noexcept{return figBugTapSamplesByOscillator;}
     uint64_t figBugTapSamplesForTesting() const noexcept{return figBugTapSamples;}
     int figBugActiveNotesForTesting()const noexcept {int n=0;for(const auto& v:voices)n+=v.active;return n;}
     // Test-only, set before prepare; not a host or preset parameter.
@@ -331,8 +332,9 @@ private:
     const float* preparedCompactMip=nullptr;
     bool diagnosticCircuitOnset=true;
     int diagnosticRenderRate=processingOversampling;
-    bool diagnosticFigBugBasic=false;
+    bool diagnosticFigBugBasic=true;
     uint64_t figBugTapSamples=0;
+    std::array<uint64_t,2> figBugTapSamplesByOscillator{};
     std::array<infinity::UnisonRateRamp,2> figBugRateRamps;
     int renderOversampling=processingOversampling;
     juce::dsp::Oversampling<float>& activeOversampler() noexcept {return economyOversampling?*economyOversampling:oversampling;}
@@ -466,7 +468,7 @@ private:
     std::atomic<bool> useSparseUnison{true}; // diagnostic candidate only; native parity and timing gates required
     std::array<Voice,24> voices{};
     std::array<infinity::InfinitySampleVoice,24> sampleVoiceState{};
-    std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{true};
+    std::atomic<bool> sharedUnisonReads{true},adaptiveReleaseBudget{false};
 #if defined(__x86_64__) || defined(_M_X64)
     infinity::postsoa::Bank postVoiceBank;
 #endif

@@ -1,0 +1,106 @@
+name: Infinity FigBug eight-voice Windows private test
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-figbug-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figbug-windows:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified 0.9.27 Windows rollback artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified
+          run-id: 50499417813
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Prepare verified factory bank and independent state host
+        run: |
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+          python -m pip install numpy
+          mkdir -p release/audit
+      - name: Configure actual FigBug test Windows plugin
+        run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+      - name: Compile integrated processor for quality and deadline selection first
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+      - name: Measure all voice-rate candidates in actual dry and wet pad graph
+        shell: pwsh
+        run: |
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
+          & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_RATE_PROBE.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Integration probe failed.' }
+      - name: Select highest fully qualified rate and pin candidate source
+        run: python scripts/select_figbug_rate_0928.py
+      - name: Compile actual selected plugin and independent state host
+        run: cmake --build native-vst3/build --config Release --parallel 2
+      - name: Actual installed-default eight-voice pad stress
+        shell: pwsh
+        run: |
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
+          & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_INTEGRATED.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Real processor integration test failed.' }
+      - name: Full native regression tests
+        run: |
+          set -o pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+      - name: All 119 factory states and native audio audit
+        run: |
+          set -o pipefail
+          cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
+          cp native-vst3/build/PremiumFactoryAudit/*.json release/audit/
+      - name: Build actual Windows x64 installer and portable VST3
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Free Inno Setup installation failed.' }
+          }
+          & scripts/package-windows.ps1 -InnoCompiler $iscc
+      - name: Actual fresh, in-use protection, upgrade and removal tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & scripts/verify-windows-release.ps1 | Tee-Object -FilePath release/audit/INSTALLER_TESTS.txt
+      - name: Actual old to experimental to old installation and VST3 state rollback
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & scripts/verify_experimental_rollback_0928.ps1 | Tee-Object -FilePath release/audit/ROLLBACK_TESTS.txt
+      - name: Assemble qualified eight-voice private test ZIP and CRC verify
+        run: python scripts/package_figbug_windows_0928.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test
+          path: release/Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-figbug-0928-diagnostics
+          path: |
+            release/audit/
+            native-vst3/build/Testing/Temporary/LastTest.log
+          if-no-files-found: warn
+          retention-days: 7

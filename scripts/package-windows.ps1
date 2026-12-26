@@ -37,6 +37,14 @@ if ([version]$version -ge [version]'0.9.14') {
         Copy-Item -LiteralPath (Join-Path $ProjectRoot "docs/factory60/$notice") -Destination $licences -Force
     }
 }
+$figBug = Join-Path $ProjectRoot 'native-vst3/ThirdParty/FigBug'
+if (Test-Path -LiteralPath $figBug) {
+    $licences = Join-Path $bundle 'Contents/Resources/Licenses'
+    New-Item -ItemType Directory -Path $licences -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $figBug 'Gin/LICENSE') -Destination (Join-Path $licences 'FIGBUG-GIN-BSD-3-CLAUSE.txt') -Force
+    Copy-Item -LiteralPath (Join-Path $figBug 'Wavetable/LICENSE') -Destination (Join-Path $licences 'FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt') -Force
+    Copy-Item -LiteralPath (Join-Path $figBug 'README.md') -Destination (Join-Path $licences 'FIGBUG-SOURCE-NOTICE.md') -Force
+}
 $release = Join-Path $ProjectRoot "release"
 New-Item -ItemType Directory -Path $release -Force | Out-Null
 $oldBank = Join-Path $bundle 'Contents/Resources/Space-Infinity-Factory-Library.zip'

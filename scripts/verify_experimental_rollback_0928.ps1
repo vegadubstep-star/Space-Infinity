@@ -40,8 +40,9 @@ function Remove-Test {
     $r = Start-Process -FilePath $exe[0].FullName -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
     if ($r.ExitCode -ne 0 -or (Test-Path -LiteralPath $binary)) { throw 'Actual uninstall failed.' }
 }
-function State-Test($op,$input,$output) {
-    & $hostExe $op $installed $input $output
+function State-Test([string]$op,[string]$statePrefix,[string]$outputPrefix) {
+    if ([string]::IsNullOrEmpty($statePrefix) -or [string]::IsNullOrEmpty($outputPrefix)) { throw 'Missing explicit state host argument.' }
+    & $hostExe $op $installed $statePrefix $outputPrefix
     if ($LASTEXITCODE -ne 0) { throw 'Actual installed VST3 state test failed.' }
 }
 $ownerRoot = Join-Path $env:APPDATA 'Orbital Audio\Space Infinity'
@@ -59,6 +60,9 @@ try {
     State-Test capture 'unused' (Join-Path $time 'oldstate')
     Check-Owner
     Install-Test $new.FullName '0.9.28' $newHash 'rollback-upgrade.log'
+    foreach ($notice in @('FIGBUG-GIN-BSD-3-CLAUSE.txt','FIGBUG-WAVETABLE-BSD-3-CLAUSE.txt','FIGBUG-SOURCE-NOTICE.md')) {
+        if (!(Test-Path -LiteralPath (Join-Path $installed "Contents/Resources/Licenses/$notice"))) { throw "Missing installed FigBug attribution: $notice" }
+    }
     State-Test restore (Join-Path $time 'oldstate') (Join-Path $time 'newstate')
     Check-Owner
     Remove-Test; Check-Owner

@@ -6,6 +6,8 @@
 // owned by Infinity. This is intentionally not the standalone upstream GUI.
 #include "FigBugWavetableEngine.h"
 #include <algorithm>
+#include <bit>
+#include <cstdint>
 #include <cmath>
 namespace infinity::rebuild {
 struct InfinityTableView {
@@ -15,9 +17,11 @@ struct InfinityTableView {
 };
 inline int conservativeMip(double increment) noexcept {
     if(increment<=1./1024.)return 0;
-    int exponent=0;
-    const double fraction=std::frexp(increment*1024.,&exponent);
-    return std::clamp(exponent-int(fraction==.5),0,8);
+    // Equivalent to ceil(log2(increment*1024)), using the IEEE double
+    // exponent instead of a libm frexp call per note per sample.
+    const uint64_t bits=std::bit_cast<uint64_t>(increment);
+    const int exponent=int((bits>>52)&0x7ff)-1023+10;
+    return std::clamp(exponent+int((bits&0x000fffffffffffffull)!=0),0,8);
 }
 inline float ginTableSample(const float* table,double phase) noexcept {
     const double x=phase*512.;
@@ -30,14 +34,16 @@ inline float ginTableSample(const float* table,double phase) noexcept {
 inline void renderInfinityStack(double* phase,const double* rates,int count,
                    const Plan& plan,double rate,float width,float gain,
                    InfinityTableView frames,double maxIncrement,
-                   float& mid,float& side) noexcept {
+                   float& mid,float& side,double localDetune=0.) noexcept {
     if(count<1||count>8||!frames.first||!std::isfinite(rate))return;
     const int mip=conservativeMip(maxIncrement);
     const auto* a=frames.first+mip*512;
     const auto* b=frames.second?frames.second+mip*512:a;
     const bool morph=frames.mix!=0&&a!=b;
+    const double localFirst=count>1?1.-localDetune:1.;
+    const double localStep=count>1?2.*localDetune/(count-1):0.;
     for(int i=0;i<count;++i){
-        const double inc=rate*rates[i];
+        const double inc=rate*rates[i]*(localDetune==0.?1.:localFirst+localStep*i);
         double p=phase[i]+inc;
         p-=p>=1.?1.:0.;
         if(p<0.||p>=1.)p-=std::floor(p);
