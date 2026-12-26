@@ -9,12 +9,29 @@ on:
       - 'native-vst3/Tests/FigBugIntegratedSmoke.h'
       - '.github/workflows/infinity-figbug-integration.yml'
   workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
 jobs:
   windows:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified
+          run-id: 50499417813
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Verify original factory states and pin verified rollback bank
+        shell: bash
+        run: |
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
       - name: Configure real Infinity processor with standalone test route
         run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
       - name: Build actual processor, existing UI and dependencies

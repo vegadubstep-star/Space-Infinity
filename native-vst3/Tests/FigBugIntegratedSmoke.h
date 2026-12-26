@@ -9,7 +9,7 @@
 namespace figbugintegrated {
 inline int run(){
     try {
-        auto runtime=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-FigBug-core-test");
+        auto runtime=juce::File::getSpecialLocation(juce::File::tempDirectory).getNonexistentChildFile("Infinity-FigBug-core-test", {});
         struct Cleanup{juce::File f;~Cleanup(){f.deleteRecursively();}} cleanup{runtime};
         runtime.createDirectory();
         {auto installer=std::make_unique<SpaceInfinityProcessor>(runtime,false);currentfactoryfixture::install(*installer);}
