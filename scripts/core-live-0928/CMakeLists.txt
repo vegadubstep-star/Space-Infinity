@@ -15,3 +15,17 @@ foreach(target core-live core-math core-tanh core-kinetics)
     target_compile_options(${target} PRIVATE -O3 -mavx2 -ffp-contract=off -fno-fast-math -UNDEBUG)
   endif()
 endforeach()
+
+
+# Separate FigBug/Gin-derived source and original Infinity downstream research.
+add_executable(core-gin gin/gin-core-test.cpp live/CoreTiming.cpp)
+add_executable(core-gin-direct gin/gin-direct-test.cpp)
+foreach(target core-gin core-gin-direct)
+  target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/live ${CMAKE_CURRENT_SOURCE_DIR}/gin)
+  target_compile_definitions(${target} PRIVATE CORE_ORIGINAL_LIBM_ONLY=1)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /O2 /arch:AVX2 /fp:strict /UNDEBUG /bigobj /EHsc)
+  else()
+    target_compile_options(${target} PRIVATE -O3 -mavx2 -ffp-contract=off -fno-fast-math -UNDEBUG)
+  endif()
+endforeach()

@@ -15,6 +15,7 @@ struct Params {
     float attack=.16f,decay=.42f,sustain=.83f,release=1.2f,cutoff=6800,filterAmount=.60f;
     float filterA=.09f,filterD=.35f,filterS=.52f,filterR=.65f;
     float scan=.35f,pitchMotion=0,cutoffMotion=0,ampMotion=0,panMotion=0;
+    float ginDetune=.6f,ginSpread=.85f; // Only the separate Gin dry-core research uses these.
 };
 struct Event {int offset;uint32_t id;int midi;float velocity;bool on;};
 struct Control {
@@ -201,3 +202,4 @@ private:
     }
 };
 }
+

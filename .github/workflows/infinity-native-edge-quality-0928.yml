@@ -501,6 +501,7 @@ jobs:
           )
           type release\core-live\kinetics.log
       - name: Native mirrored scalar/frame-major/hot-control/resident-cohort lifecycle and actual deadlines
+        if: ${{ !contains(github.event.head_commit.message, '[qa-core-gin]') }}
         shell: cmd
         run: |
           cd release\core-live
@@ -512,6 +513,25 @@ jobs:
           type core.log
           python ..\..\scripts\core-live-0928\verify_native_hot_resident.py .
           if errorlevel 1 exit /b 1
+      - name: Actual Gin-derived single tap then eight-tap dry engine, mirrored source and downstream parity
+        if: ${{ contains(github.event.head_commit.message, '[qa-core-gin]') }}
+        shell: cmd
+        run: |
+          cd release\core-live
+          ..\..\core-live-build\Release\core-gin-direct.exe > gin-direct.log 2>&1
+          if errorlevel 1 (
+            type gin-direct.log
+            exit /b 1
+          )
+          type gin-direct.log
+          ..\..\core-live-build\Release\core-gin.exe > gin-grid.csv 2> gin.log
+          if errorlevel 1 (
+            type gin.log
+            exit /b 1
+          )
+          type gin.log
+          python ..\..\scripts\core-live-0928\gin\verify_gin.py .
+          if errorlevel 1 exit /b 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -520,3 +540,4 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
           compression-level: 6
+
