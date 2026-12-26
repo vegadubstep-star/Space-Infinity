@@ -494,7 +494,13 @@ jobs:
             exit /b 1
           )
           type release\core-live\tanh.log
-      - name: Native mirrored scalar/frame-major/group-major core lifecycle and actual deadlines
+          core-live-build\Release\core-kinetics.exe > release\core-live\kinetics.log 2>&1
+          if errorlevel 1 (
+            type release\core-live\kinetics.log
+            exit /b 1
+          )
+          type release\core-live\kinetics.log
+      - name: Native mirrored scalar/frame-major/hot-control/resident-cohort lifecycle and actual deadlines
         shell: cmd
         run: |
           cd release\core-live
@@ -504,7 +510,7 @@ jobs:
             exit /b 1
           )
           type core.log
-          python ..\..\scripts\core-live-0928\verify_native_core.py .
+          python ..\..\scripts\core-live-0928\verify_native_hot_resident.py .
           if errorlevel 1 exit /b 1
       - uses: actions/upload-artifact@v4
         if: always()

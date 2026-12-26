@@ -1,0 +1,8 @@
+{
+  "Name": "AMD EPYC 9V74 80-Core Processor                ",
+  "Manufacturer": "AuthenticAMD",
+  "Description": "AMD64 Family 25 Model 17 Stepping 1",
+  "NumberOfCores": 2,
+  "NumberOfLogicalProcessors": 4,
+  "Architecture": 9
+}
