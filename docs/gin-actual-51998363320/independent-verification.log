@@ -1,0 +1,2 @@
+228 CRC; 42 raw host/WAV/input+indices; 36 pooled timing stats; zero allocation counters
+Actual case 3 unsupported-source count 8619936, coverage gate legitimately failed

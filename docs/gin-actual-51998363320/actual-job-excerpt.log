@@ -1,0 +1,6 @@
+2026-12-26T19:57:50.0647439Z Traceback (most recent call last):
+2026-12-26T19:57:50.0655946Z   File "D:\a\Space-Infinity\Space-Infinity\scripts\run_gin_actual_0928.py", line 78, in <module>
+2026-12-26T19:57:50.0656641Z     assert all(x["pass_coverage"] for x in coverage),"unsupported source fallback or SIMD coverage missing"
+2026-12-26T19:57:50.0657444Z AssertionError: unsupported source fallback or SIMD coverage missing
+2026-12-26T19:57:54.4831712Z SHA256 digest of uploaded artifact zip is 9dcb31d56045ac2e0cd26e4485c746438e529a9b05c4168be3475ad9435a6b8d
+2026-12-26T19:57:54.8418025Z Artifact infinity-native-edge-quality-windows-2022.zip successfully finalized. Artifact ID 17932312530

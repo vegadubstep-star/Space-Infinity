@@ -1,0 +1,9 @@
+2M exact bounded scalar/vector tanh including actual libm fallback
+actual scalar bounded math 2000001 each: sin absolute 6.0232929755e-12 exp2 relative 1.18748260336e-07 tanh absolute 5.96046447754e-08
+tap ages 23040000 positive groups 274218 exact rejected groups 85782 peak bounded 7.15255737305e-07 relative dB -142.104530183
+bench 0 111.753698 ms 668.372802734
+bench 1 52.173048 ms 668.372802734
+bench 2 57.702577 ms 668.372436523
+bench 2 62.531444 ms 668.372436523
+bench 1 55.864466 ms 668.372802734
+bench 0 110.550445 ms 668.372802734
