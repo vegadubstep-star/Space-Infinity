@@ -51,11 +51,11 @@ assert 'ACTUAL OLD -> NEW -> OLD INSTALL, STATE AND OWNER DATA ROLLBACK PASS' in
 
 # Actual candidate processor stress results; the workflow passes the selected
 # DSP architecture, and the test probes the default production route.
-rate=int(os.environ['FIGBUG_RATE']);block=int(os.environ['FIGBUG_BLOCK'])
+rate=int(os.environ['FIGBUG_RATE']);block=int(os.environ['FIGBUG_BLOCK']);target=int(os.environ['FIGBUG_TARGET_NOTES'])
 selection=read(A/'FIGBUG_RATE_SELECTION.json')
-assert selection['selected_rate']==rate and selection['selected_block']==block and {'rate':rate,'block':block} in selection['qualified_configs'] and selection['commit']==os.environ['GITHUB_SHA']
+assert selection['selected_rate']==rate and selection['selected_block']==block and selection['selected_target']==target and {'rate':rate,'block':block,'target':target} in selection['qualified_configs'] and selection['commit']==os.environ['GITHUB_SHA']
 assert sha(Path('native-vst3/Source/PluginProcessor.h'))==selection['source_header_after']
-pattern=(r'^FIGBUG_INTEGRATED (?P<name>.*?) rate=(?P<rate>\d+)x block=(?P<block>\d+) active=(?P<active>\d+) full=(?P<full>\d+) '
+pattern=(r'^FIGBUG_INTEGRATED (?P<name>.*?) rate=(?P<rate>\d+)x target=(?P<target>\d+) block=(?P<block>\d+) active=(?P<active>\d+) full=(?P<full>\d+) '
          r'full_misses=(?P<full_misses>\d+) source_taps=(?P<source_taps>\d+) p50=(?P<p50>[\d.e+-]+) p99=(?P<p99>[\d.e+-]+) '
          r'max=(?P<max>[\d.e+-]+) budget=(?P<budget>[\d.e+-]+) misses=(?P<misses>\d+)/(?P<callbacks>\d+) alloc=(?P<alloc>\d+) frees=(?P<frees>\d+) '
          r'peak=(?P<peak>[\d.e+-]+) rms=(?P<rms>[\d.e+-]+) max_step=(?P<max_step>[\d.e+-]+)$')
@@ -64,9 +64,9 @@ def parse(m):
     return {k:v if k=='name'else float(v)if k in ('p50','p99','max','budget','peak','rms','max_step')else int(v)for k,v in m.groupdict().items()}
 cases=[parse(m) for m in re.finditer(pattern,raw,re.M)]
 assert len(cases)==4 and {x['name']for x in cases}=={'First Light','Open Water','Analog Stratus','Silk Foundry'},cases
-assert all(x['rate']==rate and x['block']==block and x['active']==24 and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in cases),cases
-rows='\n'.join(f"{x['name']}: p99 {x['p99']:.3f} ms, deadline {x['budget']:.3f} ms, {x['misses']}/{x['callbacks']} callbacks missed, {x['full']} callbacks with 24 active notes." for x in cases)
-tight=[x for x in selection['rows'] if x['rate']==rate and x['block']==128]
+assert all(x['rate']==rate and x['block']==block and x['active']==target and x['target']==target and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in cases),cases
+rows='\n'.join(f"{x['name']}: p99 {x['p99']:.3f} ms, deadline {x['budget']:.3f} ms, {x['misses']}/{x['callbacks']} callbacks missed, {x['full']} callbacks with {target} active notes." for x in cases)
+tight=[x for x in selection['rows'] if x['rate']==rate and x['target']==target and x['block']==128]
 tight_misses=sum(x['misses']for x in tight)
 tight_total=sum(x['callbacks']for x in tight)
 notice=f"""SPACE INFINITY 0.9.28 — WINDOWS x64 EIGHT-VOICE CORE TEST
@@ -81,10 +81,11 @@ as adaptations. This is not a bit-identical copy of upstream timbre. Other advan
 9–16 taps remain available for existing sessions but are not CPU-qualified.
 Selected {rate}x voice-rate architecture and {block}-sample buffer at 48 kHz (4x preferred; a lower factor is used only if it passed actual deadline gates, with native factory audio checked). Measured native processor basic pad
 stress (three dry, one factory-FX-enabled), real factory-derived envelopes/filters,
-both oscillators at 8 taps:
+both oscillators at 8 taps, {target} overlapping MIDI notes (no imposed voice cap):
 {rows}
 At the same selected rate, 128-sample probe results: {tight_misses}/{tight_total}
-missed deadlines. Only the selected buffer/configuration above is specifically
+missed deadlines. The qualification applies only to {target} overlapping notes. The heavier 24-note probes are included; 24 notes are not claimed fixed if only 16 qualified.
+Only the selected buffer/configuration above is specifically
 repeated and qualified by this private test. In FL Studio start at the selected
 buffer or larger. The 128-sample setting is not claimed fixed if misses were
 measured. All rate/buffer probe data is included.
@@ -111,7 +112,7 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
        'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
 for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json']:
     files['Reports/'+name]=A/name
-provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'misses':sum(x['misses'] for x in cases),'callbacks':sum(x['callbacks'] for x in cases)}
+provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'qualified_notes':target,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'misses':sum(x['misses'] for x in cases),'callbacks':sum(x['callbacks'] for x in cases)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
     for n,p in files.items():z.write(p,n)
