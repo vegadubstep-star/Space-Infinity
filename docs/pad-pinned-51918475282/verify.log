@@ -1,0 +1,8 @@
+232 ZIP CRC; 36 PCM/raw float/input/phase hashes & prior match, all 36 traces, allocation and coverage, 36 pooled stats verified
+255 all 14110 12948
+255 full24-16-nomidi 5762 5762
+2303 all 7055 6412
+2303 full24-16-nomidi 2881 2881
+3327 all 14110 12586
+3327 full24-16-nomidi 5762 5762
+{'physical_cached': 70094848, 'physical_dynamic': 0, 'physical_warp': 0, 'custom_cached': 11845632, 'custom_dynamic': 0, 'custom_warp': 0, 'legacy_raw': 0, 'legacy_custom': 0, 'legacy_band': 0, 'tile_frames': 4646217, 'tile_note_samples': 88760312, 'tile_full_frames': 1968890, 'tile_fallback_frames': 170167, 'compact_tiles': 15239, 'custom_wide_tiles': 1776, 'pinned_tiles': 1776, 'compact_full_frames': 1374394}
