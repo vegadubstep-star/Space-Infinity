@@ -1,0 +1,1 @@
+workers 268733 cancelled 12815 snapshots 200001 accepted 432000 pins 17266 duplicates 12815 fallback 734 checks 2676130 after_cancel 42066 new 0 delete 0 exact_ordered_frames 51200

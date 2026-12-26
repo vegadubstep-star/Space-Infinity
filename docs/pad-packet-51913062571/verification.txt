@@ -1,0 +1,8 @@
+270 CRC, 42 native WAV PCM and raw-float hashes, identities, repeat/control parity, 42 actual trace/count rows, 36 pooled summaries, 6 host quality rows independently verified
+255 all 14110 11866
+255 full24-16-nomidi 5762 5762
+511 all 7055 6023
+511 full24-16-nomidi 2881 2881
+1023 all 14110 12011
+1023 full24-16-nomidi 5762 5762
+{'511': {'physical_cached': 70094848, 'physical_dynamic': 0, 'physical_warp': 0, 'custom_cached': 11845632, 'custom_dynamic': 0, 'custom_warp': 0, 'legacy_raw': 0, 'legacy_custom': 0, 'legacy_band': 0, 'tile_frames': 4646217, 'tile_note_samples': 88760312, 'tile_full_frames': 1968890, 'tile_fallback_frames': 170167, 'packet_jobs': 245576, 'packet_samples': 51118720, 'packet_restarts': 0, 'source_jobs': 219448, 'source_evaluated': 46682312, 'source_interpolated': 0, 'source_full_samples': 46682312, 'source_rejected': 271704}, '1023': {'physical_cached': 70094848, 'physical_dynamic': 0, 'physical_warp': 0, 'custom_cached': 11845632, 'custom_dynamic': 0, 'custom_warp': 0, 'legacy_raw': 0, 'legacy_custom': 0, 'legacy_band': 0, 'tile_frames': 4646217, 'tile_note_samples': 88760312, 'tile_full_frames': 1968890, 'tile_fallback_frames': 170167, 'packet_jobs': 245576, 'packet_samples': 51118720, 'packet_restarts': 0, 'source_jobs': 219448, 'source_evaluated': 30907538, 'source_interpolated': 15774774, 'source_full_samples': 46682312, 'source_rejected': 271704}}

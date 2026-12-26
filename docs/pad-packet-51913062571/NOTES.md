@@ -1,0 +1,13 @@
+# Actual selectively reconstructed source result, 26 December 2026
+Run 51913062571/job 160502574048, exact source 5fa4ff23f18a845523816c6ce9ba44dc5d307376. Artifact 17899096099 independently downloaded 111,833,079 bytes, SHA256 4a44b531e9958741e92398a2b87da74c4dc7b493c2a5629b7bcea1be8cd64f21; all 270 ZIP entries CRC checked. Windows Server 2022 AMD64 Family 26 Model 2 Stepping 1. Native build and scoped research passed; ordinary regression, 119 audit, install, DAW/listening, 2/4-note and full long-tail tests not performed. 42 real float/PCM renders independently hashed, original input IDs, mode511 exact prior255, entire phase/control history same across modes, repeated approximate mode exact including count; true full16x2 positive geometry, actual full24/16 without MIDI, zero tracked caller/worker new/delete.
+
+ABBA 255/1023, 14,110 callbacks per mode, 11,866 -> 12,011 deadline misses, **ALL 5,762 full24/16/noMIDI missed both**. Mode511 exact source packet single attribution 6,023/7,055 and all 2,881 full missed. Full mean/p99.9 ms 255->511->1023 (budget):
+- First Light 4.1891/9.2776 ->4.8618/7.3248 ->4.2625/7.1152 (2.90249).
+- Open Water 3.8960/6.5163 ->4.0232/7.7744 ->4.0349/4.9858 (2.66667).
+- Analog Stratus 6.7748/10.2428 ->6.7970/10.1097 ->6.8124/10.3841 (2.66667).
+- Afterimage Vault 16.4277/21.7216 ->16.2595/19.3452 ->16.3447/23.6412 (5.33333).
+- Wide Horizon 9.6655/13.1520 ->10.0748/12.5826 ->9.9213/12.7409 (5.80499).
+- Silk Foundry 3.1500/4.4687 ->3.2408/4.5251 ->3.1764/4.8033 (1.33333).
+Do not compare raw wall times with previous different runner. Actual paired aggregate process/caller/worker ms 255:122781.25/71453.125/51328.125;1023:125921.875/71765.625/54156.25. No speed benefit; 4 supported cases all slight mean regressions. Exact full packet 245576 jobs, 51,118,720 samples, zero restart; original route coverage 70,094,848 physical and 11,845,632 custom stacks unchanged. Actual candidate 46,682,312 eligible source stack ages, 15,774,774 interpolated (33.79%) and 30,907,538 evaluated; shadow audit separate.
+
+Four active 2x source cases all **FAIL** illustrative conservative source quality screen: source weighted skipped-age relative error -71.89/-72.29/-71.47/-70.68dB, max abs .000901/.000815/.001069/.001942. Actual final host relative error -100.93/-105.15/-108.09/-94.76dB, max abs <=4.563e-5, nearly unchanged RMS/mono/stereo, no claim of audible equivalence or alias decomposition. Open Water 16-20k band error -53.48dB relative. Two untouched cases exact. Reject this approximate 2x route: no real callback benefit and source screen failure. Keep production full4x. Exact mode511 phase/control separation is qualified for this narrow quick route but slower. No installer/beta or release qualification. 
