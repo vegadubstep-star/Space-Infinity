@@ -73,7 +73,10 @@ static bool noteKernel(const Bank& bank,const double* ratios,CohortLane* lane,bo
         next[n]=Bank::offset(shape,std::min(band+1,bands-1));
         blend[n]=frame.fraction;
     }
-    auto& phase=tile?tile->phase:localPhase;
+    // Explicit pointer-to-whole-array selection avoids MSVC's conditional
+    // array operand decay. Both storages retain identical type and alignment.
+    double (*const phaseStorage)[8][8]=tile?&tile->phase:&localPhase;
+    double (&phase)[8][8]=*phaseStorage;
     if(!tile||!tile->count){gatherPhase(lane,phase,count);if(tile)tile->count=count;}
     const auto firstV=_mm256_load_si256(reinterpret_cast<const __m256i*>(first));
     const auto nextV=_mm256_load_si256(reinterpret_cast<const __m256i*>(next));
