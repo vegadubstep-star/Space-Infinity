@@ -24,6 +24,7 @@ jobs:
       PAD_WIDE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-wide]') }}
       PAD_PACKET: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-packet]') }}
       PAD_PINNED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-pinned]') }}
+      PAD_SPECIALIZED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-specialized]') }}
       PAD_OWNED: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-owned]') }}
       PAD_NOTE_TILES: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-note-tiles]') }}
       PAD_STACK_QUICK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-stack-quick]') }}
@@ -148,6 +149,11 @@ jobs:
           cp scripts/research-pad-pinned-0928/RealtimeMediaMailbox.h native-vst3/Source/
           cp scripts/research-pad-pinned-0928/pin_test.cpp native-vst3/Tests/PadPinnedStress0928.cpp
           python scripts/inject_pad_pinned_0928.py
+      - name: Inject full-rate specialized owned note and shared exact source descriptors
+        if: env.PAD_SPECIALIZED == 'true' && env.PAD_PINNED == 'true'
+        run: |
+          cp scripts/research-pad-preblend-0928/PadPackedSlope0928.cpp native-vst3/Source/
+          python scripts/inject_pad_specialized_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -198,7 +204,9 @@ jobs:
       - name: Actual 4x paired real factory pad quick test and exact output comparison
         if: env.PAD_STACK_QUICK == 'true' && steps.compile.outcome == 'success'
         run: |
-          if [ "$PAD_PINNED" = true ]; then
+          if [ "$PAD_SPECIALIZED" = true ]; then
+            python scripts/run_pad_specialized_0928.py
+          elif [ "$PAD_PINNED" = true ]; then
             python scripts/run_pad_pinned_0928.py
           elif [ "$PAD_PACKET" = true ]; then
             python scripts/run_pad_packet_0928.py
