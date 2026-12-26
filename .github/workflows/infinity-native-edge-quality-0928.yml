@@ -20,6 +20,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     env:
+      PAD_STACK_QUICK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-stack-quick]') }}
       CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]') || (contains(github.event.head_commit.message, '[qa-warp-drive-dependency]') || (contains(github.event.head_commit.message, '[qa-warp-lifecycle-reference]') || (contains(github.event.head_commit.message, '[qa-warp-age-gain]') || (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]'))))))))))) }}
       CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]') || (contains(github.event.head_commit.message, '[qa-warp-drive-dependency]') || (contains(github.event.head_commit.message, '[qa-warp-lifecycle-reference]') || (contains(github.event.head_commit.message, '[qa-warp-age-gain]') || (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]'))))))))))) }}
       CLEAN_WARP_PARTIAL: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]') || (contains(github.event.head_commit.message, '[qa-warp-drive-dependency]') || (contains(github.event.head_commit.message, '[qa-warp-lifecycle-reference]') || (contains(github.event.head_commit.message, '[qa-warp-age-gain]') || (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]'))))))))))) }}
@@ -104,6 +105,9 @@ jobs:
       - name: Inject bounded source packet capture
         if: env.CLEAN_WARP_PACKET_CAPTURE == 'true'
         run: python scripts/inject_warp_packet_capture_0928.py
+      - name: Inject exact 4x pad stack candidate and quick test only
+        if: env.PAD_STACK_QUICK == 'true'
+        run: python scripts/inject_pad_stack_quick_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -111,7 +115,7 @@ jobs:
           python -m pip install numpy
           mkdir -p release/native-edge-quality release/audit
       - name: Inject sampled stage timers only for separate profile run
-        if: env.STAGE_ONLY == 'true' && env.CLEAN_WARP_ONLY != 'true'
+        if: env.STAGE_ONLY == 'true' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/instrument_stage_profile_0928.py
       - name: Inject independent sampled clocks into verified F clean warp research
         if: env.CLEAN_WARP_STAGE == 'true'
@@ -124,7 +128,7 @@ jobs:
         run: python scripts/instrument_warp_v_stage_0928.py
       - name: Configure explicit non-distributable QA rate default
         run: |
-          if [ "$INTERMEDIATE_ONLY" = true ]; then
+          if [ "$PAD_STACK_QUICK" = true ] || [ "$INTERMEDIATE_ONLY" = true ]; then
             qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF"
           elif [ "$LEGACY_ONLY" = true ]; then
             qa="-DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=ON"
@@ -140,11 +144,14 @@ jobs:
       - name: Compile real processor and oscillator quality core
         id: compile
         run: |
-          if [ "$CLEAN_WARP_ONLY" = true ] || [ "$STAGE_ONLY" = true ] || [ "$LEGACY_ONLY" = true ]; then
+          if [ "$PAD_STACK_QUICK" = true ] || [ "$CLEAN_WARP_ONLY" = true ] || [ "$STAGE_ONLY" = true ] || [ "$LEGACY_ONLY" = true ]; then
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
           else
             cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinityNativeEdgeCore SpaceInfinityNativeEdgePositiveBench SpaceInfinityCompactVectorBench --parallel 2
           fi
+      - name: Actual 4x paired real factory pad quick test and exact output comparison
+        if: env.PAD_STACK_QUICK == 'true' && steps.compile.outcome == 'success'
+        run: python scripts/run_pad_stack_quick_0928.py
       - name: Actual clean saw warp source research, held and moving full overlap
         if: env.CLEAN_WARP_ONLY == 'true' && env.CLEAN_WARP_PACKED != 'true' && env.CLEAN_WARP_CONTINUITY != 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_clean_warp_source_0928.py
@@ -209,22 +216,22 @@ jobs:
         if: env.CLEAN_WARP_PACKET_CAPTURE == 'true' && steps.compile.outcome == 'success'
         run: python scripts/run_warp_packet_capture_0928.py
       - name: Native stage profile of actual callback outliers (not release gate)
-        if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_stage_profile_0928.py
       - name: Full-rate sampled stage profile (research only)
-        if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY == 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: env.STAGE_ONLY == 'true' && env.LEGACY_ONLY == 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_stage_profile_0928.py --legacy
       - name: Actual stationary dry warp and nonlinear reference (research only)
-        if: always() && env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY == 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_warp_reference_0928.py
       - name: Native isolated oscillator Fourier quality gate
-        if: env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && env.CLEAN_WARP_ONLY != 'true'
+        if: env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgeCore -o -name SpaceInfinityNativeEdgeCore.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
           python scripts/verify_native_edge_core_0928.py "$exe" release/native-edge-quality/isolated-edge-spectrum.csv
       - name: Bounded positive stack paired scalar benchmark on actual architecture
-        if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: |
           exe=$(find native-vst3/build -type f \( -name SpaceInfinityNativeEdgePositiveBench -o -name SpaceInfinityNativeEdgePositiveBench.exe \) | head -1)
           test -n "$exe" && test -f "$exe"
@@ -238,33 +245,33 @@ jobs:
           "$exe" > release/native-edge-quality/compact-vector-paired.csv
 
       - name: Full 4x guarded LOD paired comparison and PCM parity (research only)
-        if: always() && env.LEGACY_ONLY == 'true' && env.LEGACY_DEPENDENCY != 'true' && env.INTERMEDIATE_ONLY != 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.LEGACY_ONLY == 'true' && env.LEGACY_DEPENDENCY != 'true' && env.INTERMEDIATE_ONLY != 'true' && env.STAGE_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_legacy_lod_0928.py
       - name: Full 4x note dependency paired exact PCM comparison
-        if: always() && env.LEGACY_DEPENDENCY == 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.LEGACY_DEPENDENCY == 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_legacy_dependency_0928.py
       - name: Controlled intermediate-rate comparison (research only; production remains 4x)
-        if: always() && env.INTERMEDIATE_ONLY == 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.INTERMEDIATE_ONLY == 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_intermediate_rate_0928.py
       - name: Real DSP rate comparison, high register overlap and scheduling traces
-        if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY != 'true' && env.LEGACY_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: python scripts/run_native_edge_0928.py
       - name: Build full native QA regression targets
-        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.compile.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         id: full
         run: cmake --build native-vst3/build --config Release --parallel 2
       - name: Full native regression suite on the explicit QA default
-        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: |
           set -o pipefail
           ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
       - name: Preserve successful and failed test diagnostics
-        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: |
           test -f native-vst3/build/Testing/Temporary/LastTest.log
           cp native-vst3/build/Testing/Temporary/LastTest.log release/audit/NATIVE_TEST_DETAILS.txt
       - name: Audit all 119 unchanged factory states with native audio
-        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true'
+        if: always() && env.STAGE_ONLY != 'true' && env.INTERMEDIATE_ONLY != 'true' && steps.full.outcome == 'success' && env.CLEAN_WARP_ONLY != 'true' && env.PAD_STACK_QUICK != 'true'
         run: |
           set -o pipefail
           cmake --build native-vst3/build --config Release --target SpaceInfinityPremiumFactoryAudit --parallel 2 | tee release/audit/FACTORY_AUDIO_AUDIT.txt
