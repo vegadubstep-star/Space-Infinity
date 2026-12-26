@@ -51,19 +51,24 @@ assert 'ACTUAL OLD -> NEW -> OLD INSTALL, STATE AND OWNER DATA ROLLBACK PASS' in
 
 # Actual candidate processor stress results; the workflow passes the selected
 # DSP architecture, and the test probes the default production route.
-rate=int(os.environ['FIGBUG_RATE'])
+rate=int(os.environ['FIGBUG_RATE']);block=int(os.environ['FIGBUG_BLOCK'])
 selection=read(A/'FIGBUG_RATE_SELECTION.json')
-assert selection['selected_rate']==rate and rate in selection['qualified_rates'] and selection['commit']==os.environ['GITHUB_SHA']
+assert selection['selected_rate']==rate and selection['selected_block']==block and {'rate':rate,'block':block} in selection['qualified_configs'] and selection['commit']==os.environ['GITHUB_SHA']
 assert sha(Path('native-vst3/Source/PluginProcessor.h'))==selection['source_header_after']
-pattern=(r'^FIGBUG_INTEGRATED (.*?) rate=(\d+)x active=(\d+) full=(\d+) '
-         r'full_misses=(\d+) source_taps=(\d+) p50=([\d.e+-]+) p99=([\d.e+-]+) '
-         r'max=([\d.e+-]+) budget=([\d.e+-]+) misses=(\d+)/(\d+) alloc=(\d+) frees=(\d+) '
-         r'peak=([\d.e+-]+) rms=([\d.e+-]+) max_step=([\d.e+-]+)$')
+pattern=(r'^FIGBUG_INTEGRATED (?P<name>.*?) rate=(?P<rate>\d+)x block=(?P<block>\d+) active=(?P<active>\d+) full=(?P<full>\d+) '
+         r'full_misses=(?P<full_misses>\d+) source_taps=(?P<source_taps>\d+) p50=(?P<p50>[\d.e+-]+) p99=(?P<p99>[\d.e+-]+) '
+         r'max=(?P<max>[\d.e+-]+) budget=(?P<budget>[\d.e+-]+) misses=(?P<misses>\d+)/(?P<callbacks>\d+) alloc=(?P<alloc>\d+) frees=(?P<frees>\d+) '
+         r'peak=(?P<peak>[\d.e+-]+) rms=(?P<rms>[\d.e+-]+) max_step=(?P<max_step>[\d.e+-]+)$')
 raw=(P/'FIGBUG_INTEGRATED.txt').read_text(encoding='utf-8-sig')
-cases=[m.groups() for m in re.finditer(pattern,raw,re.M) if int(m[2])==rate]
-assert len(cases)==4,cases
-assert all(int(x[2])==24 and int(x[3])>0 and int(x[5])>0 and int(x[4])==0 and int(x[10])==0 and int(x[12])==0 and int(x[13])==0 and float(x[14])>1e-6 for x in cases),cases
-rows='\n'.join(f"{x[0]}: p99 {float(x[7]):.3f} ms, deadline {float(x[9]):.3f} ms, {x[10]}/{x[11]} callbacks missed, {x[3]} callbacks with 24 active notes." for x in cases)
+def parse(m):
+    return {k:v if k=='name'else float(v)if k in ('p50','p99','max','budget','peak','rms','max_step')else int(v)for k,v in m.groupdict().items()}
+cases=[parse(m) for m in re.finditer(pattern,raw,re.M)]
+assert len(cases)==4 and {x['name']for x in cases}=={'First Light','Open Water','Analog Stratus','Silk Foundry'},cases
+assert all(x['rate']==rate and x['block']==block and x['active']==24 and x['full']>0 and x['source_taps']>0 and x['full_misses']==x['misses']==x['alloc']==x['frees']==0 and x['peak']>1e-6 and x['max_step']<=.8 for x in cases),cases
+rows='\n'.join(f"{x['name']}: p99 {x['p99']:.3f} ms, deadline {x['budget']:.3f} ms, {x['misses']}/{x['callbacks']} callbacks missed, {x['full']} callbacks with 24 active notes." for x in cases)
+tight=[x for x in selection['rows'] if x['rate']==rate and x['block']==128]
+tight_misses=sum(x['misses']for x in tight)
+tight_total=sum(x['callbacks']for x in tight)
 notice=f"""SPACE INFINITY 0.9.28 — WINDOWS x64 EIGHT-VOICE CORE TEST
 Private FL Studio evaluation build — not a final commercial release.
 BSD-3-Clause FigBug/Gin-derived native interpolation and detuned stereo stack.
@@ -74,10 +79,15 @@ WT spread or alternative stack geometry. The neutral blend uses Gin's equal-powe
 mix; Infinity's existing blend and voice-local detune modulation are retained
 as adaptations. This is not a bit-identical copy of upstream timbre. Other advanced paths remain legacy;
 9–16 taps remain available for existing sessions but are not CPU-qualified.
-Selected {rate}x voice-rate architecture (4x preferred; a lower factor is used only if it passed the actual deadline gate, with native factory audio also checked). Measured native processor basic pad
+Selected {rate}x voice-rate architecture and {block}-sample buffer at 48 kHz (4x preferred; a lower factor is used only if it passed actual deadline gates, with native factory audio checked). Measured native processor basic pad
 stress (three dry, one factory-FX-enabled), real factory-derived envelopes/filters,
 both oscillators at 8 taps:
 {rows}
+At the same selected rate, 128-sample probe results: {tight_misses}/{tight_total}
+missed deadlines. Only the selected buffer/configuration above is specifically
+repeated and qualified by this private test. In FL Studio start at the selected
+buffer or larger. The 128-sample setting is not claimed fixed if misses were
+measured. All rate/buffer probe data is included.
 The standalone source engine previously passed 2,880 Windows callbacks with no
 deadline misses. This does not guarantee results on your FL Studio computer,
 with different effect combinations, other presets, or different buffers.
@@ -101,7 +111,7 @@ files={'Windows/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe':setup,
        'Licenses/FIGBUG-SOURCE-NOTICE.md':Path('native-vst3/ThirdParty/FigBug/README.md')}
 for name in ['NATIVE_TESTS.txt','FACTORY_AUDIO_AUDIT.txt','collection-premium-dry_1.json','INSTALLER_TESTS.txt','ROLLBACK_TESTS.txt','EXPERIMENTAL_ROLLBACK.json','EXPERIMENTAL_FACTORY_PIN.json','FIGBUG_INTEGRATED.txt','FIGBUG_RATE_PROBE.txt','FIGBUG_RATE_SELECTION.json']:
     files['Reports/'+name]=A/name
-provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'misses':sum(int(x[10]) for x in cases),'callbacks':sum(int(x[11]) for x in cases)}
+provenance={'commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'private_test':True,'full_release_qualified':False,'basic_eight_voice_pad_test_passed':True,'rate_multiplier':rate,'buffer_samples':block,'native_tests':int(ctest.group(1)),'factory_states':119,'factory_sha256':sha(bank),'setup_sha256':sha(setup),'portable_sha256':sha(port),'rollback_setup_sha256':sha(old),'misses':sum(x['misses'] for x in cases),'callbacks':sum(x['callbacks'] for x in cases)}
 sums=''.join(f'{sha(p)}  {n}\n' for n,p in files.items())
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
     for n,p in files.items():z.write(p,n)

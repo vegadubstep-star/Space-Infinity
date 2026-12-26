@@ -18,7 +18,10 @@ inline int run(){
         // analogue filters and Melt. Explicit basic-core overrides only.
         const char* requested=std::getenv("FIGBUG_RATE");
         std::vector<int> rates{1,2,4};if(requested){const int rate=std::atoi(requested);if(rate!=1&&rate!=2&&rate!=4)throw std::runtime_error("invalid default rate");rates={rate};}
+        std::vector<int> buffers{128,256,512};
+        if(requested){const char* b=std::getenv("FIGBUG_BLOCK");if(!b)throw std::runtime_error("missing chosen buffer");const int n=std::atoi(b);if(n!=128&&n!=256&&n!=512)throw std::runtime_error("invalid chosen buffer");buffers={n};}
         for(int rateMultiplier:rates){
+            for(int block:buffers){
             for(const char* name:{"First Light","Open Water","Analog Stratus","Silk Foundry"}){
                 const bool wet=juce::String(name)=="Silk Foundry";
                 auto p=std::make_unique<SpaceInfinityProcessor>(runtime,false);
@@ -36,7 +39,9 @@ inline int run(){
                 // voice processing. Do not change filter or Melt settings.
                 if(!wet){p->suiteFx().reset();
                 for(auto id:{"compEnabled","delayEnabled","reverbEnabled","chorusEnabled","flangerEnabled","phaserEnabled","convolverEnabled","distEnabled","eqEnabled","gateEnabled","pumpEnabled","patternMode"})set(id,0);}
-                constexpr int rate=48000,block=128,blocks=1200;
+                constexpr int rate=48000;
+                const int blocks=153600/block;
+                const int change1=30720/block,change2=61440/block,releaseAt=122880/block,automationInterval=512/block;
                 if(!requested){
                     p->useRateArchitectureForTesting(rateMultiplier);
                     p->useNativeEdgeQualityForTesting(false);
@@ -53,12 +58,12 @@ inline int run(){
                 const double deadline=1000.*block/rate;
                 for(int k=0;k<blocks;++k){
                     midi.clear();
-                    if(k==240||k==480||k==960)for(int n:chord)midi.addEvent(juce::MidiMessage::noteOff(1,n+shift),0);
-                    if(k==0||k==240||k==480){
+                    if(k==change1||k==change2||k==releaseAt)for(int n:chord)midi.addEvent(juce::MidiMessage::noteOff(1,n+shift),0);
+                    if(k==0||k==change1||k==change2){
                         if(k)shift+=2;
-                        for(int n:chord)midi.addEvent(juce::MidiMessage::noteOn(1,n+shift,.8f),k?block/2:0);
+                        for(int n:chord)midi.addEvent(juce::MidiMessage::noteOn(1,n+shift,.8f),k?64:0);
                     }
-                    if(k%4==0){const float x=.65f+.35f*std::sin(float(k)*.034f);set("osc1Detune",x);set("osc2Detune",1.3f-x);}
+                    if(k%automationInterval==0){const float x=.65f+.35f*std::sin(float(k*block)/128.f*.034f);set("osc1Detune",x);set("osc2Detune",1.3f-x);}
                     audio.clear();const auto start=std::chrono::steady_clock::now();
                     {rtalloc::Scope scope(alloc);p->processBlock(audio,midi);}
                     const double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
@@ -75,10 +80,11 @@ inline int run(){
                 auto coverage=p->figBugTapSamplesForTesting();
                 const auto both=p->figBugTapSamplesByOscillatorForTesting();
                 std::sort(times.begin(),times.end());
-                std::cout<<"FIGBUG_INTEGRATED "<<name<<" rate="<<rateMultiplier<<"x active="<<active<<" full="<<full<<" full_misses="<<fullMiss<<" source_taps="<<coverage<<" p50="<<times[599]<<" p99="<<times[1187]<<" max="<<times.back()<<" budget="<<deadline<<" misses="<<miss<<"/"<<blocks<<" alloc="<<alloc.allocations<<" frees="<<alloc.deallocations<<" peak="<<peak<<" rms="<<std::sqrt(energy/(2.*blocks*block))<<" max_step="<<step<<std::endl;
-                std::cout<<"FIGBUG_OSC_COVERAGE "<<name<<" rate="<<rateMultiplier<<"x oscA="<<both[0]<<" oscB="<<both[1]<<std::endl;
+                std::cout<<"FIGBUG_INTEGRATED "<<name<<" rate="<<rateMultiplier<<"x block="<<block<<" active="<<active<<" full="<<full<<" full_misses="<<fullMiss<<" source_taps="<<coverage<<" p50="<<times[times.size()/2-1]<<" p99="<<times[size_t(double(times.size())*.99)-1]<<" max="<<times.back()<<" budget="<<deadline<<" misses="<<miss<<"/"<<blocks<<" alloc="<<alloc.allocations<<" frees="<<alloc.deallocations<<" peak="<<peak<<" rms="<<std::sqrt(energy/(2.*blocks*block))<<" max_step="<<step<<std::endl;
+                std::cout<<"FIGBUG_OSC_COVERAGE "<<name<<" rate="<<rateMultiplier<<"x block="<<block<<" oscA="<<both[0]<<" oscB="<<both[1]<<std::endl;
                 if(!coverage||!both[0]||!both[1]||!full||active!=24||peak<1.e-6||alloc.allocations||alloc.deallocations)throw std::runtime_error("coverage, overlap, realtime allocation or audible output");
                 if(requested&&(miss||fullMiss||step>0.8f))throw std::runtime_error("candidate deadline or excessive sample discontinuity");
+            }
             }
         }
         return 0;

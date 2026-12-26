@@ -1295,6 +1295,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     const bool modernUnison=param("modernUnison")>.5f;
     std::array<bool,2> figBugEligible{};
     std::array<infinity::rebuild::Plan,2> figBugPlans{};
+    std::array<infinity::rebuild::InfinityTableView,2> figBugFrameCache{};
+    std::array<float,2> figBugFrameScan{std::numeric_limits<float>::quiet_NaN(),std::numeric_limits<float>::quiet_NaN()};
     if(diagnosticFigBugBasic&&manualUnison&&modernUnison&&warp1==0&&warp2==0&&param("cleanVCO")>.5f){
         const int counts[]{unison1,unison2};
         for(int i=0;i<2;++i){const auto& u=unisonSettings[size_t(i)];
@@ -1671,7 +1673,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
     // Full-rate QA extension: cutoff, warp A/B are separate dependencies.
     // Preserve per-note cutoff and warp evaluation; none is consumed by the
     // shared mixer/amp/control packet. Unknown routes fail closed.
-    const bool legacyDependencies=renderOversampling==4&&diagnosticLegacyDependencies;
+    const bool legacyDependencies=(renderOversampling==4&&diagnosticLegacyDependencies)||
+        (diagnosticFigBugBasic&&figBugEligible[0]&&figBugEligible[1]);
     bool localMotionOnly=(nativeEdgeQuality||legacyDependencies)&&diagnosticNoteDependencies&&localModulation;
     bool localAttackDependency=false,localCutoffDependency=false;
     if(localMotionOnly)for(size_t src=0;src<4;++src)for(size_t k=0;k<timeRouteCount[src];++k){
@@ -2205,26 +2208,34 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             };
             const float sourceA=warp2==4?subModulator:warp2==1?readModulator(v.phaseA.main(),wave,scanA,v.idleRateA*unisonRates1[0]):0.0f;
             const float sourceB=warp1==4?subModulator:warp1==1?readModulator(v.phaseB.main(),secondWave,scanB,v.idleRateB*unisonRates2[0]):0.0f;
+            // A small direct call path avoids entering the former large
+            // legacy stack lambda for the normal dual 2–8 tap FigBug route.
+            const auto figBugFastStack=[&](infinity::OscillatorPhaseBank& phaseBank,double rate,int count,int shape,float width,float gain,
+                                           float detuneScale,int warp,float amount,float modulator,float scan,int oscillator)->bool{
+                const auto oscIndex=size_t(oscillator);
+                if(!(figBugEligible[oscIndex]&&gain!=0.f&&v.source==0&&warp==0&&stackGeometry[oscIndex].total==count&&rate>0&&std::isfinite(rate)&&std::isfinite(scan)&&(shape!=1||detail[5]==0.f)))return false;
+                auto& frame=figBugFrameCache[oscIndex];
+                if(scan!=figBugFrameScan[oscIndex]){
+                    frame={};
+                    if(shape==30){auto q=renderTable.quality->frameRead(scan);frame={q.first,q.second,q.blend};}
+                    else if(shape>=4&&shape<=9){auto q=infinityPhysicalFrames().frameRead(shape,scan);frame={q.first,q.second,q.blend};}
+                    else if(shape>=0&&shape<=51){const auto q=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));frame={q.first,q.second,q.frameMix};}
+                    figBugFrameScan[oscIndex]=scan;
+                }
+                if(!frame.first)return false;
+                const auto& ramp=figBugRateRamps[oscIndex];
+                const double localDetune=0.5198603854*(voiceDetune-smoothedDetune)*detuneScale;
+                const double bound=rate*(1.+std::abs(localDetune))/(1024.*ramp.topMipRateLimit());
+                infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain,frame,bound,raw,rawSide,localDetune);
+                figBugTapSamples+=uint64_t(count);figBugTapSamplesByOscillator[oscIndex]+=uint64_t(count);
+                v.priorWarpMod[oscIndex]=modulator;v.priorWarpAmount[oscIndex]=amount;v.priorWarpSpread[oscIndex]=manualUnison?warpSpread[oscIndex]:0;v.priorWarpMode[oscIndex]=warp;
+                return true;
+            };
             const auto stack=[&](infinity::OscillatorPhaseBank& phaseBank,double rate,const auto& rates,
                                   int count,int shape,float width,float gain,float /*blend*/,float detuneScale,double offset,int warp,float amount,float modulator,float scan,int oscillator){
                 auto& phase=phaseBank.main();auto extras=phaseBank.extras();
                 const auto rememberWarp=[&]{v.priorWarpMod[size_t(oscillator)]=modulator;v.priorWarpAmount[size_t(oscillator)]=amount;v.priorWarpSpread[size_t(oscillator)]=manualUnison?warpSpread[size_t(oscillator)]:0;v.priorWarpMode[size_t(oscillator)]=warp;};
                 const auto oscIndex=size_t(oscillator);
-                // Native wavetable source only. Preserve the entire existing downstream
-                // signature, pan, A/B Melt, analogue/ZDF filters, VCA and effects graph.
-                if(figBugEligible[oscIndex]&&gain!=0.f&&v.source==0&&warp==0&&stackGeometry[oscIndex].total==count&&rate>0&&std::isfinite(rate)&&std::isfinite(scan)&&(shape!=1||detail[5]==0.f)){
-                    infinity::rebuild::InfinityTableView frame;
-                    if(shape==30){auto q=renderTable.quality->frameRead(scan);frame={q.first,q.second,q.blend};}
-                    else if(shape>=4&&shape<=9){auto q=infinityPhysicalFrames().frameRead(shape,scan);frame={q.first,q.second,q.blend};}
-                    else if(shape>=0&&shape<=51){const auto q=infinity::BuiltinFrameRead::prepare(builtinMipBank().data(),shape>30?shape-1:shape,juce::jlimit(0.f,1.f,scan));frame={q.first,q.second,q.frameMix};}
-                    if(frame.first){
-                        const auto& ramp=figBugRateRamps[oscIndex];
-                        const double localDetune=0.5198603854*(voiceDetune-smoothedDetune)*detuneScale;
-                        const double bound=rate*(1.+std::abs(localDetune))/(1024.*ramp.topMipRateLimit());
-                        infinity::rebuild::renderInfinityStack(phaseBank.data(),ramp.rates.data(),count,figBugPlans[oscIndex],rate,width,gain,frame,bound,raw,rawSide,localDetune);
-                        figBugTapSamples+=uint64_t(count);figBugTapSamplesByOscillator[oscIndex]+=uint64_t(count);rememberWarp();return;
-                    }
-                }
                 // Native-rate quality probe only for plain, unscanned waves.
                 // FM/mirror/PWM paths retain their established renderer until
                 // separate antialiasing and modulation tests have passed.
@@ -2858,7 +2869,11 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
                 rememberWarp();
             };
             const float beforeA=raw,beforeSideA=rawSide;
-            stack(v.phaseA,freq*tune1*driftA/sr,unisonRates1,unison1,wave,voiceWidth1,v.source==0?voiceGain1:0.0f,blendA,spreadA,0.19,warp1,juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA),sourceB,scanA,0);
+            const double figRateA=freq*tune1*driftA/sr;
+            const float figGainA=v.source==0?voiceGain1:0.0f;
+            const float figWarpA=juce::jlimit(0.0f,1.0f,warpAmount1+.5f*movingModulation[26])*infinity::warpEnvelopeScale(warpEnvelope1,v.env,filterEnv,layerGainA,warpEnvDepthA);
+            if(!figBugFastStack(v.phaseA,figRateA,unison1,wave,voiceWidth1,figGainA,spreadA,warp1,figWarpA,sourceB,scanA,0))
+                stack(v.phaseA,figRateA,unisonRates1,unison1,wave,voiceWidth1,figGainA,blendA,spreadA,0.19,warp1,figWarpA,sourceB,scanA,0);
             if(voiceSignature>0&&voiceGain1>1.e-8f){
                 float mid=raw-beforeA,stereo=rawSide-beforeSideA;
                 v.signature.oscillator(0,mid,stereo,voiceSignature,stackGeometry[0].total,voiceWidth1>0,signatureCoefficients,freq*tune1);
@@ -2875,8 +2890,10 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
             if(v.source==0)sourcePanGains[0].apply(raw,rawSide);
             if(v.source==0){bypass+=raw*(1-live[5]);bypassSide+=rawSide*(1-live[5]);raw*=live[5];rawSide*=live[5];}
             const float beforeB=raw,beforeSideB=rawSide;
-            stack(v.phaseB,freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr,
-                  unisonRates2,unison2,secondWave,voiceWidth2,voiceGain2,blendB,spreadB,0.31,warp2,juce::jlimit(0.0f,1.0f,warpAmount2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB),sourceA,scanB,1);
+            const double figRateB=freq*tune2*driftB*(1.0+(manualUnison?0:voiceDetune)+0.003*lfo*lfoDepth)/sr;
+            const float figWarpB=juce::jlimit(0.0f,1.0f,warpAmount2+.5f*movingModulation[27])*infinity::warpEnvelopeScale(warpEnvelope2,v.env,filterEnv,layerGainB,warpEnvDepthB);
+            if(!figBugFastStack(v.phaseB,figRateB,unison2,secondWave,voiceWidth2,voiceGain2,spreadB,warp2,figWarpB,sourceA,scanB,1))
+                stack(v.phaseB,figRateB,unisonRates2,unison2,secondWave,voiceWidth2,voiceGain2,blendB,spreadB,0.31,warp2,figWarpB,sourceA,scanB,1);
             {float mid=raw-beforeB,sidePart=rawSide-beforeSideB;
                 if(voiceSignature>0&&voiceGain2>1.e-8f)v.signature.oscillator(1,mid,sidePart,voiceSignature,stackGeometry[1].total,voiceWidth2>0,signatureCoefficients,freq*tune2);
                 if(bodyProbeB>0.f&&voiceSignature>0&&voiceGain2>1.e-8f){

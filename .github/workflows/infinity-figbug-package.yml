@@ -38,14 +38,14 @@ jobs:
         run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
       - name: Compile integrated processor for quality and deadline selection first
         run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
-      - name: Measure all voice-rate candidates in actual dry and wet pad graph
+      - name: Measure all voice-rate and 128/256/512 buffer candidates in dry and wet pad graph
         shell: pwsh
         run: |
           $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
           if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
           & $exe.FullName --figbug-integrated-0928 | Tee-Object release/audit/FIGBUG_RATE_PROBE.txt
           if ($LASTEXITCODE -ne 0) { throw 'Integration probe failed.' }
-      - name: Select highest fully qualified rate and pin candidate source
+      - name: Select highest qualified rate and smallest qualified recording buffer
         run: python scripts/select_figbug_rate_0928.py
       - name: Compile actual selected plugin and independent state host
         run: cmake --build native-vst3/build --config Release --parallel 2
