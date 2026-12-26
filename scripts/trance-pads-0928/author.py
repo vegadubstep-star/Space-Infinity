@@ -30,7 +30,7 @@ def state(old,name,db_adjust=0):
         s('wave' if i==1 else 'osc2Wave',w+(i==2))
         for k,v in dict(Enabled=1,Octave=octv,Semitone=0,Tune=-.8 if i==1 else 1.35,
           Gain=level, Unison=taps,Range=48,Detune=inverse(cents),Width=width,
-          Pan=(-.045 if i==1 else .055) if taps>1 else 0,Blend=.61 if i==1 else .83,UnisonMode=0,
+          Pan=(-.11 if i==1 else .14) if name in ("First Light","Open Water","Wide Horizon","Nebula Strings") else ((-.045 if i==1 else .055) if taps>1 else 0),Blend=.61 if i==1 else .83,UnisonMode=0,
           Stack=0,PhaseReset=0,Phase=.11 if i==1 else .37,Rand=.26 if i==1 else .49,
           Warp=0,WarpAmount=0,WTSpread=0,WarpSpread=0,WarpEnvelope=0,
           WarpLayer=0,WarpEnvDepth=0,DriftCents=.45 if i==1 else .95,
@@ -61,8 +61,8 @@ def state(old,name,db_adjust=0):
         routeA=1,routeB=1,routeSub=0,routeNoise=1,
         subEnabled=int(sub>0),subLevel=sub,subWave=0,subOctave=-1,subPan=0,
         noiseLevel=noise,airPink=1,airHighPass=3100 if hp<150 else 5200,noisePan=0,
-        signatureVoicing=.34 if high else .48 if fl==5 else .38,
-        bodyDensity=.24 if high else .30,lowWeight=.06 if hp<120 else .025,
+        signatureVoicing=.22 if name=="Afterimage Vault" else .34 if high else .48 if fl==5 else .38,
+        bodyDensity=.17 if name=="Afterimage Vault" else .24 if high else .30,lowWeight=.06 if hp<120 else .025,
         soundLife=.14,analogueOscDrift=.095,analogueVoiceSpread=.05,analogueFilterSpread=.022,
         analogueLabEnabled=0,oscMelt=.07 if high else .12 if fl==5 else .045,
         gain=.59,presetReferenceGain=ref,presetTrim=0,outputSafety=1,declickEnabled=1,
@@ -104,11 +104,14 @@ def state(old,name,db_adjust=0):
     fx('Input',0);fx('Output',0);fx('Wet',100);fx('Protect',0)
     rev,delay=FX[name];space=None;echo=None
     for j,letter in enumerate(chain):
-        pre=f'S{j+1}_';typ={'C':1,'P':11,'G':14,'D':9,'R':10}[letter]
+        pre=f'S{j+1}_';typ={'C':1,'P':11,'G':14,'D':9,'R':10,'U':5}[letter]
         ET.SubElement(cc,'Slot',{'uid':f'orbital-pad-{name.lower().replace(" ","-")}-{j}','id':str(j),'type':str(typ)})
         if typ==1:
             rate,depth,delayms,tone,width,mix=CHORUS[name]
             for k,v in dict(bypass=0,level=0,mode=2,rate=rate,depth=depth,delay=delayms,tone=tone,width=width,mix=mix).items():fx(pre+k,v)
+        elif typ==5:
+            # Mild M/S widening while retaining a mono low end; no polarity inversion.
+            table(pre+'fx5p',[0,0,0,0,20000,20,1,135,142,0,100])
         elif typ==11:
             rate,depth,centre,feedback,mix,stereo=PHASER[name]
             table(pre+'fx11p',[0,0,rate,depth,centre,feedback,mix,stereo,0,0])
