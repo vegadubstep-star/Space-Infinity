@@ -12,3 +12,22 @@ Native rendering and measurement determine technical safety and differentiation.
 - Paul White, Sound On Sound, *Using Effects With Keyboards* (https://www.soundonsound.com/techniques/using-effects-keyboards): different attack times for layers and chorus before reverb suit ensemble pads. The B oscillator attacks separately, and conventional ensemble chains put chorus before the hall/plate.
 - Sound On Sound, *Reverb: First Principles* (https://www.soundonsound.com/techniques/reverb-first-principles): audition the mono sum rather than assuming broad stereo translates.
 - MusicRadar, *Trance gate* (https://www.musicradar.com/news/overused-production-technique-trance-gate): the rhythmic sustained texture provides a contrasting functional pad rather than another slowly swept saw. Eighth Light uses a smoothed pattern with nonzero floors and protected low frequencies.
+
+## Correction from Daniel's listening feedback
+The original WAVs sounded too similar and metallic. Measured actual wet preview
+median L/R correlation was 0.911, with First Light nominal stereo-side RMS 16.3 dB
+below mid and Wide Horizon 16.9 dB below. A direct-Gin revision switches Pad
+states from the older centre-anchored Ensemble geometry to neutral equal-power
+Gin distribution, uses near-full phase randomization (not coherent centre
+pairs), turns off common Signature, Body Density and the post-voice fixed
+low-mid scoop/air shelf, and preserves analogue ZDF and Melt options.
+PWM uses the existing Infinity warp path; it is not misrepresented as a
+direct-stack render. Oscillator ratios, wave blends, register, filter responses
+and attack/decay profiles are deliberately varied. Subsequent actual native
+wet preview median correlation was 0.433 (dry 0.515); First Light wet side/mid
+was -3.1 dB, Wide Horizon -0.8 dB. These are measured differences, not subjective
+approval. All 52 preliminary native 48 kHz/512-sample overlapping eight-note
+stress cases passed; the previous native "premium signature" expectation
+must be updated for intentionally clean Pad states only, not the safety checks.
+Actual individual gain calibration follows the subsequent native dry/wet and
+phrase peak measurements, before the final requalification.

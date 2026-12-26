@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Measure native render quality/variation without mistaking effect level or loudness for a new tone."""
-import argparse, hashlib, itertools, json, math, pathlib, re
+import argparse, hashlib, itertools, json, math, pathlib, re, zipfile
 from clean_recipes import R
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def cos(a,b):return sum(x*y for x,y in zip(a,b))/max(1e-30,math.sqrt(sum(x*x for x in a)*sum(y*y for y in b)))
@@ -12,6 +12,10 @@ def analyze(d,out,strict):
     assert file_sha(b)==proof['refreshed_archive_sha256'] and proof['changed_pad_states']==26 and proof['untouched_states']==93
     data=read(d/'collection-premium-dry_1.json')
     assert len(data)==119 and len({r['name'] for r in data})==119
+    with zipfile.ZipFile(b) as z:
+        manifest=json.loads(z.read('Bank.json'));states={r['name']:r for r in manifest['presets']}
+        assert len(states)==119 and set(states)=={r['name'] for r in data}
+        assert all(r['metrics']['native_input_sha256']==states[r['name']]['sha256'] for r in data)
     pads={r['name']:r for r in data if r['metrics']['category']=='Pads'}
     assert set(pads)==set(R)
     fails=[];levels=[];corrections={}
@@ -54,6 +58,14 @@ def analyze(d,out,strict):
         assert 'PAD_MIGRATION_PASS old=119 replaced=26 backups=26 unchanged=93' in stress
         assert 'PAD_BANK_RESULT cases=52 failures=0' in stress
         assert all(c['pass']=='1' and c['misses']=='0/480' and c['overlap_misses']=='0' and c['alloc']=='0' and c['frees']=='0' for c in cases)
+        # Direct Gin actual route was exercised, not just parameter settings.
+        for c in cases:
+            if c['name'] in ('First Light','Wide Horizon'):
+                assert int(c['tapA'])>0 and int(c['tapB'])>0 and float(c['corr'])<.85, c
+        assert all(r['metrics']['core_clean_direct_gin'] is True and r['metrics']['signature_strength']==0 for r in pads.values())
+        reuse=read(d/'REUSED_NONPAD_AUDIT.json')
+        assert reuse['fresh_native_states']==26 and reuse['reused_native_states']==93
+
         assert '100% tests passed, 0 tests failed out of 109' in (d/'NATIVE_TESTS.txt').read_text(encoding='utf-8-sig')
     assert all(r['passed'] and not r['failures'] for r in data)
     result=dict(factory_count=119,native_passes=119,pads=26,nonpads_unchanged=93,distinct_pairs=len(pairs),closest_pairs=pairs[:15],levels=levels,proposed_calibration_db=corrections,issues=fails,stress_cases=len(cases),stress=cases)

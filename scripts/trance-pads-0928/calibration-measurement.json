@@ -1,0 +1,262 @@
+[
+  {
+    "name": "Afterimage Vault",
+    "mid_lufs": -25.83236324955188,
+    "wet_phrase_rms_dbfs": -26.616233822377655,
+    "measured_gain_db": 2.42,
+    "predicted_mid_lufs": -23.41236324955188,
+    "predicted_wet_rms_dbfs": -24.196233822377657,
+    "predicted_chord_true_peak": 0.4974417127313691,
+    "reference_gain": 14.52
+  },
+  {
+    "name": "Analog Stratus",
+    "mid_lufs": -31.286336576365056,
+    "wet_phrase_rms_dbfs": -29.80381229132192,
+    "measured_gain_db": 6.99,
+    "predicted_mid_lufs": -24.296336576365057,
+    "predicted_wet_rms_dbfs": -22.813812291321916,
+    "predicted_chord_true_peak": 0.38066113244112304,
+    "reference_gain": 11.41933692
+  },
+  {
+    "name": "Convergence",
+    "mid_lufs": -32.60583299094452,
+    "wet_phrase_rms_dbfs": -33.105870194461396,
+    "measured_gain_db": 8.91,
+    "predicted_mid_lufs": -23.69583299094452,
+    "predicted_wet_rms_dbfs": -24.195870194461396,
+    "predicted_chord_true_peak": 0.5904144926124241,
+    "reference_gain": 15.44638791
+  },
+  {
+    "name": "Crimson Orbit",
+    "mid_lufs": -29.764035139796302,
+    "wet_phrase_rms_dbfs": -31.618641159353235,
+    "measured_gain_db": 6.12,
+    "predicted_mid_lufs": -23.6440351397963,
+    "predicted_wet_rms_dbfs": -25.498641159353234,
+    "predicted_chord_true_peak": 0.35154922804445654,
+    "reference_gain": 14.855762810000002
+  },
+  {
+    "name": "Eighth Light",
+    "mid_lufs": -32.83327257299965,
+    "wet_phrase_rms_dbfs": -34.14134895357173,
+    "measured_gain_db": 9.94,
+    "predicted_mid_lufs": -22.89327257299965,
+    "predicted_wet_rms_dbfs": -24.20134895357173,
+    "predicted_chord_true_peak": 0.58111429113174,
+    "reference_gain": 14.95766158
+  },
+  {
+    "name": "Far Meridian",
+    "mid_lufs": -26.046760256344925,
+    "wet_phrase_rms_dbfs": -27.856300612408482,
+    "measured_gain_db": 3.66,
+    "predicted_mid_lufs": -22.386760256344925,
+    "predicted_wet_rms_dbfs": -24.196300612408482,
+    "predicted_chord_true_peak": 0.38986910452554047,
+    "reference_gain": 15.6838531
+  },
+  {
+    "name": "First Light",
+    "mid_lufs": -30.917872278968968,
+    "wet_phrase_rms_dbfs": -31.19547866012131,
+    "measured_gain_db": 7.0,
+    "predicted_mid_lufs": -23.917872278968968,
+    "predicted_wet_rms_dbfs": -24.19547866012131,
+    "predicted_chord_true_peak": 0.5048609453912258,
+    "reference_gain": 13.65971641
+  },
+  {
+    "name": "Fracture Choir",
+    "mid_lufs": -27.75221814079497,
+    "wet_phrase_rms_dbfs": -27.216736604335576,
+    "measured_gain_db": 3.45,
+    "predicted_mid_lufs": -24.30221814079497,
+    "predicted_wet_rms_dbfs": -23.766736604335577,
+    "predicted_chord_true_peak": 0.47115735934851644,
+    "reference_gain": 12.35016516
+  },
+  {
+    "name": "Glacial Beam",
+    "mid_lufs": -31.44794065221988,
+    "wet_phrase_rms_dbfs": -31.800691576143766,
+    "measured_gain_db": 6.3,
+    "predicted_mid_lufs": -25.14794065221988,
+    "predicted_wet_rms_dbfs": -25.500691576143765,
+    "predicted_chord_true_peak": 0.41945595719714024,
+    "reference_gain": 15.79282861
+  },
+  {
+    "name": "Glass Sanctuary",
+    "mid_lufs": -27.43915138087836,
+    "wet_phrase_rms_dbfs": -27.080706370120783,
+    "measured_gain_db": 3.14,
+    "predicted_mid_lufs": -24.29915138087836,
+    "predicted_wet_rms_dbfs": -23.940706370120783,
+    "predicted_chord_true_peak": 0.31923823273039015,
+    "reference_gain": 11.04056934
+  },
+  {
+    "name": "Ice Cathedral",
+    "mid_lufs": -21.7392714519183,
+    "wet_phrase_rms_dbfs": -21.423316629011463,
+    "measured_gain_db": -2.56,
+    "predicted_mid_lufs": -24.299271451918298,
+    "predicted_wet_rms_dbfs": -23.983316629011462,
+    "predicted_chord_true_peak": 0.44058179399105546,
+    "reference_gain": 5.94754876
+  },
+  {
+    "name": "Living Current",
+    "mid_lufs": -31.925449205033775,
+    "wet_phrase_rms_dbfs": -31.56432535291394,
+    "measured_gain_db": 7.63,
+    "predicted_mid_lufs": -24.295449205033776,
+    "predicted_wet_rms_dbfs": -23.93432535291394,
+    "predicted_chord_true_peak": 0.4909678628644277,
+    "reference_gain": 14.17886231
+  },
+  {
+    "name": "Low Altitude Choir",
+    "mid_lufs": -27.785687383401946,
+    "wet_phrase_rms_dbfs": -29.745939377178118,
+    "measured_gain_db": 5.55,
+    "predicted_mid_lufs": -22.235687383401945,
+    "predicted_wet_rms_dbfs": -24.195939377178117,
+    "predicted_chord_true_peak": 0.722322366806552,
+    "reference_gain": 11.92282793
+  },
+  {
+    "name": "Midnight Carrier",
+    "mid_lufs": -30.07335970472124,
+    "wet_phrase_rms_dbfs": -31.368901868029965,
+    "measured_gain_db": 5.87,
+    "predicted_mid_lufs": -24.20335970472124,
+    "predicted_wet_rms_dbfs": -25.498901868029964,
+    "predicted_chord_true_peak": 0.553445687286784,
+    "reference_gain": 14.31657873
+  },
+  {
+    "name": "Open Water",
+    "mid_lufs": -29.336416016221747,
+    "wet_phrase_rms_dbfs": -28.49031861543276,
+    "measured_gain_db": 5.04,
+    "predicted_mid_lufs": -24.296416016221748,
+    "predicted_wet_rms_dbfs": -23.45031861543276,
+    "predicted_chord_true_peak": 0.4231038015575103,
+    "reference_gain": 11.59156927
+  },
+  {
+    "name": "Quiet Parallax",
+    "mid_lufs": -28.320982456599857,
+    "wet_phrase_rms_dbfs": -27.022518282354167,
+    "measured_gain_db": 4.02,
+    "predicted_mid_lufs": -24.300982456599858,
+    "predicted_wet_rms_dbfs": -23.002518282354167,
+    "predicted_chord_true_peak": 0.33252680998723505,
+    "reference_gain": 11.46151789
+  },
+  {
+    "name": "Saffron Float",
+    "mid_lufs": -33.46728564139323,
+    "wet_phrase_rms_dbfs": -33.447538079132414,
+    "measured_gain_db": 9.25,
+    "predicted_mid_lufs": -24.217285641393232,
+    "predicted_wet_rms_dbfs": -24.197538079132414,
+    "predicted_chord_true_peak": 0.4187586068712676,
+    "reference_gain": 12.95050767
+  },
+  {
+    "name": "Silicate Air",
+    "mid_lufs": -31.847137075197168,
+    "wet_phrase_rms_dbfs": -33.608726770727124,
+    "measured_gain_db": 8.11,
+    "predicted_mid_lufs": -23.737137075197168,
+    "predicted_wet_rms_dbfs": -25.498726770727124,
+    "predicted_chord_true_peak": 0.42423546925961697,
+    "reference_gain": 14.861757729999999
+  },
+  {
+    "name": "Silk Foundry",
+    "mid_lufs": -31.26164731969204,
+    "wet_phrase_rms_dbfs": -29.775588943090877,
+    "measured_gain_db": 6.96,
+    "predicted_mid_lufs": -24.30164731969204,
+    "predicted_wet_rms_dbfs": -22.815588943090876,
+    "predicted_chord_true_peak": 0.3817984028246575,
+    "reference_gain": 13.774376310000001
+  },
+  {
+    "name": "Soft Apparition",
+    "mid_lufs": -29.59332149241228,
+    "wet_phrase_rms_dbfs": -29.35082105442173,
+    "measured_gain_db": 5.29,
+    "predicted_mid_lufs": -24.30332149241228,
+    "predicted_wet_rms_dbfs": -24.06082105442173,
+    "predicted_chord_true_peak": 0.4130728908294635,
+    "reference_gain": 11.611515749999999
+  },
+  {
+    "name": "Starfield Crossing",
+    "mid_lufs": -26.69732401871123,
+    "wet_phrase_rms_dbfs": -27.89075658621443,
+    "measured_gain_db": 3.69,
+    "predicted_mid_lufs": -23.00732401871123,
+    "predicted_wet_rms_dbfs": -24.20075658621443,
+    "predicted_chord_true_peak": 0.43068018734808505,
+    "reference_gain": 14.0271885
+  },
+  {
+    "name": "Velvet Atlas",
+    "mid_lufs": -32.15803478520571,
+    "wet_phrase_rms_dbfs": -31.245961456260474,
+    "measured_gain_db": 7.86,
+    "predicted_mid_lufs": -24.298034785205708,
+    "predicted_wet_rms_dbfs": -23.385961456260475,
+    "predicted_chord_true_peak": 0.3962292439209973,
+    "reference_gain": 12.563020269999999
+  },
+  {
+    "name": "Wide Horizon",
+    "mid_lufs": -31.58771723911659,
+    "wet_phrase_rms_dbfs": -31.040127775994833,
+    "measured_gain_db": 7.29,
+    "predicted_mid_lufs": -24.29771723911659,
+    "predicted_wet_rms_dbfs": -23.750127775994834,
+    "predicted_chord_true_peak": 0.4447362442744293,
+    "reference_gain": 13.59746913
+  },
+  {
+    "name": "Polar Chorus",
+    "mid_lufs": -36.135296533608354,
+    "wet_phrase_rms_dbfs": -34.781374520999215,
+    "measured_gain_db": 11.8,
+    "predicted_mid_lufs": -24.335296533608354,
+    "predicted_wet_rms_dbfs": -22.981374520999214,
+    "predicted_chord_true_peak": 0.4246174125797866,
+    "reference_gain": 16.12951508
+  },
+  {
+    "name": "Lunar Choir",
+    "mid_lufs": -32.07745201526639,
+    "wet_phrase_rms_dbfs": -32.854352935436786,
+    "measured_gain_db": 7.35,
+    "predicted_mid_lufs": -24.727452015266387,
+    "predicted_wet_rms_dbfs": -25.504352935436785,
+    "predicted_chord_true_peak": 0.3859481776709531,
+    "reference_gain": 15.97017766
+  },
+  {
+    "name": "Nebula Strings",
+    "mid_lufs": -26.093476655493937,
+    "wet_phrase_rms_dbfs": -28.6307222998296,
+    "measured_gain_db": 4.43,
+    "predicted_mid_lufs": -21.663476655493938,
+    "predicted_wet_rms_dbfs": -24.2007222998296,
+    "predicted_chord_true_peak": 0.5736886673269583,
+    "reference_gain": 13.48009841
+  }
+]
