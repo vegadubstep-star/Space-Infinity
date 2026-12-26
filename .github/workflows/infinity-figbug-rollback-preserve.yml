@@ -1,0 +1,56 @@
+name: Preserve verified Infinity Windows rollback inputs
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-figbug-rollback-preserve.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified
+          run-id: 50499417813
+          github-token: ${{ github.token }}
+          path: verified-original
+      - name: Verify original rollback installer, portable VST3, and factory states
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile,io
+          root=Path('verified-original')
+          def one(n):
+              a=list(root.rglob(n));assert len(a)==1,(n,a);return a[0]
+          def sha(p):
+              with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+          proof=json.loads(one('Provenance.json').read_text(encoding='utf-8-sig'))
+          assert proof['commit']=='ebf805e2f38e2148f35be90212158c2ee6ec4cd8' and str(proof['workflow_run'])=='50499417813' and proof['platform']=='windows'
+          assert proof['native_ctest_passed']==55 and proof['native_factory_passed']==119
+          setup=one('SPACE_INFINITY_0.9.27_Windows_x64_Setup.exe')
+          portable=one('SPACE_INFINITY_0.9.27_Windows_x64_VST3.zip')
+          assert sha(setup)==proof['setup_sha256']=='bacd8514f17fdc2540f82660643f41a73b29c632356316b0fd1f39f0e24f9880'
+          assert sha(portable)==proof['portable_sha256']=='e8dde014026c12d405e15b16766a54f9bab05e2fd5ad0e994cb989f2c0d0c0a2'
+          with zipfile.ZipFile(portable)as z:
+              assert z.testzip()is None
+              bank=z.read('SPACE INFINITY.vst3/Contents/Resources/Space-Infinity-Factory-Batch.zip')
+          assert hashlib.sha256(bank).hexdigest()==proof['factory_sha256']=='79d599c6abc0299d5202b409f4b80d8f14cbca1dba5848c2020dea8a745c5067'
+          with zipfile.ZipFile(io.BytesIO(bank))as z:
+              assert z.testzip()is None
+              manifest=json.loads(z.read('Bank.json'))
+              assert len(manifest['presets'])==119
+              for p in manifest['presets']:assert hashlib.sha256(z.read(p['file'])).hexdigest()==p['sha256']
+          print('VERIFIED ORIGINAL ROLLBACK INPUTS PRESERVED')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          path: verified-original/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
