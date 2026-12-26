@@ -103,17 +103,39 @@ jobs:
           $ErrorActionPreference = 'Stop'
           & scripts/verify-windows-release.ps1 | Tee-Object -FilePath release/audit/INSTALLER_TESTS.txt
       - name: Actual old to experimental to old installation and VST3 state rollback
+        id: rollback
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           & scripts/verify_experimental_rollback_0928.ps1 | Tee-Object -FilePath release/audit/ROLLBACK_TESTS.txt
       - name: Assemble qualified eight-voice private test ZIP and CRC verify
-        run: python scripts/package_figbug_windows_0928.py
+        id: package
+        run: |
+          python scripts/package_figbug_windows_0928.py
+          python scripts/compact_figbug_delivery_0928.py release/Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test.zip
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && env.FIGBUG_COMPACT == '1'
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Installer-Test
+          path: release/Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Installer-Test.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: success() && env.FIGBUG_COMPACT != '1'
         with:
           name: Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test
           path: release/Space-Infinity-0.9.28-Windows-x64-FigBug-8Voice-Test.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.rollback.outcome == 'success' && steps.package.outcome == 'failure'
+        with:
+          name: infinity-figbug-verified-binaries-recovery
+          path: |
+            release/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe
+            release/SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
