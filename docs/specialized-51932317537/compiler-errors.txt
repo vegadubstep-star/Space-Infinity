@@ -1,0 +1,53 @@
+2026-12-26T10:12:34.2315189Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3365,25): warning C4458: declaration of 'timing' hides class member [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:34.2788199Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4260,1):
+2026-12-26T10:12:34.3101689Z       see declaration of 'SpaceInfinityProcessor::renderBlock::<lambda_dc126fb799f1afa07e43bc2ef0b21bb2>::()::<lambda_d21bc347f58f8ec6aa566e5c2b81f07c>::timing'
+2026-12-26T10:12:34.3751583Z   
+2026-12-26T10:12:34.4236017Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3444,34): warning C4127: conditional expression is constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:34.4820287Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3444,34):
+2026-12-26T10:12:34.5132520Z       consider using 'if constexpr' statement instead
+2026-12-26T10:12:34.5761167Z   
+2026-12-26T10:12:34.6227344Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3823,34): error C2131: expression did not evaluate to a constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:34.6851972Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3823,34):
+2026-12-26T10:12:34.7163720Z       failure was caused by a read of a variable outside its lifetime
+2026-12-26T10:12:34.7791580Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3823,34):
+2026-12-26T10:12:34.8259407Z       see usage of 'this'
+2026-12-26T10:12:34.8884624Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3823,34):
+2026-12-26T10:12:34.9196440Z       the template instantiation context (the oldest one first) is
+2026-12-26T10:12:34.9822875Z           D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4079,13):
+2026-12-26T10:12:35.0026958Z           see reference to function template instantiation 'void SpaceInfinityProcessor::renderBlock::<lambda_dc126fb799f1afa07e43bc2ef0b21bb2>::()::<lambda_d21bc347f58f8ec6aa566e5c2b81f07c>::()::<lambda_d8fa3fda57f8dfaff499c8eea93863a6>::operator ()<std::array<double,16>>(infinity::OscillatorPhaseBank &,double,const std::array<double,16> &,int,int,float,float,float,float,double,int,float,float,float,int) const' being compiled
+2026-12-26T10:12:35.0258489Z   
+2026-12-26T10:12:35.0804697Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3837,38): error C2131: expression did not evaluate to a constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.0839516Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3837,38):
+2026-12-26T10:12:35.0845634Z       failure was caused by a read of a variable outside its lifetime
+2026-12-26T10:12:35.0847042Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3837,38):
+2026-12-26T10:12:35.0848804Z       see usage of 'this'
+2026-12-26T10:12:35.1075184Z   
+2026-12-26T10:12:35.1237677Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4091,31): warning C4127: conditional expression is constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.2167038Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4091,31):
+2026-12-26T10:12:35.2794427Z       consider using 'if constexpr' statement instead
+2026-12-26T10:12:35.3112893Z   
+2026-12-26T10:12:35.3268745Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4093,31): warning C4127: conditional expression is constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.4206563Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4093,31):
+2026-12-26T10:12:35.4308305Z       consider using 'if constexpr' statement instead
+2026-12-26T10:12:35.4311480Z   
+2026-12-26T10:12:35.4314320Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4094,31): warning C4127: conditional expression is constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.4830457Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4094,31):
+2026-12-26T10:12:35.5143422Z       consider using 'if constexpr' statement instead
+2026-12-26T10:12:35.5265502Z   
+2026-12-26T10:12:35.6240411Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4203,63): warning C4244: '=': conversion from 'double' to 'float', possible loss of data [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.6868853Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4222,50): warning C4457: declaration of 'result' hides function parameter [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.7177067Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4260,1):
+2026-12-26T10:12:35.8274148Z       see declaration of 'result'
+2026-12-26T10:12:35.8903904Z   
+2026-12-26T10:12:35.9213992Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4230,28): warning C4457: declaration of 'result' hides function parameter [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:35.9216179Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4260,1):
+2026-12-26T10:12:36.0158938Z       see declaration of 'result'
+2026-12-26T10:12:36.0940637Z   
+2026-12-26T10:12:36.1258060Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4235,56): warning C4127: conditional expression is constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:36.2196842Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(4235,56):
+2026-12-26T10:12:36.2979927Z       consider using 'if constexpr' statement instead
+2026-12-26T10:12:36.3159665Z   
+2026-12-26T10:12:36.3290456Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3381,30): warning C4127: conditional expression is constant [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T10:12:36.4228238Z       D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(3381,30):
+2026-12-26T10:12:36.5012231Z       consider using 'if constexpr' statement instead
+2026-12-26T10:12:36.5164461Z   

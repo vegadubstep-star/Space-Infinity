@@ -49,7 +49,7 @@ stack=stack.replace("geometry.total","tapCount")
 pat="const auto& geometry=stackGeometry[size_t(oscillator)];const auto& settings=unisonSettings[size_t(oscillator)];"
 stack=once(stack,pat,pat+"\n                const int tapCount=specialized?16:geometry.total;")
 stack=once(stack,"const auto f=shape==30?ownedQuality->frameRead(scan):physicalWaveBankForPadProbe().frameRead(shape,scan);","""infinity::CustomTableQuality::FrameRead f;
-                    if constexpr(specialized){
+                    if(specialized&&frameReads!=nullptr){
                         const auto& selected=(*frameReads)[oscIndex];
                         if(selected.valid&&selected.scan==scan){
                             f=selected.value;
@@ -65,7 +65,7 @@ original="""infinity::renderAdjacentTable16(phaseBank.data(),rates.data(),unison
                             geometry.weights.data(),geometry.stereoSpread.data(),rate,baseLod,allTopMip,
                             band,stackLevel,width,raw,rawSide);"""
 stack=once(stack,original,"""const float* packed=nullptr;
-                        if constexpr(specialized){const auto& selected=(*frameReads)[oscIndex];if(selected.valid&&selected.scan==scan)packed=selected.packed;}
+                        if(specialized&&frameReads!=nullptr){const auto& selected=(*frameReads)[oscIndex];if(selected.valid&&selected.scan==scan)packed=selected.packed;}
                         if(packed){
                             alignas(32) std::array<double,16> shadow;
                             float refMid=raw,refSide=rawSide;
