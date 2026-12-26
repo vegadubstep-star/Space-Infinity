@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 120
     env:
       PAD_FRAME_BANK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-frame-bank]') }}
+      PAD_NOTE_TILES: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-note-tiles]') }}
       PAD_STACK_QUICK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-stack-quick]') }}
       CLEAN_WARP_ONLY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-clean-warp-source]') || contains(github.event.head_commit.message, '[qa-clean-warp-packed]') || contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]') || (contains(github.event.head_commit.message, '[qa-warp-drive-dependency]') || (contains(github.event.head_commit.message, '[qa-warp-lifecycle-reference]') || (contains(github.event.head_commit.message, '[qa-warp-age-gain]') || (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]'))))))))))) }}
       CLEAN_WARP_CONTINUITY: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[qa-warp-continuity]') || contains(github.event.head_commit.message, '[qa-warp-partial]') || contains(github.event.head_commit.message, '[qa-warp-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate]') || (contains(github.event.head_commit.message, '[qa-warp-amp-dependencies]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-stage]') || (contains(github.event.head_commit.message, '[qa-warp-aggregate-direct]') || (contains(github.event.head_commit.message, '[qa-warp-drive-dependency]') || (contains(github.event.head_commit.message, '[qa-warp-lifecycle-reference]') || (contains(github.event.head_commit.message, '[qa-warp-age-gain]') || (contains(github.event.head_commit.message, '[qa-warp-age-onset-filter]') || (contains(github.event.head_commit.message, '[qa-warp-tail-age]') || contains(github.event.head_commit.message, '[qa-warp-pending-drain]'))))))))))) }}
@@ -115,6 +116,9 @@ jobs:
           cp scripts/research-pad-frame-bank-0928/PadFrameBank0928.h native-vst3/Source/
           cp scripts/research-pad-frame-bank-0928/PadFrameBank0928.cpp native-vst3/Source/
           python scripts/inject_pad_frame_bank_0928.py
+      - name: Inject exact serial independent-note tile
+        if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.PAD_NOTE_TILES == 'true'
+        run: python scripts/inject_pad_note_tiles_0928.py
       - name: Prepare exact factory inputs and voice-count instrumentation
         run: |
           python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
@@ -159,7 +163,9 @@ jobs:
       - name: Actual 4x paired real factory pad quick test and exact output comparison
         if: env.PAD_STACK_QUICK == 'true' && steps.compile.outcome == 'success'
         run: |
-          if [ "$PAD_FRAME_BANK" = true ]; then
+          if [ "$PAD_NOTE_TILES" = true ]; then
+            python scripts/run_pad_note_tiles_0928.py
+          elif [ "$PAD_FRAME_BANK" = true ]; then
             python scripts/run_pad_frame_bank_0928.py
           else
             python scripts/run_pad_stack_quick_0928.py
