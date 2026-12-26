@@ -1,0 +1,67 @@
+name: Infinity FigBug oscillator core qualification
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - 'native-vst3/Source/FigBug*'
+      - 'native-vst3/Source/RebuiltUnisonCore.h'
+      - 'native-vst3/ThirdParty/FigBug/**'
+      - 'native-vst3/Tests/FigBug*'
+      - '.github/workflows/infinity-figbug-core.yml'
+  workflow_dispatch:
+jobs:
+  standalone-windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile pinned upstream oscillator and the native-rate adaptation
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 1
+          mkdir core-audit
+          cl /nologo /std:c++20 /O2 /EHsc /fp:precise /DNDEBUG native-vst3\Tests\FigBugOriginalCore.cpp /Fe:core-audit\original.exe
+          if errorlevel 1 exit /b 1
+          cl /nologo /std:c++20 /O2 /EHsc /fp:precise /arch:AVX2 /DNDEBUG native-vst3\Tests\FigBugWavetableEngineCore.cpp /Fe:core-audit\adapted.exe
+      - name: Upstream 8-voice deadline gate (no full plugin claim)
+        shell: pwsh
+        run: |
+          & core-audit/original.exe --strict | Tee-Object core-audit/upstream-results.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Original oscillator standalone deadline gate failed.' }
+      - name: Adapted full voice and pitch ramp diagnostic
+        if: always()
+        shell: pwsh
+        run: |
+          if (!(Test-Path core-audit/adapted.exe)) { throw 'Adapted executable missing' }
+          & core-audit/adapted.exe | Tee-Object core-audit/adapted-results.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Adaptation correctness gate failed.' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figbug-core-windows
+          path: core-audit/*.txt
+  standalone-mac:
+    runs-on: macos-14
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile direct upstream and adapted portable core
+        run: |
+          mkdir core-audit
+          c++ -std=c++20 -O3 -DNDEBUG -ffp-contract=off native-vst3/Tests/FigBugOriginalCore.cpp -o core-audit/original
+          c++ -std=c++20 -O3 -DNDEBUG -ffp-contract=off native-vst3/Tests/FigBugWavetableEngineCore.cpp -o core-audit/adapted
+      - name: Upstream eight-voice deadline gate
+        run: |
+          set -o pipefail
+          core-audit/original --strict | tee core-audit/upstream-results.txt
+      - name: Portable adaptation correctness
+        if: always()
+        run: |
+          set -o pipefail
+          core-audit/adapted | tee core-audit/adapted-results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figbug-core-mac
+          path: core-audit/*.txt
