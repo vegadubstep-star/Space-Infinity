@@ -1,0 +1,88 @@
+{
+  "artifact_size": 485091968,
+  "sha256": "596e78be1de2f452def33a83998b146e9175f9a665e3bc962df939b073e06c74",
+  "crc_members": 2563,
+  "machine": "Windows-2022Server-10.0.20348-SP0",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "trace_count": 744,
+  "callbacks": 948888,
+  "allocation_plus_deletion_events": 0,
+  "full24_release16_no_midi": 460056,
+  "full24_misses": 94016,
+  "factory_passed": 119,
+  "audio_fixtures": 144,
+  "factors": {
+    "4x": {
+      "callbacks": 79074,
+      "misses": 46476,
+      "deadline_pass_cases": 8,
+      "audio_review_cases": 0
+    },
+    "1x": {
+      "callbacks": 79074,
+      "misses": 12942,
+      "deadline_pass_cases": 28,
+      "audio_review_cases": 27
+    },
+    "1x-hq-prev": {
+      "callbacks": 79074,
+      "misses": 12944,
+      "deadline_pass_cases": 26,
+      "audio_review_cases": 26
+    },
+    "1x-hq": {
+      "callbacks": 79074,
+      "misses": 12950,
+      "deadline_pass_cases": 25,
+      "audio_review_cases": 26
+    },
+    "1x-hq-mip-prev": {
+      "callbacks": 79074,
+      "misses": 17916,
+      "deadline_pass_cases": 21,
+      "audio_review_cases": 25
+    },
+    "1x-hq-mip-four": {
+      "callbacks": 79074,
+      "misses": 170,
+      "deadline_pass_cases": 26,
+      "audio_review_cases": 25
+    },
+    "1x-hq-mip": {
+      "callbacks": 79074,
+      "misses": 58,
+      "deadline_pass_cases": 26,
+      "audio_review_cases": 25
+    },
+    "1x-hq-triangle": {
+      "callbacks": 79074,
+      "misses": 114,
+      "deadline_pass_cases": 24,
+      "audio_review_cases": 25
+    },
+    "1x-hq-triangle-vector": {
+      "callbacks": 79074,
+      "misses": 104,
+      "deadline_pass_cases": 24,
+      "audio_review_cases": 25
+    },
+    "1x-hq-compact-mixed": {
+      "callbacks": 79074,
+      "misses": 67,
+      "deadline_pass_cases": 28,
+      "audio_review_cases": 25
+    },
+    "1x-hq-note-shared": {
+      "callbacks": 79074,
+      "misses": 71,
+      "deadline_pass_cases": 27,
+      "audio_review_cases": 25
+    },
+    "1x-hq-attack-shared": {
+      "callbacks": 79074,
+      "misses": 67,
+      "deadline_pass_cases": 25,
+      "audio_review_cases": 25
+    }
+  }
+}
