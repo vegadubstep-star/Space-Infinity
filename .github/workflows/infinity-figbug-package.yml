@@ -96,7 +96,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          & scripts/package-windows.ps1 -InnoCompiler $env:INFINITY_ISCC
+          & scripts/package-windows.ps1 -InnoCompiler $env:INFINITY_ISCC -VerifiedBinarySha256 '3d13cdd5b5403c7c694032ff17442ea524f08b378d997c417a135ef89966233e'
       - name: Actual fresh, in-use protection, upgrade and removal tests
         shell: pwsh
         run: |

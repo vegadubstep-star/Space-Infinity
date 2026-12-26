@@ -1,4 +1,4 @@
-param([string]$InnoCompiler)
+param([string]$InnoCompiler, [string]$VerifiedBinarySha256 = '')
 $ErrorActionPreference = "Stop"
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 if (-not $InnoCompiler) {
@@ -10,9 +10,17 @@ if (-not (Test-Path -LiteralPath $InnoCompiler -PathType Leaf)) {
     throw "Install Inno Setup 6 or supply its compiler path using -InnoCompiler."
 }
 
-& (Join-Path $PSScriptRoot "build-windows.ps1") -Configuration Release
 $bundle = Join-Path $ProjectRoot "native-vst3\build\SpaceInfinity_artefacts\Release\VST3\SPACE INFINITY.vst3"
 $plugin = Join-Path $bundle "Contents\x86_64-win\SPACE INFINITY.vst3"
+if ($VerifiedBinarySha256) {
+    if ($VerifiedBinarySha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid qualified binary SHA-256.' }
+    if (!(Test-Path -LiteralPath $plugin -PathType Leaf) -or (Get-FileHash -LiteralPath $plugin).Hash.ToLower() -ne $VerifiedBinarySha256.ToLower()) {
+        throw 'Cached VST3 does not match the qualified production binary.'
+    }
+    Write-Host "Packaging existing byte-identical qualified VST3; no rebuild: $VerifiedBinarySha256"
+} else {
+    & (Join-Path $PSScriptRoot "build-windows.ps1") -Configuration Release
+}
 if (-not (Test-Path -LiteralPath $plugin -PathType Leaf)) {
     throw "The Windows x64 VST3 module is missing from the build output."
 }
@@ -57,6 +65,9 @@ if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "Installer outp
 
 $archive = Join-Path $release "SPACE_INFINITY_${version}_Windows_x64_VST3.zip"
 Compress-Archive -LiteralPath $bundle -DestinationPath $archive -Force
+if ($VerifiedBinarySha256 -and (Get-FileHash -LiteralPath $plugin).Hash.ToLower() -ne $VerifiedBinarySha256.ToLower()) {
+    throw 'Qualified VST3 changed during packaging.'
+}
 Get-FileHash -Algorithm SHA256 -LiteralPath $setup,$archive
 
 
