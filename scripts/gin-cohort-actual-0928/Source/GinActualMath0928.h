@@ -4,7 +4,7 @@
 // the source Bank, explicitly constructed at prepareToPlay, never on audio.
 #include <algorithm>
 #include <array>
-#include <bit>
+#include <cstring>
 #include <cmath>
 #include <cstdint>
 namespace infinity::gin0928::math {
@@ -39,7 +39,12 @@ inline float exp2(float x)noexcept {
     double c=1./362880.;
     c=c*r+1./40320.;c=c*r+1./5040.;c=c*r+1./720.;
     c=c*r+1./120.;c=c*r+1./24.;c=c*r+1./6.;c=c*r+.5;c=c*r+1.;c=c*r+1.;
-    const auto scale=std::bit_cast<double>(uint64_t(1023+n)<<52);
+    // Project's actual processor target is C++17; memcpy is exact portable
+    // object-representation transfer (not aliasing or a C++20 bit_cast).
+    const uint64_t bits=uint64_t(1023+n)<<52;
+    double scale;
+    static_assert(sizeof(scale)==sizeof(bits),"binary64 scale storage");
+    std::memcpy(&scale,&bits,sizeof(scale));
     return float(c*scale);
 }
 }

@@ -1,0 +1,48 @@
+2026-12-26T20:06:37.2841377Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:07:02.8209204Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:07:02.9713467Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:07:03.7803474Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:07:03.8861313Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:07:04.0044080Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:07:04.1112308Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:08:03.6609938Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:09:42.1862508Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:10:47.4430986Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:47.6719451Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:47.8503479Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:47.9724782Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:47.9918796Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:48.1636936Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:48.2729769Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:48.4604461Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:51.0408253Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:51.4019617Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:51.4957027Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:51.6983336Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:51.8905803Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0180077Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0184122Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0187789Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0201392Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0207100Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0210517Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:10:52.0213477Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1957263Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1971111Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1973363Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1975367Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1978969Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1982179Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1984348Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.1986309Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.2042369Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.2045758Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.2047721Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:01.2049767Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:13.4954110Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2039: 'bit_cast': is not a member of 'std' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:13.4963164Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,27): error C2065: 'bit_cast': undeclared identifier [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:13.4971446Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(42,36): error C2062: type 'double' unexpected [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:13.4973335Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\GinActualMath0928.h(43,20): error C3536: 'scale': cannot be used before it is initialized [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-26T20:11:15.7696247Z ##[error]Process completed with exit code 1.
+2026-12-26T20:11:15.7957013Z   GIN_COHORT_ACTUAL: true
+2026-12-26T20:11:15.9320472Z ##[warning]No files were found with the provided path: release/native-edge-quality/

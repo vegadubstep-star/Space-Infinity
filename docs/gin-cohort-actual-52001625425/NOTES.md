@@ -1,0 +1,5 @@
+# Native compile failure, exact correction
+
+Actual run 52001625425 job 160782985196, commit 8376a890de9e2f649e7a8a04da489a4588d80fc8, tree 692c42181a7e20289481af0c03ae5f0ba97a2028. All scoped injections and CMake configure completed. Actual MSVC main processor compile failed at GinActualMath0928.h line42 because the processor target is C++17 and std::bit_cast is C++20. Repeated errors C2039/C2065/C2062/C3536 only on that expression. No artifact, audio or timing outcome. Do not infer native candidate behavior.
+
+Use exact binary64 representation transfer through std::memcpy instead of std::bit_cast; same bits, no type punning/undefined aliasing, same bounded polynomial, same scaling. No changes to the signal path, study scope, quality gates, or workflow markers. Local C++17 baseline and AVX2 source TU compile, C++20 direct test (as native target is configured) and same differential passed in cpp17-local.log. This corrects the demonstrated build issue; native success unknown until actual next job.
