@@ -1,0 +1,75 @@
+name: Infinity exact-binary VST3 state diagnostic
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-figbug-state-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  state-diagnostic:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-ensemble-mono-fix-9361cbfcb6724017d7a9ffb4572fa943bdb6daf1
+          fail-on-cache-miss: true
+      - name: Build only diagnostic host against identical source and verify plugin
+        run: |
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,os,subprocess
+          base='9361cbfcb6724017d7a9ffb4572fa943bdb6daf1'
+          subprocess.run(['git','diff','--quiet',base,'HEAD','--','native-vst3'],check=True)
+          time=int(subprocess.check_output(['git','show','-s','--format=%ct',base],text=True))
+          for name in subprocess.check_output(['git','ls-files','-z','native-vst3']).decode().split('\0'):
+              if name and Path(name).is_file() and not name.startswith('native-vst3/build/'):os.utime(name,(time,time))
+          PY
+          cmake --build native-vst3/build --config Release --target SpaceInfinityExperimentalStateHost --parallel 2
+      - name: Actual 0.9.27 to 0.9.27 and 0.9.28 to 0.9.27 VST3 state tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $new = Get-Item 'native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3'
+          $newBinary=Join-Path $new.FullName 'Contents/x86_64-win/SPACE INFINITY.vst3'
+          if ((Get-FileHash -LiteralPath $newBinary).Hash.ToLower() -ne '3d13cdd5b5403c7c694032ff17442ea524f08b378d997c417a135ef89966233e') { throw 'Qualified VST3 mismatch' }
+          $oldPort=Get-ChildItem release/rollback0927 -Recurse -Filter 'SPACE_INFINITY_0.9.27_Windows_x64_VST3.zip'
+          $proof=Get-ChildItem release/rollback0927 -Recurse -Filter 'Provenance.json'
+          if (@($oldPort).Count -ne 1 -or @($proof).Count -ne 1) { throw 'Missing baseline' }
+          $p=Get-Content -Raw $proof.FullName | ConvertFrom-Json
+          if ((Get-FileHash $oldPort.FullName).Hash.ToLower() -ne $p.portable_sha256) { throw 'Baseline digest mismatch' }
+          $temp=Join-Path $env:RUNNER_TEMP 'infinity-state-diagnostic'
+          New-Item -ItemType Directory -Force $temp | Out-Null
+          Expand-Archive -LiteralPath $oldPort.FullName -DestinationPath $temp
+          $old=Join-Path $temp 'SPACE INFINITY.vst3'
+          $hostExe=(Get-Item 'native-vst3/build/SpaceInfinityExperimentalStateHost_artefacts/Release/SpaceInfinityExperimentalStateHost.exe').FullName
+          function Test-State($op, $bundle, $from, $to) {
+            & $hostExe $op $bundle $from $to
+            if ($LASTEXITCODE -ne 0) { throw "Diagnostic state test failed: $op $bundle" }
+          }
+          Test-State capture $old 'unused' (Join-Path $temp 'oldstate')
+          Test-State restore $old (Join-Path $temp 'oldstate') (Join-Path $temp 'oldcontrol')
+          Write-Host 'OLD-OLD CONTROL PASSED'
+          Test-State restore $new.FullName (Join-Path $temp 'oldstate') (Join-Path $temp 'newstate')
+          Test-State restore $old (Join-Path $temp 'newstate') (Join-Path $temp 'backstate')
+          Write-Host 'EXACT VST3 STATE DIAGNOSTIC PASSED'
