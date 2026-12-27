@@ -8,7 +8,8 @@
 class PresetLibrary {
 public:
     static juce::String browseCategory(const juce::String& category){
-        const auto c=category.toLowerCase();
+        const auto cleaned=category.trim();
+        const auto c=cleaned.toLowerCase();
         if(c.contains("bass"))return "Bass";
         if(c.contains("lead"))return "Lead";
         if(c.contains("pluck"))return "Pluck";
@@ -16,8 +17,13 @@ public:
         if(c.contains("string"))return "Strings";
         if(c.contains("piano")||c.contains("keys"))return "Piano & Keys";
         if(c.contains("arp")||c.contains("sequence")||c=="motion")return "Arps & Sequences";
-        if(c.contains("choir")||c=="voices")return "Choir & Voices";
-        return category;
+        if(c.contains("choir")||c=="voices"||c=="voice")return "Choir & Voices";
+        if(c.contains("stab"))return "Stabs";
+        if(c=="instrument"||c=="instruments")return "Instruments";
+        if(c=="init")return "Init";
+        if(c=="utility")return "Utility";
+        if(c=="user")return "User";
+        return cleaned.isEmpty()?juce::String("Other"):cleaned;
     }
     static juce::String processLockName(const juce::File& folder,const juce::String& kind){
        #if JUCE_WINDOWS
@@ -38,6 +44,21 @@ public:
        #endif
     }
     struct Entry {juce::String key,name,category,file;int factory=-1;juce::String creator,tags;bool detailsEdited=false;juce::String bankId,bankName;};
+    // Group a display-only permutation, not the persisted bank or any stable key.
+    // Sorting inside a type remains the caller's choice (manual, name, recent).
+    static void groupBrowseIndices(const std::vector<Entry>& entries,std::vector<int>& order,bool alphabeticalCategories=false){
+        const juce::StringArray preferred{"Init","Utility","Bass","Lead","Pads","Pluck","Stabs","Arps & Sequences","Piano & Keys","Strings","Choir & Voices","Instruments","FX","User"};
+        std::vector<juce::String> roles;roles.reserve(entries.size());
+        for(const auto& entry:entries)roles.push_back(browseCategory(entry.category));
+        std::stable_sort(order.begin(),order.end(),[&](int a,int b){
+            const auto& left=roles[size_t(a)];const auto& right=roles[size_t(b)];
+            if(!alphabeticalCategories){
+                const auto rank=[&](const juce::String& role){const int n=preferred.indexOf(role,true);return n<0?preferred.size():n;};
+                const auto l=rank(left),r=rank(right);if(l!=r)return l<r;
+            }
+            return left.compareIgnoreCase(right)<0;
+        });
+    }
     static constexpr auto padBankId="OT_LIFT_LOW_END";
     static constexpr auto currentFactoryBankId="OT_Factory_Batch";
     static constexpr auto polishedFactoryBankId="OT_Factory_200";

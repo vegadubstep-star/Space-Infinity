@@ -1,4 +1,4 @@
-name: Infinity private 200-bank capable Windows test build
+name: Infinity private 200-bank grouped browser and overwrite Windows test
 on:
   push:
     branches: ['codex/filter-continuity-audit-0928']
@@ -49,7 +49,7 @@ jobs:
           $ErrorActionPreference='Stop'
           ctest --test-dir native-vst3/build -C Release --output-on-failure -R '^(SpaceInfinityHardwareUI|SpaceInfinityPresetManagement|SpaceInfinityInstalledBank|SpaceInfinityModulationWorkflow|SpaceInfinitySmoke)$' | Tee-Object release/filter-audit/regression.log
           if ($LASTEXITCODE -ne 0) { throw 'Targeted native regression failed' }
-      - name: Test new 200 import and legacy-owner preservation with generic structural fixture
+      - name: Test 200-bank grouped browser, overwrite and legacy-owner preservation with generic structural fixture
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -63,7 +63,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Generic fixture generation failed' }
           try {
             & $exe.FullName --polished-factory-test | Tee-Object release/filter-audit/polished-factory-native.log
-            if ($LASTEXITCODE -ne 0) { throw 'Native 200 factory migration / cue test failed' }
+            if ($LASTEXITCODE -ne 0) { throw 'Native 200 factory migration / grouped browser / overwrite / cue test failed' }
           } finally { Remove-Item -LiteralPath $bank -Force }
       - name: Locate or install free Inno Setup compiler
         shell: pwsh
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: Infinity-0928-200-Bank-Capable-Generic-Windows-Test
+          name: Infinity-0928-200-Grouped-Browser-Generic-Windows-Test
           path: |
             release/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe
             release/SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip
@@ -101,6 +101,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: Infinity-0928-200-Bank-Capable-Diagnostics
+          name: Infinity-0928-200-Grouped-Browser-Diagnostics
           path: release/filter-audit/
           retention-days: 7

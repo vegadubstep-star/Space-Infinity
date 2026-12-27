@@ -148,7 +148,7 @@ static int runPresetSmokeImpl(){
     for(int i=0;i<factoryCount;++i){synth->loadPreset(i);if(synth->state.getRawParameterValue("analogueUpgrade")->load()!=1)return 85;}
     juce::MemoryBlock state;synth->getStateInformation(state);other->setStateInformation(state.getData(),int(state.getSize()));
     if(other->selectedPresetKey()!=synth->selectedPresetKey())return 86;
-    // Compare the arrows with the displayed (saved/manual) dropdown order.
+    // Compare the arrows with the grouped display order and original item IDs.
     // Load by click/host recall without pumping the editor timer first.
     {
         for(const auto* name:{"Test Bass","Test Lead","Test Pad"})if(synth->saveNewPreset(name).failed())return 130;
@@ -159,7 +159,13 @@ static int runPresetSmokeImpl(){
             if(child->getName()=="Next preset")next=dynamic_cast<juce::Button*>(child);
             if(child->getName()=="Preset selector")menu=dynamic_cast<juce::ComboBox*>(child);
         }};controls();if(!previous||!next||!menu)return 87;
-        for(int row=0;row<menu->getNumItems();++row)if(menu->getItemId(row)!=row+1)return 240;
+        juce::Array<int> menuIds;juce::StringArray groups;juce::String categoryBefore;
+        for(int row=0;row<menu->getNumItems();++row){
+            const auto id=menu->getItemId(row);if(id<1||id>int(bank.entries().size())||menuIds.contains(id))return 240;menuIds.add(id);
+            const auto role=PresetLibrary::browseCategory(bank.entries()[size_t(id-1)].category);
+            if(!role.equalsIgnoreCase(categoryBefore)){if(groups.contains(role,true))return 240;groups.add(role);categoryBefore=role;}
+        }
+        if(menuIds.size()!=int(bank.entries().size()))return 240;
 
         const auto menuKey=[&](int row){return bank.entries()[size_t(menu->getItemId(row)-1)].key;};
         const int middle=menu->getNumItems()/2;
@@ -191,10 +197,10 @@ static int runPresetSmokeImpl(){
             if(child->getName()=="Clear preset filters")clear=dynamic_cast<juce::Button*>(child);
             if(auto* button=dynamic_cast<juce::Button*>(child)){
                 if(button->getButtonText()=="EDIT / SAVE")tools=button;
-                if(button->getButtonText()=="REPLACE")replace=button;
+                if(button->getButtonText()=="OVERWRITE")replace=button;
             }
         }
-        if(!category||!clear||!tools||!replace||replace->isVisible())return 240;
+        if(!category||!clear||!tools||!replace||!replace->isVisible())return 240;
         const auto totalRows=list->getModel()->getNumRows();
         category->setSelectedId(2,juce::dontSendNotification);category->onChange();
         if(list->getModel()->getNumRows()<=0||list->getModel()->getNumRows()>=totalRows)return 241;
@@ -202,7 +208,7 @@ static int runPresetSmokeImpl(){
         if(list->getModel()->getNumRows()!=0||replace->isEnabled())return 242;
         clear->onClick();if(list->getModel()->getNumRows()!=totalRows||!search->getText().isEmpty()||category->getSelectedId()!=1)return 243;
         tools->setToggleState(true,juce::dontSendNotification);tools->onClick();if(!replace->isVisible())return 244;
-        tools->setToggleState(false,juce::dontSendNotification);tools->onClick();if(replace->isVisible())return 245;
+        tools->setToggleState(false,juce::dontSendNotification);tools->onClick();if(!replace->isVisible())return 245;
         const auto wanted=menuKey(middle);const auto wantedName=bank.entries()[size_t(bank.indexForKey(wanted))].name;
         search->setText(wantedName,false);search->onTextChange();if(list->getModel()->getNumRows()!=1)return 96;
         const juce::MouseEvent click{juce::Desktop::getInstance().getMainMouseSource(),{},juce::ModifierKeys{},1,0,0,0,0,list,list,juce::Time::getCurrentTime(),{},juce::Time::getCurrentTime(),1,false};
@@ -213,10 +219,14 @@ static int runPresetSmokeImpl(){
         synth->loadBankPreset(menu->getItemId(middle)-1);const auto reorderedNext=menuKey(middle+1);
         next->onClick();if(synth->selectedPresetKey()!=reorderedNext)return 234;
         if(synth->saveNewPreset("Navigation User Preset").failed())return 235;
-        const auto userKey=synth->selectedPresetKey();next->onClick();if(synth->selectedPresetKey()!=bank.entries().front().key)return 236;
+        const auto userKey=synth->selectedPresetKey();std::vector<int> grouped;for(size_t i=0;i<bank.entries().size();++i)grouped.push_back(int(i));
+        PresetLibrary::groupBrowseIndices(bank.entries(),grouped);
+        const auto userAt=std::find(grouped.begin(),grouped.end(),bank.indexForKey(userKey));if(userAt==grouped.end())return 236;
+        const auto expectedNext=bank.entries()[size_t(grouped[(size_t(userAt-grouped.begin())+1)%grouped.size()])].key;
+        next->onClick();if(synth->selectedPresetKey()!=expectedNext)return 236;
         previous->onClick();if(synth->selectedPresetKey()!=userKey)return 237;
         editor.reset();editor.reset(synth->createEditor());controls();
-        if(!next)return 238;next->onClick();if(synth->selectedPresetKey()!=bank.entries().front().key)return 239;
+        if(!next)return 238;next->onClick();if(synth->selectedPresetKey()!=expectedNext)return 239;
     }
     other.reset();synth.reset();folder.deleteRecursively();
     std::cout<<"Preset save/load/replace/rename/delete/order/restore, cross-instance conflict and analogue recall passed\n";

@@ -1,6 +1,7 @@
 #pragma once
 #include "CurrentFactoryFixture.h"
 #include "../Source/MacroCutoffCue.h"
+#include "../Source/PresetPanel.h"
 #include <iostream>
 #include <memory>
 #include <stdexcept>
@@ -23,6 +24,66 @@ inline int run(){
   const auto verify=[&]{int n=0,old=0;for(const auto& e:bank.entries()){n+=e.bankId==PresetLibrary::polishedFactoryBankId;old+=e.bankId==PresetLibrary::currentFactoryBankId;}
    require(n==200&&old==0,"exact visible factory count");require(bank.indexForKey(oldKey)<0&&bank.indexForKey(editedKey)>=0&&bank.indexForKey(userKey)>=0,"only verified shipped predecessors retired");};
   verify();require(p->ensureBundledPresets().wasOk(),"repeat startup");verify();
+  // Generic fixture alternates ten raw categories, including a second Bass alias.
+  // Check the actual dropdown and normal (non-editing) BANK page, not just the sort helper.
+  juce::String targetKey,neighbourKey;for(const auto& entry:bank.entries())if(entry.bankId==PresetLibrary::polishedFactoryBankId){if(targetKey.isEmpty())targetKey=entry.key;else if(neighbourKey.isEmpty())neighbourKey=entry.key;}
+  require(targetKey.isNotEmpty()&&neighbourKey.isNotEmpty(),"overwrite targets");
+  const auto entryBefore=bank.entries()[size_t(bank.indexForKey(targetKey))];const auto neighbourBefore=bank.entries()[size_t(bank.indexForKey(neighbourKey))];
+  const auto targetFile=root.getChildFile(entryBefore.file),neighbourFile=root.getChildFile(neighbourBefore.file);
+  const auto originalHash=juce::SHA256(targetFile).toHexString(),neighbourHash=juce::SHA256(neighbourFile).toHexString();
+  require(p->loadBankPreset(bank.indexForKey(targetKey)).wasOk(),"load polished factory fixture");
+  std::vector<int> grouped;for(size_t i=0;i<bank.entries().size();++i)grouped.push_back(int(i));
+  PresetLibrary::groupBrowseIndices(bank.entries(),grouped);
+  juce::StringArray seen;juce::String previous;int bass=0;
+  for(auto index:grouped){const auto& entry=bank.entries()[size_t(index)];const auto role=PresetLibrary::browseCategory(entry.category);
+   if(!role.equalsIgnoreCase(previous)){require(!seen.contains(role,true),"repeated category section");seen.add(role);previous=role;}
+   if(entry.bankId==PresetLibrary::polishedFactoryBankId&&role=="Bass")++bass;}
+  require(bass==40&&seen.contains("Bass")&&seen.contains("Lead")&&seen.contains("Pads"),"canonical category grouping");
+  {
+   auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());juce::ComboBox* menu=nullptr;
+   for(auto* child:editor->getChildren())if(child->getName()=="Preset selector")menu=dynamic_cast<juce::ComboBox*>(child);
+   require(menu&&menu->getNumItems()==int(grouped.size()),"dropdown all rows");
+   for(int row=0;row<menu->getNumItems();++row)require(menu->getItemId(row)==grouped[size_t(row)]+1,"dropdown uses grouped stable original index");
+   require(menu->getSelectedId()==bank.indexForKey(targetKey)+1,"dropdown retains loaded identity");
+  }
+  {
+   PresetPanel panel(*p,[]{});panel.setSize(710,465);
+   juce::ListBox* list=nullptr;juce::Button* overwrite=nullptr;juce::ComboBox* roles=nullptr;
+   for(auto* child:panel.getChildren()){
+    if(child->getName()=="Preset bank")list=dynamic_cast<juce::ListBox*>(child);
+    if(child->getName()=="Overwrite loaded preset")overwrite=dynamic_cast<juce::Button*>(child);
+    if(child->getName()=="Preset category")roles=dynamic_cast<juce::ComboBox*>(child);
+   }
+   require(list&&overwrite&&roles&&overwrite->isVisible()&&overwrite->isEnabled(),"visible enabled overwrite for loaded factory");
+   require(list->getModel()->getNumRows()==int(grouped.size()),"BANK all rows");
+   for(int row=0;row<int(grouped.size());++row){const auto& e=bank.entries()[size_t(grouped[size_t(row)])];require(list->getModel()->getNameForRow(row).startsWith(e.name+", "+PresetLibrary::browseCategory(e.category)),"BANK grouped row order");}
+   int bassId=0;for(int i=0;i<roles->getNumItems();++i)if(roles->getItemText(i)=="Bass")bassId=roles->getItemId(i);
+   require(bassId>0,"Bass filter");roles->setSelectedId(bassId,juce::dontSendNotification);roles->onChange();
+   require(list->getModel()->getNumRows()>=40&&overwrite->isEnabled(),"all Bass aliases in one filter");
+   int wrongRow=-1;roles->setSelectedId(1,juce::dontSendNotification);roles->onChange();
+   for(int row=0;row<int(grouped.size());++row)if(bank.entries()[size_t(grouped[size_t(row)])].key==neighbourKey)wrongRow=row;
+   require(wrongRow>=0,"other row exists");list->selectRow(wrongRow);require(!overwrite->isEnabled(),"highlighted but unloaded slot protected");
+   for(int row=0;row<int(grouped.size());++row)if(bank.entries()[size_t(grouped[size_t(row)])].key==targetKey)list->selectRow(row);
+   require(overwrite->isEnabled(),"loaded row reselected");
+   auto* filter=p->state.getParameter("cutoff");require(filter!=nullptr,"cutoff parameter");filter->setValueNotifyingHost(filter->convertTo0to1(1234.0f));
+   overwrite->onClick();
+   require(p->selectedPresetKey()==targetKey&&bank.entries().size()==grouped.size(),"overwrite same slot no duplicate");
+   const auto& replaced=bank.entries()[size_t(bank.indexForKey(targetKey))];
+   require(replaced.detailsEdited&&replaced.name==entryBefore.name&&replaced.category==entryBefore.category&&replaced.file==entryBefore.file,"overwrite metadata identity");
+   require(juce::SHA256(targetFile).toHexString()!=originalHash&&juce::SHA256(neighbourFile).toHexString()==neighbourHash,"only selected sound changed");
+  }
+  const auto replacementHash=juce::SHA256(targetFile).toHexString();
+  bool backupFound=false;for(const auto& file:root.getChildFile("Backups").findChildFiles(juce::File::findFiles,false,"*.sipreset"))if(juce::SHA256(file).toHexString()==originalHash)backupFound=true;
+  require(backupFound,"previous factory bytes backed up");
+  require(p->ensureBundledPresets().wasOk(),"startup preserves overwrite");verify();
+  {
+   auto reopened=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopened->ensureBundledPresets().wasOk(),"reopen factory");
+   auto& rb=reopened->presetBank();require(rb.entries().size()==grouped.size()&&rb.indexForKey(targetKey)>=0&&rb.entries()[size_t(rb.indexForKey(targetKey))].detailsEdited,"same edited slot after restart");
+   require(juce::SHA256(targetFile).toHexString()==replacementHash&&juce::SHA256(neighbourFile).toHexString()==neighbourHash,"restart preserves only selected replacement");
+   require(reopened->loadBankPreset(rb.indexForKey(targetKey)).wasOk()&&std::abs(reopened->state.getRawParameterValue("cutoff")->load()-1234.0f)<.01f,"edited cutoff restored");
+  }
+  require(bank.reload().wasOk(),"reload after reopen");
+  std::cout<<"FACTORY_BROWSER_TEST grouped real dropdown/BANK, 40 Bass alias rows, visible overwrite, stable identity, backup, restart and owner preservation passed"<<std::endl;
   p->setStateInformation(saved.getData(),int(saved.getSize()));require(p->state.getRawParameterValue("cutoff")->load()==cutoff,"old saved parameter recall");
   auto set=[&](const juce::String& k,float v){auto* a=p->state.getParameter(k);require(a!=nullptr,"route parameter");a->setValueNotifyingHost(a->convertTo0to1(v));};
   for(int i=0;i<11;++i)for(int j=0;j<16;++j)p->assignFlexibleSource(i,j,-1);

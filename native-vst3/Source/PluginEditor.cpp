@@ -1091,9 +1091,10 @@ void SpaceInfinityEditor::savePolishedPreset(){
 }
 void SpaceInfinityEditor::refreshPresetMenu(){
     presets.clear(juce::dontSendNotification);
-    const auto& entries=processor.presetBank().entries();std::vector<size_t> order;for(size_t i=0;i<entries.size();++i)order.push_back(i);
-    // Respect the owner's saved/manual order. A-Z is an explicit BANK action.
-    juce::String category;for(auto i:order){const auto role=PresetLibrary::browseCategory(entries[i].category);if(role!=category){category=role;presets.addSectionHeading(category);}presets.addItem(entries[i].name,int(i+1));}
+    const auto& entries=processor.presetBank().entries();std::vector<int> order;for(size_t i=0;i<entries.size();++i)order.push_back(int(i));
+    // One heading per sound type, retaining the stored index as the item ID.
+    PresetLibrary::groupBrowseIndices(entries,order);
+    juce::String category;for(auto i:order){const auto role=PresetLibrary::browseCategory(entries[size_t(i)].category);if(!role.equalsIgnoreCase(category)){category=role;presets.addSectionHeading(category);}presets.addItem(entries[size_t(i)].name,i+1);}
     presets.setTooltip(processor.state.state.getProperty("factoryReference").toString()+"\n"+processor.state.state.getProperty("factoryDescription").toString());
     displayedPresetKey=processor.selectedPresetKey();const int index=processor.presetBank().indexForKey(displayedPresetKey);
     if(index>=0)presets.setSelectedId(index+1,juce::dontSendNotification);else if(processor.state.state.getProperty("presetDisplayName").toString().isNotEmpty())presets.setText(processor.state.state.getProperty("presetDisplayName").toString(),juce::dontSendNotification);

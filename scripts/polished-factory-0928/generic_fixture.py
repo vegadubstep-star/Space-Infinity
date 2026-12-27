@@ -13,7 +13,7 @@ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) a
   root.set('presetDisplayName',name);root.set('presetKey','Uuser_OT_Factory_200_'+ident)
   xml=E.tostring(root,encoding='utf-8',xml_declaration=True)
   state=b'VC2!'+struct.pack('<I',len(xml))+xml+b'\0'
-  path='Presets/'+ident+'.sipreset';rows.append(dict(id=ident,name=name,file=path,category='Test',sha256=hashlib.sha256(state).hexdigest()));z.writestr(path,state)
+  path='Presets/'+ident+'.sipreset';rows.append(dict(id=ident,name=name,file=path,category=('Bass','Lead','Pads','Bass - Acid','Pluck','Stabs','Arps & Sequences','Keys','Choir & Voices','Instruments')[(i-1)%10],sha256=hashlib.sha256(state).hexdigest()));z.writestr(path,state)
  z.writestr('Bank.json',json.dumps(dict(format='SPACE_INFINITY_BANK_V2',minimum_version='0.9.28',id='OT_Factory_200',name='Generic test fixture only',presets=rows)))
  z.writestr('SizeGateFixture.bin',random.Random(200).randbytes(9*1024*1024),compress_type=zipfile.ZIP_STORED)
 assert out.stat().st_size>8*1024*1024
