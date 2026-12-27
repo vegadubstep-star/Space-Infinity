@@ -1,0 +1,58 @@
+name: Infinity actual filter continuity bank audit
+on:
+  push:
+    branches: ['codex/filter-continuity-audit-0928']
+    paths:
+      - '.github/workflows/infinity-filter-continuity-audit-0928.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: infinity-filter-continuity-audit-0928
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire exact delivered private Windows package
+        uses: actions/download-artifact@v4
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test
+          run-id: 52086039155
+          github-token: ${{ github.token }}
+          path: release/private
+      - name: Inject diagnostic observations only
+        shell: bash
+        run: |
+          mkdir -p release/filter-audit
+          python scripts/filter-continuity-audit-0928/inject.py
+      - name: Configure actual private source with native harness
+        run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+      - name: Build real processor and test harness
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+      - name: Install byte-identical audited test bank after CMake setup
+        shell: bash
+        run: |
+          package=$(find release/private -name 'Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip' -print -quit)
+          test -n "$package"
+          python scripts/filter-continuity-audit-0928/prepare_bank.py "$package" native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/filter-audit
+      - name: Trace native cutoff and filter continuity across all factory presets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
+          & $exe.FullName --filter-continuity-bank-0928 (Resolve-Path release/filter-audit).Path | Tee-Object release/filter-audit/native.log
+          if ($LASTEXITCODE -ne 0) { throw 'Native filter continuity audit failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-filter-continuity-audit-0928
+          path: release/filter-audit/
+          retention-days: 7
