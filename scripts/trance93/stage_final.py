@@ -11,9 +11,9 @@ def one(root,name):
     result=list(root.rglob(name));assert len(result)==1,(root,name,result);return result[0]
 base='9361cbfcb6724017d7a9ffb4572fa943bdb6daf1'
 allowed={'native-vst3/Source/ControlResponse.h','native-vst3/Source/PrecisionSlider.h','native-vst3/Source/MainWorkbench.h','native-vst3/Tests/WorkflowSmoke.cpp','native-vst3/Tests/SoundUsabilitySmoke.cpp'}
-# Two legacy control test headers asserted the old travel law and 1s clamp.
+# Three legacy control test headers asserted the old travel law and 1s clamp.
 # Only these additional test headers are allowed, and only the smoke target is rebuilt.
-updated_tests={'native-vst3/Tests/ExpressionChecks.h','native-vst3/Tests/ControlResponseChecks.h'}
+updated_tests={'native-vst3/Tests/ExpressionChecks.h','native-vst3/Tests/ControlResponseChecks.h','native-vst3/Tests/HundredRefinementChecks.h'}
 assert set(subprocess.check_output(['git','diff','--name-only',base,'HEAD','--','native-vst3'],text=True).splitlines())==allowed|updated_tests
 control=read(one(R/'qualified-controls','CONTROL_BUILD_PROOF.json'))
 assert control['control_scaling_native_pass'] and control['dsp_and_host_parameter_source_unchanged']
