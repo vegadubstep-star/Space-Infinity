@@ -66,6 +66,7 @@ jobs:
       - name: Pin exact previous DSP and host layout; allow only reviewed UI sources and smoke test
         run: python scripts/trance93/prepare_control_scaling.py
       - name: Build real updated Windows VST3 and native control regression executable
+        id: build
         run: |
           cmake --build native-vst3/build --config Release --target SpaceInfinity_VST3 SpaceInfinitySmoke SpaceInfinitySoundAudit --parallel 2
       - name: Native real editor control scaling and workflow regression
@@ -79,7 +80,7 @@ jobs:
       - name: Regress UI, modulation, envelope and pitch workflows
         run: |
           set -o pipefail
-          ctest --test-dir native-vst3/build -C Release --output-on-failure -R 'SpaceInfinity(Workflow|PitchTravel|Usability|SoundUsability|SecondPass|ModulationWorkflow|OscillatorWorkflow|UI)' --parallel 2 | tee release/audit/CONTROL_REGRESSIONS.txt
+          ctest --test-dir native-vst3/build -C Release --output-on-failure -R 'SpaceInfinity(Workflow|PitchTravel|Usability|SoundUsability|SecondPass|ModulationWorkflow|OscillatorWorkflow|HardwareUI)' --parallel 2 | tee release/audit/CONTROL_REGRESSIONS.txt
       - name: Record binary identity and exact unchanged DSP source boundary
         run: |
           python - <<'PY'
@@ -94,7 +95,7 @@ jobs:
           (p/'CONTROL_BUILD_PROOF.json').write_text(json.dumps(x,indent=2)+'\n')
           PY
       - uses: actions/cache/save@v4
-        if: success()
+        if: always() && steps.build.outcome == 'success'
         with:
           path: native-vst3/build
           key: figbug-0928-trance93-controls-${{ github.sha }}

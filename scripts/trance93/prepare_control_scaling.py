@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, os, runpy, subprocess
 base='9361cbfcb6724017d7a9ffb4572fa943bdb6daf1'
-allowed={'native-vst3/Source/ControlResponse.h','native-vst3/Source/PrecisionSlider.h','native-vst3/Source/MainWorkbench.h','native-vst3/Tests/WorkflowSmoke.cpp'}
+allowed={'native-vst3/Source/ControlResponse.h','native-vst3/Source/PrecisionSlider.h','native-vst3/Source/MainWorkbench.h','native-vst3/Tests/WorkflowSmoke.cpp','native-vst3/Tests/SoundUsabilitySmoke.cpp'}
 changed=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD','--','native-vst3'],text=True).splitlines())
 assert changed==allowed,changed
 p=Path('scripts/trance-pads-0928/prepare_clean_test_cache.py')
