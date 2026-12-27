@@ -37,10 +37,10 @@ def transform(s):
                                     GinAgeControlMemo& memo,GinResidentLocal& saved,GinResidentFrame& frame){
 '''+bindings+early+body+pitch+'''        // Curved envelope eligibility is proved before any resident advance.
         // Prepared and moving duration paths are both exact original formulas.
-        frame.filterTimes[n]=usePreparedKinetics?kinetics.filter:infinity::AnalogueEnvelope::PreparedTimes::make(
+        frame.filterTimes[n]=usePreparedKinetics?kinetics.filter:::AnalogueEnvelope::PreparedTimes::make(
             sr,juce::jmin(filterScale,filterA*timing),filterD*timing,juce::jmin(filterScale,filterR*timing),filterHold*timing);
         frame.ampTimes[n]=usePreparedKinetics?(localAttackNeeded?kinetics.ampWithAttack(voiceHasSub,voiceAttack,ampScale,sr):kinetics.amp[size_t(voiceHasSub)]):
-            infinity::AnalogueEnvelope::PreparedTimes::make(sr,juce::jmin(ampScale,voiceAttack*timing),
+            ::AnalogueEnvelope::PreparedTimes::make(sr,juce::jmin(ampScale,voiceAttack*timing),
                 juce::jlimit(.005f,8.f,float(1.0/(voiceDecayStep*sr))*timing),juce::jmin(ampScale,voiceRelease*timing),ampHold*timing);
         frame.tailSeconds[n]=usePreparedKinetics?kinetics.tailRelease[size_t(voiceHasSub)]:juce::jmax(voiceHasSub?.006f:.0015f,juce::jmin(ampScale,voiceRelease*timing));
         frame.sustain[n]=voiceSustain;frame.motion[n]=movingModulation[1];frame.motion25[n]=movingModulation[25];frame.pitchOffset[n]=pitchOffset;
