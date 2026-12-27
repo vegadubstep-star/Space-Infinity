@@ -63,7 +63,7 @@ juce::var measure(SpaceInfinityProcessor& p,const juce::MemoryBlock& state,const
  Meter meter,noteMeter(2400);juce::AudioBuffer<float> audio(2,t.block);
  juce::dsp::Oversampling<float> tpMeter(2,2,juce::dsp::Oversampling<float>::filterHalfBandFIREquiripple);tpMeter.initProcessing(t.block);
  juce::AudioBuffer<float> audition;if(wav!=juce::File{})audition.setSize(2,frames);
- double peak=0,tp=0,raw=0,energy=0,mid=0,side=0,step=0,priorL=0,priorR=0;std::vector<double> timings;size_t next=0;int missed=0;
+ juce::dsp::FFT fft(11);std::array<std::array<float,4096>,2> spec{};std::array<double,48> bands{},contour{};int fill=0;double peak=0,tp=0,raw=0,energy=0,mid=0,side=0,step=0,priorL=0,priorR=0;std::vector<double> timings;size_t next=0;int missed=0;
  p.takeOutputPeak();
  for(int pos=0;pos<frames;pos+=t.block){
   const int n=std::min(t.block,frames-pos);audio.setSize(2,n,false,false,true);audio.clear();juce::MidiBuffer midi;
@@ -72,11 +72,16 @@ juce::var measure(SpaceInfinityProcessor& p,const juce::MemoryBlock& state,const
   raw=std::max(raw,double(p.takeOutputPeak()));
   if(audition.getNumSamples())for(int ch=0;ch<2;++ch)audition.copyFrom(ch,pos,audio,ch,0,n);
   auto up=tpMeter.processSamplesUp(juce::dsp::AudioBlock<const float>(audio));for(size_t ch=0;ch<up.getNumChannels();++ch)for(size_t j=0;j<up.getNumSamples();++j)tp=std::max(tp,double(std::abs(up.getSample(int(ch),int(j)))));
-  for(int i=0;i<n;++i){double l=audio.getSample(0,i),r=audio.getSample(1,i);need(std::isfinite(l)&&std::isfinite(r),"Nonfinite audio");meter.tick(float(l),float(r));noteMeter.tick(float(l),float(r));peak=std::max({peak,std::abs(l),std::abs(r)});energy+=(l*l+r*r)*.5;mid+=(l+r)*(l+r)*.25;side+=(l-r)*(l-r)*.25;step=std::max({step,std::abs(l-priorL),std::abs(r-priorR)});priorL=l;priorR=r;}
+  for(int i=0;i<n;++i){double l=audio.getSample(0,i),r=audio.getSample(1,i);need(std::isfinite(l)&&std::isfinite(r),"Nonfinite audio");meter.tick(float(l),float(r));noteMeter.tick(float(l),float(r));contour[size_t(std::min(47,(pos+i)*48/frames))]+=(l*l+r*r)*.5;
+   spec[0][size_t(fill)]=float(l);spec[1][size_t(fill)]=float(r);
+   if(++fill==2048){for(auto& channel:spec){for(int j=0;j<2048;++j)channel[size_t(j)]*=.5f-.5f*std::cos(2*juce::MathConstants<float>::pi*j/2047);fft.performFrequencyOnlyForwardTransform(channel.data());for(int j=1;j<1024;++j){double hz=j*48000.0/2048;int idx=juce::jlimit(0,47,int(std::log(hz/20)/std::log(20000.0/20)*48));bands[size_t(idx)]+=double(channel[size_t(j)])*channel[size_t(j)];}channel.fill(0);}fill=0;}
+   peak=std::max({peak,std::abs(l),std::abs(r)});energy+=(l*l+r*r)*.5;mid+=(l+r)*(l+r)*.25;side+=(l-r)*(l-r)*.25;step=std::max({step,std::abs(l-priorL),std::abs(r-priorR)});priorL=l;priorR=r;}
  }
  if(audition.getNumSamples()){wav.getParentDirectory().createDirectory();need(!wav.existsAsFile(),"Audition file exists");auto out=wav.createOutputStream();juce::WavAudioFormat f;std::unique_ptr<juce::AudioFormatWriter>w(f.createWriterFor(out.release(),48000,2,24,{},0));need(w&&w->writeFromAudioSampleBuffer(audition,0,frames),"Cannot write audition");}
  need(energy>1.e-10&&raw>0&&peak>0,"Silent/no pre-safety measurement");p.releaseResources();p.setPlayHead(nullptr);std::sort(timings.begin(),timings.end());
  auto* out=new juce::DynamicObject;
+ auto profile=[](const auto& values){double total=0;for(double v:values)total+=v;juce::Array<juce::var> result;for(double v:values)result.add(std::sqrt(v/std::max(1.e-30,total)));return result;};
+ out->setProperty("spectrum_profile",profile(bands));out->setProperty("envelope_profile",profile(contour));
  out->setProperty("test",t.name);out->setProperty("bpm",bpm);out->setProperty("block",t.block);out->setProperty("explicit_parameters",explicitParams);out->setProperty("lufs",meter.loudness());out->setProperty("active_level_db",noteMeter.loudness());out->setProperty("peak",peak);out->setProperty("true_peak_4x",tp);out->setProperty("pre_safety_peak",raw);out->setProperty("rms",std::sqrt(energy/frames));out->setProperty("mono_energy_fraction",mid/std::max(1.e-30,mid+side));out->setProperty("max_step",step);out->setProperty("max_ms",timings.back());out->setProperty("p99_ms",timings[size_t(.99*(timings.size()-1))]);out->setProperty("misses",missed);out->setProperty("callbacks",int(timings.size()));return juce::var(out);
 }
 juce::MemoryBlock member(juce::ZipFile& z,const juce::String& path,int64_t max){int i=z.getIndexOfFileName(path);auto* e=i<0?nullptr:z.getEntry(i);need(e&&e->uncompressedSize>0&&e->uncompressedSize<=max,"Invalid member size");std::unique_ptr<juce::InputStream> s(z.createStreamForEntry(i));juce::MemoryBlock b;need(s&&s->readIntoMemoryBlock(b,e->uncompressedSize)==e->uncompressedSize,"Invalid member");return b;}

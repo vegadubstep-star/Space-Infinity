@@ -20,7 +20,9 @@ jobs:
       - name: Restore exact shipped rate and stage generic standalone audit
         shell: bash
         run: |
+          mkdir -p release/filter-audit release/local-audit
           python scripts/filter-continuity-audit-0928/restore_private_rate.py
+          cp release/filter-audit/private-rate-proof.json release/local-audit/
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
           cp scripts/local-bank-audit-0928/LocalAudit.cpp scripts/overhaul20261202/ReviewBank.cpp
       - name: Configure and build audit executable with the exact shipped native processor
@@ -56,6 +58,7 @@ jobs:
             release/local-audit/audit.sha256
             release/local-audit/GenericResults/Measurements.json
             release/local-audit/native.log
+            release/local-audit/private-rate-proof.json
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
