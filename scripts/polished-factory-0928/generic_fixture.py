@@ -18,3 +18,21 @@ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) a
  z.writestr('SizeGateFixture.bin',random.Random(200).randbytes(9*1024*1024),compress_type=zipfile.ZIP_STORED)
 assert out.stat().st_size>8*1024*1024
 with zipfile.ZipFile(out) as z:assert z.testzip() is None
+
+# Optional second 200-slot bank: previous and revised generic fixture only.
+if len(sys.argv)>3:
+ revision=Path(sys.argv[3]);retired_ids={'TEST001','TEST004','TEST006'}
+ with zipfile.ZipFile(out) as src2:
+  old=json.loads(src2.read('Bank.json')); lookup={p['id']:p for p in old['presets']};new=[]
+  with zipfile.ZipFile(revision,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as dst:
+   for i in [j for j in range(1,201) if f'TEST{j:03d}' not in retired_ids]+[201,202,203]:
+    ident=f'TEST{i:03d}';prev=lookup.get(ident);base=prev or lookup['TEST010'];data=src2.read(base['file']);r=E.fromstring(data[8:8+struct.unpack('<I',data[4:8])[0]])
+    name=f'Revised generic fixture {i:03d}';r.set('presetDisplayName',name);r.set('presetKey','Uuser_OT_Factory_200_'+ident)
+    xml=E.tostring(r,encoding='utf-8',xml_declaration=True);state=b'VC2!'+struct.pack('<I',len(xml))+xml+b'\0';path='Presets/'+ident+'.sipreset'
+    row=dict(id=ident,name=name,file=path,category=base['category'],sha256=hashlib.sha256(state).hexdigest())
+    if prev:row['previous_sha256']=prev['sha256']
+    if ident=='TEST005':row['authorised_source_sha256']=prev['sha256']
+    new.append(row);dst.writestr(path,state)
+   dst.writestr('Bank.json',json.dumps({**old,'name':'Revised generic test fixture only','factory_revision':'repolished-200-v1','retired_factory_slots':[dict(id=i,sha256=lookup[i]['sha256']) for i in sorted(retired_ids)],'presets':new}))
+  assert len(new)==200 and len({r['id'] for r in new})==200
+ with zipfile.ZipFile(revision) as z:assert z.testzip() is None

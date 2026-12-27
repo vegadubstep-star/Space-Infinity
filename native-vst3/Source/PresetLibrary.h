@@ -152,7 +152,8 @@ public:
             auto r=directory.createDirectory();if(r.failed())return r;r=reload();if(r.failed())return r;
             juce::TemporaryFile archive(directory.getNonexistentChildFile("bundled_"+id,".zip"));
             if(!archive.getFile().replaceWithData(data,bytes))return juce::Result::fail("Cannot stage bundled presets.");
-            int count=0;r=importBank(archive.getFile(),count,nullptr,true);if(r.failed())return r;
+            const bool changedRevision=marker.loadFileAsString().trim()!=hash;
+            int count=0;r=importBank(archive.getFile(),count,nullptr,true,changedRevision);if(r.failed())return r;
             if(id=="anthem400"||id=="factory60"){
                 // A revised factory sound can move from Bass to Lead while
                 // keeping its stable key. Regroup once on a bundle revision;
@@ -250,7 +251,7 @@ public:
     }
     // Validate the complete archive before writing. Stable collection IDs make a
     // second import harmless and retain local edits rather than replacing them.
-    juce::Result importBank(const juce::File& file,int& imported,juce::String* loadedBankId=nullptr,bool automaticFactoryInstall=false){
+    juce::Result importBank(const juce::File& file,int& imported,juce::String* loadedBankId=nullptr,bool automaticFactoryInstall=false,bool changedBundledRevision=false){
         if(loadedBankId)loadedBankId->clear();
         imported=0;
         if(!file.existsAsFile()||file.getSize()>256*1024*1024)return juce::Result::fail("Cannot read bank ZIP (maximum 256 MB).");
@@ -272,7 +273,11 @@ public:
         }
         const auto manifestName=cleanName(metadata["name"].toString());
         const auto bankName=manifestName.isEmpty()?id:manifestName;
-        struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen;juce::int64 total=0;
+        // Explicit, versioned factory-only reconciliation. Ordinary user bank imports and
+        // unchanged-revision repair retain their original non-destructive behaviour.
+        const bool reconcile=automaticFactoryInstall&&changedBundledRevision&&id==polishedFactoryBankId&&metadata["factory_revision"].toString()=="repolished-200-v1";
+        if(reconcile&&rows.size()!=200)return juce::Result::fail("Revised factory bank requires 200 slots.");
+        struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash,authorisedSourceHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen;juce::int64 total=0;
         for(const auto& row:*rows.getArray()){
             const auto path=row["file"].toString(),patchId=row["id"].toString();
             if(patchId.isEmpty()||patchId.length()>32||!patchId.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||seen.contains(patchId)||!path.endsWith(".sipreset")||path.startsWith("/")||path.contains("..")||path.contains("\\")||path.contains(":"))return juce::Result::fail("Invalid or duplicate preset path/ID.");
@@ -293,27 +298,60 @@ public:
             p.entry.bankId=id;p.entry.bankName=bankName;
             if(p.entry.name.isEmpty())return juce::Result::fail("Bank contains an unnamed preset.");
             if(p.entry.category.isEmpty())p.entry.category="User";
-            p.previousHash=row["previous_sha256"].toString();p.previousHashes=row["previous_sha256s"];pending.push_back(std::move(p));
+            p.previousHash=row["previous_sha256"].toString();p.previousHashes=row["previous_sha256s"];
+            if(reconcile){p.authorisedSourceHash=row["authorised_source_sha256"].toString();if(p.authorisedSourceHash.isNotEmpty()&&(p.authorisedSourceHash.length()!=64||!p.authorisedSourceHash.containsOnly("0123456789abcdef")))return juce::Result::fail("Invalid authorised source digest.");}
+            pending.push_back(std::move(p));
+        }
+        // Only fingerprinted, omitted original factory states may be retired; the
+        // private hashes are in the installed resource, never compiled or public.
+        struct Retired {juce::String key,hash;};std::vector<Retired> retired;
+        if(reconcile){
+            const auto retirementPlan=metadata["retired_factory_slots"];const auto* plan=retirementPlan.getArray();
+            if(!plan||plan->size()>512)return juce::Result::fail("Invalid revised factory retirement plan.");
+            juce::StringArray retiredIds;
+            for(const auto& row:*plan){const auto slot=row["id"].toString(),hash=row["sha256"].toString();
+                if(slot.isEmpty()||slot.length()>32||!slot.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||seen.contains(slot)||retiredIds.contains(slot)||hash.length()!=64||!hash.containsOnly("0123456789abcdef"))return juce::Result::fail("Invalid revised factory retirement slot.");
+                retiredIds.add(slot);retired.push_back({"Uuser_"+id+"_"+slot,hash});
+            }
         }
         juce::Array<juce::File> created;
         struct Replaced {juce::File file;juce::MemoryBlock bytes;};std::vector<Replaced> replaced;
         const auto result=mutate([&]{for(auto& p:pending){
-            if(isRetired(p.entry)||(automaticFactoryInstall&&deletedFactory.contains(p.entry.key)))continue;
+            if(isRetired(p.entry)||(automaticFactoryInstall&&!reconcile&&deletedFactory.contains(p.entry.key)))continue;
             deletedFactory.removeString(p.entry.key);
             const int existing=indexForKey(p.entry.key);
             if(existing>=0){
                 auto& old=bank[size_t(existing)];const auto target=directory.getChildFile(old.file);
                 old.bankId=id;old.bankName=bankName;
                 // The bank name can change even when the sound itself is a local edit.
-                if(old.detailsEdited||!target.existsAsFile())continue;const auto currentHash=juce::SHA256(target).toHexString();if(currentHash==juce::SHA256(p.bytes).toHexString())continue;bool shipped=currentHash==p.previousHash&&p.previousHash.length()==64;if(const auto* history=p.previousHashes.getArray())for(const auto& hash:*history)if(hash.toString().length()==64&&hash.toString()==currentHash)shipped=true;
-                if(old.detailsEdited||!target.existsAsFile()||!shipped)continue;
+                if(!target.existsAsFile())continue;const auto currentHash=juce::SHA256(target).toHexString();if(currentHash==juce::SHA256(p.bytes).toHexString())continue;
+                const bool authorised=reconcile&&p.authorisedSourceHash.length()==64&&currentHash==p.authorisedSourceHash;
+                bool shipped=currentHash==p.previousHash&&p.previousHash.length()==64;if(const auto* history=p.previousHashes.getArray())for(const auto& hash:*history)if(hash.toString().length()==64&&hash.toString()==currentHash)shipped=true;
+                // The owner explicitly supplied this exact saved state for the new factory.
+                // An unrelated modification or unknown hash is still never overwritten.
+                if(!authorised&&(old.detailsEdited||!shipped))continue;
                 Replaced backup{target,{}};if(!target.loadFileAsData(backup.bytes))return juce::Result::fail("Cannot back up the previous bank sound.");
                 const auto backups=directory.getChildFile("Backups");if(backups.createDirectory().failed()||!target.copyFileTo(backups.getNonexistentChildFile(target.getFileNameWithoutExtension(),".sipreset")))return juce::Result::fail("Cannot retain the previous bank version.");
                 replaced.push_back(std::move(backup));const auto written=writeBytes(target,p.bytes);if(written.failed())return written;
                 bank[size_t(existing)]=p.entry;++imported;continue;
             }
             const auto target=directory.getChildFile(p.entry.file);if(target.existsAsFile()){if(juce::SHA256(target).toHexString()==juce::SHA256(p.bytes).toHexString()){bank.push_back(p.entry);++imported;continue;}return juce::Result::fail("A bank file already exists outside the index. Refresh or restore it before importing.");}const auto written=writeBytes(target,p.bytes);if(written.failed())return written;created.add(target);bank.push_back(p.entry);++imported;
-        }return juce::Result::ok();});
+        }
+            if(reconcile){
+                // All incoming writes have succeeded. Preserve the old index and every
+                // omitted file; remove only verified unchanged shipped entries from view.
+                // Unknown or locally edited omitted slots remain available as User sounds.
+                const auto backups=directory.getChildFile("Backups");
+                if(manifest().existsAsFile()&&(backups.createDirectory().failed()||!manifest().copyFileTo(backups.getNonexistentChildFile("Factory-before-repolished-revision",".xml"))))return juce::Result::fail("Cannot retain the previous factory index.");
+                for(auto it=bank.begin();it!=bank.end();){
+                    if(it->bankId!=id||std::any_of(pending.begin(),pending.end(),[&](const Pending& x){return x.entry.key==it->key;})){++it;continue;}
+                    const auto known=std::find_if(retired.begin(),retired.end(),[&](const Retired& x){return x.key==it->key;});
+                    const auto file=directory.getChildFile(it->file);
+                    if(!it->detailsEdited&&known!=retired.end()&&safeFilename(it->file)&&file.existsAsFile()&&juce::SHA256(file).toHexString()==known->hash){it=bank.erase(it);continue;}
+                    it->bankId.clear();it->bankName.clear();it->detailsEdited=true;++it;
+                }
+            }
+            return juce::Result::ok();});
         if(result.failed()){for(const auto& target:created)target.deleteFile();bool restored=true;for(const auto& old:replaced)restored=writeBytes(old.file,old.bytes).wasOk()&&restored;imported=0;if(!restored)return juce::Result::fail("Bank update failed; restore the previous sounds from Backups.");}
         else if(loadedBankId)*loadedBankId=id;
         return result;

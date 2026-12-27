@@ -96,7 +96,46 @@ inline int run(){
     set(p->flexibleDepthId(source,j),0);require(!mainCutoffMacroAssigned(*p,i),"zero depth");p->assignFlexibleSource(source,j,-1);}
    if(i<3){set(p->macroRouteId(i,0,false),1);set(p->macroRouteId(i,0,true),.4f);require(mainCutoffMacroAssigned(*p,i),"legacy positive cutoff route");set(p->macroRouteId(i,0,false),0);}
   }
+  // Genuine same-bank revision, with exact known omissions and owner-edited or
+  // unknown omissions, authorised source matching, and an unknown included edit.
+  const auto keyFor=[](const juce::String& n){return "Uuser_OT_Factory_200_TEST"+n;};
+  const auto knownKey=keyFor("004"),unknownKey=keyFor("006"),includedKey=keyFor("003"),authorisedKey=keyFor("005");
+  require(targetKey==keyFor("001"),"revision target identity");
+  const auto fileFor=[&](const juce::String& k){const int i=bank.indexForKey(k);require(i>=0,"existing revision test key");return root.getChildFile(bank.entries()[size_t(i)].file);};
+  const auto knownFile=fileFor(knownKey),unknownFile=fileFor(unknownKey),includedFile=fileFor(includedKey),authorisedFile=fileFor(authorisedKey),ownerFile=fileFor(userKey);
+  const auto knownHash=juce::SHA256(knownFile).toHexString(),includedHash=juce::SHA256(includedFile).toHexString(),authHash=juce::SHA256(authorisedFile).toHexString(),ownerHash=juce::SHA256(ownerFile).toHexString();
+  require(bank.rename(bank.indexForKey(includedKey),"Unknown included owner edit").wasOk(),"mark included local edit");
+  require(bank.rename(bank.indexForKey(authorisedKey),"Exact submitted owner edit").wasOk(),"mark submitted matching edit");
+  juce::MemoryBlock unknownBytes;require(unknownFile.loadFileAsData(unknownBytes),"unknown omitted original file");
+  auto unknownXml=juce::AudioProcessor::getXmlFromBinary(unknownBytes.getData(),int(unknownBytes.getSize()));require(unknownXml!=nullptr,"unknown omitted XML");
+  auto* cutoffParam=unknownXml->getChildByAttribute("id","cutoff");require(cutoffParam!=nullptr,"unknown omitted cutoff");cutoffParam->setAttribute("value",2468.0);juce::AudioProcessor::copyXmlToBinary(*unknownXml,unknownBytes);
+  require(unknownFile.replaceWithData(unknownBytes.getData(),unknownBytes.getSize()),"simulate external unknown edit");const auto unknownHash=juce::SHA256(unknownFile).toHexString();
+  const auto resources=juce::File::getSpecialLocation(juce::File::currentExecutableFile).getParentDirectory().getSiblingFile("Resources");
+  const auto revisionFile=resources.getChildFile("RepolishedRevision.zip"),activeFile=resources.getChildFile("Space-Infinity-Factory-Batch.zip");
+  juce::MemoryBlock originalResource,revisionResource;require(activeFile.loadFileAsData(originalResource)&&revisionFile.loadFileAsData(revisionResource),"both generic factory revisions exist");
+  {
+   struct RestoreResource { const juce::File& file; const juce::MemoryBlock& bytes; ~RestoreResource(){file.replaceWithData(bytes.getData(),bytes.getSize());} } restoreResource{activeFile,originalResource};
+   require(activeFile.replaceWithData(revisionResource.getData(),revisionResource.getSize()),"stage actual revised resource");
+   require(p->ensureBundledPresets().wasOk(),"actual same-bank factory revision import");
+   const auto checkRevision=[&]{
+    int n=0;for(const auto& e:bank.entries())if(e.bankId==PresetLibrary::polishedFactoryBankId)++n;require(n==200,"same-bank exact new factory count");
+    require(bank.indexForKey(knownKey)<0&&knownFile.existsAsFile()&&juce::SHA256(knownFile).toHexString()==knownHash,"retire exact omitted shipped slot from index only");
+    const auto entry=[&](const juce::String& k)->const PresetLibrary::Entry&{const int i=bank.indexForKey(k);require(i>=0,"retained stable key");return bank.entries()[size_t(i)];};
+    require(entry(targetKey).bankId.isEmpty()&&entry(targetKey).detailsEdited&&juce::SHA256(targetFile).toHexString()==replacementHash,"omitted saved owner edit becomes User without losing bytes");
+    require(entry(unknownKey).bankId.isEmpty()&&juce::SHA256(unknownFile).toHexString()==unknownHash,"unverified omitted state retained as User");
+    require(entry(includedKey).name=="Unknown included owner edit"&&juce::SHA256(includedFile).toHexString()==includedHash,"unsubmitted local included edit survives");
+    require(entry(authorisedKey).name=="Revised generic fixture 005"&&!entry(authorisedKey).detailsEdited&&juce::SHA256(authorisedFile).toHexString()!=authHash,"explicit exact submitted state gets new display identity in stable slot");
+    require(entry(neighbourKey).name=="Revised generic fixture 002"&&juce::SHA256(neighbourFile).toHexString()!=neighbourHash,"known untouched included state upgraded");
+    require(entry(keyFor("201")).bankId==PresetLibrary::polishedFactoryBankId&&entry(keyFor("202")).bankId==PresetLibrary::polishedFactoryBankId&&entry(keyFor("203")).bankId==PresetLibrary::polishedFactoryBankId,"all new factory slots present");
+    require(juce::SHA256(ownerFile).toHexString()==ownerHash&&bank.indexForKey(editedKey)>=0,"unrelated owner file and predecessor edits preserved");
+   };
+   checkRevision();require(p->ensureBundledPresets().wasOk(),"same revision repeated startup");checkRevision();
+   {auto reopen=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopen->ensureBundledPresets().wasOk(),"reopen revised resource");require(bank.reload().wasOk(),"reload revised bank after process recreation");checkRevision();}
+   require(bank.remove(bank.indexForKey(keyFor("203"))).wasOk(),"deliberate deletion after revised factory installed");require(p->ensureBundledPresets().wasOk()&&bank.indexForKey(keyFor("203"))<0,"same revision does not resurrect later deletion");
+  }
+  std::cout<<"REPOLISHED_FACTORY_REVISION_TEST same-bank 200 slots, known omissions removed, edited/unknown omissions preserved, exact authorised source update, stable keys, ordinary user files and repeated startup passed"<<std::endl;
   std::cout<<"POLISHED_FACTORY_TEST 200 factory, verified old retirement, owner preservation, old project cutoff, repeated startup and 7x16 actual route cues passed"<<std::endl;return 0;
  }catch(const std::exception& e){std::cerr<<"POLISHED_FACTORY_TEST_ERROR "<<e.what()<<std::endl;return 1;}
 }
 }
+
