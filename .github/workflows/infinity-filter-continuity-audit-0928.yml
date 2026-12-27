@@ -1,4 +1,4 @@
-name: Infinity actual filter continuity bank audit
+name: Infinity actual filter level-match continuity audit
 on:
   push:
     branches: ['codex/filter-continuity-audit-0928']
@@ -37,7 +37,7 @@ jobs:
         run: |
           mkdir -p release/filter-audit
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
-          python scripts/filter-continuity-audit-0928/inject.py
+          python scripts/filter-match-audit-0928/inject_match.py
       - name: Configure actual private source with native harness
         run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
       - name: Build real processor and test harness
@@ -48,17 +48,17 @@ jobs:
           package=$(find release/private -name 'Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip' -print -quit)
           test -n "$package"
           python scripts/filter-continuity-audit-0928/prepare_bank.py "$package" native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/filter-audit
-      - name: Trace native cutoff and filter continuity across all factory presets
+      - name: Compare actual constant-cutoff level match across note transitions
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
           $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
           if (!$exe) { throw 'SpaceInfinitySmoke.exe missing' }
-          & $exe.FullName --filter-continuity-bank-0928 (Resolve-Path release/filter-audit).Path | Tee-Object release/filter-audit/native.log
-          if ($LASTEXITCODE -ne 0) { throw 'Native filter continuity audit failed' }
+          & $exe.FullName --filter-match-bank-0928 (Resolve-Path release/filter-audit).Path | Tee-Object release/filter-audit/native.log
+          if ($LASTEXITCODE -ne 0) { throw 'Native filter level-match audit failed' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: infinity-filter-continuity-audit-0928
+          name: infinity-filter-match-audit-0928
           path: release/filter-audit/
           retention-days: 7

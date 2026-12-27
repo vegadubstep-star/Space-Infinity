@@ -1,0 +1,11 @@
+{
+  "original_header_sha256": "006f5f339b4ec60c9661dbc35250928e6fc560aff8cfe1cad5051075c71f2265",
+  "installed_header_sha256": "f4fdc72f3d77a4869e4a0ab3c1e9af8943ed328d8acb4022b667f74aea0ab494",
+  "native_rate": 1,
+  "qa_native_edge_default": false,
+  "qa_legacy_lod_default": false,
+  "qa_legacy_dependency_default": false,
+  "original_build_run": 51999271597,
+  "original_control_build_run": 52081542132,
+  "delivered_run": 52086039155
+}
