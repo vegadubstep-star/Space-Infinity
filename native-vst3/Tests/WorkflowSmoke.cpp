@@ -33,7 +33,52 @@ int runWorkflowSmoke(){try{
     clean(*p);set(*p,"osc1Unison",7);set(*p,"osc1Detune",.37f);set(*p,"osc2Detune",.12f);set(*p,"flangerMode",1);set(*p,"delayWetMidGain",-4);set(*p,"reverbWetHighGain",3);set(*p,"fxOutput1",-3);check(p->dropModulation("INFINITY:MACRO:0","flangerRate"),"blank macro can target FX");check(p->dropModulation("INFINITY:LFO:0","osc1Gain"),"LFO can target oscillator gain");
     juce::MemoryBlock saved;p->getStateInformation(saved);auto restored=std::make_unique<SpaceInfinityProcessor>();restored->setStateInformation(saved.getData(),int(saved.getSize()));for(auto id:{"osc1Detune","osc2Detune","flangerMode","delayWetMidGain","reverbWetHighGain","fxOutput1"})check(std::abs(p->state.getRawParameterValue(id)->load()-restored->state.getRawParameterValue(id)->load())<.00001,"workflow preset recall");check(restored->flexibleSourceTarget(0,0)==p->flexibleSourceTarget(0,0),"macro route recall");check(restored->flexibleSourceTarget(3,0)==p->flexibleSourceTarget(3,0),"LFO route recall");
     auto editor=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());editor->setSize(1180,820);check(named(*editor,"Amp ATTACK")&&named(*editor,"Filter ATTACK"),"both envelopes on main page");auto* sub=named(*editor,"Sub oscillator");auto* subButton=named(*editor,"Sub controls");check(sub&&((sub->isVisible())||(subButton&&subButton->isVisible())),"sub panel or compact SUB button on main page");check(named(*editor,"Oscillator 1 gain")&&named(*editor,"Oscillator 2 gain"),"both oscillator gains on main page");auto* attack=dynamic_cast<juce::Slider*>(named(*editor,"Amp ATTACK"));check(attack&&std::abs(attack->getValueFromText("0.25 ms")-.00025)<.00001,"fine attack millisecond entry");check(attack->valueToProportionOfLength(.01)>.2,"fine short-time knob travel");
+
+    // The real editor's taper must remain independent of every host range.
+    for(const auto id:{"attack","release","ampDecay","filterAttack","filterDecay","filterRelease","cutoff","filter2Cutoff","osc1Detune","osc2Detune","osc1Range","osc2Range","oscMelt","filterInputDrive"}){
+        auto* param=p->state.getParameter(id);check(param!=nullptr,"scaling parameter exists");
+        const auto range=param->getNormalisableRange();
+        const auto curve=controlresponse::profile(id,param->getName(100),range.start,range.end);
+        PrecisionSlider knob;knob.setControlProfile(id,param->getName(100));juce::AudioProcessorValueTreeState::SliderAttachment attached(p->state,id,knob);
+        check(knob.proportionOfLengthToValue(0)==range.start&&knob.proportionOfLengthToValue(1)==range.end,"scaling endpoints");
+        double previous=range.start;
+        for(int i=1;i<=100;++i){
+            const double t=i/100.0,v=knob.proportionOfLengthToValue(t);
+            check(v>previous&&std::abs(knob.valueToProportionOfLength(v)-t)<1.e-7,"monotonic invertible musical taper");
+            previous=v;
+        }
+        const double quarter=knob.proportionOfLengthToValue(.25);
+        check(quarter<range.start+.125*(range.end-range.start),"precise first quarter");
+        const float original=param->getValue();
+        const float physical=param->convertFrom0to1(.37f);
+        param->setValueNotifyingHost(.37f);
+        check(std::abs(knob.getValue()-physical)<.0001*(range.end-range.start),"host automation is physical and unchanged by taper");
+        juce::ignoreUnused(curve);
+        knob.setValue(quarter,juce::sendNotificationSync);
+        check(std::abs(param->getValue()-param->convertTo0to1(float(quarter)))<.0001,"UI reports existing host normalisation");
+        param->setValueNotifyingHost(original);
+    }
+    editor.reset();
+    for(int mode=0;mode<3;++mode){
+        set(*p,"ampLong",mode==1?1:0);set(*p,"padEnvelopeRange",mode==2?1:0);
+        auto pane=std::unique_ptr<juce::AudioProcessorEditor>(p->createEditor());pane->setSize(1180,820);
+        for(const bool amp:{true,false})for(const bool isAttack:{true,false}){
+            const char* id=amp?(isAttack?"attack":"release"):(isAttack?"filterAttack":"filterRelease");
+            const juce::String name=juce::String(amp?"Amp ":"Filter ")+(isAttack?"ATTACK":"RELEASE");
+            auto* knob=dynamic_cast<PrecisionSlider*>(named(*pane,name));check(knob,"actual AHDSR knob exists");
+            const double scale=mode==2?12:(mode==1&&amp?3:1);
+            check(std::abs(knob->proportionOfLengthToValue(1)-1)<1.e-7,"full extended envelope travel");
+            check(std::abs(knob->getValueFromText(juce::String(scale,0)+" s")-1)<1.e-7,"full extended envelope text entry");
+            knob->commitEditedValue(knob->getValueFromText(juce::String(scale*.75,3)+" s"));
+            check(std::abs(p->state.getRawParameterValue(id)->load()-.75)<.0001,"extended envelope stores correct raw value");
+            check(std::abs(knob->getValueFromText(knob->getTextFromValue(.75))-.75)<.002,"extended time display and entry round trip");
+            check(knob->proportionOfLengthToValue(.25)*scale<.1,"low-end timing remains precise in every envelope mode");
+        }
+    }
+    set(*p,"ampLong",0);set(*p,"padEnvelopeRange",0);
+    std::cout<<"CONTROL SCALING PASS: monotonic endpoints, exact host mapping, fine low end, normal / LONG x3 / PAD x12 amp and filter controls\n";
     // Old sessions omit all new IDs and must retain the legacy algorithms.
     auto old=p->state.copyState();for(int i=old.getNumChildren();--i>=0;){const auto id=old.getChild(i).getProperty("id").toString();if(id=="modernUnison"||id=="flangerMode"||id.startsWith("osc1Gain")||id.startsWith("osc2Gain")||id.startsWith("delayWet")||id.startsWith("reverbWet")||id.startsWith("fxOutput"))old.removeChild(i,nullptr);}juce::MemoryBlock oldData;juce::AudioProcessor::copyXmlToBinary(*old.createXml(),oldData);restored->setStateInformation(oldData.getData(),int(oldData.getSize()));check(restored->state.getRawParameterValue("modernUnison")->load()==0&&restored->state.getRawParameterValue("flangerMode")->load()==0,"legacy algorithm compatibility");
     std::cout<<"Workflow: wet EQ response/dry isolation, flanger stability, oscillator gains, routing, sub, FX gain/meter/clipping, fine time entry and state compatibility passed\n";return 0;
 }catch(const std::exception& e){std::cerr<<"Workflow failure: "<<e.what()<<'\n';return 120;}}
+

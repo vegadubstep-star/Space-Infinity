@@ -272,6 +272,7 @@ class EnvelopePane:public juce::Component,private juce::Timer {
             for(int i:{0,4}){
                 knobs[size_t(i)].getProperties().set("timeDisplayScale",double(scale));
                 knobs[size_t(i)].updateText();
+                knobs[size_t(i)].repaint();
             }
         }
         graph.repaint();
@@ -319,7 +320,8 @@ public:
         const int count=amp||amountDocked?5:6;const bool twoRows=getWidth()<(count==5?215:310);const int rows=twoRows?2:1,columns=twoRows?3:count;
         auto controls=r.removeFromBottom(rows*65);auto graphArea=r.reduced(0,2);
         if(!amp&&referenceGraphSize.x>0&&referenceGraphSize.y>0)graphArea=graphArea.withSizeKeepingCentre(juce::jmin(graphArea.getWidth(),referenceGraphSize.x),juce::jmin(graphArea.getHeight(),referenceGraphSize.y));graph.setBounds(graphArea);
-        for(int i=0;i<count;++i){const int row=i/columns,col=i%columns,cells=twoRows&&row==1?count-columns:columns,width=controls.getWidth()/columns,offset=(controls.getWidth()-width*cells)/2;auto cell=juce::Rectangle<int>(controls.getX()+offset+col*width,controls.getY()+row*65,width,65);labels[size_t(i)].setFont(instrument::heading(width<45?9.f:10.f));labels[size_t(i)].setBounds(cell.removeFromTop(13));knobs[size_t(i)].setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(30,width-2),15);knobs[size_t(i)].setBounds(cell.reduced(1,0));knobs[size_t(i)].updateText();}
+        for(int i=0;i<count;++i){const int row=i/columns,col=i%columns,cells=twoRows&&row==1?count-columns:columns,width=controls.getWidth()/columns,offset=(controls.getWidth()-width*cells)/2;auto cell=juce::Rectangle<int>(controls.getX()+offset+col*width,controls.getY()+row*65,width,65);labels[size_t(i)].setFont(instrument::heading(width<45?9.f:10.f));labels[size_t(i)].setBounds(cell.removeFromTop(13));knobs[size_t(i)].setTextBoxStyle(juce::Slider::TextBoxBelow,false,juce::jmax(30,width-2),15);knobs[size_t(i)].setBounds(cell.reduced(1,0));knobs[size_t(i)].updateText();
+                knobs[size_t(i)].repaint();}
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
 };

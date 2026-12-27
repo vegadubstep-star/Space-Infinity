@@ -1,0 +1,110 @@
+name: Infinity trance control scaling native Windows qualification
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-trance93-controls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figbug-windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified 0.9.27 Windows rollback artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Acquire successful corrected DSP and factory audit reports
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-figbug-0928-diagnostics
+          run-id: 51999271597
+          github-token: ${{ github.token }}
+          path: release/qualified
+      - name: Acquire previous native bank and independent host proof
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance-pad-audit-final
+          run-id: 52009987442
+          github-token: ${{ github.token }}
+          path: release/round2
+      - name: Acquire direct Gin native audition and stress proof
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-direct-gin-warm-pad-audit
+          run-id: 52011685870
+          github-token: ${{ github.token }}
+          path: release/clean-prior
+      - name: Prepare original verified factory bank
+        run: |
+          mkdir -p release/qa release/audit release/pad-audit release/pad-demo
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          cp scripts/trance-pads-0928/PadBankAudit0928.h native-vst3/Tests/
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+      - name: Restore exact native pad audition and state-host cache
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-pad-audit-9008958914de970aba68e9721d8379c33072af1c
+          fail-on-cache-miss: true
+      - name: Pin exact previous DSP and host layout; allow only reviewed UI sources and smoke test
+        run: python scripts/trance93/prepare_control_scaling.py
+      - name: Build real updated Windows VST3 and native control regression executable
+        run: |
+          cmake --build native-vst3/build --config Release --target SpaceInfinity_VST3 SpaceInfinitySmoke SpaceInfinitySoundAudit --parallel 2
+      - name: Native real editor control scaling and workflow regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          & $exe.FullName --workflow-tests | Tee-Object release/audit/CONTROL_SCALING.txt
+          if ($LASTEXITCODE -ne 0) {throw "Actual scaling and host automation test failed: $LASTEXITCODE"}
+          if (!(Select-String -Path release/audit/CONTROL_SCALING.txt -Pattern 'CONTROL SCALING PASS' -Quiet)) {throw 'New test did not execute'}
+      - name: Regress UI, modulation, envelope and pitch workflows
+        run: |
+          set -o pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure -R 'SpaceInfinity(Workflow|PitchTravel|Usability|SoundUsability|SecondPass|ModulationWorkflow|OscillatorWorkflow|UI)' --parallel 2 | tee release/audit/CONTROL_REGRESSIONS.txt
+      - name: Record binary identity and exact unchanged DSP source boundary
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,os
+          p=pathlib.Path('release/audit')
+          x=json.loads((p/'PAD_HARNESS_CACHE_REUSE.json').read_text())
+          binary=pathlib.Path('native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-win/SPACE INFINITY.vst3')
+          x['new_vst3_sha256']=hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()
+          assert x['new_vst3_sha256']!=x['before']['vst3_sha256']
+          x['control_scaling_native_pass']=True
+          x['new_control_run']=os.environ['GITHUB_RUN_ID']
+          (p/'CONTROL_BUILD_PROOF.json').write_text(json.dumps(x,indent=2)+'\n')
+          PY
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: native-vst3/build
+          key: figbug-0928-trance93-controls-${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-trance93-controls-audit
+          path: |
+            release/audit/CONTROL_*.txt
+            release/audit/CONTROL_BUILD_PROOF.json
+            release/audit/PAD_HARNESS_CACHE_REUSE.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -14,8 +14,9 @@ class PrecisionSlider:public juce::Slider {
     mutable double cachedMin=0,cachedMax=0,cachedInterval=0;
     mutable controlresponse::Profile cachedProfile;
     double interactionMaximum()const {
-        const double scale=double(getProperties().getWithDefault("timeDisplayScale",1.0));
-        return bool(getProperties()["mainAmpTime"])?juce::jmin(getMaximum(),1.0/juce::jmax(1.0,scale)):getMaximum();
+        // Attack/release are stored as 0..1. LONG/PAD scales seconds, not
+        // the allowable raw value. Never clamp the physical travel to 1 second.
+        return getMaximum();
     }
     void finishGesture(){if(relative&&startEvent){const auto event=*startEvent;event.source.enableUnboundedMouseMovement(false);mouseUp(event);}}
 public:
