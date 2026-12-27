@@ -1,0 +1,3 @@
+# Resident correction native compile failure
+
+Run 52064842370 job 160985968207 commit 022f365dc2df753b6f201cb0ede27eba4878415b failed real compile only. Actual C2589/C2061 line 2744 was the ternary `kinetics.filter:::AnalogueEnvelope` introduced by the previous namespace correction. Two qualified calls now use unqualified `AnalogueEnvelope::PreparedTimes::make` (global class/member function scope; the original existing PreparedNoteKinetics uses unqualified type). Local C++17 expression syntax and Python injector syntax passed. No DSP/benchmark/input changes. No new native direct/audio/timing results or artifact. Preserve original full gates. Prepared resident-signature research archive is local only; not activated by this compile fix.

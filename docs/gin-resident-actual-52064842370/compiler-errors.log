@@ -1,0 +1,4 @@
+2026-12-27T05:54:26.7487382Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(2744,67): error C2589: ':': illegal token on right side of '::' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-27T05:54:26.8111909Z D:\a\Space-Infinity\Space-Infinity\native-vst3\Source\PluginProcessor.cpp(2744,101): error C2061: syntax error: identifier 'make' [D:\a\Space-Infinity\Space-Infinity\native-vst3\build\SpaceInfinity.vcxproj]
+2026-12-27T05:54:49.7226254Z ##[error]Process completed with exit code 1.
+2026-12-27T05:54:49.9676189Z ##[warning]No files were found with the provided path: release/native-edge-quality/
