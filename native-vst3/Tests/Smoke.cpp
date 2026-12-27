@@ -16,6 +16,7 @@
 #include "CircuitVoicingChecks.h"
 #include "LiveEditChecks.h"
 #include "FigBugIntegratedSmoke.h"
+#include "PolishedFactorySmoke.h"
 #include <cmath>
 #include <iostream>
 #include <fstream>
@@ -263,6 +264,7 @@ int main(int argc,char* argv[])
     if(argc>2&&juce::String(argv[1])=="--ethereal-drift")
         return renderEtherealDrift(juce::File::getCurrentWorkingDirectory().getChildFile(argv[2]));
     if(argc>1&&juce::String(argv[1])=="--preset-fx-rack-tests")return presetrackchecks::run(argc>2?juce::File(argv[2]):juce::File{});
+    if(argc>1&&juce::String(argv[1])=="--polished-factory-test")return polishedfactorytest::run();
     if(argc>1&&juce::String(argv[1])=="--figbug-integrated-0928")return figbugintegrated::run();
     if(argc>1&&juce::String(argv[1])=="--arp-tests")return arpchecks::entry();
     if(argc>2&&juce::String(argv[1])=="--space-stack-visuals"){auto p=std::make_unique<SpaceInfinityProcessor>();auto result=p->suiteFx().exportVisualFrames(juce::File(argv[2]),argc>3?juce::File(argv[3]):juce::File{});std::cout<<(result.wasOk()?"Captured all 15 actual SpaceStack modules at 100/125/150/200%":result.getErrorMessage())<<'\n';return result.wasOk()?0:132;}

@@ -188,13 +188,14 @@ struct Hardware:juce::LookAndFeel_V4{
  float origin=range.getStart()<0&&range.getEnd()>0
    ?start+float(knob.valueToProportionOfLength(0))*(end-start):start;
  juce::Path scale;scale.addCentredArc(cx,cy,r+2,r+2,0,std::min(origin,a),std::max(origin,a),true);
- auto accent=knob.findColour(0x2345678,true);if(!accent.isOpaque())accent=C(0xff65c8ff);bool hover=knob.isMouseOverOrDragging();g.setColour(accent.withAlpha(hover?.24f:.095f));g.strokePath(scale,juce::PathStrokeType(hover?5.f:3.5f));g.setColour(hover?accent.brighter(.22f):accent);g.strokePath(scale,juce::PathStrokeType(1.25f));
+ const bool cutoffMacro=bool(knob.getProperties()["mainCutoffMacro"]);auto accent=knob.findColour(0x2345678,true);if(cutoffMacro)accent=C(0xffba81f2);else if(!accent.isOpaque())accent=C(0xff65c8ff);bool hover=knob.isMouseOverOrDragging();g.setColour(accent.withAlpha(hover?.24f:.095f));g.strokePath(scale,juce::PathStrokeType(hover?5.f:3.5f));g.setColour(hover?accent.brighter(.22f):accent);g.strokePath(scale,juce::PathStrokeType(1.25f));
  disc(r,C(0xff050505),C(0xff050505));disc(r-1,C(0xff44484d),C(0xff090809));
  for(int i=0;i<32;i++){float a=i*.19634954f;g.setColour(C(0x99050404));g.drawLine(cx+.82f*r*sin(a),cy+.82f*r*cos(a),cx+r*sin(a),cy+r*cos(a),r*.055f);}
  disc(.79f*r,C(0xff343232),C(0xff080708));disc(.64f*r,C(0xff020202),C(0xff676567));disc(.59f*r,C(0xffede7dd),C(0xff484345));
 
  g.setImageResamplingQuality(G::highResamplingQuality);
  g.drawImage(textures->cap,juce::Rectangle<float>(cx-.60f*r,cy-.60f*r,1.2f*r,1.2f*r));
+ if(cutoffMacro){g.setColour(C(0x887b36b5));g.fillEllipse(cx-.59f*r,cy-.59f*r,1.18f*r,1.18f*r);g.setColour(accent);g.drawEllipse(cx-.61f*r,cy-.61f*r,1.22f*r,1.22f*r,1.35f);}
  float u=sin(a),v=-cos(a);
  g.setColour(C(0xff06090c));g.drawLine(cx+.62f*r*u,cy+.62f*r*v,cx+1.03f*r*u,cy+1.03f*r*v,3.5f);
  g.setColour(accent.interpolatedWith(juce::Colours::white,.72f));g.drawLine(cx+.65f*r*u,cy+.65f*r*v,cx+1.01f*r*u,cy+1.01f*r*v,2.1f);

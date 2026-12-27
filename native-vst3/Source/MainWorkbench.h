@@ -325,11 +325,16 @@ public:
     }
     void paint(juce::Graphics& g)override{HardwareTheme::module(g,getLocalBounds().toFloat());}
 };
+#include "MacroCutoffCue.h"
 class MainWorkbench:public juce::Component,private juce::Timer {
     SpaceInfinityProcessor& p;std::function<void(std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>)> open;
     bool allMacros=false;int toneWidth=800;juce::TextButton more{"MORE"};
     std::array<ModSlider,7> macro;std::array<ModSourceButton,7> macroLabels;std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>> bindings;EnvelopePane amp;std::array<std::unique_ptr<LfoPane>,2> lfos;juce::Rectangle<int> macroArea;
-    void timerCallback()override{for(int i=0;i<4;++i)macroLabels[size_t(i+3)].setButtonText(p.state.state.getProperty("macroLabel"+juce::String(i),"MACRO "+juce::String(i+1)).toString()+" +");}
+    void timerCallback()override{
+        for(int i=0;i<4;++i)macroLabels[size_t(i+3)].setButtonText(p.state.state.getProperty("macroLabel"+juce::String(i),"MACRO "+juce::String(i+1)).toString()+" +");
+        for(int i=0;i<7;++i){auto& k=macro[size_t(i)];const auto active=mainCutoffMacroAssigned(p,i);
+            if(bool(k.getProperties()["mainCutoffMacro"])!=active){k.getProperties().set("mainCutoffMacro",active);k.repaint();}}
+    }
 public:
     int panelHeight()const{return juce::jmax(180,getHeight()-116);}
     juce::Point<int> ampGraphSize()const{return amp.graphSize();}

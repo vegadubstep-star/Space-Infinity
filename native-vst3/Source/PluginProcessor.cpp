@@ -26,6 +26,7 @@
 #include "DynamicBuiltinStack.h"
 #include "DriftFast.h"
 #include "SharedCutoffTarget.h"
+#include "FactoryRetirement200.h"
 #include "UnisonTableNeonProbe.h"
 #include "UnisonNeonContiguous.h"
 #include "CircuitVoicingPair.h"
@@ -3427,11 +3428,38 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
         const auto factory=module.getParentDirectory().getSiblingFile("Resources")
             .getChildFile("Space-Infinity-Factory-Batch.zip");
         if(factory.existsAsFile()){
+            // The 200-state bank includes owner-supplied sampler states. Its
+            // exact ZIP remains an external resource, never embedded in the code
+            // or public build artifacts. PresetLibrary validates per-entry bounds.
             juce::MemoryBlock bank;
-            if(factory.getSize()>8*1024*1024||!factory.loadFileAsData(bank))
-                result=juce::Result::fail("Cannot read the factory batch.");
-            else
-                result=library->ensureBundled(PresetLibrary::currentFactoryBankId,bank.getData(),bank.getSize(),repair);
+            if(factory.getSize()>256ll*1024*1024)
+                result=juce::Result::fail("Factory archive exceeds 256 MB.");
+            else{
+                juce::ZipFile archive(factory);
+                const int manifest=archive.getIndexOfFileName("Bank.json");
+                const auto* entry=manifest>=0?archive.getEntry(manifest):nullptr;
+                if(!entry||entry->uncompressedSize>1024*1024)
+                    result=juce::Result::fail("Invalid factory manifest.");
+                else{
+                    std::unique_ptr<juce::InputStream> input(archive.createStreamForEntry(manifest));
+                    auto manifestData=input?juce::JSON::parse(input->readEntireStreamAsString()):juce::var{};
+                    auto id=manifestData["id"].toString();
+                    const bool polished=id==PresetLibrary::polishedFactoryBankId;
+                    if(!polished&&id!=PresetLibrary::currentFactoryBankId)
+                        result=juce::Result::fail("Unrecognised factory bank.");
+                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=200))
+                        result=juce::Result::fail("Factory 200 requires exactly 200 states.");
+                    else if(!factory.loadFileAsData(bank))
+                        result=juce::Result::fail("Cannot read the factory batch.");
+                    else{
+                        result=library->ensureBundled(id,bank.getData(),bank.getSize(),repair);
+                        if(result.wasOk()&&polished){
+                            juce::String predecessors;for(const auto* part:polishedFactoryPredecessors)predecessors+=juce::String::fromUTF8(part);
+                            result=library->retireForPolishedFactory(juce::JSON::parse(predecessors));
+                        }
+                    }
+                }
+            }
         }
     }
     bundledPresetError=result.failed()?result.getErrorMessage():juce::String{};

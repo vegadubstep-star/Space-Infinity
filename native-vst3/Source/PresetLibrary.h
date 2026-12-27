@@ -40,8 +40,9 @@ public:
     struct Entry {juce::String key,name,category,file;int factory=-1;juce::String creator,tags;bool detailsEdited=false;juce::String bankId,bankName;};
     static constexpr auto padBankId="OT_LIFT_LOW_END";
     static constexpr auto currentFactoryBankId="OT_Factory_Batch";
+    static constexpr auto polishedFactoryBankId="OT_Factory_200";
     static bool isFactoryEntry(const Entry& e){
-        if(e.bankId==currentFactoryBankId)return true;
+        if(e.bankId==currentFactoryBankId||e.bankId==polishedFactoryBankId)return true;
         if(e.factory>=0||e.key.startsWith("Uuser_factory60_A")||e.key.startsWith("Uuser_factory60_O"))return true;
         const auto prefix=juce::String("Uuser_")+padBankId+"_A";
         if(!e.key.startsWith(prefix))return false;
@@ -70,6 +71,16 @@ public:
         result=mutate([]{return juce::Result::ok();});retirements=previous;if(result.failed())return result;
         return marker.replaceWithText(hash)?juce::Result::ok():juce::Result::fail("Cannot record factory-bank retirement.");
     }
+    // Retire only known byte-identical shipped predecessors. Preserve edited or
+    // unknown local states under their original stable project key.
+    juce::Result retireForPolishedFactory(const juce::var& plan){
+        auto result=retireBundled(plan,"factory_retirement_200.sha256");
+        if(result.failed())return result;
+        return mutate([&]{
+            for(auto& e:bank)if(e.bankId==currentFactoryBankId){e.bankId.clear();e.bankName.clear();e.detailsEdited=true;}
+            return juce::Result::ok();
+        });
+    }
     juce::Result clearInstalledFactoryBank(){
         auto result=prepareProcessLock(directory,"FactoryReset");
         if(result.failed())return result;
@@ -84,7 +95,7 @@ public:
         return mutate([&]{
             const auto legacyFactory=[](const Entry& entry){
                 if(entry.factory>=0)return entry.factory!=0;
-                if(entry.bankId==currentFactoryBankId)return false;
+                if(entry.bankId==currentFactoryBankId||entry.bankId==polishedFactoryBankId)return false;
                 if(isFactoryEntry(entry))return true;
                 for(const auto* prefix:{"Uuser_heritage200_","Uuser_lushtrance20_","Uuser_orbitvoices093_","Uuser_anthem400_"})
                     if(entry.key.startsWith(prefix))return true;
@@ -248,6 +259,11 @@ public:
             if(index<0||!z||z->uncompressedSize<1||z->uncompressedSize>512*1024*1024||(total+=z->uncompressedSize)>512*1024*1024)return juce::Result::fail("Missing preset or bank exceeds the size limit.");
             std::unique_ptr<juce::InputStream> stream(zip.createStreamForEntry(index));Pending p;
             if(!stream||stream->readIntoMemoryBlock(p.bytes,z->uncompressedSize)!=z->uncompressedSize)return juce::Result::fail("Incomplete preset in ZIP.");
+            if(id==polishedFactoryBankId){
+                const auto declared=row["sha256"].toString();
+                if(declared.length()!=64||juce::SHA256(p.bytes).toHexString()!=declared)
+                    return juce::Result::fail("Factory preset digest mismatch.");
+            }
             auto xml=juce::AudioProcessor::getXmlFromBinary(p.bytes.getData(),int(p.bytes.getSize()));
             if(!xml||!xml->hasTagName("PARAMETERS")||xml->getChildByAttribute("id","cutoff")==nullptr)return juce::Result::fail("Invalid preset in bank ZIP.");
             const auto filename="user_"+id+"_"+patchId+".sipreset";
