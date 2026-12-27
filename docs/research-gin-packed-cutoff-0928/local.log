@@ -1,0 +1,7 @@
+arm 0 ms 137.377 sink 1.45396e+08
+arm 1 ms 136.936 sink 1.45396e+08
+arm 2 ms 157.821 sink 1.45396e+08
+arm 2 ms 161.06 sink 1.45396e+08
+arm 1 ms 158.566 sink 1.45396e+08
+arm 0 ms 137.261 sink 1.45396e+08
+random 1048576 worst sine 1.83836e-08 exp2 relative 1.19209e-07 float unequal 29293

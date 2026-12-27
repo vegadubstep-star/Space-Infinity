@@ -1,0 +1,9 @@
+arm 0 ms 49.4019 checksum 8.72739e+06
+arm 1 ms 53.0744 checksum 8.72739e+06
+arm 1 ms 47.6605 checksum 8.72739e+06
+arm 0 ms 56.6459 checksum 8.72739e+06
+arm 0 ms 53.0924 checksum 8.72739e+06
+arm 1 ms 46.4143 checksum 8.72739e+06
+arm 1 ms 58.5961 checksum 8.72739e+06
+arm 0 ms 56.9337 checksum 8.72739e+06
+smooth 6291456 random 1000000 worst relative exp2 1.19025e-07 worst sine 2.03171e-14
