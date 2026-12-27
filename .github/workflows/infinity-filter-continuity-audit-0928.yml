@@ -31,6 +31,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p release/filter-audit
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
           python scripts/filter-continuity-audit-0928/inject.py
       - name: Configure actual private source with native harness
         run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
