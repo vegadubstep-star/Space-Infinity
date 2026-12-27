@@ -46,16 +46,18 @@ inline void run(){
  EnvelopePane pane(*p,true,[](std::unique_ptr<juce::Component>,juce::Component&,juce::Rectangle<int>){});pane.setSize(300,240);
  auto* attack=dynamic_cast<ModSlider*>(named(pane,"Amp ATTACK"));auto* release=dynamic_cast<ModSlider*>(named(pane,"Amp RELEASE"));require(attack&&release,"main envelope controls missing");
  require(std::abs(p->state.getRawParameterValue("attack")->load()-.5f)<.00001&&std::abs(p->state.getRawParameterValue("release")->load()-.8f)<.00001,"opening an envelope rewrites legacy timing");
- require(std::abs(attack->proportionOfLengthToValue(1)*3-1)<.00001&&std::abs(release->getValueFromText("3 s")*3-1)<.00001,"main amp timing exceeds one second when edited");
+ require(std::abs(attack->proportionOfLengthToValue(1)*3-3)<.00001&&std::abs(release->getValueFromText("3 s")*3-3)<.00001,"LONG x3 envelope does not reach three seconds");
+ require(attack->proportionOfLengthToValue(.25)*3<.025&&attack->proportionOfLengthToValue(0)==0,"LONG x3 attack lost fine low-end travel");
  for(double ms:{5.,10.,25.,50.})require(std::abs(attack->getValueFromText(juce::String(ms)+" ms")*3-ms/1000)<.000001,"precise millisecond entry is wrong");
  attack->setEditedValue(attack->getValueFromText("25 ms"));require(std::abs(attack->getValueFromText("10")*3-.01)<.000001,"unitless time does not follow milliseconds on display");
  require(std::abs(p->state.getRawParameterValue("release")->load()-.8f)<.00001,"editing attack changes the legacy release");
- release->setEditedValue(3);require(release->getValue()*3<=1.00001,"reset/paste edit exceeds main envelope ceiling");release->setDoubleClickReturnValue(true,.8);release->mouseDoubleClick(event(*release,{20,20},{20,20}));require(release->getValue()*3<=1.00001,"double click exceeds main envelope ceiling");
+ release->setEditedValue(3);require(std::abs(release->getValue()*3-3)<.00001,"reset/paste edit does not clamp to LONG x3 ceiling");release->setDoubleClickReturnValue(true,.8);release->mouseDoubleClick(event(*release,{20,20},{20,20}));require(std::abs(release->getValue()*3-2.4)<.00001,"double click does not restore valid extended envelope value");
  ModSlider ms;ms.initialiseModulation(*p,"compAttack");ms.setSliderStyle(juce::Slider::RotaryVerticalDrag);juce::AudioProcessorValueTreeState::SliderAttachment msBinding(p->state,"compAttack",ms);
  require(std::abs(ms.getValueFromText("0.025 s")-25)<.0001&&std::abs(ms.getValueFromText("25 ms")-25)<.0001,"millisecond-native FX timing conversion is wrong");
  ModSlider volume;volume.initialiseModulation(*p,"gain");volume.setRange(0,1);require(std::abs(volume.getValueFromText("-6.0206 dB")-.5)<.00001&&std::abs(volume.getValueFromText("50%")-.5)<.00001,"gain dB / old percentage text does not round trip");
  require(volume.getValueFromText("mute")==0,"mute text is not zero");
  PrecisionSlider ratio;ratio.setControlProfile("compRatio","Ratio");ratio.setRange(1,20);ratio.setValue(4);require(ratio.getTextFromValue(4)=="4.00:1"&&ratio.getValueFromText("8:2")==4&&ratio.getValueFromText("8")==8&&ratio.getValueFromText("8:0")==4,"compressor ratio text does not round trip");
- std::cout<<"Control responses: "<<audited<<" monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, one-second main envelope edits, legacy timing preservation and gain dB conversion passed\n";
+ std::cout<<"Control responses: "<<audited<<" monotonic profiles, five scales, vertical/no-jump gestures, 10x fine movement, precise time units, full LONG x3 envelope edits, legacy timing preservation and gain dB conversion passed\n";
 }
 }
+

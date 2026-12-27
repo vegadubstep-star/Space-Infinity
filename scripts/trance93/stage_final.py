@@ -11,7 +11,10 @@ def one(root,name):
     result=list(root.rglob(name));assert len(result)==1,(root,name,result);return result[0]
 base='9361cbfcb6724017d7a9ffb4572fa943bdb6daf1'
 allowed={'native-vst3/Source/ControlResponse.h','native-vst3/Source/PrecisionSlider.h','native-vst3/Source/MainWorkbench.h','native-vst3/Tests/WorkflowSmoke.cpp','native-vst3/Tests/SoundUsabilitySmoke.cpp'}
-assert set(subprocess.check_output(['git','diff','--name-only',base,'HEAD','--','native-vst3'],text=True).splitlines())==allowed
+# Two legacy control test headers asserted the old travel law and 1s clamp.
+# Only these additional test headers are allowed, and only the smoke target is rebuilt.
+updated_tests={'native-vst3/Tests/ExpressionChecks.h','native-vst3/Tests/ControlResponseChecks.h'}
+assert set(subprocess.check_output(['git','diff','--name-only',base,'HEAD','--','native-vst3'],text=True).splitlines())==allowed|updated_tests
 control=read(one(R/'qualified-controls','CONTROL_BUILD_PROOF.json'))
 assert control['control_scaling_native_pass'] and control['dsp_and_host_parameter_source_unchanged']
 assert set(control['source_changes'])==allowed
@@ -68,6 +71,7 @@ for name in subprocess.check_output(['git','ls-files','-z','native-vst3']).decod
 for name in ('ExperimentalStateHost0928.cpp','PadBankAudit0928.h'):
     p=Path('native-vst3/Tests')/name
     if p.exists():os.utime(p,(baseline,baseline))
+for name in sorted(updated_tests):os.utime(name,None)
 # Adapt only prior test harness target, preserving its exact original 52 stress tests.
 s=Path('scripts/trance-pads-0928/PadBankAudit0928.h').read_text()
 assert s.count('n!=26')==1 and s.count('back!=26')==1

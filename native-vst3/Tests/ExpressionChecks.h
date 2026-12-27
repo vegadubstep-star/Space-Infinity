@@ -21,7 +21,14 @@ inline void run(){
  need(soft[1]<2500&&hard[1]>15000,"filter velocity has no useful response at an open cutoff");need(flat[1]>15000,"zero filter velocity changes the cutoff");need(old[1]>7000&&old[1]<9000,"old velocity law changed for a recalled project");
  const auto quiet=velocity(.25f,1,0),loud=velocity(1,1,0);need(quiet[0]/loud[0]>.23&&quiet[0]/loud[0]<.27,"volume velocity does not follow MIDI strength");
  const auto newColour=analogueLab::expand({},.35f,.35f,.35f,true),oldColour=analogueLab::expand({},.35f,.35f,.35f);for(int i=0;i<10;++i)need(newColour[size_t(i)]>oldColour[size_t(i)]&&newColour[size_t(i)]<=1,"analogue controls not stronger or outside safe range");const auto zero=analogueLab::expand({},0,0,0,true);for(float x:zero)need(x==0,"zero analogue controls change the sound");
- const auto profile=controlresponse::profile("osc1Detune",{},0,1);need(controlresponse::fromPosition(profile,.5,0,1)>.3&&controlresponse::fromPosition(profile,.5,0,1)<.4,"detune travel still crowded at the end");
+ const auto profile=controlresponse::profile("osc1Detune",{},0,1);
+ // Finer low-end physical travel intentionally uses a 2.2 power at 580px.
+ // Keep the high-end usefulness check in physical pixels, not the old midpoint law.
+ const auto at=[&](double t){return controlresponse::fromPosition(profile,t,0,1);};
+ need(at(.25)>.04&&at(.25)<.06&&at(.5)>.20&&at(.5)<.24,"detune low-range precision curve changed");
+ need(profile.pixels==580&&at(1)-at(1-1.0/profile.pixels)<.004&&at(1)-at(.9)>.18,"detune high-end per-pixel travel crowded");
+ need(at(0)==0&&at(1)==1&&std::abs(controlresponse::toPosition(profile,at(.35),0,1)-.35)<1.e-7,"detune range or inverse changed");
  std::cout<<"Velocity: soft/hard filter "<<soft[1]<<" / "<<hard[1]<<" Hz, legacy "<<old[1]<<" Hz; amp ratio "<<quiet[0]/loud[0]<<"; stronger bounded analogue controls and useful detune travel passed\n";
 }
 }
+

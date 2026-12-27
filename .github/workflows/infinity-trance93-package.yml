@@ -107,7 +107,7 @@ jobs:
           fail-on-cache-miss: true
       - name: Verify every native state and stage byte-exact audited bank; prepare 93-patch migration check
         run: python scripts/trance93/stage_final.py
-      - name: Rebuild only migration/stress test harness
+      - name: Rebuild only migration/stress and updated control test harness
         run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
       - name: Actual previous warm factory -> final 93 state migration, 26 unchanged pads and 52 overlap stress tests
         shell: pwsh
