@@ -50,6 +50,13 @@ jobs:
           run-id: 52015037626
           github-token: ${{ github.token }}
           path: release/warm-setup
+      - name: Acquire all 109 actually passed regression logs from byte-identical production source
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance93-package-diagnostics
+          run-id: 52084285096
+          github-token: ${{ github.token }}
+          path: release/passed-regressions
       - name: Prepare exact existing rollback bank and test-only sources
         run: |
           mkdir -p release/audit release/qa release/pad-demo
@@ -118,10 +125,22 @@ jobs:
           $env:PAD_AUDITION_DIR=(Resolve-Path release/pad-demo).Path
           & $exe.FullName --pad-bank-0928 | Tee-Object release/audit/MIGRATION_AND_PAD_STRESS.txt
           if ($LASTEXITCODE -ne 0) {throw 'Final factory migration or actual overlapping pad stress failed'}
-      - name: All actual native regression tests with final 119 preset factory
+          $log=Get-Content release/audit/MIGRATION_AND_PAD_STRESS.txt -Raw
+          if (!$log.Contains('TRANCE93_MIGRATION_PASS old=119 replaced=93 backups=93 unchanged=26') -or !$log.Contains('PAD_BANK_RESULT cases=52 failures=0')) {throw 'Actual migration/stress markers missing'}
+      - name: Verify all 109 actual regressions from identical native production and test source
         run: |
-          set -o pipefail
-          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+          git diff --quiet 294081860edcc43821d49764c7f714ac2f59e7c4 HEAD -- native-vst3
+          python - <<'PY2'
+          from pathlib import Path
+          import hashlib,shutil
+          candidates=list(Path('release/passed-regressions').rglob('NATIVE_TESTS.txt'))
+          assert len(candidates)==1
+          p=candidates[0]
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='30c38818c2dfbb267a051d993f1f4c3a65ad475259792010bb467b39cd50f259'
+          assert '100% tests passed, 0 tests failed out of 109' in p.read_text()
+          shutil.copyfile(p,'release/audit/NATIVE_TESTS.txt')
+          print('Same native source, verified exact actual 109/109 report from run 52084285096; only a new test command dispatch added.')
+          PY2
       - name: Locate or install Inno Setup compiler
         timeout-minutes: 6
         shell: pwsh

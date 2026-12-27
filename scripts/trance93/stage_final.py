@@ -78,6 +78,17 @@ assert s.count('n!=26')==1 and s.count('back!=26')==1
 s=s.replace('n!=26','n!=93').replace('replace exactly 26 states','replace exactly 93 states').replace('back!=26','back!=93').replace('old pad backup count','old nonpad backup count').replace('PAD_MIGRATION_PASS old=119 replaced=26 backups=','TRANCE93_MIGRATION_PASS old=119 replaced=93 backups=').replace('<<" unchanged=93"','<<" unchanged=26"')
 # Original state and corresponding changed bank are tested through actual PresetLibrary.
 Path('native-vst3/Tests/PadBankAudit0928.h').write_text(s)
+# Explicitly wire the test-only command line dispatcher. The ordinary smoke
+# executable returns zero for an unrecognised argument, so require the specific
+# migration and stress markers in the workflow as well.
+smoke=Path('native-vst3/Tests/Smoke.cpp')
+source=smoke.read_text()
+include='#include "FigBugIntegratedSmoke.h"'
+entry='    juce::ScopedJuceInitialiser_GUI gui;'
+assert source.count(include)==1 and source.count(entry)==1 and '--pad-bank-0928' not in source
+source=source.replace(include,include+'\n#include "PadBankAudit0928.h"').replace(entry,entry+'\n    if(argc>1&&juce::String(argv[1])=="--pad-bank-0928")return padbank0928::run();')
+smoke.write_text(source)
+
 # Stage only exact audited bytes. Native resource copy in production is explicit.
 shutil.copyfile(bank,Path('native-vst3/Presets/Space-Infinity-Factory-Batch.zip'))
 shutil.copyfile(bank,binary.parent.parent/'Resources/Space-Infinity-Factory-Batch.zip')

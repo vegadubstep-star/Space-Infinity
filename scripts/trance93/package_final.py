@@ -56,7 +56,7 @@ for n in ('NATIVE_TESTS.txt','MIGRATION_AND_PAD_STRESS.txt','INSTALLER_TESTS.txt
 for n in ('CONTROL_SCALING.txt','CONTROL_REGRESSIONS.txt','CONTROL_BUILD_PROOF.json'):
     add(one(R/'qualified-controls',n),'Reports/'+n)
 prov=dict(private_test=True,release_qualified=False,delivery_run=os.environ['GITHUB_RUN_ID'],delivery_commit=os.environ['GITHUB_SHA'],
-    control_run=ctrl['new_control_run'],calibrated_native_run=os.environ['TRANCE93_CAL_RUN'],native_tests=109,pad_stress_cases=52,
+    control_run=ctrl['new_control_run'],full_regression_run='52084285096',calibrated_native_run=os.environ['TRANCE93_CAL_RUN'],native_tests=109,pad_stress_cases=52,
     vst3_sha256=ctrl['new_vst3_sha256'],bank_sha256=proof['refreshed_archive_sha256'],setup_sha256=sha(setup),
     rollback_setup_sha256=sha(old),portable_sha256=sha(portable),factory_count=119,replaced_nonpads=93,unchanged_pads=26,
     native_auditions=93,native_pad_states_byte_identical=26,representative_macro_auditions=16,platform='Windows x64')
