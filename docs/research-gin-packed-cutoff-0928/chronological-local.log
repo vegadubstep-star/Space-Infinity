@@ -1,0 +1,11 @@
+lanes 2097152 unequal 0 max smooth 0
+original max target Hz 0.015625 relative 1.96945e-07
+chronological lane ages 4718592 packed 4618200 scalar fallback 100392 untouched cache checks 4618200 max smooth Hz 0.000976562 relative 1.20668e-07
+arm 0 ms 105.153 sum 7.42256e+09
+arm 1 ms 29.9659 sum 7.42256e+09
+arm 1 ms 33.5673 sum 7.42256e+09
+arm 0 ms 92.6831 sum 7.42256e+09
+arm 0 ms 94.5235 sum 7.42256e+09
+arm 1 ms 27.2138 sum 7.42256e+09
+arm 1 ms 27.0182 sum 7.42256e+09
+arm 0 ms 107.367 sum 7.42256e+09
