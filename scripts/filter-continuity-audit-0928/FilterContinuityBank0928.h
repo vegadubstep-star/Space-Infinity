@@ -48,7 +48,7 @@ inline int run(const juce::File& output){
    const int mode=int(val("characterFilterMode"))>0?int(val("characterFilterMode"))+6:int(val("filterMode"));
    const int secondary=int(val("filter2Mode")),voiceMode=int(val("voiceMode"));
    p->prepareToPlay(rate,block);
-   if(p->rateArchitectureForTesting()!=1)throw std::runtime_error("not actual private native rate baseline");
+   if(p->rateArchitectureForTesting()!=1||p->nativeEdgeQualityRequestedForTesting())throw std::runtime_error("not actual private native rate/edge baseline");
    juce::AudioBuffer<float> audio(2,block);juce::MidiBuffer midi;midi.ensureSize(4096);
    struct Message{int at,note;bool on;};
    std::vector<Message> events;

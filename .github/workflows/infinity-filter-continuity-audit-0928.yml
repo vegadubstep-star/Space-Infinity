@@ -27,6 +27,11 @@ jobs:
           run-id: 52086039155
           github-token: ${{ github.token }}
           path: release/private
+      - name: Reproduce exact shipped Windows native rate header
+        shell: bash
+        run: |
+          mkdir -p release/filter-audit
+          python scripts/filter-continuity-audit-0928/restore_private_rate.py
       - name: Inject diagnostic observations only
         shell: bash
         run: |
