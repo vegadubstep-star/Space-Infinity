@@ -1,0 +1,19 @@
+AB + pre-signature exact chronological lane ages 393216, 32-age canonical flush state comparisons 12288
+AB-only scenario 0 exact 131072 lanes, canonical flush lane checks 4096
+AB-only scenario 0 arm 0 109.767 ms checksum 12675.419996
+AB-only scenario 0 arm 1 44.816 ms checksum 25350.839992
+AB-only scenario 0 arm 1 37.772 ms checksum 38026.259988
+AB-only scenario 0 arm 0 128.340 ms checksum 50701.6799839
+AB-only scenario 0 arm 0 158.450 ms checksum 63377.0999799
+AB-only scenario 0 arm 1 36.508 ms checksum 76052.5199759
+AB-only scenario 0 arm 1 35.747 ms checksum 88727.9399719
+AB-only scenario 0 arm 0 156.256 ms checksum 101403.359968
+AB-only scenario 1 exact 131072 lanes, canonical flush lane checks 4096
+AB-only scenario 1 arm 0 158.352 ms checksum 12444.2343855
+AB-only scenario 1 arm 1 41.102 ms checksum 24888.468771
+AB-only scenario 1 arm 1 40.038 ms checksum 37332.7031565
+AB-only scenario 1 arm 0 159.025 ms checksum 49776.937542
+AB-only scenario 1 arm 0 162.609 ms checksum 62221.1719274
+AB-only scenario 1 arm 1 39.999 ms checksum 74665.4063129
+AB-only scenario 1 arm 1 40.519 ms checksum 87109.6406984
+AB-only scenario 1 arm 0 159.440 ms checksum 99553.8750839
