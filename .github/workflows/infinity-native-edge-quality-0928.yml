@@ -28,6 +28,7 @@ jobs:
       GIN_TILE_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-cohort-tile]') }}
       GIN_PREFIX_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-prefix-actual]') }}
       GIN_RATE_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-rate-actual]') }}
+      GIN_RESIDENT_ACTUAL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-resident-actual]') }}
       GIN_PACKED_CUTOFF: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-gin-packed-cutoff]') }}
       PAD_FRAME_BANK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-frame-bank]') }}
       PAD_WIDE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[qa-pad-wide]') }}
@@ -172,6 +173,16 @@ jobs:
             target_compile_options(SpaceInfinityGinPrefixSchedule0928 PRIVATE -ffp-contract=off -fno-fast-math -UNDEBUG)
           endif()
           CMAKE
+      - name: Inject guarded actual 4x resident lifetime and control state
+        if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.GIN_ACTUAL == 'true' && env.GIN_COHORT_ACTUAL == 'true' && env.GIN_TAIL_ACTUAL == 'true' && env.GIN_TILE_ACTUAL == 'true' && env.GIN_PREFIX_ACTUAL == 'true' && env.GIN_RESIDENT_ACTUAL == 'true'
+        run: |
+          cp scripts/gin-packed-cutoff-0928/GinPackedCutoff0928.h native-vst3/Source/
+          cp scripts/gin-packed-cutoff-0928/GinPackedCutoff0928.cpp native-vst3/Source/
+          cp scripts/gin-resident-control-0928/GinResidentControl0928.h native-vst3/Source/
+          cp scripts/gin-resident-actual-0928/test.cpp native-vst3/Tests/GinResidentTest0928.cpp
+          cp scripts/gin-resident-actual-0928/GinResidentBridge0928.h native-vst3/Source/
+          cp scripts/gin-resident-actual-0928/GinResidentBridge0928.cpp native-vst3/Source/
+          python scripts/inject_gin_resident_actual_0928.py
       - name: Inject guarded actual 4x packed cutoff
         if: env.PAD_STACK_QUICK == 'true' && env.PAD_FRAME_BANK == 'true' && env.GIN_ACTUAL == 'true' && env.GIN_COHORT_ACTUAL == 'true' && env.GIN_TAIL_ACTUAL == 'true' && env.GIN_TILE_ACTUAL == 'true' && env.GIN_PREFIX_ACTUAL == 'true' && env.GIN_PACKED_CUTOFF == 'true'
         run: |
@@ -286,6 +297,12 @@ jobs:
           cmake --build native-vst3/build --config Release --target SpaceInfinityGinPrefixSchedule0928 --parallel 2
           set -o pipefail
           native-vst3/build/Release/SpaceInfinityGinPrefixSchedule0928.exe | tee release/native-edge-quality/gin-prefix-schedule.log
+      - name: Actual MSVC resident original control and bridge differential
+        if: env.GIN_RESIDENT_ACTUAL == 'true' && steps.compile.outcome == 'success'
+        run: |
+          cmake --build native-vst3/build --config Release --target SpaceInfinityGinResident0928 --parallel 2
+          set -o pipefail
+          native-vst3/build/Release/SpaceInfinityGinResident0928.exe | tee release/native-edge-quality/gin-resident-bridge.log
       - name: Actual MSVC packed cutoff independent lane and chronological recurrence differential
         if: env.GIN_PACKED_CUTOFF == 'true' && steps.compile.outcome == 'success'
         run: |
@@ -307,7 +324,9 @@ jobs:
       - name: Actual 4x paired real factory pad quick test and exact output comparison
         if: env.PAD_STACK_QUICK == 'true' && steps.compile.outcome == 'success'
         run: |
-          if [ "$GIN_PACKED_CUTOFF" = true ]; then
+          if [ "$GIN_RESIDENT_ACTUAL" = true ]; then
+            python scripts/run_gin_resident_actual_0928.py
+          elif [ "$GIN_PACKED_CUTOFF" = true ]; then
             python scripts/run_gin_packed_cutoff_0928.py
           elif [ "$GIN_RATE_ACTUAL" = true ]; then
             python scripts/run_gin_rate_actual_0928.py
@@ -667,6 +686,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
           compression-level: 6
+
 
 
 

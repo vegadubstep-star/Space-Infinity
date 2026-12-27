@@ -241,7 +241,7 @@ struct Core8 {
     Tail8 tail;
     Coeff8 coeff;
     alignas(32) float env[8],smooth[8],cal[8],velocity[8],tuneA[8],tuneB[8],tailSeconds[2][8],seconds[8],key[8],df[8],sub[8];
-    alignas(32) double life[8],noteSeconds[8],pitch[8],note[8],glide[8],glideStart[8],cachedExponent[8],cachedPitch[8],frequency[8],rateA[8],rateB[8];
+    alignas(32) double life[8],noteSeconds[8],pitch[8],note[8],glide[8],glideStart[8],cachedExponent[8],cachedPitch[8],frequency[8],rateA[8],rateB[8],ratioA[8],ratioB[8];
     std::array<AnalogueDrift,8> drift;
     std::array<ExactExp2Cache,8> exactCutoff;
     alignas(32) float driftA[8],driftB[8];
@@ -309,9 +309,12 @@ struct Core8 {
             const auto mask=_mm256_movemask_pd(_mm256_cmp_pd(exponent,ld(cachedExponent+k),_CMP_NEQ_UQ));
             if(mask)for(int j=0;j<4;j++)if(mask&(1<<j)){cachedExponent[k+j]=e[j];cachedPitch[k+j]=std::pow(2.,e[j]);}
             const auto freq=mu(d(concertPitch*bendRatio),ld(cachedPitch+k));st(frequency+k,freq);
-            st(rateA+k,div(mu(mu(freq,d(tune1)),ratios(lf(driftA+k),lf(tuneA+k),c,board,false,signature)),d(sr)));
-            st(rateB+k,div(mu(mu(freq,d(tune2)),ratios(lf(driftB+k),lf(tuneB+k),c,board,true,signature)),d(sr)));
+            const auto ra=ratios(lf(driftA+k),lf(tuneA+k),c,board,false,signature),rb=ratios(lf(driftB+k),lf(tuneB+k),c,board,true,signature);
+            st(ratioA+k,ra);st(ratioB+k,rb);
+            st(rateA+k,div(mu(mu(freq,d(tune1)),ra),d(sr)));
+            st(rateB+k,div(mu(mu(freq,d(tune2)),rb),d(sr)));
         }
     }
 };
 }
+
