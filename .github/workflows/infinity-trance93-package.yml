@@ -1,0 +1,181 @@
+name: Infinity calibrated trance factory and controls Windows installer qualification
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-trance93-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figbug-windows:
+    runs-on: windows-2022
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified 0.9.27 Windows rollback artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Acquire successful corrected DSP and factory audit reports
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-figbug-0928-diagnostics
+          run-id: 51999271597
+          github-token: ${{ github.token }}
+          path: release/qualified
+      - name: Acquire previous warm core native bank and 26 unchanged pad audit
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-warm-core-qualification-audit
+          run-id: 52015037626
+          github-token: ${{ github.token }}
+          path: release/warm-core
+      - name: Acquire previous actual warm Windows test installer for same-version rollback
+        uses: actions/download-artifact@v4
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-Warm-Core-Test
+          run-id: 52015037626
+          github-token: ${{ github.token }}
+          path: release/warm-setup
+      - name: Prepare exact existing rollback bank and test-only sources
+        run: |
+          mkdir -p release/audit release/qa release/pad-demo
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          cp scripts/trance-pads-0928/PadBankAudit0928.h native-vst3/Tests/
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+      - name: Wait for measured final audio and actual Windows controls qualification
+        timeout-minutes: 20
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json'}
+          $runs=@(52081020276,52081542132)
+          $deadline=(Get-Date).AddMinutes(18)
+          do {
+            $pending=0
+            foreach($id in $runs){
+              $r=Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/runs/$id"
+              Write-Host "$id $($r.status) $($r.conclusion)"
+              if($r.status -eq 'completed'){if($r.conclusion -ne 'success'){throw "Prerequisite qualification $id did not pass"}}else{$pending++}
+            }
+            if($pending -eq 0){break}
+            Start-Sleep 20
+          } while((Get-Date) -lt $deadline)
+          if($pending -ne 0){throw 'Prerequisite qualifications still pending'}
+      - name: Acquire exact calibrated native 93-state report and bank
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance93-final-native-audit
+          run-id: 52081020276
+          github-token: ${{ github.token }}
+          path: release/calibrated-native
+      - name: Acquire actual calibrated dry/wet macro endpoints
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance93-final-native-preview
+          run-id: 52081020276
+          github-token: ${{ github.token }}
+          path: release/calibrated-preview
+      - name: Acquire actual control qualification and binary identity
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance93-controls-audit
+          run-id: 52081542132
+          github-token: ${{ github.token }}
+          path: release/qualified-controls
+      - name: Restore exact qualified UI build and independent native state host
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-trance93-controls-938d2c5bce70c26b901906c08fc6ded28000b124
+          fail-on-cache-miss: true
+      - name: Verify every native state and stage byte-exact audited bank; prepare 93-patch migration check
+        run: python scripts/trance93/stage_final.py
+      - name: Rebuild only migration/stress test harness
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke --parallel 2
+      - name: Actual previous warm factory -> final 93 state migration, 26 unchanged pads and 52 overlap stress tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          $env:PAD_BANK_BASELINE=(Resolve-Path release/warm-core/pad-audit/Space-Infinity-Factory-Batch.zip).Path
+          $env:PAD_AUDITION_DIR=(Resolve-Path release/pad-demo).Path
+          & $exe.FullName --pad-bank-0928 | Tee-Object release/audit/MIGRATION_AND_PAD_STRESS.txt
+          if ($LASTEXITCODE -ne 0) {throw 'Final factory migration or actual overlapping pad stress failed'}
+      - name: All actual native regression tests with final 119 preset factory
+        run: |
+          set -o pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure --parallel 2 | tee release/audit/NATIVE_TESTS.txt
+      - name: Locate or install Inno Setup compiler
+        timeout-minutes: 6
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $iscc=Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Free Inno Setup installation failed.' }
+          }
+          if (!(Test-Path $iscc)) { throw 'Inno Setup compiler missing' }
+          "INFINITY_ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build actual setup and portable VST3 with verified control binary and calibrated bank
+        timeout-minutes: 8
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $f=Get-ChildItem release/qualified-controls -Recurse -Filter CONTROL_BUILD_PROOF.json | Select-Object -First 1
+          $p=Get-Content $f.FullName -Raw | ConvertFrom-Json
+          & scripts/package-windows.ps1 -InnoCompiler $env:INFINITY_ISCC -VerifiedBinarySha256 $p.new_vst3_sha256
+      - name: Actual fresh, in-use, upgrade and removal tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          & scripts/verify-windows-release.ps1 | Tee-Object -FilePath release/audit/INSTALLER_TESTS.txt
+      - name: Actual 0.9.27 to new to old state and installer rollback
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          & scripts/verify_experimental_rollback_0928.ps1 | Tee-Object -FilePath release/audit/ROLLBACK_TESTS.txt
+      - name: Actual previous warm 0.9.28 to new 0.9.28 to warm state and installer rollback
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          & scripts/trance93/verify_warm_upgrade.ps1 | Tee-Object -FilePath release/audit/WARM_UPGRADE_TESTS.txt
+      - name: Assemble and independently verify private Windows installer ZIP
+        env:
+          TRANCE93_CAL_RUN: '52081020276'
+        run: python scripts/trance93/package_final.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test
+          path: release/Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-trance93-package-diagnostics
+          path: |
+            release/audit/
+            release/trance93/MIGRATION.json
+            release/trance93/QUALIFIED_LEVELS.json
+          if-no-files-found: warn
+          retention-days: 7
