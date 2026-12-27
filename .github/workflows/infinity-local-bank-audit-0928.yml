@@ -1,0 +1,66 @@
+name: Infinity local private-bank audit utility (generic fixtures only)
+on:
+  push:
+    branches: ['codex/local-bank-audit-0928']
+    paths: ['.github/workflows/infinity-local-bank-audit-0928.yml']
+permissions:
+  contents: read
+concurrency:
+  group: infinity-local-bank-audit-0928
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore exact shipped rate and stage generic standalone audit
+        shell: bash
+        run: |
+          python scripts/filter-continuity-audit-0928/restore_private_rate.py
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          cp scripts/local-bank-audit-0928/LocalAudit.cpp scripts/overhaul20261202/ReviewBank.cpp
+      - name: Configure and build audit executable with the exact shipped native processor
+        run: |
+          cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+          cmake --build native-vst3/build --config Release --target SpaceInfinityReview --parallel 2
+      - name: Native smoke and full measurement run on two public-safe noncommercial sparse states
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          New-Item -ItemType Directory -Force release/local-audit | Out-Null
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinityReview.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'Standalone audit executable missing' }
+          python scripts/local-bank-audit-0928/generic_fixture.py release/local-audit/GenericFixture.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture generation failed' }
+          & $exe.FullName (Resolve-Path release/local-audit/GenericFixture.zip).Path (Join-Path (Get-Location) 'release/local-audit/GenericResults') | Tee-Object release/local-audit/native.log
+          if ($LASTEXITCODE -ne 0) { throw 'Actual native measurement failed' }
+          $report=Get-Content release/local-audit/GenericResults/Measurements.json -Raw | ConvertFrom-Json
+          if ($report.completed -ne 2 -or $report.expected -ne 2) { throw 'Wrong number of native measurements' }
+          foreach ($row in $report.presets) {
+            if (!$row.success -or $row.cases.Count -ne 8) { throw 'Incomplete generic native cases' }
+            foreach ($case in $row.cases) {
+              if ($case.rms -le 0 -or $case.pre_safety_peak -le 0 -or $case.true_peak_4x -le 0 -or $case.explicit_parameters -lt 20) { throw 'Missing native measurement coverage' }
+            }
+          }
+          Copy-Item $exe.FullName release/local-audit/SpaceInfinityLocalAudit.exe
+          (Get-FileHash release/local-audit/SpaceInfinityLocalAudit.exe -Algorithm SHA256).Hash.ToLower() | Set-Content release/local-audit/audit.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Local-Bank-Audit-Windows
+          path: |
+            release/local-audit/SpaceInfinityLocalAudit.exe
+            release/local-audit/audit.sha256
+            release/local-audit/GenericResults/Measurements.json
+            release/local-audit/native.log
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Infinity-0928-Local-Bank-Audit-Diagnostics
+          path: release/local-audit/
+          retention-days: 7
