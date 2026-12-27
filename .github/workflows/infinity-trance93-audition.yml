@@ -1,0 +1,142 @@
+name: Infinity original trance 93 native audition and calibration
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-trance93-audition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figbug-windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified 0.9.27 Windows rollback artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Acquire successful corrected DSP and factory audit reports
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-figbug-0928-diagnostics
+          run-id: 51999271597
+          github-token: ${{ github.token }}
+          path: release/qualified
+      - name: Acquire previous native bank and independent host proof
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance-pad-audit-final
+          run-id: 52009987442
+          github-token: ${{ github.token }}
+          path: release/round2
+      - name: Acquire direct Gin native audition and stress proof
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-direct-gin-warm-pad-audit
+          run-id: 52011685870
+          github-token: ${{ github.token }}
+          path: release/clean-prior
+      - name: Prepare original verified factory bank
+        run: |
+          mkdir -p release/qa release/audit release/pad-audit release/pad-demo
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          cp scripts/trance-pads-0928/PadBankAudit0928.h native-vst3/Tests/
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+      - name: Restore exact native pad audition and state-host cache
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-pad-audit-9008958914de970aba68e9721d8379c33072af1c
+          fail-on-cache-miss: true
+      - name: Verify prior production, actual stress harness and state host; adapt obsolete test-only expectation
+        run: |
+          python scripts/trance-pads-0928/prepare_clean_test_cache.py
+          python scripts/trance93/prepare_preview.py
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySoundAudit --parallel 2
+          python scripts/trance-pads-0928/verify_clean_test_cache.py
+
+      - name: Recover exact audited warm pad factory bank
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-warm-core-qualification-audit
+          run-id: 52015037626
+          github-token: ${{ github.token }}
+          path: release/warm-core
+      - name: Author 93 new original trance voices while preserving 26 pads
+        run: |
+          mkdir -p release/trance93/preview release/trance93/full
+          python scripts/trance93/author.py release/warm-core/pad-audit/Space-Infinity-Factory-Batch.zip release/trance93/Space-Infinity-Factory-Batch.zip release/trance93/MIGRATION.json
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('release/trance93')
+          rows=json.loads(pathlib.Path('release/warm-core/pad-audit/collection-premium-dry_1.json').read_text(encoding='utf-8-sig'))
+          names={'Apex Meridian','Euphoric Skyline','Sawline Anthem','Prism Pluck','Amber Drop','Northern Glass','Rolling Voltage','Magnetic Wake','Kick Pocket','Gearshift Low','Rhine Voltage','Blade Avenue','Black Diode','Chrome Siren','Anthem Clock','Afterburner Signal'}
+          assert len(names)==16
+          focus={str(r['id']):True for r in rows if r['name'] in names};assert len(focus)==16
+          (root/'PREVIEW_FOCUS.json').write_text(json.dumps(focus))
+          focus={str(r['id']):True for r in rows if r['metrics']['category']!='Pads'};assert len(focus)==93
+          (root/'FULL_FOCUS.json').write_text(json.dumps(focus))
+          PY
+      - name: Native musical performance render macro CLOSED and OPEN wet and dry
+        id: preview
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySoundAudit.exe -Recurse | Select-Object -First 1
+          $out=(Resolve-Path release/trance93/preview).Path
+          $bank=(Resolve-Path release/trance93/Space-Infinity-Factory-Batch.zip).Path
+          $focus=(Resolve-Path release/trance93/PREVIEW_FOCUS.json).Path
+          & $exe.FullName $out collection-trance93-preview 1 500 $bank focus $focus | Tee-Object release/trance93/preview/NATIVE_PREVIEW.txt
+          if ($LASTEXITCODE -ne 0) {throw "Native macro and performance preview found issues: $LASTEXITCODE"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-trance93-native-preview
+          path: release/trance93/preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fresh native dry and wet evaluation of all 93 changed voices
+        id: full
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySoundAudit.exe -Recurse | Select-Object -First 1
+          $out=(Resolve-Path release/trance93/full).Path
+          $bank=(Resolve-Path release/trance93/Space-Infinity-Factory-Batch.zip).Path
+          $focus=(Resolve-Path release/trance93/FULL_FOCUS.json).Path
+          & $exe.FullName $out collection-premium-dry 1 500 $bank focus $focus | Tee-Object release/trance93/full/NATIVE_AUDIO.txt
+          if ($LASTEXITCODE -ne 0) {throw "Native 93 audit found issues: $LASTEXITCODE"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-trance93-native-audit
+          path: |
+            release/trance93/full/
+            release/trance93/MIGRATION.json
+            release/trance93/Space-Infinity-Factory-Batch.zip
+            release/trance93/PREVIEW_FOCUS.json
+            release/audit/PAD_HARNESS_CACHE_REUSE.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Require completed native preview and full audit
+        if: always()
+        run: |
+          test "${{ steps.preview.outcome }}" = success
+          test "${{ steps.full.outcome }}" = success
