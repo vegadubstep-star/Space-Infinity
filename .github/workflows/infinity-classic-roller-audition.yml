@@ -1,0 +1,146 @@
+name: Infinity independent classic rolling bass custom bank native audition
+on:
+  push:
+    branches: ['codex/figbug-core-rebuild-0928']
+    paths:
+      - '.github/workflows/infinity-classic-roller-audition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figbug-windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - name: Retain original bonus bank author and pin the qualified audition DSP source
+        run: |
+          mkdir -p release
+          cp scripts/trance93/classic_roller.py release/classic_roller.py
+          git checkout --detach 9d7743217f16480beeebb1e5c27b32b5ef4c7c46
+          cp release/classic_roller.py scripts/trance93/classic_roller.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire verified 0.9.27 Windows rollback artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-0927-windows-verified-preserved
+          run-id: 51986255577
+          github-token: ${{ github.token }}
+          path: release/rollback0927
+      - name: Acquire successful corrected DSP and factory audit reports
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-figbug-0928-diagnostics
+          run-id: 51999271597
+          github-token: ${{ github.token }}
+          path: release/qualified
+      - name: Acquire previous native bank and independent host proof
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-trance-pad-audit-final
+          run-id: 52009987442
+          github-token: ${{ github.token }}
+          path: release/round2
+      - name: Acquire direct Gin native audition and stress proof
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-direct-gin-warm-pad-audit
+          run-id: 52011685870
+          github-token: ${{ github.token }}
+          path: release/clean-prior
+      - name: Prepare original verified factory bank
+        run: |
+          mkdir -p release/qa release/audit release/pad-audit release/pad-demo
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          cp scripts/trance-pads-0928/PadBankAudit0928.h native-vst3/Tests/
+          python scripts/prepare_factory_0927.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/qa
+          python scripts/pin_verified_rollback_bank_0928.py
+      - name: Restore exact native pad audition and state-host cache
+        uses: actions/cache/restore@v4
+        with:
+          path: native-vst3/build
+          key: figbug-0928-pad-audit-9008958914de970aba68e9721d8379c33072af1c
+          fail-on-cache-miss: true
+      - name: Verify prior production, actual stress harness and state host; adapt obsolete test-only expectation
+        run: |
+          python scripts/trance-pads-0928/prepare_clean_test_cache.py
+          python scripts/trance93/prepare_preview.py
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySoundAudit --parallel 2
+          python scripts/trance-pads-0928/verify_clean_test_cache.py
+
+
+      - name: Recover exact warm-core source template
+        uses: actions/download-artifact@v4
+        with:
+          name: infinity-warm-core-qualification-audit
+          run-id: 52015037626
+          github-token: ${{ github.token }}
+          path: release/warm-core
+      - name: Write independent classic rolling bass bank without touching any factory preset
+        run: |
+          mkdir -p release/roller/render release/roller/registers
+          python scripts/trance93/classic_roller.py release/warm-core/pad-audit/Space-Infinity-Factory-Batch.zip release/roller/Space-Infinity-Classic-Roller-Bank.zip
+      - name: Native 138 BPM original rolling-note sound previews, both CUTOFF endpoints
+        id: preview
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySoundAudit.exe -Recurse | Select-Object -First 1
+          $out=(Resolve-Path release/roller/render).Path
+          $bank=(Resolve-Path release/roller/Space-Infinity-Classic-Roller-Bank.zip).Path
+          & $exe.FullName $out collection-trance93-preview 1 500 $bank | Tee-Object release/roller/render/NATIVE_PREVIEW.txt
+          if ($LASTEXITCODE -ne 0) {throw "Actual bass rolling performance failed: $LASTEXITCODE"}
+      - name: Native register safety and CPU audit of actual custom bank states
+        id: audit
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySoundAudit.exe -Recurse | Select-Object -First 1
+          $out=(Resolve-Path release/roller/registers).Path
+          $bank=(Resolve-Path release/roller/Space-Infinity-Classic-Roller-Bank.zip).Path
+          & $exe.FullName $out collection-premium-dry 1 500 $bank | Tee-Object release/roller/registers/NATIVE_AUDIO.txt
+          if ($LASTEXITCODE -ne 0) {throw "Actual bass register safety failed: $LASTEXITCODE"}
+      - name: Verify exact 3 imported preset states and 12 native audition files
+        if: steps.preview.outcome == 'success' && steps.audit.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import pathlib,json,zipfile,hashlib,wave
+          p=pathlib.Path('release/roller')
+          proof=json.loads((p/'CLASSIC_ROLLER_STATE_PROOF.json').read_text())
+          bank=p/'Space-Infinity-Classic-Roller-Bank.zip'
+          assert hashlib.file_digest(bank.open('rb'),'sha256').hexdigest()==proof['bank_sha256']
+          rows={x['name']:x for x in proof['presets']}
+          for report in [p/'render/collection-trance93-preview_1.json',p/'registers/collection-premium-dry_1.json']:
+              results=json.loads(report.read_text(encoding='utf-8-sig'));assert len(results)==3
+              for r in results:
+                  assert r['passed'] and not r['failures'] and r['metrics']['native_input_sha256']==rows[r['name']]['sha256'],r['name']
+                  for name,m in r['metrics'].items():
+                      if isinstance(m,dict) and 'true_peak_4x' in m:
+                          assert m['true_peak_4x']<.99 and m['finite'] and m['mono_loss_db']>-.9 and m['low_band_correlation']>.8,(r['name'],name,m['true_peak_4x'],m['mono_loss_db'],m['low_band_correlation'])
+          wav=list((p/'render').rglob('*.wav'));assert len(wav)==12
+          for f in wav:
+              with wave.open(str(f)) as w:assert (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getnframes())==(2,3,48000,360000)
+          print('CLASSIC ROLLER NATIVE AUDIT PASS: 3 independent states, 12 native render WAVs, headroom, mono and exact input hashes')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: infinity-classic-roller-native-bonus-bank
+          path: release/roller/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Require both native audition and register audit passes
+        if: always()
+        run: |
+          test "${{ steps.preview.outcome }}" = success
+          test "${{ steps.audit.outcome }}" = success
