@@ -1,0 +1,72 @@
+name: Infinity portable Linux bank audit (generic fixtures only)
+on:
+  push:
+    branches: ['codex/local-bank-audit-0928']
+    paths: ['.github/workflows/infinity-portable-bank-audit-0928.yml']
+permissions:
+  contents: read
+concurrency:
+  group: infinity-local-bank-audit-0928
+  cancel-in-progress: false
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install standard JUCE development dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ninja-build libasound2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libgl1-mesa-dev libgtk-3-dev
+      - name: Restore exact shipping rate and stage generic local audit
+        run: |
+          mkdir -p release/filter-audit release/local-audit
+          python3 scripts/filter-continuity-audit-0928/restore_private_rate.py
+          cp release/filter-audit/private-rate-proof.json release/local-audit/
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          cp scripts/local-bank-audit-0928/LocalAudit.cpp scripts/overhaul20261202/ReviewBank.cpp
+      - name: Compile native Linux audit executable
+        run: |
+          cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+          cmake --build native-vst3/build --target SpaceInfinityReview --parallel 2
+      - name: Verify standalone Linux audio renders without a display
+        run: |
+          exe="$(find native-vst3/build -type f -executable \( -name SpaceInfinityReview -o -name 'Infinity Bank Review' \) -print -quit)"
+          test -n "$exe"
+          cp "$exe" release/local-audit/SpaceInfinityLocalAudit
+          chmod +x release/local-audit/SpaceInfinityLocalAudit
+          ldd release/local-audit/SpaceInfinityLocalAudit | tee release/local-audit/dependencies.txt
+          ! grep -F 'not found' release/local-audit/dependencies.txt
+          python3 scripts/local-bank-audit-0928/generic_fixture.py release/local-audit/GenericFixture.zip
+          env -u DISPLAY -u WAYLAND_DISPLAY release/local-audit/SpaceInfinityLocalAudit "$(realpath release/local-audit/GenericFixture.zip)" "$(realpath release/local-audit)/GenericResults" | tee release/local-audit/native.log
+          python3 - <<'PY'
+          import json,math
+          from pathlib import Path
+          r=json.loads(Path('release/local-audit/GenericResults/Measurements.json').read_text())
+          assert r['expected']==r['completed']==len(r['presets'])==2
+          for p in r['presets']:
+              assert p['success'] and len(p['cases'])==8
+              for c in p['cases']:
+                  assert all(math.isfinite(c[k]) and c[k]>0 for k in ('rms','pre_safety_peak','true_peak_4x'))
+                  assert c['explicit_parameters']>=20
+                  assert all(len(c[k])==48 and all(math.isfinite(v) for v in c[k]) for k in ('spectrum_profile','envelope_profile'))
+          PY
+          sha256sum release/local-audit/SpaceInfinityLocalAudit | cut -d' ' -f1 > release/local-audit/audit.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Portable-Linux-Bank-Audit
+          path: |
+            release/local-audit/SpaceInfinityLocalAudit
+            release/local-audit/audit.sha256
+            release/local-audit/dependencies.txt
+            release/local-audit/GenericResults/Measurements.json
+            release/local-audit/native.log
+            release/local-audit/private-rate-proof.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Infinity-0928-Portable-Linux-Bank-Audit-Diagnostics
+          path: release/local-audit/
+          retention-days: 7
