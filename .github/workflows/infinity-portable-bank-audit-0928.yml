@@ -1,4 +1,4 @@
-name: Infinity portable Linux bank audit (generic fixtures only)
+name: Infinity portable rack gain and macro audit (generic fixtures only)
 on:
   push:
     branches: ['codex/local-bank-audit-0928']
@@ -24,6 +24,7 @@ jobs:
           python3 scripts/filter-continuity-audit-0928/restore_private_rate.py
           cp release/filter-audit/private-rate-proof.json release/local-audit/
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          python3 scripts/local-bank-audit-0928/prepare_rack_gain_audit.py
           cp scripts/local-bank-audit-0928/LocalAudit.cpp scripts/overhaul20261202/ReviewBank.cpp
       - name: Compile native Linux audit executable
         run: |
@@ -49,12 +50,20 @@ jobs:
               for c in p['cases']:
                   assert all(math.isfinite(c[k]) and c[k]>0 for k in ('rms','pre_safety_peak','true_peak_4x'))
                   assert c['explicit_parameters']>=20
+                  assert len(c['macro_routes'])==4 and len(c['legacy_fx'])==9
+                  assert all(math.isfinite(x['peak']) and x['peak']>=0 for x in c['legacy_fx'])
+                  if c['test']!='dry': assert all(m['usable']>=1 for m in c['macro_routes'])
+                  assert all(math.isfinite(c['rack'][k]) and c['rack'][k]>=0 for k in ('input_peak','output_pre_guard_peak','output_peak'))
+                  if p['id']=='QA1' and c['test']!='dry':
+                      assert c['rack']['frames']>0 and c['rack']['output_pre_guard_peak']>0
+                      assert len(c['rack']['slots'])==1 and c['rack']['slots'][0]['samples']>0
+                      assert max(c['rack']['slots'][0]['peak_l'],c['rack']['slots'][0]['peak_r'])>0
                   assert all(len(c[k])==48 and all(math.isfinite(v) for v in c[k]) for k in ('spectrum_profile','envelope_profile'))
           PY
           sha256sum release/local-audit/SpaceInfinityLocalAudit | cut -d' ' -f1 > release/local-audit/audit.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Infinity-0928-Portable-Linux-Bank-Audit
+          name: Infinity-0928-Portable-Rack-Gain-Macro-Audit
           path: |
             release/local-audit/SpaceInfinityLocalAudit
             release/local-audit/audit.sha256
