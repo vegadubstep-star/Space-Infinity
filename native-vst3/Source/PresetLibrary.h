@@ -275,9 +275,11 @@ public:
         const auto bankName=manifestName.isEmpty()?id:manifestName;
         // Explicit, versioned factory-only reconciliation. Ordinary user bank imports and
         // unchanged-revision repair retain their original non-destructive behaviour.
-        const bool reconcile=automaticFactoryInstall&&changedBundledRevision&&id==polishedFactoryBankId&&metadata["factory_revision"].toString()=="repolished-200-v1";
-        if(reconcile&&rows.size()!=200)return juce::Result::fail("Revised factory bank requires 200 slots.");
-        struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash,authorisedSourceHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen;juce::int64 total=0;
+        const auto revision=metadata["factory_revision"].toString();
+        const bool finalRevision=revision=="orbital-final-224-v1";
+        const bool reconcile=automaticFactoryInstall&&changedBundledRevision&&id==polishedFactoryBankId&&(revision=="repolished-200-v1"||finalRevision);
+        if(reconcile&&rows.size()!=(finalRevision?224:200))return juce::Result::fail("Revised factory bank has an unexpected slot count.");
+        struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash,authorisedSourceHash,promotedUserKey,promotedUserHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen,promotedKeys;juce::int64 total=0;
         for(const auto& row:*rows.getArray()){
             const auto path=row["file"].toString(),patchId=row["id"].toString();
             if(patchId.isEmpty()||patchId.length()>32||!patchId.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||seen.contains(patchId)||!path.endsWith(".sipreset")||path.startsWith("/")||path.contains("..")||path.contains("\\")||path.contains(":"))return juce::Result::fail("Invalid or duplicate preset path/ID.");
@@ -300,6 +302,13 @@ public:
             if(p.entry.category.isEmpty())p.entry.category="User";
             p.previousHash=row["previous_sha256"].toString();p.previousHashes=row["previous_sha256s"];
             if(reconcile){p.authorisedSourceHash=row["authorised_source_sha256"].toString();if(p.authorisedSourceHash.isNotEmpty()&&(p.authorisedSourceHash.length()!=64||!p.authorisedSourceHash.containsOnly("0123456789abcdef")))return juce::Result::fail("Invalid authorised source digest.");}
+            if(reconcile&&finalRevision){
+                p.promotedUserKey=row["promoted_user_key"].toString();p.promotedUserHash=row["promoted_user_sha256"].toString();
+                if(p.promotedUserKey.isNotEmpty()||p.promotedUserHash.isNotEmpty()){
+                    if(!p.promotedUserKey.startsWith("Uuser_")||p.promotedUserKey.startsWith("Uuser_"+id+"_")||!safeFilename(p.promotedUserKey.substring(1)+".sipreset")||promotedKeys.contains(p.promotedUserKey)||p.promotedUserHash.length()!=64||!p.promotedUserHash.containsOnly("0123456789abcdef"))return juce::Result::fail("Invalid promoted user source.");
+                    promotedKeys.add(p.promotedUserKey);
+                }
+            }
             pending.push_back(std::move(p));
         }
         // Only fingerprinted, omitted original factory states may be retired; the
@@ -343,6 +352,14 @@ public:
                 // Unknown or locally edited omitted slots remain available as User sounds.
                 const auto backups=directory.getChildFile("Backups");
                 if(manifest().existsAsFile()&&(backups.createDirectory().failed()||!manifest().copyFileTo(backups.getNonexistentChildFile("Factory-before-repolished-revision",".xml"))))return juce::Result::fail("Cannot retain the previous factory index.");
+                if(finalRevision)for(const auto& p:pending){
+                    if(p.promotedUserKey.isEmpty())continue;
+                    const int source=indexForKey(p.promotedUserKey),dest=indexForKey(p.entry.key);
+                    if(source<0||dest<0)continue;
+                    const auto& old=bank[size_t(source)];const auto& fresh=bank[size_t(dest)];
+                    const auto sourceFile=directory.getChildFile(old.file),destFile=directory.getChildFile(fresh.file);
+                    if(old.bankId.isEmpty()&&old.factory<0&&safeFilename(old.file)&&sourceFile.existsAsFile()&&fresh.bankId==id&&destFile.existsAsFile()&&juce::SHA256(sourceFile).toHexString()==p.promotedUserHash&&juce::SHA256(destFile).toHexString()==juce::SHA256(p.bytes).toHexString())bank.erase(bank.begin()+source);
+                }
                 for(auto it=bank.begin();it!=bank.end();){
                     if(it->bankId!=id||std::any_of(pending.begin(),pending.end(),[&](const Pending& x){return x.entry.key==it->key;})){++it;continue;}
                     const auto known=std::find_if(retired.begin(),retired.end(),[&](const Retired& x){return x.key==it->key;});

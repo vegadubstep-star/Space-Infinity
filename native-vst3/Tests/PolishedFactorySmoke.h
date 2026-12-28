@@ -110,6 +110,24 @@ inline int run(){
   auto unknownXml=juce::AudioProcessor::getXmlFromBinary(unknownBytes.getData(),int(unknownBytes.getSize()));require(unknownXml!=nullptr,"unknown omitted XML");
   auto* cutoffParam=unknownXml->getChildByAttribute("id","cutoff");require(cutoffParam!=nullptr,"unknown omitted cutoff");cutoffParam->setAttribute("value",2468.0);juce::AudioProcessor::copyXmlToBinary(*unknownXml,unknownBytes);
   require(unknownFile.replaceWithData(unknownBytes.getData(),unknownBytes.getSize()),"simulate external unknown edit");const auto unknownHash=juce::SHA256(unknownFile).toHexString();
+  // Two generic user entries with the same explicit source proof. One exact,
+  // the other modified; only the exact submitted file is de-indexed.
+  const auto promoteSource=fileFor(keyFor("010"));
+  juce::MemoryBlock promoteBytes;require(promoteSource.loadFileAsData(promoteBytes),"promotion fixture bytes");
+  juce::String exactUser,changedUser;
+  require(bank.add("Exact promotion source",promoteBytes,exactUser).wasOk()&&bank.add("Changed promotion source",unknownBytes,changedUser).wasOk(),"seed promoted user sources");
+  const auto indexFile=root.getChildFile("bank.xml");auto indexXml=juce::parseXML(indexFile);
+  require(indexXml!=nullptr,"promotion index XML");
+  for(auto* node:indexXml->getChildIterator())if(node->hasTagName("PRESET")){
+   const auto key=node->getStringAttribute("key");if(key!=exactUser&&key!=changedUser)continue;
+   const auto newKey=juce::String(key==exactUser?"Uuser_generic_promote_TEST201":"Uuser_generic_promote_TEST202");
+   const auto oldFile=root.getChildFile(node->getStringAttribute("file")),newFile=root.getChildFile(newKey.substring(1)+".sipreset");
+   require(oldFile.moveFileTo(newFile),"stage deterministic generic user file");node->setAttribute("file",newFile.getFileName());node->setAttribute("key",newKey);
+  }
+  require(indexFile.replaceWithText(indexXml->toString())&&bank.reload().wasOk(),"reload promotion index");
+  const auto exactPromotion=root.getChildFile("user_generic_promote_TEST201.sipreset"),changedPromotion=root.getChildFile("user_generic_promote_TEST202.sipreset");
+  const auto exactPromotionHash=juce::SHA256(exactPromotion).toHexString(),changedPromotionHash=juce::SHA256(changedPromotion).toHexString();
+  require(exactPromotionHash!=changedPromotionHash,"distinct promotion hashes");
   const auto resources=juce::File::getSpecialLocation(juce::File::currentExecutableFile).getParentDirectory().getSiblingFile("Resources");
   const auto revisionFile=resources.getChildFile("RepolishedRevision.zip"),activeFile=resources.getChildFile("Space-Infinity-Factory-Batch.zip");
   juce::MemoryBlock originalResource,revisionResource;require(activeFile.loadFileAsData(originalResource)&&revisionFile.loadFileAsData(revisionResource),"both generic factory revisions exist");
@@ -118,7 +136,8 @@ inline int run(){
    require(activeFile.replaceWithData(revisionResource.getData(),revisionResource.getSize()),"stage actual revised resource");
    require(p->ensureBundledPresets().wasOk(),"actual same-bank factory revision import");
    const auto checkRevision=[&]{
-    int n=0;for(const auto& e:bank.entries())if(e.bankId==PresetLibrary::polishedFactoryBankId)++n;require(n==200,"same-bank exact new factory count");
+    int n=0;for(const auto& e:bank.entries())if(e.bankId==PresetLibrary::polishedFactoryBankId)++n;require(n==224,"same-bank exact new factory count");
+    require(bank.indexForKey("Uuser_generic_promote_TEST201")<0&&bank.indexForKey("Uuser_generic_promote_TEST202")>=0&&juce::SHA256(exactPromotion).toHexString()==exactPromotionHash&&juce::SHA256(changedPromotion).toHexString()==changedPromotionHash,"exact promoted source de-indexed, modified source retained, both files preserved");
     require(bank.indexForKey(knownKey)<0&&knownFile.existsAsFile()&&juce::SHA256(knownFile).toHexString()==knownHash,"retire exact omitted shipped slot from index only");
     const auto entry=[&](const juce::String& k)->const PresetLibrary::Entry&{const int i=bank.indexForKey(k);require(i>=0,"retained stable key");return bank.entries()[size_t(i)];};
     require(entry(targetKey).bankId.isEmpty()&&entry(targetKey).detailsEdited&&juce::SHA256(targetFile).toHexString()==replacementHash,"omitted saved owner edit becomes User without losing bytes");
@@ -133,7 +152,7 @@ inline int run(){
    {auto reopen=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopen->ensureBundledPresets().wasOk(),"reopen revised resource");require(bank.reload().wasOk(),"reload revised bank after process recreation");checkRevision();}
    require(bank.remove(bank.indexForKey(keyFor("203"))).wasOk(),"deliberate deletion after revised factory installed");require(p->ensureBundledPresets().wasOk()&&bank.indexForKey(keyFor("203"))<0,"same revision does not resurrect later deletion");
   }
-  std::cout<<"REPOLISHED_FACTORY_REVISION_TEST same-bank 200 slots, known omissions removed, edited/unknown omissions preserved, exact authorised source update, stable keys, ordinary user files and repeated startup passed"<<std::endl;
+  std::cout<<"REPOLISHED_FACTORY_REVISION_TEST same-bank 224 slots, exact user promotion, modified user preservation, known omissions removed, edited/unknown omissions preserved, exact authorised source update, stable keys, ordinary user files and repeated startup passed"<<std::endl;
   std::cout<<"POLISHED_FACTORY_TEST 200 factory, verified old retirement, owner preservation, old project cutoff, repeated startup and 7x16 actual route cues passed"<<std::endl;return 0;
  }catch(const std::exception& e){std::cerr<<"POLISHED_FACTORY_TEST_ERROR "<<e.what()<<std::endl;return 1;}
 }

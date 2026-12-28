@@ -1,4 +1,4 @@
-name: Infinity revised 200-bank Windows test (generic fixtures only)
+name: Infinity final 224-bank Windows check (generic fixtures only)
 on:
   push:
     branches: ['codex/filter-continuity-audit-0928']
@@ -49,7 +49,7 @@ jobs:
           $ErrorActionPreference='Stop'
           ctest --test-dir native-vst3/build -C Release --output-on-failure -R '^(SpaceInfinityHardwareUI|SpaceInfinityPresetManagement|SpaceInfinityInstalledBank|SpaceInfinityModulationWorkflow|SpaceInfinitySmoke)$' | Tee-Object release/filter-audit/regression.log
           if ($LASTEXITCODE -ne 0) { throw 'Targeted native regression failed' }
-      - name: Test grouped browser, overwrite, exact revised 200-slot migration and owner preservation with generic fixtures
+      - name: Test grouped browser, overwrite, exact revised 224-slot migration and owner preservation with generic fixtures
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -64,7 +64,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Generic fixture generation failed' }
           try {
             & $exe.FullName --polished-factory-test | Tee-Object release/filter-audit/polished-factory-native.log
-            if ($LASTEXITCODE -ne 0) { throw 'Native 200 factory migration / grouped browser / overwrite / cue test failed' }
+            if ($LASTEXITCODE -ne 0) { throw 'Native factory migration / grouped browser / overwrite / cue test failed' }
           } finally { Remove-Item -LiteralPath $bank,$revision -Force }
       - name: Locate or install free Inno Setup compiler
         shell: pwsh
@@ -91,7 +91,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: Infinity-0928-Repolished-Revision-Generic-Windows-Test
+          name: Infinity-0928-Final-224-Generic-Windows
           path: |
             release/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe
             release/SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip
@@ -102,7 +102,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: Infinity-0928-Repolished-Revision-Diagnostics
+          name: Infinity-0928-Final-224-Diagnostics
           path: release/filter-audit/
           retention-days: 7
 
