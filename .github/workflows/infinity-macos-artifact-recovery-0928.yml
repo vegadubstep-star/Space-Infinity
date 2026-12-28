@@ -1,0 +1,100 @@
+name: Recover exact previously verified macOS installer (no build)
+on:
+  push:
+    branches: ['codex/final-macos-artifact-recovery-0928']
+    paths: ['.github/workflows/infinity-macos-artifact-recovery-0928.yml']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: infinity-macos-artifact-recovery-0928
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download original completed artifact by exact ID
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = vegadubstep-star/Space-Infinity
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 2 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/18020279662/zip" -o original.zip
+          test "$(stat -c %s original.zip)" = 794426144
+          echo '91d216762d3e48cd95e3ab297a0890d1ad5c82dcb74ca26e4b8b51603809f7b1  original.zip' | sha256sum -c -
+      - name: Independently verify original archive and installer, then split exact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,pathlib,struct,zipfile,shutil
+          P=pathlib.Path;H=lambda b:hashlib.sha256(b).hexdigest()
+          pkg='SPACE_INFINITY_0.9.28_macOS_Universal_Setup.pkg';portable='SPACE_INFINITY_0.9.28_macOS_Universal_VST3.zip'
+          pkg_sha='712fac3a4bf68c0bd53816479b25df9c1af833621bc0f657a4dfa351b73f8ccf';port_sha='dbb45a6e84f2d8387a1d22dc04cb21d60b2df4bb2c619d70b76a562602955b54';binary_sha='b5477269703cc130ce872be200ebc5b2383de9530b52112217bb5cc21cc4e3ab';bank_sha='2666fba7ff9d89670bd937fd26def48cafbbe1c079a375f2014cea0330e364f1'
+          def filehash(p):
+              with open(p,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+          with zipfile.ZipFile('original.zip') as z:
+              assert z.testzip() is None
+              paths={P(n).name:n for n in z.namelist() if not n.endswith('/')};assert pkg in paths and portable in paths
+              for n in [pkg,portable]:
+                  with z.open(paths[n]) as src,open(n,'wb') as dst:shutil.copyfileobj(src,dst)
+              assert filehash(pkg)==pkg_sha and filehash(portable)==port_sha
+              out=P('evidence');out.mkdir()
+              for n in ['regression.log','polished-factory-native.log','installer.log','package-sha256.txt','VST3.sha256','architecture.log','installer-final-bank.log']:
+                  assert n in paths; (out/n).write_bytes(z.read(paths[n]))
+              original_entries=len(z.infolist())
+          with zipfile.ZipFile(portable) as z:
+              assert z.testzip() is None
+              bins=[n for n in z.namelist() if n.endswith('/Contents/MacOS/SPACE INFINITY') and not n.startswith('__MACOSX/')]; banks=[n for n in z.namelist() if n.endswith('/Contents/Resources/Space-Infinity-Factory-Batch.zip') and not n.startswith('__MACOSX/')]
+              assert len(bins)==len(banks)==1;binary=z.read(bins[0]);assert H(binary)==binary_sha and H(z.read(banks[0]))==bank_sha
+              magic,count=struct.unpack_from('>II',binary);assert magic in (0xcafebabe,0xcafebabf) and count==2;stride=20 if magic==0xcafebabe else 32
+              arches={struct.unpack_from('>I',binary,8+i*stride)[0] for i in range(count)};assert arches=={0x01000007,0x0100000c}
+          parts=[]
+          with open(pkg,'rb') as f:
+              while True:
+                  data=f.read(200*1024*1024)
+                  if not data:break
+                  path=P(f'part-{len(parts):02d}');path.mkdir();name=f'{pkg}.part-{len(parts):02d}';(path/name).write_bytes(data);parts.append(dict(name=name,size=len(data),sha256=H(data)))
+          assert 1<=len(parts)<=4 and sum(p['size'] for p in parts)==P(pkg).stat().st_size
+          (out/'Recovery.json').write_text(json.dumps(dict(original_run=52220574816,original_artifact=18020279662,original_sha256='91d216762d3e48cd95e3ab297a0890d1ad5c82dcb74ca26e4b8b51603809f7b1',original_crc_entries=original_entries,pkg=pkg,pkg_sha256=pkg_sha,pkg_size=P(pkg).stat().st_size,portable_sha256=port_sha,binary_sha256=binary_sha,generic_bank_sha256=bank_sha,architectures=['arm64','x86_64'],parts=parts),indent=2))
+          print('Verified exact previous package and portable, all CRC, 2 architecture slices; installer chunks:',len(parts))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Mac-Recovery-Evidence
+          path: evidence/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Mac-Installer-Part-00
+          path: part-00/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Mac-Installer-Part-01
+          path: part-01/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Mac-Installer-Part-02
+          path: part-02/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Infinity-0928-Mac-Installer-Part-03
+          path: part-03/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
