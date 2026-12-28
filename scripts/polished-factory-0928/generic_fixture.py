@@ -39,3 +39,17 @@ if len(sys.argv)>3:
    dst.writestr('Bank.json',json.dumps({**old,'name':'Revised generic test fixture only','factory_revision':'orbital-final-224-v1','retired_factory_slots':[dict(id=i,sha256=lookup[i]['sha256']) for i in sorted(retired_ids)],'presets':new}))
   assert len(new)==224 and len({r['id'] for r in new})==224
  with zipfile.ZipFile(revision) as z:assert z.testzip() is None
+
+# Successor fixture retains every other state exactly, with historical retirement proof.
+if len(sys.argv)>4:
+ final=Path(sys.argv[4])
+ with zipfile.ZipFile(revision) as source:
+  manifest=json.loads(source.read("Bank.json"));removed=next(r for r in manifest["presets"] if r["id"]=="TEST204")
+  manifest["presets"]=[r for r in manifest["presets"] if r["id"]!=removed["id"]]
+  manifest["factory_revision"]="orbital-final-223-v2"
+  manifest["retired_factory_slots"].append(dict(id=removed["id"],sha256=hashlib.sha256(b"synthetic latest revision").hexdigest(),previous_sha256s=[removed["sha256"]]))
+  with zipfile.ZipFile(final,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as dest:
+   for row in manifest["presets"]:dest.writestr(row["file"],source.read(row["file"]))
+   dest.writestr("Bank.json",json.dumps(manifest))
+  assert len(manifest["presets"])==223
+ with zipfile.ZipFile(final) as z:assert z.testzip() is None

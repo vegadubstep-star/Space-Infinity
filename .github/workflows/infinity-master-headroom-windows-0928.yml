@@ -1,0 +1,119 @@
+name: Infinity master headroom and 223-bank Windows check (generic fixtures only)
+on:
+  push:
+    branches: ['codex/master-headroom-0928']
+    paths:
+      - '.github/workflows/infinity-master-headroom-windows-0928.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: infinity-master-headroom-0928
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire exact delivered private Windows package (previous shipped fixtures only)
+        uses: actions/download-artifact@v4
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test
+          run-id: 52086039155
+          github-token: ${{ github.token }}
+          path: release/private
+      - name: Preserve exact shipped oscillator, filter and native rate
+        shell: bash
+        run: |
+          mkdir -p release/filter-audit
+          python scripts/filter-continuity-audit-0928/restore_master5_rate.py
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+      - name: Configure native Windows test and VST3
+        run: cmake -S native-vst3 -B native-vst3/build -A x64 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+      - name: Pin byte-identical previous shipped bank for public-safe tests and generic installer
+        shell: bash
+        run: |
+          package=$(find release/private -name 'Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip' -print -quit)
+          test -n "$package"
+          python scripts/filter-continuity-audit-0928/prepare_bank.py "$package" native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/filter-audit
+      - name: Build actual Windows VST3 and native test
+        run: cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinity_VST3 --parallel 2
+      - name: Targeted actual UI, modulation and preset regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          ctest --test-dir native-vst3/build -C Release --output-on-failure -R '^(SpaceInfinityHardwareUI|SpaceInfinityPresetManagement|SpaceInfinityInstalledBank|SpaceInfinityModulationWorkflow|SpaceInfinitySmoke)$' | Tee-Object release/filter-audit/regression.log
+          if ($LASTEXITCODE -ne 0) { throw 'Targeted native regression failed' }
+      - name: Capture actual native interface references
+        shell: pwsh
+        run: |
+          $dest='release/filter-audit/ManualImages'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          foreach ($name in @('Hardware-MAIN-1500.png','Hardware-FX-1280.png','Hardware-GATE-1280.png','Hardware-ARP-1280.png','Hardware-SAMPLER-1280.png','Preset-Manager.png')) {
+            $file=Get-ChildItem native-vst3/build -Recurse -File -Filter $name | Select-Object -First 1
+            if ($file) { Copy-Item -LiteralPath $file.FullName -Destination $dest }
+            else { Write-Warning "Interface reference not emitted: $name" }
+          }
+      - name: Test grouped browser, overwrite, exact revised 224-slot migration and owner preservation with generic fixtures
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Get-ChildItem native-vst3/build -Filter SpaceInfinitySmoke.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'Native smoke executable missing' }
+          $resources=Join-Path $exe.Directory.Parent.FullName 'Resources'
+          New-Item -ItemType Directory -Force $resources | Out-Null
+          $bank=Join-Path $resources 'Space-Infinity-Factory-Batch.zip'
+          $revision=Join-Path $resources 'RepolishedRevision.zip'
+          $successor=Join-Path $resources 'Final223Revision.zip'
+          if ((Test-Path $bank) -or (Test-Path $revision) -or (Test-Path $successor)) { throw 'Unexpected existing smoke resource file' }
+          python scripts/polished-factory-0928/generic_fixture.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip $bank $revision $successor
+          if ($LASTEXITCODE -ne 0) { throw 'Generic fixture generation failed' }
+          try {
+            & $exe.FullName --polished-factory-test | Tee-Object release/filter-audit/polished-factory-native.log
+            if ($LASTEXITCODE -ne 0) { throw 'Native factory migration / grouped browser / overwrite / cue test failed' }
+          } finally { Remove-Item -LiteralPath $bank,$revision,$successor -Force }
+      - name: Locate or install free Inno Setup compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $iscc=Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path $iscc)) { choco install innosetup --yes --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' } }
+          if (!(Test-Path $iscc)) { throw 'Inno Setup missing' }
+          "INFINITY_ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Package generic Windows installer with unchanged shipped bank
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $binary='native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3/Contents/x86_64-win/SPACE INFINITY.vst3'
+          $hash=(Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash.ToLower()
+          & scripts/package-windows.ps1 -InnoCompiler $env:INFINITY_ISCC -VerifiedBinarySha256 $hash
+          $hash | Set-Content release/filter-audit/VST3.sha256
+      - name: Actual fresh, in-use, upgrade and removal verification
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          & scripts/verify-windows-release.ps1 | Tee-Object -FilePath release/filter-audit/installer.log
+          if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw 'Installer verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: Infinity-0928-Master5-223-Generic-Windows
+          path: |
+            release/SPACE_INFINITY_0.9.28_Windows_x64_Setup.exe
+            release/SPACE_INFINITY_0.9.28_Windows_x64_VST3.zip
+            release/filter-audit/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Infinity-0928-Master5-223-Diagnostics
+          path: release/filter-audit/
+          retention-days: 7
+

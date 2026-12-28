@@ -31,6 +31,20 @@
 #include <unordered_map>
 #include "OscillatorMelt.h"
 #include <JuceHeader.h>
+
+namespace infinity::mastergain {
+inline constexpr float legacyMaximum=1.2f;
+inline constexpr float maximum=1.7782794100389228f; // +5 dB
+// Preserve the existing modulation range at old saved gain values. Extra
+// headroom is explicitly dialled in, rather than scaling existing presets.
+inline float extension(float base) noexcept { return juce::jmax(1.0f,base/legacyMaximum); }
+inline float flexible(float value,float offset,float factor) noexcept {
+    return juce::jlimit(0.0f,1.0f,value/factor/legacyMaximum+offset)*legacyMaximum*factor;
+}
+inline float output(float value,float legacyModulation,float factor) noexcept {
+    return juce::jlimit(0.0f,legacyMaximum,value/factor+0.5f*legacyModulation)*factor;
+}
+}
 #include "AnalogueCircuit.h"
 #include "ExtendedEngine.h"
 #include "PresetLibrary.h"
@@ -559,7 +573,10 @@ private:
             const auto& v=flexibleValue[size_t(route)];const int index=v.target.load(std::memory_order_relaxed);
             if(index>=0){const auto& t=flexibleTargetList[size_t(index)];if(t.raw==raw){
                 if(t.suiteOffset)return t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+t.suiteOffset->load(std::memory_order_relaxed)));
-                const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0)value=t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+offset));
+                const float offset=v.offset.load(std::memory_order_relaxed);if(offset!=0){
+                    if(t.id=="gain")value=infinity::mastergain::flexible(value,offset,infinity::mastergain::extension(raw->load()));
+                    else value=t.parameter->convertFrom0to1(juce::jlimit(0.f,1.f,t.parameter->convertTo0to1(value)+offset));
+                }
             }}route=flexibleNext[size_t(route)].load(std::memory_order_relaxed);
         }return value;
     }

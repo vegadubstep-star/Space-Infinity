@@ -13,6 +13,27 @@ inline int run(){
   auto p=std::make_unique<SpaceInfinityProcessor>(root,false);
   currentfactoryfixture::install(*p);auto& bank=p->presetBank();
   const auto require=[](bool yes,const char* msg){if(!yes)throw std::runtime_error(msg);};
+  // Native parameter range, saved physical gain, original modulation law and explicit extended ceiling.
+  auto* gain=p->state.getParameter("gain");
+  require(gain&&std::abs(juce::Decibels::gainToDecibels(gain->convertFrom0to1(1.0f))-5.0f)<.00001f,"master gain reaches +5 dB");
+  for(float base:{0.f,.2f,.65f,1.f,1.2f}){
+   const float factor=infinity::mastergain::extension(base);require(factor==1.f,"legacy base is never boosted");
+   gain->setValueNotifyingHost(gain->convertTo0to1(base));
+   require(std::abs(p->state.getRawParameterValue("gain")->load()-base)<.000001f,"legacy physical gain retained");
+   juce::NormalisableRange<float> legacy(0.f,1.2f);
+   for(float offset:{-1.f,-.3f,0.f,.2f,1.f}){
+    const float old=legacy.convertFrom0to1(juce::jlimit(0.f,1.f,legacy.convertTo0to1(base)+offset));
+    require(std::abs(infinity::mastergain::flexible(base,offset,factor)-old)<.000001f,"legacy flexible master law");
+    require(infinity::mastergain::output(base,offset,factor)==juce::jlimit(0.f,1.2f,base+.5f*offset),"legacy final gain law");
+   }
+  }
+  const float hi=infinity::mastergain::maximum,ext=infinity::mastergain::extension(hi);
+  require(std::abs(infinity::mastergain::output(hi,0,ext)-hi)<.000001f,"extended output gain not capped at old maximum");
+  require(infinity::mastergain::flexible(hi,-1.f,ext)==0.f,"extended gain retains modulation mute");
+  gain->setValueNotifyingHost(1.f);juce::MemoryBlock highGainState;p->getStateInformation(highGainState);
+  gain->setValueNotifyingHost(0.f);p->setStateInformation(highGainState.getData(),int(highGainState.getSize()));
+  require(std::abs(p->state.getRawParameterValue("gain")->load()-hi)<.000001f,"extended gain restored from project state");
+  std::cout<<"MASTER_GAIN_TEST +5 dB range, legacy physical values and modulation law, state recall passed"<<std::endl;
   juce::String oldKey,editedKey;for(const auto& e:bank.entries())if(e.bankId==PresetLibrary::currentFactoryBankId){if(oldKey.isEmpty())oldKey=e.key;else if(editedKey.isEmpty())editedKey=e.key;}
   require(oldKey.isNotEmpty()&&editedKey.isNotEmpty(),"old fixture absent");
   require(p->loadBankPreset(bank.indexForKey(oldKey)).wasOk(),"old state load");
@@ -150,6 +171,17 @@ inline int run(){
    };
    checkRevision();require(p->ensureBundledPresets().wasOk(),"same revision repeated startup");checkRevision();
    {auto reopen=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopen->ensureBundledPresets().wasOk(),"reopen revised resource");require(bank.reload().wasOk(),"reload revised bank after process recreation");checkRevision();}
+   const auto omittedKey=keyFor("204");const auto omittedFile=fileFor(omittedKey);const auto omittedHash=juce::SHA256(omittedFile).toHexString();
+   const auto retainedFile=fileFor(keyFor("205"));const auto retainedHash=juce::SHA256(retainedFile).toHexString();
+   juce::MemoryBlock finalResource;require(resources.getChildFile("Final223Revision.zip").loadFileAsData(finalResource),"generic successor fixture exists");
+   require(activeFile.replaceWithData(finalResource.getData(),finalResource.getSize()),"stage actual 223-slot successor resource");
+   require(p->ensureBundledPresets().wasOk(),"actual 223-slot factory revision import");
+   const auto check223=[&]{int n=0;for(const auto& e:bank.entries())if(e.bankId==PresetLibrary::polishedFactoryBankId)++n;
+    require(n==223&&bank.indexForKey(omittedKey)<0&&omittedFile.existsAsFile()&&juce::SHA256(omittedFile).toHexString()==omittedHash,"historically fingerprinted omitted slot de-indexed, saved file retained");
+    require(juce::SHA256(retainedFile).toHexString()==retainedHash&&juce::SHA256(ownerFile).toHexString()==ownerHash&&bank.indexForKey(unknownKey)>=0,"unchanged neighbour and owner retained");};
+   check223();require(p->ensureBundledPresets().wasOk(),"repeat 223 startup");check223();
+   {auto reopen=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopen->ensureBundledPresets().wasOk()&&bank.reload().wasOk(),"reopen 223 revision");check223();}
+   std::cout<<"FINAL_223_REVISION_TEST historical retirement, 223 slots, preserved owner and neighbour, restart passed"<<std::endl;
    require(bank.remove(bank.indexForKey(keyFor("203"))).wasOk(),"deliberate deletion after revised factory installed");require(p->ensureBundledPresets().wasOk()&&bank.indexForKey(keyFor("203"))<0,"same revision does not resurrect later deletion");
   }
   std::cout<<"REPOLISHED_FACTORY_REVISION_TEST same-bank 224 slots, exact user promotion, modified user preservation, known omissions removed, edited/unknown omissions preserved, exact authorised source update, stable keys, ordinary user files and repeated startup passed"<<std::endl;

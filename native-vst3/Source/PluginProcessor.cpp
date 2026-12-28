@@ -184,7 +184,7 @@ APVTS::ParameterLayout makeLayout(){
     f("phaser","Phaser Mix",0.0f,1.0f,0.0f);
     f("delay","Delay",0,0.8f,0.17f);f("reverb","Reverb",0,0.8f,0.25f);
     f("lforate","LFO Rate",0.1f,12,4.0f);f("lfodepth","LFO Depth",0,1,0.1f);
-    f("gain","Output",0,1.2f,0.65f);f("presetTrim","Preset Loudness Trim",-24,24,0);p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"levelMatch",1},"Filter Level Match",false));p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"engineMode",1},"Overall Engine Mode",juce::StringArray{"Analogue","Digital"},0));
+    f("gain","Output",0,infinity::mastergain::maximum,0.65f);f("presetTrim","Preset Loudness Trim",-24,24,0);p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"levelMatch",1},"Filter Level Match",false));p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"engineMode",1},"Overall Engine Mode",juce::StringArray{"Analogue","Digital"},0));
     p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"wave",1},"Oscillator",SpaceInfinityProcessor::oscillatorWaves(),0));
     p.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{"source",1},"Sound Source",SpaceInfinityProcessor::sourceNames(),0));
     p.add(std::make_unique<juce::AudioParameterInt>(juce::ParameterID{"sampleRoot",1},"Imported Sample Root (MIDI)",0,127,60));
@@ -3400,7 +3400,8 @@ void SpaceInfinityProcessor::renderBlock(juce::AudioBuffer<float>& b,juce::MidiB
         levelMatchGain+=gainCoefficient*(desired-levelMatchGain);
         if(levelMatchGain<.999999){b.setSample(0,sample,float(l*levelMatchGain));b.setSample(1,sample,float(r*levelMatchGain));}
     }
-    const float outputGain=juce::jlimit(0.0f,1.2f,param("gain")+0.5f*fxModulation[14])*juce::Decibels::decibelsToGain(param("presetTrim")+param("presetReferenceGain"));
+    const float masterExtension=sampleOriginal.load(std::memory_order_relaxed)?1.0f:infinity::mastergain::extension(state.getRawParameterValue("gain")->load());
+    const float outputGain=infinity::mastergain::output(param("gain"),fxModulation[14],masterExtension)*juce::Decibels::decibelsToGain(param("presetTrim")+param("presetReferenceGain"));
     suiteMasterTarget=outputGain;
     if(!suiteForChunk){
     b.applyGainRamp(0,b.getNumSamples(),previousOutputGain,outputGain);
@@ -3447,7 +3448,7 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
                     const bool polished=id==PresetLibrary::polishedFactoryBankId;
                     if(!polished&&id!=PresetLibrary::currentFactoryBankId)
                         result=juce::Result::fail("Unrecognised factory bank.");
-                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=(manifestData["factory_revision"].toString()=="orbital-final-224-v1"?224:200)))
+                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=(manifestData["factory_revision"].toString()=="orbital-final-223-v2"?223:manifestData["factory_revision"].toString()=="orbital-final-224-v1"?224:200)))
                         result=juce::Result::fail("Factory bank has an unexpected state count.");
                     else if(!factory.loadFileAsData(bank))
                         result=juce::Result::fail("Cannot read the factory batch.");

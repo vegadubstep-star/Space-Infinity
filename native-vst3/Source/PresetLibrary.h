@@ -276,9 +276,10 @@ public:
         // Explicit, versioned factory-only reconciliation. Ordinary user bank imports and
         // unchanged-revision repair retain their original non-destructive behaviour.
         const auto revision=metadata["factory_revision"].toString();
-        const bool finalRevision=revision=="orbital-final-224-v1";
+        const bool final223=revision=="orbital-final-223-v2";
+        const bool finalRevision=revision=="orbital-final-224-v1"||final223;
         const bool reconcile=automaticFactoryInstall&&changedBundledRevision&&id==polishedFactoryBankId&&(revision=="repolished-200-v1"||finalRevision);
-        if(reconcile&&rows.size()!=(finalRevision?224:200))return juce::Result::fail("Revised factory bank has an unexpected slot count.");
+        if(reconcile&&rows.size()!=(final223?223:finalRevision?224:200))return juce::Result::fail("Revised factory bank has an unexpected slot count.");
         struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash,authorisedSourceHash,promotedUserKey,promotedUserHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen,promotedKeys;juce::int64 total=0;
         for(const auto& row:*rows.getArray()){
             const auto path=row["file"].toString(),patchId=row["id"].toString();
@@ -313,14 +314,21 @@ public:
         }
         // Only fingerprinted, omitted original factory states may be retired; the
         // private hashes are in the installed resource, never compiled or public.
-        struct Retired {juce::String key,hash;};std::vector<Retired> retired;
+        struct Retired {juce::String key;juce::StringArray hashes;};std::vector<Retired> retired;
         if(reconcile){
             const auto retirementPlan=metadata["retired_factory_slots"];const auto* plan=retirementPlan.getArray();
             if(!plan||plan->size()>512)return juce::Result::fail("Invalid revised factory retirement plan.");
             juce::StringArray retiredIds;
             for(const auto& row:*plan){const auto slot=row["id"].toString(),hash=row["sha256"].toString();
                 if(slot.isEmpty()||slot.length()>32||!slot.containsOnly("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")||seen.contains(slot)||retiredIds.contains(slot)||hash.length()!=64||!hash.containsOnly("0123456789abcdef"))return juce::Result::fail("Invalid revised factory retirement slot.");
-                retiredIds.add(slot);retired.push_back({"Uuser_"+id+"_"+slot,hash});
+                juce::StringArray hashes;hashes.add(hash);
+                const auto history=row["previous_sha256s"];
+                if(!history.isVoid()){
+                    const auto* values=history.getArray();
+                    if(!values||values->size()>32)return juce::Result::fail("Invalid retirement digest history.");
+                    for(const auto& v:*values){const auto h=v.toString();if(h.length()!=64||!h.containsOnly("0123456789abcdef"))return juce::Result::fail("Invalid retirement digest.");hashes.addIfNotAlreadyThere(h);}
+                }
+                retiredIds.add(slot);retired.push_back({"Uuser_"+id+"_"+slot,hashes});
             }
         }
         juce::Array<juce::File> created;
@@ -364,7 +372,7 @@ public:
                     if(it->bankId!=id||std::any_of(pending.begin(),pending.end(),[&](const Pending& x){return x.entry.key==it->key;})){++it;continue;}
                     const auto known=std::find_if(retired.begin(),retired.end(),[&](const Retired& x){return x.key==it->key;});
                     const auto file=directory.getChildFile(it->file);
-                    if(!it->detailsEdited&&known!=retired.end()&&safeFilename(it->file)&&file.existsAsFile()&&juce::SHA256(file).toHexString()==known->hash){it=bank.erase(it);continue;}
+                    if(!it->detailsEdited&&known!=retired.end()&&safeFilename(it->file)&&file.existsAsFile()&&known->hashes.contains(juce::SHA256(file).toHexString())){it=bank.erase(it);continue;}
                     it->bankId.clear();it->bankName.clear();it->detailsEdited=true;++it;
                 }
             }
