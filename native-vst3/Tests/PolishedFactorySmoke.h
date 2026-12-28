@@ -182,6 +182,17 @@ inline int run(){
    check223();require(p->ensureBundledPresets().wasOk(),"repeat 223 startup");check223();
    {auto reopen=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopen->ensureBundledPresets().wasOk()&&bank.reload().wasOk(),"reopen 223 revision");check223();}
    std::cout<<"FINAL_223_REVISION_TEST historical retirement, 223 slots, preserved owner and neighbour, restart passed"<<std::endl;
+   const auto customerOmittedKey=keyFor("206");const auto customerOmittedFile=fileFor(customerOmittedKey);
+   const auto customerOmittedHash=juce::SHA256(customerOmittedFile).toHexString();
+   juce::MemoryBlock customerResource;require(resources.getChildFile("Customer241Revision.zip").loadFileAsData(customerResource),"generic customer fixture exists");
+   require(activeFile.replaceWithData(customerResource.getData(),customerResource.getSize()),"stage 241-slot customer resource");
+   require(p->ensureBundledPresets().wasOk(),"actual 241-slot factory revision import");
+   const auto check241=[&]{int n=0;for(const auto& e:bank.entries())if(e.bankId==PresetLibrary::polishedFactoryBankId)++n;
+    require(n==241&&bank.indexForKey(customerOmittedKey)<0&&customerOmittedFile.existsAsFile()&&juce::SHA256(customerOmittedFile).toHexString()==customerOmittedHash,"241 collection and exact omitted state de-indexed");
+    require(bank.indexForKey(keyFor("246"))>=0&&juce::SHA256(retainedFile).toHexString()==retainedHash&&juce::SHA256(ownerFile).toHexString()==ownerHash,"new slot, unchanged neighbor and owner preserved");};
+   check241();require(p->ensureBundledPresets().wasOk(),"repeat 241 startup");check241();
+   {auto reopen=std::make_unique<SpaceInfinityProcessor>(root,false);require(reopen->ensureBundledPresets().wasOk()&&bank.reload().wasOk(),"reopen 241 revision");check241();}
+   std::cout<<"CUSTOMER_241_REVISION_TEST 241 slots, retirement, unchanged neighbour, owner and restart passed"<<std::endl;
    require(bank.remove(bank.indexForKey(keyFor("203"))).wasOk(),"deliberate deletion after revised factory installed");require(p->ensureBundledPresets().wasOk()&&bank.indexForKey(keyFor("203"))<0,"same revision does not resurrect later deletion");
   }
   std::cout<<"REPOLISHED_FACTORY_REVISION_TEST same-bank 224 slots, exact user promotion, modified user preservation, known omissions removed, edited/unknown omissions preserved, exact authorised source update, stable keys, ordinary user files and repeated startup passed"<<std::endl;
@@ -189,4 +200,5 @@ inline int run(){
  }catch(const std::exception& e){std::cerr<<"POLISHED_FACTORY_TEST_ERROR "<<e.what()<<std::endl;return 1;}
 }
 }
+
 

@@ -53,3 +53,35 @@ if len(sys.argv)>4:
    dest.writestr("Bank.json",json.dumps(manifest))
   assert len(manifest["presets"])==223
  with zipfile.ZipFile(final) as z:assert z.testzip() is None
+
+
+# Final customer collection: adds 19 generic slots and retires one known slot.
+if len(sys.argv)>5:
+    customer=Path(sys.argv[5])
+    with zipfile.ZipFile(final) as src3:
+        manifest=json.loads(src3.read("Bank.json")); lookup={r["id"]:r for r in manifest["presets"]}
+        removed=lookup["TEST206"]
+        rows=[dict(r) for r in manifest["presets"] if r["id"] != removed["id"]]
+        for row in rows:
+            row["previous_sha256"]=row["sha256"]
+        with zipfile.ZipFile(customer,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as dest:
+            for row in rows:
+                dest.writestr(row["file"],src3.read(row["file"]))
+            for i in range(228,247):
+                ident=f"TEST{i:03d}"
+                base=lookup["TEST010"]
+                b=src3.read(base["file"])
+                root=E.fromstring(b[8:8+struct.unpack("<I",b[4:8])[0]])
+                root.set("presetDisplayName",f"Customer generic fixture {i:03d}")
+                root.set("presetKey","Uuser_OT_Factory_200_"+ident)
+                xml=E.tostring(root,encoding="utf-8",xml_declaration=True)
+                state=b"VC2!"+struct.pack("<I",len(xml))+xml+b"\0"
+                path="Presets/"+ident+".sipreset"
+                rows.append(dict(id=ident,file=path,category=base["category"],sha256=hashlib.sha256(state).hexdigest()))
+                dest.writestr(path,state)
+            manifest["presets"]=rows
+            manifest["factory_revision"]="orbital-final-241-v3"
+            manifest["retired_factory_slots"].append(dict(id=removed["id"],sha256=removed["sha256"]))
+            dest.writestr("Bank.json",json.dumps(manifest))
+    assert len(rows)==241 and len({r["id"] for r in rows})==241
+    with zipfile.ZipFile(customer) as z: assert z.testzip() is None

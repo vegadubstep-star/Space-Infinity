@@ -277,9 +277,10 @@ public:
         // unchanged-revision repair retain their original non-destructive behaviour.
         const auto revision=metadata["factory_revision"].toString();
         const bool final223=revision=="orbital-final-223-v2";
-        const bool finalRevision=revision=="orbital-final-224-v1"||final223;
+        const bool final241=revision=="orbital-final-241-v3";
+        const bool finalRevision=revision=="orbital-final-224-v1"||final223||final241;
         const bool reconcile=automaticFactoryInstall&&changedBundledRevision&&id==polishedFactoryBankId&&(revision=="repolished-200-v1"||finalRevision);
-        if(reconcile&&rows.size()!=(final223?223:finalRevision?224:200))return juce::Result::fail("Revised factory bank has an unexpected slot count.");
+        if(reconcile&&rows.size()!=(final241?241:final223?223:finalRevision?224:200))return juce::Result::fail("Revised factory bank has an unexpected slot count.");
         struct Pending {Entry entry;juce::MemoryBlock bytes;juce::String previousHash,authorisedSourceHash,promotedUserKey,promotedUserHash;juce::var previousHashes;};std::vector<Pending> pending;juce::StringArray seen,promotedKeys;juce::int64 total=0;
         for(const auto& row:*rows.getArray()){
             const auto path=row["file"].toString(),patchId=row["id"].toString();
@@ -484,3 +485,4 @@ private:
         return juce::Result::ok();
     }
 };
+

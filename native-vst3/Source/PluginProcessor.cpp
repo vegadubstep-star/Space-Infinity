@@ -3448,7 +3448,7 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
                     const bool polished=id==PresetLibrary::polishedFactoryBankId;
                     if(!polished&&id!=PresetLibrary::currentFactoryBankId)
                         result=juce::Result::fail("Unrecognised factory bank.");
-                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=(manifestData["factory_revision"].toString()=="orbital-final-223-v2"?223:manifestData["factory_revision"].toString()=="orbital-final-224-v1"?224:200)))
+                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=(manifestData["factory_revision"].toString()=="orbital-final-241-v3"?241:manifestData["factory_revision"].toString()=="orbital-final-223-v2"?223:manifestData["factory_revision"].toString()=="orbital-final-224-v1"?224:200)))
                         result=juce::Result::fail("Factory bank has an unexpected state count.");
                     else if(!factory.loadFileAsData(bank))
                         result=juce::Result::fail("Cannot read the factory batch.");
@@ -3668,4 +3668,5 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new SpaceInfinit
 
 
 void SpaceInfinityProcessor::syncSuiteLatency(){setLatencySamples((renderOversampling==1?0:int(std::ceil(activeOversampler().getLatencyInSamples())))+outputSafetyLimiter.latencySamples()+(suiteProcessing()?spaceStack->latency():0));}
+
 
