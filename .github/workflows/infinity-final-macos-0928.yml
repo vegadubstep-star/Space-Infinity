@@ -26,21 +26,22 @@ jobs:
           run-id: 52086039155
           github-token: ${{ github.token }}
           path: release/private
-      - name: Pin previous shipped generic resource and exact synthesis rate
+      - name: Prepare exact synthesis rate before configure
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p release/filter-audit release/macos
           python scripts/filter-continuity-audit-0928/restore_private_rate.py
           cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
-          package=$(find release/private -name 'Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip' -print -quit)
-          test -n "$package"
-          python scripts/filter-continuity-audit-0928/prepare_bank.py "$package" native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/filter-audit
       - name: Build universal VST3 and actual smoke tests
         shell: bash
         run: |
           set -euo pipefail
           cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+          # Configure with the tracked 0.9.27 resource first, as on Windows.
+          package=$(find release/private -name 'Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip' -print -quit)
+          test -n "$package"
+          python scripts/filter-continuity-audit-0928/prepare_bank.py "$package" native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/filter-audit
           cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinity_VST3 --parallel 2
       - name: Native targeted regressions and factory migration
         shell: bash
