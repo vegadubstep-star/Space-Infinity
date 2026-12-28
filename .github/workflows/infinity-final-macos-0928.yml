@@ -1,0 +1,113 @@
+name: Infinity final 224-bank macOS verification (generic fixtures only)
+on:
+  push:
+    branches: ['codex/final-macos-0928']
+    paths:
+      - '.github/workflows/infinity-final-macos-0928.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: infinity-final-macos-0928
+  cancel-in-progress: false
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test
+          run-id: 52086039155
+          github-token: ${{ github.token }}
+          path: release/private
+      - name: Pin previous shipped generic resource and exact synthesis rate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release/filter-audit release/macos
+          python scripts/filter-continuity-audit-0928/restore_private_rate.py
+          cp scripts/ExperimentalStateHost0928.cpp native-vst3/Tests/
+          package=$(find release/private -name 'Space-Infinity-0.9.28-Windows-x64-Trance-Controls-Test.zip' -print -quit)
+          test -n "$package"
+          python scripts/filter-continuity-audit-0928/prepare_bank.py "$package" native-vst3/Presets/Space-Infinity-Factory-Batch.zip release/filter-audit
+      - name: Build universal VST3 and actual smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S native-vst3 -B native-vst3/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES='arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DSPACE_INFINITY_BUILD_TESTS=ON -DSPACE_INFINITY_QA_NATIVE_EDGE_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_LOD_DEFAULT=OFF -DSPACE_INFINITY_QA_LEGACY_DEPENDENCY_DEFAULT=OFF
+          cmake --build native-vst3/build --config Release --target SpaceInfinitySmoke SpaceInfinity_VST3 --parallel 2
+      - name: Native targeted regressions and factory migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          ctest --test-dir native-vst3/build -C Release --output-on-failure -R '^(SpaceInfinityHardwareUI|SpaceInfinityPresetManagement|SpaceInfinityInstalledBank|SpaceInfinityModulationWorkflow|SpaceInfinitySmoke)$' | tee release/filter-audit/regression.log
+          exe=$(find native-vst3/build -type f -name SpaceInfinitySmoke -print -quit)
+          test -x "$exe"
+          resources="$(dirname "$(dirname "$exe")")/Resources"
+          mkdir -p "$resources"
+          bank="$resources/Space-Infinity-Factory-Batch.zip"
+          revision="$resources/RepolishedRevision.zip"
+          test ! -e "$bank" && test ! -e "$revision"
+          trap 'rm -f "$bank" "$revision"' EXIT
+          python scripts/polished-factory-0928/generic_fixture.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip "$bank" "$revision"
+          "$exe" --polished-factory-test | tee release/filter-audit/polished-factory-native.log
+      - name: Package and verify universal install with generic bank
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Existing independently maintained platform installation harness; version only.
+          sed 's/^version=0\.9\.27$/version=0.9.28/' scripts/package-macos-0927.sh > scripts/package-macos-final-0928.sh
+          bash scripts/package-macos-final-0928.sh 2>&1 | tee release/filter-audit/installer.log
+          shasum -a 256 release/macos/* | tee release/filter-audit/package-sha256.txt
+          bundle="native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3"
+          bin=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$bundle/Contents/Info.plist")
+          shasum -a 256 "$bundle/Contents/MacOS/$bin" | tee release/filter-audit/VST3.sha256
+          echo "Runner: $(uname -m), slices: $(lipo -archs "$bundle/Contents/MacOS/$bin")" | tee release/filter-audit/architecture.log
+      - name: Exercise exact local final-bank installer on disposable generic 224-slot fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage=$(mktemp -d)
+          cp release/macos/SPACE_INFINITY_0.9.28_macOS_Universal_Setup.pkg "$stage/"
+          cp scripts/Install-Space-Infinity.command "$stage/"
+          chmod +x "$stage/Install-Space-Infinity.command"
+          python scripts/polished-factory-0928/generic_fixture.py native-vst3/Presets/Space-Infinity-Factory-Batch.zip "$stage/GenericBase.zip" "$stage/Space-Infinity-Factory-Batch.zip"
+          bundle="native-vst3/build/SpaceInfinity_artefacts/Release/VST3/SPACE INFINITY.vst3"
+          bin=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$bundle/Contents/Info.plist")
+          digest() { shasum -a 256 "$1" | awk '{print $1}'; }
+          {
+            printf 'setup_sha256 %s\n' "$(digest "$stage/SPACE_INFINITY_0.9.28_macOS_Universal_Setup.pkg")"
+            printf 'bank_sha256 %s\n' "$(digest "$stage/Space-Infinity-Factory-Batch.zip")"
+            printf 'vst3_sha256 %s\n' "$(digest "$bundle/Contents/MacOS/$bin")"
+            printf 'generic_bank_sha256 %s\n' "$(digest native-vst3/Presets/Space-Infinity-Factory-Batch.zip)"
+          } > "$stage/Payload-SHA256.txt"
+          "$stage/Install-Space-Infinity.command" --ci 2>&1 | tee release/filter-audit/installer-final-bank.log
+          installed="/Library/Audio/Plug-Ins/VST3/SPACE INFINITY.vst3"
+          cmp "$stage/Space-Infinity-Factory-Batch.zip" "$installed/Contents/Resources/Space-Infinity-Factory-Batch.zip"
+          codesign --verify --deep --strict "$installed"
+          sudo rm -rf -- "$installed"
+          sudo pkgutil --forget com.orbitalaudio.spaceinfinity
+          rm -rf -- "$stage"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: Infinity-0928-Final-224-Generic-macOS
+          path: |
+            release/macos/
+            release/filter-audit/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Infinity-0928-Final-224-Mac-Diagnostics
+          path: release/filter-audit/
+          if-no-files-found: ignore
+          retention-days: 7
