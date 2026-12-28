@@ -49,6 +49,16 @@ jobs:
           $ErrorActionPreference='Stop'
           ctest --test-dir native-vst3/build -C Release --output-on-failure -R '^(SpaceInfinityHardwareUI|SpaceInfinityPresetManagement|SpaceInfinityInstalledBank|SpaceInfinityModulationWorkflow|SpaceInfinitySmoke)$' | Tee-Object release/filter-audit/regression.log
           if ($LASTEXITCODE -ne 0) { throw 'Targeted native regression failed' }
+      - name: Capture actual native interface references
+        shell: pwsh
+        run: |
+          $dest='release/filter-audit/ManualImages'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          foreach ($name in @('Hardware-MAIN-1500.png','Hardware-FX-1280.png','Hardware-GATE-1280.png','Hardware-ARP-1280.png','Hardware-SAMPLER-1280.png','Preset-Manager.png')) {
+            $file=Get-ChildItem native-vst3/build -Recurse -File -Filter $name | Select-Object -First 1
+            if ($file) { Copy-Item -LiteralPath $file.FullName -Destination $dest }
+            else { Write-Warning "Interface reference not emitted: $name" }
+          }
       - name: Test grouped browser, overwrite, exact revised 224-slot migration and owner preservation with generic fixtures
         shell: pwsh
         run: |

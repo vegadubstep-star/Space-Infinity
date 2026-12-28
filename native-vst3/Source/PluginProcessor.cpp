@@ -3428,7 +3428,7 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
         const auto factory=module.getParentDirectory().getSiblingFile("Resources")
             .getChildFile("Space-Infinity-Factory-Batch.zip");
         if(factory.existsAsFile()){
-            // The 200-state bank includes owner-supplied sampler states. Its
+            // The versioned factory bank includes owner-supplied sampler states. Its
             // exact ZIP remains an external resource, never embedded in the code
             // or public build artifacts. PresetLibrary validates per-entry bounds.
             juce::MemoryBlock bank;
@@ -3447,8 +3447,8 @@ juce::Result SpaceInfinityProcessor::ensureBundledPresets(bool repair){
                     const bool polished=id==PresetLibrary::polishedFactoryBankId;
                     if(!polished&&id!=PresetLibrary::currentFactoryBankId)
                         result=juce::Result::fail("Unrecognised factory bank.");
-                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=200))
-                        result=juce::Result::fail("Factory 200 requires exactly 200 states.");
+                    else if(polished&&(!manifestData["presets"].isArray()||manifestData["presets"].size()!=(manifestData["factory_revision"].toString()=="orbital-final-224-v1"?224:200)))
+                        result=juce::Result::fail("Factory bank has an unexpected state count.");
                     else if(!factory.loadFileAsData(bank))
                         result=juce::Result::fail("Cannot read the factory batch.");
                     else{
